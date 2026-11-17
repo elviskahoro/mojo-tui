@@ -1,0 +1,9 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "server",
+  "dolt_server_host": "127.0.0.1",
+  "dolt_server_port": 27052,
+  "dolt_database": "tui",
+  "project_id": "bb2a340d-2665-4158-9fda-66b3648ee2ba"
+}
