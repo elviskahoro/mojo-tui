@@ -42,8 +42,9 @@ latest stable release at scaffold time (`mojo == 1.2.0`, from
 
 ```bash
 pixi install --locked   # install the pinned toolchain
-pixi run test           # run the Mojo test suite
+pixi run test           # run the Mojo test suite + charmtone golden checks
 pixi run format         # format src/ and tests/ in place
+pixi run charmtone      # build the charmtone CLI to build/charmtone
 ```
 
 CI runs on [RWX](https://cloud.rwx.com): `.rwx/tui-landscape.yml` runs

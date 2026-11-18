@@ -19,3 +19,14 @@ for test_file in tests/test_*.mojo; do
 done
 
 echo "tui test suite: ${ran} file(s) run"
+
+# charmtone CLI (task W2.1): build and byte-compare css/scss/vim stdout against
+# the committed goldens (decision D16; TONE-060, TONE-061). The palette guide
+# (TONE-062) is deferred to elviskahoro/tui#74, blocked on tui.style.
+echo "==> mojo build -I build cmd/charmtone/main.mojo -o build/charmtone"
+mojo build -I build cmd/charmtone/main.mojo -o build/charmtone
+for format in css scss vim; do
+    echo "==> build/charmtone $format | cmp tests/goldens/tone/cli/$format.golden"
+    build/charmtone "$format" | cmp - "tests/goldens/tone/cli/$format.golden"
+done
+echo "charmtone golden checks: 3 format(s) compared"
