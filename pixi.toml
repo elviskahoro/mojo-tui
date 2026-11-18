@@ -7,7 +7,8 @@ platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
 version = "0.1.0"
 
 [tasks]
-test = { cmd = "bash scripts/test.sh", description = "Run the Mojo test suite" }
+test = { cmd = "bash scripts/test.sh", description = "Run the Mojo test suite (headless)" }
+test-pty = { cmd = "bash scripts/test-pty.sh", description = "Run the pty-dependent Mojo tests under script(1)" }
 format = { cmd = "find src tests -type f -name '*.mojo' -print0 | xargs -0 mojo format -l 88", description = "Format Mojo sources in place" }
 
 [dependencies]

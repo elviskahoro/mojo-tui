@@ -1,0 +1,7 @@
+^D#0 0x000000010dce27b8 (/Users/elvis/Documents/hq/repos/tui/worktrees/tui-rqe/.pixi/envs/default/lib/libKGENCompilerRTShared.dylib+0xba7b8)
+#1 0x000000010dcdfefc (/Users/elvis/Documents/hq/repos/tui/worktrees/tui-rqe/.pixi/envs/default/lib/libKGENCompilerRTShared.dylib+0xb7efc)
+#2 0x000000010dce3064 (/Users/elvis/Documents/hq/repos/tui/worktrees/tui-rqe/.pixi/envs/default/lib/libKGENCompilerRTShared.dylib+0xbb064)
+#3 0x0000000180b97744 (/usr/lib/system/libsystem_platform.dylib+0x1804fb744)
+#4 0x0000000000000003
+mojo: error: execution crashed
+To get a symbolicated stack trace, compile your program using `mojo build` with debug info enabled (e.g., `-debug-level=line-tables`) and execute it separately.
