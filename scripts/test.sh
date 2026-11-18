@@ -30,3 +30,15 @@ for format in css scss vim; do
     build/charmtone "$format" | cmp - "tests/goldens/tone/cli/$format.golden"
 done
 echo "charmtone golden checks: 3 format(s) compared"
+
+# pflag process golden checks (task W5.9): FLG-134 (ExitOnError) and FLG-135
+# (PanicOnError) exit inside FlagSet.parse, so they run as a subprocess through
+# cmd/pflagproc against tests/goldens/pflag/process/*.json — exit code, stdout
+# and stderr compared byte for byte. exit_custom_usage_* need a storable usage
+# callback (W5.8 adaptation #1, returns with W5.10) and global_* need the
+# process-global set (W5.11): both deferred, see
+# docs/decisions/w5-9-pflag-parser.md.
+echo "==> mojo build -I build cmd/pflagproc/main.mojo -o build/pflagproc"
+mojo build -I build cmd/pflagproc/main.mojo -o build/pflagproc
+python3 scripts/run_w59_process_goldens.py build/pflagproc
+echo "pflag process golden checks: 8 file(s) compared"
