@@ -22,6 +22,7 @@ tasks:
     with:
       repository: https://github.com/elviskahoro/tui.git
       ref: ${{ init.commit-sha }}
+      github-token: ${{ github.token }}
 
   # Checksum-pinned uv installer: fails closed if the script at the versioned
   # URL ever changes. No packaged uv/install leaf exists in the RWX catalog.

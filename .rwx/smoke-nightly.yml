@@ -27,6 +27,7 @@ tasks:
     with:
       repository: ${{ init.repository }}
       ref: ${{ init.commit-sha }}
+      github-token: ${{ github.token }}
       fetch-full-depth: true
       preserve-git-dir: true
 

@@ -26,6 +26,7 @@ tasks:
     with:
       repository: https://github.com/elviskahoro/tui.git
       ref: ${{ init.commit-sha }}
+      github-token: ${{ github.token }}
       fetch-full-depth: true
       preserve-git-dir: true
 
