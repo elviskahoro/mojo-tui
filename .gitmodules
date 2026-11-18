@@ -1,3 +1,18 @@
 [submodule "symlink"]
 	path = web/symlink
 	url = https://github.com/elviskahoro/skills-reflex
+[submodule "upstream/x"]
+	path = upstream/x
+	url = https://github.com/charmbracelet/x.git
+[submodule "upstream/displaywidth"]
+	path = upstream/displaywidth
+	url = https://github.com/clipperhouse/displaywidth.git
+[submodule "upstream/colorprofile"]
+	path = upstream/colorprofile
+	url = https://github.com/charmbracelet/colorprofile.git
+[submodule "upstream/harmonica"]
+	path = upstream/harmonica
+	url = https://github.com/charmbracelet/harmonica.git
+[submodule "upstream/fuzzy"]
+	path = upstream/fuzzy
+	url = https://github.com/sahilm/fuzzy.git
