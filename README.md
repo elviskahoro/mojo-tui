@@ -8,6 +8,12 @@ no upstream code is copied.
 Source of truth: the [tui-landscape spec] in SanhedrinTech/bristol-ventures
 (numbered requirements, owner decisions D1-D16, work breakdown).
 
+## Layout
+
+- `src/`: the Mojo source, imported as the `tui` package (`scripts/test.sh` links `build/tui` to it).
+- `tests/`: Mojo tests.
+- `web/`: the Reflex starter web app (Python), with its own tooling and deploy config.
+
 ## Modules
 
 | Package | Ports | Upstream |
@@ -32,7 +38,7 @@ latest stable release at scaffold time (`mojo == 1.2.0`, from
 ```bash
 pixi install --locked   # install the pinned toolchain
 pixi run test           # run the Mojo test suite
-pixi run format         # format tui/ and tests/ in place
+pixi run format         # format src/ and tests/ in place
 ```
 
 CI runs on [RWX](https://cloud.rwx.com): `.rwx/tui-landscape.yml` runs

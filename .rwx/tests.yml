@@ -1,3 +1,4 @@
+# Reflex web app CI: the app lives in web/, so every command runs from there.
 on:
   github:
     push:
@@ -48,6 +49,7 @@ tasks:
 
   - key: uv-install
     run: |
+      cd web
       set -euo pipefail
       script="$(mktemp)"
       trap 'rm -f "${script}"' EXIT
@@ -58,6 +60,7 @@ tasks:
 
   - key: dagger-cli-install
     run: |
+      cd web
       set -euo pipefail
       version="0.21.8"
       archive="$(mktemp)"
@@ -72,9 +75,10 @@ tasks:
   - key: dagger-sdk-install
     use: [uv-install, code]
     filter:
-      - ci/pyproject.toml
-      - ci/uv.lock
+      - web/ci/pyproject.toml
+      - web/ci/uv.lock
     run: |
+      cd web
       set -euo pipefail
       (cd ci && uv sync --frozen)
       echo "$PWD/ci/.venv/bin/python" >> "$RWX_ENV/CI_PYTHON"
@@ -84,6 +88,7 @@ tasks:
     use: [dagger-cli-install]
     docker: preserve-data
     run: |
+      cd web
       set -euo pipefail
       for i in 1 2 3; do
         docker pull registry.dagger.io/engine:v0.21.8 && exit 0
@@ -99,6 +104,7 @@ tasks:
     docker: true
     timeout: 30m
     run: |
+      cd web
       captain run tui-pytest \
         --command "ci/run.sh test" \
         --retry-command "ci/run.sh test -- {{ tests }}" \

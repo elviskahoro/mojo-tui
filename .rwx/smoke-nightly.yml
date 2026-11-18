@@ -1,3 +1,4 @@
+# Reflex web app CI: the app lives in web/, so every command runs from there.
 on:
   github:
     push:
@@ -33,6 +34,7 @@ tasks:
 
   - key: uv-install
     run: |
+      cd web
       set -euo pipefail
       script="$(mktemp)"
       trap 'rm -f "${script}"' EXIT
@@ -44,9 +46,10 @@ tasks:
   - key: deps-dev
     use: [code, uv-install]
     filter:
-      - pyproject.toml
-      - uv.lock
+      - web/pyproject.toml
+      - web/uv.lock
     run: |
+      cd web
       uv sync --frozen --group dev
       echo "$PWD/.venv/bin" >> $RWX_ENV/PATH
       echo "VIRTUAL_ENV=$PWD/.venv" >> $RWX_ENV/VIRTUAL_ENV
@@ -58,9 +61,10 @@ tasks:
   - key: deps-prod
     use: [code, uv-install]
     filter:
-      - pyproject.toml
-      - uv.lock
+      - web/pyproject.toml
+      - web/uv.lock
     run: |
+      cd web
       uv sync --frozen
       echo "$PWD/.venv/bin" >> $RWX_ENV/PATH
       echo "VIRTUAL_ENV=$PWD/.venv" >> $RWX_ENV/VIRTUAL_ENV
@@ -75,6 +79,7 @@ tasks:
   - key: nightly-pytest
     use: [code, deps-dev, captain]
     run: |
+      cd web
       captain run tui-pytest-nightly \
         --command "uv run pytest -q --report-log=pytest-results.json" \
         --retry-command "uv run pytest -q --report-log=pytest-results.json {{ tests }}" \
@@ -85,6 +90,7 @@ tasks:
   - key: nightly-reflex-export
     use: [code, deps-dev]
     run: |
+      cd web
       uv run reflex init
       uv run reflex export --frontend-only
     env:

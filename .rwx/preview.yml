@@ -1,3 +1,4 @@
+# Reflex web app CI: the app lives in web/, so every command runs from there.
 # PR preview environment on RWX: https://www.rwx.com/blog/preview-your-web-apps-with-rwx
 # Serves the exported frontend and Reflex backend through Caddy on port 3000,
 # mirroring the Dockerfile/entrypoint.sh production layout.
@@ -32,6 +33,7 @@ tasks:
 
   - key: uv-install
     run: |
+      cd web
       set -euo pipefail
       script="$(mktemp)"
       trap 'rm -f "${script}"' EXIT
@@ -43,9 +45,10 @@ tasks:
   - key: deps
     use: [code, uv-install]
     filter:
-      - pyproject.toml
-      - uv.lock
+      - web/pyproject.toml
+      - web/uv.lock
     run: |
+      cd web
       uv sync --frozen
       echo "$PWD/.venv/bin" >> $RWX_ENV/PATH
       echo "VIRTUAL_ENV=$PWD/.venv" >> $RWX_ENV/VIRTUAL_ENV
@@ -55,6 +58,7 @@ tasks:
   - key: bun-install
     use: [deps]
     run: |
+      cd web
       set -euo pipefail
       script="$(mktemp)"
       trap 'rm -f "${script}"' EXIT
@@ -66,6 +70,7 @@ tasks:
   - key: reflex-export
     use: [code, deps, bun-install]
     run: |
+      cd web
       uv run reflex init
       uv run reflex export --frontend-only
     env:
@@ -74,12 +79,14 @@ tasks:
 
   - key: system-deps
     run: |
+      cd web
       sudo apt-get update
       sudo apt-get install -y --no-install-recommends caddy unzip
 
   - key: build
     use: [reflex-export, system-deps]
     run: |
+      cd web
       sudo mkdir -p /srv
       sudo unzip -q frontend.zip -d /srv
       rm frontend.zip
@@ -97,12 +104,13 @@ tasks:
       endpoint: pr-${{ init.pull-request-number }}
       port: 3000
     run: |
+      cd web
       export PORT=3000 REFLEX_ENV=prod
       .venv/bin/reflex run --env prod --backend-only --backend-port 8000 &
       exec caddy run --config Caddyfile --adapter caddyfile
 
   - key: share-link
     use: [preview]
-    run: echo "$PREVIEW_URL"
+    run: cd web && echo "$PREVIEW_URL"
     env:
       PREVIEW_URL: ${{ tasks.preview.app.url }}

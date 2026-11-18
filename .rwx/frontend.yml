@@ -1,3 +1,4 @@
+# Reflex web app CI: the app lives in web/, so every command runs from there.
 on:
   github:
     push:
@@ -49,6 +50,7 @@ tasks:
   - key: uv-install
     use: [code]
     run: |
+      cd web
       set -euo pipefail
       script="$(mktemp)"
       trap 'rm -f "${script}"' EXIT
@@ -60,6 +62,7 @@ tasks:
   - key: deps
     use: [uv-install]
     run: |
+      cd web
       uv sync --frozen
       echo "$PWD/.venv/bin" >> $RWX_ENV/PATH
       echo "VIRTUAL_ENV=$PWD/.venv" >> $RWX_ENV/VIRTUAL_ENV
@@ -67,6 +70,7 @@ tasks:
   - key: bun-install
     use: [deps]
     run: |
+      cd web
       set -euo pipefail
       script="$(mktemp)"
       trap 'rm -f "${script}"' EXIT
@@ -78,6 +82,7 @@ tasks:
   - key: frontend-deps
     use: [bun-install]
     run: |
+      cd web
       uv run python scripts/check_frontend.py
     env:
       PYTHONUNBUFFERED: "1"

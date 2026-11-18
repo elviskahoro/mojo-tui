@@ -24,7 +24,7 @@ export RWX_ACCESS_TOKEN="$(printenv "RWX_ACCESS_TOKEN_$OWNER" || printenv "RWC_A
 ```bash
 pixi install --locked   # install the pinned Mojo toolchain from pixi.lock
 pixi run test           # Mojo test suite (scripts/test.sh -> mojo run tests/test_*.mojo)
-pixi run format         # mojo format -l 88 over tui/ and tests/
+pixi run format         # mojo format -l 88 over src/ and tests/
 ```
 
 Mojo is pinned exactly (`==` in `pixi.toml`); `pixi.lock` is committed and CI
@@ -39,6 +39,9 @@ installs with `--locked`.
   `tui.tea`, `tui.bubbles`, `tui.huh`, `tui.log`, `tui.pflag`, `tui.cobra`,
   `tui.fang`. New code goes in the matching module; do not add top-level
   modules.
+- Layout: Mojo source lives directly in `src/` (`src/term`, `src/style`, ...),
+  imported as the `tui` package via `build/tui -> ../src` (`mojo run -I build`; see `scripts/test.sh`). The
+  Reflex starter app lives under `web/`; leave it alone unless a task is about it.
 - Write new Mojo code; read upstream Go sources only for behaviour.
 - Every requirement ID (TERM-, STY-, RT-, CMP-, FORM-, LOG-, CLI-, TONE-,
   COB-, FLG-) appears in the name or docstring of a test that checks it, so

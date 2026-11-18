@@ -1,3 +1,4 @@
+# Reflex web app CI: the app lives in web/, so every command runs from there.
 # On-demand pyright with a synced venv. Manual only: no github trigger, so it
 # never runs on PRs or pushes and is not a required status.
 #   rwx run .rwx/pyright.yml --wait
@@ -28,6 +29,7 @@ tasks:
   # URL ever changes. No packaged uv/install leaf exists in the RWX catalog.
   - key: uv-install
     run: |
+      cd web
       set -euo pipefail
       script="$(mktemp)"
       trap 'rm -f "${script}"' EXIT
@@ -42,9 +44,10 @@ tasks:
   - key: deps
     use: [uv-install, code]
     filter:
-      - pyproject.toml
-      - uv.lock
+      - web/pyproject.toml
+      - web/uv.lock
     run: |
+      cd web
       set -euo pipefail
       uv sync --frozen --no-install-project --group dev
       # node comes from the nodejs-wheel dev dependency (rwx/base has no node).
@@ -55,6 +58,7 @@ tasks:
   - key: trunk-plugin
     use: code
     run: |
+      cd web
       set -euo pipefail
       git clone --depth 1 --branch v0.2026.04.14.00.00 \
         https://github.com/elviskahoro/oss-linter-trunk-config.git \
@@ -66,6 +70,7 @@ tasks:
     env:
       CHECK_PATHS: ${{ init.paths }}
     run: |
+      cd web
       set -euo pipefail
       # shellcheck disable=SC2086
       .venv/bin/pyright --pythonpath .venv/bin/python --project pyrightconfig.json ${CHECK_PATHS}
