@@ -88,3 +88,19 @@ with a short evidence note (golden path, upstream source) appended below.
   (`tests/test_w24_style.mojo`, `test_w24_sty_057_bool_props_beyond_32_bits`).
   Upstream fix: correct 01 §4.6 STY-057 to "50 keys, 64-bit bitset, boolean
   props with bit index >= 32 MUST round-trip".
+| Requirement IDs | Area | Contradiction | Decision |
+| --- | --- | --- | --- |
+| TERM-107 | ultraviolet | Not in issue #20 §2, found while implementing W1.8: the spec (and upstream's own doc comment) says `NewCell` "keeps only the first grapheme", but upstream `NewCell` stores the whole input string and measures it with the width method; the goldens pin that (input `"ab"` → cell `["ab", 2]`, `"日本"` → `["日本", 4]`). | spec error — follow golden. Evidence: `tests/goldens/ultraviolet/cell/new_cell.json` (TERM-107 rows) vs ultraviolet `cell.go` `NewCell` at a45b7c86; W1.8 implements the golden behaviour (`src/term/cell.mojo` `new_cell`). The spec prose and upstream doc comment should be fixed upstream. |
+
+Notes:
+
+- TERM-109 (IsZero must terminate): not a golden contradiction. The Go
+  hazard is `runtime.ifaceeq` recursion on colours with embedded
+  interfaces; `tui` colours are plain values, so `IsZero` is structurally
+  terminating (field-wise, no recursion). Exercised by the equality golden
+  (`tests/goldens/ultraviolet/cell/equality.json`).
+- The `0x9c is not ST` draw golden (`tests/goldens/ultraviolet/styled/draw.json`)
+  carries a raw 0x9c byte, which Mojo strings cannot hold; W1.8 runs it
+  through a byte-level Draw entry (`print_string_draw_bytes`) so the
+  pinned behaviour — 0x9c does not count as the two-byte ST — is still
+  compared byte for byte.
