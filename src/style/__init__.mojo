@@ -16,6 +16,7 @@ from tui.style.color import (
     is_dark_color,
     light_dark,
     lighten,
+    to_color,
     Black,
     Red,
     Green,

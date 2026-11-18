@@ -4,9 +4,12 @@ upstream is read for behaviour only.
 Task W2.1 (spec 07-tone.md): the 79-key CharmTone palette with names, hex
 values, RGBA() semantics, group listings, predicates, reverse lookup
 (name_from_hex), deprecated Charcoal/Ash aliases, and the palette-file
-renderers behind the charmtone CLI (css/scss/vim). The palette guide CLI
-command and the style-layer wiring (Key -> style.Color, monokai_spectrum)
-are W2.10 / elviskahoro/tui#74.
+renderers behind the charmtone CLI (css/scss/vim).
+
+Task W2.10 (spec 07-tone.md §4, TONE-063): the monokai_spectrum default
+palette (README D8) as style colours. The Key -> style.Color wiring lives
+in tui.style.color (overloads; see docs/decisions/w2-10-tone-style.md).
+The palette guide CLI command (TONE-062) is elviskahoro/tui#74.
 
 Typical use:
 
@@ -30,3 +33,4 @@ from tui.tone.key import (
 )
 from tui.tone.cli import render_css, render_scss, render_vim
 from tui.tone.constants import *  # Cumin .. Sakura, Charcoal, Ash (TONE-005)
+from tui.tone.monokai import MonokaiSpectrum, monokai_spectrum
