@@ -29,7 +29,6 @@ tasks:
   # URL ever changes. No packaged uv/install leaf exists in the RWX catalog.
   - key: uv-install
     run: |
-      cd web
       set -euo pipefail
       script="$(mktemp)"
       trap 'rm -f "${script}"' EXIT
