@@ -1,0 +1,35 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M7R4XW41CTB3MSJ2T4Z0P9SQ",
+  "session_id": "01a1efc9-12a3-712d-989c-4a639c832a98",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-18T20:17:48.351742Z",
+  "branch": "wip/tui-09d",
+  "checkpoints_count": 1,
+  "files_touched": [],
+  "agent": "Pi",
+  "model": "accounts/fireworks/routers/glm-5p3-fast",
+  "turn_id": "67140ceaabfd",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 1489402,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 145040261,
+    "output_tokens": 303637,
+    "api_call_count": 508
+  },
+  "redaction": {
+    "replacements": 8,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 0,
+      "entropy": 12,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
