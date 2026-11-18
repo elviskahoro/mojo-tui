@@ -52,7 +52,11 @@ def _base() -> dagger.Container:
         .with_file("/src/uv.lock", src.file("uv.lock"))
         .with_exec(["uv", "sync", "--frozen", "--no-install-project", "--group", "dev"])
     )
-    return ctr.with_directory("/src", src)
+    # tests/test_ci_guards.py resolves the repo root two levels above the test
+    # file (/ in the container) and globs .rwx/ there, so mount the repo's CI
+    # configs at /.rwx or the guard would match nothing.
+    rwx = dag.host().directory(str(ROOT.parent / ".rwx"))
+    return ctr.with_directory("/src", src).with_directory("/.rwx", rwx)
 
 
 async def _export_cache(ctr: dagger.Container) -> None:
