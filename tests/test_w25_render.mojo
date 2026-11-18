@@ -101,11 +101,17 @@ def _args2(a: String, b: String) -> List[String]:
 
 
 def _render(st: Style, args: List[String]) -> String:
+    # NB: the list elements are copied into locals first; passing a List
+    # element straight into the variadic render(*strs) crashes the Mojo
+    # 1.2 compiler (see docs/decisions/w2-5-render.md).
     if len(args) == 0:
         return st.render()
     if len(args) == 1:
-        return st.render(args[0])
-    return st.render(args[0], args[1])
+        var a0 = args[0]
+        return st.render(a0)
+    var b0 = args[0]
+    var b1 = args[1]
+    return st.render(b0, b1)
 
 
 def _case(name: String) raises -> Tuple[Style, List[String]]:
@@ -171,9 +177,7 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
         return (Style().underline_style(UNDERLINE_DASHED), _args1("ab c"))
     if name == "underline/curly_red_color":
         return (
-            Style().underline_style(UNDERLINE_CURLY).underline_color(
-                _c("#FF0000")
-            ),
+            Style().underline_style(UNDERLINE_CURLY).underline_color(_c("#FF0000")),
             _args1("ab c"),
         )
     if name == "underline/color_only":
@@ -187,14 +191,11 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
         return (Style().underline_spaces(True), _args1("ab c"))
     if name == "underline/fg_bg":
         return (
-            Style()
-            .underline(True)
-            .foreground(_c("#FF0000"))
-            .background(_c("234")),
+            Style().underline(True).foreground(_c("#FF0000")).background(_c("234")),
             _args1("ab c"),
         )
     if name == "underline/wide_and_emoji":
-        return (Style().underline(True), _args1("你好 👩‍💻 é"))
+        return (Style().underline(True), _args1("你好 👩‍💻 e\u0301"))
     if name == "underline/embedded_ansi":
         return (
             Style().underline(True),
@@ -249,11 +250,7 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
         )
     if name == "color/colorwhitespace_false":
         return (
-            Style()
-            .background(_c("9"))
-            .padding(0, 1)
-            .width(8)
-            .color_whitespace(False),
+            Style().background(_c("9")).padding(0, 1).width(8).color_whitespace(False),
             _args1("ab"),
         )
     if name == "color/reverse_fill":
@@ -322,10 +319,7 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
         )
     if name == "transform/upper_bold_width":
         return (
-            Style()
-            .transform(Transform(TRANSFORM_UPPER))
-            .bold(True)
-            .width(5),
+            Style().transform(Transform(TRANSFORM_UPPER)).bold(True).width(5),
             _args1("hello world"),
         )
     if name == "inline/newlines":
@@ -334,11 +328,7 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
         return (Style().inline(True).bold(True), _args1("hello\nworld"))
     if name == "inline/ignores_box":
         return (
-            Style()
-            .inline(True)
-            .padding(1)
-            .border(normal_border())
-            .margin(1),
+            Style().inline(True).padding(1).border(normal_border()).margin(1),
             _args1("a\nb"),
         )
     if name == "inline/width":
@@ -379,7 +369,10 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
             _args1("abc\ndef"),
         )
     if name == "size/width_wrap":
-        return (Style().width(10), _args1(_long_text()))
+        return (
+            Style().width(10),
+            _args1("The quick brown fox jumps over the lazy dog"),
+        )
     if name == "size/width_wrap_padding":
         return (
             Style().width(12).padding(0, 2),
@@ -408,11 +401,7 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
         )
     if name == "size/height_bottom_bg":
         return (
-            Style()
-            .height(4)
-            .width(3)
-            .align_vertical(BOTTOM)
-            .background(_c("9")),
+            Style().height(4).width(3).align_vertical(BOTTOM).background(_c("9")),
             _args1("a"),
         )
     if name == "size/height_border":
@@ -440,9 +429,7 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
         var f = Style().padding(0, 2).border(normal_border(), True, False)
         return (f.width(80 - f.get_horizontal_frame_size()), _args1(_long_text()))
     if name == "testwidth/padding_border_left":
-        var f = Style().padding(0, 2).border(
-            normal_border(), False, False, False, True
-        )
+        var f = Style().padding(0, 2).border(normal_border(), False, False, False, True)
         return (f.width(80 - f.get_horizontal_frame_size()), _args1(_long_text()))
     if name == "testheight/padding":
         var f = Style().padding(0, 2)
@@ -457,24 +444,22 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
         var f = Style().padding(0, 2).border(normal_border(), True, False)
         return (f.height(20 - f.get_vertical_frame_size()), _args1("hello"))
     if name == "testheight/padding_border_left":
-        var f = Style().padding(0, 2).border(
-            normal_border(), False, False, False, True
-        )
+        var f = Style().padding(0, 2).border(normal_border(), False, False, False, True)
         return (f.height(20 - f.get_vertical_frame_size()), _args1("hello"))
-    if name == "layout/padding/one":
+    if name == "padding/one":
         return (Style().padding(1), _args1("ab\ncd"))
-    if name == "layout/padding/two":
+    if name == "padding/two":
         return (Style().padding(1, 2), _args1("ab\ncd"))
-    if name == "layout/padding/three":
+    if name == "padding/three":
         return (Style().padding(1, 2, 3), _args1("ab\ncd"))
-    if name == "layout/padding/four":
+    if name == "padding/four":
         return (Style().padding(1, 2, 3, 4), _args1("ab\ncd"))
-    if name == "layout/padding/bg":
+    if name == "padding/bg":
         return (
             Style().padding(1, 2).background(_c("9")),
             _args1("ab"),
         )
-    if name == "layout/padding/bg_fg_bold":
+    if name == "padding/bg_fg_bold":
         return (
             Style()
             .padding(0, 1)
@@ -483,7 +468,7 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
             .bold(True),
             _args1("ab"),
         )
-    if name == "layout/padding/underline_bg":
+    if name == "padding/underline_bg":
         return (
             Style()
             .padding(0, 2)
@@ -492,55 +477,42 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
             .underline_color(_c("#FF0000")),
             _args1("a b"),
         )
-    if name == "layout/margin/one":
+    if name == "margin/one":
         return (Style().margin(1), _args1("ab\ncd"))
-    if name == "layout/align/left_width":
+    if name == "align/left_width":
         return (Style().width(9).align(LEFT), _args1("a\nbbb\ncc"))
-    if name == "layout/align/center_width":
+    if name == "align/center_width":
         return (Style().width(9).align(CENTER), _args1("a\nbbb\ncc"))
-    if name == "layout/align/right_width":
+    if name == "align/right_width":
         return (Style().width(9).align(RIGHT), _args1("a\nbbb\ncc"))
-    if name == "layout/align/center_multiline_nowidth":
+    if name == "align/center_multiline_nowidth":
         return (Style().align(CENTER), _args1("a\nbbbb\ncc"))
-    if name == "layout/align/center_bg":
+    if name == "align/center_bg":
         return (
             Style().width(7).align(CENTER).background(_c("1")),
             _args1("ab"),
         )
-    if name == "layout/align/both_center":
+    if name == "align/both_center":
         return (
-            Style()
-            .width(7)
-            .height(5)
-            .align(CENTER, CENTER)
-            .background(_c("6")),
+            Style().width(7).height(5).align(CENTER, CENTER).background(_c("6")),
             _args1("x\nyyy"),
         )
-    if name == "border/box/padding_margin":
+    if name == "box/padding_margin":
         return (
-            Style()
-            .border(rounded_border())
-            .padding(1, 2)
-            .margin(1, 2),
+            Style().border(rounded_border()).padding(1, 2).margin(1, 2),
             _args1("box"),
         )
-    if name == "border/box/width_center":
+    if name == "box/width_center":
         return (
-            Style()
-            .border(normal_border())
-            .width(12)
-            .align(CENTER),
+            Style().border(normal_border()).width(12).align(CENTER),
             _args1("hi\nthere"),
         )
-    if name == "border/box/height_bottom":
+    if name == "box/height_bottom":
         return (
-            Style()
-            .border(normal_border())
-            .height(5)
-            .align_vertical(BOTTOM),
+            Style().border(normal_border()).height(5).align_vertical(BOTTOM),
             _args1("hi"),
         )
-    if name == "border/box/all_colors":
+    if name == "box/all_colors":
         return (
             Style()
             .border(rounded_border())
@@ -654,19 +626,19 @@ def test_w25_sty_108_129_sgr_per_line_and_hyperlink() raises:
 
 
 def test_w25_sty_109_112_117_128_padding_margins_whitespace() raises:
-    # STY-109: padding with the whitespace style; STY-112: margins; 
+    # STY-109: padding with the whitespace style; STY-112: margins;
     # STY-117: margins sit outside Width; STY-128: the whitespace style is
     # bg + underline colour when colorWhitespace, fg + reverse when
     # reverse, and never bold.
     _run_family(
         "sty_109_112_117_128",
         _l(
-            "layout/padding/",
-            "layout/margin/one",
+            "padding/",
+            "margin/one",
             "color/bg_padding_width",
             "color/colorwhitespace_false",
             "color/reverse_fill",
-            "border/box/padding_margin",
+            "box/padding_margin",
             "value/margin_right",
             "value/margin_left_empty",
         ),
@@ -682,9 +654,9 @@ def test_w25_sty_110_111_alignment() raises:
             "size/height_top",
             "size/height_center",
             "size/height_bottom_bg",
-            "layout/align/",
-            "border/box/width_center",
-            "border/box/height_bottom",
+            "align/",
+            "box/width_center",
+            "box/height_bottom",
         ),
     )
 
@@ -758,10 +730,10 @@ def test_w25_sty_128_whitespace_style_composition() raises:
     _run_family(
         "sty_128",
         _l(
-            "layout/padding/bg_fg_bold",
-            "layout/padding/underline_bg",
-            "layout/align/center_bg",
-            "border/box/all_colors",
+            "padding/bg_fg_bold",
+            "padding/underline_bg",
+            "align/center_bg",
+            "box/all_colors",
         ),
     )
 

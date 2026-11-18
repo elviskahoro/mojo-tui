@@ -41,27 +41,31 @@ LONG_TEXT = (
 
 
 def esc(data: bytes) -> str:
-    """Escape raw golden bytes into a Mojo string literal body."""
-    out = []
+    """Escape raw golden bytes into a Mojo string literal body.
+
+    ASCII escapes use Mojo escape sequences; UTF-8 payload bytes pass
+    through unchanged (the emitted source is UTF-8, so multi-byte
+    sequences must not be re-encoded).
+    """
+    out = bytearray()
     for byte in data:
-        ch = chr(byte)
-        if ch == "\\":
-            out.append("\\\\")
-        elif ch == '"':
-            out.append('\\"')
-        elif ch == "\x1b":
-            out.append("\\x1b")
-        elif ch == "\n":
-            out.append("\\n")
-        elif ch == "\r":
-            out.append("\\r")
-        elif ch == "\t":
-            out.append("\\t")
+        if byte == 0x5C:  # backslash
+            out += b"\\\\"
+        elif byte == 0x22:  # double quote
+            out += b'\\"'
+        elif byte == 0x1B:
+            out += b"\\x1b"
+        elif byte == 0x0A:
+            out += b"\\n"
+        elif byte == 0x0D:
+            out += b"\\r"
+        elif byte == 0x09:
+            out += b"\\t"
         elif byte < 0x20 or byte == 0x7F:
-            out.append(f"\\x{byte:02x}")
+            out += f"\\x{byte:02x}".encode()
         else:
-            out.append(ch)
-    return "".join(out)
+            out.append(byte)
+    return out.decode("utf-8")
 
 
 # In-scope golden scenarios (upstream goldens/gen/cmd/lipgloss style.go /

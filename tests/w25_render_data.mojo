@@ -24,568 +24,912 @@ def render_cases() raises -> List[RenderCase]:
     """One case per in-scope lipgloss render golden."""
     var cases = List[RenderCase]()
     cases.append(
-        RenderCase("attr/bold", "STY-120,STY-122,STY-123",
+        RenderCase(
+            "attr/bold",
+            "STY-120,STY-122,STY-123",
             "\x1b[1mhello world\x1b[m",
         )
     )
     cases.append(
-        RenderCase("attr/italic", "STY-120,STY-122",
+        RenderCase(
+            "attr/italic",
+            "STY-120,STY-122",
             "\x1b[3mhello world\x1b[m",
         )
     )
     cases.append(
-        RenderCase("attr/faint", "STY-120,STY-122",
+        RenderCase(
+            "attr/faint",
+            "STY-120,STY-122",
             "\x1b[2mhello world\x1b[m",
         )
     )
     cases.append(
-        RenderCase("attr/blink", "STY-120,STY-122",
+        RenderCase(
+            "attr/blink",
+            "STY-120,STY-122",
             "\x1b[5mhello world\x1b[m",
         )
     )
     cases.append(
-        RenderCase("attr/reverse", "STY-120,STY-122",
+        RenderCase(
+            "attr/reverse",
+            "STY-120,STY-122",
             "\x1b[7mhello world\x1b[m",
         )
     )
     cases.append(
-        RenderCase("attr/underline", "STY-120,STY-124,STY-125",
-            "\x1b[4;4mh\x1b[m\x1b[4;4me\x1b[m\x1b[4;4ml\x1b[m\x1b[4;4ml\x1b[m\x1b[4;4mo\x1b[m\x1b[4m \x1b[m\x1b[4;4mw\x1b[m\x1b[4;4mo\x1b[m\x1b[4;4mr\x1b[m\x1b[4;4ml\x1b[m\x1b[4;4md\x1b[m",
+        RenderCase(
+            "attr/underline",
+            "STY-120,STY-124,STY-125",
+            (
+                "\x1b[4;4mh\x1b[m\x1b[4;4me\x1b[m\x1b[4;4ml\x1b[m\x1b[4;4ml\x1b[m\x1b[4;4mo\x1b[m\x1b[4m"
+                " \x1b[m\x1b[4;4mw\x1b[m\x1b[4;4mo\x1b[m\x1b[4;4mr\x1b[m\x1b[4;4ml\x1b[m\x1b[4;4md\x1b[m"
+            ),
         )
     )
     cases.append(
-        RenderCase("attr/strikethrough", "STY-120,STY-124,STY-125",
-            "\x1b[9mh\x1b[m\x1b[9me\x1b[m\x1b[9ml\x1b[m\x1b[9ml\x1b[m\x1b[9mo\x1b[m\x1b[9m \x1b[m\x1b[9mw\x1b[m\x1b[9mo\x1b[m\x1b[9mr\x1b[m\x1b[9ml\x1b[m\x1b[9md\x1b[m",
+        RenderCase(
+            "attr/strikethrough",
+            "STY-120,STY-124,STY-125",
+            (
+                "\x1b[9mh\x1b[m\x1b[9me\x1b[m\x1b[9ml\x1b[m\x1b[9ml\x1b[m\x1b[9mo\x1b[m\x1b[9m"
+                " \x1b[m\x1b[9mw\x1b[m\x1b[9mo\x1b[m\x1b[9mr\x1b[m\x1b[9ml\x1b[m\x1b[9md\x1b[m"
+            ),
         )
     )
     cases.append(
-        RenderCase("attr/bold_false", "STY-058,STY-122",
+        RenderCase(
+            "attr/bold_false",
+            "STY-058,STY-122",
             "hello world",
         )
     )
     cases.append(
-        RenderCase("attr/all_no_underline", "STY-120",
+        RenderCase(
+            "attr/all_no_underline",
+            "STY-120",
             "\x1b[1;3;7;5;2;38;2;255;0;0;48;2;0;0;255mhi\x1b[m",
         )
     )
     cases.append(
-        RenderCase("attr/all", "STY-120,STY-124,STY-126",
-            "\x1b[1;3;4;7;5;2;38;2;255;0;0;48;2;0;0;255;58;2;255;0;0;4:3;9ma\x1b[m\x1b[38;2;255;0;0;48;2;0;0;255;58;2;255;0;0;4;9m \x1b[m\x1b[1;3;4;7;5;2;38;2;255;0;0;48;2;0;0;255;58;2;255;0;0;4:3;9mb\x1b[m",
+        RenderCase(
+            "attr/all",
+            "STY-120,STY-124,STY-126",
+            (
+                "\x1b[1;3;4;7;5;2;38;2;255;0;0;48;2;0;0;255;58;2;255;0;0;4:3;9ma\x1b[m\x1b[38;2;255;0;0;48;2;0;0;255;58;2;255;0;0;4;9m"
+                " \x1b[m\x1b[1;3;4;7;5;2;38;2;255;0;0;48;2;0;0;255;58;2;255;0;0;4:3;9mb\x1b[m"
+            ),
         )
     )
     cases.append(
-        RenderCase("attr/multiline_bold", "STY-108,STY-123",
+        RenderCase(
+            "attr/multiline_bold",
+            "STY-108,STY-123",
             "\x1b[1mone\x1b[m  \n\x1b[1mtwo\x1b[m  \n\x1b[1mthree\x1b[m",
         )
     )
     cases.append(
-        RenderCase("attr/empty_input_bold", "STY-122",
+        RenderCase(
+            "attr/empty_input_bold",
+            "STY-122",
             "\x1b[1m\x1b[m",
         )
     )
     cases.append(
-        RenderCase("attr/no_props_tab", "STY-102",
+        RenderCase(
+            "attr/no_props_tab",
+            "STY-102",
             "a    b\r\nc",
         )
     )
     cases.append(
-        RenderCase("underline/single", "STY-066,STY-120,STY-124",
+        RenderCase(
+            "underline/single",
+            "STY-066,STY-120,STY-124",
             "\x1b[4;4ma\x1b[m\x1b[4;4mb\x1b[m\x1b[4m \x1b[m\x1b[4;4mc\x1b[m",
         )
     )
     cases.append(
-        RenderCase("underline/double", "STY-120,STY-124",
+        RenderCase(
+            "underline/double",
+            "STY-120,STY-124",
             "\x1b[4;4:2ma\x1b[m\x1b[4;4:2mb\x1b[m\x1b[4m \x1b[m\x1b[4;4:2mc\x1b[m",
         )
     )
     cases.append(
-        RenderCase("underline/curly", "STY-120,STY-124",
+        RenderCase(
+            "underline/curly",
+            "STY-120,STY-124",
             "\x1b[4;4:3ma\x1b[m\x1b[4;4:3mb\x1b[m\x1b[4m \x1b[m\x1b[4;4:3mc\x1b[m",
         )
     )
     cases.append(
-        RenderCase("underline/dotted", "STY-120,STY-124",
+        RenderCase(
+            "underline/dotted",
+            "STY-120,STY-124",
             "\x1b[4;4:4ma\x1b[m\x1b[4;4:4mb\x1b[m\x1b[4m \x1b[m\x1b[4;4:4mc\x1b[m",
         )
     )
     cases.append(
-        RenderCase("underline/dashed", "STY-120,STY-124",
+        RenderCase(
+            "underline/dashed",
+            "STY-120,STY-124",
             "\x1b[4;4:5ma\x1b[m\x1b[4;4:5mb\x1b[m\x1b[4m \x1b[m\x1b[4;4:5mc\x1b[m",
         )
     )
     cases.append(
-        RenderCase("underline/curly_red_color", "STY-120,STY-126",
-            "\x1b[4;58;2;255;0;0;4:3ma\x1b[m\x1b[4;58;2;255;0;0;4:3mb\x1b[m\x1b[58;2;255;0;0;4m \x1b[m\x1b[4;58;2;255;0;0;4:3mc\x1b[m",
+        RenderCase(
+            "underline/curly_red_color",
+            "STY-120,STY-126",
+            (
+                "\x1b[4;58;2;255;0;0;4:3ma\x1b[m\x1b[4;58;2;255;0;0;4:3mb\x1b[m\x1b[58;2;255;0;0;4m"
+                " \x1b[m\x1b[4;58;2;255;0;0;4:3mc\x1b[m"
+            ),
         )
     )
     cases.append(
-        RenderCase("underline/color_only", "STY-120",
+        RenderCase(
+            "underline/color_only",
+            "STY-120",
             "\x1b[58;2;255;0;0mab c\x1b[m",
         )
     )
     cases.append(
-        RenderCase("underline/spaces_false", "STY-125",
+        RenderCase(
+            "underline/spaces_false",
+            "STY-125",
             "\x1b[4;4ma\x1b[m\x1b[4;4mb\x1b[m \x1b[4;4mc\x1b[m",
         )
     )
     cases.append(
-        RenderCase("underline/spaces_true_only", "STY-125",
+        RenderCase(
+            "underline/spaces_true_only",
+            "STY-125",
             "ab\x1b[4m \x1b[mc",
         )
     )
     cases.append(
-        RenderCase("underline/fg_bg", "STY-126",
-            "\x1b[4;38;2;255;0;0;48;5;234;4ma\x1b[m\x1b[4;38;2;255;0;0;48;5;234;4mb\x1b[m\x1b[38;2;255;0;0;48;5;234;4m \x1b[m\x1b[4;38;2;255;0;0;48;5;234;4mc\x1b[m",
+        RenderCase(
+            "underline/fg_bg",
+            "STY-126",
+            (
+                "\x1b[4;38;2;255;0;0;48;5;234;4ma\x1b[m\x1b[4;38;2;255;0;0;48;5;234;4mb\x1b[m\x1b[38;2;255;0;0;48;5;234;4m"
+                " \x1b[m\x1b[4;38;2;255;0;0;48;5;234;4mc\x1b[m"
+            ),
         )
     )
     cases.append(
-        RenderCase("underline/wide_and_emoji", "STY-124",
-            "\x1b[4;4mä½ \x1b[m\x1b[4;4må¥½\x1b[m\x1b[4m \x1b[m\x1b[4;4mð©âð»\x1b[m\x1b[4m \x1b[m\x1b[4;4me\x1b[mÌ",
+        RenderCase(
+            "underline/wide_and_emoji",
+            "STY-124",
+            (
+                "\x1b[4;4m你\x1b[m\x1b[4;4m好\x1b[m\x1b[4m"
+                " \x1b[m\x1b[4;4m👩‍💻\x1b[m\x1b[4m \x1b[m\x1b[4;4me\x1b[ḿ"
+            ),
         )
     )
     cases.append(
-        RenderCase("underline/embedded_ansi", "STY-124,STY-127",
-            "\x1b[1m\x1b[4;4mh\x1b[m\x1b[4;4mi\x1b[m\x1b[m\x1b[4m \x1b[m\x1b[4;4mt\x1b[m\x1b[4;4mh\x1b[m\x1b[4;4me\x1b[m\x1b[4;4mr\x1b[m\x1b[4;4me\x1b[m",
+        RenderCase(
+            "underline/embedded_ansi",
+            "STY-124,STY-127",
+            (
+                "\x1b[1m\x1b[4;4mh\x1b[m\x1b[4;4mi\x1b[m\x1b[m\x1b[4m"
+                " \x1b[m\x1b[4;4mt\x1b[m\x1b[4;4mh\x1b[m\x1b[4;4me\x1b[m\x1b[4;4mr\x1b[m\x1b[4;4me\x1b[m"
+            ),
         )
     )
     cases.append(
-        RenderCase("strikethrough/plain", "STY-124,STY-125",
+        RenderCase(
+            "strikethrough/plain",
+            "STY-124,STY-125",
             "\x1b[9ma\x1b[m\x1b[9mb\x1b[m\x1b[9m \x1b[m\x1b[9mc\x1b[m",
         )
     )
     cases.append(
-        RenderCase("strikethrough/spaces_false", "STY-125",
+        RenderCase(
+            "strikethrough/spaces_false",
+            "STY-125",
             "\x1b[9ma\x1b[m\x1b[9mb\x1b[m \x1b[9mc\x1b[m",
         )
     )
     cases.append(
-        RenderCase("strikethrough/spaces_true_only", "STY-125",
+        RenderCase(
+            "strikethrough/spaces_true_only",
+            "STY-125",
             "ab\x1b[9m \x1b[mc",
         )
     )
     cases.append(
-        RenderCase("strikethrough/with_underline", "STY-124,STY-126",
+        RenderCase(
+            "strikethrough/with_underline",
+            "STY-124,STY-126",
             "\x1b[4;4;9ma\x1b[m\x1b[4;4;9mb\x1b[m\x1b[4;9m \x1b[m\x1b[4;4;9mc\x1b[m",
         )
     )
     cases.append(
-        RenderCase("color/fg_rgb", "STY-121",
+        RenderCase(
+            "color/fg_rgb",
+            "STY-121",
             "\x1b[38;2;255;0;0mx\x1b[m",
         )
     )
     cases.append(
-        RenderCase("color/bg_rgb", "STY-121",
+        RenderCase(
+            "color/bg_rgb",
+            "STY-121",
             "\x1b[48;2;0;0;255mx\x1b[m",
         )
     )
     cases.append(
-        RenderCase("color/fg_indexed", "STY-121",
+        RenderCase(
+            "color/fg_indexed",
+            "STY-121",
             "\x1b[38;5;234mx\x1b[m",
         )
     )
     cases.append(
-        RenderCase("color/bg_indexed", "STY-121",
+        RenderCase(
+            "color/bg_indexed",
+            "STY-121",
             "\x1b[48;5;234mx\x1b[m",
         )
     )
     cases.append(
-        RenderCase("color/fg_basic_1", "STY-121",
+        RenderCase(
+            "color/fg_basic_1",
+            "STY-121",
             "\x1b[31mx\x1b[m",
         )
     )
     cases.append(
-        RenderCase("color/bg_basic_1", "STY-121",
+        RenderCase(
+            "color/bg_basic_1",
+            "STY-121",
             "\x1b[41mx\x1b[m",
         )
     )
     cases.append(
-        RenderCase("color/fg_basic_9", "STY-121",
+        RenderCase(
+            "color/fg_basic_9",
+            "STY-121",
             "\x1b[91mx\x1b[m",
         )
     )
     cases.append(
-        RenderCase("color/bg_basic_9", "STY-121",
+        RenderCase(
+            "color/bg_basic_9",
+            "STY-121",
             "\x1b[101mx\x1b[m",
         )
     )
     cases.append(
-        RenderCase("color/fg_rgbcolor", "STY-121",
+        RenderCase(
+            "color/fg_rgbcolor",
+            "STY-121",
             "\x1b[38;2;1;2;3mx\x1b[m",
         )
     )
     cases.append(
-        RenderCase("color/fg_nocolor", "STY-007,STY-122",
+        RenderCase(
+            "color/fg_nocolor",
+            "STY-007,STY-122",
             "x",
         )
     )
     cases.append(
-        RenderCase("color/fg_alpha_half", "STY-018,STY-121",
+        RenderCase(
+            "color/fg_alpha_half",
+            "STY-018,STY-121",
             "\x1b[38;2;255;0;0mx\x1b[m",
         )
     )
     cases.append(
-        RenderCase("color/bg_padding_width", "STY-109,STY-111,STY-128",
+        RenderCase(
+            "color/bg_padding_width",
+            "STY-109,STY-111,STY-128",
             "\x1b[101m \x1b[m\x1b[101mab\x1b[m\x1b[101m \x1b[m\x1b[101m    \x1b[m",
         )
     )
     cases.append(
-        RenderCase("color/colorwhitespace_false", "STY-128,STY-154",
+        RenderCase(
+            "color/colorwhitespace_false",
+            "STY-128,STY-154",
             " \x1b[101mab\x1b[m     ",
         )
     )
     cases.append(
-        RenderCase("color/reverse_fill", "STY-128,STY-154",
-            "\x1b[7;38;2;255;0;0m \x1b[m\x1b[7;38;2;255;0;0mab\x1b[m\x1b[7;38;2;255;0;0m \x1b[m\x1b[7;38;2;255;0;0m    \x1b[m",
+        RenderCase(
+            "color/reverse_fill",
+            "STY-128,STY-154",
+            (
+                "\x1b[7;38;2;255;0;0m"
+                " \x1b[m\x1b[7;38;2;255;0;0mab\x1b[m\x1b[7;38;2;255;0;0m"
+                " \x1b[m\x1b[7;38;2;255;0;0m    \x1b[m"
+            ),
         )
     )
     cases.append(
-        RenderCase("hyperlink/plain", "STY-108,STY-129",
+        RenderCase(
+            "hyperlink/plain",
+            "STY-108,STY-129",
             "\x1b]8;;https://example.com\x07link\x1b]8;;\x07",
         )
     )
     cases.append(
-        RenderCase("hyperlink/params", "STY-067,STY-129",
+        RenderCase(
+            "hyperlink/params",
+            "STY-067,STY-129",
             "\x1b]8;id=123;https://example.com\x07link\x1b]8;;\x07",
         )
     )
     cases.append(
-        RenderCase("hyperlink/bold", "STY-129",
+        RenderCase(
+            "hyperlink/bold",
+            "STY-129",
             "\x1b]8;;https://example.com\x07\x1b[1;38;2;255;0;0mlink\x1b[m\x1b]8;;\x07",
         )
     )
     cases.append(
-        RenderCase("hyperlink/multiline_border", "STY-108,STY-129",
-            "âââââ\nâ \x1b]8;;https://example.com\x07a â\nâ b\x1b]8;;\x07 â\nâââââ",
+        RenderCase(
+            "hyperlink/multiline_border",
+            "STY-108,STY-129",
+            "┌───┐\n│ \x1b]8;;https://example.com\x07a │\n│ b\x1b]8;;\x07 │\n└───┘",
         )
     )
     cases.append(
-        RenderCase("value/setstring_render", "STY-068,STY-100",
+        RenderCase(
+            "value/setstring_render",
+            "STY-068,STY-100",
             "bar foo",
         )
     )
     cases.append(
-        RenderCase("value/setstring_multi", "STY-068,STY-100",
+        RenderCase(
+            "value/setstring_multi",
+            "STY-068,STY-100",
             "\x1b[1ma b c d\x1b[m",
         )
     )
     cases.append(
-        RenderCase("value/no_args", "STY-100",
+        RenderCase(
+            "value/no_args",
+            "STY-100",
             "\x1b[1m\x1b[m",
         )
     )
     cases.append(
-        RenderCase("value/margin_right", "STY-117",
+        RenderCase(
+            "value/margin_right",
+            "STY-117",
             "foo ",
         )
     )
     cases.append(
-        RenderCase("value/margin_left_empty", "STY-117",
+        RenderCase(
+            "value/margin_left_empty",
+            "STY-117",
             " ",
         )
     )
     cases.append(
-        RenderCase("tabs/default", "STY-103",
+        RenderCase(
+            "tabs/default",
+            "STY-103",
             "\x1b[1m[    ]\x1b[m",
         )
     )
     cases.append(
-        RenderCase("tabs/width2", "STY-103",
+        RenderCase(
+            "tabs/width2",
+            "STY-103",
             "[  ]",
         )
     )
     cases.append(
-        RenderCase("tabs/width0", "STY-103",
+        RenderCase(
+            "tabs/width0",
+            "STY-103",
             "[]",
         )
     )
     cases.append(
-        RenderCase("tabs/width_minus1", "STY-060,STY-103",
+        RenderCase(
+            "tabs/width_minus1",
+            "STY-060,STY-103",
             "[\t]",
         )
     )
     cases.append(
-        RenderCase("tabs/multiline", "STY-103",
-            "ââââââââââââ\nâ    a     â\nâb        câ\nââââââââââââ",
+        RenderCase(
+            "tabs/multiline",
+            "STY-103",
+            "┌──────────┐\n│    a     │\n│b        c│\n└──────────┘",
         )
     )
     cases.append(
-        RenderCase("transform/upper", "STY-101",
+        RenderCase(
+            "transform/upper",
+            "STY-101",
             "HELLO",
         )
     )
     cases.append(
-        RenderCase("transform/upper_bold_width", "STY-101",
+        RenderCase(
+            "transform/upper_bold_width",
+            "STY-101",
             "\x1b[1mHELLO\x1b[m\n\x1b[1mWORLD\x1b[m",
         )
     )
     cases.append(
-        RenderCase("inline/newlines", "STY-105",
+        RenderCase(
+            "inline/newlines",
+            "STY-105",
             "a  b",
         )
     )
     cases.append(
-        RenderCase("inline/bold_newlines", "STY-105",
+        RenderCase(
+            "inline/bold_newlines",
+            "STY-105",
             "\x1b[1mhello world\x1b[m",
         )
     )
     cases.append(
-        RenderCase("inline/ignores_box", "STY-112",
+        RenderCase(
+            "inline/ignores_box",
+            "STY-112",
             "a b",
         )
     )
     cases.append(
-        RenderCase("inline/width", "STY-106,STY-111",
+        RenderCase(
+            "inline/width",
+            "STY-106,STY-111",
             "       a b",
         )
     )
     cases.append(
-        RenderCase("crlf/crlf_bold", "STY-104",
+        RenderCase(
+            "crlf/crlf_bold",
+            "STY-104",
             "\x1b[1ma\x1b[m\n\x1b[1mb\x1b[m\n\x1b[1m\x1b[m ",
         )
     )
     cases.append(
-        RenderCase("crlf/lf_bold", "STY-104",
+        RenderCase(
+            "crlf/lf_bold",
+            "STY-104",
             "\x1b[1ma\x1b[m\n\x1b[1mb\x1b[m\n\x1b[1m\x1b[m ",
         )
     )
     cases.append(
-        RenderCase("crlf/lone_cr", "STY-104",
+        RenderCase(
+            "crlf/lone_cr",
+            "STY-104",
             "\x1b[1ma\rb\x1b[m",
         )
     )
     cases.append(
-        RenderCase("crlf/crlf_border", "STY-104,STY-177",
-            "â­âââ®\nâabâ\nâcdâ\nâ°âââ¯",
+        RenderCase(
+            "crlf/crlf_border",
+            "STY-104,STY-177",
+            "╭──╮\n│ab│\n│cd│\n╰──╯",
         )
     )
     cases.append(
-        RenderCase("max/width", "STY-113",
+        RenderCase(
+            "max/width",
+            "STY-113",
             "hello\nhi   ",
         )
     )
     cases.append(
-        RenderCase("max/width_styled", "STY-113,STY-180",
+        RenderCase(
+            "max/width_styled",
+            "STY-113,STY-180",
             "\x1b[1mhel\x1b[m",
         )
     )
     cases.append(
-        RenderCase("max/width_border", "STY-113",
-            "ââââ\nâhel\nââââ",
+        RenderCase(
+            "max/width_border",
+            "STY-113",
+            "┌───\n│hel\n└───",
         )
     )
     cases.append(
-        RenderCase("max/height", "STY-114",
+        RenderCase(
+            "max/height",
+            "STY-114",
             "a\nb",
         )
     )
     cases.append(
-        RenderCase("max/height_border", "STY-114",
-            "âââ\nâaâ",
+        RenderCase(
+            "max/height_border",
+            "STY-114",
+            "┌─┐\n│a│",
         )
     )
     cases.append(
-        RenderCase("max/zero", "STY-113,STY-114",
+        RenderCase(
+            "max/zero",
+            "STY-113,STY-114",
             "\x1b[1mabc\x1b[m\n\x1b[1mdef\x1b[m",
         )
     )
     cases.append(
-        RenderCase("size/width_wrap", "STY-106,STY-107",
+        RenderCase(
+            "size/width_wrap",
+            "STY-106,STY-107",
             "The quick \nbrown fox \njumps over\nthe lazy  \ndog       ",
         )
     )
     cases.append(
-        RenderCase("size/width_wrap_padding", "STY-107,STY-151",
+        RenderCase(
+            "size/width_wrap_padding",
+            "STY-107,STY-151",
             "  The       \n  quick     \n  brown     \n  fox       \n  jumps     ",
         )
     )
     cases.append(
-        RenderCase("size/width_wrap_border", "STY-106",
-            "ââââââââââââ\nâThe quick â\nâbrown fox â\nâjumps     â\nââââââââââââ",
+        RenderCase(
+            "size/width_wrap_border",
+            "STY-106",
+            "┌──────────┐\n│The quick │\n│brown fox │\n│jumps     │\n└──────────┘",
         )
     )
     cases.append(
-        RenderCase("size/width_long_word", "STY-107",
+        RenderCase(
+            "size/width_long_word",
+            "STY-107",
             "abcde\nfghij\nkl   ",
         )
     )
     cases.append(
-        RenderCase("size/width_wide_wrap", "STY-107,STY-176",
-            "ãã \nã«ã¡ \nã¯ä¸ \nç   ",
+        RenderCase(
+            "size/width_wide_wrap",
+            "STY-107,STY-176",
+            "こん \nにち \nは世 \n界   ",
         )
     )
     cases.append(
-        RenderCase("size/width_smaller_than_frame", "STY-106,STY-107",
-            "âââââââââââ\nâ  hello  â\nâââââââââââ",
+        RenderCase(
+            "size/width_smaller_than_frame",
+            "STY-106,STY-107",
+            "┌─────────┐\n│  hello  │\n└─────────┘",
         )
     )
     cases.append(
-        RenderCase("size/height_top", "STY-110,STY-161",
+        RenderCase(
+            "size/height_top",
+            "STY-110,STY-161",
             "a\nb\n \n ",
         )
     )
     cases.append(
-        RenderCase("size/height_center", "STY-110,STY-161",
+        RenderCase(
+            "size/height_center",
+            "STY-110,STY-161",
             " \na\nb\n \n ",
         )
     )
     cases.append(
-        RenderCase("size/height_bottom_bg", "STY-110,STY-161",
-            "\x1b[101m   \x1b[m\n\x1b[101m   \x1b[m\n\x1b[101m   \x1b[m\n\x1b[101ma\x1b[m\x1b[101m  \x1b[m",
+        RenderCase(
+            "size/height_bottom_bg",
+            "STY-110,STY-161",
+            (
+                "\x1b[101m   \x1b[m\n\x1b[101m   \x1b[m\n\x1b[101m  "
+                " \x1b[m\n\x1b[101ma\x1b[m\x1b[101m  \x1b[m"
+            ),
         )
     )
     cases.append(
-        RenderCase("size/height_border", "STY-106",
-            "âââ\nâaâ\nâ â\nâââ",
+        RenderCase(
+            "size/height_border",
+            "STY-106",
+            "┌─┐\n│a│\n│ │\n└─┘",
         )
     )
     cases.append(
-        RenderCase("size/zero", "STY-106",
+        RenderCase(
+            "size/zero",
+            "STY-106",
             "\x1b[1mabc\x1b[m",
         )
     )
     cases.append(
-        RenderCase("embedded/width_wrap_styled", "STY-107,STY-178",
+        RenderCase(
+            "embedded/width_wrap_styled",
+            "STY-107,STY-178",
             "\x1b[1mbold\x1b[m  \n\x1b[1mwords\x1b[m \n\x1b[1mhere\x1b[m  \nand   ",
         )
     )
     cases.append(
-        RenderCase("testwidth/padding", "STY-106,STY-115",
-            "  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod   \n  tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim      \n  veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea   \n  commodo consequat.                                                        ",
+        RenderCase(
+            "testwidth/padding",
+            "STY-106,STY-115",
+            (
+                "  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do"
+                " eiusmod   \n  tempor incididunt ut labore et dolore magna aliqua. Ut"
+                " enim ad minim      \n  veniam, quis nostrud exercitation ullamco"
+                " laboris nisi ut aliquip ex ea   \n  commodo consequat.               "
+                "                                         "
+            ),
         )
     )
     cases.append(
-        RenderCase("testwidth/border", "STY-106,STY-115",
-            "ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ\nâLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod     â\nâtempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,â\nâquis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo     â\nâconsequat.                                                                  â\nââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ",
+        RenderCase(
+            "testwidth/border",
+            "STY-106,STY-115",
+            (
+                "┌────────────────────────────────────────────────────────────────────────────┐\n│Lorem"
+                " ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod    "
+                " │\n│tempor incididunt ut labore et dolore magna aliqua. Ut enim ad"
+                " minim veniam,│\n│quis nostrud exercitation ullamco laboris nisi ut"
+                " aliquip ex ea commodo     │\n│consequat.                             "
+                "                                    "
+                " │\n└────────────────────────────────────────────────────────────────────────────┘"
+            ),
         )
     )
     cases.append(
-        RenderCase("testwidth/padding_border", "STY-106,STY-115",
-            "ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ\nâ  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do       â\nâ  eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim   â\nâ  ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut    â\nâ  aliquip ex ea commodo consequat.                                      â\nââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ",
+        RenderCase(
+            "testwidth/padding_border",
+            "STY-106,STY-115",
+            (
+                "┌────────────────────────────────────────────────────────────────────────┐\n│"
+                "  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do     "
+                "  │\n│  eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut"
+                " enim   │\n│  ad minim veniam, quis nostrud exercitation ullamco"
+                " laboris nisi ut    │\n│  aliquip ex ea commodo consequat.            "
+                "                         "
+                " │\n└────────────────────────────────────────────────────────────────────────┘"
+            ),
         )
     )
     cases.append(
-        RenderCase("testwidth/padding_border_tb", "STY-106,STY-115",
-            "ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ\n  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod   \n  tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim      \n  veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea   \n  commodo consequat.                                                        \nââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ",
+        RenderCase(
+            "testwidth/padding_border_tb",
+            "STY-106,STY-115",
+            (
+                "────────────────────────────────────────────────────────────────────────────\n"
+                "  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do"
+                " eiusmod   \n  tempor incididunt ut labore et dolore magna aliqua. Ut"
+                " enim ad minim      \n  veniam, quis nostrud exercitation ullamco"
+                " laboris nisi ut aliquip ex ea   \n  commodo consequat.               "
+                "                                        "
+                " \n────────────────────────────────────────────────────────────────────────────"
+            ),
         )
     )
     cases.append(
-        RenderCase("testwidth/padding_border_left", "STY-106,STY-115",
-            "â  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do         \nâ  eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad  \nâ  minim veniam, quis nostrud exercitation ullamco laboris nisi ut         \nâ  aliquip ex ea commodo consequat.                                        ",
+        RenderCase(
+            "testwidth/padding_border_left",
+            "STY-106,STY-115",
+            (
+                "│  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do    "
+                "     \n│  eiusmod tempor incididunt ut labore et dolore magna aliqua."
+                " Ut enim ad  \n│  minim veniam, quis nostrud exercitation ullamco"
+                " laboris nisi ut         \n│  aliquip ex ea commodo consequat.        "
+                "                                "
+            ),
         )
     )
     cases.append(
-        RenderCase("testheight/padding", "STY-106,STY-116",
-            "  hello  \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         ",
+        RenderCase(
+            "testheight/padding",
+            "STY-106,STY-116",
+            (
+                "  hello  \n         \n         \n         \n         \n         \n    "
+                "     \n         \n         \n         \n         \n         \n        "
+                " \n         \n         \n         \n         \n         \n         \n "
+                "        "
+            ),
         )
     )
     cases.append(
-        RenderCase("testheight/border", "STY-106,STY-116",
-            "âââââââ\nâhelloâ\nâ     â\nâ     â\nâ     â\nâ     â\nâ     â\nâ     â\nâ     â\nâ     â\nâ     â\nâ     â\nâ     â\nâ     â\nâ     â\nâ     â\nâ     â\nâââââââ",
+        RenderCase(
+            "testheight/border",
+            "STY-106,STY-116",
+            (
+                "┌─────┐\n│hello│\n│     │\n│     │\n│     │\n│     │\n│     │\n│    "
+                " │\n│     │\n│     │\n│     │\n│     │\n│     │\n│     │\n│     │\n│  "
+                "   │\n│     │\n└─────┘"
+            ),
         )
     )
     cases.append(
-        RenderCase("testheight/padding_border", "STY-106,STY-116",
-            "âââââââââââ\nâ  hello  â\nâ         â\nâ         â\nâ         â\nâ         â\nâ         â\nâ         â\nâ         â\nâ         â\nâ         â\nâ         â\nâ         â\nâ         â\nâ         â\nâ         â\nâ         â\nâââââââââââ",
+        RenderCase(
+            "testheight/padding_border",
+            "STY-106,STY-116",
+            (
+                "┌─────────┐\n│  hello  │\n│         │\n│         │\n│         │\n│    "
+                "     │\n│         │\n│         │\n│         │\n│         │\n│        "
+                " │\n│         │\n│         │\n│         │\n│         │\n│         │\n│"
+                "         │\n└─────────┘"
+            ),
         )
     )
     cases.append(
-        RenderCase("testheight/padding_border_tb", "STY-106,STY-116",
-            "âââââââââ\n  hello  \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \n         \nâââââââââ",
+        RenderCase(
+            "testheight/padding_border_tb",
+            "STY-106,STY-116",
+            (
+                "─────────\n  hello  \n         \n         \n         \n         \n    "
+                "     \n         \n         \n         \n         \n         \n        "
+                " \n         \n         \n         \n         \n─────────"
+            ),
         )
     )
     cases.append(
-        RenderCase("testheight/padding_border_left", "STY-106,STY-116",
-            "â  hello  \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         \nâ         ",
+        RenderCase(
+            "testheight/padding_border_left",
+            "STY-106,STY-116",
+            (
+                "│  hello  \n│         \n│         \n│         \n│         \n│        "
+                " \n│         \n│         \n│         \n│         \n│         \n│      "
+                "   \n│         \n│         \n│         \n│         \n│         \n│    "
+                "     \n│         \n│         "
+            ),
         )
     )
     cases.append(
-        RenderCase("padding/one", "STY-061,STY-109",
+        RenderCase(
+            "padding/one",
+            "STY-061,STY-109",
             "    \n ab \n cd \n    ",
         )
     )
     cases.append(
-        RenderCase("padding/two", "STY-061,STY-109",
+        RenderCase(
+            "padding/two",
+            "STY-061,STY-109",
             "      \n  ab  \n  cd  \n      ",
         )
     )
     cases.append(
-        RenderCase("padding/three", "STY-061,STY-109",
+        RenderCase(
+            "padding/three",
+            "STY-061,STY-109",
             "      \n  ab  \n  cd  \n      \n      \n      ",
         )
     )
     cases.append(
-        RenderCase("padding/four", "STY-061,STY-109",
+        RenderCase(
+            "padding/four",
+            "STY-061,STY-109",
             "        \n    ab  \n    cd  \n        \n        \n        ",
         )
     )
     cases.append(
-        RenderCase("padding/bg", "STY-109,STY-128",
-            "\x1b[101m      \x1b[m\n\x1b[101m  \x1b[m\x1b[101mab\x1b[m\x1b[101m  \x1b[m\n\x1b[101m      \x1b[m",
+        RenderCase(
+            "padding/bg",
+            "STY-109,STY-128",
+            (
+                "\x1b[101m      \x1b[m\n\x1b[101m  \x1b[m\x1b[101mab\x1b[m\x1b[101m "
+                " \x1b[m\n\x1b[101m      \x1b[m"
+            ),
         )
     )
     cases.append(
-        RenderCase("padding/bg_fg_bold", "STY-128",
+        RenderCase(
+            "padding/bg_fg_bold",
+            "STY-128",
             "\x1b[44m \x1b[m\x1b[1;38;2;255;0;0;44mab\x1b[m\x1b[44m \x1b[m",
         )
     )
     cases.append(
-        RenderCase("padding/underline_bg", "STY-128",
-            "\x1b[44;58;2;255;0;0m  \x1b[m\x1b[4;44;58;2;255;0;0;4ma\x1b[m\x1b[44;58;2;255;0;0;4m \x1b[m\x1b[4;44;58;2;255;0;0;4mb\x1b[m\x1b[44;58;2;255;0;0m  \x1b[m",
+        RenderCase(
+            "padding/underline_bg",
+            "STY-128",
+            (
+                "\x1b[44;58;2;255;0;0m "
+                " \x1b[m\x1b[4;44;58;2;255;0;0;4ma\x1b[m\x1b[44;58;2;255;0;0;4m"
+                " \x1b[m\x1b[4;44;58;2;255;0;0;4mb\x1b[m\x1b[44;58;2;255;0;0m  \x1b[m"
+            ),
         )
     )
     cases.append(
-        RenderCase("margin/one", "STY-061,STY-112",
+        RenderCase(
+            "margin/one",
+            "STY-061,STY-112",
             "    \n ab \n cd \n    ",
         )
     )
     cases.append(
-        RenderCase("align/left_width", "STY-111,STY-160",
+        RenderCase(
+            "align/left_width",
+            "STY-111,STY-160",
             "a        \nbbb      \ncc       ",
         )
     )
     cases.append(
-        RenderCase("align/center_width", "STY-111,STY-160",
+        RenderCase(
+            "align/center_width",
+            "STY-111,STY-160",
             "    a    \n   bbb   \n   cc    ",
         )
     )
     cases.append(
-        RenderCase("align/right_width", "STY-111,STY-160",
+        RenderCase(
+            "align/right_width",
+            "STY-111,STY-160",
             "        a\n      bbb\n       cc",
         )
     )
     cases.append(
-        RenderCase("align/center_multiline_nowidth", "STY-111,STY-160",
+        RenderCase(
+            "align/center_multiline_nowidth",
+            "STY-111,STY-160",
             " a  \nbbbb\n cc ",
         )
     )
     cases.append(
-        RenderCase("align/center_bg", "STY-111,STY-128",
+        RenderCase(
+            "align/center_bg",
+            "STY-111,STY-128",
             "\x1b[41m  \x1b[m\x1b[41mab\x1b[m\x1b[41m   \x1b[m",
         )
     )
     cases.append(
-        RenderCase("align/both_center", "STY-110,STY-111",
-            "\x1b[46m   \x1b[m\x1b[46m    \x1b[m\n\x1b[46m   \x1b[m\x1b[46mx\x1b[m\x1b[46m   \x1b[m\n\x1b[46m  \x1b[m\x1b[46myyy\x1b[m\x1b[46m  \x1b[m\n\x1b[46m   \x1b[m\x1b[46m    \x1b[m\n\x1b[46m   \x1b[m\x1b[46m    \x1b[m",
+        RenderCase(
+            "align/both_center",
+            "STY-110,STY-111",
+            (
+                "\x1b[46m   \x1b[m\x1b[46m    \x1b[m\n\x1b[46m  "
+                " \x1b[m\x1b[46mx\x1b[m\x1b[46m   \x1b[m\n\x1b[46m "
+                " \x1b[m\x1b[46myyy\x1b[m\x1b[46m  \x1b[m\n\x1b[46m   \x1b[m\x1b[46m   "
+                " \x1b[m\n\x1b[46m   \x1b[m\x1b[46m    \x1b[m"
+            ),
         )
     )
     cases.append(
-        RenderCase("box/padding_margin", "STY-109,STY-112,STY-144",
-            "             \n  â­ââââââââ®  \n  â       â  \n  â  box  â  \n  â       â  \n  â°ââââââââ¯  \n             ",
+        RenderCase(
+            "box/padding_margin",
+            "STY-109,STY-112,STY-144",
+            (
+                "             \n  ╭───────╮  \n  │       │  \n  │  box  │  \n  │      "
+                " │  \n  ╰───────╯  \n             "
+            ),
         )
     )
     cases.append(
-        RenderCase("box/width_center", "STY-106,STY-111",
-            "ââââââââââââ\nâ    hi    â\nâ  there   â\nââââââââââââ",
+        RenderCase(
+            "box/width_center",
+            "STY-106,STY-111",
+            "┌──────────┐\n│    hi    │\n│  there   │\n└──────────┘",
         )
     )
     cases.append(
-        RenderCase("box/height_bottom", "STY-110",
-            "ââââ\nâ  â\nâ  â\nâhiâ\nââââ",
+        RenderCase(
+            "box/height_bottom",
+            "STY-110",
+            "┌──┐\n│  │\n│  │\n│hi│\n└──┘",
         )
     )
     cases.append(
-        RenderCase("box/all_colors", "STY-128,STY-142,STY-152",
-            "\x1b[48;2;0;255;0m       \x1b[m\n\x1b[48;2;0;255;0m \x1b[m\x1b[38;2;255;0;0;40mâ­ââââ®\x1b[m\x1b[48;2;0;255;0m \x1b[m\n\x1b[48;2;0;255;0m \x1b[m\x1b[38;2;255;0;0;40mâ\x1b[m\x1b[48;2;0;0;255m   \x1b[m\x1b[38;2;255;0;0;40mâ\x1b[m\x1b[48;2;0;255;0m \x1b[m\n\x1b[48;2;0;255;0m \x1b[m\x1b[38;2;255;0;0;40mâ\x1b[m\x1b[48;2;0;0;255m \x1b[m\x1b[38;2;255;255;0;48;2;0;0;255mx\x1b[m\x1b[48;2;0;0;255m \x1b[m\x1b[38;2;255;0;0;40mâ\x1b[m\x1b[48;2;0;255;0m \x1b[m\n\x1b[48;2;0;255;0m \x1b[m\x1b[38;2;255;0;0;40mâ\x1b[m\x1b[48;2;0;0;255m   \x1b[m\x1b[38;2;255;0;0;40mâ\x1b[m\x1b[48;2;0;255;0m \x1b[m\n\x1b[48;2;0;255;0m \x1b[m\x1b[38;2;255;0;0;40mâ°ââââ¯\x1b[m\x1b[48;2;0;255;0m \x1b[m\n\x1b[48;2;0;255;0m       \x1b[m",
+        RenderCase(
+            "box/all_colors",
+            "STY-128,STY-142,STY-152",
+            (
+                "\x1b[48;2;0;255;0m       \x1b[m\n\x1b[48;2;0;255;0m"
+                " \x1b[m\x1b[38;2;255;0;0;40m╭───╮\x1b[m\x1b[48;2;0;255;0m"
+                " \x1b[m\n\x1b[48;2;0;255;0m"
+                " \x1b[m\x1b[38;2;255;0;0;40m│\x1b[m\x1b[48;2;0;0;255m  "
+                " \x1b[m\x1b[38;2;255;0;0;40m│\x1b[m\x1b[48;2;0;255;0m"
+                " \x1b[m\n\x1b[48;2;0;255;0m"
+                " \x1b[m\x1b[38;2;255;0;0;40m│\x1b[m\x1b[48;2;0;0;255m"
+                " \x1b[m\x1b[38;2;255;255;0;48;2;0;0;255mx\x1b[m\x1b[48;2;0;0;255m"
+                " \x1b[m\x1b[38;2;255;0;0;40m│\x1b[m\x1b[48;2;0;255;0m"
+                " \x1b[m\n\x1b[48;2;0;255;0m"
+                " \x1b[m\x1b[38;2;255;0;0;40m│\x1b[m\x1b[48;2;0;0;255m  "
+                " \x1b[m\x1b[38;2;255;0;0;40m│\x1b[m\x1b[48;2;0;255;0m"
+                " \x1b[m\n\x1b[48;2;0;255;0m"
+                " \x1b[m\x1b[38;2;255;0;0;40m╰───╯\x1b[m\x1b[48;2;0;255;0m"
+                " \x1b[m\n\x1b[48;2;0;255;0m       \x1b[m"
+            ),
         )
     )
     return cases^

@@ -1890,11 +1890,7 @@ struct Style(Copyable, Movable):
 
         # The hyperlink wraps the whole block (STY-108, STY-129).
         if self._link != "":
-            str = (
-                set_hyperlink(self._link, self._link_params)
-                + str
-                + reset_hyperlink()
-            )
+            str = set_hyperlink(self._link, self._link_params) + str + reset_hyperlink()
 
         # Padding (STY-109, STY-128).
         if not inline:
@@ -2097,9 +2093,7 @@ struct Style(Copyable, Movable):
                 t, border.top_left, border.top, border.top_right, width
             )
             if has_blend:
-                out += self._style_border_blend(
-                    top, blend.top_gradient.copy(), top_bg
-                )
+                out += self._style_border_blend(top, blend.top_gradient.copy(), top_bg)
             else:
                 out += self._style_border(top, top_fg, top_bg)
             out += "\n"

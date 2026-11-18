@@ -56,6 +56,7 @@ yet. Find the golden file behind an item with
 | RT-123, RT-125, RT-127 | bubbletea | Cite upstream goldens that merge frames; use the new `program/*` goldens. | pending |
 | CMP-TBL-017 | bubbles | Relies on upstream tests that are skipped. | pending |
 | CMP-VP-019, CMP-VP-030 | bubbles | Wide-character horizontal scroll renders an extra row. | pending |
+| STY-120 | lipgloss | Underline(true) + UnderlineStyle emits both parameters (`4;4`), not one. | spec error — follow golden |
 
 Legend: *pending* = contradiction recorded, decision deferred to the task
 that implements the requirement IDs. When a task decides, replace the
@@ -121,3 +122,18 @@ Notes:
   `handle_sgr`); the spec's parenthetical W0.5 confirmation already
   describes the parameter-level drops correctly, so only the implicit
   "passthrough" reading needs correcting upstream.
+
+- **STY-120 (decided W2.5, task elviskahoro/tui#27):** spec error. The
+  goldens `tests/goldens/lipgloss/style/underline/single.golden` and
+  `style/underline/curly.golden` (requirement ids STY-120) pin
+  `ESC[4;4m` and `ESC[4;4:3m`: upstream `Render` appends the underline
+  flag from `Underline(true)` and then the style parameter from
+  `UnderlineStyle(s.ul)`, so both appear in one sequence. The spec's
+  parameter list ("underline style (`4` single, `4:2` double, ...)")
+  reads as a single entry. `tui` follows the golden: both parameters are
+  emitted (`src/style/render.mojo` `AnsiStyle.underline_style` called
+  after `underline(True)` in `Style.render`), verified by
+  `tests/test_w25_render.mojo` (`test_w25_sty_123_to_127_runs_and_space_styler`,
+  golden cases `underline/single` and `underline/curly`). Upstream fix:
+  clarify 01 §4.10 STY-120 that the underline flag and the underline
+  style parameter are both present when both are set.
