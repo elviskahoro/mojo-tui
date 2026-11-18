@@ -390,3 +390,41 @@ def string_width_wc(s: String) -> Int:
     """wcwidth-style width (convenience; builds tables per call)."""
     var t = WidthTables()
     return string_width_wc(t, s)
+
+
+# --- WidthMethod (task W1.8, 00 §4.11: TERM-114)
+
+
+comptime WC_WIDTH = 0
+comptime GRAPHEME_WIDTH = 1
+
+
+@fieldwise_init
+struct WidthMethod(Copyable, ImplicitlyCopyable, Movable):
+    """The two display-width modes a screen measures cells in (TERM-114).
+
+    `WC_WIDTH` (default) is the wcwidth-style per-rune sum; `GRAPHEME_WIDTH`
+    is grapheme-cluster width (Unicode core mode, DEC mode 2027). This mirrors
+    ansi.Method; the table-backed implementations live above.
+    """
+
+    var kind: Int
+
+    def string_width(self, s: String) -> Int:
+        """Width of `s` under this method (builds tables per call)."""
+        var t = WidthTables()
+        return self.string_width_t(t, s)
+
+    def string_width_t(self, t: WidthTables, s: String) -> Int:
+        """Width of `s` under this method using pre-built tables."""
+        if self.kind == GRAPHEME_WIDTH:
+            return string_width(t, s)
+        return string_width_wc(t, s)
+
+
+def wc_width_method() -> WidthMethod:
+    return WidthMethod(WC_WIDTH)
+
+
+def grapheme_width_method() -> WidthMethod:
+    return WidthMethod(GRAPHEME_WIDTH)
