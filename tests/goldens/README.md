@@ -41,6 +41,12 @@ tree is owned by this repo from now on.
 
 ## Regenerating / extending
 
+The goldens tree requires a **case-sensitive checkout**: `cobra/exec/suggest/`
+contains both `typo_timeS.json` and `typo_TIMES.json`, which collide on
+case-insensitive filesystems (macos APFS default silently drops one).
+Linux (RWX CI) is authoritative; verify locally with `git ls-files` if your
+filesystem folds case.
+
 Never hand-write a golden. If a task finds a missing scenario, extend the
 generator (`gen/cmd/<lib>/…`) and regenerate, so every golden stays
 reproducible from the pinned Go sources (D16).
