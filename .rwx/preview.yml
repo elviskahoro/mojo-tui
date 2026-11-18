@@ -24,8 +24,9 @@ tasks:
   - key: code
     call: git/clone 2.4.0
     with:
-      repository: https://github.com/elviskahoro/reflex-starter-template.git
+      repository: https://github.com/elviskahoro/tui.git
       ref: ${{ init.commit-sha }}
+      github-token: ${{ github.token }}
       fetch-full-depth: true
       preserve-git-dir: true
 

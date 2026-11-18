@@ -4,7 +4,7 @@ on:
       init:
         commit-sha: ${{ event.git.sha }}
         branch: ${{ event.git.branch }}
-        repository: https://github.com/elviskahoro/reflex-starter-template.git
+        repository: https://github.com/elviskahoro/tui.git
         event-type: push
       if: ${{ event.git.branch == 'main' }}
       # Note: schedule trigger is configured in RWX Cloud, not here.
@@ -13,7 +13,7 @@ on:
     init:
       commit-sha: ${{ event.git.sha }}
       branch: ${{ event.git.branch }}
-      repository: https://github.com/elviskahoro/reflex-starter-template.git
+      repository: https://github.com/elviskahoro/tui.git
       event-type: push
       before-sha: ""
 
@@ -27,6 +27,7 @@ tasks:
     with:
       repository: ${{ init.repository }}
       ref: ${{ init.commit-sha }}
+      github-token: ${{ github.token }}
       fetch-full-depth: true
       preserve-git-dir: true
 
@@ -74,7 +75,7 @@ tasks:
   - key: nightly-pytest
     use: [code, deps-dev, captain]
     run: |
-      captain run reflex-starter-template-pytest-nightly \
+      captain run tui-pytest-nightly \
         --command "uv run pytest -q --report-log=pytest-results.json" \
         --retry-command "uv run pytest -q --report-log=pytest-results.json {{ tests }}" \
         --retries 2 \
