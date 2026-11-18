@@ -1,5 +1,5 @@
-"""tui.pflag.flagset: Flag, FlagSet, errors and configuration
-(10-pflag §3.3-§3.4; W5.8 scope: §4.1-§4.5, §4.24).
+"""tui.pflag.flagset: Flag, FlagSet, errors, configuration and the parser
+(10-pflag §3.3-§3.4; W5.8 scope: §4.1-§4.5, §4.24; W5.9: §4.6-§4.12).
 
 Implemented here (task W5.8): FlagSet construction/configuration, flag
 definition (generic `add[K]`/`add_var[K]` plus thin named wrappers,
@@ -11,11 +11,18 @@ errors that raise after writing the upstream text to `output()`
 usage printer with an unwrapped `flag_usages()` (FLG-006; the wrapped
 formatter is W5.11).
 
-Deferred by the work breakdown (and why): the parser (§4.6-§4.12,
-W5.9 — `begin_parse` below is the shared entry bookkeeping it calls),
-value kinds needing the gocompat module (§4.13-§4.20, W5.10), usage
-wrapping (§4.21, W5.11), the process-global set (§4.22, W5.11), typed
-getters (§4.20, W5.10).
+Implemented here (task W5.9): the parser — `parse`/`parse_all` and the
+shared token loop (FLG-080..FLG-086), long flags (FLG-090..FLG-097),
+shorthand clusters incl. README D12 consumption (FLG-100..FLG-113),
+unknown-flag policies (FLG-120..FLG-128), help/failure modes/output
+(FLG-130..FLG-137) and `parse_all` callbacks (FLG-150..FLG-152), all
+ported from upstream `parseArgs`/`parseLongArg`/`parseShortArg`/
+`parseSingleShortArg` at the pinned commit (behaviour only, per the
+task rules).
+
+Deferred by the work breakdown (and why): value kinds needing the
+gocompat module (§4.13-§4.20, W5.10), usage wrapping (§4.21, W5.11),
+the process-global set (§4.22, W5.11), typed getters (§4.20, W5.10).
 
 Toolchain adaptations (Mojo 1.2.0; details and probes in
 docs/decisions/w5-8-pflag-flagset.md):
@@ -64,6 +71,7 @@ from tui.pflag.values import (
     fv_type_name,
     go_quote,
     go_quote_rune,
+    utf8_seq_len,
 )
 
 # ---------------------------------------------------------------------------
@@ -254,6 +262,10 @@ struct FlagErrorKind(Copyable, ImplicitlyCopyable, Movable):
     comptime DEPRECATION_MESSAGE = FlagErrorKind(10)
     comptime CALLBACK = FlagErrorKind(11)
     comptime OTHER = FlagErrorKind(12)
+    # Internal PASS token bookkeeping (FLG-124..FLG-126): `raw` holds the
+    # token `parse` appends to `args()`. It never escapes `parse`
+    # (FLG-145) and is never observed by user code.
+    comptime PASS_BOOKKEEPING = FlagErrorKind(13)
 
     def __eq__(self, other: FlagErrorKind) -> Bool:
         return self._v == other._v
@@ -311,6 +323,97 @@ struct FlagError(Copyable, Movable):
             Optional[FlagRef](None),
         )
 
+    @staticmethod
+    def help() -> FlagError:
+        """ErrHelp (FLG-130: `pflag: help requested`)."""
+        return FlagError(
+            FlagErrorKind.HELP,
+            "",
+            "",
+            "",
+            "",
+            "",
+            "pflag: help requested",
+            Optional[FlagRef](None),
+        )
+
+    @staticmethod
+    def unknown_flag(name: String) -> FlagError:
+        """FLG-121: `unknown flag: --<name>` (the part before `=`)."""
+        return FlagError(
+            FlagErrorKind.UNKNOWN_FLAG,
+            name,
+            "",
+            "",
+            "",
+            "",
+            "",
+            Optional[FlagRef](None),
+        )
+
+    @staticmethod
+    def unknown_shorthand(letter: String, shorthands: String) -> FlagError:
+        """FLG-109: `unknown shorthand flag: '<letter>' in -<rest>`.
+
+        `letter` is the whole character when the unknown letter starts a
+        multibyte sequence (FLG-113, Deviation); `shorthands` is the rest
+        of the cluster from this letter to the end."""
+        return FlagError(
+            FlagErrorKind.UNKNOWN_SHORTHAND,
+            letter,
+            shorthands,
+            "",
+            "",
+            "",
+            "",
+            Optional[FlagRef](None),
+        )
+
+    @staticmethod
+    def value_required(
+        name: String, shorthands: String, flag: Optional[FlagRef]
+    ) -> FlagError:
+        """FLG-094/FLG-106/FLG-141 (FLG-144: `flag` accessor kept)."""
+        return FlagError(
+            FlagErrorKind.VALUE_REQUIRED,
+            name,
+            shorthands,
+            "",
+            "",
+            "",
+            "",
+            flag,
+        )
+
+    @staticmethod
+    def invalid_syntax(token: String) -> FlagError:
+        """FLG-090: `bad flag syntax: <token>` (dashes included)."""
+        return FlagError(
+            FlagErrorKind.INVALID_SYNTAX,
+            "",
+            "",
+            token,
+            "",
+            "",
+            "",
+            Optional[FlagRef](None),
+        )
+
+    @staticmethod
+    def pass_bookkeeping(token: String) -> FlagError:
+        """Internal PASS token (FLG-124..FLG-126, FLG-145): `raw` is the
+        token appended to `args()`. Never escapes `parse`."""
+        return FlagError(
+            FlagErrorKind.PASS_BOOKKEEPING,
+            "",
+            "",
+            "",
+            "",
+            "",
+            token,
+            Optional[FlagRef](None),
+        )
+
     def message(self) raises -> String:
         """The exact upstream text (FLG-140..FLG-146)."""
         if self.kind == FlagErrorKind.NOT_EXIST:
@@ -356,6 +459,9 @@ struct FlagError(Copyable, Movable):
             return "pflag: help requested"
         if self.kind == FlagErrorKind.DEPRECATION_MESSAGE:
             return "deprecated message for flag " + go_quote(self.name) + " must be set"
+        if self.kind == FlagErrorKind.PASS_BOOKKEEPING:
+            # Upstream's internal unknownFlagError text; never escapes parse.
+            return "unknown flag: " + self.raw
         return self.raw
 
     def is_usage_error(self) -> Bool:
@@ -796,6 +902,458 @@ struct FlagSet:
         self._parsed = True
         self._args = List[String]()
         self._args_len_at_dash = -1
+
+    # -- parsing (10 §4.6-§4.12; FLG-080..FLG-152; W5.9) -------------------
+
+    def unknown_flags_policy(self) -> UnknownFlagsHandling:
+        """FLG-120: resolve the unknown-flag policy from the allowlist
+        (`unknown_flags_handling` wins, then the deprecated
+        `unknown_flags` bool, then ERROR). Upstream repeats the check on
+        the deprecated `ParseErrorsWhitelist` field, which this port
+        drops."""
+        if not (
+            self.parse_errors_allowlist.unknown_flags_handling
+            == UnknownFlagsHandling.ERROR_ON_UNKNOWN_FLAG
+        ):
+            return self.parse_errors_allowlist.unknown_flags_handling
+        if self.parse_errors_allowlist.unknown_flags:
+            return UnknownFlagsHandling.IGNORE_UNKNOWN_FLAG
+        return UnknownFlagsHandling.ERROR_ON_UNKNOWN_FLAG
+
+    def _fail(mut self, err: FlagError) raises -> FlagError:
+        """Upstream `fail`: sets not in ContinueOnError invoke usage
+        before the error is handled (FLG-132). Help and PASS bookkeeping
+        never pass through here."""
+        if not (self._error_handling == ErrorHandling.CONTINUE_ON_ERROR):
+            self.usage()
+        return err.copy()
+
+    def parse(mut self, arguments: List[String]) raises -> Optional[FlagError]:
+        """`Parse(arguments)` — arguments without the program name
+        (FLG-080..FLG-086, §4.7-§4.9). Under ContinueOnError the error
+        is returned (FLG-133); ExitOnError/PanicOnError never return
+        (FLG-134/FLG-135)."""
+        self.begin_parse()
+
+        @__parameter
+        def _unused_cb(fr: FlagRef, value: String) raises:
+            # parse() applies values through `set`, never the callback;
+            # this placeholder only satisfies the shared core's shape.
+            _ = fr
+            _ = value
+
+        var err = self._parse_args[False, _unused_cb](arguments)
+        return self._handle_parse_result(err^)
+
+    def parse_all[
+        cb: def(FlagRef, String) capturing raises -> None
+    ](mut self, arguments: List[String]) raises -> Optional[FlagError]:
+        """`ParseAll(arguments, fn)` (FLG-150..FLG-152): tokenizes exactly
+        like `parse`, but each occurrence calls `cb(flag, value_text)`
+        instead of `set` — nothing is marked changed, no FLG-045 warning
+        is printed and values are not validated. The FLG-110 shorthand
+        deprecation warning is still printed. A callback error goes
+        through the failure path with its message unchanged (CALLBACK)."""
+        self.begin_parse()
+        var err = self._parse_args[True, cb](arguments)
+        return self._handle_parse_result(err^)
+
+    def _handle_parse_result(
+        mut self, err: Optional[FlagError]
+    ) raises -> Optional[FlagError]:
+        """FLG-133..FLG-135: the error-mode switch. ExitOnError and
+        PanicOnError never return."""
+        if err == None:
+            return Optional[FlagError](None)
+        if self._error_handling == ErrorHandling.CONTINUE_ON_ERROR:
+            return err.copy()
+        if self._error_handling == ErrorHandling.EXIT_ON_ERROR:
+            if err[].kind == FlagErrorKind.HELP:
+                # FLG-134: help exits 0 (usage was already invoked).
+                _exit_process(0)
+            self._emit(err[].message() + "\n")
+            _exit_process(2)
+        # PANIC_ON_ERROR (FLG-135): Go panics with the message and the
+        # process dies with status 2. The port writes the `panic:` line
+        # to output() and exits 2 — same observable (exit status and
+        # stderr bytes), a documented difference in mechanism (no Go
+        # runtime dump to keep the golden stderr byte-comparable).
+        self._emit("panic: " + err[].message() + "\n")
+        _exit_process(2)
+        return Optional[FlagError](None)  # unreachable; exit() never returns
+
+    def _parse_args[
+        is_parse_all: Bool,
+        cb: def(FlagRef, String) capturing raises -> None,
+    ](mut self, arguments: List[String]) raises -> Optional[FlagError]:
+        """Upstream `parseArgs`: the shared token loop (FLG-080..FLG-086).
+        `pos` is the index of the next unread token."""
+        var n = len(arguments)
+        var pos: Int = 0
+        while pos < n:
+            var s = arguments[pos]
+            pos += 1
+            var slen = s.byte_length()
+            if (
+                slen == 0
+                or s.unsafe_ptr()[unsafe_offset=0] != UInt8(ord("-"))
+                or slen == 1
+            ):
+                # FLG-081: positional when empty, not starting with '-',
+                # or exactly '-'.
+                if not self._interspersed:
+                    # FLG-083: the first positional ends parsing; the
+                    # rest go to args() verbatim, dash position stays -1.
+                    self._args.append(s)
+                    while pos < n:
+                        self._args.append(arguments[pos])
+                        pos += 1
+                    return Optional[FlagError](None)
+                self._args.append(s)  # FLG-082
+                continue
+            var err: Optional[FlagError] = Optional[FlagError](None)
+            if s.unsafe_ptr()[unsafe_offset=1] == UInt8(ord("-")):
+                if slen == 2:
+                    # FLG-084: '--' terminates the flags.
+                    self._args_len_at_dash = len(self._args)
+                    while pos < n:
+                        self._args.append(arguments[pos])
+                        pos += 1
+                    return Optional[FlagError](None)
+                var lpair = self._parse_long_arg[is_parse_all, cb](
+                    s, arguments, pos
+                )
+                pos = lpair[0]
+                err = lpair[1].copy()
+            else:
+                var spair = self._parse_short_arg[is_parse_all, cb](
+                    s, arguments, pos
+                )
+                pos = spair[0]
+                err = spair[1].copy()
+            if err != None:
+                if err[].kind == FlagErrorKind.PASS_BOOKKEEPING:
+                    # FLG-124..FLG-126, FLG-145: PASS bookkeeping is
+                    # recorded in args() and never escapes parse.
+                    self._args.append(err[].raw)
+                    if not self._interspersed:
+                        while pos < n:
+                            self._args.append(arguments[pos])
+                            pos += 1
+                        return Optional[FlagError](None)
+                    continue
+                return err^  # FLG-086: parsing stops at the first error.
+        return Optional[FlagError](None)
+
+    def _parse_long_arg[
+        is_parse_all: Bool,
+        cb: def(FlagRef, String) capturing raises -> None,
+    ](
+        mut self, s: String, arguments: List[String], base_pos: Int
+    ) raises -> Tuple[Int, Optional[FlagError]]:
+        """Upstream `parseLongArg` (FLG-090..FLG-097). Returns
+        (next position, error)."""
+        var n = len(arguments)
+        var pos = base_pos
+        var slen = s.byte_length()
+        var name = String(s[byte=2:slen])
+        var nb = name.byte_length()
+        var first = name.unsafe_ptr()[unsafe_offset=0]
+        if (
+            nb == 0
+            or first == UInt8(ord("-"))
+            or first == UInt8(ord("="))
+        ):
+            # FLG-090/FLG-143: '---x', '--=x', '--='.
+            var e = self._fail(FlagError.invalid_syntax(s))
+            return (pos, Optional[FlagError](e^))
+        # FLG-091: split at the first '=' (the value may hold more '=').
+        var has_value = False
+        var value = String()
+        var i: Int = 0
+        while i < nb:
+            if name.unsafe_ptr()[unsafe_offset=i] == UInt8(ord("=")):
+                has_value = True
+                value = String(name[byte=i + 1 : nb])
+                var head = String(name[byte=0:i])
+                name = head^
+                break
+            i += 1
+        var key = self._normalize_one(name)
+        var fr: Optional[FlagRef] = Optional[FlagRef](None)
+        if key in self._formal:
+            fr = Optional[FlagRef](self._formal[key])
+        if fr == None:
+            if name == "help":
+                # FLG-095/FLG-127: help wins in every mode and policy;
+                # usage is invoked directly, not through the fail path.
+                self.usage()
+                return (pos, Optional[FlagError](FlagError.help()))
+            var policy = self.unknown_flags_policy()
+            if policy == UnknownFlagsHandling.IGNORE_UNKNOWN_FLAG:
+                # FLG-122: '--x=v' drops alone; '--x' also drops the
+                # next token when it exists and doesn't start with '-'
+                # (an empty next token is dropped too).
+                if has_value:
+                    return (pos, Optional[FlagError](None))
+                if pos < n:
+                    var nextb = arguments[pos]
+                    if not (
+                        nextb.byte_length() > 0
+                        and nextb.unsafe_ptr()[unsafe_offset=0]
+                        == UInt8(ord("-"))
+                    ):
+                        pos += 1
+                return (pos, Optional[FlagError](None))
+            if policy == UnknownFlagsHandling.PASS_UNKNOWN_FLAG_TO_ARGS:
+                # FLG-124: the whole token goes to args() verbatim.
+                return (pos, Optional[FlagError](FlagError.pass_bookkeeping(s)))
+            # FLG-121: unknown flag under the default policy.
+            var e = self._fail(FlagError.unknown_flag(name))
+            return (pos, Optional[FlagError](e^))
+        var f = fr[]
+        if has_value:
+            pass  # '--name=value'
+        elif f[].no_opt_def_val != "":
+            # FLG-092: '--name' with a no-value default never consumes.
+            value = f[].no_opt_def_val
+        elif pos < n:
+            # FLG-093: '--name value' consumes the next token whatever
+            # it is, including '-x', '--' and ''.
+            value = arguments[pos]
+            pos += 1
+        else:
+            # FLG-094: '--name' as the last token.
+            var e = self._fail(FlagError.value_required(name, "", fr))
+            return (pos, Optional[FlagError](e^))
+        var aerr = self._apply_value[is_parse_all, cb](f, name, value)
+        if aerr != None:
+            return (pos, aerr^)  # FLG-097: the failure path ran inside.
+        return (pos, Optional[FlagError](None))
+
+    def _parse_short_arg[
+        is_parse_all: Bool,
+        cb: def(FlagRef, String) capturing raises -> None,
+    ](
+        mut self, s: String, arguments: List[String], base_pos: Int
+    ) raises -> Tuple[Int, Optional[FlagError]]:
+        """Upstream `parseShortArg` (FLG-100..FLG-109, FLG-125, FLG-126):
+        walk the cluster left to right. Under PASS with interspersed on,
+        unknown letters accumulate into one '-letters' token that is
+        appended after the cluster is processed."""
+        var n = s.byte_length()
+        var idx: Int = 1  # byte index of the current letter
+        var a_pos = base_pos
+        var pass_buf = String()
+        var have_pass = False
+        while idx < n:
+            var out_idx: Int = idx
+            var out_pos: Int = base_pos
+            var err: Optional[FlagError] = Optional[FlagError](None)
+            var triple = self._parse_single_short_arg[is_parse_all, cb](
+                s, idx, arguments, base_pos
+            )
+            out_idx = triple[0]
+            out_pos = triple[1]
+            err = triple[2].copy()
+            a_pos = out_pos
+            if err != None:
+                if err[].kind == FlagErrorKind.PASS_BOOKKEEPING:
+                    if not have_pass:
+                        pass_buf = "-"
+                        have_pass = True
+                    pass_buf += err[].raw
+                    if not self._interspersed:
+                        # FLG-126: parsing stops; keep the unprocessed
+                        # rest of the cluster in the passed token.
+                        if out_idx < n:
+                            pass_buf += String(s[byte=out_idx:n])
+                        idx = n
+                        break
+                else:
+                    return (a_pos, err^)
+            idx = out_idx
+        if have_pass:
+            return (a_pos, Optional[FlagError](FlagError.pass_bookkeeping(pass_buf)))
+        return (a_pos, Optional[FlagError](None))
+
+    def _parse_single_short_arg[
+        is_parse_all: Bool,
+        cb: def(FlagRef, String) capturing raises -> None,
+    ](
+        mut self, s: String, idx: Int, arguments: List[String], base_pos: Int
+    ) raises -> Tuple[Int, Int, Optional[FlagError]]:
+        """Upstream `parseSingleShortArg` for the letter at `s[idx]`.
+        Returns (next letter index, next token position, error).
+
+        `base_pos` is the token position after the cluster, recomputed
+        from the original list for every letter exactly like upstream
+        (FLG-123): only the *last* letter's position survives, so the
+        token after the cluster is dropped only when the last letter
+        processed was an unknown letter not in the 'x=v' form.
+
+        FLG-112 (Deviation): no `-test.*` special case — unknown
+        shorthand 't' is an error like any other letter."""
+        var n = s.byte_length()
+        var nargs = len(arguments)
+        var out_idx = idx + 1
+        var out_pos = base_pos
+        var c = s.unsafe_ptr()[unsafe_offset=idx]
+        # FLG-113 (Deviation): an unknown multibyte letter is quoted as
+        # the whole character (upstream quotes one byte as a rune, e.g.
+        # 'é' becoming 'Ã'). Known letters are single ASCII bytes
+        # (FLG-024), and an invalid lead byte falls back to upstream's
+        # byte-as-rune behaviour via chr().
+        var seq = utf8_seq_len(c, s, idx)
+        var letter = String()
+        if seq > 1:
+            letter = String(s[byte=idx : idx + seq])
+        else:
+            letter = chr(Int(c))
+        var key = Int(c)
+        var fr: Optional[FlagRef] = Optional[FlagRef](None)
+        if key in self._shorthands:
+            fr = Optional[FlagRef](self._shorthands[key])
+        if fr == None:
+            if c == UInt8(ord("h")):
+                # FLG-108/FLG-127: help wins in every mode and policy.
+                self.usage()
+                return (out_idx, out_pos, Optional[FlagError](FlagError.help()))
+            var policy = self.unknown_flags_policy()
+            if policy == UnknownFlagsHandling.IGNORE_UNKNOWN_FLAG:
+                if (n - idx) > 2 and s.unsafe_ptr()[unsafe_offset=idx + 1] == UInt8(
+                    ord("=")
+                ):
+                    # FLG-123: 'x=v' drops the rest of the cluster.
+                    out_idx = n
+                    return (out_idx, out_pos, Optional[FlagError](None))
+                # FLG-123: skip the letter (whole character, so the walk
+                # never lands mid-rune) and continue the cluster.
+                out_idx = idx + seq
+                if base_pos < nargs:
+                    var nextb = arguments[base_pos]
+                    if not (
+                        nextb.byte_length() > 0
+                        and nextb.unsafe_ptr()[unsafe_offset=0] == UInt8(ord("-"))
+                    ):
+                        out_pos = base_pos + 1
+                return (out_idx, out_pos, Optional[FlagError](None))
+            if policy == UnknownFlagsHandling.PASS_UNKNOWN_FLAG_TO_ARGS:
+                if (n - idx) > 2 and s.unsafe_ptr()[unsafe_offset=idx + 1] == UInt8(
+                    ord("=")
+                ):
+                    # FLG-125: 'x=v' is passed verbatim and ends the cluster.
+                    out_idx = n
+                    return (
+                        out_idx,
+                        out_pos,
+                        Optional[FlagError](
+                            FlagError.pass_bookkeeping(String(s[byte=idx:n]))
+                        ),
+                    )
+                # FLG-125: pass only the first switch; the cluster continues.
+                out_idx = idx + seq
+                return (
+                    out_idx,
+                    out_pos,
+                    Optional[FlagError](FlagError.pass_bookkeeping(letter)),
+                )
+            # FLG-109: unknown letter under the default policy.
+            var rest = String(s[byte=idx:n])
+            var e = self._fail(FlagError.unknown_shorthand(letter, rest))
+            return (out_idx, out_pos, Optional[FlagError](e^))
+        var f = fr[]
+        var value = String()
+        if (n - idx) > 2 and s.unsafe_ptr()[unsafe_offset=idx + 1] == UInt8(ord("=")):
+            # FLG-101: '-f=VALUE' (at least one byte after '='), so the
+            # value may be empty only in the FLG-107 '-f=' shape below.
+            value = String(s[byte=idx + 2 : n])
+            out_idx = n
+        elif (n - idx) > 1 and f[].no_opt_def_val == "":
+            # FLG-102: '-fVALUE' — the rest of the cluster is the value
+            # (including '-f=' giving '=' for required-value flags).
+            value = String(s[byte=idx + 1 : n])
+            out_idx = n
+        elif (
+            (n - idx) == 1
+            and base_pos < nargs
+            and (
+                f[].no_opt_def_val == ""
+                or (
+                    not (
+                        arguments[base_pos].byte_length() > 0
+                        and arguments[base_pos].unsafe_ptr()[unsafe_offset=0]
+                        == UInt8(ord("-"))
+                    )
+                    and not fv_is_bool_flag(f[].value)
+                )
+            )
+        ):
+            # FLG-103 (README D12): the letter is last in the cluster and
+            # the next token is consumed — always for required-value
+            # flags, and for optional-value flags only when it doesn't
+            # start with '-' and the value isn't bool-like. Bool-like
+            # flags never consume in short form (FLG-105).
+            value = arguments[base_pos]
+            out_pos = base_pos + 1
+            out_idx = n
+        elif f[].no_opt_def_val != "":
+            # FLG-104: the no-value default applies and the cluster
+            # continues with the next letter ('-vb', '-vvv').
+            value = f[].no_opt_def_val
+            out_idx = idx + 1
+        else:
+            # FLG-106/FLG-141: '-f' at the end without a value.
+            var rest2 = String(s[byte=idx:n])
+            var e2 = self._fail(FlagError.value_required(letter, rest2, fr))
+            return (out_idx, out_pos, Optional[FlagError](e2^))
+        if f[].shorthand_deprecated != "":
+            # FLG-110: written before the value is applied.
+            self._emit(
+                "Flag shorthand -"
+                + f[].shorthand
+                + " has been deprecated, "
+                + f[].shorthand_deprecated
+                + "\n"
+            )
+        var aerr = self._apply_value[is_parse_all, cb](f, f[].name, value)
+        if aerr != None:
+            return (out_idx, out_pos, aerr^)
+        return (out_idx, out_pos, Optional[FlagError](None))
+
+    def _apply_value[
+        is_parse_all: Bool,
+        cb: def(FlagRef, String) capturing raises -> None,
+    ](mut self, fr: FlagRef, name: String, value: String) raises -> Optional[FlagError]:
+        """Upstream's `parseFunc` step: apply a value to a found flag.
+
+        parse: `set(name, value)` with the name as it must appear in the
+        FLG-045 warning — as typed for long flags (FLG-096, so an alias
+        names itself), canonical for shorthands (FLG-111). parse_all:
+        the callback instead of `set` (FLG-150). Errors go through the
+        failure path (FLG-097, FLG-152)."""
+        if is_parse_all:
+            try:
+                cb(fr, value)
+            except e:
+                # FLG-152: the callback's message passes through
+                # unchanged with the CALLBACK kind.
+                var ferr = FlagError(
+                    FlagErrorKind.CALLBACK,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    String(e),
+                    Optional[FlagRef](None),
+                )
+                return Optional[FlagError](self._fail(ferr^))
+            return Optional[FlagError](None)
+        var serr = self.set(name, value)
+        if serr != None:
+            return Optional[FlagError](self._fail(serr[].copy()))
+        return Optional[FlagError](None)
 
     # -- iteration (FLG-070..FLG-072) ---------------------------------------
 
@@ -1241,3 +1799,12 @@ def _default_is_zero_value(fr: FlagRef) -> Bool:
         or fr[].def_value == ""
         or fr[].def_value == "0"
     )
+
+
+def _exit_process(code: Int):
+    """Exit the process (FLG-134/FLG-135).
+
+    `exit(2)` never returns, so the declared `Int` return type is never
+    produced (the stdlib's own `write` extern collides with a manual
+    declaration but `exit` is free; see `write_stderr` for that saga)."""
+    var _ = external_call["exit", Int](code)

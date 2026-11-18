@@ -1,0 +1,14883 @@
+"""GENERATED FILE — do not edit by hand.
+
+W5.9 parser golden cases, embedded as Mojo source because the Mojo
+test runner has no golden-file reader (tests/tone_golden_data.mojo
+set this precedent). Regenerate with
+`python3 scripts/gen_w59_parse_cases.py`.
+
+Sources: tests/goldens/pflag/{parse/short/{bool,count,int_noopt,
+int_required,string_noopt,string_required}/misc, parse/misc,
+parse/unknown/*, parse/upstream} — every case whose flag kinds all
+exist in the W5.8 FlagValue union. Cases needing W5.10 kinds are
+skipped and listed in docs/decisions/w5-9-pflag-parser.md; the
+FLG-112/FLG-113 deviation rows are asserted by hand in
+tests/test_w59_pflag_parser.mojo instead (README D6).
+"""
+
+from std.collections import List
+
+
+@fieldwise_init
+struct CaseFlag(Copyable, Movable):
+    var kind: String
+    var name: String
+    var short: String
+    var default: String
+    var usage: String
+    var no_opt: String
+    var has_no_opt: Bool
+    var hidden: Bool
+    var deprecated: String
+    var shorthand_deprecated: String
+
+
+@fieldwise_init
+struct SetSpec(Copyable, Movable):
+    var name: String
+    var sort_flags: Bool
+    var interspersed: Bool
+    var unknown_flags: String  # "error" | "ignore" | "ignore_bool" | "pass"
+    var normalizer: String  # "identity" | "word_sep_dot" | "alias_old_valid" | "alias_dir_src"
+    var normalizer_after: Int
+
+
+@fieldwise_init
+struct FlagExpect(Copyable, Movable):
+    var name: String
+    var value: String
+    var def_value: String
+    var no_opt_def_val: String
+    var changed: Bool
+
+
+@fieldwise_init
+struct ErrorExpect(Copyable, Movable):
+    var kind: String
+    var message: String
+    var is_usage_error: Bool
+    var specified_name: String
+    var has_specified_name: Bool
+    var specified_shorthands: String
+    var has_specified_shorthands: Bool
+    var flag: String  # FLG-144: flag accessor (the flag's name)
+    var has_flag: Bool
+    var value: String
+    var has_value: Bool
+    var cause: String
+    var has_cause: Bool
+    var specified_flag: String  # dashes included
+    var has_specified_flag: Bool
+
+
+@fieldwise_init
+struct ParseCase(Copyable, Movable):
+    var source: String
+    var name: String
+    var set: SetSpec
+    var flags: List[CaseFlag]
+    var set_calls: List[Tuple[String, String]]
+    var pre_parses: List[List[String]]
+    var args: List[String]
+    var mode: String  # "" = parse, "parse_all"
+    var error: ErrorExpect
+    var has_error: Bool
+    var output: String
+    var args_out: List[String]
+    var args_len_at_dash: Int
+    var n_flag: Int
+    var flags_out: List[FlagExpect]
+    var callbacks: List[Tuple[String, String]]
+
+
+def w59_parse_cases() -> List[ParseCase]:
+    var out = List[ParseCase]()
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/invalid_00.json",
+            "invalid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=yes"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"yes\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "yes", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/invalid_01.json",
+            "invalid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=tRUE"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"tRUE\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "tRUE", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/invalid_02.json",
+            "invalid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=2"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"2\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "2", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/invalid_03.json",
+            "invalid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/invalid_04.json",
+            "invalid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=on"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"on\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "on", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=true", "-f", "1"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["1"],
+            -1,
+            1,
+            [FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/usage_with_default.json",
+            "usage_with_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=true"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=t"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=T"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_04.json",
+            "valid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=TRUE"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_05.json",
+            "valid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=True"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_06.json",
+            "valid_06",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "false", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_07.json",
+            "valid_07",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "false", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_08.json",
+            "valid_08",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "false", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_09.json",
+            "valid_09",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=FALSE"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "false", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_10.json",
+            "valid_10",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=False"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "false", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_11.json",
+            "valid_11",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=false"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "false", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/valid_then_invalid.json",
+            "valid_then_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=true", "--flag=yes", "pos"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"yes\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "yes", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag= true"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \" true\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, " true", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/bool/whitespace_01.json",
+            "whitespace_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=true "],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"true \" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "true ", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/boundary_00.json",
+            "boundary_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=9223372036854775807"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "9223372036854775807", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \"\": invalid syntax", True, "", False, "", False, "flag", True, "", True, "strconv.ParseInt: parsing \"\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/invalid_00.json",
+            "invalid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=a"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"a\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \"a\": invalid syntax", True, "", False, "", False, "flag", True, "a", True, "strconv.ParseInt: parsing \"a\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/invalid_01.json",
+            "invalid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=9223372036854775808"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"9223372036854775808\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \"9223372036854775808\": value out of range", True, "", False, "", False, "flag", True, "9223372036854775808", True, "strconv.ParseInt: parsing \"9223372036854775808\": value out of range", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/invalid_02.json",
+            "invalid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1.5"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1.5\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \"1.5\": invalid syntax", True, "", False, "", False, "flag", True, "1.5", True, "strconv.ParseInt: parsing \"1.5\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/invalid_03.json",
+            "invalid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \"\": invalid syntax", True, "", False, "", False, "flag", True, "", True, "strconv.ParseInt: parsing \"\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/invalid_04.json",
+            "invalid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=++1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"++1\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \"++1\": invalid syntax", True, "", False, "", False, "flag", True, "++1", True, "strconv.ParseInt: parsing \"++1\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+1", "-f", "3"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "3", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+1"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=3"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "3", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "0", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x10"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "16", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/valid_04.json",
+            "valid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-2"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-2", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/valid_05.json",
+            "valid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=017"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/valid_then_invalid.json",
+            "valid_then_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+1", "--flag=a", "pos"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"a\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \"a\": invalid syntax", True, "", False, "", False, "flag", True, "a", True, "strconv.ParseInt: parsing \"a\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/count/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag= 1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \" 1\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \" 1\": invalid syntax", True, "", False, "", False, "flag", True, " 1", True, "strconv.ParseInt: parsing \" 1\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "init", "init", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=hello", "-f", "a b"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "a b", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/usage_with_default.json",
+            "usage_with_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "init", "init", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=hello"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "hello", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=a b"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "a b", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=--x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "--x", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=="],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "=", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/valid_04.json",
+            "valid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=é"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "é", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/valid_05.json",
+            "valid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=tab\there"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "tab\there", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/valid_06.json",
+            "valid_06",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=quote\"d"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "quote\"d", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/valid_07.json",
+            "valid_07",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=back\\slash"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "back\\slash", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/valid_08.json",
+            "valid_08",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=nl\nx"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "nl\nx", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/valid_09.json",
+            "valid_09",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=\x01ctl"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "\x01ctl", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/string/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=  padded  "],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "  padded  ", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/boundary_00.json",
+            "boundary_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-9223372036854775808"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-9223372036854775808", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/boundary_01.json",
+            "boundary_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=9223372036854775807"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "9223372036854775807", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/boundary_02.json",
+            "boundary_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=9223372036854775808"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"9223372036854775808\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "9223372036854775808", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/boundary_03.json",
+            "boundary_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-9223372036854775809"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-9223372036854775809\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "-9223372036854775809", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/invalid_00.json",
+            "invalid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=abc"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "abc", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/invalid_01.json",
+            "invalid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1.5"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1.5\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "1.5", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/invalid_02.json",
+            "invalid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"0x\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "0x", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/invalid_03.json",
+            "invalid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=_1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"_1\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "_1", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/invalid_04.json",
+            "invalid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1__0"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1__0\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "1__0", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/invalid_05.json",
+            "invalid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1_"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1_\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "1_", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/invalid_06.json",
+            "invalid_06",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0b2"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"0b2\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "0b2", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/invalid_07.json",
+            "invalid_07",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=08"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"08\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "08", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/invalid_08.json",
+            "invalid_08",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/invalid_09.json",
+            "invalid_09",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=--1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"--1\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "--1", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/invalid_10.json",
+            "invalid_10",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1e3"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1e3\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "1e3", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "-f", "-42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/usage_with_default.json",
+            "usage_with_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "5", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_04.json",
+            "valid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0X1f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_05.json",
+            "valid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0o17"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_06.json",
+            "valid_06",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0O17"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_07.json",
+            "valid_07",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=017"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_08.json",
+            "valid_08",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0b101"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "5", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_09.json",
+            "valid_09",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0B11"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "3", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_10.json",
+            "valid_10",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1_000"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "1000", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_11.json",
+            "valid_11",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x_1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_12.json",
+            "valid_12",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "0", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_13.json",
+            "valid_13",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-0"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "0", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/valid_then_invalid.json",
+            "valid_then_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "--flag=abc", "pos"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "abc", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag= 1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \" 1\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, " 1", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int/whitespace_01.json",
+            "whitespace_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1 "],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1 \" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "1 ", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/boundary_00.json",
+            "boundary_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-128"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-128", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/boundary_01.json",
+            "boundary_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=127"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "127", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/boundary_02.json",
+            "boundary_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=128"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"128\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "128", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/boundary_03.json",
+            "boundary_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-129"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-129\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "-129", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/boundary_04.json",
+            "boundary_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x7f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "127", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/boundary_05.json",
+            "boundary_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x80"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"0x80\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "0x80", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/invalid_00.json",
+            "invalid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=abc"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "abc", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/invalid_01.json",
+            "invalid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1.5"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1.5\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "1.5", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/invalid_02.json",
+            "invalid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"0x\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "0x", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/invalid_03.json",
+            "invalid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=_1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"_1\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "_1", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "-f", "-42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/usage_with_default.json",
+            "usage_with_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "5", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/valid_04.json",
+            "valid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0X1f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/valid_05.json",
+            "valid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0o17"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/valid_then_invalid.json",
+            "valid_then_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "--flag=abc", "pos"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "abc", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int8/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag= 1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \" 1\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, " 1", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/boundary_00.json",
+            "boundary_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-32768"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-32768", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/boundary_01.json",
+            "boundary_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=32767"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "32767", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/boundary_02.json",
+            "boundary_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=32768"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"32768\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "32768", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/boundary_03.json",
+            "boundary_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-32769"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-32769\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "-32769", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/invalid_00.json",
+            "invalid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=abc"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "abc", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/invalid_01.json",
+            "invalid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1.5"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1.5\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "1.5", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/invalid_02.json",
+            "invalid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"0x\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "0x", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/invalid_03.json",
+            "invalid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=_1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"_1\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "_1", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "-f", "-42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/usage_with_default.json",
+            "usage_with_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "5", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/valid_04.json",
+            "valid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0X1f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/valid_05.json",
+            "valid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0o17"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/valid_then_invalid.json",
+            "valid_then_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "--flag=abc", "pos"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "abc", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int16/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag= 1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \" 1\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, " 1", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/boundary_00.json",
+            "boundary_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-2147483648"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-2147483648", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/boundary_01.json",
+            "boundary_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=2147483647"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "2147483647", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/boundary_02.json",
+            "boundary_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=2147483648"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"2147483648\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "2147483648", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/boundary_03.json",
+            "boundary_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-2147483649"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-2147483649\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "-2147483649", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/invalid_00.json",
+            "invalid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=abc"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "abc", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/invalid_01.json",
+            "invalid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1.5"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1.5\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "1.5", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/invalid_02.json",
+            "invalid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"0x\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "0x", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/invalid_03.json",
+            "invalid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=_1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"_1\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "_1", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "-f", "-42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/usage_with_default.json",
+            "usage_with_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "5", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/valid_04.json",
+            "valid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0X1f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/valid_05.json",
+            "valid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0o17"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/valid_then_invalid.json",
+            "valid_then_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "--flag=abc", "pos"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "abc", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int32/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag= 1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \" 1\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, " 1", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/boundary_00.json",
+            "boundary_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-9223372036854775808"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-9223372036854775808", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/boundary_01.json",
+            "boundary_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=9223372036854775807"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "9223372036854775807", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/boundary_02.json",
+            "boundary_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=9223372036854775808"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"9223372036854775808\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "9223372036854775808", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/boundary_03.json",
+            "boundary_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-9223372036854775809"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-9223372036854775809\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "-9223372036854775809", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/invalid_00.json",
+            "invalid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=abc"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "abc", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/invalid_01.json",
+            "invalid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1.5"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1.5\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "1.5", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/invalid_02.json",
+            "invalid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"0x\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "0x", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/invalid_03.json",
+            "invalid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=_1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"_1\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "_1", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/invalid_04.json",
+            "invalid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1__0"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1__0\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "1__0", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/invalid_05.json",
+            "invalid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1_"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1_\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "1_", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "-f", "-42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/usage_with_default.json",
+            "usage_with_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "-42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "5", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_04.json",
+            "valid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0X1f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_05.json",
+            "valid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0o17"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_06.json",
+            "valid_06",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0O17"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_07.json",
+            "valid_07",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=017"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_08.json",
+            "valid_08",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0b101"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "5", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_09.json",
+            "valid_09",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0B11"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "3", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_10.json",
+            "valid_10",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1_000"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "1000", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_11.json",
+            "valid_11",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x_1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_12.json",
+            "valid_12",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "0", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_13.json",
+            "valid_13",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-0"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "0", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/valid_then_invalid.json",
+            "valid_then_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "--flag=abc", "pos"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "abc", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/int64/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag= 1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \" 1\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, " 1", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/boundary_00.json",
+            "boundary_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=18446744073709551615"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "18446744073709551615", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/boundary_01.json",
+            "boundary_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=18446744073709551616"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"18446744073709551616\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "18446744073709551616", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/invalid_00.json",
+            "invalid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "-1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/invalid_01.json",
+            "invalid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"+1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "+1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/invalid_02.json",
+            "invalid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=abc"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "abc", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/invalid_03.json",
+            "invalid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/invalid_04.json",
+            "invalid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1.0"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1.0\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "1.0", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/invalid_05.json",
+            "invalid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-0"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-0\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "-0", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "-f", "0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/usage_with_default.json",
+            "usage_with_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0o17"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=017"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/valid_04.json",
+            "valid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0b101"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "5", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/valid_05.json",
+            "valid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1_000"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "1000", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/valid_06.json",
+            "valid_06",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "0", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/valid_then_invalid.json",
+            "valid_then_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "--flag=-1", "pos"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "-1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag= 1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \" 1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, " 1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/boundary_00.json",
+            "boundary_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=255"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "255", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/boundary_01.json",
+            "boundary_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=256"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"256\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "256", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/boundary_02.json",
+            "boundary_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0xff"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "255", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/boundary_03.json",
+            "boundary_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x100"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"0x100\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "0x100", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/invalid_00.json",
+            "invalid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "-1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/invalid_01.json",
+            "invalid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"+1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "+1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/invalid_02.json",
+            "invalid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=abc"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "abc", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "-f", "0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/usage_with_default.json",
+            "usage_with_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0o17"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=017"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/valid_then_invalid.json",
+            "valid_then_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "--flag=-1", "pos"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "-1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint8/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint8", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag= 1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \" 1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, " 1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/boundary_00.json",
+            "boundary_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=65535"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "65535", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/boundary_01.json",
+            "boundary_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=65536"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"65536\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "65536", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/invalid_00.json",
+            "invalid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "-1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/invalid_01.json",
+            "invalid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"+1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "+1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/invalid_02.json",
+            "invalid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=abc"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "abc", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "-f", "0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/usage_with_default.json",
+            "usage_with_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0o17"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=017"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/valid_then_invalid.json",
+            "valid_then_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "--flag=-1", "pos"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "-1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint16/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint16", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag= 1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \" 1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, " 1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/boundary_00.json",
+            "boundary_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=4294967295"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "4294967295", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/boundary_01.json",
+            "boundary_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=4294967296"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"4294967296\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "4294967296", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/invalid_00.json",
+            "invalid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "-1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/invalid_01.json",
+            "invalid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"+1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "+1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/invalid_02.json",
+            "invalid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=abc"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "abc", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "-f", "0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/usage_with_default.json",
+            "usage_with_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0o17"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=017"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/valid_then_invalid.json",
+            "valid_then_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "--flag=-1", "pos"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "-1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint32/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint32", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag= 1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \" 1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, " 1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/boundary_00.json",
+            "boundary_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=18446744073709551615"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "18446744073709551615", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/boundary_01.json",
+            "boundary_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=18446744073709551616"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"18446744073709551616\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "18446744073709551616", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/default_only.json",
+            "default_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/empty.json",
+            "empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/invalid_00.json",
+            "invalid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "-1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/invalid_01.json",
+            "invalid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=+1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"+1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "+1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/invalid_02.json",
+            "invalid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=abc"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"abc\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "abc", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/invalid_03.json",
+            "invalid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/invalid_04.json",
+            "invalid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1.0"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"1.0\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "1.0", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/invalid_05.json",
+            "invalid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=-0"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-0\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "-0", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "-f", "0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/usage_with_default.json",
+            "usage_with_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/valid_00.json",
+            "valid_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/valid_01.json",
+            "valid_01",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0x1F"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "31", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/valid_02.json",
+            "valid_02",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0o17"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/valid_03.json",
+            "valid_03",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=017"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "15", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/valid_04.json",
+            "valid_04",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0b101"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "5", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/valid_05.json",
+            "valid_05",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=1_000"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "1000", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/valid_06.json",
+            "valid_06",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=0"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "0", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/valid_then_invalid.json",
+            "valid_then_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=42", "--flag=-1", "pos"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, "-1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "42", "7", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/kinds/uint64/whitespace_00.json",
+            "whitespace_00",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint64", "flag", "f", "7", "the flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag= 1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \" 1\" for \"-f, --flag\" flag: must be a non-negative integer", True, "", False, "", False, "flag", True, " 1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "7", "7", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/alone_last.json",
+            "alone_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/attached.json",
+            "attached",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f5"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '5' in -5", True, "5", True, "5", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/attached_text.json",
+            "attached_text",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-fab"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/cluster_first_eq.json",
+            "cluster_first_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-af=3b"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"3b\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "3b", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/cluster_last.json",
+            "cluster_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abf", "7"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["7"],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/cluster_last_alone.json",
+            "cluster_last_alone",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abf"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/cluster_middle.json",
+            "cluster_middle",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-afb", "7"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["7"],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/eq_empty.json",
+            "eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f="],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '=' in -=", True, "=", True, "=", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/eq_eq.json",
+            "eq_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f=="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"=\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "=", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/eq_value.json",
+            "eq_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f=5"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"5\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "5", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/long_eq.json",
+            "long_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=6"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"6\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "6", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/long_eq_empty.json",
+            "long_eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be true or false", True, "", False, "", False, "flag", True, "", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/long_next.json",
+            "long_next",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag", "6"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["6"],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/long_next_dash.json",
+            "long_next_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag", "-a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/long_noarg.json",
+            "long_noarg",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/next_dash_number.json",
+            "next_dash_number",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-1"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '1' in -1", True, "1", True, "1", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/next_empty.json",
+            "next_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", ""],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [""],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/next_flag.json",
+            "next_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/next_lone_dash.json",
+            "next_lone_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-"],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/next_long_flag.json",
+            "next_long_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "--beta"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/next_terminator.json",
+            "next_terminator",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "--", "x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["x"],
+            0,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/next_text.json",
+            "next_text",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "word"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["word"],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/next_value.json",
+            "next_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["5"],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-ff"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/bool/repeated_tokens.json",
+            "repeated_tokens",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/alone_last.json",
+            "alone_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/attached.json",
+            "attached",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f5"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '5' in -5", True, "5", True, "5", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/attached_text.json",
+            "attached_text",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-fab"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/cluster_first_eq.json",
+            "cluster_first_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-af=3b"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"3b\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \"3b\": invalid syntax", True, "", False, "", False, "flag", True, "3b", True, "strconv.ParseInt: parsing \"3b\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/cluster_last.json",
+            "cluster_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abf", "7"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "7", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/cluster_last_alone.json",
+            "cluster_last_alone",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abf"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/cluster_middle.json",
+            "cluster_middle",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-afb", "7"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["7"],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/eq_empty.json",
+            "eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f="],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '=' in -=", True, "=", True, "=", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/eq_eq.json",
+            "eq_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f=="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"=\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \"=\": invalid syntax", True, "", False, "", False, "flag", True, "=", True, "strconv.ParseInt: parsing \"=\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/eq_value.json",
+            "eq_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f=5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "5", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/long_eq.json",
+            "long_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=6"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "6", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/long_eq_empty.json",
+            "long_eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \"\": invalid syntax", True, "", False, "", False, "flag", True, "", True, "strconv.ParseInt: parsing \"\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/long_next.json",
+            "long_next",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag", "6"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["6"],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/long_next_dash.json",
+            "long_next_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag", "-a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/long_noarg.json",
+            "long_noarg",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/next_dash_number.json",
+            "next_dash_number",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-1"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '1' in -1", True, "1", True, "1", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/next_empty.json",
+            "next_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", ""],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \"\": invalid syntax", True, "", False, "", False, "flag", True, "", True, "strconv.ParseInt: parsing \"\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/next_flag.json",
+            "next_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/next_lone_dash.json",
+            "next_lone_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-"],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/next_long_flag.json",
+            "next_long_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "--beta"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/next_terminator.json",
+            "next_terminator",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "--", "x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["x"],
+            0,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/next_text.json",
+            "next_text",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "word"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"word\" for \"-f, --flag\" flag: strconv.ParseInt: parsing \"word\": invalid syntax", True, "", False, "", False, "flag", True, "word", True, "strconv.ParseInt: parsing \"word\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/next_value.json",
+            "next_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "5", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-ff"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "2", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/count/repeated_tokens.json",
+            "repeated_tokens",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "flag", "f", "0", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "2", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/alone_last.json",
+            "alone_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/attached.json",
+            "attached",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f5"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '5' in -5", True, "5", True, "5", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/attached_text.json",
+            "attached_text",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-fab"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/cluster_first_eq.json",
+            "cluster_first_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-af=3b"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"3b\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "3b", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "9", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/cluster_last.json",
+            "cluster_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abf", "7"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "7", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/cluster_last_alone.json",
+            "cluster_last_alone",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abf"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/cluster_middle.json",
+            "cluster_middle",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-afb", "7"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["7"],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/eq_empty.json",
+            "eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f="],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '=' in -=", True, "=", True, "=", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/eq_eq.json",
+            "eq_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f=="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"=\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "=", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "9", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/eq_value.json",
+            "eq_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f=5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "5", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/long_eq.json",
+            "long_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=6"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "6", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/long_eq_empty.json",
+            "long_eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "9", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/long_next.json",
+            "long_next",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag", "6"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["6"],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/long_next_dash.json",
+            "long_next_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag", "-a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/long_noarg.json",
+            "long_noarg",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/next_dash_number.json",
+            "next_dash_number",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-1"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '1' in -1", True, "1", True, "1", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/next_empty.json",
+            "next_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", ""],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "9", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/next_flag.json",
+            "next_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/next_lone_dash.json",
+            "next_lone_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-"],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/next_long_flag.json",
+            "next_long_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "--beta"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/next_terminator.json",
+            "next_terminator",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "--", "x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["x"],
+            0,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/next_text.json",
+            "next_text",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "word"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"word\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "word", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "9", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/next_value.json",
+            "next_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "5", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-ff"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_noopt/repeated_tokens.json",
+            "repeated_tokens",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "9", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "9", "1", "9", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/alone_last.json",
+            "alone_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f"],
+            "",
+            ErrorExpect("VALUE_REQUIRED", "flag needs an argument: 'f' in -f", True, "f", True, "f", True, "flag", True, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/attached.json",
+            "attached",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "5", "1", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/attached_text.json",
+            "attached_text",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-fab"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"ab\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "ab", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/cluster_first_eq.json",
+            "cluster_first_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-af=3b"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"3b\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "3b", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/cluster_last.json",
+            "cluster_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abf", "7"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "7", "1", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/cluster_last_alone.json",
+            "cluster_last_alone",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abf"],
+            "",
+            ErrorExpect("VALUE_REQUIRED", "flag needs an argument: 'f' in -f", True, "f", True, "f", True, "flag", True, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/cluster_middle.json",
+            "cluster_middle",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-afb", "7"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"b\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "b", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/eq_empty.json",
+            "eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"=\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "=", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/eq_eq.json",
+            "eq_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f=="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"=\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "=", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/eq_value.json",
+            "eq_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f=5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "5", "1", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/long_eq.json",
+            "long_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=6"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "6", "1", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/long_eq_empty.json",
+            "long_eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/long_next.json",
+            "long_next",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag", "6"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "6", "1", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/long_next_dash.json",
+            "long_next_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag", "-a"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-a\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "-a", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/long_noarg.json",
+            "long_noarg",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag"],
+            "",
+            ErrorExpect("VALUE_REQUIRED", "flag needs an argument: --flag", True, "flag", True, "", True, "flag", True, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/next_dash_number.json",
+            "next_dash_number",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-1"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "-1", "1", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/next_empty.json",
+            "next_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", ""],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/next_flag.json",
+            "next_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-a"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-a\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "-a", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/next_lone_dash.json",
+            "next_lone_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "-", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/next_long_flag.json",
+            "next_long_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "--beta"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"--beta\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "--beta", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/next_terminator.json",
+            "next_terminator",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "--", "x"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"--\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "--", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/next_text.json",
+            "next_text",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "word"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"word\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "word", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/next_value.json",
+            "next_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "5", "1", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-ff"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"f\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "f", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/int_required/repeated_tokens.json",
+            "repeated_tokens",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "flag", "f", "1", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-f"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-f\" for \"-f, --flag\" flag: must be an integer", True, "", False, "", False, "flag", True, "-f", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "1", "1", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/alone_last.json",
+            "alone_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/attached.json",
+            "attached",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f5"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '5' in -5", True, "5", True, "5", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/attached_text.json",
+            "attached_text",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-fab"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/cluster_first_eq.json",
+            "cluster_first_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-af=3b"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "3b", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/cluster_last.json",
+            "cluster_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abf", "7"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "7", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/cluster_last_alone.json",
+            "cluster_last_alone",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abf"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/cluster_middle.json",
+            "cluster_middle",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-afb", "7"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["7"],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/eq_empty.json",
+            "eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f="],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '=' in -=", True, "=", True, "=", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/eq_eq.json",
+            "eq_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f=="],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "=", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/eq_value.json",
+            "eq_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f=5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "5", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/long_eq.json",
+            "long_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=6"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "6", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/long_eq_empty.json",
+            "long_eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/long_next.json",
+            "long_next",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag", "6"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["6"],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/long_next_dash.json",
+            "long_next_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag", "-a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/long_noarg.json",
+            "long_noarg",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/next_dash_number.json",
+            "next_dash_number",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-1"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '1' in -1", True, "1", True, "1", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/next_empty.json",
+            "next_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", ""],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/next_flag.json",
+            "next_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/next_lone_dash.json",
+            "next_lone_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-"],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/next_long_flag.json",
+            "next_long_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "--beta"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/next_terminator.json",
+            "next_terminator",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "--", "x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["x"],
+            0,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/next_text.json",
+            "next_text",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "word"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "word", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/next_value.json",
+            "next_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "5", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-ff"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_noopt/repeated_tokens.json",
+            "repeated_tokens",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "dflt", True, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "dflt", "init", "dflt", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/alone_last.json",
+            "alone_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f"],
+            "",
+            ErrorExpect("VALUE_REQUIRED", "flag needs an argument: 'f' in -f", True, "f", True, "f", True, "flag", True, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "init", "init", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/attached.json",
+            "attached",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "5", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/attached_text.json",
+            "attached_text",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-fab"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "ab", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/cluster_first_eq.json",
+            "cluster_first_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-af=3b"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "3b", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/cluster_last.json",
+            "cluster_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abf", "7"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "7", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/cluster_last_alone.json",
+            "cluster_last_alone",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abf"],
+            "",
+            ErrorExpect("VALUE_REQUIRED", "flag needs an argument: 'f' in -f", True, "f", True, "f", True, "flag", True, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "true", "false", "true", True), FlagExpect("flag", "init", "init", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/cluster_middle.json",
+            "cluster_middle",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-afb", "7"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["7"],
+            -1,
+            2,
+            [FlagExpect("alpha", "true", "false", "true", True), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "b", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/eq_empty.json",
+            "eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f="],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "=", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/eq_eq.json",
+            "eq_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f=="],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "=", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/eq_value.json",
+            "eq_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f=5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "5", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/long_eq.json",
+            "long_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=6"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "6", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/long_eq_empty.json",
+            "long_eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag="],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/long_next.json",
+            "long_next",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag", "6"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "6", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/long_next_dash.json",
+            "long_next_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag", "-a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "-a", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/long_noarg.json",
+            "long_noarg",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag"],
+            "",
+            ErrorExpect("VALUE_REQUIRED", "flag needs an argument: --flag", True, "flag", True, "", True, "flag", True, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "init", "init", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/next_dash_number.json",
+            "next_dash_number",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-1"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "-1", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/next_empty.json",
+            "next_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", ""],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/next_flag.json",
+            "next_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "-a", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/next_lone_dash.json",
+            "next_lone_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "-", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/next_long_flag.json",
+            "next_long_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "--beta"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "--beta", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/next_terminator.json",
+            "next_terminator",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "--", "x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["x"],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "--", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/next_text.json",
+            "next_text",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "word"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "word", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/next_value.json",
+            "next_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "5", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/repeated.json",
+            "repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-ff"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "f", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/string_required/repeated_tokens.json",
+            "repeated_tokens",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "flag", "f", "init", "flag usage", "", False, False, "", ""), CaseFlag("bool", "alpha", "a", "false", "alpha usage", "", False, False, "", ""), CaseFlag("bool", "beta", "b", "false", "beta usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-f", "-f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("alpha", "false", "false", "true", False), FlagExpect("beta", "false", "false", "true", False), FlagExpect("flag", "-f", "init", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/misc/abcn1234.json",
+            "abcn1234",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "a", "a", "false", "a usage", "", False, False, "", ""), CaseFlag("bool", "b", "b", "false", "b usage", "", False, False, "", ""), CaseFlag("bool", "c", "c", "false", "c usage", "", False, False, "", ""), CaseFlag("int", "n", "n", "0", "n usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abcn1234"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            4,
+            [FlagExpect("a", "true", "false", "true", True), FlagExpect("b", "true", "false", "true", True), FlagExpect("c", "true", "false", "true", True), FlagExpect("n", "1234", "0", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/misc/abcs_hello.json",
+            "abcs_hello",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "a", "a", "false", "a usage", "", False, False, "", ""), CaseFlag("bool", "b", "b", "false", "b usage", "", False, False, "", ""), CaseFlag("bool", "c", "c", "false", "c usage", "", False, False, "", ""), CaseFlag("string", "s", "s", "", "s usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abcs", "hello"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            4,
+            [FlagExpect("a", "true", "false", "true", True), FlagExpect("b", "true", "false", "true", True), FlagExpect("c", "true", "false", "true", True), FlagExpect("s", "hello", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/misc/as_error.json",
+            "as_error",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "a", "a", "false", "a usage", "", False, False, "", ""), CaseFlag("string", "s", "s", "", "s usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-as"],
+            "",
+            ErrorExpect("VALUE_REQUIRED", "flag needs an argument: 's' in -s", True, "s", True, "s", True, "s", True, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("a", "true", "false", "true", True), FlagExpect("s", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/misc/digit_shorthand.json",
+            "digit_shorthand",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "one", "1", "false", "one usage", "", False, False, "", ""), CaseFlag("int", "n", "n", "0", "n usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-1n", "5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("n", "5", "0", "", True), FlagExpect("one", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/misc/empty_token.json",
+            "empty_token",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "a", "a", "false", "a usage", "", False, False, "", "")],
+            [],
+            [],
+            ["", "-a", ""],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["", ""],
+            -1,
+            1,
+            [FlagExpect("a", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/misc/eq_letter_noopt.json",
+            "eq_letter_noopt",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "a", "a", "false", "a usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-a="],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '=' in -=", True, "=", True, "=", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("a", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/misc/eq_letter_required.json",
+            "eq_letter_required",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "s", "s", "", "s usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-s="],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("s", "=", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/misc/negative_number_as_shorthand.json",
+            "negative_number_as_shorthand",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "n", "n", "0", "n usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-1"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: '1' in -1", True, "1", True, "1", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("n", "0", "0", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/misc/single_dash.json",
+            "single_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "a", "a", "false", "a usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-", "-a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-"],
+            -1,
+            1,
+            [FlagExpect("a", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/misc/unknown_mid_cluster.json",
+            "unknown_mid_cluster",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "a", "a", "false", "a usage", "", False, False, "", ""), CaseFlag("bool", "b", "b", "false", "b usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-abz"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'z' in -z", True, "z", True, "z", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("a", "true", "false", "true", True), FlagExpect("b", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/short/misc/vb_noopt.json",
+            "vb_noopt",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "v", "v", "", "v usage", "x", True, False, "", ""), CaseFlag("bool", "b", "b", "false", "b usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-vb"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("b", "true", "false", "true", True), FlagExpect("v", "x", "", "x", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/args_len_at_dash_middle.json",
+            "args_len_at_dash_middle",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "b", "", "false", "b usage", "", False, False, "", "")],
+            [],
+            [],
+            ["x", "--b", "y", "--", "z", "--b"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["x", "y", "z", "--b"],
+            2,
+            1,
+            [FlagExpect("b", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/deprecated_normalized_alias_typed.json",
+            "deprecated_normalized_alias_typed",
+            SetSpec("test", True, True, "error", "alias_old_valid", 0),
+            [CaseFlag("string", "valid-flag", "", "", "valid-flag usage", "", False, False, "stop", "")],
+            [],
+            [],
+            ["--old_valid_flag=1", "--valid_flag=2", "--valid-flag=3"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "Flag --old_valid_flag has been deprecated, stop\nFlag --valid_flag has been deprecated, stop\nFlag --valid-flag has been deprecated, stop\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("valid.flag", "3", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/deprecated_parse_all_no_warning.json",
+            "deprecated_parse_all_no_warning",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "old", "o", "false", "old usage", "", False, False, "use --new", "use --old")],
+            [],
+            [],
+            ["--old", "-o"],
+            "parse_all",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "Flag shorthand -o has been deprecated, use --old\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("old", "false", "false", "true", False)],
+            [("old", "true"), ("old", "true")],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/deprecated_shorthand_and_flag.json",
+            "deprecated_shorthand_and_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "num", "n", "0", "num usage", "", False, False, "gone", "use --num")],
+            [],
+            [],
+            ["-n", "3", "--num=4"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "Flag shorthand -n has been deprecated, use --num\nFlag --num has been deprecated, gone\nFlag --num has been deprecated, gone\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("num", "4", "0", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/deprecated_shorthand_cluster.json",
+            "deprecated_shorthand_cluster",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "aa", "a", "false", "aa usage", "", False, False, "", "no -a"), CaseFlag("bool", "bb", "b", "false", "bb usage", "", False, False, "", "no -b")],
+            [],
+            [],
+            ["-ab", "-a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "Flag shorthand -a has been deprecated, no -a\nFlag shorthand -b has been deprecated, no -b\nFlag shorthand -a has been deprecated, no -a\n",
+            [],
+            -1,
+            2,
+            [FlagExpect("aa", "true", "false", "true", True), FlagExpect("bb", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/deprecated_via_shorthand.json",
+            "deprecated_via_shorthand",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "old", "o", "false", "old usage", "", False, False, "use --new", "")],
+            [],
+            [],
+            ["-o"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "Flag --old has been deprecated, use --new\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("old", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/double_terminator.json",
+            "double_terminator",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "b", "", "false", "b usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--", "--"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--"],
+            0,
+            0,
+            [FlagExpect("b", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/help_after_terminator.json",
+            "help_after_terminator",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--", "--help"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--help"],
+            0,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/help_cluster.json",
+            "help_cluster",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-fh", "x"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n  -f, --flag[=true|false]   flag usage\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/help_empty_set_name.json",
+            "help_empty_set_name",
+            SetSpec("", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of :\n  -f, --flag[=true|false]   flag usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/help_eq_value.json",
+            "help_eq_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help=false"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n  -f, --flag[=true|false]   flag usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/help_long_defined_as_short_h.json",
+            "help_long_defined_as_short_h",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "host", "h", "false", "host usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n  -h, --host[=true|false]   host usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("host", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/help_short_defined.json",
+            "help_short_defined",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "host", "h", "false", "host usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-h"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("host", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/help_short_undefined.json",
+            "help_short_undefined",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "flag usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-h"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n  -f, --flag[=true|false]   flag usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/help_usage_lists_flags.json",
+            "help_usage_lists_flags",
+            SetSpec("app", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "f", "false", "a flag", "", False, False, "", ""), CaseFlag("string", "name", "n", "x", "a name", "", False, False, "", ""), CaseFlag("int", "hidden", "", "0", "hidden usage", "", False, True, "", "")],
+            [],
+            [],
+            ["--help"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of app:\n  -f, --flag[=true|false]   a flag\n  -n, --name string         a name (default \"x\")\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False), FlagExpect("hidden", "0", "0", "", False), FlagExpect("name", "x", "x", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/hidden_and_deprecated_usage.json",
+            "hidden_and_deprecated_usage",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "visible", "", "false", "visible usage", "", False, False, "", ""), CaseFlag("bool", "secret", "", "false", "secret usage", "", False, True, "", ""), CaseFlag("bool", "old", "", "false", "old usage", "", False, False, "use --visible", "")],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("old", "false", "false", "true", False), FlagExpect("secret", "false", "false", "true", False), FlagExpect("visible", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/long_bool_next_positional.json",
+            "long_bool_next_positional",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "b", "", "false", "b usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--b", "false"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["false"],
+            -1,
+            1,
+            [FlagExpect("b", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/long_negative_int.json",
+            "long_negative_int",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "n", "", "0", "n usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--n", "-1"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("n", "-1", "0", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/long_noopt_empty_override.json",
+            "long_noopt_empty_override",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "b", "", "false", "b usage", "", True, False, "", "")],
+            [],
+            [],
+            ["--b", "false"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("b", "false", "false", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/long_value_dash.json",
+            "long_value_dash",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "s", "", "", "s usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--s", "-x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("s", "-x", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/long_value_empty.json",
+            "long_value_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "s", "", "", "s usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--s", ""],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("s", "", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/long_value_terminator.json",
+            "long_value_terminator",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "s", "", "", "s usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--s", "--", "x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["x"],
+            -1,
+            1,
+            [FlagExpect("s", "--", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/long_value_with_eq.json",
+            "long_value_with_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "s", "", "", "s usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--s=a=b=c"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("s", "a=b=c", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/normalize_after_definition.json",
+            "normalize_after_definition",
+            SetSpec("test", True, True, "error", "word_sep_dot", 3),
+            [CaseFlag("bool", "a-b", "", "false", "a-b usage", "", False, False, "", ""), CaseFlag("bool", "c_d", "", "false", "c_d usage", "", False, False, "", ""), CaseFlag("bool", "e.f", "", "false", "e.f usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--a_b", "--c-d", "--e-f"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("a.b", "true", "false", "true", True), FlagExpect("c.d", "true", "false", "true", True), FlagExpect("e.f", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/normalize_unsorted_order.json",
+            "normalize_unsorted_order",
+            SetSpec("test", False, True, "error", "word_sep_dot", 1),
+            [CaseFlag("bool", "z-z", "", "false", "z-z usage", "", False, False, "", ""), CaseFlag("bool", "a_a", "", "false", "a_a usage", "", False, False, "", ""), CaseFlag("bool", "m-m", "", "false", "m-m usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--m_m", "--z.z"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("z.z", "true", "false", "true", True), FlagExpect("a.a", "false", "false", "true", False), FlagExpect("m.m", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/set_before_parse.json",
+            "set_before_parse",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "s", "", "", "s usage", "", False, False, "", ""), CaseFlag("int", "n", "", "0", "n usage", "", False, False, "", "")],
+            [("s", "early"), ("missing", "x"), ("n", "abc"), ("n", "0x10")],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("n", "16", "0", "", True), FlagExpect("s", "early", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/set_deprecated_name_as_given.json",
+            "set_deprecated_name_as_given",
+            SetSpec("test", True, True, "error", "word_sep_dot", 0),
+            [CaseFlag("string", "valid-flag", "", "", "valid-flag usage", "", False, False, "stop", "")],
+            [("valid_flag", "1")],
+            [],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "Flag --valid_flag has been deprecated, stop\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("valid.flag", "1", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/sorted_visit.json",
+            "sorted_visit",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "b", "", "false", "b usage", "", False, False, "", ""), CaseFlag("bool", "B", "", "false", "B usage", "", False, False, "", ""), CaseFlag("bool", "a", "", "false", "a usage", "", False, False, "", ""), CaseFlag("bool", "A", "", "false", "A usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--b", "--A", "--a"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("A", "true", "false", "true", True), FlagExpect("B", "false", "false", "true", False), FlagExpect("a", "true", "false", "true", True), FlagExpect("b", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/misc/unsorted_visit.json",
+            "unsorted_visit",
+            SetSpec("test", False, True, "error", "identity", 0),
+            [CaseFlag("bool", "b", "", "false", "b usage", "", False, False, "", ""), CaseFlag("bool", "B", "", "false", "B usage", "", False, False, "", ""), CaseFlag("bool", "a", "", "false", "a usage", "", False, False, "", ""), CaseFlag("bool", "A", "", "false", "A usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--b", "--A", "--a", "--b"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("b", "true", "false", "true", True), FlagExpect("B", "false", "false", "true", False), FlagExpect("a", "true", "false", "true", True), FlagExpect("A", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/after_terminator.json",
+            "after_terminator",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--", "--x", "-y"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x", "-y"],
+            0,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/bad_syntax.json",
+            "bad_syntax",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["---x"],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: ---x", True, "", False, "", False, "", False, "", False, "", False, "---x", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/bad_syntax_eq.json",
+            "bad_syntax_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--=x"],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: --=x", True, "", False, "", False, "", False, "", False, "", False, "--=x", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/bad_syntax_eq_only.json",
+            "bad_syntax_eq_only",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--="],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: --=", True, "", False, "", False, "", False, "", False, "", False, "--=", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/cluster_known_value_rest.json",
+            "cluster_known_value_rest",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-ksxy", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            2,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "xy", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/cluster_mixed.json",
+            "cluster_mixed",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kxy", "val", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -xy", True, "x", True, "xy", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/cluster_unknown_eq.json",
+            "cluster_unknown_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kx=v", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -x=v", True, "x", True, "x=v", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/cluster_unknown_first.json",
+            "cluster_unknown_first",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xk", "val", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -xk", True, "x", True, "xk", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/cluster_with_value.json",
+            "cluster_with_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xks", "sv", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -xks", True, "x", True, "xks", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/help_in_cluster.json",
+            "help_in_cluster",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kh", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/help_long.json",
+            "help_long",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/help_long_eq.json",
+            "help_long_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help=x", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/help_short.json",
+            "help_short",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-h", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/long.json",
+            "long",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "val", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_FLAG", "unknown flag: --x", True, "x", True, "", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/long_eq.json",
+            "long_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x=v", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_FLAG", "unknown flag: --x", True, "x", True, "", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/long_last.json",
+            "long_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x"],
+            "",
+            ErrorExpect("UNKNOWN_FLAG", "unknown flag: --x", True, "x", True, "", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/long_next_empty.json",
+            "long_next_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_FLAG", "unknown flag: --x", True, "x", True, "", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/long_next_flag.json",
+            "long_next_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "--known", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_FLAG", "unknown flag: --x", True, "x", True, "", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/many_unknown.json",
+            "many_unknown",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xyz", "--a", "--b=1", "-k", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -xyz", True, "x", True, "xyz", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/parse_all_mixed.json",
+            "parse_all_mixed",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kxy", "val", "--z=1", "--str", "v", "pos", "--w"],
+            "parse_all",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -xy", True, "x", True, "xy", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [("known", "true")],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/short.json",
+            "short",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x", "val", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -x", True, "x", True, "x", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/short_eq.json",
+            "short_eq",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x=v", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -x=v", True, "x", True, "x=v", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/short_eq_empty.json",
+            "short_eq_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x=", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -x=", True, "x", True, "x=", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_interspersed/short_last.json",
+            "short_last",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -x", True, "x", True, "x", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/after_terminator.json",
+            "after_terminator",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--", "--x", "-y"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x", "-y"],
+            0,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/bad_syntax.json",
+            "bad_syntax",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["---x"],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: ---x", True, "", False, "", False, "", False, "", False, "", False, "---x", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/bad_syntax_eq.json",
+            "bad_syntax_eq",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--=x"],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: --=x", True, "", False, "", False, "", False, "", False, "", False, "--=x", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/bad_syntax_eq_only.json",
+            "bad_syntax_eq_only",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--="],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: --=", True, "", False, "", False, "", False, "", False, "", False, "--=", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/cluster_known_value_rest.json",
+            "cluster_known_value_rest",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-ksxy", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            2,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "xy", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/cluster_mixed.json",
+            "cluster_mixed",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kxy", "val", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -xy", True, "x", True, "xy", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/cluster_unknown_eq.json",
+            "cluster_unknown_eq",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kx=v", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -x=v", True, "x", True, "x=v", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/cluster_unknown_first.json",
+            "cluster_unknown_first",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xk", "val", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -xk", True, "x", True, "xk", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/cluster_with_value.json",
+            "cluster_with_value",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xks", "sv", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -xks", True, "x", True, "xks", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/help_in_cluster.json",
+            "help_in_cluster",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kh", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/help_long.json",
+            "help_long",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/help_long_eq.json",
+            "help_long_eq",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help=x", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/help_short.json",
+            "help_short",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-h", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/long.json",
+            "long",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "val", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_FLAG", "unknown flag: --x", True, "x", True, "", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/long_eq.json",
+            "long_eq",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x=v", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_FLAG", "unknown flag: --x", True, "x", True, "", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/long_last.json",
+            "long_last",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x"],
+            "",
+            ErrorExpect("UNKNOWN_FLAG", "unknown flag: --x", True, "x", True, "", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/long_next_empty.json",
+            "long_next_empty",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_FLAG", "unknown flag: --x", True, "x", True, "", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/long_next_flag.json",
+            "long_next_flag",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "--known", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_FLAG", "unknown flag: --x", True, "x", True, "", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/many_unknown.json",
+            "many_unknown",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xyz", "--a", "--b=1", "-k", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -xyz", True, "x", True, "xyz", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/parse_all_mixed.json",
+            "parse_all_mixed",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kxy", "val", "--z=1", "--str", "v", "pos", "--w"],
+            "parse_all",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -xy", True, "x", True, "xy", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [("known", "true")],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/short.json",
+            "short",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x", "val", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -x", True, "x", True, "x", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/short_eq.json",
+            "short_eq",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x=v", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -x=v", True, "x", True, "x=v", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/short_eq_empty.json",
+            "short_eq_empty",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x=", "pos"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -x=", True, "x", True, "x=", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/error_nointerspersed/short_last.json",
+            "short_last",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'x' in -x", True, "x", True, "x", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/after_terminator.json",
+            "after_terminator",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--", "--x", "-y"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x", "-y"],
+            0,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/bad_syntax.json",
+            "bad_syntax",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["---x"],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: ---x", True, "", False, "", False, "", False, "", False, "", False, "---x", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/bad_syntax_eq.json",
+            "bad_syntax_eq",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--=x"],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: --=x", True, "", False, "", False, "", False, "", False, "", False, "--=x", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/bad_syntax_eq_only.json",
+            "bad_syntax_eq_only",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--="],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: --=", True, "", False, "", False, "", False, "", False, "", False, "--=", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/cluster_known_value_rest.json",
+            "cluster_known_value_rest",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-ksxy", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            2,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "xy", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/cluster_mixed.json",
+            "cluster_mixed",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kxy", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/cluster_unknown_eq.json",
+            "cluster_unknown_eq",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kx=v", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/cluster_unknown_first.json",
+            "cluster_unknown_first",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xk", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["val", "pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/cluster_with_value.json",
+            "cluster_with_value",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xks", "sv", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            2,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "sv", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/help_in_cluster.json",
+            "help_in_cluster",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kh", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/help_long.json",
+            "help_long",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/help_long_eq.json",
+            "help_long_eq",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help=x", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/help_short.json",
+            "help_short",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-h", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/long.json",
+            "long",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/long_eq.json",
+            "long_eq",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x=v", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/long_last.json",
+            "long_last",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/long_next_empty.json",
+            "long_next_empty",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/long_next_flag.json",
+            "long_next_flag",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "--known", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/many_unknown.json",
+            "many_unknown",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xyz", "--a", "--b=1", "-k", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/parse_all_mixed.json",
+            "parse_all_mixed",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kxy", "val", "--z=1", "--str", "v", "pos", "--w"],
+            "parse_all",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [("known", "true"), ("str", "v")],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/short.json",
+            "short",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/short_eq.json",
+            "short_eq",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x=v", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/short_eq_empty.json",
+            "short_eq_empty",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x=", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_interspersed/short_last.json",
+            "short_last",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/after_terminator.json",
+            "after_terminator",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--", "--x", "-y"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x", "-y"],
+            0,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/bad_syntax.json",
+            "bad_syntax",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["---x"],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: ---x", True, "", False, "", False, "", False, "", False, "", False, "---x", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/bad_syntax_eq.json",
+            "bad_syntax_eq",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--=x"],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: --=x", True, "", False, "", False, "", False, "", False, "", False, "--=x", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/bad_syntax_eq_only.json",
+            "bad_syntax_eq_only",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--="],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: --=", True, "", False, "", False, "", False, "", False, "", False, "--=", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/cluster_known_value_rest.json",
+            "cluster_known_value_rest",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-ksxy", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            2,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "xy", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/cluster_mixed.json",
+            "cluster_mixed",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kxy", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/cluster_unknown_eq.json",
+            "cluster_unknown_eq",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kx=v", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/cluster_unknown_first.json",
+            "cluster_unknown_first",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xk", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["val", "pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/cluster_with_value.json",
+            "cluster_with_value",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xks", "sv", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            2,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "sv", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/help_in_cluster.json",
+            "help_in_cluster",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kh", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/help_long.json",
+            "help_long",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/help_long_eq.json",
+            "help_long_eq",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help=x", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/help_short.json",
+            "help_short",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-h", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/long.json",
+            "long",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/long_eq.json",
+            "long_eq",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x=v", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/long_last.json",
+            "long_last",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/long_next_empty.json",
+            "long_next_empty",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/long_next_flag.json",
+            "long_next_flag",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "--known", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/many_unknown.json",
+            "many_unknown",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xyz", "--a", "--b=1", "-k", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/parse_all_mixed.json",
+            "parse_all_mixed",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kxy", "val", "--z=1", "--str", "v", "pos", "--w"],
+            "parse_all",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos", "--w"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [("known", "true"), ("str", "v")],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/short.json",
+            "short",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/short_eq.json",
+            "short_eq",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x=v", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/short_eq_empty.json",
+            "short_eq_empty",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x=", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/ignore_nointerspersed/short_last.json",
+            "short_last",
+            SetSpec("test", True, False, "ignore", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/after_terminator.json",
+            "after_terminator",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--", "--x", "-y"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x", "-y"],
+            0,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/bad_syntax.json",
+            "bad_syntax",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["---x"],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: ---x", True, "", False, "", False, "", False, "", False, "", False, "---x", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/bad_syntax_eq.json",
+            "bad_syntax_eq",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--=x"],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: --=x", True, "", False, "", False, "", False, "", False, "", False, "--=x", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/bad_syntax_eq_only.json",
+            "bad_syntax_eq_only",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--="],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: --=", True, "", False, "", False, "", False, "", False, "", False, "--=", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/cluster_known_value_rest.json",
+            "cluster_known_value_rest",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-ksxy", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            2,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "xy", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/cluster_mixed.json",
+            "cluster_mixed",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kxy", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-xy", "val", "pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/cluster_unknown_eq.json",
+            "cluster_unknown_eq",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kx=v", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-x=v", "pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/cluster_unknown_first.json",
+            "cluster_unknown_first",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xk", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-x", "val", "pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/cluster_with_value.json",
+            "cluster_with_value",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xks", "sv", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-x", "pos"],
+            -1,
+            2,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "sv", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/help_in_cluster.json",
+            "help_in_cluster",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kh", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/help_long.json",
+            "help_long",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/help_long_eq.json",
+            "help_long_eq",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help=x", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/help_short.json",
+            "help_short",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-h", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/long.json",
+            "long",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x", "val", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/long_eq.json",
+            "long_eq",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x=v", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x=v", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/long_last.json",
+            "long_last",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/long_next_empty.json",
+            "long_next_empty",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x", "", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/long_next_flag.json",
+            "long_next_flag",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "--known", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x", "pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/many_unknown.json",
+            "many_unknown",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xyz", "--a", "--b=1", "-k", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-xyz", "--a", "--b=1", "pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/parse_all_mixed.json",
+            "parse_all_mixed",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kxy", "val", "--z=1", "--str", "v", "pos", "--w"],
+            "parse_all",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-xy", "val", "--z=1", "pos", "--w"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [("known", "true"), ("str", "v")],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/short.json",
+            "short",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-x", "val", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/short_eq.json",
+            "short_eq",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x=v", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-x=v", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/short_eq_empty.json",
+            "short_eq_empty",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x=", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-x=", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_interspersed/short_last.json",
+            "short_last",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-x"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/after_terminator.json",
+            "after_terminator",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--", "--x", "-y"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x", "-y"],
+            0,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/bad_syntax.json",
+            "bad_syntax",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["---x"],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: ---x", True, "", False, "", False, "", False, "", False, "", False, "---x", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/bad_syntax_eq.json",
+            "bad_syntax_eq",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--=x"],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: --=x", True, "", False, "", False, "", False, "", False, "", False, "--=x", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/bad_syntax_eq_only.json",
+            "bad_syntax_eq_only",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--="],
+            "",
+            ErrorExpect("INVALID_SYNTAX", "bad flag syntax: --=", True, "", False, "", False, "", False, "", False, "", False, "--=", True),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/cluster_known_value_rest.json",
+            "cluster_known_value_rest",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-ksxy", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["pos"],
+            -1,
+            2,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "xy", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/cluster_mixed.json",
+            "cluster_mixed",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kxy", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-xy", "val", "pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/cluster_unknown_eq.json",
+            "cluster_unknown_eq",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kx=v", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-x=v", "pos"],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/cluster_unknown_first.json",
+            "cluster_unknown_first",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xk", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-xk", "val", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/cluster_with_value.json",
+            "cluster_with_value",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xks", "sv", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-xks", "sv", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/help_in_cluster.json",
+            "help_in_cluster",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kh", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/help_long.json",
+            "help_long",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/help_long_eq.json",
+            "help_long_eq",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--help=x", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/help_short.json",
+            "help_short",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-h", "pos"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/long.json",
+            "long",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x", "val", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/long_eq.json",
+            "long_eq",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x=v", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x=v", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/long_last.json",
+            "long_last",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/long_next_empty.json",
+            "long_next_empty",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x", "", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/long_next_flag.json",
+            "long_next_flag",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--x", "--known", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--x", "--known", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/many_unknown.json",
+            "many_unknown",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-xyz", "--a", "--b=1", "-k", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-xyz", "--a", "--b=1", "-k", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/parse_all_mixed.json",
+            "parse_all_mixed",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-kxy", "val", "--z=1", "--str", "v", "pos", "--w"],
+            "parse_all",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-xy", "val", "--z=1", "--str", "v", "pos", "--w"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [("known", "true")],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/short.json",
+            "short",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x", "val", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-x", "val", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/short_eq.json",
+            "short_eq",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x=v", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-x=v", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/short_eq_empty.json",
+            "short_eq_empty",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x=", "pos"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-x=", "pos"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/unknown/pass_nointerspersed/short_last.json",
+            "short_last",
+            SetSpec("test", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "known usage", "", False, False, "", ""), CaseFlag("string", "str", "s", "", "str usage", "", False, False, "", ""), CaseFlag("bool", "help-me", "", "false", "help-me usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-x"],
+            -1,
+            0,
+            [FlagExpect("help-me", "false", "false", "true", False), FlagExpect("known", "false", "false", "true", False), FlagExpect("str", "", "", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/bool_invalid.json",
+            "bool_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "bool", "b", "false", "bool usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--bool=maybe"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"maybe\" for \"-b, --bool\" flag: must be true or false", True, "", False, "", False, "bool", True, "maybe", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("bool", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/bool_short_extra_argument.json",
+            "bool_short_extra_argument",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "bool", "b", "false", "bool usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-b", "maybe"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["maybe"],
+            -1,
+            1,
+            [FlagExpect("bool", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/changed_after_dash.json",
+            "changed_after_dash",
+            SetSpec("changedtest", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "changed", "", "false", "changed bool", "", False, False, "", "")],
+            [],
+            [],
+            ["--", "--changed"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--changed"],
+            0,
+            0,
+            [FlagExpect("changed", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/changed_helper.json",
+            "changed_helper",
+            SetSpec("changedtest", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "changed", "", "false", "changed bool", "", False, False, "", ""), CaseFlag("bool", "settrue", "", "true", "true to true", "", False, False, "", ""), CaseFlag("bool", "setfalse", "", "false", "false to false", "", False, False, "", ""), CaseFlag("bool", "unchanged", "", "false", "unchanged bool", "", False, False, "", "")],
+            [],
+            [],
+            ["--changed", "--settrue", "--setfalse=false"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("changed", "true", "false", "true", True), FlagExpect("setfalse", "false", "false", "true", True), FlagExpect("settrue", "true", "true", "true", True), FlagExpect("unchanged", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/count_cases.json",
+            "count_cases",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "verbose", "v", "0", "a counter", "", False, False, "", "")],
+            [],
+            [],
+            ["-v=3", "-v"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("verbose", "4", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/count_consumes_next_arg.json",
+            "count_consumes_next_arg",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "verbose", "v", "0", "a counter", "", False, False, "", "")],
+            [],
+            [],
+            ["-v", "file.txt"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"file.txt\" for \"-v, --verbose\" flag: strconv.ParseInt: parsing \"file.txt\": invalid syntax", True, "", False, "", False, "verbose", True, "file.txt", True, "strconv.ParseInt: parsing \"file.txt\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("verbose", "0", "0", "+1", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/count_invalid.json",
+            "count_invalid",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "verbose", "v", "0", "a counter", "", False, False, "", "")],
+            [],
+            [],
+            ["-vv", "--verbose=a"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"a\" for \"-v, --verbose\" flag: strconv.ParseInt: parsing \"a\": invalid syntax", True, "", False, "", False, "verbose", True, "a", True, "strconv.ParseInt: parsing \"a\": invalid syntax", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("verbose", "2", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/count_mixed.json",
+            "count_mixed",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "verbose", "v", "0", "a counter", "", False, False, "", "")],
+            [],
+            [],
+            ["-v", "--verbose", "-v"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("verbose", "3", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/count_next_dash_arg.json",
+            "count_next_dash_arg",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "verbose", "v", "0", "a counter", "", False, False, "", "")],
+            [],
+            [],
+            ["-v", "-v"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("verbose", "2", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/count_next_number.json",
+            "count_next_number",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "verbose", "v", "0", "a counter", "", False, False, "", "")],
+            [],
+            [],
+            ["-v", "5"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("verbose", "5", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/count_vvv.json",
+            "count_vvv",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "verbose", "v", "0", "a counter", "", False, False, "", "")],
+            [],
+            [],
+            ["-vvv"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("verbose", "3", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/count_zero.json",
+            "count_zero",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("count", "verbose", "v", "0", "a counter", "", False, False, "", "")],
+            [],
+            [],
+            ["--verbose=0"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("verbose", "0", "0", "+1", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/custom_normalized_names.json",
+            "custom_normalized_names",
+            SetSpec("normalized", True, True, "error", "alias_old_valid", 2),
+            [CaseFlag("bool", "valid-flag", "", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "some-other-flag", "", "false", "bool value", "", False, False, "", "")],
+            [],
+            [],
+            ["--old_valid_flag", "--some-other_flag"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("some.other.flag", "true", "false", "true", True), FlagExpect("valid.flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/deprecated_flag_usage.json",
+            "deprecated_flag_usage",
+            SetSpec("bob", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "badflag", "", "true", "always true", "", False, False, "use --good-flag instead", "")],
+            [],
+            [],
+            ["--badflag"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "Flag --badflag has been deprecated, use --good-flag instead\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("badflag", "true", "true", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/deprecated_shorthand_usage.json",
+            "deprecated_shorthand_usage",
+            SetSpec("bob", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "noshorthandflag", "n", "true", "always true", "", False, False, "", "use --noshorthandflag instead")],
+            [],
+            [],
+            ["-n"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "Flag shorthand -n has been deprecated, use --noshorthandflag instead\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("noshorthandflag", "true", "true", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/deprecated_usage_alias.json",
+            "deprecated_usage_alias",
+            SetSpec("bob", True, True, "error", "alias_dir_src", 1),
+            [CaseFlag("string", "src", "", "", "src directory or file", "", False, False, "use --dest", "")],
+            [],
+            [],
+            ["--dir=x"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "Flag --dir has been deprecated, use --dest\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("src", "x", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/deprecated_usage_normalized.json",
+            "deprecated_usage_normalized",
+            SetSpec("bob", True, True, "error", "word_sep_dot", 0),
+            [CaseFlag("bool", "bad-double_flag", "", "true", "always true", "", False, False, "use --good-flag instead", "")],
+            [],
+            [],
+            ["--bad_double_flag"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "Flag --bad_double_flag has been deprecated, use --good-flag instead\n",
+            [],
+            -1,
+            1,
+            [FlagExpect("bad.double.flag", "true", "true", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/help_long_defined.json",
+            "help_long_defined",
+            SetSpec("help test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "", "false", "regular flag", "", False, False, "", ""), CaseFlag("bool", "help", "", "false", "help flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--help"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "false", "false", "true", False), FlagExpect("help", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/help_long_undefined.json",
+            "help_long_undefined",
+            SetSpec("help test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "", "false", "regular flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--help"],
+            "",
+            ErrorExpect("HELP", "pflag: help requested", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            True,
+            "Usage of help test:\n      --flag[=true|false]   regular flag\n",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/help_regular_flag.json",
+            "help_regular_flag",
+            SetSpec("help test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "flag", "", "false", "regular flag", "", False, False, "", "")],
+            [],
+            [],
+            ["--flag=true"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/hidden_flag_usage.json",
+            "hidden_flag_usage",
+            SetSpec("bob", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "secretFlag", "", "true", "shhh", "", False, True, "", "")],
+            [],
+            [],
+            ["--secretFlag"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("secretFlag", "true", "true", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/ignore_unknown_flags.json",
+            "ignore_unknown_flags",
+            SetSpec("test", True, True, "ignore_bool", "identity", 0),
+            [CaseFlag("bool", "boola", "a", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "boolb", "b", "false", "bool2 value", "", False, False, "", ""), CaseFlag("bool", "boolc", "c", "false", "bool3 value", "", False, False, "", ""), CaseFlag("bool", "boold", "d", "false", "bool4 value", "", False, False, "", ""), CaseFlag("bool", "boole", "e", "false", "bool4 value", "", False, False, "", ""), CaseFlag("string", "stringa", "s", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringz", "z", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringx", "x", "0", "string value", "1", True, False, "", ""), CaseFlag("string", "stringy", "y", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringo", "o", "0", "string value", "", False, False, "", "")],
+            [],
+            [],
+            ["-ab", "-cs=xx", "--stringz=something", "--unknown1", "unknown1Value", "-d=true", "-x", "--unknown2=unknown2Value", "-u=unknown3Value", "-p", "unknown4Value", "-q", "-y", "ee", "--unknown7=unknown7value", "--stringo=ovalue", "--unknown8=unknown8value", "--boole", "--unknown6", "", "-uuuuu", "", "--unknown10", "--unknown11"],
+            "parse_all",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("boola", "false", "false", "true", False), FlagExpect("boolb", "false", "false", "true", False), FlagExpect("boolc", "false", "false", "true", False), FlagExpect("boold", "false", "false", "true", False), FlagExpect("boole", "false", "false", "true", False), FlagExpect("stringa", "0", "0", "", False), FlagExpect("stringo", "0", "0", "", False), FlagExpect("stringx", "0", "0", "1", False), FlagExpect("stringy", "0", "0", "", False), FlagExpect("stringz", "0", "0", "", False)],
+            [("boola", "true"), ("boolb", "true"), ("boolc", "true"), ("stringa", "xx"), ("stringz", "something"), ("boold", "true"), ("stringx", "1"), ("stringy", "ee"), ("stringo", "ovalue"), ("boole", "true")],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/ignore_unknown_flags_handling.json",
+            "ignore_unknown_flags_handling",
+            SetSpec("test", True, True, "ignore", "identity", 0),
+            [CaseFlag("bool", "boola", "a", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "boolb", "b", "false", "bool2 value", "", False, False, "", ""), CaseFlag("bool", "boolc", "c", "false", "bool3 value", "", False, False, "", ""), CaseFlag("bool", "boold", "d", "false", "bool4 value", "", False, False, "", ""), CaseFlag("bool", "boole", "e", "false", "bool4 value", "", False, False, "", ""), CaseFlag("string", "stringa", "s", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringz", "z", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringx", "x", "0", "string value", "1", True, False, "", ""), CaseFlag("string", "stringy", "y", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringo", "o", "0", "string value", "", False, False, "", "")],
+            [],
+            [],
+            ["-ab", "-cs=xx", "--stringz=something", "--unknown1", "unknown1Value", "-d=true", "-x", "--unknown2=unknown2Value", "-u=unknown3Value", "-p", "unknown4Value", "-q", "-y", "ee", "--unknown7=unknown7value", "--stringo=ovalue", "--unknown8=unknown8value", "--boole", "--unknown6", "", "-uuuuu", "", "--unknown10", "--unknown11"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            10,
+            [FlagExpect("boola", "true", "false", "true", True), FlagExpect("boolb", "true", "false", "true", True), FlagExpect("boolc", "true", "false", "true", True), FlagExpect("boold", "true", "false", "true", True), FlagExpect("boole", "true", "false", "true", True), FlagExpect("stringa", "xx", "0", "", True), FlagExpect("stringo", "ovalue", "0", "", True), FlagExpect("stringx", "1", "0", "1", True), FlagExpect("stringy", "ee", "0", "", True), FlagExpect("stringz", "something", "0", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/invalid_argument_message_bool.json",
+            "invalid_argument_message_bool",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "bool", "", "false", "", "", False, False, "", "")],
+            [],
+            [],
+            ["--bool=x"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"x\" for \"--bool\" flag: must be true or false", True, "", False, "", False, "bool", True, "x", True, "must be true or false", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("bool", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/invalid_argument_message_int.json",
+            "invalid_argument_message_int",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "int", "", "0", "", "", False, False, "", "")],
+            [],
+            [],
+            ["--int=x"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"x\" for \"--int\" flag: must be an integer", True, "", False, "", False, "int", True, "x", True, "must be an integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("int", "0", "0", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/invalid_argument_message_uint.json",
+            "invalid_argument_message_uint",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("uint", "uint", "", "0", "", "", False, False, "", "")],
+            [],
+            [],
+            ["--uint=-1"],
+            "",
+            ErrorExpect("INVALID_VALUE", "invalid argument \"-1\" for \"--uint\" flag: must be a non-negative integer", True, "", False, "", False, "uint", True, "-1", True, "must be a non-negative integer", True, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("uint", "0", "0", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/no_interspersed.json",
+            "no_interspersed",
+            SetSpec("test", True, False, "error", "identity", 0),
+            [CaseFlag("bool", "true", "", "true", "always true", "", False, False, "", ""), CaseFlag("bool", "false", "", "false", "always false", "", False, False, "", "")],
+            [],
+            [],
+            ["--true", "break", "--false"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["break", "--false"],
+            -1,
+            1,
+            [FlagExpect("false", "false", "false", "true", False), FlagExpect("true", "true", "true", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/parse_repeated.json",
+            "parse_repeated",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "s", "", "", "string", "", False, False, "", ""), CaseFlag("bool", "b", "", "false", "bool", "", False, False, "", "")],
+            [],
+            [["--s=first", "--b", "x", "y"]],
+            ["--s=second"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("b", "true", "false", "true", True), FlagExpect("s", "second", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/parse_repeated_empty.json",
+            "parse_repeated_empty",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "s", "", "", "string", "", False, False, "", "")],
+            [],
+            [["--s=first", "x"]],
+            [],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("s", "first", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/pass_nointer_cluster_known_first.json",
+            "pass_nointer_cluster_known_first",
+            SetSpec("wrapper-known-first", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "", "", False, False, "", ""), CaseFlag("bool", "after", "", "false", "", "", False, False, "", "")],
+            [],
+            [],
+            ["-ku", "--after"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-u", "--after"],
+            -1,
+            1,
+            [FlagExpect("after", "false", "false", "true", False), FlagExpect("known", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/pass_nointer_cluster_unknown_first.json",
+            "pass_nointer_cluster_unknown_first",
+            SetSpec("wrapper-cluster", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "", "", False, False, "", "")],
+            [],
+            [],
+            ["-uk", "--known"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-uk", "--known"],
+            -1,
+            0,
+            [FlagExpect("known", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/pass_nointer_long.json",
+            "pass_nointer_long",
+            SetSpec("wrapper", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "", "false", "", "", False, False, "", "")],
+            [],
+            [],
+            ["--unknown", "--known"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--unknown", "--known"],
+            -1,
+            0,
+            [FlagExpect("known", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/pass_nointer_parse_all.json",
+            "pass_nointer_parse_all",
+            SetSpec("wrapper-parseall", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "", "false", "", "", False, False, "", "")],
+            [],
+            [],
+            ["--unknown", "--known"],
+            "parse_all",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["--unknown", "--known"],
+            -1,
+            0,
+            [FlagExpect("known", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/pass_nointer_short.json",
+            "pass_nointer_short",
+            SetSpec("wrapper-short", True, False, "pass", "identity", 0),
+            [CaseFlag("bool", "known", "k", "false", "", "", False, False, "", "")],
+            [],
+            [],
+            ["-u", "-k"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-u", "-k"],
+            -1,
+            0,
+            [FlagExpect("known", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/pass_unknown_flags_to_args.json",
+            "pass_unknown_flags_to_args",
+            SetSpec("test", True, True, "pass", "identity", 0),
+            [CaseFlag("bool", "boola", "a", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "boolb", "b", "false", "bool2 value", "", False, False, "", ""), CaseFlag("bool", "boolc", "c", "false", "bool3 value", "", False, False, "", ""), CaseFlag("bool", "boold", "d", "false", "bool4 value", "", False, False, "", ""), CaseFlag("bool", "boole", "e", "false", "bool4 value", "", False, False, "", ""), CaseFlag("string", "stringa", "s", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringz", "z", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringx", "x", "0", "string value", "1", True, False, "", ""), CaseFlag("string", "stringy", "y", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringo", "o", "0", "string value", "", False, False, "", "")],
+            [],
+            [],
+            ["-ab", "-fcgs=xx", "--stringz=something", "--unknown1", "unknown1Value", "-d=true", "-x", "--unknown2=unknown2Value", "-u=unknown3Value", "-p", "unknown4Value", "-q", "-y", "ee", "--unknown7=unknown7value", "--stringo=ovalue", "--unknown8=unknown8value", "--boole", "--unknown6", "", "-uuuuu", "", "--unknown10", "--unknown11", "arg0", "arg1"],
+            "parse_all",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["-fg", "--unknown1", "unknown1Value", "--unknown2=unknown2Value", "-u=unknown3Value", "-p", "unknown4Value", "-q", "--unknown7=unknown7value", "--unknown8=unknown8value", "--unknown6", "", "-uuuuu", "", "--unknown10", "--unknown11", "arg0", "arg1"],
+            -1,
+            0,
+            [FlagExpect("boola", "false", "false", "true", False), FlagExpect("boolb", "false", "false", "true", False), FlagExpect("boolc", "false", "false", "true", False), FlagExpect("boold", "false", "false", "true", False), FlagExpect("boole", "false", "false", "true", False), FlagExpect("stringa", "0", "0", "", False), FlagExpect("stringo", "0", "0", "", False), FlagExpect("stringx", "0", "0", "1", False), FlagExpect("stringy", "0", "0", "", False), FlagExpect("stringz", "0", "0", "", False)],
+            [("boola", "true"), ("boolb", "true"), ("boolc", "true"), ("stringa", "xx"), ("stringz", "something"), ("boold", "true"), ("stringx", "1"), ("stringy", "ee"), ("stringo", "ovalue"), ("boole", "true")],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/short_noopt_explicit_value.json",
+            "short_noopt_explicit_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "value", "v", "initial", "value", "default", True, False, "", "")],
+            [],
+            [],
+            ["-v", "explicit"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("value", "explicit", "initial", "default", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/short_noopt_in_cluster.json",
+            "short_noopt_in_cluster",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "value", "v", "initial", "value", "default", True, False, "", ""), CaseFlag("bool", "bool", "b", "false", "bool", "", False, False, "", "")],
+            [],
+            [],
+            ["-vb"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [FlagExpect("bool", "true", "false", "true", True), FlagExpect("value", "default", "initial", "default", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/short_required_dash_string.json",
+            "short_required_dash_string",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("string", "string", "s", "", "string", "", False, False, "", "")],
+            [],
+            [],
+            ["-s", "-pattern"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("string", "-pattern", "", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/short_required_negative_int.json",
+            "short_required_negative_int",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("int", "number", "n", "0", "number", "", False, False, "", "")],
+            [],
+            [],
+            ["-n", "-1"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("number", "-1", "0", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/shorthand.json",
+            "shorthand",
+            SetSpec("shorthand", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "boola", "a", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "boolb", "b", "false", "bool2 value", "", False, False, "", ""), CaseFlag("bool", "boolc", "c", "false", "bool3 value", "", False, False, "", ""), CaseFlag("bool", "boold", "d", "false", "bool4 value", "", False, False, "", ""), CaseFlag("string", "stringa", "s", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringz", "z", "0", "string value", "", False, False, "", "")],
+            [],
+            [],
+            ["-ab", "interspersed-argument", "-cs", "hello", "-z=something", "-d=true", "--", "--i-look-like-a-flag"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["interspersed-argument", "--i-look-like-a-flag"],
+            1,
+            6,
+            [FlagExpect("boola", "true", "false", "true", True), FlagExpect("boolb", "true", "false", "true", True), FlagExpect("boolc", "true", "false", "true", True), FlagExpect("boold", "true", "false", "true", True), FlagExpect("stringa", "hello", "0", "", True), FlagExpect("stringz", "something", "0", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/shorthand_required.json",
+            "shorthand_required",
+            SetSpec("shorthand", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "boola", "a", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "boolb", "b", "false", "bool2 value", "", False, False, "", ""), CaseFlag("bool", "boolc", "c", "false", "bool3 value", "", False, False, "", ""), CaseFlag("bool", "boold", "d", "false", "bool4 value", "", False, False, "", ""), CaseFlag("string", "stringa", "s", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringz", "z", "0", "string value", "", False, False, "", "")],
+            [],
+            [],
+            ["-as"],
+            "",
+            ErrorExpect("VALUE_REQUIRED", "flag needs an argument: 's' in -s", True, "s", True, "s", True, "stringa", True, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("boola", "true", "false", "true", True), FlagExpect("boolb", "false", "false", "true", False), FlagExpect("boolc", "false", "false", "true", False), FlagExpect("boold", "false", "false", "true", False), FlagExpect("stringa", "0", "0", "", False), FlagExpect("stringz", "0", "0", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/shorthand_unknown.json",
+            "shorthand_unknown",
+            SetSpec("shorthand", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "boola", "a", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "boolb", "b", "false", "bool2 value", "", False, False, "", ""), CaseFlag("bool", "boolc", "c", "false", "bool3 value", "", False, False, "", ""), CaseFlag("bool", "boold", "d", "false", "bool4 value", "", False, False, "", ""), CaseFlag("string", "stringa", "s", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringz", "z", "0", "string value", "", False, False, "", "")],
+            [],
+            [],
+            ["-ukn"],
+            "",
+            ErrorExpect("UNKNOWN_SHORTHAND", "unknown shorthand flag: 'u' in -ukn", True, "u", True, "ukn", True, "", False, "", False, "", False, "", False),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("boola", "false", "false", "true", False), FlagExpect("boolb", "false", "false", "true", False), FlagExpect("boolc", "false", "false", "true", False), FlagExpect("boold", "false", "false", "true", False), FlagExpect("stringa", "0", "0", "", False), FlagExpect("stringz", "0", "0", "", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/termination.json",
+            "termination",
+            SetSpec("termination", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "bool", "l", "false", "bool value", "", False, False, "", "")],
+            [],
+            [],
+            ["--", "ls", "-l"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            ["ls", "-l"],
+            0,
+            0,
+            [FlagExpect("bool", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/test_parse_all.json",
+            "test_parse_all",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "boola", "a", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "boolb", "b", "false", "bool2 value", "", False, False, "", ""), CaseFlag("bool", "boolc", "c", "false", "bool3 value", "", False, False, "", ""), CaseFlag("bool", "boold", "d", "false", "bool4 value", "", False, False, "", ""), CaseFlag("string", "stringa", "s", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringz", "z", "0", "string value", "", False, False, "", ""), CaseFlag("string", "stringx", "x", "0", "string value", "1", True, False, "", ""), CaseFlag("string", "stringy", "y", "0", "string value", "", False, False, "", "")],
+            [],
+            [],
+            ["-ab", "-cs=xx", "--stringz=something", "-d=true", "-x", "-y", "ee"],
+            "parse_all",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("boola", "false", "false", "true", False), FlagExpect("boolb", "false", "false", "true", False), FlagExpect("boolc", "false", "false", "true", False), FlagExpect("boold", "false", "false", "true", False), FlagExpect("stringa", "0", "0", "", False), FlagExpect("stringx", "0", "0", "1", False), FlagExpect("stringy", "0", "0", "", False), FlagExpect("stringz", "0", "0", "", False)],
+            [("boola", "true"), ("boolb", "true"), ("boolc", "true"), ("stringa", "xx"), ("stringz", "something"), ("boold", "true"), ("stringx", "1"), ("stringy", "ee")],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/test_parse_all_callback_error.json",
+            "test_parse_all_callback_error",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("bool", "boola", "a", "false", "boola usage", "", False, False, "", ""), CaseFlag("string", "stringa", "s", "", "stringa usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-a", "-s", "bad", "--stringa=later"],
+            "parse_all",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("boola", "false", "false", "true", False), FlagExpect("stringa", "", "", "", False)],
+            [("boola", "true"), ("stringa", "bad"), ("stringa", "later")],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/word_sep_normalized_dash.json",
+            "word_sep_normalized_dash",
+            SetSpec("normalized", True, True, "error", "word_sep_dot", 1),
+            [CaseFlag("bool", "with-dash-flag", "", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "with_under_flag", "", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "with-both_flag", "", "false", "bool value", "", False, False, "", "")],
+            [],
+            [],
+            ["--with-dash-flag", "--with-under-flag", "--with-both-flag"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("with.both.flag", "true", "false", "true", True), FlagExpect("with.dash.flag", "true", "false", "true", True), FlagExpect("with.under.flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/word_sep_normalized_mixed.json",
+            "word_sep_normalized_mixed",
+            SetSpec("normalized", True, True, "error", "word_sep_dot", 1),
+            [CaseFlag("bool", "with-dash-flag", "", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "with_under_flag", "", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "with-both_flag", "", "false", "bool value", "", False, False, "", "")],
+            [],
+            [],
+            ["--with-dash_flag", "--with-under_flag", "--with-both_flag"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("with.both.flag", "true", "false", "true", True), FlagExpect("with.dash.flag", "true", "false", "true", True), FlagExpect("with.under.flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/word_sep_normalized_under.json",
+            "word_sep_normalized_under",
+            SetSpec("normalized", True, True, "error", "word_sep_dot", 1),
+            [CaseFlag("bool", "with-dash-flag", "", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "with_under_flag", "", "false", "bool value", "", False, False, "", ""), CaseFlag("bool", "with-both_flag", "", "false", "bool value", "", False, False, "", "")],
+            [],
+            [],
+            ["--with_dash_flag", "--with_under_flag", "--with_both_flag"],
+            "",
+            ErrorExpect("", "", False, "", False, "", False, "", False, "", False, "", False, "", False),
+            False,
+            "",
+            [],
+            -1,
+            3,
+            [FlagExpect("with.both.flag", "true", "false", "true", True), FlagExpect("with.dash.flag", "true", "false", "true", True), FlagExpect("with.under.flag", "true", "false", "true", True)],
+            [],
+        )
+    )
+    return out^
+
+
+def w59_cases_for(req: String) -> List[ParseCase]:
+    """Cases whose MANIFEST row names `req` (resolved at generation
+    time from the exact source paths; no file IO here)."""
+    var all = w59_parse_cases()
+    var out = List[ParseCase]()
+    # (req, exact case source paths), generated:
+    if req == "FLG-006":
+        for c in all:
+            if (
+                c.source == "parse/misc/help_empty_set_name.json" or
+                c.source == "parse/misc/help_short_undefined.json" or
+                c.source == "parse/misc/help_usage_lists_flags.json" or
+                c.source == "parse/upstream/help_long_undefined.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-020":
+        for c in all:
+            if (
+                c.source == "parse/kinds/bool/default_only.json" or
+                c.source == "parse/kinds/count/default_only.json" or
+                c.source == "parse/kinds/string/default_only.json" or
+                c.source == "parse/kinds/int/default_only.json" or
+                c.source == "parse/kinds/int8/default_only.json" or
+                c.source == "parse/kinds/int16/default_only.json" or
+                c.source == "parse/kinds/int32/default_only.json" or
+                c.source == "parse/kinds/int64/default_only.json" or
+                c.source == "parse/kinds/uint/default_only.json" or
+                c.source == "parse/kinds/uint8/default_only.json" or
+                c.source == "parse/kinds/uint16/default_only.json" or
+                c.source == "parse/kinds/uint32/default_only.json" or
+                c.source == "parse/kinds/uint64/default_only.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-042":
+        for c in all:
+            if (
+                c.source == "parse/misc/set_before_parse.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-043":
+        for c in all:
+            if (
+                c.source == "parse/misc/set_before_parse.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-044":
+        for c in all:
+            if (
+                c.source == "parse/misc/set_before_parse.json" or
+                c.source == "parse/upstream/changed_helper.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-045":
+        for c in all:
+            if (
+                c.source == "parse/misc/deprecated_normalized_alias_typed.json" or
+                c.source == "parse/misc/deprecated_shorthand_and_flag.json" or
+                c.source == "parse/misc/deprecated_via_shorthand.json" or
+                c.source == "parse/misc/set_deprecated_name_as_given.json" or
+                c.source == "parse/upstream/deprecated_flag_usage.json" or
+                c.source == "parse/upstream/deprecated_usage_alias.json" or
+                c.source == "parse/upstream/deprecated_usage_normalized.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-046":
+        for c in all:
+            if (
+                c.source == "parse/upstream/changed_after_dash.json" or
+                c.source == "parse/upstream/changed_helper.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-053":
+        for c in all:
+            if (
+                c.source == "parse/upstream/hidden_flag_usage.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-054":
+        for c in all:
+            if (
+                c.source == "parse/misc/args_len_at_dash_middle.json" or
+                c.source == "parse/upstream/shorthand.json" or
+                c.source == "parse/upstream/termination.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-061":
+        for c in all:
+            if (
+                c.source == "parse/misc/normalize_after_definition.json" or
+                c.source == "parse/misc/normalize_unsorted_order.json" or
+                c.source == "parse/upstream/word_sep_normalized_dash.json" or
+                c.source == "parse/upstream/word_sep_normalized_mixed.json" or
+                c.source == "parse/upstream/word_sep_normalized_under.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-063":
+        for c in all:
+            if (
+                c.source == "parse/misc/deprecated_normalized_alias_typed.json" or
+                c.source == "parse/misc/normalize_after_definition.json" or
+                c.source == "parse/upstream/custom_normalized_names.json" or
+                c.source == "parse/upstream/word_sep_normalized_dash.json" or
+                c.source == "parse/upstream/word_sep_normalized_mixed.json" or
+                c.source == "parse/upstream/word_sep_normalized_under.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-070":
+        for c in all:
+            if (
+                c.source == "parse/misc/sorted_visit.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-071":
+        for c in all:
+            if (
+                c.source == "parse/misc/normalize_unsorted_order.json" or
+                c.source == "parse/misc/unsorted_visit.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-080":
+        for c in all:
+            if (
+                c.source == "parse/upstream/parse_repeated.json" or
+                c.source == "parse/upstream/parse_repeated_empty.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-081":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/next_empty.json" or
+                c.source == "parse/short/bool/next_lone_dash.json" or
+                c.source == "parse/short/count/next_empty.json" or
+                c.source == "parse/short/count/next_lone_dash.json" or
+                c.source == "parse/short/int_noopt/next_empty.json" or
+                c.source == "parse/short/int_noopt/next_lone_dash.json" or
+                c.source == "parse/short/int_required/next_empty.json" or
+                c.source == "parse/short/int_required/next_lone_dash.json" or
+                c.source == "parse/short/string_noopt/next_empty.json" or
+                c.source == "parse/short/string_noopt/next_lone_dash.json" or
+                c.source == "parse/short/string_required/next_empty.json" or
+                c.source == "parse/short/string_required/next_lone_dash.json" or
+                c.source == "parse/short/misc/empty_token.json" or
+                c.source == "parse/short/misc/single_dash.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-083":
+        for c in all:
+            if (
+                c.source == "parse/unknown/error_nointerspersed/after_terminator.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/error_nointerspersed/long.json" or
+                c.source == "parse/unknown/error_nointerspersed/long_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/long_last.json" or
+                c.source == "parse/unknown/error_nointerspersed/long_next_empty.json" or
+                c.source == "parse/unknown/error_nointerspersed/long_next_flag.json" or
+                c.source == "parse/unknown/error_nointerspersed/many_unknown.json" or
+                c.source == "parse/unknown/error_nointerspersed/short.json" or
+                c.source == "parse/unknown/error_nointerspersed/short_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/error_nointerspersed/short_last.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/after_terminator.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long_last.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long_next_empty.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long_next_flag.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/many_unknown.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/short.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/short_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/short_last.json" or
+                c.source == "parse/unknown/pass_nointerspersed/after_terminator.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_last.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_next_empty.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_next_flag.json" or
+                c.source == "parse/unknown/pass_nointerspersed/many_unknown.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short_last.json" or
+                c.source == "parse/upstream/no_interspersed.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-084":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/next_terminator.json" or
+                c.source == "parse/short/count/next_terminator.json" or
+                c.source == "parse/short/int_noopt/next_terminator.json" or
+                c.source == "parse/short/int_required/next_terminator.json" or
+                c.source == "parse/short/string_noopt/next_terminator.json" or
+                c.source == "parse/short/string_required/next_terminator.json" or
+                c.source == "parse/misc/args_len_at_dash_middle.json" or
+                c.source == "parse/misc/double_terminator.json" or
+                c.source == "parse/misc/help_after_terminator.json" or
+                c.source == "parse/upstream/changed_after_dash.json" or
+                c.source == "parse/upstream/shorthand.json" or
+                c.source == "parse/upstream/termination.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-086":
+        for c in all:
+            if (
+                c.source == "parse/kinds/bool/valid_then_invalid.json" or
+                c.source == "parse/kinds/count/valid_then_invalid.json" or
+                c.source == "parse/kinds/int/valid_then_invalid.json" or
+                c.source == "parse/kinds/int8/valid_then_invalid.json" or
+                c.source == "parse/kinds/int16/valid_then_invalid.json" or
+                c.source == "parse/kinds/int32/valid_then_invalid.json" or
+                c.source == "parse/kinds/int64/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint8/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint16/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint32/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint64/valid_then_invalid.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-090":
+        for c in all:
+            if (
+                c.source == "parse/unknown/error_interspersed/bad_syntax.json" or
+                c.source == "parse/unknown/error_interspersed/bad_syntax_eq.json" or
+                c.source == "parse/unknown/error_interspersed/bad_syntax_eq_only.json" or
+                c.source == "parse/unknown/error_nointerspersed/bad_syntax.json" or
+                c.source == "parse/unknown/error_nointerspersed/bad_syntax_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/bad_syntax_eq_only.json" or
+                c.source == "parse/unknown/ignore_interspersed/bad_syntax.json" or
+                c.source == "parse/unknown/ignore_interspersed/bad_syntax_eq.json" or
+                c.source == "parse/unknown/ignore_interspersed/bad_syntax_eq_only.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/bad_syntax.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/bad_syntax_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/bad_syntax_eq_only.json" or
+                c.source == "parse/unknown/pass_interspersed/bad_syntax.json" or
+                c.source == "parse/unknown/pass_interspersed/bad_syntax_eq.json" or
+                c.source == "parse/unknown/pass_interspersed/bad_syntax_eq_only.json" or
+                c.source == "parse/unknown/pass_nointerspersed/bad_syntax.json" or
+                c.source == "parse/unknown/pass_nointerspersed/bad_syntax_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/bad_syntax_eq_only.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-091":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/long_eq.json" or
+                c.source == "parse/short/bool/long_eq_empty.json" or
+                c.source == "parse/short/count/long_eq.json" or
+                c.source == "parse/short/count/long_eq_empty.json" or
+                c.source == "parse/short/int_noopt/long_eq.json" or
+                c.source == "parse/short/int_noopt/long_eq_empty.json" or
+                c.source == "parse/short/int_required/long_eq.json" or
+                c.source == "parse/short/int_required/long_eq_empty.json" or
+                c.source == "parse/short/string_noopt/long_eq.json" or
+                c.source == "parse/short/string_noopt/long_eq_empty.json" or
+                c.source == "parse/short/string_required/long_eq.json" or
+                c.source == "parse/short/string_required/long_eq_empty.json" or
+                c.source == "parse/misc/long_value_with_eq.json" or
+                c.source == "parse/upstream/help_regular_flag.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-092":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/long_next.json" or
+                c.source == "parse/short/bool/long_noarg.json" or
+                c.source == "parse/short/count/long_next.json" or
+                c.source == "parse/short/count/long_noarg.json" or
+                c.source == "parse/short/int_noopt/long_next.json" or
+                c.source == "parse/short/int_noopt/long_noarg.json" or
+                c.source == "parse/short/int_required/long_next.json" or
+                c.source == "parse/short/int_required/long_noarg.json" or
+                c.source == "parse/short/string_noopt/long_next.json" or
+                c.source == "parse/short/string_noopt/long_noarg.json" or
+                c.source == "parse/short/string_required/long_next.json" or
+                c.source == "parse/short/string_required/long_noarg.json" or
+                c.source == "parse/misc/long_bool_next_positional.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-093":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/long_next.json" or
+                c.source == "parse/short/bool/long_next_dash.json" or
+                c.source == "parse/short/count/long_next.json" or
+                c.source == "parse/short/count/long_next_dash.json" or
+                c.source == "parse/short/int_noopt/long_next.json" or
+                c.source == "parse/short/int_noopt/long_next_dash.json" or
+                c.source == "parse/short/int_required/long_next.json" or
+                c.source == "parse/short/int_required/long_next_dash.json" or
+                c.source == "parse/short/string_noopt/long_next.json" or
+                c.source == "parse/short/string_noopt/long_next_dash.json" or
+                c.source == "parse/short/string_required/long_next.json" or
+                c.source == "parse/short/string_required/long_next_dash.json" or
+                c.source == "parse/misc/long_negative_int.json" or
+                c.source == "parse/misc/long_noopt_empty_override.json" or
+                c.source == "parse/misc/long_value_dash.json" or
+                c.source == "parse/misc/long_value_empty.json" or
+                c.source == "parse/misc/long_value_terminator.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-094":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/long_noarg.json" or
+                c.source == "parse/short/count/long_noarg.json" or
+                c.source == "parse/short/int_noopt/long_noarg.json" or
+                c.source == "parse/short/int_required/long_noarg.json" or
+                c.source == "parse/short/string_noopt/long_noarg.json" or
+                c.source == "parse/short/string_required/long_noarg.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-095":
+        for c in all:
+            if (
+                c.source == "parse/misc/help_eq_value.json" or
+                c.source == "parse/misc/help_long_defined_as_short_h.json" or
+                c.source == "parse/unknown/error_interspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/error_interspersed/help_long.json" or
+                c.source == "parse/unknown/error_interspersed/help_long_eq.json" or
+                c.source == "parse/unknown/error_interspersed/help_short.json" or
+                c.source == "parse/unknown/error_nointerspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/error_nointerspersed/help_long.json" or
+                c.source == "parse/unknown/error_nointerspersed/help_long_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/help_short.json" or
+                c.source == "parse/unknown/ignore_interspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/ignore_interspersed/help_long.json" or
+                c.source == "parse/unknown/ignore_interspersed/help_long_eq.json" or
+                c.source == "parse/unknown/ignore_interspersed/help_short.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/help_long.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/help_long_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/help_short.json" or
+                c.source == "parse/unknown/pass_interspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/pass_interspersed/help_long.json" or
+                c.source == "parse/unknown/pass_interspersed/help_long_eq.json" or
+                c.source == "parse/unknown/pass_interspersed/help_short.json" or
+                c.source == "parse/unknown/pass_nointerspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/pass_nointerspersed/help_long.json" or
+                c.source == "parse/unknown/pass_nointerspersed/help_long_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/help_short.json" or
+                c.source == "parse/upstream/help_long_defined.json" or
+                c.source == "parse/upstream/help_long_undefined.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-096":
+        for c in all:
+            if (
+                c.source == "parse/misc/deprecated_normalized_alias_typed.json" or
+                c.source == "parse/upstream/deprecated_usage_alias.json" or
+                c.source == "parse/upstream/deprecated_usage_normalized.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-100":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/cluster_last.json" or
+                c.source == "parse/short/bool/cluster_middle.json" or
+                c.source == "parse/short/count/cluster_last.json" or
+                c.source == "parse/short/count/cluster_middle.json" or
+                c.source == "parse/short/int_noopt/cluster_last.json" or
+                c.source == "parse/short/int_noopt/cluster_middle.json" or
+                c.source == "parse/short/int_required/cluster_last.json" or
+                c.source == "parse/short/int_required/cluster_middle.json" or
+                c.source == "parse/short/string_noopt/cluster_last.json" or
+                c.source == "parse/short/string_noopt/cluster_middle.json" or
+                c.source == "parse/short/string_required/cluster_last.json" or
+                c.source == "parse/short/string_required/cluster_middle.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-101":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/cluster_first_eq.json" or
+                c.source == "parse/short/bool/eq_eq.json" or
+                c.source == "parse/short/bool/eq_value.json" or
+                c.source == "parse/short/count/cluster_first_eq.json" or
+                c.source == "parse/short/count/eq_eq.json" or
+                c.source == "parse/short/count/eq_value.json" or
+                c.source == "parse/short/int_noopt/cluster_first_eq.json" or
+                c.source == "parse/short/int_noopt/eq_eq.json" or
+                c.source == "parse/short/int_noopt/eq_value.json" or
+                c.source == "parse/short/int_required/cluster_first_eq.json" or
+                c.source == "parse/short/int_required/eq_eq.json" or
+                c.source == "parse/short/int_required/eq_value.json" or
+                c.source == "parse/short/string_noopt/cluster_first_eq.json" or
+                c.source == "parse/short/string_noopt/eq_eq.json" or
+                c.source == "parse/short/string_noopt/eq_value.json" or
+                c.source == "parse/short/string_required/cluster_first_eq.json" or
+                c.source == "parse/short/string_required/eq_eq.json" or
+                c.source == "parse/short/string_required/eq_value.json" or
+                c.source == "parse/upstream/shorthand.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-102":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/attached.json" or
+                c.source == "parse/short/bool/attached_text.json" or
+                c.source == "parse/short/bool/cluster_middle.json" or
+                c.source == "parse/short/bool/repeated.json" or
+                c.source == "parse/short/count/attached.json" or
+                c.source == "parse/short/count/attached_text.json" or
+                c.source == "parse/short/count/cluster_middle.json" or
+                c.source == "parse/short/count/repeated.json" or
+                c.source == "parse/short/int_noopt/attached.json" or
+                c.source == "parse/short/int_noopt/attached_text.json" or
+                c.source == "parse/short/int_noopt/cluster_middle.json" or
+                c.source == "parse/short/int_noopt/repeated.json" or
+                c.source == "parse/short/int_required/attached.json" or
+                c.source == "parse/short/int_required/attached_text.json" or
+                c.source == "parse/short/int_required/cluster_middle.json" or
+                c.source == "parse/short/int_required/repeated.json" or
+                c.source == "parse/short/string_noopt/attached.json" or
+                c.source == "parse/short/string_noopt/attached_text.json" or
+                c.source == "parse/short/string_noopt/cluster_middle.json" or
+                c.source == "parse/short/string_noopt/repeated.json" or
+                c.source == "parse/short/string_required/attached.json" or
+                c.source == "parse/short/string_required/attached_text.json" or
+                c.source == "parse/short/string_required/cluster_middle.json" or
+                c.source == "parse/short/string_required/repeated.json" or
+                c.source == "parse/short/misc/abcn1234.json" or
+                c.source == "parse/short/misc/abcs_hello.json" or
+                c.source == "parse/upstream/shorthand.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-103":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/cluster_last.json" or
+                c.source == "parse/short/bool/next_dash_number.json" or
+                c.source == "parse/short/bool/next_empty.json" or
+                c.source == "parse/short/bool/next_flag.json" or
+                c.source == "parse/short/bool/next_lone_dash.json" or
+                c.source == "parse/short/bool/next_long_flag.json" or
+                c.source == "parse/short/bool/next_terminator.json" or
+                c.source == "parse/short/bool/next_text.json" or
+                c.source == "parse/short/bool/next_value.json" or
+                c.source == "parse/short/bool/repeated_tokens.json" or
+                c.source == "parse/short/count/cluster_last.json" or
+                c.source == "parse/short/count/next_dash_number.json" or
+                c.source == "parse/short/count/next_empty.json" or
+                c.source == "parse/short/count/next_flag.json" or
+                c.source == "parse/short/count/next_lone_dash.json" or
+                c.source == "parse/short/count/next_long_flag.json" or
+                c.source == "parse/short/count/next_terminator.json" or
+                c.source == "parse/short/count/next_text.json" or
+                c.source == "parse/short/count/next_value.json" or
+                c.source == "parse/short/count/repeated_tokens.json" or
+                c.source == "parse/short/int_noopt/cluster_last.json" or
+                c.source == "parse/short/int_noopt/next_dash_number.json" or
+                c.source == "parse/short/int_noopt/next_empty.json" or
+                c.source == "parse/short/int_noopt/next_flag.json" or
+                c.source == "parse/short/int_noopt/next_lone_dash.json" or
+                c.source == "parse/short/int_noopt/next_long_flag.json" or
+                c.source == "parse/short/int_noopt/next_terminator.json" or
+                c.source == "parse/short/int_noopt/next_text.json" or
+                c.source == "parse/short/int_noopt/next_value.json" or
+                c.source == "parse/short/int_noopt/repeated_tokens.json" or
+                c.source == "parse/short/int_required/cluster_last.json" or
+                c.source == "parse/short/int_required/next_dash_number.json" or
+                c.source == "parse/short/int_required/next_empty.json" or
+                c.source == "parse/short/int_required/next_flag.json" or
+                c.source == "parse/short/int_required/next_lone_dash.json" or
+                c.source == "parse/short/int_required/next_long_flag.json" or
+                c.source == "parse/short/int_required/next_terminator.json" or
+                c.source == "parse/short/int_required/next_text.json" or
+                c.source == "parse/short/int_required/next_value.json" or
+                c.source == "parse/short/int_required/repeated_tokens.json" or
+                c.source == "parse/short/string_noopt/cluster_last.json" or
+                c.source == "parse/short/string_noopt/next_dash_number.json" or
+                c.source == "parse/short/string_noopt/next_empty.json" or
+                c.source == "parse/short/string_noopt/next_flag.json" or
+                c.source == "parse/short/string_noopt/next_lone_dash.json" or
+                c.source == "parse/short/string_noopt/next_long_flag.json" or
+                c.source == "parse/short/string_noopt/next_terminator.json" or
+                c.source == "parse/short/string_noopt/next_text.json" or
+                c.source == "parse/short/string_noopt/next_value.json" or
+                c.source == "parse/short/string_noopt/repeated_tokens.json" or
+                c.source == "parse/short/string_required/cluster_last.json" or
+                c.source == "parse/short/string_required/next_dash_number.json" or
+                c.source == "parse/short/string_required/next_empty.json" or
+                c.source == "parse/short/string_required/next_flag.json" or
+                c.source == "parse/short/string_required/next_lone_dash.json" or
+                c.source == "parse/short/string_required/next_long_flag.json" or
+                c.source == "parse/short/string_required/next_terminator.json" or
+                c.source == "parse/short/string_required/next_text.json" or
+                c.source == "parse/short/string_required/next_value.json" or
+                c.source == "parse/short/string_required/repeated_tokens.json" or
+                c.source == "parse/short/misc/abcs_hello.json" or
+                c.source == "parse/short/misc/digit_shorthand.json" or
+                c.source == "parse/upstream/count_consumes_next_arg.json" or
+                c.source == "parse/upstream/count_next_dash_arg.json" or
+                c.source == "parse/upstream/count_next_number.json" or
+                c.source == "parse/upstream/short_noopt_explicit_value.json" or
+                c.source == "parse/upstream/short_required_dash_string.json" or
+                c.source == "parse/upstream/short_required_negative_int.json" or
+                c.source == "parse/upstream/shorthand.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-104":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/alone_last.json" or
+                c.source == "parse/short/bool/attached.json" or
+                c.source == "parse/short/bool/attached_text.json" or
+                c.source == "parse/short/bool/cluster_last_alone.json" or
+                c.source == "parse/short/bool/cluster_middle.json" or
+                c.source == "parse/short/bool/repeated.json" or
+                c.source == "parse/short/bool/repeated_tokens.json" or
+                c.source == "parse/short/count/alone_last.json" or
+                c.source == "parse/short/count/attached.json" or
+                c.source == "parse/short/count/attached_text.json" or
+                c.source == "parse/short/count/cluster_last_alone.json" or
+                c.source == "parse/short/count/cluster_middle.json" or
+                c.source == "parse/short/count/repeated.json" or
+                c.source == "parse/short/count/repeated_tokens.json" or
+                c.source == "parse/short/int_noopt/alone_last.json" or
+                c.source == "parse/short/int_noopt/attached.json" or
+                c.source == "parse/short/int_noopt/attached_text.json" or
+                c.source == "parse/short/int_noopt/cluster_last_alone.json" or
+                c.source == "parse/short/int_noopt/cluster_middle.json" or
+                c.source == "parse/short/int_noopt/repeated.json" or
+                c.source == "parse/short/int_noopt/repeated_tokens.json" or
+                c.source == "parse/short/int_required/alone_last.json" or
+                c.source == "parse/short/int_required/attached.json" or
+                c.source == "parse/short/int_required/attached_text.json" or
+                c.source == "parse/short/int_required/cluster_last_alone.json" or
+                c.source == "parse/short/int_required/cluster_middle.json" or
+                c.source == "parse/short/int_required/repeated.json" or
+                c.source == "parse/short/int_required/repeated_tokens.json" or
+                c.source == "parse/short/string_noopt/alone_last.json" or
+                c.source == "parse/short/string_noopt/attached.json" or
+                c.source == "parse/short/string_noopt/attached_text.json" or
+                c.source == "parse/short/string_noopt/cluster_last_alone.json" or
+                c.source == "parse/short/string_noopt/cluster_middle.json" or
+                c.source == "parse/short/string_noopt/repeated.json" or
+                c.source == "parse/short/string_noopt/repeated_tokens.json" or
+                c.source == "parse/short/string_required/alone_last.json" or
+                c.source == "parse/short/string_required/attached.json" or
+                c.source == "parse/short/string_required/attached_text.json" or
+                c.source == "parse/short/string_required/cluster_last_alone.json" or
+                c.source == "parse/short/string_required/cluster_middle.json" or
+                c.source == "parse/short/string_required/repeated.json" or
+                c.source == "parse/short/string_required/repeated_tokens.json" or
+                c.source == "parse/short/misc/vb_noopt.json" or
+                c.source == "parse/upstream/count_next_dash_arg.json" or
+                c.source == "parse/upstream/count_vvv.json" or
+                c.source == "parse/upstream/short_noopt_in_cluster.json" or
+                c.source == "parse/upstream/shorthand.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-105":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/next_text.json" or
+                c.source == "parse/short/bool/next_value.json" or
+                c.source == "parse/short/count/next_text.json" or
+                c.source == "parse/short/count/next_value.json" or
+                c.source == "parse/short/int_noopt/next_text.json" or
+                c.source == "parse/short/int_noopt/next_value.json" or
+                c.source == "parse/short/int_required/next_text.json" or
+                c.source == "parse/short/int_required/next_value.json" or
+                c.source == "parse/short/string_noopt/next_text.json" or
+                c.source == "parse/short/string_noopt/next_value.json" or
+                c.source == "parse/short/string_required/next_text.json" or
+                c.source == "parse/short/string_required/next_value.json" or
+                c.source == "parse/upstream/bool_short_extra_argument.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-106":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/alone_last.json" or
+                c.source == "parse/short/bool/cluster_last_alone.json" or
+                c.source == "parse/short/count/alone_last.json" or
+                c.source == "parse/short/count/cluster_last_alone.json" or
+                c.source == "parse/short/int_noopt/alone_last.json" or
+                c.source == "parse/short/int_noopt/cluster_last_alone.json" or
+                c.source == "parse/short/int_required/alone_last.json" or
+                c.source == "parse/short/int_required/cluster_last_alone.json" or
+                c.source == "parse/short/string_noopt/alone_last.json" or
+                c.source == "parse/short/string_noopt/cluster_last_alone.json" or
+                c.source == "parse/short/string_required/alone_last.json" or
+                c.source == "parse/short/string_required/cluster_last_alone.json" or
+                c.source == "parse/short/misc/as_error.json" or
+                c.source == "parse/upstream/shorthand_required.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-107":
+        for c in all:
+            if (
+                c.source == "parse/short/bool/eq_empty.json" or
+                c.source == "parse/short/count/eq_empty.json" or
+                c.source == "parse/short/int_noopt/eq_empty.json" or
+                c.source == "parse/short/int_required/eq_empty.json" or
+                c.source == "parse/short/string_noopt/eq_empty.json" or
+                c.source == "parse/short/string_required/eq_empty.json" or
+                c.source == "parse/short/misc/eq_letter_noopt.json" or
+                c.source == "parse/short/misc/eq_letter_required.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-108":
+        for c in all:
+            if (
+                c.source == "parse/misc/help_cluster.json" or
+                c.source == "parse/misc/help_short_defined.json" or
+                c.source == "parse/misc/help_short_undefined.json" or
+                c.source == "parse/unknown/error_interspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/error_interspersed/help_long.json" or
+                c.source == "parse/unknown/error_interspersed/help_long_eq.json" or
+                c.source == "parse/unknown/error_interspersed/help_short.json" or
+                c.source == "parse/unknown/error_nointerspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/error_nointerspersed/help_long.json" or
+                c.source == "parse/unknown/error_nointerspersed/help_long_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/help_short.json" or
+                c.source == "parse/unknown/ignore_interspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/ignore_interspersed/help_long.json" or
+                c.source == "parse/unknown/ignore_interspersed/help_long_eq.json" or
+                c.source == "parse/unknown/ignore_interspersed/help_short.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/help_long.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/help_long_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/help_short.json" or
+                c.source == "parse/unknown/pass_interspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/pass_interspersed/help_long.json" or
+                c.source == "parse/unknown/pass_interspersed/help_long_eq.json" or
+                c.source == "parse/unknown/pass_interspersed/help_short.json" or
+                c.source == "parse/unknown/pass_nointerspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/pass_nointerspersed/help_long.json" or
+                c.source == "parse/unknown/pass_nointerspersed/help_long_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/help_short.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-109":
+        for c in all:
+            if (
+                c.source == "parse/short/misc/negative_number_as_shorthand.json" or
+                c.source == "parse/short/misc/unknown_mid_cluster.json" or
+                c.source == "parse/unknown/error_interspersed/after_terminator.json" or
+                c.source == "parse/unknown/error_interspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/error_interspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/error_interspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/error_interspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/error_interspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/error_interspersed/long.json" or
+                c.source == "parse/unknown/error_interspersed/long_eq.json" or
+                c.source == "parse/unknown/error_interspersed/long_last.json" or
+                c.source == "parse/unknown/error_interspersed/long_next_empty.json" or
+                c.source == "parse/unknown/error_interspersed/long_next_flag.json" or
+                c.source == "parse/unknown/error_interspersed/many_unknown.json" or
+                c.source == "parse/unknown/error_interspersed/short.json" or
+                c.source == "parse/unknown/error_interspersed/short_eq.json" or
+                c.source == "parse/unknown/error_interspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/error_interspersed/short_last.json" or
+                c.source == "parse/unknown/error_nointerspersed/after_terminator.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/error_nointerspersed/long.json" or
+                c.source == "parse/unknown/error_nointerspersed/long_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/long_last.json" or
+                c.source == "parse/unknown/error_nointerspersed/long_next_empty.json" or
+                c.source == "parse/unknown/error_nointerspersed/long_next_flag.json" or
+                c.source == "parse/unknown/error_nointerspersed/many_unknown.json" or
+                c.source == "parse/unknown/error_nointerspersed/short.json" or
+                c.source == "parse/unknown/error_nointerspersed/short_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/error_nointerspersed/short_last.json" or
+                c.source == "parse/upstream/shorthand_unknown.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-110":
+        for c in all:
+            if (
+                c.source == "parse/misc/deprecated_shorthand_and_flag.json" or
+                c.source == "parse/misc/deprecated_shorthand_cluster.json" or
+                c.source == "parse/upstream/deprecated_shorthand_usage.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-111":
+        for c in all:
+            if (
+                c.source == "parse/misc/deprecated_shorthand_and_flag.json" or
+                c.source == "parse/misc/deprecated_via_shorthand.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-120":
+        for c in all:
+            if (
+                c.source == "parse/upstream/ignore_unknown_flags.json" or
+                c.source == "parse/upstream/ignore_unknown_flags_handling.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-121":
+        for c in all:
+            if (
+                c.source == "parse/unknown/error_interspersed/after_terminator.json" or
+                c.source == "parse/unknown/error_interspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/error_interspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/error_interspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/error_interspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/error_interspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/error_interspersed/long.json" or
+                c.source == "parse/unknown/error_interspersed/long_eq.json" or
+                c.source == "parse/unknown/error_interspersed/long_last.json" or
+                c.source == "parse/unknown/error_interspersed/long_next_empty.json" or
+                c.source == "parse/unknown/error_interspersed/long_next_flag.json" or
+                c.source == "parse/unknown/error_interspersed/many_unknown.json" or
+                c.source == "parse/unknown/error_interspersed/short.json" or
+                c.source == "parse/unknown/error_interspersed/short_eq.json" or
+                c.source == "parse/unknown/error_interspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/error_interspersed/short_last.json" or
+                c.source == "parse/unknown/error_nointerspersed/after_terminator.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/error_nointerspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/error_nointerspersed/long.json" or
+                c.source == "parse/unknown/error_nointerspersed/long_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/long_last.json" or
+                c.source == "parse/unknown/error_nointerspersed/long_next_empty.json" or
+                c.source == "parse/unknown/error_nointerspersed/long_next_flag.json" or
+                c.source == "parse/unknown/error_nointerspersed/many_unknown.json" or
+                c.source == "parse/unknown/error_nointerspersed/short.json" or
+                c.source == "parse/unknown/error_nointerspersed/short_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/error_nointerspersed/short_last.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-122":
+        for c in all:
+            if (
+                c.source == "parse/unknown/ignore_interspersed/after_terminator.json" or
+                c.source == "parse/unknown/ignore_interspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/ignore_interspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/ignore_interspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/ignore_interspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/ignore_interspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/ignore_interspersed/long.json" or
+                c.source == "parse/unknown/ignore_interspersed/long_eq.json" or
+                c.source == "parse/unknown/ignore_interspersed/long_last.json" or
+                c.source == "parse/unknown/ignore_interspersed/long_next_empty.json" or
+                c.source == "parse/unknown/ignore_interspersed/long_next_flag.json" or
+                c.source == "parse/unknown/ignore_interspersed/many_unknown.json" or
+                c.source == "parse/unknown/ignore_interspersed/short.json" or
+                c.source == "parse/unknown/ignore_interspersed/short_eq.json" or
+                c.source == "parse/unknown/ignore_interspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/ignore_interspersed/short_last.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/after_terminator.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long_last.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long_next_empty.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long_next_flag.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/many_unknown.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/short.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/short_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/short_last.json" or
+                c.source == "parse/upstream/ignore_unknown_flags.json" or
+                c.source == "parse/upstream/ignore_unknown_flags_handling.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-123":
+        for c in all:
+            if (
+                c.source == "parse/unknown/ignore_interspersed/after_terminator.json" or
+                c.source == "parse/unknown/ignore_interspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/ignore_interspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/ignore_interspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/ignore_interspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/ignore_interspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/ignore_interspersed/long.json" or
+                c.source == "parse/unknown/ignore_interspersed/long_eq.json" or
+                c.source == "parse/unknown/ignore_interspersed/long_last.json" or
+                c.source == "parse/unknown/ignore_interspersed/long_next_empty.json" or
+                c.source == "parse/unknown/ignore_interspersed/long_next_flag.json" or
+                c.source == "parse/unknown/ignore_interspersed/many_unknown.json" or
+                c.source == "parse/unknown/ignore_interspersed/short.json" or
+                c.source == "parse/unknown/ignore_interspersed/short_eq.json" or
+                c.source == "parse/unknown/ignore_interspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/ignore_interspersed/short_last.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/after_terminator.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long_last.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long_next_empty.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/long_next_flag.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/many_unknown.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/short.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/short_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/short_last.json" or
+                c.source == "parse/upstream/ignore_unknown_flags.json" or
+                c.source == "parse/upstream/ignore_unknown_flags_handling.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-124":
+        for c in all:
+            if (
+                c.source == "parse/unknown/pass_interspersed/after_terminator.json" or
+                c.source == "parse/unknown/pass_interspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/pass_interspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/pass_interspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/pass_interspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/pass_interspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/pass_interspersed/long.json" or
+                c.source == "parse/unknown/pass_interspersed/long_eq.json" or
+                c.source == "parse/unknown/pass_interspersed/long_last.json" or
+                c.source == "parse/unknown/pass_interspersed/long_next_empty.json" or
+                c.source == "parse/unknown/pass_interspersed/long_next_flag.json" or
+                c.source == "parse/unknown/pass_interspersed/many_unknown.json" or
+                c.source == "parse/unknown/pass_interspersed/short.json" or
+                c.source == "parse/unknown/pass_interspersed/short_eq.json" or
+                c.source == "parse/unknown/pass_interspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/pass_interspersed/short_last.json" or
+                c.source == "parse/unknown/pass_nointerspersed/after_terminator.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_last.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_next_empty.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_next_flag.json" or
+                c.source == "parse/unknown/pass_nointerspersed/many_unknown.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short_last.json" or
+                c.source == "parse/upstream/pass_unknown_flags_to_args.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-125":
+        for c in all:
+            if (
+                c.source == "parse/unknown/pass_interspersed/after_terminator.json" or
+                c.source == "parse/unknown/pass_interspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/pass_interspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/pass_interspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/pass_interspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/pass_interspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/pass_interspersed/long.json" or
+                c.source == "parse/unknown/pass_interspersed/long_eq.json" or
+                c.source == "parse/unknown/pass_interspersed/long_last.json" or
+                c.source == "parse/unknown/pass_interspersed/long_next_empty.json" or
+                c.source == "parse/unknown/pass_interspersed/long_next_flag.json" or
+                c.source == "parse/unknown/pass_interspersed/many_unknown.json" or
+                c.source == "parse/unknown/pass_interspersed/short.json" or
+                c.source == "parse/unknown/pass_interspersed/short_eq.json" or
+                c.source == "parse/unknown/pass_interspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/pass_interspersed/short_last.json" or
+                c.source == "parse/unknown/pass_nointerspersed/after_terminator.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_last.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_next_empty.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_next_flag.json" or
+                c.source == "parse/unknown/pass_nointerspersed/many_unknown.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short_last.json" or
+                c.source == "parse/upstream/pass_unknown_flags_to_args.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-126":
+        for c in all:
+            if (
+                c.source == "parse/unknown/pass_nointerspersed/after_terminator.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_known_value_rest.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_mixed.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_unknown_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_unknown_first.json" or
+                c.source == "parse/unknown/pass_nointerspersed/cluster_with_value.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_last.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_next_empty.json" or
+                c.source == "parse/unknown/pass_nointerspersed/long_next_flag.json" or
+                c.source == "parse/unknown/pass_nointerspersed/many_unknown.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short_eq_empty.json" or
+                c.source == "parse/unknown/pass_nointerspersed/short_last.json" or
+                c.source == "parse/upstream/pass_nointer_cluster_known_first.json" or
+                c.source == "parse/upstream/pass_nointer_cluster_unknown_first.json" or
+                c.source == "parse/upstream/pass_nointer_long.json" or
+                c.source == "parse/upstream/pass_nointer_short.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-127":
+        for c in all:
+            if (
+                c.source == "parse/unknown/error_interspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/error_interspersed/help_long.json" or
+                c.source == "parse/unknown/error_interspersed/help_long_eq.json" or
+                c.source == "parse/unknown/error_interspersed/help_short.json" or
+                c.source == "parse/unknown/error_nointerspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/error_nointerspersed/help_long.json" or
+                c.source == "parse/unknown/error_nointerspersed/help_long_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/help_short.json" or
+                c.source == "parse/unknown/ignore_interspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/ignore_interspersed/help_long.json" or
+                c.source == "parse/unknown/ignore_interspersed/help_long_eq.json" or
+                c.source == "parse/unknown/ignore_interspersed/help_short.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/help_long.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/help_long_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/help_short.json" or
+                c.source == "parse/unknown/pass_interspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/pass_interspersed/help_long.json" or
+                c.source == "parse/unknown/pass_interspersed/help_long_eq.json" or
+                c.source == "parse/unknown/pass_interspersed/help_short.json" or
+                c.source == "parse/unknown/pass_nointerspersed/help_in_cluster.json" or
+                c.source == "parse/unknown/pass_nointerspersed/help_long.json" or
+                c.source == "parse/unknown/pass_nointerspersed/help_long_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/help_short.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-128":
+        for c in all:
+            if (
+                c.source == "parse/unknown/error_interspersed/parse_all_mixed.json" or
+                c.source == "parse/unknown/error_nointerspersed/parse_all_mixed.json" or
+                c.source == "parse/unknown/ignore_interspersed/parse_all_mixed.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/parse_all_mixed.json" or
+                c.source == "parse/unknown/pass_interspersed/parse_all_mixed.json" or
+                c.source == "parse/unknown/pass_nointerspersed/parse_all_mixed.json" or
+                c.source == "parse/upstream/pass_nointer_parse_all.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-130":
+        for c in all:
+            if (
+                c.source == "parse/upstream/help_long_undefined.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-131":
+        for c in all:
+            if (
+                c.source == "parse/misc/help_usage_lists_flags.json" or
+                c.source == "parse/upstream/help_long_undefined.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-140":
+        for c in all:
+            if (
+                c.source == "parse/upstream/shorthand_unknown.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-141":
+        for c in all:
+            if (
+                c.source == "parse/upstream/shorthand_required.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-142":
+        for c in all:
+            if (
+                c.source == "parse/kinds/bool/invalid_00.json" or
+                c.source == "parse/kinds/bool/invalid_01.json" or
+                c.source == "parse/kinds/bool/invalid_02.json" or
+                c.source == "parse/kinds/bool/invalid_03.json" or
+                c.source == "parse/kinds/bool/invalid_04.json" or
+                c.source == "parse/kinds/count/invalid_00.json" or
+                c.source == "parse/kinds/count/invalid_01.json" or
+                c.source == "parse/kinds/count/invalid_02.json" or
+                c.source == "parse/kinds/count/invalid_03.json" or
+                c.source == "parse/kinds/count/invalid_04.json" or
+                c.source == "parse/kinds/int/invalid_00.json" or
+                c.source == "parse/kinds/int/invalid_01.json" or
+                c.source == "parse/kinds/int/invalid_02.json" or
+                c.source == "parse/kinds/int/invalid_03.json" or
+                c.source == "parse/kinds/int/invalid_04.json" or
+                c.source == "parse/kinds/int/invalid_05.json" or
+                c.source == "parse/kinds/int/invalid_06.json" or
+                c.source == "parse/kinds/int/invalid_07.json" or
+                c.source == "parse/kinds/int/invalid_08.json" or
+                c.source == "parse/kinds/int/invalid_09.json" or
+                c.source == "parse/kinds/int/invalid_10.json" or
+                c.source == "parse/kinds/int8/invalid_00.json" or
+                c.source == "parse/kinds/int8/invalid_01.json" or
+                c.source == "parse/kinds/int8/invalid_02.json" or
+                c.source == "parse/kinds/int8/invalid_03.json" or
+                c.source == "parse/kinds/int16/invalid_00.json" or
+                c.source == "parse/kinds/int16/invalid_01.json" or
+                c.source == "parse/kinds/int16/invalid_02.json" or
+                c.source == "parse/kinds/int16/invalid_03.json" or
+                c.source == "parse/kinds/int32/invalid_00.json" or
+                c.source == "parse/kinds/int32/invalid_01.json" or
+                c.source == "parse/kinds/int32/invalid_02.json" or
+                c.source == "parse/kinds/int32/invalid_03.json" or
+                c.source == "parse/kinds/int64/invalid_00.json" or
+                c.source == "parse/kinds/int64/invalid_01.json" or
+                c.source == "parse/kinds/int64/invalid_02.json" or
+                c.source == "parse/kinds/int64/invalid_03.json" or
+                c.source == "parse/kinds/int64/invalid_04.json" or
+                c.source == "parse/kinds/int64/invalid_05.json" or
+                c.source == "parse/kinds/uint/invalid_00.json" or
+                c.source == "parse/kinds/uint/invalid_01.json" or
+                c.source == "parse/kinds/uint/invalid_02.json" or
+                c.source == "parse/kinds/uint/invalid_03.json" or
+                c.source == "parse/kinds/uint/invalid_04.json" or
+                c.source == "parse/kinds/uint/invalid_05.json" or
+                c.source == "parse/kinds/uint8/invalid_00.json" or
+                c.source == "parse/kinds/uint8/invalid_01.json" or
+                c.source == "parse/kinds/uint8/invalid_02.json" or
+                c.source == "parse/kinds/uint16/invalid_00.json" or
+                c.source == "parse/kinds/uint16/invalid_01.json" or
+                c.source == "parse/kinds/uint16/invalid_02.json" or
+                c.source == "parse/kinds/uint32/invalid_00.json" or
+                c.source == "parse/kinds/uint32/invalid_01.json" or
+                c.source == "parse/kinds/uint32/invalid_02.json" or
+                c.source == "parse/kinds/uint64/invalid_00.json" or
+                c.source == "parse/kinds/uint64/invalid_01.json" or
+                c.source == "parse/kinds/uint64/invalid_02.json" or
+                c.source == "parse/kinds/uint64/invalid_03.json" or
+                c.source == "parse/kinds/uint64/invalid_04.json" or
+                c.source == "parse/kinds/uint64/invalid_05.json" or
+                c.source == "parse/upstream/invalid_argument_message_bool.json" or
+                c.source == "parse/upstream/invalid_argument_message_int.json" or
+                c.source == "parse/upstream/invalid_argument_message_uint.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-143":
+        for c in all:
+            if (
+                c.source == "parse/unknown/error_interspersed/bad_syntax.json" or
+                c.source == "parse/unknown/error_interspersed/bad_syntax_eq.json" or
+                c.source == "parse/unknown/error_interspersed/bad_syntax_eq_only.json" or
+                c.source == "parse/unknown/error_nointerspersed/bad_syntax.json" or
+                c.source == "parse/unknown/error_nointerspersed/bad_syntax_eq.json" or
+                c.source == "parse/unknown/error_nointerspersed/bad_syntax_eq_only.json" or
+                c.source == "parse/unknown/ignore_interspersed/bad_syntax.json" or
+                c.source == "parse/unknown/ignore_interspersed/bad_syntax_eq.json" or
+                c.source == "parse/unknown/ignore_interspersed/bad_syntax_eq_only.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/bad_syntax.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/bad_syntax_eq.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/bad_syntax_eq_only.json" or
+                c.source == "parse/unknown/pass_interspersed/bad_syntax.json" or
+                c.source == "parse/unknown/pass_interspersed/bad_syntax_eq.json" or
+                c.source == "parse/unknown/pass_interspersed/bad_syntax_eq_only.json" or
+                c.source == "parse/unknown/pass_nointerspersed/bad_syntax.json" or
+                c.source == "parse/unknown/pass_nointerspersed/bad_syntax_eq.json" or
+                c.source == "parse/unknown/pass_nointerspersed/bad_syntax_eq_only.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-146":
+        for c in all:
+            if (
+                c.source == "parse/kinds/string/default_only.json" or
+                c.source == "parse/kinds/string/empty.json" or
+                c.source == "parse/kinds/string/repeated.json" or
+                c.source == "parse/kinds/string/usage_with_default.json" or
+                c.source == "parse/kinds/string/valid_00.json" or
+                c.source == "parse/kinds/string/valid_01.json" or
+                c.source == "parse/kinds/string/valid_02.json" or
+                c.source == "parse/kinds/string/valid_03.json" or
+                c.source == "parse/kinds/string/valid_04.json" or
+                c.source == "parse/kinds/string/valid_05.json" or
+                c.source == "parse/kinds/string/valid_06.json" or
+                c.source == "parse/kinds/string/valid_07.json" or
+                c.source == "parse/kinds/string/valid_08.json" or
+                c.source == "parse/kinds/string/valid_09.json" or
+                c.source == "parse/kinds/string/whitespace_00.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-150":
+        for c in all:
+            if (
+                c.source == "parse/misc/deprecated_parse_all_no_warning.json" or
+                c.source == "parse/unknown/error_interspersed/parse_all_mixed.json" or
+                c.source == "parse/unknown/error_nointerspersed/parse_all_mixed.json" or
+                c.source == "parse/unknown/ignore_interspersed/parse_all_mixed.json" or
+                c.source == "parse/unknown/ignore_nointerspersed/parse_all_mixed.json" or
+                c.source == "parse/unknown/pass_interspersed/parse_all_mixed.json" or
+                c.source == "parse/unknown/pass_nointerspersed/parse_all_mixed.json" or
+                c.source == "parse/upstream/test_parse_all.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-151":
+        for c in all:
+            if (
+                c.source == "parse/upstream/test_parse_all.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-152":
+        for c in all:
+            if (
+                c.source == "parse/upstream/test_parse_all_callback_error.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-170":
+        for c in all:
+            if (
+                c.source == "parse/kinds/bool/default_only.json" or
+                c.source == "parse/kinds/bool/empty.json" or
+                c.source == "parse/kinds/bool/invalid_00.json" or
+                c.source == "parse/kinds/bool/invalid_01.json" or
+                c.source == "parse/kinds/bool/invalid_02.json" or
+                c.source == "parse/kinds/bool/invalid_03.json" or
+                c.source == "parse/kinds/bool/invalid_04.json" or
+                c.source == "parse/kinds/bool/repeated.json" or
+                c.source == "parse/kinds/bool/usage_with_default.json" or
+                c.source == "parse/kinds/bool/valid_00.json" or
+                c.source == "parse/kinds/bool/valid_01.json" or
+                c.source == "parse/kinds/bool/valid_02.json" or
+                c.source == "parse/kinds/bool/valid_03.json" or
+                c.source == "parse/kinds/bool/valid_04.json" or
+                c.source == "parse/kinds/bool/valid_05.json" or
+                c.source == "parse/kinds/bool/valid_06.json" or
+                c.source == "parse/kinds/bool/valid_07.json" or
+                c.source == "parse/kinds/bool/valid_08.json" or
+                c.source == "parse/kinds/bool/valid_09.json" or
+                c.source == "parse/kinds/bool/valid_10.json" or
+                c.source == "parse/kinds/bool/valid_11.json" or
+                c.source == "parse/kinds/bool/valid_then_invalid.json" or
+                c.source == "parse/kinds/bool/whitespace_00.json" or
+                c.source == "parse/kinds/bool/whitespace_01.json" or
+                c.source == "parse/upstream/bool_invalid.json" or
+                c.source == "parse/upstream/invalid_argument_message_bool.json" or
+                c.source == "parse/upstream/invalid_argument_message_int.json" or
+                c.source == "parse/upstream/invalid_argument_message_uint.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-171":
+        for c in all:
+            if (
+                c.source == "parse/kinds/int/boundary_00.json" or
+                c.source == "parse/kinds/int/boundary_01.json" or
+                c.source == "parse/kinds/int/boundary_02.json" or
+                c.source == "parse/kinds/int/boundary_03.json" or
+                c.source == "parse/kinds/int/default_only.json" or
+                c.source == "parse/kinds/int/empty.json" or
+                c.source == "parse/kinds/int/invalid_00.json" or
+                c.source == "parse/kinds/int/invalid_01.json" or
+                c.source == "parse/kinds/int/invalid_02.json" or
+                c.source == "parse/kinds/int/invalid_03.json" or
+                c.source == "parse/kinds/int/invalid_04.json" or
+                c.source == "parse/kinds/int/invalid_05.json" or
+                c.source == "parse/kinds/int/invalid_06.json" or
+                c.source == "parse/kinds/int/invalid_07.json" or
+                c.source == "parse/kinds/int/invalid_08.json" or
+                c.source == "parse/kinds/int/invalid_09.json" or
+                c.source == "parse/kinds/int/invalid_10.json" or
+                c.source == "parse/kinds/int/repeated.json" or
+                c.source == "parse/kinds/int/usage_with_default.json" or
+                c.source == "parse/kinds/int/valid_00.json" or
+                c.source == "parse/kinds/int/valid_01.json" or
+                c.source == "parse/kinds/int/valid_02.json" or
+                c.source == "parse/kinds/int/valid_03.json" or
+                c.source == "parse/kinds/int/valid_04.json" or
+                c.source == "parse/kinds/int/valid_05.json" or
+                c.source == "parse/kinds/int/valid_06.json" or
+                c.source == "parse/kinds/int/valid_07.json" or
+                c.source == "parse/kinds/int/valid_08.json" or
+                c.source == "parse/kinds/int/valid_09.json" or
+                c.source == "parse/kinds/int/valid_10.json" or
+                c.source == "parse/kinds/int/valid_11.json" or
+                c.source == "parse/kinds/int/valid_12.json" or
+                c.source == "parse/kinds/int/valid_13.json" or
+                c.source == "parse/kinds/int/valid_then_invalid.json" or
+                c.source == "parse/kinds/int/whitespace_00.json" or
+                c.source == "parse/kinds/int/whitespace_01.json" or
+                c.source == "parse/upstream/invalid_argument_message_bool.json" or
+                c.source == "parse/upstream/invalid_argument_message_int.json" or
+                c.source == "parse/upstream/invalid_argument_message_uint.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-172":
+        for c in all:
+            if (
+                c.source == "parse/kinds/int8/boundary_00.json" or
+                c.source == "parse/kinds/int8/boundary_01.json" or
+                c.source == "parse/kinds/int8/boundary_02.json" or
+                c.source == "parse/kinds/int8/boundary_03.json" or
+                c.source == "parse/kinds/int8/boundary_04.json" or
+                c.source == "parse/kinds/int8/boundary_05.json" or
+                c.source == "parse/kinds/int8/default_only.json" or
+                c.source == "parse/kinds/int8/empty.json" or
+                c.source == "parse/kinds/int8/invalid_00.json" or
+                c.source == "parse/kinds/int8/invalid_01.json" or
+                c.source == "parse/kinds/int8/invalid_02.json" or
+                c.source == "parse/kinds/int8/invalid_03.json" or
+                c.source == "parse/kinds/int8/repeated.json" or
+                c.source == "parse/kinds/int8/usage_with_default.json" or
+                c.source == "parse/kinds/int8/valid_00.json" or
+                c.source == "parse/kinds/int8/valid_01.json" or
+                c.source == "parse/kinds/int8/valid_02.json" or
+                c.source == "parse/kinds/int8/valid_03.json" or
+                c.source == "parse/kinds/int8/valid_04.json" or
+                c.source == "parse/kinds/int8/valid_05.json" or
+                c.source == "parse/kinds/int8/valid_then_invalid.json" or
+                c.source == "parse/kinds/int8/whitespace_00.json" or
+                c.source == "parse/kinds/int16/boundary_00.json" or
+                c.source == "parse/kinds/int16/boundary_01.json" or
+                c.source == "parse/kinds/int16/boundary_02.json" or
+                c.source == "parse/kinds/int16/boundary_03.json" or
+                c.source == "parse/kinds/int16/default_only.json" or
+                c.source == "parse/kinds/int16/empty.json" or
+                c.source == "parse/kinds/int16/invalid_00.json" or
+                c.source == "parse/kinds/int16/invalid_01.json" or
+                c.source == "parse/kinds/int16/invalid_02.json" or
+                c.source == "parse/kinds/int16/invalid_03.json" or
+                c.source == "parse/kinds/int16/repeated.json" or
+                c.source == "parse/kinds/int16/usage_with_default.json" or
+                c.source == "parse/kinds/int16/valid_00.json" or
+                c.source == "parse/kinds/int16/valid_01.json" or
+                c.source == "parse/kinds/int16/valid_02.json" or
+                c.source == "parse/kinds/int16/valid_03.json" or
+                c.source == "parse/kinds/int16/valid_04.json" or
+                c.source == "parse/kinds/int16/valid_05.json" or
+                c.source == "parse/kinds/int16/valid_then_invalid.json" or
+                c.source == "parse/kinds/int16/whitespace_00.json" or
+                c.source == "parse/kinds/int32/boundary_00.json" or
+                c.source == "parse/kinds/int32/boundary_01.json" or
+                c.source == "parse/kinds/int32/boundary_02.json" or
+                c.source == "parse/kinds/int32/boundary_03.json" or
+                c.source == "parse/kinds/int32/default_only.json" or
+                c.source == "parse/kinds/int32/empty.json" or
+                c.source == "parse/kinds/int32/invalid_00.json" or
+                c.source == "parse/kinds/int32/invalid_01.json" or
+                c.source == "parse/kinds/int32/invalid_02.json" or
+                c.source == "parse/kinds/int32/invalid_03.json" or
+                c.source == "parse/kinds/int32/repeated.json" or
+                c.source == "parse/kinds/int32/usage_with_default.json" or
+                c.source == "parse/kinds/int32/valid_00.json" or
+                c.source == "parse/kinds/int32/valid_01.json" or
+                c.source == "parse/kinds/int32/valid_02.json" or
+                c.source == "parse/kinds/int32/valid_03.json" or
+                c.source == "parse/kinds/int32/valid_04.json" or
+                c.source == "parse/kinds/int32/valid_05.json" or
+                c.source == "parse/kinds/int32/valid_then_invalid.json" or
+                c.source == "parse/kinds/int32/whitespace_00.json" or
+                c.source == "parse/kinds/int64/boundary_00.json" or
+                c.source == "parse/kinds/int64/boundary_01.json" or
+                c.source == "parse/kinds/int64/boundary_02.json" or
+                c.source == "parse/kinds/int64/boundary_03.json" or
+                c.source == "parse/kinds/int64/default_only.json" or
+                c.source == "parse/kinds/int64/empty.json" or
+                c.source == "parse/kinds/int64/invalid_00.json" or
+                c.source == "parse/kinds/int64/invalid_01.json" or
+                c.source == "parse/kinds/int64/invalid_02.json" or
+                c.source == "parse/kinds/int64/invalid_03.json" or
+                c.source == "parse/kinds/int64/invalid_04.json" or
+                c.source == "parse/kinds/int64/invalid_05.json" or
+                c.source == "parse/kinds/int64/repeated.json" or
+                c.source == "parse/kinds/int64/usage_with_default.json" or
+                c.source == "parse/kinds/int64/valid_00.json" or
+                c.source == "parse/kinds/int64/valid_01.json" or
+                c.source == "parse/kinds/int64/valid_02.json" or
+                c.source == "parse/kinds/int64/valid_03.json" or
+                c.source == "parse/kinds/int64/valid_04.json" or
+                c.source == "parse/kinds/int64/valid_05.json" or
+                c.source == "parse/kinds/int64/valid_06.json" or
+                c.source == "parse/kinds/int64/valid_07.json" or
+                c.source == "parse/kinds/int64/valid_08.json" or
+                c.source == "parse/kinds/int64/valid_09.json" or
+                c.source == "parse/kinds/int64/valid_10.json" or
+                c.source == "parse/kinds/int64/valid_11.json" or
+                c.source == "parse/kinds/int64/valid_12.json" or
+                c.source == "parse/kinds/int64/valid_13.json" or
+                c.source == "parse/kinds/int64/valid_then_invalid.json" or
+                c.source == "parse/kinds/int64/whitespace_00.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-173":
+        for c in all:
+            if (
+                c.source == "parse/kinds/uint/boundary_00.json" or
+                c.source == "parse/kinds/uint/boundary_01.json" or
+                c.source == "parse/kinds/uint/default_only.json" or
+                c.source == "parse/kinds/uint/empty.json" or
+                c.source == "parse/kinds/uint/invalid_00.json" or
+                c.source == "parse/kinds/uint/invalid_01.json" or
+                c.source == "parse/kinds/uint/invalid_02.json" or
+                c.source == "parse/kinds/uint/invalid_03.json" or
+                c.source == "parse/kinds/uint/invalid_04.json" or
+                c.source == "parse/kinds/uint/invalid_05.json" or
+                c.source == "parse/kinds/uint/repeated.json" or
+                c.source == "parse/kinds/uint/usage_with_default.json" or
+                c.source == "parse/kinds/uint/valid_00.json" or
+                c.source == "parse/kinds/uint/valid_01.json" or
+                c.source == "parse/kinds/uint/valid_02.json" or
+                c.source == "parse/kinds/uint/valid_03.json" or
+                c.source == "parse/kinds/uint/valid_04.json" or
+                c.source == "parse/kinds/uint/valid_05.json" or
+                c.source == "parse/kinds/uint/valid_06.json" or
+                c.source == "parse/kinds/uint/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint/whitespace_00.json" or
+                c.source == "parse/kinds/uint8/boundary_00.json" or
+                c.source == "parse/kinds/uint8/boundary_01.json" or
+                c.source == "parse/kinds/uint8/boundary_02.json" or
+                c.source == "parse/kinds/uint8/boundary_03.json" or
+                c.source == "parse/kinds/uint8/default_only.json" or
+                c.source == "parse/kinds/uint8/empty.json" or
+                c.source == "parse/kinds/uint8/invalid_00.json" or
+                c.source == "parse/kinds/uint8/invalid_01.json" or
+                c.source == "parse/kinds/uint8/invalid_02.json" or
+                c.source == "parse/kinds/uint8/repeated.json" or
+                c.source == "parse/kinds/uint8/usage_with_default.json" or
+                c.source == "parse/kinds/uint8/valid_00.json" or
+                c.source == "parse/kinds/uint8/valid_01.json" or
+                c.source == "parse/kinds/uint8/valid_02.json" or
+                c.source == "parse/kinds/uint8/valid_03.json" or
+                c.source == "parse/kinds/uint8/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint8/whitespace_00.json" or
+                c.source == "parse/kinds/uint16/boundary_00.json" or
+                c.source == "parse/kinds/uint16/boundary_01.json" or
+                c.source == "parse/kinds/uint16/default_only.json" or
+                c.source == "parse/kinds/uint16/empty.json" or
+                c.source == "parse/kinds/uint16/invalid_00.json" or
+                c.source == "parse/kinds/uint16/invalid_01.json" or
+                c.source == "parse/kinds/uint16/invalid_02.json" or
+                c.source == "parse/kinds/uint16/repeated.json" or
+                c.source == "parse/kinds/uint16/usage_with_default.json" or
+                c.source == "parse/kinds/uint16/valid_00.json" or
+                c.source == "parse/kinds/uint16/valid_01.json" or
+                c.source == "parse/kinds/uint16/valid_02.json" or
+                c.source == "parse/kinds/uint16/valid_03.json" or
+                c.source == "parse/kinds/uint16/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint16/whitespace_00.json" or
+                c.source == "parse/kinds/uint32/boundary_00.json" or
+                c.source == "parse/kinds/uint32/boundary_01.json" or
+                c.source == "parse/kinds/uint32/default_only.json" or
+                c.source == "parse/kinds/uint32/empty.json" or
+                c.source == "parse/kinds/uint32/invalid_00.json" or
+                c.source == "parse/kinds/uint32/invalid_01.json" or
+                c.source == "parse/kinds/uint32/invalid_02.json" or
+                c.source == "parse/kinds/uint32/repeated.json" or
+                c.source == "parse/kinds/uint32/usage_with_default.json" or
+                c.source == "parse/kinds/uint32/valid_00.json" or
+                c.source == "parse/kinds/uint32/valid_01.json" or
+                c.source == "parse/kinds/uint32/valid_02.json" or
+                c.source == "parse/kinds/uint32/valid_03.json" or
+                c.source == "parse/kinds/uint32/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint32/whitespace_00.json" or
+                c.source == "parse/kinds/uint64/boundary_00.json" or
+                c.source == "parse/kinds/uint64/boundary_01.json" or
+                c.source == "parse/kinds/uint64/default_only.json" or
+                c.source == "parse/kinds/uint64/empty.json" or
+                c.source == "parse/kinds/uint64/invalid_00.json" or
+                c.source == "parse/kinds/uint64/invalid_01.json" or
+                c.source == "parse/kinds/uint64/invalid_02.json" or
+                c.source == "parse/kinds/uint64/invalid_03.json" or
+                c.source == "parse/kinds/uint64/invalid_04.json" or
+                c.source == "parse/kinds/uint64/invalid_05.json" or
+                c.source == "parse/kinds/uint64/repeated.json" or
+                c.source == "parse/kinds/uint64/usage_with_default.json" or
+                c.source == "parse/kinds/uint64/valid_00.json" or
+                c.source == "parse/kinds/uint64/valid_01.json" or
+                c.source == "parse/kinds/uint64/valid_02.json" or
+                c.source == "parse/kinds/uint64/valid_03.json" or
+                c.source == "parse/kinds/uint64/valid_04.json" or
+                c.source == "parse/kinds/uint64/valid_05.json" or
+                c.source == "parse/kinds/uint64/valid_06.json" or
+                c.source == "parse/kinds/uint64/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint64/whitespace_00.json" or
+                c.source == "parse/upstream/invalid_argument_message_bool.json" or
+                c.source == "parse/upstream/invalid_argument_message_int.json" or
+                c.source == "parse/upstream/invalid_argument_message_uint.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-174":
+        for c in all:
+            if (
+                c.source == "parse/upstream/invalid_argument_message_bool.json" or
+                c.source == "parse/upstream/invalid_argument_message_int.json" or
+                c.source == "parse/upstream/invalid_argument_message_uint.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-175":
+        for c in all:
+            if (
+                c.source == "parse/kinds/string/default_only.json" or
+                c.source == "parse/kinds/string/empty.json" or
+                c.source == "parse/kinds/string/repeated.json" or
+                c.source == "parse/kinds/string/usage_with_default.json" or
+                c.source == "parse/kinds/string/valid_00.json" or
+                c.source == "parse/kinds/string/valid_01.json" or
+                c.source == "parse/kinds/string/valid_02.json" or
+                c.source == "parse/kinds/string/valid_03.json" or
+                c.source == "parse/kinds/string/valid_04.json" or
+                c.source == "parse/kinds/string/valid_05.json" or
+                c.source == "parse/kinds/string/valid_06.json" or
+                c.source == "parse/kinds/string/valid_07.json" or
+                c.source == "parse/kinds/string/valid_08.json" or
+                c.source == "parse/kinds/string/valid_09.json" or
+                c.source == "parse/kinds/string/whitespace_00.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-176":
+        for c in all:
+            if (
+                c.source == "parse/kinds/count/boundary_00.json" or
+                c.source == "parse/kinds/count/default_only.json" or
+                c.source == "parse/kinds/count/empty.json" or
+                c.source == "parse/kinds/count/invalid_00.json" or
+                c.source == "parse/kinds/count/invalid_01.json" or
+                c.source == "parse/kinds/count/invalid_02.json" or
+                c.source == "parse/kinds/count/invalid_03.json" or
+                c.source == "parse/kinds/count/invalid_04.json" or
+                c.source == "parse/kinds/count/repeated.json" or
+                c.source == "parse/kinds/count/valid_00.json" or
+                c.source == "parse/kinds/count/valid_01.json" or
+                c.source == "parse/kinds/count/valid_02.json" or
+                c.source == "parse/kinds/count/valid_03.json" or
+                c.source == "parse/kinds/count/valid_04.json" or
+                c.source == "parse/kinds/count/valid_05.json" or
+                c.source == "parse/kinds/count/valid_then_invalid.json" or
+                c.source == "parse/kinds/count/whitespace_00.json" or
+                c.source == "parse/upstream/count_cases.json" or
+                c.source == "parse/upstream/count_consumes_next_arg.json" or
+                c.source == "parse/upstream/count_invalid.json" or
+                c.source == "parse/upstream/count_mixed.json" or
+                c.source == "parse/upstream/count_next_number.json" or
+                c.source == "parse/upstream/count_vvv.json" or
+                c.source == "parse/upstream/count_zero.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-177":
+        for c in all:
+            if (
+                c.source == "parse/upstream/invalid_argument_message_bool.json" or
+                c.source == "parse/upstream/invalid_argument_message_int.json" or
+                c.source == "parse/upstream/invalid_argument_message_uint.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-178":
+        for c in all:
+            if (
+                c.source == "parse/kinds/bool/invalid_00.json" or
+                c.source == "parse/kinds/bool/invalid_01.json" or
+                c.source == "parse/kinds/bool/invalid_02.json" or
+                c.source == "parse/kinds/bool/invalid_03.json" or
+                c.source == "parse/kinds/bool/invalid_04.json" or
+                c.source == "parse/kinds/bool/valid_then_invalid.json" or
+                c.source == "parse/kinds/count/invalid_00.json" or
+                c.source == "parse/kinds/count/invalid_01.json" or
+                c.source == "parse/kinds/count/invalid_02.json" or
+                c.source == "parse/kinds/count/invalid_03.json" or
+                c.source == "parse/kinds/count/invalid_04.json" or
+                c.source == "parse/kinds/count/valid_then_invalid.json" or
+                c.source == "parse/kinds/int/invalid_00.json" or
+                c.source == "parse/kinds/int/invalid_01.json" or
+                c.source == "parse/kinds/int/invalid_02.json" or
+                c.source == "parse/kinds/int/invalid_03.json" or
+                c.source == "parse/kinds/int/invalid_04.json" or
+                c.source == "parse/kinds/int/invalid_05.json" or
+                c.source == "parse/kinds/int/invalid_06.json" or
+                c.source == "parse/kinds/int/invalid_07.json" or
+                c.source == "parse/kinds/int/invalid_08.json" or
+                c.source == "parse/kinds/int/invalid_09.json" or
+                c.source == "parse/kinds/int/invalid_10.json" or
+                c.source == "parse/kinds/int/valid_then_invalid.json" or
+                c.source == "parse/kinds/int8/invalid_00.json" or
+                c.source == "parse/kinds/int8/invalid_01.json" or
+                c.source == "parse/kinds/int8/invalid_02.json" or
+                c.source == "parse/kinds/int8/invalid_03.json" or
+                c.source == "parse/kinds/int8/valid_then_invalid.json" or
+                c.source == "parse/kinds/int16/invalid_00.json" or
+                c.source == "parse/kinds/int16/invalid_01.json" or
+                c.source == "parse/kinds/int16/invalid_02.json" or
+                c.source == "parse/kinds/int16/invalid_03.json" or
+                c.source == "parse/kinds/int16/valid_then_invalid.json" or
+                c.source == "parse/kinds/int32/invalid_00.json" or
+                c.source == "parse/kinds/int32/invalid_01.json" or
+                c.source == "parse/kinds/int32/invalid_02.json" or
+                c.source == "parse/kinds/int32/invalid_03.json" or
+                c.source == "parse/kinds/int32/valid_then_invalid.json" or
+                c.source == "parse/kinds/int64/invalid_00.json" or
+                c.source == "parse/kinds/int64/invalid_01.json" or
+                c.source == "parse/kinds/int64/invalid_02.json" or
+                c.source == "parse/kinds/int64/invalid_03.json" or
+                c.source == "parse/kinds/int64/invalid_04.json" or
+                c.source == "parse/kinds/int64/invalid_05.json" or
+                c.source == "parse/kinds/int64/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint/invalid_00.json" or
+                c.source == "parse/kinds/uint/invalid_01.json" or
+                c.source == "parse/kinds/uint/invalid_02.json" or
+                c.source == "parse/kinds/uint/invalid_03.json" or
+                c.source == "parse/kinds/uint/invalid_04.json" or
+                c.source == "parse/kinds/uint/invalid_05.json" or
+                c.source == "parse/kinds/uint/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint8/invalid_00.json" or
+                c.source == "parse/kinds/uint8/invalid_01.json" or
+                c.source == "parse/kinds/uint8/invalid_02.json" or
+                c.source == "parse/kinds/uint8/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint16/invalid_00.json" or
+                c.source == "parse/kinds/uint16/invalid_01.json" or
+                c.source == "parse/kinds/uint16/invalid_02.json" or
+                c.source == "parse/kinds/uint16/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint32/invalid_00.json" or
+                c.source == "parse/kinds/uint32/invalid_01.json" or
+                c.source == "parse/kinds/uint32/invalid_02.json" or
+                c.source == "parse/kinds/uint32/valid_then_invalid.json" or
+                c.source == "parse/kinds/uint64/invalid_00.json" or
+                c.source == "parse/kinds/uint64/invalid_01.json" or
+                c.source == "parse/kinds/uint64/invalid_02.json" or
+                c.source == "parse/kinds/uint64/invalid_03.json" or
+                c.source == "parse/kinds/uint64/invalid_04.json" or
+                c.source == "parse/kinds/uint64/invalid_05.json" or
+                c.source == "parse/kinds/uint64/valid_then_invalid.json" or
+                c.source == "parse/upstream/count_invalid.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-200":
+        for c in all:
+            if (
+                c.source == "parse/kinds/bool/repeated.json" or
+                c.source == "parse/kinds/count/repeated.json" or
+                c.source == "parse/kinds/string/repeated.json" or
+                c.source == "parse/kinds/int/repeated.json" or
+                c.source == "parse/kinds/int8/repeated.json" or
+                c.source == "parse/kinds/int16/repeated.json" or
+                c.source == "parse/kinds/int32/repeated.json" or
+                c.source == "parse/kinds/int64/repeated.json" or
+                c.source == "parse/kinds/uint/repeated.json" or
+                c.source == "parse/kinds/uint8/repeated.json" or
+                c.source == "parse/kinds/uint16/repeated.json" or
+                c.source == "parse/kinds/uint32/repeated.json" or
+                c.source == "parse/kinds/uint64/repeated.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-221":
+        for c in all:
+            if (
+                c.source == "parse/kinds/bool/repeated.json" or
+                c.source == "parse/kinds/count/repeated.json" or
+                c.source == "parse/kinds/string/repeated.json" or
+                c.source == "parse/kinds/int/repeated.json" or
+                c.source == "parse/kinds/int8/repeated.json" or
+                c.source == "parse/kinds/int16/repeated.json" or
+                c.source == "parse/kinds/int32/repeated.json" or
+                c.source == "parse/kinds/int64/repeated.json" or
+                c.source == "parse/kinds/uint/repeated.json" or
+                c.source == "parse/kinds/uint8/repeated.json" or
+                c.source == "parse/kinds/uint16/repeated.json" or
+                c.source == "parse/kinds/uint32/repeated.json" or
+                c.source == "parse/kinds/uint64/repeated.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-224":
+        for c in all:
+            if (
+                c.source == "parse/kinds/bool/repeated.json" or
+                c.source == "parse/kinds/count/repeated.json" or
+                c.source == "parse/kinds/string/repeated.json" or
+                c.source == "parse/kinds/int/repeated.json" or
+                c.source == "parse/kinds/int8/repeated.json" or
+                c.source == "parse/kinds/int16/repeated.json" or
+                c.source == "parse/kinds/int32/repeated.json" or
+                c.source == "parse/kinds/int64/repeated.json" or
+                c.source == "parse/kinds/uint/repeated.json" or
+                c.source == "parse/kinds/uint8/repeated.json" or
+                c.source == "parse/kinds/uint16/repeated.json" or
+                c.source == "parse/kinds/uint32/repeated.json" or
+                c.source == "parse/kinds/uint64/repeated.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-234":
+        for c in all:
+            if (
+                c.source == "parse/kinds/bool/default_only.json" or
+                c.source == "parse/kinds/count/default_only.json" or
+                c.source == "parse/kinds/string/default_only.json" or
+                c.source == "parse/kinds/int/default_only.json" or
+                c.source == "parse/kinds/int8/default_only.json" or
+                c.source == "parse/kinds/int16/default_only.json" or
+                c.source == "parse/kinds/int32/default_only.json" or
+                c.source == "parse/kinds/int64/default_only.json" or
+                c.source == "parse/kinds/uint/default_only.json" or
+                c.source == "parse/kinds/uint8/default_only.json" or
+                c.source == "parse/kinds/uint16/default_only.json" or
+                c.source == "parse/kinds/uint32/default_only.json" or
+                c.source == "parse/kinds/uint64/default_only.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-241":
+        for c in all:
+            if (
+                c.source == "parse/kinds/bool/usage_with_default.json" or
+                c.source == "parse/kinds/string/usage_with_default.json" or
+                c.source == "parse/kinds/int/usage_with_default.json" or
+                c.source == "parse/kinds/int8/usage_with_default.json" or
+                c.source == "parse/kinds/int16/usage_with_default.json" or
+                c.source == "parse/kinds/int32/usage_with_default.json" or
+                c.source == "parse/kinds/int64/usage_with_default.json" or
+                c.source == "parse/kinds/uint/usage_with_default.json" or
+                c.source == "parse/kinds/uint8/usage_with_default.json" or
+                c.source == "parse/kinds/uint16/usage_with_default.json" or
+                c.source == "parse/kinds/uint32/usage_with_default.json" or
+                c.source == "parse/kinds/uint64/usage_with_default.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-242":
+        for c in all:
+            if (
+                c.source == "parse/misc/help_usage_lists_flags.json" or
+                c.source == "parse/misc/hidden_and_deprecated_usage.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-247":
+        for c in all:
+            if (
+                c.source == "parse/kinds/bool/usage_with_default.json" or
+                c.source == "parse/kinds/string/default_only.json" or
+                c.source == "parse/kinds/string/empty.json" or
+                c.source == "parse/kinds/string/repeated.json" or
+                c.source == "parse/kinds/string/usage_with_default.json" or
+                c.source == "parse/kinds/string/valid_00.json" or
+                c.source == "parse/kinds/string/valid_01.json" or
+                c.source == "parse/kinds/string/valid_02.json" or
+                c.source == "parse/kinds/string/valid_03.json" or
+                c.source == "parse/kinds/string/valid_04.json" or
+                c.source == "parse/kinds/string/valid_05.json" or
+                c.source == "parse/kinds/string/valid_06.json" or
+                c.source == "parse/kinds/string/valid_07.json" or
+                c.source == "parse/kinds/string/valid_08.json" or
+                c.source == "parse/kinds/string/valid_09.json" or
+                c.source == "parse/kinds/string/whitespace_00.json" or
+                c.source == "parse/kinds/int/usage_with_default.json" or
+                c.source == "parse/kinds/int8/usage_with_default.json" or
+                c.source == "parse/kinds/int16/usage_with_default.json" or
+                c.source == "parse/kinds/int32/usage_with_default.json" or
+                c.source == "parse/kinds/int64/usage_with_default.json" or
+                c.source == "parse/kinds/uint/usage_with_default.json" or
+                c.source == "parse/kinds/uint8/usage_with_default.json" or
+                c.source == "parse/kinds/uint16/usage_with_default.json" or
+                c.source == "parse/kinds/uint32/usage_with_default.json" or
+                c.source == "parse/kinds/uint64/usage_with_default.json"
+            ):
+                out.append(c.copy())
+    if req == "FLG-248":
+        for c in all:
+            if (
+                c.source == "parse/kinds/bool/usage_with_default.json" or
+                c.source == "parse/kinds/string/usage_with_default.json" or
+                c.source == "parse/kinds/int/usage_with_default.json" or
+                c.source == "parse/kinds/int8/usage_with_default.json" or
+                c.source == "parse/kinds/int16/usage_with_default.json" or
+                c.source == "parse/kinds/int32/usage_with_default.json" or
+                c.source == "parse/kinds/int64/usage_with_default.json" or
+                c.source == "parse/kinds/uint/usage_with_default.json" or
+                c.source == "parse/kinds/uint8/usage_with_default.json" or
+                c.source == "parse/kinds/uint16/usage_with_default.json" or
+                c.source == "parse/kinds/uint32/usage_with_default.json" or
+                c.source == "parse/kinds/uint64/usage_with_default.json"
+            ):
+                out.append(c.copy())
+    return out^

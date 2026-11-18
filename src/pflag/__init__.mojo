@@ -1,10 +1,12 @@
 """tui.pflag: flag parsing (spf13 pflag). Implemented from scratch in
 Mojo; upstream is read for behaviour only.
 
-W5.8 lands the FlagSet core (definition, lookup, normalization,
-ordering, merging) and the shared Binding[T] model (README D15). The
-parser (W5.9), the remaining value kinds and typed getters (W5.10) and
-usage formatting/process-global set (W5.11) build on this module.
+W5.8 landed the FlagSet core (definition, lookup, normalization,
+ordering, merging) and the shared Binding[T] model (README D15). W5.9
+lands the parser (long flags, shorthand clusters incl. D12,
+unknown-flag policies, errors, parse_all). The remaining value kinds
+and typed getters (W5.10) and usage formatting/process-global set
+(W5.11) build on this module.
 """
 
 from tui.pflag.flagset import (

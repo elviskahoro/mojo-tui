@@ -78,39 +78,55 @@ def _digit_value(byte: UInt8) -> Int:
 
 
 def _parse_digits(
-    s: String, start: Int, base: Int, allow_underscore: Bool
-) -> Optional[Int]:
-    """Parse `s[start:]` as digits in `base`; None on syntax error.
+    s: String,
+    start: Int,
+    base: Int,
+    allow_underscore: Bool,
+    saw_digit: Bool,
+    limit: UInt64,
+) raises -> UInt64:
+    """Parse `s[start:]` as digits in `base` and return the magnitude.
 
-    Go literal-syntax rules: at least one digit; underscores (base-0
-    forms only) must sit between digits — never leading, trailing, or
-    doubled.
+    Go literal-syntax rules (base 0, strconv `underscoreOK`):
+    underscores sit between digits — or right after a base prefix or a
+    leading zero, which count as digits for this purpose — never
+    leading, trailing, or doubled. `saw_digit` is true when the caller
+    already consumed a prefix or leading `0`. Raises `Error("_syntax_")`
+    on a malformed digit run and `Error("_range_")` when the magnitude
+    would pass `limit` (the callers translate both into the exact
+    strconv NumError text; found by the W5.9 parser goldens, which pin
+    one-past-the-limit values and `1_000`-style literals).
     """
-    var value: Int = 0
+    var value: UInt64 = 0
     var digits: Int = 0
     var prev_underscore: Bool = False
-    var leading: Bool = True
+    var leading = not saw_digit
     var n = s.byte_length()
     var i = start
+    var b64 = UInt64(base)
     while i < n:
         var byte = s.unsafe_ptr()[unsafe_offset=i]
         if byte == UInt8(ord("_")):
             if not allow_underscore or leading or prev_underscore:
-                return Optional[Int](None)
+                raise Error("_syntax_")
             prev_underscore = True
             i += 1
             continue
         var d = _digit_value(byte)
         if d < 0 or d >= base:
-            return Optional[Int](None)
-        value = value * base + d
+            raise Error("_syntax_")
+        var d64 = UInt64(d)
+        # value*base + d overflows `limit` iff value > (limit-d)/base.
+        if value > (limit - d64) // b64:
+            raise Error("_range_")
+        value = value * b64 + d64
         digits += 1
         prev_underscore = False
         leading = False
         i += 1
     if digits == 0 or prev_underscore:
-        return Optional[Int](None)
-    return Optional[Int](value)
+        raise Error("_syntax_")
+    return value
 
 
 def go_parse_int(s: String, bit_size: Int) raises -> Int:
@@ -118,7 +134,11 @@ def go_parse_int(s: String, bit_size: Int) raises -> Int:
 
     The NumError message is `strconv.ParseInt: parsing "<s>": <reason>`
     with `invalid syntax` or `value out of range` (FLG-271 shape; the
-    full gocompat table lands with W5.10).
+    full gocompat table lands with W5.10). The magnitude accumulates
+    in UInt64 against a per-sign limit so one-past-the-limit values
+    report `value out of range` instead of silently wrapping (a W5.8
+    bug the W5.9 parser goldens pinned), and `-2^(bit_size-1)` stays
+    accepted (upstream native_int_range_test).
     """
     if bit_size <= 0 or bit_size > 64:
         raise Error("strconv.ParseInt: parsing " + go_quote(s) + ": invalid bit size")
@@ -160,30 +180,42 @@ def go_parse_int(s: String, bit_size: Int) raises -> Int:
         if b0 == UInt8(ord("0")) and (_digit_value(b1) >= 0 or b1 == UInt8(ord("_"))):
             base = 8
             digits_at = start + 1
-    # Underscores are allowed only in the literal (prefixed/octal-0) forms.
-    var allow_underscore = digits_at != start
-    var parsed = _parse_digits(s, digits_at, base, allow_underscore)
-    if not parsed:
-        raise Error("strconv.ParseInt: parsing " + go_quote(s) + ": invalid syntax")
-    var value = parsed[]
-    var lo: Int = -(1 << (bit_size - 1))
-    var hi: Int = (1 << (bit_size - 1)) - 1
+    # Underscores follow Go's base-0 literal rules everywhere here
+    # (both parsers are base-0 only): `digits_at != start` means a base
+    # prefix or a leading zero was consumed, which counts as a digit.
+    var half = UInt64(1) << UInt64(bit_size - 1)
+    var limit = half - UInt64(1)  # max positive magnitude
     if neg:
-        value = -value
-        if value < lo:
+        limit = half  # -2^(bit_size-1) is representable
+    var value: UInt64
+    try:
+        value = _parse_digits(
+            s, digits_at, base, True, digits_at != start, limit
+        )
+    except e:
+        var m = String(e)
+        if m == "_range_":
             raise Error(
                 "strconv.ParseInt: parsing " + go_quote(s) + ": value out of range"
             )
-    else:
-        if value > hi:
-            raise Error(
-                "strconv.ParseInt: parsing " + go_quote(s) + ": value out of range"
-            )
-    return value
+        raise Error("strconv.ParseInt: parsing " + go_quote(s) + ": invalid syntax")
+    if neg:
+        if value == half:
+            if bit_size == 64:
+                # -2^63 has no positive Int64 counterpart.
+                return -Int(value - UInt64(1)) - 1
+            return -Int(value)
+        return -Int(value)
+    return Int(value)
 
 
-def go_parse_uint(s: String, bit_size: Int) raises -> Int:
-    """Go `strconv.ParseUint(s, 0, bit_size)` (signs rejected)."""
+def go_parse_uint(s: String, bit_size: Int) raises -> UInt64:
+    """Go `strconv.ParseUint(s, 0, bit_size)` (signs rejected).
+
+    Returns UInt64: the full uint64 range must survive (the W5.9
+    goldens pin `18446744073709551615`), and `1 << 64` wrapped in the
+    W5.8 Int-based limit check, rejecting every uint64 default.
+    """
     if bit_size <= 0 or bit_size > 64:
         raise Error("strconv.ParseUint: parsing " + go_quote(s) + ": invalid bit size")
     var n = s.byte_length()
@@ -216,17 +248,23 @@ def go_parse_uint(s: String, bit_size: Int) raises -> Int:
         if b0 == UInt8(ord("0")) and (_digit_value(b1) >= 0 or b1 == UInt8(ord("_"))):
             base = 8
             digits_at = 1
-    var allow_underscore = digits_at != 0
-    var parsed = _parse_digits(s, digits_at, base, allow_underscore)
-    if not parsed:
+    # 1<<64 wraps in UInt64 (the shift count masks to 0), so the 64-bit
+    # limit is assembled from two 63-bit halves.
+    var limit: UInt64
+    if bit_size == 64:
+        var half63 = UInt64(1) << UInt64(63)
+        limit = half63 - UInt64(1) + half63
+    else:
+        limit = (UInt64(1) << UInt64(bit_size)) - UInt64(1)
+    try:
+        return _parse_digits(s, digits_at, base, True, digits_at != 0, limit)
+    except e:
+        var m = String(e)
+        if m == "_range_":
+            raise Error(
+                "strconv.ParseUint: parsing " + go_quote(s) + ": value out of range"
+            )
         raise Error("strconv.ParseUint: parsing " + go_quote(s) + ": invalid syntax")
-    var value = parsed[]
-    var hi: Int = (1 << bit_size) - 1
-    if value > hi:
-        raise Error(
-            "strconv.ParseUint: parsing " + go_quote(s) + ": value out of range"
-        )
-    return value
 
 
 # ---------------------------------------------------------------------------
@@ -275,6 +313,13 @@ def _utf8_seq_len(b: UInt8, s: String, i: Int) -> Int:
             return 0
         j += 1
     return need + 1
+
+
+def utf8_seq_len(b: UInt8, s: String, i: Int) -> Int:
+    """Public wrapper for `_utf8_seq_len`: how many bytes the valid UTF-8
+    sequence starting at `s[i]` spans (0 when invalid). The W5.9 parser
+    quotes unknown multibyte shorthand letters whole (FLG-113)."""
+    return _utf8_seq_len(b, s, i)
 
 
 def _go_quote_body(s: String, quote: UInt8) -> String:
