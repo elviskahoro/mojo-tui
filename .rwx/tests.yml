@@ -86,7 +86,6 @@ tasks:
     use: [dagger-cli-install]
     docker: preserve-data
     run: |
-      cd web
       set -euo pipefail
       for i in 1 2 3; do
         docker pull registry.dagger.io/engine:v0.21.8 && exit 0
