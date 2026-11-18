@@ -1,0 +1,93 @@
+# tui width corpus (task W0.3, decision D5)
+#
+# Format: label <TAB> codepoints in hex, space separated. One entry per line.
+# Empty codepoint list means the empty string. Lines starting with '#' are
+# comments. Categories cover TERM-115 (emoji, ZWJ sequences, VS16, CJK,
+# combining marks) plus the escape-sequence and control cases STY-176 calls
+# out (escape sequences contribute 0 cells).
+#
+# Expected widths are NOT stored here; they are generated from the pinned
+# upstream (charmbracelet/x/ansi v0.11.9) by tools/width/goldens and stored
+# in goldens.tsv. The Mojo suite (tests/test_w03_width_tables.mojo) compares
+# against those goldens via tests/w03_corpus_data.mojo.
+empty	
+ascii/letters	68 65 6C 6C 6F
+ascii/digits_punct	30 31 2D 2E 3F 21
+ascii/space	20
+ascii/printable_range	20 21 7E
+ctrl/bel	07
+ctrl/tab	09
+ctrl/lf	0A
+ctrl/cr	0D
+ctrl/crlf	0D 0A
+ctrl/del	7F
+c1/pad	80
+c1/osc8bit	9B
+format/zwnj	200C
+format/zwj_lone	200D
+format/zwsp_between	61 200B 62
+format/vs16_lone	FE0F
+format/vs15_lone	FE0E
+format/bom	FEFF
+format/soft_hyphen	AD
+combining/e_nfd	65 0301
+combining/e_prefilled	E9
+combining/a_multi_marks	61 0300 0301 0365
+combining/devanagari_kshi	915 94D 937 93F
+combining/thai_consonant_tone	0E01 0E49
+combining/thai_sara_am	0E33
+cjk/hiragana_konnichiwa	3053 3093 306B 3061 306F
+cjk/hanzi_ni_hao	4F60 597D
+cjk/fullwidth_a	FF21
+cjk/halfwidth_kana_a	FF71
+cjk/wide_corner_brackets	300C 300D
+cjk/unassigned_wide_block	4DB6
+cjk/compat_ideograph	F900
+cjk/prolonged_sound_mark	30FC
+hangul/syllable_ac01	AC01
+hangul/jamo_l_v_t	1100 1161 11A8
+ambiguous/cent	A2
+ambiguous/degree	B0
+ambiguous/circled_kiyeok	3260
+ambiguous/roman_numeral_one	2160
+ambiguous/greek_alpha_alpha	03B1
+private_use/e000	E000
+misc/noncharacter_fffe	FFFE
+misc/last_codepoint	10FFFF
+misc/unassigned_high	2FFFE
+emoji/watch	231A
+emoji/smiling_eyes	1F60A
+emoji/heart_text	2764
+emoji/heart_vs16	2764 FE0F
+emoji/heart_vs15_after_vs16	2764 FE0E
+emoji/happy_face_text_vs16	263A FE0F
+emoji/happy_face_text	263A
+emoji/keycap_1	31 FE0F 20E3
+emoji/keycap_1_no_vs16	31 20E3
+emoji/flags_us	1F1FA 1F1F8
+emoji/flags_odd_ri	1F1FA 1F1F8 1F1EB
+emoji/flag_single_ri	1F1FA
+emoji/england_tag_sequence	1F3F4 E0067 E0062 E0065 E006E E0067 E007F
+emoji/thumbs_up_skin	1F44D 1F3FD
+zwj/family_four	1F468 200D 1F469 200D 1F467 200D 1F466
+zwj/family_skin	1F468 1F3FB 200D 1F469 200D 1F467 200D 1F466
+zwj/kiss	1F468 200D 2764 FE0F 200D 1F48B 200D 1F468
+zwj/handshake_skin	1F91D 1F3FB 200D 1F91D 1F3FF
+zwj/flag_transgender	1F3F3 FE0F 200D 26A7 FE0F
+zwj/man_technologist	1F468 200D 1F4BB
+indic/conjunct_ste	938 94D 924 947
+indic/spacing_mark_visarga	915 903
+prepend/arabic_number_sign	0600 0662 0663
+vs16/after_ascii_letter	41 FE0F
+vs16/after_wide_emoji	1F600 FE0F
+esc/sgr_hello	1B 5B 33 31 6D 68 65 6C 6C 6F 1B 5B 30 6D
+esc/sgr_empty	1B 5B 6D
+esc/cursor_cup	1B 5B 31 3B 31 48
+esc/ri_reverse	1B 4D 41
+esc/osc8_link	1B 5D 38 3B 3B 68 74 74 70 73 3A 2F 2F 65 78 61 6D 70 6C 65 2E 63 6F 6D 1B 5C 6C 69 6E 6B 1B 5D 38 3B 3B 1B 5C
+esc/sgr_wide_cjk	1B 5B 33 38 3B 32 3B 34 39 6D 4F60 597D 1B 5B 30 6D 21
+esc/tab_styled	1B 5B 37 6D 09 78 1B 5B 30 6D
+mixed/emoji_ascii	61 20 1F600 20 62
+mixed/kitchen_sink	23 1F3F3 FE0F 200D 1F308 0A 4F60 597D 20 41 CC 81 20 1B 5B 31 6D 1F468 200D 1F469 200D 1F467 200D 1F466 1B 5B 30 6D 20 3053 3093
+mixed/new_unicode16_emoji	1FADC
+mixed/new_unicode16_emoji_vs16	1FADC FE0F

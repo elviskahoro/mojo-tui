@@ -18,3 +18,7 @@ target/
 
 # Logs
 *.log
+
+# Go build output (tools/width/goldens)
+tools/width/goldens/goldens
+tools/width/goldens/width-goldens

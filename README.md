@@ -38,6 +38,15 @@ pixi run format         # format tui/ and tests/ in place
 CI runs on [RWX](https://cloud.rwx.com): `.rwx/tui-landscape.yml` runs
 `pixi run test` on every push to `main` and on pull requests.
 
+## Unicode width tables (D5)
+
+`tui.term.width` measures display width with tables generated from Unicode
+17.0.0 data (checked in under `tools/width/data/17.0.0/`), validated against
+the pinned upstream `charmbracelet/x/ansi` v0.11.9 — see
+[`docs/decisions/D5-width-tables.md`](docs/decisions/D5-width-tables.md) and
+[`tools/width/README.md`](tools/width/README.md) for the corpus, goldens and
+regeneration workflow.
+
 ## Credits and licences
 
 - The [Charm](https://github.com/charmbracelet) libraries — ultraviolet,
