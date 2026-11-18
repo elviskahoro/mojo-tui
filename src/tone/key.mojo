@@ -14,8 +14,12 @@ Settled open questions (spec 07 §6):
   `Error("invalid color key N")` — the exact Go panic text, recorded in
   tests/goldens/tone/invalid.json — while `name` returns "" (TONE-010) and
   every predicate returns False (TONE-036), neither raising.
-- Q2 (Key -> style.Color): deferred to W2.10 with the style layer; tone
-  keeps no dependency on tui.style.
+- Q2 (Key -> style.Color): resolved by W2.10 as concrete overloads in
+  tui.style.color (which imports this module for Key) rather than a
+  ColorLike trait implemented here — cross-module trait dispatch through
+  a generic function crashes at runtime in Mojo 1.2 (W0.2 spike). This
+  module therefore still imports nothing from tui.style; see
+  docs/decisions/w2-10-tone-style.md.
 - Q4 (#RGB shorthand): rejected, matching upstream (TONE-041).
 - The spec sketch proposed a UInt8 payload; Key stores Int so the golden
   invalid cases -1 and 1000 are representable.

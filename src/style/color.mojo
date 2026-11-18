@@ -18,10 +18,21 @@ Design notes (spec 01 §2, §3.1):
 - Dialect notes: `alias` is gone (comptime), `fn` is gone (def), and there is
   no `@enum`, so `Profile` is a trivially copyable UInt8 struct with comptime
   constants (spec sketch `struct Profile(UInt8)`).
+- W2.10 (spec 07 §4): `tui.tone.Key` plugs into every colour position of
+  this layer without call-site conversion, via `to_color` and the `Key`
+  overloads of the blend functions and utilities below. Spec 07 Q2
+  recommended a `ColorLike` trait defined here and implemented by tone, but
+  cross-module trait dispatch through a generic function crashes at
+  runtime in Mojo 1.2 (W0.2 spike finding, src/tea/program.mojo), so the
+  wiring is concrete overloads with a style -> tone.key import instead;
+  tone.key stays std-only, so there is no dependency cycle (Q2's actual
+  constraint). See docs/decisions/w2-10-tone-style.md.
 """
 
 from std.collections import List
 from std.math import cbrt, cos, floor, pi, pow, sin, sqrt
+
+from tui.tone.key import Key
 
 # ---------------------------------------------------------------------------
 # Kinds
@@ -760,3 +771,80 @@ def blend_2d(
                 idx = last
             out.append(gradient[idx])
     return Optional[List[Color]](out^)
+
+
+# ---------------------------------------------------------------------------
+# Tone wiring (task W2.10, spec 07-tone.md §4: TONE-050 .. TONE-053)
+#
+# tui.tone.Key plugs into every colour position of this layer without
+# call-site conversion. The Style setter slots named by TONE-050
+# (foreground, background, underline colour, border colours, margin
+# background) get the same overload pattern when they land (W2.4/W2.6);
+# the LightDark/Complete choosers are wired with them.
+
+
+def to_color(key: Key) raises -> Color:
+    """`Key` -> `Color` (TONE-051): exactly `color(key.hex())` — the same
+    straight opaque RGB value parsing the key's `#RRGGBB` produces, so SGR
+    rendering (W2.5) and profile downsampling (W2.3) treat it identically
+    to the hex-parsed colour (TONE-052: tone carries no per-profile
+    fallbacks). Invalid keys raise "invalid color key N" (spec 07 Q1)."""
+    var c = key.rgb()
+    return Color.rgba(c[0], c[1], c[2])
+
+
+def _optional_key_to_color(c: Optional[Key]) raises -> Optional[Color]:
+    if c is None:
+        return Optional[Color](None)
+    return Optional[Color](to_color(c[]))
+
+
+def _key_stops(stops: List[Optional[Key]]) raises -> List[Optional[Color]]:
+    var out = List[Optional[Color]]()
+    for s in stops:
+        if s is None:
+            out.append(Optional[Color](None))
+        else:
+            out.append(Optional[Color](to_color(s[])))
+    return out^
+
+
+def blend_1d(
+    steps: Int, stops: List[Optional[Key]]
+) raises -> Optional[List[Optional[Color]]]:
+    """`Blend1D(steps, keys...)` (TONE-050, TONE-053): tone keys are
+    accepted as blend stops without conversion; identical to blending
+    `to_color` of each stop (nil entries and slice semantics unchanged)."""
+    return blend_1d(steps, _key_stops(stops))
+
+
+def blend_2d(
+    width: Int, height: Int, angle: Float64, stops: List[Optional[Key]]
+) raises -> Optional[List[Color]]:
+    """`Blend2D(w, h, angle, keys...)` (TONE-050, TONE-053)."""
+    return blend_2d(width, height, angle, _key_stops(stops))
+
+
+def alpha(c: Optional[Key], a: Float64) raises -> Optional[Color]:
+    """`Alpha(key, a)` (TONE-050): keys accepted like any colour."""
+    return alpha(_optional_key_to_color(c), a)
+
+
+def darken(c: Optional[Key], p: Float64) raises -> Optional[Color]:
+    """`Darken(key, p)` (TONE-050)."""
+    return darken(_optional_key_to_color(c), p)
+
+
+def lighten(c: Optional[Key], p: Float64) raises -> Optional[Color]:
+    """`Lighten(key, p)` (TONE-050)."""
+    return lighten(_optional_key_to_color(c), p)
+
+
+def complementary(c: Optional[Key]) raises -> Optional[Color]:
+    """`Complementary(key)` (TONE-050)."""
+    return complementary(_optional_key_to_color(c))
+
+
+def is_dark_color(k: Key) raises -> Bool:
+    """`IsDarkColor(key)` (TONE-050)."""
+    return is_dark_color(to_color(k))
