@@ -38,6 +38,7 @@ yet. Find the golden file behind an item with
 | STY-TBL-020 | lipgloss | Table `At` panics on negative indices. | pending |
 | STY-050 | lipgloss | The profile writer rewrites SGR. | pending |
 | STY-194, STY-195 | lipgloss | Layers are clipped at any offset away from (0,0). | pending |
+| STY-057 | lipgloss | The requirement says the property bitset "MUST hold at least 54 keys"; the pinned upstream (lipgloss a79c946) defines 50 prop keys (bold..linkParams, bits 0-49), and `attrs_test.go` pins the 64-bit-ness (bool props at bit index >= 32 round-trip), not a count. | spec error — follow golden (decided W2.4) |
 | FORM-168 | huh | The error is cleared by FORM-169 before it shows. | pending |
 | FORM-072 | huh | The spinner appears only after 25 ms. | pending |
 | FORM-188 | huh | The default theme is Charm upstream but Monokai under D8. | pending |
@@ -63,4 +64,15 @@ with a short evidence note (golden path, upstream source) appended below.
 
 ## Decisions
 
-(none yet)
+- **STY-057 (decided W2.4, task elviskahoro/tui#26):** spec error. The
+  golden `tests/goldens/lipgloss/getters/getters.json` (`inline_border_left`
+  case, requirement ids STY-057) and upstream `attrs_test.go`
+  `TestBoolPropsBeyond32Bits` pin a 64-bit bitset with keys beyond bit 31
+  round-tripping; neither pins a key count, and the pinned lipgloss
+  `a79c946` defines exactly 50 keys (bold..linkParams). The "54 keys"
+  count in the spec is stale. `tui` follows the golden: `UInt64` bitset
+  with upstream's exact 50 key bits (`src/style/style.mojo`), verified by
+  the golden case and a port of the upstream test
+  (`tests/test_w24_style.mojo`, `test_w24_sty_057_bool_props_beyond_32_bits`).
+  Upstream fix: correct 01 §4.6 STY-057 to "50 keys, 64-bit bitset, boolean
+  props with bit index >= 32 MUST round-trip".
