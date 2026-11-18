@@ -81,9 +81,10 @@ tasks:
   - key: deps
     use: [code, uv-install]
     filter:
-      - pyproject.toml
-      - uv.lock
+      - web/pyproject.toml
+      - web/uv.lock
     run: |
+      cd web
       uv sync --frozen --group dev
       echo "$PWD/.venv/bin" >> $RWX_ENV/PATH
       echo "VIRTUAL_ENV=$PWD/.venv" >> $RWX_ENV/VIRTUAL_ENV
@@ -104,12 +105,12 @@ tasks:
   - key: dagger-sdk-install
     use: [uv-install, code]
     filter:
-      - ci/pyproject.toml
-      - ci/uv.lock
+      - web/ci/pyproject.toml
+      - web/ci/uv.lock
     run: |
       set -euo pipefail
-      (cd ci && uv sync --frozen)
-      echo "$PWD/ci/.venv/bin/python" >> "$RWX_ENV/CI_PYTHON"
+      (cd web/ci && uv sync --frozen)
+      echo "$PWD/web/ci/.venv/bin/python" >> "$RWX_ENV/CI_PYTHON"
 
   # Pre-pull the engine image so the Dagger task does not pay the cold pull.
   - key: dagger-engine-warm
@@ -187,7 +188,7 @@ tasks:
     use: [code, dagger-cli-install, dagger-sdk-install, dagger-engine-warm]
     docker: true
     timeout: 20m
-    run: ci/run.sh tach
+    run: web/ci/run.sh tach
 
   - key: trunk-check-pr
     use: [code, trunk-tools, deps]

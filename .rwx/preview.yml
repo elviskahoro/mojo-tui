@@ -33,7 +33,6 @@ tasks:
 
   - key: uv-install
     run: |
-      cd web
       set -euo pipefail
       script="$(mktemp)"
       trap 'rm -f "${script}"' EXIT
@@ -79,7 +78,6 @@ tasks:
 
   - key: system-deps
     run: |
-      cd web
       sudo apt-get update
       sudo apt-get install -y --no-install-recommends caddy unzip
 

@@ -49,7 +49,6 @@ tasks:
 
   - key: uv-install
     run: |
-      cd web
       set -euo pipefail
       script="$(mktemp)"
       trap 'rm -f "${script}"' EXIT
