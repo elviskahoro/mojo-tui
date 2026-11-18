@@ -92,13 +92,13 @@ lint:
           list: ["${linter}", "${env.PATH}"]
       commands:
         - name: lint
-          run: uv run --frozen --directory ${workspace} tach check
+          run: uv run --frozen --directory ${workspace}/web tach check
           success_codes: [0, 1]
           read_output_from: stderr
           batch: true
           cache_results: false
         - name: external
-          run: uv run --frozen --directory ${workspace} tach check-external
+          run: uv run --frozen --directory ${workspace}/web tach check-external
           output: regex
           parse_regex: "\\[FAIL\\] (?P<path>[^:]+):(?P<line>\\d+): (?P<message>.*)"
           success_codes: [0]
@@ -114,7 +114,7 @@ lint:
   files:
     - name: tach-config
       regexes:
-        - ^(tach\.toml|pyproject\.toml|uv\.lock)$
+        - ^(web/)?(tach\.toml|pyproject\.toml|uv\.lock)$
 
     - name: docs-markdown
       regexes:
