@@ -110,7 +110,6 @@ def _repeat_cp(r: UInt32, n: Int) -> String:
     return String(Codepoint(unsafe_unchecked_codepoint=r)) * n
 
 
-
 def _bslice(s: String, a: Int, b: Int) -> String:
     """`s[byte=a:b]` as an owned `String` (slicing yields a StringSpan)."""
     return String(s[byte=a:b])
@@ -845,9 +844,7 @@ def _ascii_has_breakpoint(c: Int, breakpoints: String) -> Bool:
     return False
 
 
-def _ansi_wrap(
-    t: WidthTables, s: String, limit: Int, breakpoints: String
-) -> String:
+def _ansi_wrap(t: WidthTables, s: String, limit: Int, breakpoints: String) -> String:
     """`ansi.wrap`: word wrap, hard-breaking words wider than the limit."""
     if limit < 1:
         return s
@@ -1055,6 +1052,7 @@ def truncate(s: String, length: Int, tail: String = "") -> String:
     var t = WidthTables()
     return _truncate(t, s, length, tail)
 
+
 # ---------------------------------------------------------------------------
 # Per-grapheme styled runs for the space styler (style.go Render core loop)
 
@@ -1135,9 +1133,7 @@ struct BorderBlend(Copyable, Movable):
         return out^
 
 
-def _slice_colors(
-    src: List[Optional[Color]], a: Int, b: Int
-) -> List[Optional[Color]]:
+def _slice_colors(src: List[Optional[Color]], a: Int, b: Int) -> List[Optional[Color]]:
     var out = List[Optional[Color]]()
     var hi = b
     if hi > len(src):
@@ -1188,4 +1184,3 @@ def _blend_side(blend: BorderBlend, is_left: Bool, i: Int) -> Optional[Color]:
         if i < len(blend.right_gradient):
             return blend.right_gradient[i]
     return Optional[Color](None)
-
