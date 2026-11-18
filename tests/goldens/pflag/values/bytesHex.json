@@ -1,0 +1,218 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "bytesHex",
+      "def_value": "",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag bytesHex   usage text\n",
+      "getter": {
+        "value": ""
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "0102",
+      "type": "bytesHex",
+      "def_value": "0102",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag bytesHex   usage text (default 0102)\n",
+      "getter": {
+        "value": "0102"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "ab",
+      "type": "bytesHex",
+      "def_value": "AB",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag bytesHex   usage text (default AB)\n",
+      "getter": {
+        "value": "ab"
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "01",
+      "error": null,
+      "value": "01",
+      "getter": {
+        "value": "01"
+      }
+    },
+    {
+      "input": "0aFF",
+      "error": null,
+      "value": "0AFF",
+      "getter": {
+        "value": "0aff"
+      }
+    },
+    {
+      "input": "DEADbeef",
+      "error": null,
+      "value": "DEADBEEF",
+      "getter": {
+        "value": "deadbeef"
+      }
+    },
+    {
+      "input": "00",
+      "error": null,
+      "value": "00",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": "1",
+      "error": "encoding/hex: odd length hex string",
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    },
+    {
+      "input": "0q",
+      "error": "encoding/hex: invalid byte: U+0071 'q'",
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    },
+    {
+      "input": "zz",
+      "error": "encoding/hex: invalid byte: U+007A 'z'",
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    },
+    {
+      "input": "0 1",
+      "error": "encoding/hex: invalid byte: U+0020 ' '",
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    },
+    {
+      "input": " 01 ",
+      "error": null,
+      "value": "01",
+      "getter": {
+        "value": "01"
+      }
+    },
+    {
+      "input": "  01",
+      "error": null,
+      "value": "01",
+      "getter": {
+        "value": "01"
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    }
+  ],
+  "kind": "bytesHex",
+  "sequential_value_set": [
+    {
+      "input": "01",
+      "error": null,
+      "value": "01",
+      "getter": {
+        "value": "01"
+      }
+    },
+    {
+      "input": "0aFF",
+      "error": null,
+      "value": "0AFF",
+      "getter": {
+        "value": "0aff"
+      }
+    },
+    {
+      "input": "DEADbeef",
+      "error": null,
+      "value": "DEADBEEF",
+      "getter": {
+        "value": "deadbeef"
+      }
+    },
+    {
+      "input": "00",
+      "error": null,
+      "value": "00",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": "1",
+      "error": "encoding/hex: odd length hex string",
+      "value": "00",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": "0q",
+      "error": "encoding/hex: invalid byte: U+0071 'q'",
+      "value": "00",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": "zz",
+      "error": "encoding/hex: invalid byte: U+007A 'z'",
+      "value": "00",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": "0 1",
+      "error": "encoding/hex: invalid byte: U+0020 ' '",
+      "value": "00",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": " 01 ",
+      "error": null,
+      "value": "01",
+      "getter": {
+        "value": "01"
+      }
+    },
+    {
+      "input": "  01",
+      "error": null,
+      "value": "01",
+      "getter": {
+        "value": "01"
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    }
+  ]
+}

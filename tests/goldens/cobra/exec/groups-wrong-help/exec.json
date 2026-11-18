@@ -1,0 +1,15 @@
+{
+  "fixture": "groups-wrong-help",
+  "argv": [
+    "a"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "panic": "group id 'nope' is not defined for subcommand 'root help'",
+  "command_path": null,
+  "changed_flags": []
+}

@@ -1,0 +1,7 @@
+[?2026$p[?2027$p[?25l[?2004h[?1002h[?1006h[>4;2m[>1u[?u[Jm[Jm
+tea.MouseClickMsg "l
+main.mouseHandled {s[2A[Jm
+tea.MouseClickMsg "l
+main.mouseHandled {s
+tea.MouseReleaseMsg
+main.mouseHandled {s[>4m[<1u[J[?25h[?2004l[?1002l[?1003l[?1006l

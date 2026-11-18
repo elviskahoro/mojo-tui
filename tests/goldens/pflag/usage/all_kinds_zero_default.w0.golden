@@ -1,0 +1,39 @@
+      --z-bool[=true|false]               zero bool
+      --z-int int                         zero int
+      --z-int8 int8                       zero int8
+      --z-int16 int16                     zero int16
+      --z-int32 int32                     zero int32
+      --z-int64 int                       zero int64
+      --z-uint uint                       zero uint
+      --z-uint8 uint8                     zero uint8
+      --z-uint16 uint16                   zero uint16
+      --z-uint32 uint32                   zero uint32
+      --z-uint64 uint                     zero uint64
+      --z-float32 float32                 zero float32
+      --z-float64 float                   zero float64
+      --z-string string                   zero string
+      --z-count count                     zero count
+      --z-duration duration               zero duration
+      --z-ip ip                           zero ip
+      --z-ipMask ipMask                   zero ipMask
+      --z-ipNet ipNet                     zero ipNet
+      --z-bytesHex bytesHex               zero bytesHex
+      --z-bytesBase64 bytesBase64         zero bytesBase64
+      --z-time time                       zero time
+      --z-func value                      zero func
+      --z-boolfunc                        zero boolfunc
+      --z-boolSlice bools                 zero boolSlice (default [])
+      --z-intSlice ints                   zero intSlice
+      --z-int32Slice int32Slice           zero int32Slice (default [])
+      --z-int64Slice int64Slice           zero int64Slice (default [])
+      --z-uintSlice uints                 zero uintSlice (default [])
+      --z-float32Slice float32Slice       zero float32Slice (default [])
+      --z-float64Slice float64Slice       zero float64Slice (default [])
+      --z-durationSlice durationSlice     zero durationSlice (default [])
+      --z-ipSlice ipSlice                 zero ipSlice (default [])
+      --z-ipNetSlice ipNetSlice           zero ipNetSlice (default [])
+      --z-stringSlice strings             zero stringSlice
+      --z-stringArray stringArray         zero stringArray
+      --z-stringToString stringToString   zero stringToString (default [])
+      --z-stringToInt stringToInt         zero stringToInt (default [])
+      --z-stringToInt64 stringToInt64     zero stringToInt64 (default [])

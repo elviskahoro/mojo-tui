@@ -1,0 +1,26 @@
+{
+  "fixture": "flaggroups-all-set-ok",
+  "argv": [
+    "--a=x",
+    "--b=y"
+  ],
+  "writers": "set",
+  "out": "run: testcmd args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "testcmd",
+  "changed_flags": [
+    {
+      "name": "a",
+      "type": "string",
+      "value": "x"
+    },
+    {
+      "name": "b",
+      "type": "string",
+      "value": "y"
+    }
+  ]
+}

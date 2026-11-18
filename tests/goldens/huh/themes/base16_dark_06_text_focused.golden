@@ -1,0 +1,25 @@
+[36mOrder[m
+[90mFill in the details.[m
+                                                            
+[90m [m [90mName[m                                                      
+[90m [m [90mYour name.[m                                                
+[90m [m [37m> [m[37mJo[m [37m                                                     [m
+                                                            
+[90m [m [90mColor[m                                                     
+[90m [m   [37mRed[m                                                     
+[90m [m [33m> [m[32mGreen[m                                                   
+[90m [m   [37mBlue[m                                                    
+                                                            
+[90m [m [90mToppings[m                                                  
+[90m [m   [32m[•] [m[32mCheese[m                                              
+[90m [m [33m> [m[ ] [37mOlives[m                                              
+                                                            
+[90m┃[m [36mNotes[m                                                     
+[90m┃[m hi[7m [m                                                       
+[90m┃[m [30m                                                          [m
+                                                            
+[90m [m [90mAgree?[m                                                    
+[90m [m                                                           
+[90m [m [45m  [m[37;45mYes[m[45m  [m [40m  [m[37;40mNo[m[40m  [m                                            
+
+[38;2;98;98;98malt+enter / ctrl+j[m [38;2;74;74;74mnew line[m[38;2;60;60;60m • [m[38;2;98;98;98mctrl+e[m [38;2;74;74;74mopen editor[m [38;2;60;60;60m…[m

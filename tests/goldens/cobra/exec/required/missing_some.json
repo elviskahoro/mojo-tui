@@ -1,0 +1,27 @@
+{
+  "fixture": "required",
+  "argv": [
+    "--foo1",
+    "x",
+    "--bar2=y"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  raw         \n\nFlags:\n      --bar1 string         \n      --bar2 string         \n      --foo1 string         \n      --foo2 string         \n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+  "err": "Error: required flag(s) \"bar1\", \"foo2\" not set\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "required flag(s) \"bar1\", \"foo2\" not set",
+  "command_path": "root",
+  "changed_flags": [
+    {
+      "name": "bar2",
+      "type": "string",
+      "value": "y"
+    },
+    {
+      "name": "foo1",
+      "type": "string",
+      "value": "x"
+    }
+  ]
+}

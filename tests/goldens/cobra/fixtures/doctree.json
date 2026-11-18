@@ -1,0 +1,217 @@
+{
+  "name": "doctree",
+  "config": {},
+  "root": {
+    "use": "root",
+    "short": "Root short description",
+    "long": "Root long description",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "rootflag",
+        "shorthand": "r",
+        "type": "string",
+        "default": "two",
+        "usage": "",
+        "persistent": true
+      },
+      {
+        "name": "strtwo",
+        "shorthand": "t",
+        "type": "string",
+        "default": "two",
+        "usage": "help message for parent flag strtwo",
+        "persistent": true
+      }
+    ],
+    "commands": [
+      {
+        "use": "print [string to print]",
+        "short": "Print anything to the screen",
+        "long": "an absolutely utterly useless command for testing.",
+        "flags": [
+          {
+            "name": "strthree",
+            "shorthand": "s",
+            "type": "string",
+            "default": "three",
+            "usage": "help message for flag strthree",
+            "persistent": true
+          },
+          {
+            "name": "intthree",
+            "shorthand": "i",
+            "type": "int",
+            "default": "345",
+            "usage": "help message for flag intthree"
+          },
+          {
+            "name": "boolthree",
+            "shorthand": "b",
+            "type": "bool",
+            "default": "true",
+            "usage": "help message for flag boolthree"
+          }
+        ]
+      },
+      {
+        "use": "echo [string to echo]",
+        "aliases": [
+          "say"
+        ],
+        "short": "Echo anything to the screen",
+        "long": "an utterly useless command for testing",
+        "example": "Just run cobra-test echo",
+        "flags": [
+          {
+            "name": "strone",
+            "shorthand": "s",
+            "type": "string",
+            "default": "one",
+            "usage": "help message for flag strone",
+            "persistent": true
+          },
+          {
+            "name": "persistentbool",
+            "shorthand": "p",
+            "type": "bool",
+            "default": "false",
+            "usage": "help message for flag persistentbool",
+            "persistent": true
+          },
+          {
+            "name": "intone",
+            "shorthand": "i",
+            "type": "int",
+            "default": "123",
+            "usage": "help message for flag intone"
+          },
+          {
+            "name": "boolone",
+            "shorthand": "b",
+            "type": "bool",
+            "default": "true",
+            "usage": "help message for flag boolone"
+          }
+        ],
+        "commands": [
+          {
+            "use": "times [# times] [string to echo]",
+            "suggest_for": [
+              "counts"
+            ],
+            "short": "Echo anything to the screen more times",
+            "long": "a slightly useless command for testing.",
+            "runnable": true,
+            "flags": [
+              {
+                "name": "strtwo",
+                "shorthand": "t",
+                "type": "string",
+                "default": "2",
+                "usage": "help message for child flag strtwo",
+                "persistent": true
+              },
+              {
+                "name": "inttwo",
+                "shorthand": "j",
+                "type": "int",
+                "default": "234",
+                "usage": "help message for flag inttwo"
+              },
+              {
+                "name": "booltwo",
+                "shorthand": "c",
+                "type": "bool",
+                "default": "false",
+                "usage": "help message for flag booltwo"
+              }
+            ]
+          },
+          {
+            "use": "echosub [string to print]",
+            "short": "second sub command for echo",
+            "long": "an absolutely utterly useless command for testing gendocs!.",
+            "runnable": true
+          },
+          {
+            "use": "deprecated [can't do anything here]",
+            "short": "A command which is deprecated",
+            "long": "an absolutely utterly useless command for testing deprecation!.",
+            "deprecated": "Please use echo instead"
+          }
+        ]
+      },
+      {
+        "use": "dummy [action]",
+        "short": "Performs a dummy action"
+      },
+      {
+        "use": "rich",
+        "short": "Rich formatting <tags> & *stars* `ticks`",
+        "long": "First paragraph with **bold**, _under_, a \\backslash and a - dash.\n\nSecond paragraph:\n  indented line\n- bullet one\n- bullet two\n.dot at line start\n'quote at line start",
+        "example": "  rich --mode=fast file.txt\n  rich -l 3 # comment",
+        "runnable": true,
+        "flags": [
+          {
+            "name": "mode",
+            "shorthand": "m",
+            "type": "string",
+            "default": "auto",
+            "usage": "the `mode` to use"
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "default": "auto",
+            "usage": "colour mode",
+            "no_opt_def_val": "always"
+          },
+          {
+            "name": "level",
+            "shorthand": "l",
+            "type": "count",
+            "usage": "verbosity level"
+          },
+          {
+            "name": "tags",
+            "type": "stringSlice",
+            "default": "a,b",
+            "usage": "tags to apply"
+          },
+          {
+            "name": "sd",
+            "shorthand": "x",
+            "type": "bool",
+            "usage": "shorthand deprecated",
+            "shorthand_deprecated": "use --sd"
+          },
+          {
+            "name": "hid",
+            "type": "string",
+            "usage": "hidden flag",
+            "hidden": true
+          },
+          {
+            "name": "long-usage",
+            "type": "string",
+            "usage": "a very long usage string that goes on and on and on to exceed sixty bytes for yaml"
+          }
+        ]
+      },
+      {
+        "use": "secret",
+        "short": "Hidden command",
+        "hidden": true,
+        "runnable": true,
+        "commands": [
+          {
+            "use": "inner",
+            "short": "Inner of hidden",
+            "runnable": true
+          }
+        ]
+      }
+    ]
+  }
+}

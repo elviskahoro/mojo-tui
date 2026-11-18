@@ -1,0 +1,16 @@
+{
+  "observations": [
+    {
+      "step": "calls during SetNormalizeFunc",
+      "value": 0
+    },
+    {
+      "step": "calls during Bool",
+      "value": 1
+    }
+  ],
+  "steps": [
+    "SetNormalizeFunc(counting identity)",
+    "Bool with_under_flag"
+  ]
+}

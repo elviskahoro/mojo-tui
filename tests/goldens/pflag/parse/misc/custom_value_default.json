@@ -1,0 +1,56 @@
+{
+  "input": {
+    "name": "custom_value_default",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "custom",
+        "name": "cv",
+        "short": "c",
+        "default": "10",
+        "usage": "cv usage"
+      }
+    ],
+    "args": [
+      "-c",
+      "0x10"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "cv"
+    ],
+    "visit_order": [
+      "cv"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "cv",
+        "shorthand": "c",
+        "type": "custom",
+        "value": "16",
+        "def_value": "10",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": ""
+      }
+    ],
+    "flag_usages": "  -c, --cv custom   cv usage (default 10)\n"
+  }
+}

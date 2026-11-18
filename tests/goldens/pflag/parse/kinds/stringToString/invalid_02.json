@@ -1,0 +1,66 @@
+{
+  "input": {
+    "name": "invalid_02",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "stringToString",
+        "name": "flag",
+        "short": "f",
+        "default": "k=v",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=a=1,b=2\nc=3"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"a=1,b=2\\nc=3\" for \"-f, --flag\" flag: must be a single CSV record; quote fields containing newlines",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "a=1,b=2\nc=3",
+      "cause": "must be a single CSV record; quote fields containing newlines"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "stringToString",
+        "value": "[k=v]",
+        "def_value": "[k=v]",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": {
+            "k": "v"
+          }
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag stringToString   the flag (default [k=v])\n"
+  }
+}

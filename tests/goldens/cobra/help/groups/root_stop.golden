@@ -1,0 +1,7 @@
+Stop it
+
+Usage:
+  root stop [flags]
+
+Flags:
+  -h, --help[=true|false]   help for stop

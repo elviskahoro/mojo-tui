@@ -1,0 +1,16 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "exactvalid",
+    "one",
+    "four"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root exactvalid [flags]\n\nFlags:\n  -h, --help[=true|false]   help for exactvalid\n\n",
+  "err": "Error: invalid argument \"four\" for \"root exactvalid\"\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "invalid argument \"four\" for \"root exactvalid\"",
+  "command_path": "root exactvalid",
+  "changed_flags": []
+}

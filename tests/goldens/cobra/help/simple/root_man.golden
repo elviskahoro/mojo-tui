@@ -1,0 +1,7 @@
+Generates manpages
+
+Usage:
+  simple man [flags]
+
+Flags:
+  -h, --help[=true|false]   help for man

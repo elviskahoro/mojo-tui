@@ -1,0 +1,6 @@
+      --zv-int16 int16                     u
+      --zv-float64Slice float64Slice       u (default [])
+      --zv-stringToString stringToString   u (default [])
+      --zv-bytesHex bytesHex               u
+      --zv-time time                       u
+      --zv-custom custom                   u

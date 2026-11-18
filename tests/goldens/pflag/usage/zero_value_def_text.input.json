@@ -1,0 +1,39 @@
+{
+  "input": {
+    "name": "zero_value_def_text",
+    "set": {
+      "name": "test",
+      "sort_flags": false,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "s1",
+        "usage": "s1 usage"
+      },
+      {
+        "kind": "string",
+        "name": "s2",
+        "usage": "s2 usage"
+      },
+      {
+        "kind": "custom",
+        "name": "c1",
+        "usage": "c1 usage"
+      },
+      {
+        "kind": "int",
+        "name": "i1",
+        "usage": "i1 usage"
+      }
+    ],
+    "args": []
+  },
+  "note": "flag fields were adjusted after definition; see the description in MANIFEST.tsv",
+  "widths": [
+    0
+  ]
+}

@@ -1,0 +1,28 @@
+[1;38;2;90;86;224mToppings[m 
+Select up to 1 options.
+1.   Cheese
+2.   Olives
+3.   Peppers
+0.   Confirm selection
+Enter a number between 0 and 3: 
+[38;2;2;186;132m1. ✓ Cheese[m
+2.   Olives
+3.   Peppers
+0.   Confirm selection
+Enter a number between 0 and 3: You can't select more than 1 options.
+
+[38;2;2;186;132m1. ✓ Cheese[m
+2.   Olives
+3.   Peppers
+0.   Confirm selection
+Enter a number between 0 and 3: 
+1.   Cheese
+2.   Olives
+3.   Peppers
+0.   Confirm selection
+Enter a number between 0 and 3: 
+1.   Cheese
+[38;2;2;186;132m2. ✓ Olives[m
+3.   Peppers
+0.   Confirm selection
+Enter a number between 0 and 3: 

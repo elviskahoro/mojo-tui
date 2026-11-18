@@ -1,0 +1,67 @@
+{
+  "input": {
+    "name": "invalid_02",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "stringSlice",
+        "name": "flag",
+        "short": "f",
+        "default": "a,b",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=\"a\"b"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"\\\"a\\\"b\" for \"-f, --flag\" flag: parse error on line 1, column 3: extraneous or missing \" in quoted-field",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "\"a\"b",
+      "cause": "parse error on line 1, column 3: extraneous or missing \" in quoted-field"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "stringSlice",
+        "value": "[a,b]",
+        "def_value": "[a,b]",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": [
+            "a",
+            "b"
+          ]
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag strings   the flag (default [a,b])\n"
+  }
+}

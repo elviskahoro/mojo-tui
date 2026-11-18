@@ -1,0 +1,5 @@
+DEBUG debug k=v
+INFO  info k=v
+WARN  warn k=v
+ERROR error k=v
+print k=v

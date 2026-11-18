@@ -1,0 +1,14 @@
+{
+  "fixture": "suggest-disabled",
+  "argv": [
+    "time"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "Error: unknown command \"time\" for \"root\"\nRun 'root --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"time\" for \"root\"",
+  "command_path": "root",
+  "changed_flags": []
+}

@@ -1,0 +1,2 @@
+level=info caller=file.go:1 msg=a
+level=info msg=b

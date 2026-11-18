@@ -1,0 +1,23 @@
+Usage:
+  root
+  root [command]
+
+Available Commands:
+  arbitrary       
+  exact1          
+  exact2          
+  exactvalid      
+  legacy          
+  legacy-parent   
+  matchall        
+  max2            
+  min1            
+  min2            
+  noargs          
+  noargs-valid    
+  nodup           
+  onlyvalid       
+  onlyvalid-empty 
+  range           
+
+Use "root [command] --help" for more information about a command.

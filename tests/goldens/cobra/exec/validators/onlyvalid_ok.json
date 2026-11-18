@@ -1,0 +1,16 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "onlyvalid",
+    "one",
+    "two"
+  ],
+  "writers": "set",
+  "out": "run: root onlyvalid args=[\"one\",\"two\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root onlyvalid",
+  "changed_flags": []
+}

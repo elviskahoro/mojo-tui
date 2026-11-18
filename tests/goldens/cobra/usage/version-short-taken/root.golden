@@ -1,0 +1,5 @@
+Usage:
+  root [flags]
+
+Flags:
+  -v, --verbose[=true|false]   verbose

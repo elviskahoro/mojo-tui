@@ -1,0 +1,24 @@
+{
+  "name": "groups-all-grouped",
+  "config": {},
+  "root": {
+    "use": "root",
+    "groups": [
+      {
+        "id": "g1",
+        "title": "Group 1:"
+      }
+    ],
+    "runnable": true,
+    "help_command_group_id": "g1",
+    "completion_command_group_id": "g1",
+    "commands": [
+      {
+        "use": "a",
+        "short": "A",
+        "group_id": "g1",
+        "runnable": true
+      }
+    ]
+  }
+}

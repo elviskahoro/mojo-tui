@@ -1,0 +1,12 @@
+{
+  "fixture": "flaggroups-conflicting-groups-unused",
+  "argv": [],
+  "writers": "set",
+  "out": "run: testcmd args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "testcmd",
+  "changed_flags": []
+}

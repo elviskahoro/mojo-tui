@@ -1,0 +1,31 @@
+{
+  "setup": {
+    "height": 3,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 20,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "Display(\"app\")",
+      "out": "\r\u001b[Japp"
+    },
+    {
+      "op": "set all modes; Flush",
+      "out": "\u001b[?25l\u001b[?1049h\u001b[?25l\u001b[?25h\u001b[6 q\u001b]12;#948ae3\u0007\u001b]11;#222222\u0007\u001b]10;#f7f1ff\u0007\u001b[?2004h\u001b[?1003h\u001b[?1006h\u001b[=3;1u\u001b]2;demo\u0007\u001b]9;4;1;50\u0007\u001b]7501;state=working\u0007\u001b[?25h"
+    },
+    {
+      "op": "Display(\"full\")",
+      "out": "\u001b[?25l\u001b[H\u001b[2Jfull\u001b[?25h"
+    },
+    {
+      "op": "Reset; Flush",
+      "out": "\u001b[?25l\u001b[=0;1u\u001b[?1049l\u001b[=0;1u\u001b[?9l\u001b[?1000l\u001b[?1002l\u001b[?1003l\u001b[?1006l\u001b[?1015l\u001b[?1016l\u001b[?25h\u001b[0 q\u001b]112\u0007\u001b]111\u0007\u001b]110\u0007\u001b[?2004l\u001b]2;\u0007\u001b]9;4;0\u0007\u001b[?25h"
+    },
+    {
+      "op": "Restore; Flush",
+      "out": "\u001b[?25l\u001b[?1049h\u001b[?25h\u001b[=3;1u\u001b[?1003h\u001b[?1006h\u001b[6 q\u001b]12;#948ae3\u0007\u001b]11;#222222\u0007\u001b]10;#f7f1ff\u0007\u001b[?2004h\u001b]2;demo\u0007\u001b]9;4;1;50\u0007\u001b]7501;state=working\u0007\u001b[3;1H\u001b[?25h"
+    }
+  ]
+}

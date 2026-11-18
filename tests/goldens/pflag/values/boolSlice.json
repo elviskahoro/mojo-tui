@@ -1,0 +1,734 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "boolSlice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag bools   usage text (default [])\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "true,false",
+      "type": "boolSlice",
+      "def_value": "[true,false]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag bools   usage text (default [true,false])\n",
+      "getter": {
+        "value": [
+          true,
+          false
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "",
+      "type": "boolSlice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag bools   usage text (default [])\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "true",
+      "type": "boolSlice",
+      "def_value": "[true]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag bools   usage text (default [true])\n",
+      "getter": {
+        "value": [
+          true
+        ]
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "true,false",
+      "error": null,
+      "value": "[true,false]",
+      "getter": {
+        "value": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "input": "\"true,false,false,1,0,     T\", false ",
+      "error": null,
+      "value": "[true,false,false,true,false,true,false]",
+      "getter": {
+        "value": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "input": "t,F,1",
+      "error": null,
+      "value": "[true,false,true]",
+      "getter": {
+        "value": [
+          true,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "input": "'true'",
+      "error": null,
+      "value": "[true]",
+      "getter": {
+        "value": [
+          true
+        ]
+      }
+    },
+    {
+      "input": "`false`",
+      "error": null,
+      "value": "[false]",
+      "getter": {
+        "value": [
+          false
+        ]
+      }
+    },
+    {
+      "input": "TRUE",
+      "error": null,
+      "value": "[true]",
+      "getter": {
+        "value": [
+          true
+        ]
+      }
+    },
+    {
+      "input": "maybe",
+      "error": "strconv.ParseBool: parsing \"maybe\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "true,,false",
+      "error": "strconv.ParseBool: parsing \"\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "true,x",
+      "error": "strconv.ParseBool: parsing \"x\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": " true , false ",
+      "error": null,
+      "value": "[true,false]",
+      "getter": {
+        "value": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    }
+  ],
+  "kind": "boolSlice",
+  "sequential_value_set": [
+    {
+      "input": "true,false",
+      "error": null,
+      "value": "[true,false]",
+      "getter": {
+        "value": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "input": "\"true,false,false,1,0,     T\", false ",
+      "error": null,
+      "value": "[true,false,true,false,false,true,false,true,false]",
+      "getter": {
+        "value": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "input": "t,F,1",
+      "error": null,
+      "value": "[true,false,true,false,false,true,false,true,false,true,false,true]",
+      "getter": {
+        "value": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "input": "'true'",
+      "error": null,
+      "value": "[true,false,true,false,false,true,false,true,false,true,false,true,true]",
+      "getter": {
+        "value": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "input": "`false`",
+      "error": null,
+      "value": "[true,false,true,false,false,true,false,true,false,true,false,true,true,false]",
+      "getter": {
+        "value": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "input": "TRUE",
+      "error": null,
+      "value": "[true,false,true,false,false,true,false,true,false,true,false,true,true,false,true]",
+      "getter": {
+        "value": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "input": "maybe",
+      "error": "strconv.ParseBool: parsing \"maybe\": invalid syntax",
+      "value": "[true,false,true,false,false,true,false,true,false,true,false,true,true,false,true]",
+      "getter": {
+        "value": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "input": "true,,false",
+      "error": "strconv.ParseBool: parsing \"\": invalid syntax",
+      "value": "[true,false,true,false,false,true,false,true,false,true,false,true,true,false,true]",
+      "getter": {
+        "value": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "input": "true,x",
+      "error": "strconv.ParseBool: parsing \"x\": invalid syntax",
+      "value": "[true,false,true,false,false,true,false,true,false,true,false,true,true,false,true]",
+      "getter": {
+        "value": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "input": " true , false ",
+      "error": null,
+      "value": "[true,false,true,false,false,true,false,true,false,true,false,true,true,false,true,true,false]",
+      "getter": {
+        "value": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "[true,false,true,false,false,true,false,true,false,true,false,true,true,false,true,true,false]",
+      "getter": {
+        "value": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  ],
+  "slice_ops": [
+    {
+      "op": "initial",
+      "arg": null,
+      "error": null,
+      "value": "[true]",
+      "get_slice": [
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "true",
+      "error": null,
+      "value": "[true,true]",
+      "get_slice": [
+        "true",
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "\"true",
+      "error": "strconv.ParseBool: parsing \"\\\"true\": invalid syntax",
+      "value": "[true,true]",
+      "get_slice": [
+        "true",
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "t",
+      "error": null,
+      "value": "[true,true,true]",
+      "get_slice": [
+        "true",
+        "true",
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "'true'",
+      "error": "strconv.ParseBool: parsing \"'true'\": invalid syntax",
+      "value": "[true,true,true]",
+      "get_slice": [
+        "true",
+        "true",
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "`false`",
+      "error": "strconv.ParseBool: parsing \"`false`\": invalid syntax",
+      "value": "[true,true,true]",
+      "get_slice": [
+        "true",
+        "true",
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "TRUE",
+      "error": null,
+      "value": "[true,true,true,true]",
+      "get_slice": [
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "maybe",
+      "error": "strconv.ParseBool: parsing \"maybe\": invalid syntax",
+      "value": "[true,true,true,true]",
+      "get_slice": [
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "true",
+      "error": null,
+      "value": "[true,true,true,true,true]",
+      "get_slice": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "true",
+      "error": null,
+      "value": "[true,true,true,true,true,true]",
+      "get_slice": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": " true , false ",
+      "error": "strconv.ParseBool: parsing \" true , false \": invalid syntax",
+      "value": "[true,true,true,true,true,true]",
+      "get_slice": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "true",
+        "\"true",
+        "t",
+        "'true'",
+        "`false`",
+        "TRUE"
+      ],
+      "error": "strconv.ParseBool: parsing \"\\\"true\": invalid syntax",
+      "value": "[true,true,true,true,true,true]",
+      "get_slice": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "true",
+        "\"true",
+        "t",
+        "'true'",
+        "`false`",
+        "TRUE",
+        "maybe"
+      ],
+      "error": "strconv.ParseBool: parsing \"\\\"true\": invalid syntax",
+      "value": "[true,true,true,true,true,true]",
+      "get_slice": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "getter": {
+        "value": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [],
+      "error": null,
+      "value": "[]",
+      "get_slice": [],
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "op": "set",
+      "arg": "true,false",
+      "error": null,
+      "value": "[true,false]",
+      "get_slice": [
+        "true",
+        "false"
+      ],
+      "getter": {
+        "value": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "arg": "true,false",
+      "error": null,
+      "value": "[true,false,true,false]",
+      "get_slice": [
+        "true",
+        "false",
+        "true",
+        "false"
+      ],
+      "getter": {
+        "value": [
+          true,
+          false,
+          true,
+          false
+        ]
+      }
+    }
+  ]
+}

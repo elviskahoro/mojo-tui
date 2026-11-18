@@ -1,0 +1,25 @@
+{
+  "input": {
+    "name": "hidden_flag_in_usage",
+    "set": {
+      "name": "bob",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "secretFlag",
+        "default": "true",
+        "usage": "shhh",
+        "hidden": true
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0
+  ]
+}

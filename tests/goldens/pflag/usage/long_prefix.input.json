@@ -1,0 +1,35 @@
+{
+  "input": {
+    "name": "long_prefix",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "stringToString",
+        "name": "an-extremely-long-flag-name-for-indent",
+        "short": "x",
+        "usage": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      },
+      {
+        "kind": "bool",
+        "name": "b",
+        "usage": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0,
+    40,
+    50,
+    60,
+    64,
+    70,
+    80
+  ]
+}

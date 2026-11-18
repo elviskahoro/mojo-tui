@@ -1,0 +1,148 @@
+{
+  "input": {
+    "name": "print_defaults",
+    "set": {
+      "name": "print defaults test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "A",
+        "usage": "for bootstrapping, allow 'any' type"
+      },
+      {
+        "kind": "bool",
+        "name": "Alongflagname",
+        "usage": "disable bounds checking"
+      },
+      {
+        "kind": "bool",
+        "name": "CCC",
+        "short": "C",
+        "default": "true",
+        "usage": "a boolean defaulting to true"
+      },
+      {
+        "kind": "string",
+        "name": "D",
+        "usage": "set relative `path` for local imports"
+      },
+      {
+        "kind": "float64",
+        "name": "F",
+        "default": "2.7",
+        "usage": "a non-zero `number`"
+      },
+      {
+        "kind": "float64",
+        "name": "G",
+        "usage": "a float that defaults to zero"
+      },
+      {
+        "kind": "int",
+        "name": "N",
+        "default": "27",
+        "usage": "a non-zero int"
+      },
+      {
+        "kind": "intSlice",
+        "name": "Ints",
+        "default": "",
+        "usage": "int slice with zero default"
+      },
+      {
+        "kind": "ip",
+        "name": "IP",
+        "usage": "IP address with no default"
+      },
+      {
+        "kind": "ipMask",
+        "name": "IPMask",
+        "usage": "Netmask address with no default"
+      },
+      {
+        "kind": "ipNet",
+        "name": "IPNet",
+        "usage": "IP network with no default"
+      },
+      {
+        "kind": "int",
+        "name": "Z",
+        "usage": "an int that defaults to zero"
+      },
+      {
+        "kind": "duration",
+        "name": "maxT",
+        "usage": "set `timeout` for dial"
+      },
+      {
+        "kind": "string",
+        "name": "ND1",
+        "default": "foo",
+        "usage": "a string with NoOptDefVal",
+        "no_opt_def_val": "bar"
+      },
+      {
+        "kind": "int",
+        "name": "ND2",
+        "default": "1234",
+        "usage": "a `num` with NoOptDefVal",
+        "no_opt_def_val": "4321"
+      },
+      {
+        "kind": "int",
+        "name": "EEE",
+        "short": "E",
+        "default": "4321",
+        "usage": "a `num` with NoOptDefVal",
+        "no_opt_def_val": "1234"
+      },
+      {
+        "kind": "stringSlice",
+        "name": "StringSlice",
+        "default": "",
+        "usage": "string slice with zero default"
+      },
+      {
+        "kind": "stringArray",
+        "name": "StringArray",
+        "default": "",
+        "usage": "string array with zero default"
+      },
+      {
+        "kind": "count",
+        "name": "verbose",
+        "short": "v",
+        "usage": "verbosity"
+      },
+      {
+        "kind": "custom",
+        "name": "custom",
+        "usage": "custom Value implementation"
+      },
+      {
+        "kind": "custom",
+        "name": "customP",
+        "default": "10",
+        "usage": "a VarP with default"
+      },
+      {
+        "kind": "custom",
+        "name": "custom-with-val",
+        "usage": "custom value which has been set from command line while help is shown"
+      }
+    ],
+    "args": [
+      "--custom-with-val",
+      "3"
+    ]
+  },
+  "widths": [
+    0,
+    80
+  ]
+}

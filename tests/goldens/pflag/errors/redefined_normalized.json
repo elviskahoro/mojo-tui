@@ -1,0 +1,48 @@
+{
+  "final_flags": [
+    {
+      "name": "my.flag",
+      "shorthand": "",
+      "type": "bool",
+      "value": "false",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": false
+      }
+    }
+  ],
+  "ops": [
+    {
+      "op": "set_normalize_func",
+      "args": [
+        "word_sep_dot"
+      ],
+      "output": ""
+    },
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "my-flag",
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "my_flag",
+        ""
+      ],
+      "panic": "defs flag redefined: my_flag",
+      "output": "defs flag redefined: my_flag\n"
+    }
+  ],
+  "set_name": "defs"
+}

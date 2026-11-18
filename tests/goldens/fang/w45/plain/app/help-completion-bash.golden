@@ -1,0 +1,43 @@
+
+  Generate the autocompletion script for the 
+  bash shell.                                
+                                             
+  This script depends on the 'bash-          
+  completion' package.                       
+  If it is not installed already, you can    
+  install it via your OS's package manager.  
+                                             
+  To load completions in your current shell  
+  session:                                   
+                                             
+      source <(app completion bash)          
+                                             
+  To load completions for every new session, 
+  execute once:                              
+                                             
+  #### Linux:                                
+                                             
+      app completion bash >                  
+  /etc/bash_completion.d/app                 
+                                             
+  #### macOS:                                
+                                             
+      app completion bash > $(brew --        
+  prefix)/etc/bash_completion.d/app          
+                                             
+  You will need to start a new shell for this
+  setup to take effect.                      
+                                             
+         
+  USAGE  
+         
+    app completion bash [--flags]  
+         
+  FLAGS  
+         
+    -c --config        Config file path
+    -h --help          Help for bash
+    --log-level        Log level: debug, info, warn, error (info)
+    --no-descriptions  Disable completion descriptions
+    -V --verbose       Increase verbosity (repeatable)
+

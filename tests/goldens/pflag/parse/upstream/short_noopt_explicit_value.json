@@ -1,0 +1,60 @@
+{
+  "input": {
+    "name": "short_noopt_explicit_value",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "value",
+        "short": "v",
+        "default": "initial",
+        "usage": "value",
+        "no_opt_def_val": "default"
+      }
+    ],
+    "args": [
+      "-v",
+      "explicit"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "value"
+    ],
+    "visit_order": [
+      "value"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "value",
+        "shorthand": "v",
+        "type": "string",
+        "value": "explicit",
+        "def_value": "initial",
+        "no_opt_def_val": "default",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "explicit"
+        }
+      }
+    ],
+    "flag_usages": "  -v, --value string[=\"default\"]   value (default \"initial\")\n"
+  }
+}

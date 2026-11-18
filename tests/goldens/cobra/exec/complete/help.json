@@ -1,0 +1,20 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "--help"
+  ],
+  "writers": "set",
+  "out": "Program\n\nUsage:\n  prog [flags]\n  prog [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  d0          directive 0\n  d1          directive 1\n  d16         directive 16\n  d2          directive 2\n  d32         directive 32\n  d4          directive 4\n  d6          directive 6\n  d63         directive 63\n  d64         directive 64\n  d8          directive 8\n  echo        Echo args\n  fgroups     Flag groups\n  first       First command\n  help        Help about any command\n  multi       Shorthand clusters\n  nested      Nested parent\n  noparse     No flag parsing\n  positional  No subcommands after args\n  second      Second command\n\nFlags:\n  -h, --help[=true|false]    help for prog\n      --pbool[=true|false]   persistent bool\n  -p, --pflag string         persistent flag\n      --rlocal string        root local\n\nUse \"prog [command] --help\" for more information about a command.\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

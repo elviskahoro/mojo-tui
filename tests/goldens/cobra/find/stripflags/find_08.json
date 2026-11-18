@@ -1,0 +1,18 @@
+{
+  "method": "find",
+  "argv": [
+    "-i=baz",
+    "bar",
+    "-i",
+    "foo",
+    "blah"
+  ],
+  "command_path": "c bar",
+  "args": [
+    "-i=baz",
+    "-i",
+    "foo",
+    "blah"
+  ],
+  "error": null
+}

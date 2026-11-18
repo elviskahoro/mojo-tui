@@ -1,0 +1,24 @@
+
+  This command has a long description that   
+  needs to wrap across several lines at every
+  width we test.                             
+                                             
+  Second paragraph after a blank line.       
+    Indented line kept as is.                
+  averyveryveryveryveryveryveryveryverylongwo
+  rdwithoutanyspacesatall end                
+         
+  USAGE  
+         
+    longdesc [command] [--flags]  
+            
+  COMMANDS  
+            
+    completion [command]  Generate the autocompletion script for the specified shell
+    help [command]        Help about any command
+         
+  FLAGS  
+         
+    -h --help             Help for longdesc
+    -v --version          Version for longdesc
+

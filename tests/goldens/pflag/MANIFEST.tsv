@@ -1,0 +1,1429 @@
+file	requirement_ids	description
+deviations/args_len_at_dash_not_reset.json	FLG-055,DEVIATION	upstream keeps args_len_at_dash from an earlier parse with -- (port resets to -1)
+deviations/float32_slice_getter_lossy.json	FLG-232,DEVIATION	float32 slice getter through %f
+deviations/float64_slice_getter_lossy.json	FLG-232,DEVIATION	getter goes through %f and loses digits past the 6th decimal (port returns stored values)
+deviations/gotest_shorthand_ignored.json	FLG-112,DEVIATION	upstream silently ignores -test.* tokens (port: unknown shorthand 't')
+deviations/string_to_int64_multi_key.json	FLG-225,DEVIATION	stringToInt64 rendered with sorted keys (FLG-225 fixed form)
+deviations/string_to_int_multi_key.json	FLG-225,DEVIATION	value rendered with sorted keys (the FLG-225 fixed form; upstream order is random)
+deviations/utf8_unknown_shorthand.json	FLG-113,DEVIATION	upstream quotes one byte as 'Ã' (port quotes the whole character)
+deviations/utf8_value_required.json	FLG-113,DEVIATION	unknown multibyte letter after a known one
+errors/add_flag_set_collision.json	FLG-073,FLG-074,FLG-025,FLG-026,DEVIATION	AddFlagSet: existing long names skipped silently, shorthand collision panics, flags added before it stay; upstream also keeps the colliding flag (FLG-026 Deviation) (parent: verbose/-v, shared, vee/-x, zzz)
+errors/args_accessors.json	FLG-048,FLG-004,FLG-009,FLG-054	Arg(i) bounds, NArg, ArgsLenAtDash, Parsed, Name
+errors/getters.json	FLG-230,FLG-233,FLG-192,FLG-235,FLG-143	every typed getter on a missing flag and on a flag of another type
+errors/long_names_not_validated.json	FLG-028	any long name is accepted, including empty and =eq
+errors/redefined_flag.json	FLG-023,FLG-283	redefinition: '<set> flag redefined: <name>' + newline to output
+errors/redefined_normalized.json	FLG-023,FLG-021	redefinition through the normalizer names the flag as given
+errors/set_and_mark.json	FLG-042,FLG-043,FLG-044,FLG-046,FLG-047,FLG-049,FLG-050,FLG-051,FLG-052,FLG-007,FLG-140	Set / SetAnnotation / Mark* error texts and their effects
+errors/shorthand_collision.json	FLG-025,FLG-026,DEVIATION	shorthand collision message; upstream keeps the long name (FLG-026 Deviation)
+errors/shorthand_collision_quote.json	FLG-025,FLG-146,FLG-026,DEVIATION	shorthand collision on ' with an empty set name (Go %q of a byte)
+errors/shorthand_lookup.json	FLG-040,FLG-041	TestShorthandLookup and the multi-byte panic text
+errors/shorthand_multibyte.json	FLG-024,FLG-026,DEVIATION	a 2-byte shorthand is more than one ASCII character; upstream keeps the long name (FLG-026 Deviation)
+errors/shorthand_too_long.json	FLG-024,FLG-026,DEVIATION	shorthand 'ab': message without newline; upstream keeps the long name registered (FLG-026 Deviation)
+fixtures/custom_kinds.json	FLG-160,FLG-162,FLG-163,FLG-165	semantics of the custom Value kinds used by the cases
+fixtures/format.json	-	description of every JSON format in this directory
+fuzz/ext_error_00.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 0..249 (ext_error alphabet, unknown=error, interspersed=true)
+fuzz/ext_error_01.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 250..499 (ext_error alphabet, unknown=error, interspersed=true)
+fuzz/ext_ignore_00.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 0..249 (ext_ignore alphabet, unknown=ignore, interspersed=true)
+fuzz/ext_ignore_01.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 250..499 (ext_ignore alphabet, unknown=ignore, interspersed=true)
+fuzz/ext_nointerspersed_00.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 0..249 (ext_nointerspersed alphabet, unknown=error, interspersed=false)
+fuzz/ext_nointerspersed_01.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 250..299 (ext_nointerspersed alphabet, unknown=error, interspersed=false)
+fuzz/ext_pass_00.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 0..249 (ext_pass alphabet, unknown=pass, interspersed=true)
+fuzz/ext_pass_01.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 250..499 (ext_pass alphabet, unknown=pass, interspersed=true)
+fuzz/ext_pass_nointerspersed_00.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 0..249 (ext_pass_nointerspersed alphabet, unknown=pass, interspersed=false)
+fuzz/ext_pass_nointerspersed_01.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 250..299 (ext_pass_nointerspersed alphabet, unknown=pass, interspersed=false)
+fuzz/flagset.json	FLG-080,FLG-100	the 12-flag set and token alphabets used by fuzz/*.json
+fuzz/spec_00.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 0..249 (spec alphabet, unknown=error, interspersed=true)
+fuzz/spec_01.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 250..499 (spec alphabet, unknown=error, interspersed=true)
+fuzz/spec_02.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 500..749 (spec alphabet, unknown=error, interspersed=true)
+fuzz/spec_03.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 750..999 (spec alphabet, unknown=error, interspersed=true)
+fuzz/spec_04.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 1000..1249 (spec alphabet, unknown=error, interspersed=true)
+fuzz/spec_05.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 1250..1499 (spec alphabet, unknown=error, interspersed=true)
+fuzz/spec_06.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 1500..1749 (spec alphabet, unknown=error, interspersed=true)
+fuzz/spec_07.json	FLG-080,FLG-081,FLG-084,FLG-090,FLG-095,FLG-100,FLG-103,FLG-108,FLG-120	differential fuzz rows 1750..1999 (spec alphabet, unknown=error, interspersed=true)
+gocompat/csv.json	FLG-201,FLG-202,FLG-209,FLG-220,FLG-223,FLG-273	encoding/csv Reader.Read (first and second record) and Writer.Write+Flush with default settings
+gocompat/duration.json	FLG-177,FLG-208,FLG-272	time.ParseDuration results/errors and Duration.String
+gocompat/format_float.json	FLG-174,FLG-207,FLG-275	FormatFloat(x,'g',-1,64|32) and %f for 300 floats given as IEEE bits (float32 = float32(x))
+gocompat/hex_base64.json	FLG-185,FLG-186	encoding/hex DecodeString and base64.StdEncoding DecodeString results and errors
+gocompat/net.json	FLG-180,FLG-182,FLG-183,FLG-274	net.ParseIP + String, net.ParseCIDR (ip, network, errors), pflag.ParseIPv4Mask + IPMask.String
+gocompat/quote.json	FLG-146,FLG-270	strconv.Quote on 500 strings (input as hex) and QuoteRune on all bytes-as-runes and special runes
+gocompat/strconv_parse.json	FLG-171,FLG-172,FLG-173,FLG-174,FLG-176,FLG-271	ParseInt/ParseUint (base 0, all bit sizes), ParseInt base 10, Atoi, ParseBool, ParseFloat on 300 inputs: value (even on error) and error text
+gocompat/time_parse.json	FLG-190,FLG-276	time.Parse with Go layouts (UTC local zone) and RFC3339Nano formatting
+parse/kinds/bool/default_only.json	FLG-170,FLG-020,FLG-234	bool: no arguments (default value, getter before change)
+parse/kinds/bool/empty.json	FLG-170	bool: empty value --flag=
+parse/kinds/bool/invalid_00.json	FLG-170,FLG-142,FLG-178	bool: invalid "yes"
+parse/kinds/bool/invalid_01.json	FLG-170,FLG-142,FLG-178	bool: invalid "tRUE"
+parse/kinds/bool/invalid_02.json	FLG-170,FLG-142,FLG-178	bool: invalid "2"
+parse/kinds/bool/invalid_03.json	FLG-170,FLG-142,FLG-178	bool: invalid ""
+parse/kinds/bool/invalid_04.json	FLG-170,FLG-142,FLG-178	bool: invalid "on"
+parse/kinds/bool/repeated.json	FLG-170,FLG-200,FLG-221,FLG-224	bool: repeated "true" then "1" (slices: first replaces default then appends)
+parse/kinds/bool/usage_with_default.json	FLG-170,FLG-241,FLG-247,FLG-248	bool: usage line with a default
+parse/kinds/bool/valid_00.json	FLG-170	bool: valid "true"
+parse/kinds/bool/valid_01.json	FLG-170	bool: valid "1"
+parse/kinds/bool/valid_02.json	FLG-170	bool: valid "t"
+parse/kinds/bool/valid_03.json	FLG-170	bool: valid "T"
+parse/kinds/bool/valid_04.json	FLG-170	bool: valid "TRUE"
+parse/kinds/bool/valid_05.json	FLG-170	bool: valid "True"
+parse/kinds/bool/valid_06.json	FLG-170	bool: valid "0"
+parse/kinds/bool/valid_07.json	FLG-170	bool: valid "f"
+parse/kinds/bool/valid_08.json	FLG-170	bool: valid "F"
+parse/kinds/bool/valid_09.json	FLG-170	bool: valid "FALSE"
+parse/kinds/bool/valid_10.json	FLG-170	bool: valid "False"
+parse/kinds/bool/valid_11.json	FLG-170	bool: valid "false"
+parse/kinds/bool/valid_then_invalid.json	FLG-170,FLG-178,FLG-086	bool: a failed set keeps the previous value
+parse/kinds/bool/whitespace_00.json	FLG-170	bool: whitespace " true"
+parse/kinds/bool/whitespace_01.json	FLG-170	bool: whitespace "true "
+parse/kinds/boolSlice/boundary_00.json	FLG-209	boolSlice: boundary ""
+parse/kinds/boolSlice/default_only.json	FLG-209,FLG-020,FLG-234	boolSlice: no arguments (default value, getter before change)
+parse/kinds/boolSlice/empty.json	FLG-209	boolSlice: empty value --flag=
+parse/kinds/boolSlice/invalid_00.json	FLG-209,FLG-142,FLG-178	boolSlice: invalid "maybe"
+parse/kinds/boolSlice/invalid_01.json	FLG-209,FLG-142,FLG-178	boolSlice: invalid "true,,false"
+parse/kinds/boolSlice/invalid_02.json	FLG-209,FLG-142,FLG-178	boolSlice: invalid "true,x"
+parse/kinds/boolSlice/repeated.json	FLG-209,FLG-200,FLG-221,FLG-224	boolSlice: repeated "true,false" then "\"true,false,false,1,0,     T\", false " (slices: first replaces default then appends)
+parse/kinds/boolSlice/usage_with_default.json	FLG-209,FLG-241,FLG-247,FLG-248	boolSlice: usage line with a default
+parse/kinds/boolSlice/valid_00.json	FLG-209	boolSlice: valid "true,false"
+parse/kinds/boolSlice/valid_01.json	FLG-209	boolSlice: valid "\"true,false,false,1,0,     T\", false "
+parse/kinds/boolSlice/valid_02.json	FLG-209	boolSlice: valid "t,F,1"
+parse/kinds/boolSlice/valid_03.json	FLG-209	boolSlice: valid "'true'"
+parse/kinds/boolSlice/valid_04.json	FLG-209	boolSlice: valid "`false`"
+parse/kinds/boolSlice/valid_05.json	FLG-209	boolSlice: valid "TRUE"
+parse/kinds/boolSlice/valid_then_invalid.json	FLG-209,FLG-178,FLG-086	boolSlice: a failed set keeps the previous value
+parse/kinds/boolSlice/whitespace_00.json	FLG-209	boolSlice: whitespace " true , false "
+parse/kinds/boolfunc/default_only.json	FLG-194,FLG-020,FLG-234	boolfunc: no arguments (default value, getter before change)
+parse/kinds/boolfunc/invalid_00.json	FLG-194,FLG-142,FLG-178	boolfunc: invalid "bad"
+parse/kinds/boolfunc/repeated.json	FLG-194,FLG-200,FLG-221	boolfunc: repeated
+parse/kinds/boolfunc/valid_00.json	FLG-194	boolfunc: valid "true"
+parse/kinds/boolfunc/valid_01.json	FLG-194	boolfunc: valid "x"
+parse/kinds/boolfunc/valid_02.json	FLG-194	boolfunc: valid ""
+parse/kinds/bytesBase64/boundary_00.json	FLG-186	bytesBase64: boundary ""
+parse/kinds/bytesBase64/default_only.json	FLG-186,FLG-020,FLG-234	bytesBase64: no arguments (default value, getter before change)
+parse/kinds/bytesBase64/empty.json	FLG-186	bytesBase64: empty value --flag=
+parse/kinds/bytesBase64/invalid_00.json	FLG-186,FLG-142,FLG-178	bytesBase64: invalid "AQI"
+parse/kinds/bytesBase64/invalid_01.json	FLG-186,FLG-142,FLG-178	bytesBase64: invalid "!!!!"
+parse/kinds/bytesBase64/invalid_02.json	FLG-186,FLG-142,FLG-178	bytesBase64: invalid "aGVsbG8"
+parse/kinds/bytesBase64/invalid_03.json	FLG-186,FLG-142,FLG-178	bytesBase64: invalid "A==="
+parse/kinds/bytesBase64/invalid_04.json	FLG-186,FLG-142,FLG-178	bytesBase64: invalid "AQ==AQ=="
+parse/kinds/bytesBase64/repeated.json	FLG-186,FLG-200,FLG-221,FLG-224	bytesBase64: repeated "AQID" then "aGVsbG8=" (slices: first replaces default then appends)
+parse/kinds/bytesBase64/usage_with_default.json	FLG-186,FLG-241,FLG-247,FLG-248	bytesBase64: usage line with a default
+parse/kinds/bytesBase64/valid_00.json	FLG-186	bytesBase64: valid "AQID"
+parse/kinds/bytesBase64/valid_01.json	FLG-186	bytesBase64: valid "aGVsbG8="
+parse/kinds/bytesBase64/valid_02.json	FLG-186	bytesBase64: valid "/+8="
+parse/kinds/bytesBase64/valid_03.json	FLG-186	bytesBase64: valid "AA=="
+parse/kinds/bytesBase64/valid_then_invalid.json	FLG-186,FLG-178,FLG-086	bytesBase64: a failed set keeps the previous value
+parse/kinds/bytesBase64/whitespace_00.json	FLG-186	bytesBase64: whitespace " AQID "
+parse/kinds/bytesBase64/whitespace_01.json	FLG-186	bytesBase64: whitespace "\tAQID"
+parse/kinds/bytesHex/boundary_00.json	FLG-185	bytesHex: boundary ""
+parse/kinds/bytesHex/default_only.json	FLG-185,FLG-020,FLG-234	bytesHex: no arguments (default value, getter before change)
+parse/kinds/bytesHex/empty.json	FLG-185	bytesHex: empty value --flag=
+parse/kinds/bytesHex/invalid_00.json	FLG-185,FLG-142,FLG-178	bytesHex: invalid "1"
+parse/kinds/bytesHex/invalid_01.json	FLG-185,FLG-142,FLG-178	bytesHex: invalid "0q"
+parse/kinds/bytesHex/invalid_02.json	FLG-185,FLG-142,FLG-178	bytesHex: invalid "zz"
+parse/kinds/bytesHex/invalid_03.json	FLG-185,FLG-142,FLG-178	bytesHex: invalid "0 1"
+parse/kinds/bytesHex/repeated.json	FLG-185,FLG-200,FLG-221,FLG-224	bytesHex: repeated "01" then "0aFF" (slices: first replaces default then appends)
+parse/kinds/bytesHex/usage_with_default.json	FLG-185,FLG-241,FLG-247,FLG-248	bytesHex: usage line with a default
+parse/kinds/bytesHex/valid_00.json	FLG-185	bytesHex: valid "01"
+parse/kinds/bytesHex/valid_01.json	FLG-185	bytesHex: valid "0aFF"
+parse/kinds/bytesHex/valid_02.json	FLG-185	bytesHex: valid "DEADbeef"
+parse/kinds/bytesHex/valid_03.json	FLG-185	bytesHex: valid "00"
+parse/kinds/bytesHex/valid_then_invalid.json	FLG-185,FLG-178,FLG-086	bytesHex: a failed set keeps the previous value
+parse/kinds/bytesHex/whitespace_00.json	FLG-185	bytesHex: whitespace " 01 "
+parse/kinds/bytesHex/whitespace_01.json	FLG-185	bytesHex: whitespace "  01"
+parse/kinds/count/boundary_00.json	FLG-176	count: boundary "9223372036854775807"
+parse/kinds/count/default_only.json	FLG-176,FLG-020,FLG-234	count: no arguments (default value, getter before change)
+parse/kinds/count/empty.json	FLG-176	count: empty value --flag=
+parse/kinds/count/invalid_00.json	FLG-176,FLG-142,FLG-178	count: invalid "a"
+parse/kinds/count/invalid_01.json	FLG-176,FLG-142,FLG-178	count: invalid "9223372036854775808"
+parse/kinds/count/invalid_02.json	FLG-176,FLG-142,FLG-178	count: invalid "1.5"
+parse/kinds/count/invalid_03.json	FLG-176,FLG-142,FLG-178	count: invalid ""
+parse/kinds/count/invalid_04.json	FLG-176,FLG-142,FLG-178	count: invalid "++1"
+parse/kinds/count/repeated.json	FLG-176,FLG-200,FLG-221,FLG-224	count: repeated "+1" then "3" (slices: first replaces default then appends)
+parse/kinds/count/valid_00.json	FLG-176	count: valid "+1"
+parse/kinds/count/valid_01.json	FLG-176	count: valid "3"
+parse/kinds/count/valid_02.json	FLG-176	count: valid "0"
+parse/kinds/count/valid_03.json	FLG-176	count: valid "0x10"
+parse/kinds/count/valid_04.json	FLG-176	count: valid "-2"
+parse/kinds/count/valid_05.json	FLG-176	count: valid "017"
+parse/kinds/count/valid_then_invalid.json	FLG-176,FLG-178,FLG-086	count: a failed set keeps the previous value
+parse/kinds/count/whitespace_00.json	FLG-176	count: whitespace " 1"
+parse/kinds/duration/boundary_00.json	FLG-177	duration: boundary "2562047h47m16.854775807s"
+parse/kinds/duration/boundary_01.json	FLG-177	duration: boundary "2562047h47m16.854775808s"
+parse/kinds/duration/boundary_02.json	FLG-177	duration: boundary "9223372036854775807ns"
+parse/kinds/duration/boundary_03.json	FLG-177	duration: boundary "9223372036854775808ns"
+parse/kinds/duration/boundary_04.json	FLG-177	duration: boundary "-9223372036854775808ns"
+parse/kinds/duration/default_only.json	FLG-177,FLG-020,FLG-234	duration: no arguments (default value, getter before change)
+parse/kinds/duration/empty.json	FLG-177	duration: empty value --flag=
+parse/kinds/duration/invalid_00.json	FLG-177,FLG-142,FLG-178	duration: invalid "5"
+parse/kinds/duration/invalid_01.json	FLG-177,FLG-142,FLG-178	duration: invalid "x"
+parse/kinds/duration/invalid_02.json	FLG-177,FLG-142,FLG-178	duration: invalid "1x"
+parse/kinds/duration/invalid_03.json	FLG-177,FLG-142,FLG-178	duration: invalid ""
+parse/kinds/duration/invalid_04.json	FLG-177,FLG-142,FLG-178	duration: invalid "-"
+parse/kinds/duration/invalid_05.json	FLG-177,FLG-142,FLG-178	duration: invalid "1m-1s"
+parse/kinds/duration/invalid_06.json	FLG-177,FLG-142,FLG-178	duration: invalid "s"
+parse/kinds/duration/invalid_07.json	FLG-177,FLG-142,FLG-178	duration: invalid ".s"
+parse/kinds/duration/invalid_08.json	FLG-177,FLG-142,FLG-178	duration: invalid "1.2.3s"
+parse/kinds/duration/repeated.json	FLG-177,FLG-200,FLG-221,FLG-224	duration: repeated "2m" then "1h2m3.5s" (slices: first replaces default then appends)
+parse/kinds/duration/usage_with_default.json	FLG-177,FLG-241,FLG-247,FLG-248	duration: usage line with a default
+parse/kinds/duration/valid_00.json	FLG-177	duration: valid "2m"
+parse/kinds/duration/valid_01.json	FLG-177	duration: valid "1h2m3.5s"
+parse/kinds/duration/valid_02.json	FLG-177	duration: valid "1.5us"
+parse/kinds/duration/valid_03.json	FLG-177	duration: valid "1.5µs"
+parse/kinds/duration/valid_04.json	FLG-177	duration: valid "1.5μs"
+parse/kinds/duration/valid_05.json	FLG-177	duration: valid "-3ms"
+parse/kinds/duration/valid_06.json	FLG-177	duration: valid "0"
+parse/kinds/duration/valid_07.json	FLG-177	duration: valid "300ns"
+parse/kinds/duration/valid_08.json	FLG-177	duration: valid "1h"
+parse/kinds/duration/valid_09.json	FLG-177	duration: valid "+5s"
+parse/kinds/duration/valid_10.json	FLG-177	duration: valid ".5s"
+parse/kinds/duration/valid_11.json	FLG-177	duration: valid "1.s"
+parse/kinds/duration/valid_12.json	FLG-177	duration: valid "1h1h"
+parse/kinds/duration/valid_13.json	FLG-177	duration: valid "0.000000001s"
+parse/kinds/duration/valid_14.json	FLG-177	duration: valid "1.0000000005s"
+parse/kinds/duration/valid_15.json	FLG-177	duration: valid "90m"
+parse/kinds/duration/valid_16.json	FLG-177	duration: valid "36h"
+parse/kinds/duration/valid_then_invalid.json	FLG-177,FLG-178,FLG-086	duration: a failed set keeps the previous value
+parse/kinds/duration/whitespace_00.json	FLG-177	duration: whitespace " 5s"
+parse/kinds/duration/whitespace_01.json	FLG-177	duration: whitespace "5s "
+parse/kinds/durationSlice/boundary_00.json	FLG-208	durationSlice: boundary ""
+parse/kinds/durationSlice/default_only.json	FLG-208,FLG-020,FLG-234	durationSlice: no arguments (default value, getter before change)
+parse/kinds/durationSlice/empty.json	FLG-208	durationSlice: empty value --flag=
+parse/kinds/durationSlice/invalid_00.json	FLG-208,FLG-142,FLG-178	durationSlice: invalid "1"
+parse/kinds/durationSlice/invalid_01.json	FLG-208,FLG-142,FLG-178	durationSlice: invalid "x"
+parse/kinds/durationSlice/invalid_02.json	FLG-208,FLG-142,FLG-178	durationSlice: invalid "1x"
+parse/kinds/durationSlice/invalid_03.json	FLG-208,FLG-142,FLG-178	durationSlice: invalid "1s,,2s"
+parse/kinds/durationSlice/repeated.json	FLG-208,FLG-200,FLG-221,FLG-224	durationSlice: repeated "1s,2m" then "1h2m3.5s" (slices: first replaces default then appends)
+parse/kinds/durationSlice/usage_with_default.json	FLG-208,FLG-241,FLG-247,FLG-248	durationSlice: usage line with a default
+parse/kinds/durationSlice/valid_00.json	FLG-208	durationSlice: valid "1s,2m"
+parse/kinds/durationSlice/valid_01.json	FLG-208	durationSlice: valid "1h2m3.5s"
+parse/kinds/durationSlice/valid_02.json	FLG-208	durationSlice: valid "-1ns,0"
+parse/kinds/durationSlice/valid_then_invalid.json	FLG-208,FLG-178,FLG-086	durationSlice: a failed set keeps the previous value
+parse/kinds/durationSlice/whitespace_00.json	FLG-208	durationSlice: whitespace " 1s"
+parse/kinds/float32/boundary_00.json	FLG-174	float32: boundary "3.4028235e38"
+parse/kinds/float32/boundary_01.json	FLG-174	float32: boundary "3.5e38"
+parse/kinds/float32/boundary_02.json	FLG-174	float32: boundary "-3.5e38"
+parse/kinds/float32/boundary_03.json	FLG-174	float32: boundary "1e-46"
+parse/kinds/float32/boundary_04.json	FLG-174	float32: boundary "1.4e-45"
+parse/kinds/float32/boundary_05.json	FLG-174	float32: boundary "16777217"
+parse/kinds/float32/boundary_06.json	FLG-174	float32: boundary "0.1"
+parse/kinds/float32/default_only.json	FLG-174,FLG-020,FLG-234	float32: no arguments (default value, getter before change)
+parse/kinds/float32/empty.json	FLG-174	float32: empty value --flag=
+parse/kinds/float32/invalid_00.json	FLG-174,FLG-142,FLG-178	float32: invalid "abc"
+parse/kinds/float32/invalid_01.json	FLG-174,FLG-142,FLG-178	float32: invalid "1e"
+parse/kinds/float32/invalid_02.json	FLG-174,FLG-142,FLG-178	float32: invalid "0x1"
+parse/kinds/float32/invalid_03.json	FLG-174,FLG-142,FLG-178	float32: invalid ""
+parse/kinds/float32/invalid_04.json	FLG-174,FLG-142,FLG-178	float32: invalid "1..2"
+parse/kinds/float32/invalid_05.json	FLG-174,FLG-142,FLG-178	float32: invalid "_1"
+parse/kinds/float32/invalid_06.json	FLG-174,FLG-142,FLG-178	float32: invalid "infinit"
+parse/kinds/float32/invalid_07.json	FLG-174,FLG-142,FLG-178	float32: invalid "1_"
+parse/kinds/float32/invalid_08.json	FLG-174,FLG-142,FLG-178	float32: invalid "0x1p"
+parse/kinds/float32/repeated.json	FLG-174,FLG-200,FLG-221,FLG-224	float32: repeated "2.7" then "10" (slices: first replaces default then appends)
+parse/kinds/float32/usage_with_default.json	FLG-174,FLG-241,FLG-247,FLG-248	float32: usage line with a default
+parse/kinds/float32/valid_00.json	FLG-174	float32: valid "2.7"
+parse/kinds/float32/valid_01.json	FLG-174	float32: valid "10"
+parse/kinds/float32/valid_02.json	FLG-174	float32: valid "1e6"
+parse/kinds/float32/valid_03.json	FLG-174	float32: valid "1000000"
+parse/kinds/float32/valid_04.json	FLG-174	float32: valid "100000"
+parse/kinds/float32/valid_05.json	FLG-174	float32: valid "2718e28"
+parse/kinds/float32/valid_06.json	FLG-174	float32: valid "-172e12"
+parse/kinds/float32/valid_07.json	FLG-174	float32: valid "0x1p-2"
+parse/kinds/float32/valid_08.json	FLG-174	float32: valid "0x1.8p1"
+parse/kinds/float32/valid_09.json	FLG-174	float32: valid "inf"
+parse/kinds/float32/valid_10.json	FLG-174	float32: valid "-Inf"
+parse/kinds/float32/valid_11.json	FLG-174	float32: valid "+infinity"
+parse/kinds/float32/valid_12.json	FLG-174	float32: valid "NaN"
+parse/kinds/float32/valid_13.json	FLG-174	float32: valid "1_000.5"
+parse/kinds/float32/valid_14.json	FLG-174	float32: valid ".5"
+parse/kinds/float32/valid_15.json	FLG-174	float32: valid "5."
+parse/kinds/float32/valid_16.json	FLG-174	float32: valid "1e-7"
+parse/kinds/float32/valid_17.json	FLG-174	float32: valid "0.0001"
+parse/kinds/float32/valid_18.json	FLG-174	float32: valid "0.00001"
+parse/kinds/float32/valid_19.json	FLG-174	float32: valid "123456789"
+parse/kinds/float32/valid_20.json	FLG-174	float32: valid "1.234567e+06"
+parse/kinds/float32/valid_21.json	FLG-174	float32: valid "-0"
+parse/kinds/float32/valid_22.json	FLG-174	float32: valid "1E3"
+parse/kinds/float32/valid_then_invalid.json	FLG-174,FLG-178,FLG-086	float32: a failed set keeps the previous value
+parse/kinds/float32/whitespace_00.json	FLG-174	float32: whitespace " 1"
+parse/kinds/float32/whitespace_01.json	FLG-174	float32: whitespace "1 "
+parse/kinds/float32Slice/boundary_00.json	FLG-207	float32Slice: boundary "3.5e38"
+parse/kinds/float32Slice/boundary_01.json	FLG-207	float32Slice: boundary ""
+parse/kinds/float32Slice/default_only.json	FLG-207,FLG-020,FLG-234	float32Slice: no arguments (default value, getter before change)
+parse/kinds/float32Slice/empty.json	FLG-207	float32Slice: empty value --flag=
+parse/kinds/float32Slice/invalid_00.json	FLG-207,FLG-142,FLG-178	float32Slice: invalid "a"
+parse/kinds/float32Slice/invalid_01.json	FLG-207,FLG-142,FLG-178	float32Slice: invalid "1,,2"
+parse/kinds/float32Slice/repeated.json	FLG-207,FLG-200,FLG-221,FLG-224,DEVIATION	float32Slice: repeated "1.5,2" then "3.14159265" (slices: first replaces default then appends)
+parse/kinds/float32Slice/usage_with_default.json	FLG-207,FLG-241,FLG-247,FLG-248	float32Slice: usage line with a default
+parse/kinds/float32Slice/valid_00.json	FLG-207	float32Slice: valid "1.5,2"
+parse/kinds/float32Slice/valid_01.json	FLG-207,DEVIATION	float32Slice: valid "3.14159265"
+parse/kinds/float32Slice/valid_02.json	FLG-207	float32Slice: valid "1e3,-0.5"
+parse/kinds/float32Slice/valid_03.json	FLG-207	float32Slice: valid "inf,NaN"
+parse/kinds/float32Slice/valid_then_invalid.json	FLG-207,FLG-178,FLG-086	float32Slice: a failed set keeps the previous value
+parse/kinds/float32Slice/whitespace_00.json	FLG-207	float32Slice: whitespace " 1"
+parse/kinds/float64/boundary_00.json	FLG-174	float64: boundary "1.7976931348623157e308"
+parse/kinds/float64/boundary_01.json	FLG-174	float64: boundary "1.8e308"
+parse/kinds/float64/boundary_02.json	FLG-174	float64: boundary "-1.8e308"
+parse/kinds/float64/boundary_03.json	FLG-174	float64: boundary "5e-324"
+parse/kinds/float64/boundary_04.json	FLG-174	float64: boundary "1e-400"
+parse/kinds/float64/boundary_05.json	FLG-174	float64: boundary "0.1"
+parse/kinds/float64/boundary_06.json	FLG-174	float64: boundary "9007199254740993"
+parse/kinds/float64/default_only.json	FLG-174,FLG-020,FLG-234	float64: no arguments (default value, getter before change)
+parse/kinds/float64/empty.json	FLG-174	float64: empty value --flag=
+parse/kinds/float64/invalid_00.json	FLG-174,FLG-142,FLG-178	float64: invalid "abc"
+parse/kinds/float64/invalid_01.json	FLG-174,FLG-142,FLG-178	float64: invalid "1e"
+parse/kinds/float64/invalid_02.json	FLG-174,FLG-142,FLG-178	float64: invalid "0x1"
+parse/kinds/float64/invalid_03.json	FLG-174,FLG-142,FLG-178	float64: invalid ""
+parse/kinds/float64/invalid_04.json	FLG-174,FLG-142,FLG-178	float64: invalid "1..2"
+parse/kinds/float64/invalid_05.json	FLG-174,FLG-142,FLG-178	float64: invalid "_1"
+parse/kinds/float64/invalid_06.json	FLG-174,FLG-142,FLG-178	float64: invalid "infinit"
+parse/kinds/float64/invalid_07.json	FLG-174,FLG-142,FLG-178	float64: invalid "1_"
+parse/kinds/float64/invalid_08.json	FLG-174,FLG-142,FLG-178	float64: invalid "0x1p"
+parse/kinds/float64/repeated.json	FLG-174,FLG-200,FLG-221,FLG-224	float64: repeated "2.7" then "10" (slices: first replaces default then appends)
+parse/kinds/float64/usage_with_default.json	FLG-174,FLG-241,FLG-247,FLG-248	float64: usage line with a default
+parse/kinds/float64/valid_00.json	FLG-174	float64: valid "2.7"
+parse/kinds/float64/valid_01.json	FLG-174	float64: valid "10"
+parse/kinds/float64/valid_02.json	FLG-174	float64: valid "1e6"
+parse/kinds/float64/valid_03.json	FLG-174	float64: valid "1000000"
+parse/kinds/float64/valid_04.json	FLG-174	float64: valid "100000"
+parse/kinds/float64/valid_05.json	FLG-174	float64: valid "2718e28"
+parse/kinds/float64/valid_06.json	FLG-174	float64: valid "-172e12"
+parse/kinds/float64/valid_07.json	FLG-174	float64: valid "0x1p-2"
+parse/kinds/float64/valid_08.json	FLG-174	float64: valid "0x1.8p1"
+parse/kinds/float64/valid_09.json	FLG-174	float64: valid "inf"
+parse/kinds/float64/valid_10.json	FLG-174	float64: valid "-Inf"
+parse/kinds/float64/valid_11.json	FLG-174	float64: valid "+infinity"
+parse/kinds/float64/valid_12.json	FLG-174	float64: valid "NaN"
+parse/kinds/float64/valid_13.json	FLG-174	float64: valid "1_000.5"
+parse/kinds/float64/valid_14.json	FLG-174	float64: valid ".5"
+parse/kinds/float64/valid_15.json	FLG-174	float64: valid "5."
+parse/kinds/float64/valid_16.json	FLG-174	float64: valid "1e-7"
+parse/kinds/float64/valid_17.json	FLG-174	float64: valid "0.0001"
+parse/kinds/float64/valid_18.json	FLG-174	float64: valid "0.00001"
+parse/kinds/float64/valid_19.json	FLG-174	float64: valid "123456789"
+parse/kinds/float64/valid_20.json	FLG-174	float64: valid "1.234567e+06"
+parse/kinds/float64/valid_21.json	FLG-174	float64: valid "-0"
+parse/kinds/float64/valid_22.json	FLG-174	float64: valid "1E3"
+parse/kinds/float64/valid_then_invalid.json	FLG-174,FLG-178,FLG-086	float64: a failed set keeps the previous value
+parse/kinds/float64/whitespace_00.json	FLG-174	float64: whitespace " 1"
+parse/kinds/float64/whitespace_01.json	FLG-174	float64: whitespace "1 "
+parse/kinds/float64Slice/boundary_00.json	FLG-207	float64Slice: boundary "1.8e308"
+parse/kinds/float64Slice/boundary_01.json	FLG-207	float64Slice: boundary ""
+parse/kinds/float64Slice/default_only.json	FLG-207,FLG-020,FLG-234	float64Slice: no arguments (default value, getter before change)
+parse/kinds/float64Slice/empty.json	FLG-207	float64Slice: empty value --flag=
+parse/kinds/float64Slice/invalid_00.json	FLG-207,FLG-142,FLG-178	float64Slice: invalid "a"
+parse/kinds/float64Slice/invalid_01.json	FLG-207,FLG-142,FLG-178	float64Slice: invalid "1,,2"
+parse/kinds/float64Slice/repeated.json	FLG-207,FLG-200,FLG-221,FLG-224,DEVIATION	float64Slice: repeated "1.5,2" then "3.14159265" (slices: first replaces default then appends)
+parse/kinds/float64Slice/usage_with_default.json	FLG-207,FLG-241,FLG-247,FLG-248	float64Slice: usage line with a default
+parse/kinds/float64Slice/valid_00.json	FLG-207	float64Slice: valid "1.5,2"
+parse/kinds/float64Slice/valid_01.json	FLG-207,DEVIATION	float64Slice: valid "3.14159265"
+parse/kinds/float64Slice/valid_02.json	FLG-207	float64Slice: valid "1e3,-0.5"
+parse/kinds/float64Slice/valid_03.json	FLG-207	float64Slice: valid "inf,NaN"
+parse/kinds/float64Slice/valid_04.json	FLG-207,DEVIATION	float64Slice: valid "0.0000005"
+parse/kinds/float64Slice/valid_then_invalid.json	FLG-207,FLG-178,FLG-086	float64Slice: a failed set keeps the previous value
+parse/kinds/float64Slice/whitespace_00.json	FLG-207	float64Slice: whitespace " 1"
+parse/kinds/func/default_only.json	FLG-193,FLG-020,FLG-234	func: no arguments (default value, getter before change)
+parse/kinds/func/empty.json	FLG-193	func: empty value --flag=
+parse/kinds/func/invalid_00.json	FLG-193,FLG-142,FLG-178	func: invalid "bad"
+parse/kinds/func/repeated.json	FLG-193,FLG-200,FLG-221,FLG-224	func: repeated "x" then "a b" (slices: first replaces default then appends)
+parse/kinds/func/valid_00.json	FLG-193	func: valid "x"
+parse/kinds/func/valid_01.json	FLG-193	func: valid "a b"
+parse/kinds/func/valid_02.json	FLG-193	func: valid ""
+parse/kinds/func/whitespace_00.json	FLG-193	func: whitespace " x "
+parse/kinds/int/boundary_00.json	FLG-171	int: boundary "-9223372036854775808"
+parse/kinds/int/boundary_01.json	FLG-171	int: boundary "9223372036854775807"
+parse/kinds/int/boundary_02.json	FLG-171	int: boundary "9223372036854775808"
+parse/kinds/int/boundary_03.json	FLG-171	int: boundary "-9223372036854775809"
+parse/kinds/int/default_only.json	FLG-171,FLG-020,FLG-234	int: no arguments (default value, getter before change)
+parse/kinds/int/empty.json	FLG-171	int: empty value --flag=
+parse/kinds/int/invalid_00.json	FLG-171,FLG-142,FLG-178	int: invalid "abc"
+parse/kinds/int/invalid_01.json	FLG-171,FLG-142,FLG-178	int: invalid "1.5"
+parse/kinds/int/invalid_02.json	FLG-171,FLG-142,FLG-178	int: invalid "0x"
+parse/kinds/int/invalid_03.json	FLG-171,FLG-142,FLG-178	int: invalid "_1"
+parse/kinds/int/invalid_04.json	FLG-171,FLG-142,FLG-178	int: invalid "1__0"
+parse/kinds/int/invalid_05.json	FLG-171,FLG-142,FLG-178	int: invalid "1_"
+parse/kinds/int/invalid_06.json	FLG-171,FLG-142,FLG-178	int: invalid "0b2"
+parse/kinds/int/invalid_07.json	FLG-171,FLG-142,FLG-178	int: invalid "08"
+parse/kinds/int/invalid_08.json	FLG-171,FLG-142,FLG-178	int: invalid ""
+parse/kinds/int/invalid_09.json	FLG-171,FLG-142,FLG-178	int: invalid "--1"
+parse/kinds/int/invalid_10.json	FLG-171,FLG-142,FLG-178	int: invalid "1e3"
+parse/kinds/int/repeated.json	FLG-171,FLG-200,FLG-221,FLG-224	int: repeated "42" then "-42" (slices: first replaces default then appends)
+parse/kinds/int/usage_with_default.json	FLG-171,FLG-241,FLG-247,FLG-248	int: usage line with a default
+parse/kinds/int/valid_00.json	FLG-171	int: valid "42"
+parse/kinds/int/valid_01.json	FLG-171	int: valid "-42"
+parse/kinds/int/valid_02.json	FLG-171	int: valid "+5"
+parse/kinds/int/valid_03.json	FLG-171	int: valid "0x1F"
+parse/kinds/int/valid_04.json	FLG-171	int: valid "0X1f"
+parse/kinds/int/valid_05.json	FLG-171	int: valid "0o17"
+parse/kinds/int/valid_06.json	FLG-171	int: valid "0O17"
+parse/kinds/int/valid_07.json	FLG-171	int: valid "017"
+parse/kinds/int/valid_08.json	FLG-171	int: valid "0b101"
+parse/kinds/int/valid_09.json	FLG-171	int: valid "0B11"
+parse/kinds/int/valid_10.json	FLG-171	int: valid "1_000"
+parse/kinds/int/valid_11.json	FLG-171	int: valid "0x_1F"
+parse/kinds/int/valid_12.json	FLG-171	int: valid "0"
+parse/kinds/int/valid_13.json	FLG-171	int: valid "-0"
+parse/kinds/int/valid_then_invalid.json	FLG-171,FLG-178,FLG-086	int: a failed set keeps the previous value
+parse/kinds/int/whitespace_00.json	FLG-171	int: whitespace " 1"
+parse/kinds/int/whitespace_01.json	FLG-171	int: whitespace "1 "
+parse/kinds/int16/boundary_00.json	FLG-172	int16: boundary "-32768"
+parse/kinds/int16/boundary_01.json	FLG-172	int16: boundary "32767"
+parse/kinds/int16/boundary_02.json	FLG-172	int16: boundary "32768"
+parse/kinds/int16/boundary_03.json	FLG-172	int16: boundary "-32769"
+parse/kinds/int16/default_only.json	FLG-172,FLG-020,FLG-234	int16: no arguments (default value, getter before change)
+parse/kinds/int16/empty.json	FLG-172	int16: empty value --flag=
+parse/kinds/int16/invalid_00.json	FLG-172,FLG-142,FLG-178	int16: invalid "abc"
+parse/kinds/int16/invalid_01.json	FLG-172,FLG-142,FLG-178	int16: invalid "1.5"
+parse/kinds/int16/invalid_02.json	FLG-172,FLG-142,FLG-178	int16: invalid "0x"
+parse/kinds/int16/invalid_03.json	FLG-172,FLG-142,FLG-178	int16: invalid "_1"
+parse/kinds/int16/repeated.json	FLG-172,FLG-200,FLG-221,FLG-224	int16: repeated "42" then "-42" (slices: first replaces default then appends)
+parse/kinds/int16/usage_with_default.json	FLG-172,FLG-241,FLG-247,FLG-248	int16: usage line with a default
+parse/kinds/int16/valid_00.json	FLG-172	int16: valid "42"
+parse/kinds/int16/valid_01.json	FLG-172	int16: valid "-42"
+parse/kinds/int16/valid_02.json	FLG-172	int16: valid "+5"
+parse/kinds/int16/valid_03.json	FLG-172	int16: valid "0x1F"
+parse/kinds/int16/valid_04.json	FLG-172	int16: valid "0X1f"
+parse/kinds/int16/valid_05.json	FLG-172	int16: valid "0o17"
+parse/kinds/int16/valid_then_invalid.json	FLG-172,FLG-178,FLG-086	int16: a failed set keeps the previous value
+parse/kinds/int16/whitespace_00.json	FLG-172	int16: whitespace " 1"
+parse/kinds/int32/boundary_00.json	FLG-172	int32: boundary "-2147483648"
+parse/kinds/int32/boundary_01.json	FLG-172	int32: boundary "2147483647"
+parse/kinds/int32/boundary_02.json	FLG-172	int32: boundary "2147483648"
+parse/kinds/int32/boundary_03.json	FLG-172	int32: boundary "-2147483649"
+parse/kinds/int32/default_only.json	FLG-172,FLG-020,FLG-234	int32: no arguments (default value, getter before change)
+parse/kinds/int32/empty.json	FLG-172	int32: empty value --flag=
+parse/kinds/int32/invalid_00.json	FLG-172,FLG-142,FLG-178	int32: invalid "abc"
+parse/kinds/int32/invalid_01.json	FLG-172,FLG-142,FLG-178	int32: invalid "1.5"
+parse/kinds/int32/invalid_02.json	FLG-172,FLG-142,FLG-178	int32: invalid "0x"
+parse/kinds/int32/invalid_03.json	FLG-172,FLG-142,FLG-178	int32: invalid "_1"
+parse/kinds/int32/repeated.json	FLG-172,FLG-200,FLG-221,FLG-224	int32: repeated "42" then "-42" (slices: first replaces default then appends)
+parse/kinds/int32/usage_with_default.json	FLG-172,FLG-241,FLG-247,FLG-248	int32: usage line with a default
+parse/kinds/int32/valid_00.json	FLG-172	int32: valid "42"
+parse/kinds/int32/valid_01.json	FLG-172	int32: valid "-42"
+parse/kinds/int32/valid_02.json	FLG-172	int32: valid "+5"
+parse/kinds/int32/valid_03.json	FLG-172	int32: valid "0x1F"
+parse/kinds/int32/valid_04.json	FLG-172	int32: valid "0X1f"
+parse/kinds/int32/valid_05.json	FLG-172	int32: valid "0o17"
+parse/kinds/int32/valid_then_invalid.json	FLG-172,FLG-178,FLG-086	int32: a failed set keeps the previous value
+parse/kinds/int32/whitespace_00.json	FLG-172	int32: whitespace " 1"
+parse/kinds/int32Slice/boundary_00.json	FLG-205	int32Slice: boundary "-2147483648"
+parse/kinds/int32Slice/boundary_01.json	FLG-205	int32Slice: boundary "2147483648"
+parse/kinds/int32Slice/boundary_02.json	FLG-205	int32Slice: boundary ""
+parse/kinds/int32Slice/default_only.json	FLG-205,FLG-020,FLG-234	int32Slice: no arguments (default value, getter before change)
+parse/kinds/int32Slice/empty.json	FLG-205	int32Slice: empty value --flag=
+parse/kinds/int32Slice/invalid_00.json	FLG-205,FLG-142,FLG-178	int32Slice: invalid "a"
+parse/kinds/int32Slice/invalid_01.json	FLG-205,FLG-142,FLG-178	int32Slice: invalid "1,,2"
+parse/kinds/int32Slice/repeated.json	FLG-205,FLG-200,FLG-221,FLG-224	int32Slice: repeated "1,0x10" then "-5,0o7" (slices: first replaces default then appends)
+parse/kinds/int32Slice/usage_with_default.json	FLG-205,FLG-241,FLG-247,FLG-248	int32Slice: usage line with a default
+parse/kinds/int32Slice/valid_00.json	FLG-205	int32Slice: valid "1,0x10"
+parse/kinds/int32Slice/valid_01.json	FLG-205	int32Slice: valid "-5,0o7"
+parse/kinds/int32Slice/valid_02.json	FLG-205	int32Slice: valid "0b11"
+parse/kinds/int32Slice/valid_then_invalid.json	FLG-205,FLG-178,FLG-086	int32Slice: a failed set keeps the previous value
+parse/kinds/int32Slice/whitespace_00.json	FLG-205	int32Slice: whitespace " 1"
+parse/kinds/int64/boundary_00.json	FLG-172	int64: boundary "-9223372036854775808"
+parse/kinds/int64/boundary_01.json	FLG-172	int64: boundary "9223372036854775807"
+parse/kinds/int64/boundary_02.json	FLG-172	int64: boundary "9223372036854775808"
+parse/kinds/int64/boundary_03.json	FLG-172	int64: boundary "-9223372036854775809"
+parse/kinds/int64/default_only.json	FLG-172,FLG-020,FLG-234	int64: no arguments (default value, getter before change)
+parse/kinds/int64/empty.json	FLG-172	int64: empty value --flag=
+parse/kinds/int64/invalid_00.json	FLG-172,FLG-142,FLG-178	int64: invalid "abc"
+parse/kinds/int64/invalid_01.json	FLG-172,FLG-142,FLG-178	int64: invalid "1.5"
+parse/kinds/int64/invalid_02.json	FLG-172,FLG-142,FLG-178	int64: invalid "0x"
+parse/kinds/int64/invalid_03.json	FLG-172,FLG-142,FLG-178	int64: invalid "_1"
+parse/kinds/int64/invalid_04.json	FLG-172,FLG-142,FLG-178	int64: invalid "1__0"
+parse/kinds/int64/invalid_05.json	FLG-172,FLG-142,FLG-178	int64: invalid "1_"
+parse/kinds/int64/repeated.json	FLG-172,FLG-200,FLG-221,FLG-224	int64: repeated "42" then "-42" (slices: first replaces default then appends)
+parse/kinds/int64/usage_with_default.json	FLG-172,FLG-241,FLG-247,FLG-248	int64: usage line with a default
+parse/kinds/int64/valid_00.json	FLG-172	int64: valid "42"
+parse/kinds/int64/valid_01.json	FLG-172	int64: valid "-42"
+parse/kinds/int64/valid_02.json	FLG-172	int64: valid "+5"
+parse/kinds/int64/valid_03.json	FLG-172	int64: valid "0x1F"
+parse/kinds/int64/valid_04.json	FLG-172	int64: valid "0X1f"
+parse/kinds/int64/valid_05.json	FLG-172	int64: valid "0o17"
+parse/kinds/int64/valid_06.json	FLG-172	int64: valid "0O17"
+parse/kinds/int64/valid_07.json	FLG-172	int64: valid "017"
+parse/kinds/int64/valid_08.json	FLG-172	int64: valid "0b101"
+parse/kinds/int64/valid_09.json	FLG-172	int64: valid "0B11"
+parse/kinds/int64/valid_10.json	FLG-172	int64: valid "1_000"
+parse/kinds/int64/valid_11.json	FLG-172	int64: valid "0x_1F"
+parse/kinds/int64/valid_12.json	FLG-172	int64: valid "0"
+parse/kinds/int64/valid_13.json	FLG-172	int64: valid "-0"
+parse/kinds/int64/valid_then_invalid.json	FLG-172,FLG-178,FLG-086	int64: a failed set keeps the previous value
+parse/kinds/int64/whitespace_00.json	FLG-172	int64: whitespace " 1"
+parse/kinds/int64Slice/boundary_00.json	FLG-205	int64Slice: boundary "9223372036854775807"
+parse/kinds/int64Slice/boundary_01.json	FLG-205	int64Slice: boundary "9223372036854775808"
+parse/kinds/int64Slice/boundary_02.json	FLG-205	int64Slice: boundary ""
+parse/kinds/int64Slice/default_only.json	FLG-205,FLG-020,FLG-234	int64Slice: no arguments (default value, getter before change)
+parse/kinds/int64Slice/empty.json	FLG-205	int64Slice: empty value --flag=
+parse/kinds/int64Slice/invalid_00.json	FLG-205,FLG-142,FLG-178	int64Slice: invalid "a"
+parse/kinds/int64Slice/invalid_01.json	FLG-205,FLG-142,FLG-178	int64Slice: invalid "1,,2"
+parse/kinds/int64Slice/repeated.json	FLG-205,FLG-200,FLG-221,FLG-224	int64Slice: repeated "1,0x10" then "-5,0o7" (slices: first replaces default then appends)
+parse/kinds/int64Slice/usage_with_default.json	FLG-205,FLG-241,FLG-247,FLG-248	int64Slice: usage line with a default
+parse/kinds/int64Slice/valid_00.json	FLG-205	int64Slice: valid "1,0x10"
+parse/kinds/int64Slice/valid_01.json	FLG-205	int64Slice: valid "-5,0o7"
+parse/kinds/int64Slice/valid_then_invalid.json	FLG-205,FLG-178,FLG-086	int64Slice: a failed set keeps the previous value
+parse/kinds/int64Slice/whitespace_00.json	FLG-205	int64Slice: whitespace " 1"
+parse/kinds/int8/boundary_00.json	FLG-172	int8: boundary "-128"
+parse/kinds/int8/boundary_01.json	FLG-172	int8: boundary "127"
+parse/kinds/int8/boundary_02.json	FLG-172	int8: boundary "128"
+parse/kinds/int8/boundary_03.json	FLG-172	int8: boundary "-129"
+parse/kinds/int8/boundary_04.json	FLG-172	int8: boundary "0x7f"
+parse/kinds/int8/boundary_05.json	FLG-172	int8: boundary "0x80"
+parse/kinds/int8/default_only.json	FLG-172,FLG-020,FLG-234	int8: no arguments (default value, getter before change)
+parse/kinds/int8/empty.json	FLG-172	int8: empty value --flag=
+parse/kinds/int8/invalid_00.json	FLG-172,FLG-142,FLG-178	int8: invalid "abc"
+parse/kinds/int8/invalid_01.json	FLG-172,FLG-142,FLG-178	int8: invalid "1.5"
+parse/kinds/int8/invalid_02.json	FLG-172,FLG-142,FLG-178	int8: invalid "0x"
+parse/kinds/int8/invalid_03.json	FLG-172,FLG-142,FLG-178	int8: invalid "_1"
+parse/kinds/int8/repeated.json	FLG-172,FLG-200,FLG-221,FLG-224	int8: repeated "42" then "-42" (slices: first replaces default then appends)
+parse/kinds/int8/usage_with_default.json	FLG-172,FLG-241,FLG-247,FLG-248	int8: usage line with a default
+parse/kinds/int8/valid_00.json	FLG-172	int8: valid "42"
+parse/kinds/int8/valid_01.json	FLG-172	int8: valid "-42"
+parse/kinds/int8/valid_02.json	FLG-172	int8: valid "+5"
+parse/kinds/int8/valid_03.json	FLG-172	int8: valid "0x1F"
+parse/kinds/int8/valid_04.json	FLG-172	int8: valid "0X1f"
+parse/kinds/int8/valid_05.json	FLG-172	int8: valid "0o17"
+parse/kinds/int8/valid_then_invalid.json	FLG-172,FLG-178,FLG-086	int8: a failed set keeps the previous value
+parse/kinds/int8/whitespace_00.json	FLG-172	int8: whitespace " 1"
+parse/kinds/intSlice/boundary_00.json	FLG-204	intSlice: boundary "9223372036854775807"
+parse/kinds/intSlice/boundary_01.json	FLG-204	intSlice: boundary "9223372036854775808"
+parse/kinds/intSlice/boundary_02.json	FLG-204	intSlice: boundary ""
+parse/kinds/intSlice/default_only.json	FLG-204,FLG-020,FLG-234	intSlice: no arguments (default value, getter before change)
+parse/kinds/intSlice/empty.json	FLG-204	intSlice: empty value --flag=
+parse/kinds/intSlice/invalid_00.json	FLG-204,FLG-142,FLG-178	intSlice: invalid "1,,2"
+parse/kinds/intSlice/invalid_01.json	FLG-204,FLG-142,FLG-178	intSlice: invalid "0x1"
+parse/kinds/intSlice/invalid_02.json	FLG-204,FLG-142,FLG-178	intSlice: invalid "1 ,2"
+parse/kinds/intSlice/invalid_03.json	FLG-204,FLG-142,FLG-178	intSlice: invalid "a"
+parse/kinds/intSlice/invalid_04.json	FLG-204,FLG-142,FLG-178	intSlice: invalid ","
+parse/kinds/intSlice/repeated.json	FLG-204,FLG-200,FLG-221,FLG-224	intSlice: repeated "1,2,3" then "-1" (slices: first replaces default then appends)
+parse/kinds/intSlice/usage_with_default.json	FLG-204,FLG-241,FLG-247,FLG-248	intSlice: usage line with a default
+parse/kinds/intSlice/valid_00.json	FLG-204	intSlice: valid "1,2,3"
+parse/kinds/intSlice/valid_01.json	FLG-204	intSlice: valid "-1"
+parse/kinds/intSlice/valid_02.json	FLG-204	intSlice: valid "007"
+parse/kinds/intSlice/valid_03.json	FLG-204	intSlice: valid "+4"
+parse/kinds/intSlice/valid_then_invalid.json	FLG-204,FLG-178,FLG-086	intSlice: a failed set keeps the previous value
+parse/kinds/intSlice/whitespace_00.json	FLG-204	intSlice: whitespace " 1"
+parse/kinds/ip/boundary_00.json	FLG-180,FLG-181	ip: boundary "0.0.0.0"
+parse/kinds/ip/boundary_01.json	FLG-180,FLG-181	ip: boundary "255.255.255.255"
+parse/kinds/ip/boundary_02.json	FLG-180,FLG-181	ip: boundary ""
+parse/kinds/ip/default_only.json	FLG-180,FLG-181,FLG-020,FLG-234	ip: no arguments (default value, getter before change)
+parse/kinds/ip/empty.json	FLG-180,FLG-181	ip: empty value --flag=
+parse/kinds/ip/invalid_00.json	FLG-180,FLG-181,FLG-142,FLG-178	ip: invalid "0"
+parse/kinds/ip/invalid_01.json	FLG-180,FLG-181,FLG-142,FLG-178	ip: invalid "localhost"
+parse/kinds/ip/invalid_02.json	FLG-180,FLG-181,FLG-142,FLG-178	ip: invalid "0.0.0"
+parse/kinds/ip/invalid_03.json	FLG-180,FLG-181,FLG-142,FLG-178	ip: invalid "0.0.0."
+parse/kinds/ip/invalid_04.json	FLG-180,FLG-181,FLG-142,FLG-178	ip: invalid "0.0.0.0."
+parse/kinds/ip/invalid_05.json	FLG-180,FLG-181,FLG-142,FLG-178	ip: invalid "0.0.0.256"
+parse/kinds/ip/invalid_06.json	FLG-180,FLG-181,FLG-142,FLG-178	ip: invalid "0 . 0 . 0 . 0"
+parse/kinds/ip/invalid_07.json	FLG-180,FLG-181,FLG-142,FLG-178	ip: invalid "01.2.3.4"
+parse/kinds/ip/invalid_08.json	FLG-180,FLG-181,FLG-142,FLG-178	ip: invalid "fe80::1%eth0"
+parse/kinds/ip/invalid_09.json	FLG-180,FLG-181,FLG-142,FLG-178	ip: invalid "1.2.3.4/8"
+parse/kinds/ip/invalid_10.json	FLG-180,FLG-181,FLG-142,FLG-178	ip: invalid "::g"
+parse/kinds/ip/repeated.json	FLG-180,FLG-181,FLG-200,FLG-221,FLG-224	ip: repeated "10.11.12.13" then "::1" (slices: first replaces default then appends)
+parse/kinds/ip/usage_with_default.json	FLG-180,FLG-181,FLG-241,FLG-247,FLG-248	ip: usage line with a default
+parse/kinds/ip/valid_00.json	FLG-180,FLG-181	ip: valid "10.11.12.13"
+parse/kinds/ip/valid_01.json	FLG-180,FLG-181	ip: valid "::1"
+parse/kinds/ip/valid_02.json	FLG-180,FLG-181	ip: valid "2001:db8::1"
+parse/kinds/ip/valid_03.json	FLG-180,FLG-181	ip: valid "2001:0db8:0000:0000:0000:0000:0000:0001"
+parse/kinds/ip/valid_04.json	FLG-180,FLG-181	ip: valid "::ffff:1.2.3.4"
+parse/kinds/ip/valid_05.json	FLG-180,FLG-181	ip: valid "::"
+parse/kinds/ip/valid_06.json	FLG-180,FLG-181	ip: valid "1::"
+parse/kinds/ip/valid_07.json	FLG-180,FLG-181	ip: valid "fe80::1:2:3:4"
+parse/kinds/ip/valid_then_invalid.json	FLG-180,FLG-181,FLG-178,FLG-086	ip: a failed set keeps the previous value
+parse/kinds/ip/whitespace_00.json	FLG-180,FLG-181	ip: whitespace " 0.0.0.0 "
+parse/kinds/ip/whitespace_01.json	FLG-180,FLG-181	ip: whitespace "\t1.2.3.4\n"
+parse/kinds/ipMask/boundary_00.json	FLG-182	ipMask: boundary ""
+parse/kinds/ipMask/default_only.json	FLG-182,FLG-020,FLG-234	ipMask: no arguments (default value, getter before change)
+parse/kinds/ipMask/empty.json	FLG-182	ipMask: empty value --flag=
+parse/kinds/ipMask/invalid_00.json	FLG-182,FLG-142,FLG-178	ipMask: invalid "::"
+parse/kinds/ipMask/invalid_01.json	FLG-182,FLG-142,FLG-178	ipMask: invalid "2001:db8::1"
+parse/kinds/ipMask/invalid_02.json	FLG-182,FLG-142,FLG-178	ipMask: invalid "ffffff"
+parse/kinds/ipMask/invalid_03.json	FLG-182,FLG-142,FLG-178	ipMask: invalid "fffffg00"
+parse/kinds/ipMask/invalid_04.json	FLG-182,FLG-142,FLG-178	ipMask: invalid "256.0.0.0"
+parse/kinds/ipMask/invalid_05.json	FLG-182,FLG-142,FLG-178	ipMask: invalid "ffffff000"
+parse/kinds/ipMask/repeated.json	FLG-182,FLG-200,FLG-221,FLG-224	ipMask: repeated "255.255.255.0" then "ffffff00" (slices: first replaces default then appends)
+parse/kinds/ipMask/usage_with_default.json	FLG-182,FLG-241,FLG-247,FLG-248	ipMask: usage line with a default
+parse/kinds/ipMask/valid_00.json	FLG-182	ipMask: valid "255.255.255.0"
+parse/kinds/ipMask/valid_01.json	FLG-182	ipMask: valid "ffffff00"
+parse/kinds/ipMask/valid_02.json	FLG-182	ipMask: valid "FFFF0000"
+parse/kinds/ipMask/valid_03.json	FLG-182	ipMask: valid "::ffff:255.255.0.0"
+parse/kinds/ipMask/valid_04.json	FLG-182	ipMask: valid "255.0.255.0"
+parse/kinds/ipMask/valid_05.json	FLG-182	ipMask: valid "0.0.0.0"
+parse/kinds/ipMask/valid_then_invalid.json	FLG-182,FLG-178,FLG-086	ipMask: a failed set keeps the previous value
+parse/kinds/ipMask/whitespace_00.json	FLG-182	ipMask: whitespace " 255.255.255.0"
+parse/kinds/ipNet/boundary_00.json	FLG-183	ipNet: boundary ""
+parse/kinds/ipNet/default_only.json	FLG-183,FLG-020,FLG-234	ipNet: no arguments (default value, getter before change)
+parse/kinds/ipNet/empty.json	FLG-183	ipNet: empty value --flag=
+parse/kinds/ipNet/invalid_00.json	FLG-183,FLG-142,FLG-178	ipNet: invalid "/0"
+parse/kinds/ipNet/invalid_01.json	FLG-183,FLG-142,FLG-178	ipNet: invalid "0"
+parse/kinds/ipNet/invalid_02.json	FLG-183,FLG-142,FLG-178	ipNet: invalid "0/0"
+parse/kinds/ipNet/invalid_03.json	FLG-183,FLG-142,FLG-178	ipNet: invalid "0.0.0.0/33"
+parse/kinds/ipNet/invalid_04.json	FLG-183,FLG-142,FLG-178	ipNet: invalid "::/129"
+parse/kinds/ipNet/invalid_05.json	FLG-183,FLG-142,FLG-178	ipNet: invalid "0.0.0.0/ 24"
+parse/kinds/ipNet/invalid_06.json	FLG-183,FLG-142,FLG-178	ipNet: invalid "0.0.0.0 /20"
+parse/kinds/ipNet/invalid_07.json	FLG-183,FLG-142,FLG-178	ipNet: invalid "1.2.3.4/-1"
+parse/kinds/ipNet/invalid_08.json	FLG-183,FLG-142,FLG-178	ipNet: invalid "1.2.3.4/08"
+parse/kinds/ipNet/repeated.json	FLG-183,FLG-200,FLG-221,FLG-224	ipNet: repeated "1.2.3.4/8" then "0.0.0.0/0" (slices: first replaces default then appends)
+parse/kinds/ipNet/usage_with_default.json	FLG-183,FLG-241,FLG-247,FLG-248	ipNet: usage line with a default
+parse/kinds/ipNet/valid_00.json	FLG-183	ipNet: valid "1.2.3.4/8"
+parse/kinds/ipNet/valid_01.json	FLG-183	ipNet: valid "0.0.0.0/0"
+parse/kinds/ipNet/valid_02.json	FLG-183	ipNet: valid "2001:db8::1/64"
+parse/kinds/ipNet/valid_03.json	FLG-183	ipNet: valid "::/0"
+parse/kinds/ipNet/valid_04.json	FLG-183	ipNet: valid "192.168.1.1/32"
+parse/kinds/ipNet/valid_05.json	FLG-183	ipNet: valid "::ffff:1.2.3.4/120"
+parse/kinds/ipNet/valid_then_invalid.json	FLG-183,FLG-178,FLG-086	ipNet: a failed set keeps the previous value
+parse/kinds/ipNet/whitespace_00.json	FLG-183	ipNet: whitespace " 1.2.3.4/24 "
+parse/kinds/ipNetSlice/boundary_00.json	FLG-211	ipNetSlice: boundary ""
+parse/kinds/ipNetSlice/default_only.json	FLG-211,FLG-020,FLG-234	ipNetSlice: no arguments (default value, getter before change)
+parse/kinds/ipNetSlice/empty.json	FLG-211	ipNetSlice: empty value --flag=
+parse/kinds/ipNetSlice/invalid_00.json	FLG-211,FLG-142,FLG-178	ipNetSlice: invalid "1.2.3.4"
+parse/kinds/ipNetSlice/invalid_01.json	FLG-211,FLG-142,FLG-178	ipNetSlice: invalid "x/8"
+parse/kinds/ipNetSlice/invalid_02.json	FLG-211,FLG-142,FLG-178	ipNetSlice: invalid "1.2.3.4/8, x "
+parse/kinds/ipNetSlice/repeated.json	FLG-211,FLG-200,FLG-221,FLG-224	ipNetSlice: repeated "1.2.3.4/8,::1/64" then " 1.2.3.4/24 , 5.6.7.8/16" (slices: first replaces default then appends)
+parse/kinds/ipNetSlice/usage_with_default.json	FLG-211,FLG-241,FLG-247,FLG-248	ipNetSlice: usage line with a default
+parse/kinds/ipNetSlice/valid_00.json	FLG-211	ipNetSlice: valid "1.2.3.4/8,::1/64"
+parse/kinds/ipNetSlice/valid_01.json	FLG-211	ipNetSlice: valid " 1.2.3.4/24 , 5.6.7.8/16"
+parse/kinds/ipNetSlice/valid_then_invalid.json	FLG-211,FLG-178,FLG-086	ipNetSlice: a failed set keeps the previous value
+parse/kinds/ipNetSlice/whitespace_00.json	FLG-211	ipNetSlice: whitespace " 1.2.3.4/8 "
+parse/kinds/ipSlice/boundary_00.json	FLG-210	ipSlice: boundary ""
+parse/kinds/ipSlice/default_only.json	FLG-210,FLG-020,FLG-234	ipSlice: no arguments (default value, getter before change)
+parse/kinds/ipSlice/empty.json	FLG-210	ipSlice: empty value --flag=
+parse/kinds/ipSlice/invalid_00.json	FLG-210,FLG-142,FLG-178	ipSlice: invalid "1.2.3,4.5.6.7"
+parse/kinds/ipSlice/invalid_01.json	FLG-210,FLG-142,FLG-178	ipSlice: invalid "x"
+parse/kinds/ipSlice/invalid_02.json	FLG-210,FLG-142,FLG-178	ipSlice: invalid "1.2.3.4, x "
+parse/kinds/ipSlice/repeated.json	FLG-210,FLG-200,FLG-221,FLG-224	ipSlice: repeated "1.2.3.4,::1" then " 1.2.3.4 , 5.6.7.8" (slices: first replaces default then appends)
+parse/kinds/ipSlice/usage_with_default.json	FLG-210,FLG-241,FLG-247,FLG-248	ipSlice: usage line with a default
+parse/kinds/ipSlice/valid_00.json	FLG-210	ipSlice: valid "1.2.3.4,::1"
+parse/kinds/ipSlice/valid_01.json	FLG-210	ipSlice: valid " 1.2.3.4 , 5.6.7.8"
+parse/kinds/ipSlice/valid_02.json	FLG-210	ipSlice: valid "\"1.2.3.4\""
+parse/kinds/ipSlice/valid_03.json	FLG-210	ipSlice: valid "'::1'"
+parse/kinds/ipSlice/valid_then_invalid.json	FLG-210,FLG-178,FLG-086	ipSlice: a failed set keeps the previous value
+parse/kinds/ipSlice/whitespace_00.json	FLG-210	ipSlice: whitespace " 1.2.3.4 "
+parse/kinds/string/default_only.json	FLG-175,FLG-247,FLG-146,FLG-020,FLG-234	string: no arguments (default value, getter before change)
+parse/kinds/string/empty.json	FLG-175,FLG-247,FLG-146	string: empty value --flag=
+parse/kinds/string/repeated.json	FLG-175,FLG-247,FLG-146,FLG-200,FLG-221,FLG-224	string: repeated "hello" then "a b" (slices: first replaces default then appends)
+parse/kinds/string/usage_with_default.json	FLG-175,FLG-247,FLG-146,FLG-241,FLG-248	string: usage line with a default
+parse/kinds/string/valid_00.json	FLG-175,FLG-247,FLG-146	string: valid "hello"
+parse/kinds/string/valid_01.json	FLG-175,FLG-247,FLG-146	string: valid "a b"
+parse/kinds/string/valid_02.json	FLG-175,FLG-247,FLG-146	string: valid "--x"
+parse/kinds/string/valid_03.json	FLG-175,FLG-247,FLG-146	string: valid "="
+parse/kinds/string/valid_04.json	FLG-175,FLG-247,FLG-146	string: valid "é"
+parse/kinds/string/valid_05.json	FLG-175,FLG-247,FLG-146	string: valid "tab\there"
+parse/kinds/string/valid_06.json	FLG-175,FLG-247,FLG-146	string: valid "quote\"d"
+parse/kinds/string/valid_07.json	FLG-175,FLG-247,FLG-146	string: valid "back\\slash"
+parse/kinds/string/valid_08.json	FLG-175,FLG-247,FLG-146	string: valid "nl\nx"
+parse/kinds/string/valid_09.json	FLG-175,FLG-247,FLG-146	string: valid "\x01ctl"
+parse/kinds/string/whitespace_00.json	FLG-175,FLG-247,FLG-146	string: whitespace "  padded  "
+parse/kinds/stringArray/boundary_00.json	FLG-203,FLG-202	stringArray: boundary ""
+parse/kinds/stringArray/default_only.json	FLG-203,FLG-202,FLG-020,FLG-234	stringArray: no arguments (default value, getter before change)
+parse/kinds/stringArray/empty.json	FLG-203,FLG-202	stringArray: empty value --flag=
+parse/kinds/stringArray/repeated.json	FLG-203,FLG-202,FLG-200,FLG-221,FLG-224	stringArray: repeated "one,two" then "x" (slices: first replaces default then appends)
+parse/kinds/stringArray/usage_with_default.json	FLG-203,FLG-202,FLG-241,FLG-247,FLG-248	stringArray: usage line with a default
+parse/kinds/stringArray/valid_00.json	FLG-203,FLG-202	stringArray: valid "one,two"
+parse/kinds/stringArray/valid_01.json	FLG-203,FLG-202	stringArray: valid "x"
+parse/kinds/stringArray/valid_02.json	FLG-203,FLG-202	stringArray: valid "\"q\""
+parse/kinds/stringArray/whitespace_00.json	FLG-203,FLG-202	stringArray: whitespace " padded "
+parse/kinds/stringSlice/boundary_00.json	FLG-201,FLG-202,FLG-213	stringSlice: boundary ""
+parse/kinds/stringSlice/default_only.json	FLG-201,FLG-202,FLG-213,FLG-020,FLG-234	stringSlice: no arguments (default value, getter before change)
+parse/kinds/stringSlice/empty.json	FLG-201,FLG-202,FLG-213	stringSlice: empty value --flag=
+parse/kinds/stringSlice/invalid_00.json	FLG-201,FLG-202,FLG-213,FLG-142,FLG-178	stringSlice: invalid "a\"b"
+parse/kinds/stringSlice/invalid_01.json	FLG-201,FLG-202,FLG-213,FLG-142,FLG-178	stringSlice: invalid "\"unterminated"
+parse/kinds/stringSlice/invalid_02.json	FLG-201,FLG-202,FLG-213,FLG-142,FLG-178	stringSlice: invalid "\"a\"b"
+parse/kinds/stringSlice/repeated.json	FLG-201,FLG-202,FLG-213,FLG-200,FLG-221,FLG-224	stringSlice: repeated "one,two" then "\"one,two\",three" (slices: first replaces default then appends)
+parse/kinds/stringSlice/usage_with_default.json	FLG-201,FLG-202,FLG-213,FLG-241,FLG-247,FLG-248	stringSlice: usage line with a default
+parse/kinds/stringSlice/valid_00.json	FLG-201,FLG-202,FLG-213	stringSlice: valid "one,two"
+parse/kinds/stringSlice/valid_01.json	FLG-201,FLG-202,FLG-213	stringSlice: valid "\"one,two\",three"
+parse/kinds/stringSlice/valid_02.json	FLG-201,FLG-202,FLG-213	stringSlice: valid "\"a-z\""
+parse/kinds/stringSlice/valid_03.json	FLG-201,FLG-202,FLG-213	stringSlice: valid "a,\"b\"\"c\",d"
+parse/kinds/stringSlice/valid_04.json	FLG-201,FLG-202,FLG-213	stringSlice: valid " lead,space"
+parse/kinds/stringSlice/valid_05.json	FLG-201,FLG-202,FLG-213	stringSlice: valid "a,b\nc,d"
+parse/kinds/stringSlice/valid_06.json	FLG-201,FLG-202,FLG-213	stringSlice: valid "\"a\r\nb\""
+parse/kinds/stringSlice/valid_07.json	FLG-201,FLG-202,FLG-213	stringSlice: valid "x"
+parse/kinds/stringSlice/valid_then_invalid.json	FLG-201,FLG-202,FLG-213,FLG-178,FLG-086	stringSlice: a failed set keeps the previous value
+parse/kinds/stringSlice/whitespace_00.json	FLG-201,FLG-202,FLG-213	stringSlice: whitespace " padded "
+parse/kinds/stringToInt/boundary_00.json	FLG-224,FLG-225	stringToInt: boundary "a=9223372036854775807"
+parse/kinds/stringToInt/boundary_01.json	FLG-224,FLG-225	stringToInt: boundary "a=9223372036854775808"
+parse/kinds/stringToInt/boundary_02.json	FLG-224,FLG-225	stringToInt: boundary ""
+parse/kinds/stringToInt/default_only.json	FLG-224,FLG-225,FLG-020,FLG-234	stringToInt: no arguments (default value, getter before change)
+parse/kinds/stringToInt/empty.json	FLG-224,FLG-225	stringToInt: empty value --flag=
+parse/kinds/stringToInt/invalid_00.json	FLG-224,FLG-225,FLG-142,FLG-178	stringToInt: invalid "a"
+parse/kinds/stringToInt/invalid_01.json	FLG-224,FLG-225,FLG-142,FLG-178	stringToInt: invalid "a=x"
+parse/kinds/stringToInt/invalid_02.json	FLG-224,FLG-225,FLG-142,FLG-178	stringToInt: invalid "a=1,b"
+parse/kinds/stringToInt/invalid_03.json	FLG-224,FLG-225,FLG-142,FLG-178	stringToInt: invalid "a="
+parse/kinds/stringToInt/invalid_04.json	FLG-224,FLG-225,FLG-142,FLG-178	stringToInt: invalid "a=1.5"
+parse/kinds/stringToInt/repeated.json	FLG-224,FLG-225,FLG-200,FLG-221	stringToInt: repeated "b=2" then "b=-3" (slices: first replaces default then appends)
+parse/kinds/stringToInt/usage_with_default.json	FLG-224,FLG-225,FLG-241,FLG-247,FLG-248	stringToInt: usage line with a default
+parse/kinds/stringToInt/valid_00.json	FLG-224,FLG-225	stringToInt: valid "b=2"
+parse/kinds/stringToInt/valid_01.json	FLG-224,FLG-225	stringToInt: valid "b=-3"
+parse/kinds/stringToInt/valid_02.json	FLG-224,FLG-225	stringToInt: valid "a=0x1"
+parse/kinds/stringToInt/valid_then_invalid.json	FLG-224,FLG-225,FLG-178,FLG-086	stringToInt: a failed set keeps the previous value
+parse/kinds/stringToInt/whitespace_00.json	FLG-224,FLG-225	stringToInt: whitespace " a=1"
+parse/kinds/stringToInt64/boundary_00.json	FLG-224,FLG-225	stringToInt64: boundary "a=9223372036854775807"
+parse/kinds/stringToInt64/boundary_01.json	FLG-224,FLG-225	stringToInt64: boundary "a=9223372036854775808"
+parse/kinds/stringToInt64/boundary_02.json	FLG-224,FLG-225	stringToInt64: boundary ""
+parse/kinds/stringToInt64/default_only.json	FLG-224,FLG-225,FLG-020,FLG-234	stringToInt64: no arguments (default value, getter before change)
+parse/kinds/stringToInt64/empty.json	FLG-224,FLG-225	stringToInt64: empty value --flag=
+parse/kinds/stringToInt64/invalid_00.json	FLG-224,FLG-225,FLG-142,FLG-178	stringToInt64: invalid "a"
+parse/kinds/stringToInt64/invalid_01.json	FLG-224,FLG-225,FLG-142,FLG-178	stringToInt64: invalid "a=x"
+parse/kinds/stringToInt64/invalid_02.json	FLG-224,FLG-225,FLG-142,FLG-178	stringToInt64: invalid "a=1,b"
+parse/kinds/stringToInt64/repeated.json	FLG-224,FLG-225,FLG-200,FLG-221	stringToInt64: repeated "b=2" then "b=-3" (slices: first replaces default then appends)
+parse/kinds/stringToInt64/usage_with_default.json	FLG-224,FLG-225,FLG-241,FLG-247,FLG-248	stringToInt64: usage line with a default
+parse/kinds/stringToInt64/valid_00.json	FLG-224,FLG-225	stringToInt64: valid "b=2"
+parse/kinds/stringToInt64/valid_01.json	FLG-224,FLG-225	stringToInt64: valid "b=-3"
+parse/kinds/stringToInt64/valid_then_invalid.json	FLG-224,FLG-225,FLG-178,FLG-086	stringToInt64: a failed set keeps the previous value
+parse/kinds/stringToInt64/whitespace_00.json	FLG-224,FLG-225	stringToInt64: whitespace " a=1"
+parse/kinds/stringToString/boundary_00.json	FLG-220,FLG-221,FLG-223	stringToString: boundary ""
+parse/kinds/stringToString/default_only.json	FLG-220,FLG-221,FLG-223,FLG-020,FLG-234	stringToString: no arguments (default value, getter before change)
+parse/kinds/stringToString/empty.json	FLG-220,FLG-221,FLG-223	stringToString: empty value --flag=
+parse/kinds/stringToString/invalid_00.json	FLG-220,FLG-221,FLG-223,FLG-142,FLG-178	stringToString: invalid "a"
+parse/kinds/stringToString/invalid_01.json	FLG-220,FLG-221,FLG-223,FLG-142,FLG-178	stringToString: invalid "a=1,b"
+parse/kinds/stringToString/invalid_02.json	FLG-220,FLG-221,FLG-223,FLG-142,FLG-178	stringToString: invalid "a=1,b=2\nc=3"
+parse/kinds/stringToString/invalid_03.json	FLG-220,FLG-221,FLG-223,FLG-142,FLG-178	stringToString: invalid "a=1,\"b=2"
+parse/kinds/stringToString/repeated.json	FLG-220,FLG-221,FLG-223,FLG-200,FLG-224	stringToString: repeated "a=1" then "a=1,2" (slices: first replaces default then appends)
+parse/kinds/stringToString/usage_with_default.json	FLG-220,FLG-221,FLG-223,FLG-241,FLG-247,FLG-248	stringToString: usage line with a default
+parse/kinds/stringToString/valid_00.json	FLG-220,FLG-221,FLG-223	stringToString: valid "a=1"
+parse/kinds/stringToString/valid_01.json	FLG-220,FLG-221,FLG-223	stringToString: valid "a=1,2"
+parse/kinds/stringToString/valid_02.json	FLG-220,FLG-221,FLG-223	stringToString: valid "a=1,b=2"
+parse/kinds/stringToString/valid_03.json	FLG-220,FLG-221,FLG-223	stringToString: valid "\"a=1\""
+parse/kinds/stringToString/valid_04.json	FLG-220,FLG-221,FLG-223	stringToString: valid "=,=,="
+parse/kinds/stringToString/valid_05.json	FLG-220,FLG-221,FLG-223	stringToString: valid "\"a=1,2\",b=3"
+parse/kinds/stringToString/valid_06.json	FLG-220,FLG-221,FLG-223	stringToString: valid "k=a b "
+parse/kinds/stringToString/valid_07.json	FLG-220,FLG-221,FLG-223	stringToString: valid "\"key=a,b \""
+parse/kinds/stringToString/valid_08.json	FLG-220,FLG-221,FLG-223	stringToString: valid "a==b"
+parse/kinds/stringToString/valid_09.json	FLG-220,FLG-221,FLG-223	stringToString: valid "a=1,a=2"
+parse/kinds/stringToString/valid_then_invalid.json	FLG-220,FLG-221,FLG-223,FLG-178,FLG-086	stringToString: a failed set keeps the previous value
+parse/kinds/stringToString/whitespace_00.json	FLG-220,FLG-221,FLG-223	stringToString: whitespace " a=1 "
+parse/kinds/time/boundary_00.json	FLG-190,FLG-191	time: boundary "0001-01-01T00:00:00Z"
+parse/kinds/time/default_only.json	FLG-190,FLG-191,FLG-020,FLG-234	time: no arguments (default value, getter before change)
+parse/kinds/time/empty.json	FLG-190,FLG-191	time: empty value --flag=
+parse/kinds/time/invalid_00.json	FLG-190,FLG-191,FLG-142,FLG-178	time: invalid "2022-01-01 01:01:01"
+parse/kinds/time/invalid_01.json	FLG-190,FLG-191,FLG-142,FLG-178	time: invalid "Sat, 01 Jan 2022 01:01:01"
+parse/kinds/time/invalid_02.json	FLG-190,FLG-191,FLG-142,FLG-178	time: invalid "x"
+parse/kinds/time/invalid_03.json	FLG-190,FLG-191,FLG-142,FLG-178	time: invalid ""
+parse/kinds/time/invalid_04.json	FLG-190,FLG-191,FLG-142,FLG-178	time: invalid "2022-13-01T00:00:00Z"
+parse/kinds/time/repeated.json	FLG-190,FLG-191,FLG-200,FLG-221,FLG-224	time: repeated "2022-01-01T01:01:01.01+02:00" then "Sat, 01 Jan 2022 01:01:01 +0200" (slices: first replaces default then appends)
+parse/kinds/time/usage_with_default.json	FLG-190,FLG-191,FLG-241,FLG-247,FLG-248	time: usage line with a default
+parse/kinds/time/valid_00.json	FLG-190,FLG-191	time: valid "2022-01-01T01:01:01.01+02:00"
+parse/kinds/time/valid_01.json	FLG-190,FLG-191	time: valid "Sat, 01 Jan 2022 01:01:01 +0200"
+parse/kinds/time/valid_02.json	FLG-190,FLG-191	time: valid "2022-01-01T00:00:00Z"
+parse/kinds/time/valid_03.json	FLG-190,FLG-191	time: valid "2022-01-01T00:00:00.123456789Z"
+parse/kinds/time/valid_04.json	FLG-190,FLG-191	time: valid "2022-01-01T00:00:00.100Z"
+parse/kinds/time/valid_then_invalid.json	FLG-190,FLG-191,FLG-178,FLG-086	time: a failed set keeps the previous value
+parse/kinds/time/whitespace_00.json	FLG-190,FLG-191	time: whitespace " 2022-01-01T00:00:00Z "
+parse/kinds/time/whitespace_01.json	FLG-190,FLG-191	time: whitespace "\n2022-01-01T00:00:00Z"
+parse/kinds/uint/boundary_00.json	FLG-173	uint: boundary "18446744073709551615"
+parse/kinds/uint/boundary_01.json	FLG-173	uint: boundary "18446744073709551616"
+parse/kinds/uint/default_only.json	FLG-173,FLG-020,FLG-234	uint: no arguments (default value, getter before change)
+parse/kinds/uint/empty.json	FLG-173	uint: empty value --flag=
+parse/kinds/uint/invalid_00.json	FLG-173,FLG-142,FLG-178	uint: invalid "-1"
+parse/kinds/uint/invalid_01.json	FLG-173,FLG-142,FLG-178	uint: invalid "+1"
+parse/kinds/uint/invalid_02.json	FLG-173,FLG-142,FLG-178	uint: invalid "abc"
+parse/kinds/uint/invalid_03.json	FLG-173,FLG-142,FLG-178	uint: invalid ""
+parse/kinds/uint/invalid_04.json	FLG-173,FLG-142,FLG-178	uint: invalid "1.0"
+parse/kinds/uint/invalid_05.json	FLG-173,FLG-142,FLG-178	uint: invalid "-0"
+parse/kinds/uint/repeated.json	FLG-173,FLG-200,FLG-221,FLG-224	uint: repeated "42" then "0x1F" (slices: first replaces default then appends)
+parse/kinds/uint/usage_with_default.json	FLG-173,FLG-241,FLG-247,FLG-248	uint: usage line with a default
+parse/kinds/uint/valid_00.json	FLG-173	uint: valid "42"
+parse/kinds/uint/valid_01.json	FLG-173	uint: valid "0x1F"
+parse/kinds/uint/valid_02.json	FLG-173	uint: valid "0o17"
+parse/kinds/uint/valid_03.json	FLG-173	uint: valid "017"
+parse/kinds/uint/valid_04.json	FLG-173	uint: valid "0b101"
+parse/kinds/uint/valid_05.json	FLG-173	uint: valid "1_000"
+parse/kinds/uint/valid_06.json	FLG-173	uint: valid "0"
+parse/kinds/uint/valid_then_invalid.json	FLG-173,FLG-178,FLG-086	uint: a failed set keeps the previous value
+parse/kinds/uint/whitespace_00.json	FLG-173	uint: whitespace " 1"
+parse/kinds/uint16/boundary_00.json	FLG-173	uint16: boundary "65535"
+parse/kinds/uint16/boundary_01.json	FLG-173	uint16: boundary "65536"
+parse/kinds/uint16/default_only.json	FLG-173,FLG-020,FLG-234	uint16: no arguments (default value, getter before change)
+parse/kinds/uint16/empty.json	FLG-173	uint16: empty value --flag=
+parse/kinds/uint16/invalid_00.json	FLG-173,FLG-142,FLG-178	uint16: invalid "-1"
+parse/kinds/uint16/invalid_01.json	FLG-173,FLG-142,FLG-178	uint16: invalid "+1"
+parse/kinds/uint16/invalid_02.json	FLG-173,FLG-142,FLG-178	uint16: invalid "abc"
+parse/kinds/uint16/repeated.json	FLG-173,FLG-200,FLG-221,FLG-224	uint16: repeated "42" then "0x1F" (slices: first replaces default then appends)
+parse/kinds/uint16/usage_with_default.json	FLG-173,FLG-241,FLG-247,FLG-248	uint16: usage line with a default
+parse/kinds/uint16/valid_00.json	FLG-173	uint16: valid "42"
+parse/kinds/uint16/valid_01.json	FLG-173	uint16: valid "0x1F"
+parse/kinds/uint16/valid_02.json	FLG-173	uint16: valid "0o17"
+parse/kinds/uint16/valid_03.json	FLG-173	uint16: valid "017"
+parse/kinds/uint16/valid_then_invalid.json	FLG-173,FLG-178,FLG-086	uint16: a failed set keeps the previous value
+parse/kinds/uint16/whitespace_00.json	FLG-173	uint16: whitespace " 1"
+parse/kinds/uint32/boundary_00.json	FLG-173	uint32: boundary "4294967295"
+parse/kinds/uint32/boundary_01.json	FLG-173	uint32: boundary "4294967296"
+parse/kinds/uint32/default_only.json	FLG-173,FLG-020,FLG-234	uint32: no arguments (default value, getter before change)
+parse/kinds/uint32/empty.json	FLG-173	uint32: empty value --flag=
+parse/kinds/uint32/invalid_00.json	FLG-173,FLG-142,FLG-178	uint32: invalid "-1"
+parse/kinds/uint32/invalid_01.json	FLG-173,FLG-142,FLG-178	uint32: invalid "+1"
+parse/kinds/uint32/invalid_02.json	FLG-173,FLG-142,FLG-178	uint32: invalid "abc"
+parse/kinds/uint32/repeated.json	FLG-173,FLG-200,FLG-221,FLG-224	uint32: repeated "42" then "0x1F" (slices: first replaces default then appends)
+parse/kinds/uint32/usage_with_default.json	FLG-173,FLG-241,FLG-247,FLG-248	uint32: usage line with a default
+parse/kinds/uint32/valid_00.json	FLG-173	uint32: valid "42"
+parse/kinds/uint32/valid_01.json	FLG-173	uint32: valid "0x1F"
+parse/kinds/uint32/valid_02.json	FLG-173	uint32: valid "0o17"
+parse/kinds/uint32/valid_03.json	FLG-173	uint32: valid "017"
+parse/kinds/uint32/valid_then_invalid.json	FLG-173,FLG-178,FLG-086	uint32: a failed set keeps the previous value
+parse/kinds/uint32/whitespace_00.json	FLG-173	uint32: whitespace " 1"
+parse/kinds/uint64/boundary_00.json	FLG-173	uint64: boundary "18446744073709551615"
+parse/kinds/uint64/boundary_01.json	FLG-173	uint64: boundary "18446744073709551616"
+parse/kinds/uint64/default_only.json	FLG-173,FLG-020,FLG-234	uint64: no arguments (default value, getter before change)
+parse/kinds/uint64/empty.json	FLG-173	uint64: empty value --flag=
+parse/kinds/uint64/invalid_00.json	FLG-173,FLG-142,FLG-178	uint64: invalid "-1"
+parse/kinds/uint64/invalid_01.json	FLG-173,FLG-142,FLG-178	uint64: invalid "+1"
+parse/kinds/uint64/invalid_02.json	FLG-173,FLG-142,FLG-178	uint64: invalid "abc"
+parse/kinds/uint64/invalid_03.json	FLG-173,FLG-142,FLG-178	uint64: invalid ""
+parse/kinds/uint64/invalid_04.json	FLG-173,FLG-142,FLG-178	uint64: invalid "1.0"
+parse/kinds/uint64/invalid_05.json	FLG-173,FLG-142,FLG-178	uint64: invalid "-0"
+parse/kinds/uint64/repeated.json	FLG-173,FLG-200,FLG-221,FLG-224	uint64: repeated "42" then "0x1F" (slices: first replaces default then appends)
+parse/kinds/uint64/usage_with_default.json	FLG-173,FLG-241,FLG-247,FLG-248	uint64: usage line with a default
+parse/kinds/uint64/valid_00.json	FLG-173	uint64: valid "42"
+parse/kinds/uint64/valid_01.json	FLG-173	uint64: valid "0x1F"
+parse/kinds/uint64/valid_02.json	FLG-173	uint64: valid "0o17"
+parse/kinds/uint64/valid_03.json	FLG-173	uint64: valid "017"
+parse/kinds/uint64/valid_04.json	FLG-173	uint64: valid "0b101"
+parse/kinds/uint64/valid_05.json	FLG-173	uint64: valid "1_000"
+parse/kinds/uint64/valid_06.json	FLG-173	uint64: valid "0"
+parse/kinds/uint64/valid_then_invalid.json	FLG-173,FLG-178,FLG-086	uint64: a failed set keeps the previous value
+parse/kinds/uint64/whitespace_00.json	FLG-173	uint64: whitespace " 1"
+parse/kinds/uint8/boundary_00.json	FLG-173	uint8: boundary "255"
+parse/kinds/uint8/boundary_01.json	FLG-173	uint8: boundary "256"
+parse/kinds/uint8/boundary_02.json	FLG-173	uint8: boundary "0xff"
+parse/kinds/uint8/boundary_03.json	FLG-173	uint8: boundary "0x100"
+parse/kinds/uint8/default_only.json	FLG-173,FLG-020,FLG-234	uint8: no arguments (default value, getter before change)
+parse/kinds/uint8/empty.json	FLG-173	uint8: empty value --flag=
+parse/kinds/uint8/invalid_00.json	FLG-173,FLG-142,FLG-178	uint8: invalid "-1"
+parse/kinds/uint8/invalid_01.json	FLG-173,FLG-142,FLG-178	uint8: invalid "+1"
+parse/kinds/uint8/invalid_02.json	FLG-173,FLG-142,FLG-178	uint8: invalid "abc"
+parse/kinds/uint8/repeated.json	FLG-173,FLG-200,FLG-221,FLG-224	uint8: repeated "42" then "0x1F" (slices: first replaces default then appends)
+parse/kinds/uint8/usage_with_default.json	FLG-173,FLG-241,FLG-247,FLG-248	uint8: usage line with a default
+parse/kinds/uint8/valid_00.json	FLG-173	uint8: valid "42"
+parse/kinds/uint8/valid_01.json	FLG-173	uint8: valid "0x1F"
+parse/kinds/uint8/valid_02.json	FLG-173	uint8: valid "0o17"
+parse/kinds/uint8/valid_03.json	FLG-173	uint8: valid "017"
+parse/kinds/uint8/valid_then_invalid.json	FLG-173,FLG-178,FLG-086	uint8: a failed set keeps the previous value
+parse/kinds/uint8/whitespace_00.json	FLG-173	uint8: whitespace " 1"
+parse/kinds/uintSlice/boundary_00.json	FLG-206	uintSlice: boundary "18446744073709551615"
+parse/kinds/uintSlice/boundary_01.json	FLG-206	uintSlice: boundary "18446744073709551616"
+parse/kinds/uintSlice/boundary_02.json	FLG-206	uintSlice: boundary ""
+parse/kinds/uintSlice/default_only.json	FLG-206,FLG-020,FLG-234	uintSlice: no arguments (default value, getter before change)
+parse/kinds/uintSlice/empty.json	FLG-206	uintSlice: empty value --flag=
+parse/kinds/uintSlice/invalid_00.json	FLG-206,FLG-142,FLG-178	uintSlice: invalid "-1"
+parse/kinds/uintSlice/invalid_01.json	FLG-206,FLG-142,FLG-178	uintSlice: invalid "a"
+parse/kinds/uintSlice/invalid_02.json	FLG-206,FLG-142,FLG-178	uintSlice: invalid "1,,2"
+parse/kinds/uintSlice/repeated.json	FLG-206,FLG-200,FLG-221,FLG-224	uintSlice: repeated "0x1,0x2,0x10" then "1,2" (slices: first replaces default then appends)
+parse/kinds/uintSlice/usage_with_default.json	FLG-206,FLG-241,FLG-247,FLG-248	uintSlice: usage line with a default
+parse/kinds/uintSlice/valid_00.json	FLG-206	uintSlice: valid "0x1,0x2,0x10"
+parse/kinds/uintSlice/valid_01.json	FLG-206	uintSlice: valid "1,2"
+parse/kinds/uintSlice/valid_02.json	FLG-206	uintSlice: valid "0b1,0o7,07"
+parse/kinds/uintSlice/valid_then_invalid.json	FLG-206,FLG-178,FLG-086	uintSlice: a failed set keeps the previous value
+parse/kinds/uintSlice/whitespace_00.json	FLG-206	uintSlice: whitespace " 1"
+parse/misc/args_len_at_dash_middle.json	FLG-054,FLG-084	args_len_at_dash is 2
+parse/misc/custom_bool_value.json	FLG-163	custom IsBoolFlag value parses like a bool
+parse/misc/custom_value_default.json	FLG-162	custom value with a default
+parse/misc/deprecated_normalized_alias_typed.json	FLG-045,FLG-063,FLG-096	warning names each spelling as typed
+parse/misc/deprecated_parse_all_no_warning.json	FLG-150	parse_all: no FLG-045 warning, FLG-110 still printed
+parse/misc/deprecated_shorthand_and_flag.json	FLG-110,FLG-111,FLG-045	both deprecations
+parse/misc/deprecated_shorthand_cluster.json	FLG-110	warning printed each time the shorthand is reached
+parse/misc/deprecated_via_shorthand.json	FLG-111,FLG-045	deprecated flag set through its shorthand names --old
+parse/misc/double_terminator.json	FLG-084	second -- is positional
+parse/misc/func_flag_calls.json	FLG-193,FLG-194	func and boolfunc callbacks
+parse/misc/func_flag_error.json	FLG-193,FLG-142	func callback error becomes an invalid-argument cause
+parse/misc/help_after_terminator.json	FLG-084	--help after -- is positional
+parse/misc/help_cluster.json	FLG-108	-fh: help in cluster after f was applied
+parse/misc/help_empty_set_name.json	FLG-006	default usage with an empty set name
+parse/misc/help_eq_value.json	FLG-095	--help=false still requests help
+parse/misc/help_long_defined_as_short_h.json	FLG-095	--help still triggers help when only -h is defined
+parse/misc/help_short_defined.json	FLG-108	-h defined as a shorthand
+parse/misc/help_short_undefined.json	FLG-108,FLG-006	-h with no h shorthand prints default usage
+parse/misc/help_usage_lists_flags.json	FLG-006,FLG-131,FLG-242	default usage: Usage of app: plus flag usages
+parse/misc/hidden_and_deprecated_usage.json	FLG-242	hidden and deprecated flags are not listed
+parse/misc/long_bool_next_positional.json	FLG-092	--b false leaves false positional
+parse/misc/long_negative_int.json	FLG-093	--n -1
+parse/misc/long_noopt_empty_override.json	FLG-093	a bool with no_opt_def_val cleared consumes the next token
+parse/misc/long_value_dash.json	FLG-093	--s -x consumes -x
+parse/misc/long_value_empty.json	FLG-093	--s "" consumes the empty token
+parse/misc/long_value_terminator.json	FLG-093	--s -- consumes --
+parse/misc/long_value_with_eq.json	FLG-091	--s=a=b=c
+parse/misc/normalize_after_definition.json	FLG-061,FLG-063	SetNormalizeFunc after all definitions renames flags
+parse/misc/normalize_unsorted_order.json	FLG-061,FLG-071	renaming keeps definition order
+parse/misc/set_before_parse.json	FLG-042,FLG-043,FLG-044	FlagSet.Set: success, unknown name and invalid value
+parse/misc/set_deprecated_name_as_given.json	FLG-045	Set prints the deprecation warning with the name as given
+parse/misc/sorted_visit.json	FLG-070	sorted by bytes: uppercase first
+parse/misc/unsorted_visit.json	FLG-071	definition order and first-set order
+parse/short/bool/alone_last.json	FLG-104,FLG-106	shorthand rule alone_last with a bool flag: -f as the last token
+parse/short/bool/attached.json	FLG-102,FLG-104	shorthand rule attached with a bool flag: -f5 (attached value or cluster)
+parse/short/bool/attached_text.json	FLG-102,FLG-104	shorthand rule attached_text with a bool flag: -fab
+parse/short/bool/cluster_first_eq.json	FLG-101	shorthand rule cluster_first_eq with a bool flag: -af=3b
+parse/short/bool/cluster_last.json	FLG-100,FLG-103	shorthand rule cluster_last with a bool flag: -abf 7 (flag last in cluster)
+parse/short/bool/cluster_last_alone.json	FLG-104,FLG-106	shorthand rule cluster_last_alone with a bool flag: -abf at end of args
+parse/short/bool/cluster_middle.json	FLG-100,FLG-102,FLG-104	shorthand rule cluster_middle with a bool flag: -afb 7 (flag mid cluster)
+parse/short/bool/eq_empty.json	FLG-107	shorthand rule eq_empty with a bool flag: -f= (letter then only =)
+parse/short/bool/eq_eq.json	FLG-101	shorthand rule eq_eq with a bool flag: -f== (value is =)
+parse/short/bool/eq_value.json	FLG-101	shorthand rule eq_value with a bool flag: -f=5
+parse/short/bool/long_eq.json	FLG-091	shorthand rule long_eq with a bool flag: --flag=6
+parse/short/bool/long_eq_empty.json	FLG-091	shorthand rule long_eq_empty with a bool flag: --flag=
+parse/short/bool/long_next.json	FLG-092,FLG-093	shorthand rule long_next with a bool flag: --flag 6
+parse/short/bool/long_next_dash.json	FLG-093	shorthand rule long_next_dash with a bool flag: --flag -a
+parse/short/bool/long_noarg.json	FLG-092,FLG-094	shorthand rule long_noarg with a bool flag: --flag
+parse/short/bool/next_dash_number.json	FLG-103	shorthand rule next_dash_number with a bool flag: -f -1
+parse/short/bool/next_empty.json	FLG-103,FLG-081	shorthand rule next_empty with a bool flag: -f ""
+parse/short/bool/next_flag.json	FLG-103	shorthand rule next_flag with a bool flag: -f -a
+parse/short/bool/next_lone_dash.json	FLG-103,FLG-081	shorthand rule next_lone_dash with a bool flag: -f -
+parse/short/bool/next_long_flag.json	FLG-103	shorthand rule next_long_flag with a bool flag: -f --beta
+parse/short/bool/next_terminator.json	FLG-103,FLG-084	shorthand rule next_terminator with a bool flag: -f -- x
+parse/short/bool/next_text.json	FLG-103,FLG-105	shorthand rule next_text with a bool flag: -f word
+parse/short/bool/next_value.json	FLG-103,FLG-105	shorthand rule next_value with a bool flag: -f 5
+parse/short/bool/repeated.json	FLG-102,FLG-104	shorthand rule repeated with a bool flag: -ff
+parse/short/bool/repeated_tokens.json	FLG-103,FLG-104	shorthand rule repeated_tokens with a bool flag: -f -f
+parse/short/boolfunc/alone_last.json	FLG-104,FLG-106	shorthand rule alone_last with a boolfunc flag: -f as the last token
+parse/short/boolfunc/attached.json	FLG-102,FLG-104	shorthand rule attached with a boolfunc flag: -f5 (attached value or cluster)
+parse/short/boolfunc/attached_text.json	FLG-102,FLG-104	shorthand rule attached_text with a boolfunc flag: -fab
+parse/short/boolfunc/cluster_first_eq.json	FLG-101	shorthand rule cluster_first_eq with a boolfunc flag: -af=3b
+parse/short/boolfunc/cluster_last.json	FLG-100,FLG-103	shorthand rule cluster_last with a boolfunc flag: -abf 7 (flag last in cluster)
+parse/short/boolfunc/cluster_last_alone.json	FLG-104,FLG-106	shorthand rule cluster_last_alone with a boolfunc flag: -abf at end of args
+parse/short/boolfunc/cluster_middle.json	FLG-100,FLG-102,FLG-104	shorthand rule cluster_middle with a boolfunc flag: -afb 7 (flag mid cluster)
+parse/short/boolfunc/eq_empty.json	FLG-107	shorthand rule eq_empty with a boolfunc flag: -f= (letter then only =)
+parse/short/boolfunc/eq_eq.json	FLG-101	shorthand rule eq_eq with a boolfunc flag: -f== (value is =)
+parse/short/boolfunc/eq_value.json	FLG-101	shorthand rule eq_value with a boolfunc flag: -f=5
+parse/short/boolfunc/long_eq.json	FLG-091	shorthand rule long_eq with a boolfunc flag: --flag=6
+parse/short/boolfunc/long_eq_empty.json	FLG-091	shorthand rule long_eq_empty with a boolfunc flag: --flag=
+parse/short/boolfunc/long_next.json	FLG-092,FLG-093	shorthand rule long_next with a boolfunc flag: --flag 6
+parse/short/boolfunc/long_next_dash.json	FLG-093	shorthand rule long_next_dash with a boolfunc flag: --flag -a
+parse/short/boolfunc/long_noarg.json	FLG-092,FLG-094	shorthand rule long_noarg with a boolfunc flag: --flag
+parse/short/boolfunc/next_dash_number.json	FLG-103	shorthand rule next_dash_number with a boolfunc flag: -f -1
+parse/short/boolfunc/next_empty.json	FLG-103,FLG-081	shorthand rule next_empty with a boolfunc flag: -f ""
+parse/short/boolfunc/next_flag.json	FLG-103	shorthand rule next_flag with a boolfunc flag: -f -a
+parse/short/boolfunc/next_lone_dash.json	FLG-103,FLG-081	shorthand rule next_lone_dash with a boolfunc flag: -f -
+parse/short/boolfunc/next_long_flag.json	FLG-103	shorthand rule next_long_flag with a boolfunc flag: -f --beta
+parse/short/boolfunc/next_terminator.json	FLG-103,FLG-084	shorthand rule next_terminator with a boolfunc flag: -f -- x
+parse/short/boolfunc/next_text.json	FLG-103,FLG-105	shorthand rule next_text with a boolfunc flag: -f word
+parse/short/boolfunc/next_value.json	FLG-103,FLG-105	shorthand rule next_value with a boolfunc flag: -f 5
+parse/short/boolfunc/repeated.json	FLG-102,FLG-104	shorthand rule repeated with a boolfunc flag: -ff
+parse/short/boolfunc/repeated_tokens.json	FLG-103,FLG-104	shorthand rule repeated_tokens with a boolfunc flag: -f -f
+parse/short/count/alone_last.json	FLG-104,FLG-106	shorthand rule alone_last with a count flag: -f as the last token
+parse/short/count/attached.json	FLG-102,FLG-104	shorthand rule attached with a count flag: -f5 (attached value or cluster)
+parse/short/count/attached_text.json	FLG-102,FLG-104	shorthand rule attached_text with a count flag: -fab
+parse/short/count/cluster_first_eq.json	FLG-101	shorthand rule cluster_first_eq with a count flag: -af=3b
+parse/short/count/cluster_last.json	FLG-100,FLG-103	shorthand rule cluster_last with a count flag: -abf 7 (flag last in cluster)
+parse/short/count/cluster_last_alone.json	FLG-104,FLG-106	shorthand rule cluster_last_alone with a count flag: -abf at end of args
+parse/short/count/cluster_middle.json	FLG-100,FLG-102,FLG-104	shorthand rule cluster_middle with a count flag: -afb 7 (flag mid cluster)
+parse/short/count/eq_empty.json	FLG-107	shorthand rule eq_empty with a count flag: -f= (letter then only =)
+parse/short/count/eq_eq.json	FLG-101	shorthand rule eq_eq with a count flag: -f== (value is =)
+parse/short/count/eq_value.json	FLG-101	shorthand rule eq_value with a count flag: -f=5
+parse/short/count/long_eq.json	FLG-091	shorthand rule long_eq with a count flag: --flag=6
+parse/short/count/long_eq_empty.json	FLG-091	shorthand rule long_eq_empty with a count flag: --flag=
+parse/short/count/long_next.json	FLG-092,FLG-093	shorthand rule long_next with a count flag: --flag 6
+parse/short/count/long_next_dash.json	FLG-093	shorthand rule long_next_dash with a count flag: --flag -a
+parse/short/count/long_noarg.json	FLG-092,FLG-094	shorthand rule long_noarg with a count flag: --flag
+parse/short/count/next_dash_number.json	FLG-103	shorthand rule next_dash_number with a count flag: -f -1
+parse/short/count/next_empty.json	FLG-103,FLG-081	shorthand rule next_empty with a count flag: -f ""
+parse/short/count/next_flag.json	FLG-103	shorthand rule next_flag with a count flag: -f -a
+parse/short/count/next_lone_dash.json	FLG-103,FLG-081	shorthand rule next_lone_dash with a count flag: -f -
+parse/short/count/next_long_flag.json	FLG-103	shorthand rule next_long_flag with a count flag: -f --beta
+parse/short/count/next_terminator.json	FLG-103,FLG-084	shorthand rule next_terminator with a count flag: -f -- x
+parse/short/count/next_text.json	FLG-103,FLG-105	shorthand rule next_text with a count flag: -f word
+parse/short/count/next_value.json	FLG-103,FLG-105	shorthand rule next_value with a count flag: -f 5
+parse/short/count/repeated.json	FLG-102,FLG-104	shorthand rule repeated with a count flag: -ff
+parse/short/count/repeated_tokens.json	FLG-103,FLG-104	shorthand rule repeated_tokens with a count flag: -f -f
+parse/short/int_noopt/alone_last.json	FLG-104,FLG-106	shorthand rule alone_last with a int_noopt flag: -f as the last token
+parse/short/int_noopt/attached.json	FLG-102,FLG-104	shorthand rule attached with a int_noopt flag: -f5 (attached value or cluster)
+parse/short/int_noopt/attached_text.json	FLG-102,FLG-104	shorthand rule attached_text with a int_noopt flag: -fab
+parse/short/int_noopt/cluster_first_eq.json	FLG-101	shorthand rule cluster_first_eq with a int_noopt flag: -af=3b
+parse/short/int_noopt/cluster_last.json	FLG-100,FLG-103	shorthand rule cluster_last with a int_noopt flag: -abf 7 (flag last in cluster)
+parse/short/int_noopt/cluster_last_alone.json	FLG-104,FLG-106	shorthand rule cluster_last_alone with a int_noopt flag: -abf at end of args
+parse/short/int_noopt/cluster_middle.json	FLG-100,FLG-102,FLG-104	shorthand rule cluster_middle with a int_noopt flag: -afb 7 (flag mid cluster)
+parse/short/int_noopt/eq_empty.json	FLG-107	shorthand rule eq_empty with a int_noopt flag: -f= (letter then only =)
+parse/short/int_noopt/eq_eq.json	FLG-101	shorthand rule eq_eq with a int_noopt flag: -f== (value is =)
+parse/short/int_noopt/eq_value.json	FLG-101	shorthand rule eq_value with a int_noopt flag: -f=5
+parse/short/int_noopt/long_eq.json	FLG-091	shorthand rule long_eq with a int_noopt flag: --flag=6
+parse/short/int_noopt/long_eq_empty.json	FLG-091	shorthand rule long_eq_empty with a int_noopt flag: --flag=
+parse/short/int_noopt/long_next.json	FLG-092,FLG-093	shorthand rule long_next with a int_noopt flag: --flag 6
+parse/short/int_noopt/long_next_dash.json	FLG-093	shorthand rule long_next_dash with a int_noopt flag: --flag -a
+parse/short/int_noopt/long_noarg.json	FLG-092,FLG-094	shorthand rule long_noarg with a int_noopt flag: --flag
+parse/short/int_noopt/next_dash_number.json	FLG-103	shorthand rule next_dash_number with a int_noopt flag: -f -1
+parse/short/int_noopt/next_empty.json	FLG-103,FLG-081	shorthand rule next_empty with a int_noopt flag: -f ""
+parse/short/int_noopt/next_flag.json	FLG-103	shorthand rule next_flag with a int_noopt flag: -f -a
+parse/short/int_noopt/next_lone_dash.json	FLG-103,FLG-081	shorthand rule next_lone_dash with a int_noopt flag: -f -
+parse/short/int_noopt/next_long_flag.json	FLG-103	shorthand rule next_long_flag with a int_noopt flag: -f --beta
+parse/short/int_noopt/next_terminator.json	FLG-103,FLG-084	shorthand rule next_terminator with a int_noopt flag: -f -- x
+parse/short/int_noopt/next_text.json	FLG-103,FLG-105	shorthand rule next_text with a int_noopt flag: -f word
+parse/short/int_noopt/next_value.json	FLG-103,FLG-105	shorthand rule next_value with a int_noopt flag: -f 5
+parse/short/int_noopt/repeated.json	FLG-102,FLG-104	shorthand rule repeated with a int_noopt flag: -ff
+parse/short/int_noopt/repeated_tokens.json	FLG-103,FLG-104	shorthand rule repeated_tokens with a int_noopt flag: -f -f
+parse/short/int_required/alone_last.json	FLG-104,FLG-106	shorthand rule alone_last with a int_required flag: -f as the last token
+parse/short/int_required/attached.json	FLG-102,FLG-104	shorthand rule attached with a int_required flag: -f5 (attached value or cluster)
+parse/short/int_required/attached_text.json	FLG-102,FLG-104	shorthand rule attached_text with a int_required flag: -fab
+parse/short/int_required/cluster_first_eq.json	FLG-101	shorthand rule cluster_first_eq with a int_required flag: -af=3b
+parse/short/int_required/cluster_last.json	FLG-100,FLG-103	shorthand rule cluster_last with a int_required flag: -abf 7 (flag last in cluster)
+parse/short/int_required/cluster_last_alone.json	FLG-104,FLG-106	shorthand rule cluster_last_alone with a int_required flag: -abf at end of args
+parse/short/int_required/cluster_middle.json	FLG-100,FLG-102,FLG-104	shorthand rule cluster_middle with a int_required flag: -afb 7 (flag mid cluster)
+parse/short/int_required/eq_empty.json	FLG-107	shorthand rule eq_empty with a int_required flag: -f= (letter then only =)
+parse/short/int_required/eq_eq.json	FLG-101	shorthand rule eq_eq with a int_required flag: -f== (value is =)
+parse/short/int_required/eq_value.json	FLG-101	shorthand rule eq_value with a int_required flag: -f=5
+parse/short/int_required/long_eq.json	FLG-091	shorthand rule long_eq with a int_required flag: --flag=6
+parse/short/int_required/long_eq_empty.json	FLG-091	shorthand rule long_eq_empty with a int_required flag: --flag=
+parse/short/int_required/long_next.json	FLG-092,FLG-093	shorthand rule long_next with a int_required flag: --flag 6
+parse/short/int_required/long_next_dash.json	FLG-093	shorthand rule long_next_dash with a int_required flag: --flag -a
+parse/short/int_required/long_noarg.json	FLG-092,FLG-094	shorthand rule long_noarg with a int_required flag: --flag
+parse/short/int_required/next_dash_number.json	FLG-103	shorthand rule next_dash_number with a int_required flag: -f -1
+parse/short/int_required/next_empty.json	FLG-103,FLG-081	shorthand rule next_empty with a int_required flag: -f ""
+parse/short/int_required/next_flag.json	FLG-103	shorthand rule next_flag with a int_required flag: -f -a
+parse/short/int_required/next_lone_dash.json	FLG-103,FLG-081	shorthand rule next_lone_dash with a int_required flag: -f -
+parse/short/int_required/next_long_flag.json	FLG-103	shorthand rule next_long_flag with a int_required flag: -f --beta
+parse/short/int_required/next_terminator.json	FLG-103,FLG-084	shorthand rule next_terminator with a int_required flag: -f -- x
+parse/short/int_required/next_text.json	FLG-103,FLG-105	shorthand rule next_text with a int_required flag: -f word
+parse/short/int_required/next_value.json	FLG-103,FLG-105	shorthand rule next_value with a int_required flag: -f 5
+parse/short/int_required/repeated.json	FLG-102,FLG-104	shorthand rule repeated with a int_required flag: -ff
+parse/short/int_required/repeated_tokens.json	FLG-103,FLG-104	shorthand rule repeated_tokens with a int_required flag: -f -f
+parse/short/misc/Ifile.json	FLG-101,FLG-102,FLG-103	-Ifile -I dir2 -I=dir3
+parse/short/misc/abcn1234.json	FLG-102	-abcn1234
+parse/short/misc/abcs_hello.json	FLG-102,FLG-103	-abcs hello
+parse/short/misc/as_error.json	FLG-106	-as: 's' in -s
+parse/short/misc/digit_shorthand.json	FLG-103	digit shorthand -1n 5
+parse/short/misc/empty_token.json	FLG-081	empty tokens are positional
+parse/short/misc/eq_letter_noopt.json	FLG-107	-a= on a bool: = parsed as the next shorthand
+parse/short/misc/eq_letter_required.json	FLG-107	-s= on a string: value is =
+parse/short/misc/negative_number_as_shorthand.json	FLG-109	-1 is shorthand '1'
+parse/short/misc/single_dash.json	FLG-081	lone - is positional
+parse/short/misc/unknown_mid_cluster.json	FLG-109	-abz: 'z' in -z
+parse/short/misc/utf8_letter_known.json	FLG-113,DEVIATION	-aé: upstream quotes the first byte as 'Ã' (FLG-113 Deviation: quote 'é')
+parse/short/misc/vb_noopt.json	FLG-104	-vb with v optional
+parse/short/string_noopt/alone_last.json	FLG-104,FLG-106	shorthand rule alone_last with a string_noopt flag: -f as the last token
+parse/short/string_noopt/attached.json	FLG-102,FLG-104	shorthand rule attached with a string_noopt flag: -f5 (attached value or cluster)
+parse/short/string_noopt/attached_text.json	FLG-102,FLG-104	shorthand rule attached_text with a string_noopt flag: -fab
+parse/short/string_noopt/cluster_first_eq.json	FLG-101	shorthand rule cluster_first_eq with a string_noopt flag: -af=3b
+parse/short/string_noopt/cluster_last.json	FLG-100,FLG-103	shorthand rule cluster_last with a string_noopt flag: -abf 7 (flag last in cluster)
+parse/short/string_noopt/cluster_last_alone.json	FLG-104,FLG-106	shorthand rule cluster_last_alone with a string_noopt flag: -abf at end of args
+parse/short/string_noopt/cluster_middle.json	FLG-100,FLG-102,FLG-104	shorthand rule cluster_middle with a string_noopt flag: -afb 7 (flag mid cluster)
+parse/short/string_noopt/eq_empty.json	FLG-107	shorthand rule eq_empty with a string_noopt flag: -f= (letter then only =)
+parse/short/string_noopt/eq_eq.json	FLG-101	shorthand rule eq_eq with a string_noopt flag: -f== (value is =)
+parse/short/string_noopt/eq_value.json	FLG-101	shorthand rule eq_value with a string_noopt flag: -f=5
+parse/short/string_noopt/long_eq.json	FLG-091	shorthand rule long_eq with a string_noopt flag: --flag=6
+parse/short/string_noopt/long_eq_empty.json	FLG-091	shorthand rule long_eq_empty with a string_noopt flag: --flag=
+parse/short/string_noopt/long_next.json	FLG-092,FLG-093	shorthand rule long_next with a string_noopt flag: --flag 6
+parse/short/string_noopt/long_next_dash.json	FLG-093	shorthand rule long_next_dash with a string_noopt flag: --flag -a
+parse/short/string_noopt/long_noarg.json	FLG-092,FLG-094	shorthand rule long_noarg with a string_noopt flag: --flag
+parse/short/string_noopt/next_dash_number.json	FLG-103	shorthand rule next_dash_number with a string_noopt flag: -f -1
+parse/short/string_noopt/next_empty.json	FLG-103,FLG-081	shorthand rule next_empty with a string_noopt flag: -f ""
+parse/short/string_noopt/next_flag.json	FLG-103	shorthand rule next_flag with a string_noopt flag: -f -a
+parse/short/string_noopt/next_lone_dash.json	FLG-103,FLG-081	shorthand rule next_lone_dash with a string_noopt flag: -f -
+parse/short/string_noopt/next_long_flag.json	FLG-103	shorthand rule next_long_flag with a string_noopt flag: -f --beta
+parse/short/string_noopt/next_terminator.json	FLG-103,FLG-084	shorthand rule next_terminator with a string_noopt flag: -f -- x
+parse/short/string_noopt/next_text.json	FLG-103,FLG-105	shorthand rule next_text with a string_noopt flag: -f word
+parse/short/string_noopt/next_value.json	FLG-103,FLG-105	shorthand rule next_value with a string_noopt flag: -f 5
+parse/short/string_noopt/repeated.json	FLG-102,FLG-104	shorthand rule repeated with a string_noopt flag: -ff
+parse/short/string_noopt/repeated_tokens.json	FLG-103,FLG-104	shorthand rule repeated_tokens with a string_noopt flag: -f -f
+parse/short/string_required/alone_last.json	FLG-104,FLG-106	shorthand rule alone_last with a string_required flag: -f as the last token
+parse/short/string_required/attached.json	FLG-102,FLG-104	shorthand rule attached with a string_required flag: -f5 (attached value or cluster)
+parse/short/string_required/attached_text.json	FLG-102,FLG-104	shorthand rule attached_text with a string_required flag: -fab
+parse/short/string_required/cluster_first_eq.json	FLG-101	shorthand rule cluster_first_eq with a string_required flag: -af=3b
+parse/short/string_required/cluster_last.json	FLG-100,FLG-103	shorthand rule cluster_last with a string_required flag: -abf 7 (flag last in cluster)
+parse/short/string_required/cluster_last_alone.json	FLG-104,FLG-106	shorthand rule cluster_last_alone with a string_required flag: -abf at end of args
+parse/short/string_required/cluster_middle.json	FLG-100,FLG-102,FLG-104	shorthand rule cluster_middle with a string_required flag: -afb 7 (flag mid cluster)
+parse/short/string_required/eq_empty.json	FLG-107	shorthand rule eq_empty with a string_required flag: -f= (letter then only =)
+parse/short/string_required/eq_eq.json	FLG-101	shorthand rule eq_eq with a string_required flag: -f== (value is =)
+parse/short/string_required/eq_value.json	FLG-101	shorthand rule eq_value with a string_required flag: -f=5
+parse/short/string_required/long_eq.json	FLG-091	shorthand rule long_eq with a string_required flag: --flag=6
+parse/short/string_required/long_eq_empty.json	FLG-091	shorthand rule long_eq_empty with a string_required flag: --flag=
+parse/short/string_required/long_next.json	FLG-092,FLG-093	shorthand rule long_next with a string_required flag: --flag 6
+parse/short/string_required/long_next_dash.json	FLG-093	shorthand rule long_next_dash with a string_required flag: --flag -a
+parse/short/string_required/long_noarg.json	FLG-092,FLG-094	shorthand rule long_noarg with a string_required flag: --flag
+parse/short/string_required/next_dash_number.json	FLG-103	shorthand rule next_dash_number with a string_required flag: -f -1
+parse/short/string_required/next_empty.json	FLG-103,FLG-081	shorthand rule next_empty with a string_required flag: -f ""
+parse/short/string_required/next_flag.json	FLG-103	shorthand rule next_flag with a string_required flag: -f -a
+parse/short/string_required/next_lone_dash.json	FLG-103,FLG-081	shorthand rule next_lone_dash with a string_required flag: -f -
+parse/short/string_required/next_long_flag.json	FLG-103	shorthand rule next_long_flag with a string_required flag: -f --beta
+parse/short/string_required/next_terminator.json	FLG-103,FLG-084	shorthand rule next_terminator with a string_required flag: -f -- x
+parse/short/string_required/next_text.json	FLG-103,FLG-105	shorthand rule next_text with a string_required flag: -f word
+parse/short/string_required/next_value.json	FLG-103,FLG-105	shorthand rule next_value with a string_required flag: -f 5
+parse/short/string_required/repeated.json	FLG-102,FLG-104	shorthand rule repeated with a string_required flag: -ff
+parse/short/string_required/repeated_tokens.json	FLG-103,FLG-104	shorthand rule repeated_tokens with a string_required flag: -f -f
+parse/short/tristate/alone_last.json	FLG-104,FLG-106	shorthand rule alone_last with a tristate flag: -f as the last token
+parse/short/tristate/attached.json	FLG-102,FLG-104	shorthand rule attached with a tristate flag: -f5 (attached value or cluster)
+parse/short/tristate/attached_text.json	FLG-102,FLG-104	shorthand rule attached_text with a tristate flag: -fab
+parse/short/tristate/cluster_first_eq.json	FLG-101	shorthand rule cluster_first_eq with a tristate flag: -af=3b
+parse/short/tristate/cluster_last.json	FLG-100,FLG-103	shorthand rule cluster_last with a tristate flag: -abf 7 (flag last in cluster)
+parse/short/tristate/cluster_last_alone.json	FLG-104,FLG-106	shorthand rule cluster_last_alone with a tristate flag: -abf at end of args
+parse/short/tristate/cluster_middle.json	FLG-100,FLG-102,FLG-104	shorthand rule cluster_middle with a tristate flag: -afb 7 (flag mid cluster)
+parse/short/tristate/eq_empty.json	FLG-107	shorthand rule eq_empty with a tristate flag: -f= (letter then only =)
+parse/short/tristate/eq_eq.json	FLG-101	shorthand rule eq_eq with a tristate flag: -f== (value is =)
+parse/short/tristate/eq_value.json	FLG-101	shorthand rule eq_value with a tristate flag: -f=5
+parse/short/tristate/long_eq.json	FLG-091	shorthand rule long_eq with a tristate flag: --flag=6
+parse/short/tristate/long_eq_empty.json	FLG-091	shorthand rule long_eq_empty with a tristate flag: --flag=
+parse/short/tristate/long_next.json	FLG-092,FLG-093	shorthand rule long_next with a tristate flag: --flag 6
+parse/short/tristate/long_next_dash.json	FLG-093	shorthand rule long_next_dash with a tristate flag: --flag -a
+parse/short/tristate/long_noarg.json	FLG-092,FLG-094	shorthand rule long_noarg with a tristate flag: --flag
+parse/short/tristate/next_dash_number.json	FLG-103	shorthand rule next_dash_number with a tristate flag: -f -1
+parse/short/tristate/next_empty.json	FLG-103,FLG-081	shorthand rule next_empty with a tristate flag: -f ""
+parse/short/tristate/next_flag.json	FLG-103	shorthand rule next_flag with a tristate flag: -f -a
+parse/short/tristate/next_lone_dash.json	FLG-103,FLG-081	shorthand rule next_lone_dash with a tristate flag: -f -
+parse/short/tristate/next_long_flag.json	FLG-103	shorthand rule next_long_flag with a tristate flag: -f --beta
+parse/short/tristate/next_terminator.json	FLG-103,FLG-084	shorthand rule next_terminator with a tristate flag: -f -- x
+parse/short/tristate/next_text.json	FLG-103,FLG-105	shorthand rule next_text with a tristate flag: -f word
+parse/short/tristate/next_value.json	FLG-103,FLG-105	shorthand rule next_value with a tristate flag: -f 5
+parse/short/tristate/repeated.json	FLG-102,FLG-104	shorthand rule repeated with a tristate flag: -ff
+parse/short/tristate/repeated_tokens.json	FLG-103,FLG-104	shorthand rule repeated_tokens with a tristate flag: -f -f
+parse/unknown/error_interspersed/after_terminator.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: -- --x -y
+parse/unknown/error_interspersed/bad_syntax.json	FLG-090,FLG-143	unknown-flag policy error, interspersed=true: ---x
+parse/unknown/error_interspersed/bad_syntax_eq.json	FLG-090,FLG-143	unknown-flag policy error, interspersed=true: --=x
+parse/unknown/error_interspersed/bad_syntax_eq_only.json	FLG-090,FLG-143	unknown-flag policy error, interspersed=true: --=
+parse/unknown/error_interspersed/cluster_known_value_rest.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: -ksxy pos
+parse/unknown/error_interspersed/cluster_mixed.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: -kxy val pos
+parse/unknown/error_interspersed/cluster_unknown_eq.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: -kx=v pos
+parse/unknown/error_interspersed/cluster_unknown_first.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: -xk val pos
+parse/unknown/error_interspersed/cluster_with_value.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: -xks sv pos
+parse/unknown/error_interspersed/help_in_cluster.json	FLG-095,FLG-108,FLG-127	unknown-flag policy error, interspersed=true: -kh pos
+parse/unknown/error_interspersed/help_long.json	FLG-095,FLG-108,FLG-127	unknown-flag policy error, interspersed=true: --help pos
+parse/unknown/error_interspersed/help_long_eq.json	FLG-095,FLG-108,FLG-127	unknown-flag policy error, interspersed=true: --help=x pos
+parse/unknown/error_interspersed/help_short.json	FLG-095,FLG-108,FLG-127	unknown-flag policy error, interspersed=true: -h pos
+parse/unknown/error_interspersed/long.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: --x val pos
+parse/unknown/error_interspersed/long_eq.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: --x=v pos
+parse/unknown/error_interspersed/long_last.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: --x
+parse/unknown/error_interspersed/long_next_empty.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: --x  pos
+parse/unknown/error_interspersed/long_next_flag.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: --x --known pos
+parse/unknown/error_interspersed/many_unknown.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: -xyz --a --b=1 -k pos
+parse/unknown/error_interspersed/parse_all_mixed.json	FLG-150,FLG-128	parse_all under policy error, interspersed=true
+parse/unknown/error_interspersed/short.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: -x val pos
+parse/unknown/error_interspersed/short_eq.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: -x=v pos
+parse/unknown/error_interspersed/short_eq_empty.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: -x= pos
+parse/unknown/error_interspersed/short_last.json	FLG-121,FLG-109	unknown-flag policy error, interspersed=true: -x
+parse/unknown/error_nointerspersed/after_terminator.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: -- --x -y
+parse/unknown/error_nointerspersed/bad_syntax.json	FLG-090,FLG-143	unknown-flag policy error, interspersed=false: ---x
+parse/unknown/error_nointerspersed/bad_syntax_eq.json	FLG-090,FLG-143	unknown-flag policy error, interspersed=false: --=x
+parse/unknown/error_nointerspersed/bad_syntax_eq_only.json	FLG-090,FLG-143	unknown-flag policy error, interspersed=false: --=
+parse/unknown/error_nointerspersed/cluster_known_value_rest.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: -ksxy pos
+parse/unknown/error_nointerspersed/cluster_mixed.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: -kxy val pos
+parse/unknown/error_nointerspersed/cluster_unknown_eq.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: -kx=v pos
+parse/unknown/error_nointerspersed/cluster_unknown_first.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: -xk val pos
+parse/unknown/error_nointerspersed/cluster_with_value.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: -xks sv pos
+parse/unknown/error_nointerspersed/help_in_cluster.json	FLG-095,FLG-108,FLG-127	unknown-flag policy error, interspersed=false: -kh pos
+parse/unknown/error_nointerspersed/help_long.json	FLG-095,FLG-108,FLG-127	unknown-flag policy error, interspersed=false: --help pos
+parse/unknown/error_nointerspersed/help_long_eq.json	FLG-095,FLG-108,FLG-127	unknown-flag policy error, interspersed=false: --help=x pos
+parse/unknown/error_nointerspersed/help_short.json	FLG-095,FLG-108,FLG-127	unknown-flag policy error, interspersed=false: -h pos
+parse/unknown/error_nointerspersed/long.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: --x val pos
+parse/unknown/error_nointerspersed/long_eq.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: --x=v pos
+parse/unknown/error_nointerspersed/long_last.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: --x
+parse/unknown/error_nointerspersed/long_next_empty.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: --x  pos
+parse/unknown/error_nointerspersed/long_next_flag.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: --x --known pos
+parse/unknown/error_nointerspersed/many_unknown.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: -xyz --a --b=1 -k pos
+parse/unknown/error_nointerspersed/parse_all_mixed.json	FLG-150,FLG-128	parse_all under policy error, interspersed=false
+parse/unknown/error_nointerspersed/short.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: -x val pos
+parse/unknown/error_nointerspersed/short_eq.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: -x=v pos
+parse/unknown/error_nointerspersed/short_eq_empty.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: -x= pos
+parse/unknown/error_nointerspersed/short_last.json	FLG-121,FLG-109,FLG-083	unknown-flag policy error, interspersed=false: -x
+parse/unknown/ignore_interspersed/after_terminator.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: -- --x -y
+parse/unknown/ignore_interspersed/bad_syntax.json	FLG-090,FLG-143	unknown-flag policy ignore, interspersed=true: ---x
+parse/unknown/ignore_interspersed/bad_syntax_eq.json	FLG-090,FLG-143	unknown-flag policy ignore, interspersed=true: --=x
+parse/unknown/ignore_interspersed/bad_syntax_eq_only.json	FLG-090,FLG-143	unknown-flag policy ignore, interspersed=true: --=
+parse/unknown/ignore_interspersed/cluster_known_value_rest.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: -ksxy pos
+parse/unknown/ignore_interspersed/cluster_mixed.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: -kxy val pos
+parse/unknown/ignore_interspersed/cluster_unknown_eq.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: -kx=v pos
+parse/unknown/ignore_interspersed/cluster_unknown_first.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: -xk val pos
+parse/unknown/ignore_interspersed/cluster_with_value.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: -xks sv pos
+parse/unknown/ignore_interspersed/help_in_cluster.json	FLG-095,FLG-108,FLG-127	unknown-flag policy ignore, interspersed=true: -kh pos
+parse/unknown/ignore_interspersed/help_long.json	FLG-095,FLG-108,FLG-127	unknown-flag policy ignore, interspersed=true: --help pos
+parse/unknown/ignore_interspersed/help_long_eq.json	FLG-095,FLG-108,FLG-127	unknown-flag policy ignore, interspersed=true: --help=x pos
+parse/unknown/ignore_interspersed/help_short.json	FLG-095,FLG-108,FLG-127	unknown-flag policy ignore, interspersed=true: -h pos
+parse/unknown/ignore_interspersed/long.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: --x val pos
+parse/unknown/ignore_interspersed/long_eq.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: --x=v pos
+parse/unknown/ignore_interspersed/long_last.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: --x
+parse/unknown/ignore_interspersed/long_next_empty.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: --x  pos
+parse/unknown/ignore_interspersed/long_next_flag.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: --x --known pos
+parse/unknown/ignore_interspersed/many_unknown.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: -xyz --a --b=1 -k pos
+parse/unknown/ignore_interspersed/parse_all_mixed.json	FLG-150,FLG-128	parse_all under policy ignore, interspersed=true
+parse/unknown/ignore_interspersed/short.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: -x val pos
+parse/unknown/ignore_interspersed/short_eq.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: -x=v pos
+parse/unknown/ignore_interspersed/short_eq_empty.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: -x= pos
+parse/unknown/ignore_interspersed/short_last.json	FLG-122,FLG-123	unknown-flag policy ignore, interspersed=true: -x
+parse/unknown/ignore_nointerspersed/after_terminator.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: -- --x -y
+parse/unknown/ignore_nointerspersed/bad_syntax.json	FLG-090,FLG-143	unknown-flag policy ignore, interspersed=false: ---x
+parse/unknown/ignore_nointerspersed/bad_syntax_eq.json	FLG-090,FLG-143	unknown-flag policy ignore, interspersed=false: --=x
+parse/unknown/ignore_nointerspersed/bad_syntax_eq_only.json	FLG-090,FLG-143	unknown-flag policy ignore, interspersed=false: --=
+parse/unknown/ignore_nointerspersed/cluster_known_value_rest.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: -ksxy pos
+parse/unknown/ignore_nointerspersed/cluster_mixed.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: -kxy val pos
+parse/unknown/ignore_nointerspersed/cluster_unknown_eq.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: -kx=v pos
+parse/unknown/ignore_nointerspersed/cluster_unknown_first.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: -xk val pos
+parse/unknown/ignore_nointerspersed/cluster_with_value.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: -xks sv pos
+parse/unknown/ignore_nointerspersed/help_in_cluster.json	FLG-095,FLG-108,FLG-127	unknown-flag policy ignore, interspersed=false: -kh pos
+parse/unknown/ignore_nointerspersed/help_long.json	FLG-095,FLG-108,FLG-127	unknown-flag policy ignore, interspersed=false: --help pos
+parse/unknown/ignore_nointerspersed/help_long_eq.json	FLG-095,FLG-108,FLG-127	unknown-flag policy ignore, interspersed=false: --help=x pos
+parse/unknown/ignore_nointerspersed/help_short.json	FLG-095,FLG-108,FLG-127	unknown-flag policy ignore, interspersed=false: -h pos
+parse/unknown/ignore_nointerspersed/long.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: --x val pos
+parse/unknown/ignore_nointerspersed/long_eq.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: --x=v pos
+parse/unknown/ignore_nointerspersed/long_last.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: --x
+parse/unknown/ignore_nointerspersed/long_next_empty.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: --x  pos
+parse/unknown/ignore_nointerspersed/long_next_flag.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: --x --known pos
+parse/unknown/ignore_nointerspersed/many_unknown.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: -xyz --a --b=1 -k pos
+parse/unknown/ignore_nointerspersed/parse_all_mixed.json	FLG-150,FLG-128	parse_all under policy ignore, interspersed=false
+parse/unknown/ignore_nointerspersed/short.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: -x val pos
+parse/unknown/ignore_nointerspersed/short_eq.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: -x=v pos
+parse/unknown/ignore_nointerspersed/short_eq_empty.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: -x= pos
+parse/unknown/ignore_nointerspersed/short_last.json	FLG-122,FLG-123,FLG-083	unknown-flag policy ignore, interspersed=false: -x
+parse/unknown/pass_interspersed/after_terminator.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: -- --x -y
+parse/unknown/pass_interspersed/bad_syntax.json	FLG-090,FLG-143	unknown-flag policy pass, interspersed=true: ---x
+parse/unknown/pass_interspersed/bad_syntax_eq.json	FLG-090,FLG-143	unknown-flag policy pass, interspersed=true: --=x
+parse/unknown/pass_interspersed/bad_syntax_eq_only.json	FLG-090,FLG-143	unknown-flag policy pass, interspersed=true: --=
+parse/unknown/pass_interspersed/cluster_known_value_rest.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: -ksxy pos
+parse/unknown/pass_interspersed/cluster_mixed.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: -kxy val pos
+parse/unknown/pass_interspersed/cluster_unknown_eq.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: -kx=v pos
+parse/unknown/pass_interspersed/cluster_unknown_first.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: -xk val pos
+parse/unknown/pass_interspersed/cluster_with_value.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: -xks sv pos
+parse/unknown/pass_interspersed/help_in_cluster.json	FLG-095,FLG-108,FLG-127	unknown-flag policy pass, interspersed=true: -kh pos
+parse/unknown/pass_interspersed/help_long.json	FLG-095,FLG-108,FLG-127	unknown-flag policy pass, interspersed=true: --help pos
+parse/unknown/pass_interspersed/help_long_eq.json	FLG-095,FLG-108,FLG-127	unknown-flag policy pass, interspersed=true: --help=x pos
+parse/unknown/pass_interspersed/help_short.json	FLG-095,FLG-108,FLG-127	unknown-flag policy pass, interspersed=true: -h pos
+parse/unknown/pass_interspersed/long.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: --x val pos
+parse/unknown/pass_interspersed/long_eq.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: --x=v pos
+parse/unknown/pass_interspersed/long_last.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: --x
+parse/unknown/pass_interspersed/long_next_empty.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: --x  pos
+parse/unknown/pass_interspersed/long_next_flag.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: --x --known pos
+parse/unknown/pass_interspersed/many_unknown.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: -xyz --a --b=1 -k pos
+parse/unknown/pass_interspersed/parse_all_mixed.json	FLG-150,FLG-128	parse_all under policy pass, interspersed=true
+parse/unknown/pass_interspersed/short.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: -x val pos
+parse/unknown/pass_interspersed/short_eq.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: -x=v pos
+parse/unknown/pass_interspersed/short_eq_empty.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: -x= pos
+parse/unknown/pass_interspersed/short_last.json	FLG-124,FLG-125	unknown-flag policy pass, interspersed=true: -x
+parse/unknown/pass_nointerspersed/after_terminator.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: -- --x -y
+parse/unknown/pass_nointerspersed/bad_syntax.json	FLG-090,FLG-143	unknown-flag policy pass, interspersed=false: ---x
+parse/unknown/pass_nointerspersed/bad_syntax_eq.json	FLG-090,FLG-143	unknown-flag policy pass, interspersed=false: --=x
+parse/unknown/pass_nointerspersed/bad_syntax_eq_only.json	FLG-090,FLG-143	unknown-flag policy pass, interspersed=false: --=
+parse/unknown/pass_nointerspersed/cluster_known_value_rest.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: -ksxy pos
+parse/unknown/pass_nointerspersed/cluster_mixed.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: -kxy val pos
+parse/unknown/pass_nointerspersed/cluster_unknown_eq.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: -kx=v pos
+parse/unknown/pass_nointerspersed/cluster_unknown_first.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: -xk val pos
+parse/unknown/pass_nointerspersed/cluster_with_value.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: -xks sv pos
+parse/unknown/pass_nointerspersed/help_in_cluster.json	FLG-095,FLG-108,FLG-127	unknown-flag policy pass, interspersed=false: -kh pos
+parse/unknown/pass_nointerspersed/help_long.json	FLG-095,FLG-108,FLG-127	unknown-flag policy pass, interspersed=false: --help pos
+parse/unknown/pass_nointerspersed/help_long_eq.json	FLG-095,FLG-108,FLG-127	unknown-flag policy pass, interspersed=false: --help=x pos
+parse/unknown/pass_nointerspersed/help_short.json	FLG-095,FLG-108,FLG-127	unknown-flag policy pass, interspersed=false: -h pos
+parse/unknown/pass_nointerspersed/long.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: --x val pos
+parse/unknown/pass_nointerspersed/long_eq.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: --x=v pos
+parse/unknown/pass_nointerspersed/long_last.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: --x
+parse/unknown/pass_nointerspersed/long_next_empty.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: --x  pos
+parse/unknown/pass_nointerspersed/long_next_flag.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: --x --known pos
+parse/unknown/pass_nointerspersed/many_unknown.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: -xyz --a --b=1 -k pos
+parse/unknown/pass_nointerspersed/parse_all_mixed.json	FLG-150,FLG-128	parse_all under policy pass, interspersed=false
+parse/unknown/pass_nointerspersed/short.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: -x val pos
+parse/unknown/pass_nointerspersed/short_eq.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: -x=v pos
+parse/unknown/pass_nointerspersed/short_eq_empty.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: -x= pos
+parse/unknown/pass_nointerspersed/short_last.json	FLG-124,FLG-125,FLG-083,FLG-126	unknown-flag policy pass, interspersed=false: -x
+parse/upstream/bool_invalid.json	FLG-170	bool_test.go TestInvalidValue
+parse/upstream/bool_short_extra_argument.json	FLG-105	bool -b maybe: maybe stays positional
+parse/upstream/changed_after_dash.json	FLG-046,FLG-084	TestChangedHelper: a flag after -- is not changed
+parse/upstream/changed_helper.json	FLG-046,FLG-044	TestChangedHelper: changed is set even when the value equals the default
+parse/upstream/count_cases.json	FLG-176	count_test.go: -v=3 -v gives 4
+parse/upstream/count_consumes_next_arg.json	FLG-103,FLG-176	README D12: -v file.txt passes file.txt as the count's value and fails
+parse/upstream/count_invalid.json	FLG-176,FLG-178	count_test.go TestCountPreservesValueOnError
+parse/upstream/count_mixed.json	FLG-176	count_test.go: -v --verbose -v gives 3
+parse/upstream/count_next_dash_arg.json	FLG-103,FLG-104	-v -v: next token starts with - so the count increments twice
+parse/upstream/count_next_number.json	FLG-103,FLG-176	README D12: -v 5 sets the count to 5
+parse/upstream/count_vvv.json	FLG-104,FLG-176	count_test.go: -vvv gives 3
+parse/upstream/count_zero.json	FLG-176	count_test.go: --verbose=0
+parse/upstream/custom_normalized_names.json	FLG-063	TestCustomNormalizedNames
+parse/upstream/deprecated_flag_usage.json	FLG-045	TestDeprecatedFlagUsage
+parse/upstream/deprecated_shorthand_usage.json	FLG-110	TestDeprecatedFlagShorthandUsage
+parse/upstream/deprecated_usage_alias.json	FLG-045,FLG-096	TestDeprecatedFlagUsageAlias: --dir alias names --dir in the warning
+parse/upstream/deprecated_usage_normalized.json	FLG-045,FLG-096	TestDeprecatedFlagUsageNormalized: the warning names the flag as typed
+parse/upstream/help_long_defined.json	FLG-095	TestHelp: a defined help flag disables help handling
+parse/upstream/help_long_undefined.json	FLG-095,FLG-130,FLG-006,FLG-131	TestHelp: --help with no help flag prints default usage and returns ErrHelp
+parse/upstream/help_regular_flag.json	FLG-091	TestHelp: regular flag
+parse/upstream/hidden_flag_usage.json	FLG-053	TestHiddenFlagUsage: hidden flags parse and print nothing
+parse/upstream/ignore_unknown_flags.json	FLG-120,FLG-122,FLG-123	TestIgnoreUnknownFlags (deprecated UnknownFlags=true) via ParseAll
+parse/upstream/ignore_unknown_flags_handling.json	FLG-120,FLG-122,FLG-123	same scenario with UnknownFlagsHandling=IgnoreUnknownFlag via Parse
+parse/upstream/invalid_argument_message_bool.json	FLG-142,FLG-170,FLG-171,FLG-173,FLG-174,FLG-177	TestInvalidArgumentMessages: bool
+parse/upstream/invalid_argument_message_duration.json	FLG-142,FLG-170,FLG-171,FLG-173,FLG-174,FLG-177	TestInvalidArgumentMessages: duration
+parse/upstream/invalid_argument_message_float64.json	FLG-142,FLG-170,FLG-171,FLG-173,FLG-174,FLG-177	TestInvalidArgumentMessages: float64
+parse/upstream/invalid_argument_message_int.json	FLG-142,FLG-170,FLG-171,FLG-173,FLG-174,FLG-177	TestInvalidArgumentMessages: int
+parse/upstream/invalid_argument_message_uint.json	FLG-142,FLG-170,FLG-171,FLG-173,FLG-174,FLG-177	TestInvalidArgumentMessages: uint
+parse/upstream/no_interspersed.json	FLG-083	TestNoInterspersed
+parse/upstream/parse_repeated.json	FLG-080	TestParseRepeated: Parse resets Args() but keeps values and changed
+parse/upstream/parse_repeated_empty.json	FLG-080	Parse([]) after an earlier parse resets Args() to empty
+parse/upstream/pass_nointer_cluster_known_first.json	FLG-126	TestPassUnknownFlagToArgsWithNonInterspersed: -ku applies k
+parse/upstream/pass_nointer_cluster_unknown_first.json	FLG-126	TestPassUnknownFlagToArgsWithNonInterspersed: -uk keeps the rest of the cluster
+parse/upstream/pass_nointer_long.json	FLG-126	TestPassUnknownFlagToArgsWithNonInterspersed: long
+parse/upstream/pass_nointer_parse_all.json	FLG-128	TestPassUnknownFlagToArgsWithNonInterspersed: parse_all stops at the first unknown
+parse/upstream/pass_nointer_short.json	FLG-126	TestPassUnknownFlagToArgsWithNonInterspersed: -u -k
+parse/upstream/pass_unknown_flags_to_args.json	FLG-124,FLG-125	TestIgnoreUnknownFlagsAndPassToArgs via ParseAll
+parse/upstream/short_noopt_explicit_value.json	FLG-103	TestShortFlagNoOptDefValWithExplicitValue (README D12)
+parse/upstream/short_noopt_in_cluster.json	FLG-104	TestShortFlagNoOptDefValInClusterKeepsCurrentSemantics
+parse/upstream/short_required_dash_string.json	FLG-103	TestShortRequiredFlagAcceptsDashPrefixedValue: -s -pattern
+parse/upstream/short_required_negative_int.json	FLG-103	TestShortRequiredFlagAcceptsDashPrefixedValue: -n -1
+parse/upstream/shorthand.json	FLG-084,FLG-101,FLG-102,FLG-103,FLG-104,FLG-054	TestShorthand main parse
+parse/upstream/shorthand_required.json	FLG-106,FLG-141	TestShorthand: -as needs an argument for s
+parse/upstream/shorthand_unknown.json	FLG-109,FLG-140	TestShorthand: unknown shorthand -ukn
+parse/upstream/termination.json	FLG-084,FLG-054	TestTermination
+parse/upstream/test_parse.json	FLG-091,FLG-092,FLG-093,FLG-171,FLG-172,FLG-173,FLG-174,FLG-177,FLG-180,FLG-182	flag_test.go testParse: every scalar kind through long flags
+parse/upstream/test_parse_all.json	FLG-150,FLG-151	testParseAll: callback pairs; nothing marked changed
+parse/upstream/test_parse_all_callback_error.json	FLG-152	parse_all: a callback error ends parsing and is returned unchanged
+parse/upstream/test_parse_required_missing.json	FLG-094,FLG-141	testParse: --int as the last token needs an argument
+parse/upstream/tristate_explicit_false.json	FLG-165	bool_test.go TestExplicitFalse
+parse/upstream/tristate_explicit_maybe.json	FLG-165	bool_test.go TestExplicitMaybe
+parse/upstream/tristate_explicit_nonsense.json	FLG-164	bool_test.go TestExplicitNonsense: custom Set error is the cause verbatim
+parse/upstream/tristate_explicit_true.json	FLG-165	bool_test.go TestExplicitTrue
+parse/upstream/tristate_implicit_false.json	FLG-165	bool_test.go TestImplicitFalse
+parse/upstream/tristate_implicit_true.json	FLG-165,FLG-027	bool_test.go TestImplicitTrue
+parse/upstream/tristate_short_extra_argument.json	FLG-105,FLG-163	bool_test.go TestShortFlagExtraArgument: maybe stays positional
+parse/upstream/tristate_short_flag.json	FLG-165	bool_test.go TestShortFlag
+parse/upstream/user_defined_custom_list.json	FLG-162	TestUserDefined: custom list value gets three Set calls
+parse/upstream/word_sep_normalized_dash.json	FLG-061,FLG-063	TestWordSepNormalizedNames: dashes
+parse/upstream/word_sep_normalized_mixed.json	FLG-061,FLG-063	TestWordSepNormalizedNames: mixed
+parse/upstream/word_sep_normalized_under.json	FLG-061,FLG-063	TestWordSepNormalizedNames: underscores
+process/exit_custom_usage_help.json	FLG-131	custom Usage on --help
+process/exit_custom_usage_nope.json	FLG-131,FLG-132	custom Usage callback replaces the default printer
+process/exit_h.json	FLG-134,FLG-108	ExitOnError -h: usage on stderr, exit 0
+process/exit_help.json	FLG-134,FLG-095	ExitOnError --help: usage on stderr, exit 0
+process/exit_n_x.json	FLG-134,FLG-142	ExitOnError invalid value: usage then message, exit 2
+process/exit_name.json	FLG-134,FLG-094	ExitOnError missing value, exit 2
+process/exit_nope.json	FLG-134,FLG-132	ExitOnError --nope: usage then 'unknown flag: --nope', exit 2
+process/exit_v_a__b.json	FLG-134	ExitOnError success
+process/global_help.json	FLG-260,FLG-131	global CommandLine --help, exit 0
+process/global_name_x_rest.json	FLG-260	global CommandLine success
+process/global_nope.json	FLG-260,FLG-131	global CommandLine: Usage of <argv0>: then error, exit 2
+process/panic_help.json	FLG-135	PanicOnError --help panics with pflag: help requested
+process/panic_nope.json	FLG-135,FLG-132	PanicOnError: usage, then panic with the message (port: abort)
+scenarios/add_flag_set.json	FLG-073	flag_test.go TestAddFlagSet
+scenarios/def_value_fixed.json	FLG-020,FLG-248	DefValue is fixed at definition time
+scenarios/default_usage.json	FLG-001,FLG-002,FLG-006	TestNewFlagSetDefaultUsage, TestFlagSetInitDefaultUsage, zero-value FlagSet
+scenarios/getter_edge_cases.json	FLG-226,FLG-231,FLG-234	getter corner cases: --sa= stores one empty element but the getter returns an empty list
+scenarios/lookup_mutation.json	FLG-049,FLG-282	mutating a flag through Lookup
+scenarios/normalization_changes_flag_name.json	FLG-021,FLG-061	flag_test.go TestNormalizationFuncShouldChangeFlagName
+scenarios/normalization_set_flags.json	FLG-061	flag_test.go TestNormalizationSetFlags: actual map re-keyed
+scenarios/normalization_shared_flags.json	FLG-061,FLG-062	flag_test.go TestNormalizationSharedFlags
+scenarios/normalize_invocations.json	FLG-022	TestMultipleNormalizeFlagNameInvocations: adding a flag normalizes once
+scenarios/normalize_merge_collision.json	FLG-064,DEVIATION	upstream silently merges two flags into one name (port raises)
+scenarios/set_output.json	FLG-005,FLG-136,FLG-137	everything goes to Output()
+scenarios/shared_flags_add_flag_set.json	FLG-073,FLG-075,FLG-282	child parse changes the shared parent flag; parent's own actual map is untouched
+scenarios/var_binding.json	FLG-031,FLG-280	the _var definer overwrites the caller's cell with the default
+scenarios/visit_order.json	FLG-071	TestVisitAllFlagOrder and TestVisitFlagOrder
+upstream/LICENSE	-	pflag LICENSE (BSD-3-Clause); pflag ships no golden or testdata files
+usage/all_kinds_with_default.input.json	FLG-241,FLG-247,FLG-248	flag set for usage/all_kinds_with_default.w*.golden: one flag per kind with a non-zero default, sorted
+usage/all_kinds_with_default.w0.golden	FLG-241,FLG-247,FLG-248	FlagUsagesWrapped(0): one flag per kind with a non-zero default, sorted
+usage/all_kinds_with_default.w80.golden	FLG-241,FLG-247,FLG-248	FlagUsagesWrapped(80): one flag per kind with a non-zero default, sorted
+usage/all_kinds_zero_default.input.json	FLG-241,FLG-248,FLG-227	flag set for usage/all_kinds_zero_default.w*.golden: one flag per kind, Go zero default, definition order
+usage/all_kinds_zero_default.w0.golden	FLG-241,FLG-248,FLG-227	FlagUsagesWrapped(0): one flag per kind, Go zero default, definition order
+usage/all_kinds_zero_default.w80.golden	FLG-241,FLG-248,FLG-227	FlagUsagesWrapped(80): one flag per kind, Go zero default, definition order
+usage/custom_bool_omits_default.input.json	FLG-163,FLG-245,FLG-248	flag set for usage/custom_bool_omits_default.w*.golden: TestPrintDefaultsCustomIsBoolFlagOmitsDefault
+usage/custom_bool_omits_default.w0.golden	FLG-163,FLG-245,FLG-248	FlagUsagesWrapped(0): TestPrintDefaultsCustomIsBoolFlagOmitsDefault
+usage/deprecated_in_docs.input.json	FLG-242	flag set for usage/deprecated_in_docs.w*.golden: TestDeprecatedFlagInDocs: deprecated flags are hidden
+usage/deprecated_in_docs.w0.golden	FLG-242	FlagUsagesWrapped(0): TestDeprecatedFlagInDocs: deprecated flags are hidden
+usage/deprecated_shorthand_in_docs.input.json	FLG-243	flag set for usage/deprecated_shorthand_in_docs.w*.golden: TestDeprecatedFlagShorthandInDocs: no -n prefix
+usage/deprecated_shorthand_in_docs.w0.golden	FLG-243	FlagUsagesWrapped(0): TestDeprecatedFlagShorthandInDocs: no -n prefix
+usage/empty_collections.input.json	FLG-213,FLG-227,FLG-248	flag set for usage/empty_collections.w*.golden: empty-default collections: which show (default [])
+usage/empty_collections.w0.golden	FLG-213,FLG-227,FLG-248	FlagUsagesWrapped(0): empty-default collections: which show (default [])
+usage/hidden_flag_in_usage.input.json	FLG-242	flag set for usage/hidden_flag_in_usage.w*.golden: TestHiddenFlagInUsage: nothing listed
+usage/hidden_flag_in_usage.w0.golden	FLG-242	FlagUsagesWrapped(0): TestHiddenFlagInUsage: nothing listed
+usage/long_prefix.input.json	FLG-250	flag set for usage/long_prefix.w*.golden: description column too narrow: fallback to indent 16 and to no wrapping
+usage/long_prefix.w0.golden	FLG-250	FlagUsagesWrapped(0): description column too narrow: fallback to indent 16 and to no wrapping
+usage/long_prefix.w40.golden	FLG-250	FlagUsagesWrapped(40): description column too narrow: fallback to indent 16 and to no wrapping
+usage/long_prefix.w50.golden	FLG-250	FlagUsagesWrapped(50): description column too narrow: fallback to indent 16 and to no wrapping
+usage/long_prefix.w60.golden	FLG-250	FlagUsagesWrapped(60): description column too narrow: fallback to indent 16 and to no wrapping
+usage/long_prefix.w64.golden	FLG-250	FlagUsagesWrapped(64): description column too narrow: fallback to indent 16 and to no wrapping
+usage/long_prefix.w70.golden	FLG-250	FlagUsagesWrapped(70): description column too narrow: fallback to indent 16 and to no wrapping
+usage/long_prefix.w80.golden	FLG-250	FlagUsagesWrapped(80): description column too narrow: fallback to indent 16 and to no wrapping
+usage/noopt_suffixes.input.json	FLG-244,FLG-245,FLG-027	flag set for usage/noopt_suffixes.w*.golden: NoOptDefVal suffix per type
+usage/noopt_suffixes.w0.golden	FLG-244,FLG-245,FLG-027	FlagUsagesWrapped(0): NoOptDefVal suffix per type
+usage/placeholders.input.json	FLG-240,FLG-241,FLG-244,FLG-254	flag set for usage/placeholders.w*.golden: backquoted placeholders and type-name fallbacks
+usage/placeholders.w0.golden	FLG-240,FLG-241,FLG-244,FLG-254	FlagUsagesWrapped(0): backquoted placeholders and type-name fallbacks
+usage/placeholders.w40.golden	FLG-240,FLG-241,FLG-244,FLG-254	FlagUsagesWrapped(40): backquoted placeholders and type-name fallbacks
+usage/print_defaults.PrintDefaults.golden	FLG-137,FLG-253	PrintDefaults() output of TestPrintDefaults
+usage/print_defaults.input.json	FLG-253,FLG-137,FLG-243,FLG-244,FLG-245,FLG-246,FLG-247,FLG-248	flag set for usage/print_defaults.w*.golden: flag_test.go TestPrintDefaults (byte exact at width 0)
+usage/print_defaults.w0.golden	FLG-253,FLG-137,FLG-243,FLG-244,FLG-245,FLG-246,FLG-247,FLG-248	FlagUsagesWrapped(0): flag_test.go TestPrintDefaults (byte exact at width 0)
+usage/print_defaults.w80.golden	FLG-253,FLG-137,FLG-243,FLG-244,FLG-245,FLG-246,FLG-247,FLG-248	FlagUsagesWrapped(80): flag_test.go TestPrintDefaults (byte exact at width 0)
+usage/print_usage.input.json	FLG-249,FLG-250,FLG-251	flag set for usage/print_usage.w*.golden: printusage_test.go TestPrintUsage set
+usage/print_usage.w0.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(0): printusage_test.go TestPrintUsage set
+usage/print_usage.w10.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(10): printusage_test.go TestPrintUsage set
+usage/print_usage.w120.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(120): printusage_test.go TestPrintUsage set
+usage/print_usage.w20.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(20): printusage_test.go TestPrintUsage set
+usage/print_usage.w30.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(30): printusage_test.go TestPrintUsage set
+usage/print_usage.w40.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(40): printusage_test.go TestPrintUsage set
+usage/print_usage.w50.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(50): printusage_test.go TestPrintUsage set
+usage/print_usage.w60.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(60): printusage_test.go TestPrintUsage set
+usage/print_usage.w80.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(80): printusage_test.go TestPrintUsage set
+usage/print_usage_2.input.json	FLG-249,FLG-250,FLG-251	flag set for usage/print_usage_2.w*.golden: printusage_test.go TestPrintUsage_2 set (width 80 is the upstream golden)
+usage/print_usage_2.w0.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(0): printusage_test.go TestPrintUsage_2 set (width 80 is the upstream golden)
+usage/print_usage_2.w10.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(10): printusage_test.go TestPrintUsage_2 set (width 80 is the upstream golden)
+usage/print_usage_2.w120.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(120): printusage_test.go TestPrintUsage_2 set (width 80 is the upstream golden)
+usage/print_usage_2.w20.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(20): printusage_test.go TestPrintUsage_2 set (width 80 is the upstream golden)
+usage/print_usage_2.w30.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(30): printusage_test.go TestPrintUsage_2 set (width 80 is the upstream golden)
+usage/print_usage_2.w40.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(40): printusage_test.go TestPrintUsage_2 set (width 80 is the upstream golden)
+usage/print_usage_2.w50.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(50): printusage_test.go TestPrintUsage_2 set (width 80 is the upstream golden)
+usage/print_usage_2.w60.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(60): printusage_test.go TestPrintUsage_2 set (width 80 is the upstream golden)
+usage/print_usage_2.w80.golden	FLG-249,FLG-250,FLG-251	FlagUsagesWrapped(80): printusage_test.go TestPrintUsage_2 set (width 80 is the upstream golden)
+usage/sorted_order.input.json	FLG-070,FLG-242	flag set for usage/sorted_order.w*.golden: sorted by byte order
+usage/sorted_order.w0.golden	FLG-070,FLG-242	FlagUsagesWrapped(0): sorted by byte order
+usage/string_default_quoting.input.json	FLG-247,FLG-146,FLG-270	flag set for usage/string_default_quoting.w*.golden: string defaults are Go %q quoted
+usage/string_default_quoting.w0.golden	FLG-247,FLG-146,FLG-270	FlagUsagesWrapped(0): string defaults are Go %q quoted
+usage/too_narrow_multiline.input.json	FLG-250	flag set for usage/too_narrow_multiline.w*.golden: TestFlagUsagesWrappedTooNarrowKeepsMultilineIndent (width 20 equals width 0)
+usage/too_narrow_multiline.w0.golden	FLG-250	FlagUsagesWrapped(0): TestFlagUsagesWrappedTooNarrowKeepsMultilineIndent (width 20 equals width 0)
+usage/too_narrow_multiline.w10.golden	FLG-250	FlagUsagesWrapped(10): TestFlagUsagesWrappedTooNarrowKeepsMultilineIndent (width 20 equals width 0)
+usage/too_narrow_multiline.w120.golden	FLG-250	FlagUsagesWrapped(120): TestFlagUsagesWrappedTooNarrowKeepsMultilineIndent (width 20 equals width 0)
+usage/too_narrow_multiline.w20.golden	FLG-250	FlagUsagesWrapped(20): TestFlagUsagesWrappedTooNarrowKeepsMultilineIndent (width 20 equals width 0)
+usage/too_narrow_multiline.w30.golden	FLG-250	FlagUsagesWrapped(30): TestFlagUsagesWrappedTooNarrowKeepsMultilineIndent (width 20 equals width 0)
+usage/too_narrow_multiline.w40.golden	FLG-250	FlagUsagesWrapped(40): TestFlagUsagesWrappedTooNarrowKeepsMultilineIndent (width 20 equals width 0)
+usage/too_narrow_multiline.w50.golden	FLG-250	FlagUsagesWrapped(50): TestFlagUsagesWrappedTooNarrowKeepsMultilineIndent (width 20 equals width 0)
+usage/too_narrow_multiline.w60.golden	FLG-250	FlagUsagesWrapped(60): TestFlagUsagesWrappedTooNarrowKeepsMultilineIndent (width 20 equals width 0)
+usage/too_narrow_multiline.w80.golden	FLG-250	FlagUsagesWrapped(80): TestFlagUsagesWrappedTooNarrowKeepsMultilineIndent (width 20 equals width 0)
+usage/unbreakable_word.input.json	FLG-251	flag set for usage/unbreakable_word.w*.golden: TestFlagUsagesWrappedContinuesAfterUnbreakableWord (width 60)
+usage/unbreakable_word.w0.golden	FLG-251	FlagUsagesWrapped(0): TestFlagUsagesWrappedContinuesAfterUnbreakableWord (width 60)
+usage/unbreakable_word.w10.golden	FLG-251	FlagUsagesWrapped(10): TestFlagUsagesWrappedContinuesAfterUnbreakableWord (width 60)
+usage/unbreakable_word.w120.golden	FLG-251	FlagUsagesWrapped(120): TestFlagUsagesWrappedContinuesAfterUnbreakableWord (width 60)
+usage/unbreakable_word.w20.golden	FLG-251	FlagUsagesWrapped(20): TestFlagUsagesWrappedContinuesAfterUnbreakableWord (width 60)
+usage/unbreakable_word.w30.golden	FLG-251	FlagUsagesWrapped(30): TestFlagUsagesWrappedContinuesAfterUnbreakableWord (width 60)
+usage/unbreakable_word.w40.golden	FLG-251	FlagUsagesWrapped(40): TestFlagUsagesWrappedContinuesAfterUnbreakableWord (width 60)
+usage/unbreakable_word.w50.golden	FLG-251	FlagUsagesWrapped(50): TestFlagUsagesWrappedContinuesAfterUnbreakableWord (width 60)
+usage/unbreakable_word.w60.golden	FLG-251	FlagUsagesWrapped(60): TestFlagUsagesWrappedContinuesAfterUnbreakableWord (width 60)
+usage/unbreakable_word.w80.golden	FLG-251	FlagUsagesWrapped(80): TestFlagUsagesWrappedContinuesAfterUnbreakableWord (width 60)
+usage/unhidden_deprecated_in_docs.input.json	FLG-242,FLG-247	flag set for usage/unhidden_deprecated_in_docs.w*.golden: TestUnHiddenDeprecatedFlagInDocs: hidden reset to false shows (DEPRECATED: ...)
+usage/unhidden_deprecated_in_docs.w0.golden	FLG-242,FLG-247	FlagUsagesWrapped(0): TestUnHiddenDeprecatedFlagInDocs: hidden reset to false shows (DEPRECATED: ...)
+usage/unsorted_order.input.json	FLG-071,FLG-242	flag set for usage/unsorted_order.w*.golden: sort_flags=false keeps definition order
+usage/unsorted_order.w0.golden	FLG-071,FLG-242	FlagUsagesWrapped(0): sort_flags=false keeps definition order
+usage/wrapping.input.json	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	flag set for usage/wrapping.w*.golden: wrapping corner cases at many widths
+usage/wrapping.w0.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(0): wrapping corner cases at many widths
+usage/wrapping.w10.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(10): wrapping corner cases at many widths
+usage/wrapping.w100.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(100): wrapping corner cases at many widths
+usage/wrapping.w120.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(120): wrapping corner cases at many widths
+usage/wrapping.w20.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(20): wrapping corner cases at many widths
+usage/wrapping.w24.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(24): wrapping corner cases at many widths
+usage/wrapping.w30.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(30): wrapping corner cases at many widths
+usage/wrapping.w35.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(35): wrapping corner cases at many widths
+usage/wrapping.w40.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(40): wrapping corner cases at many widths
+usage/wrapping.w45.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(45): wrapping corner cases at many widths
+usage/wrapping.w50.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(50): wrapping corner cases at many widths
+usage/wrapping.w60.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(60): wrapping corner cases at many widths
+usage/wrapping.w80.golden	FLG-246,FLG-249,FLG-250,FLG-251,FLG-252,FLG-254	FlagUsagesWrapped(80): wrapping corner cases at many widths
+usage/zero_value_by_type.input.json	FLG-248	flag set for usage/zero_value_by_type.w*.golden: kinds that fall to the generic zero test
+usage/zero_value_by_type.w0.golden	FLG-248	FlagUsagesWrapped(0): kinds that fall to the generic zero test
+usage/zero_value_def_text.input.json	FLG-248	flag set for usage/zero_value_def_text.w*.golden: DefValue overwritten after definition: string "0", custom "<nil>", int "00"
+usage/zero_value_def_text.w0.golden	FLG-248	FlagUsagesWrapped(0): DefValue overwritten after definition: string "0", custom "<nil>", int "00"
+values/bool.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-170	bool: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/boolSlice.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-209,FLG-161,FLG-212,FLG-231	boolSlice: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/boolfunc.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-194	boolfunc: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/bytesBase64.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-186	bytesBase64: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/bytesHex.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-185	bytesHex: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/count.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-176	count: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/duration.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-177	duration: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/durationSlice.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-208,FLG-161,FLG-212,FLG-231	durationSlice: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/float32.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-174	float32: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/float32Slice.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-207,FLG-161,FLG-212,FLG-231,FLG-232,DEVIATION	float32Slice: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/float64.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-174	float64: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/float64Slice.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-207,FLG-161,FLG-212,FLG-231,FLG-232,DEVIATION	float64Slice: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/func.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-193	func: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/int.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-171	int: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/int16.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-172	int16: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/int32.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-172	int32: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/int32Slice.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-205,FLG-161,FLG-212,FLG-231	int32Slice: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/int64.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-172	int64: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/int64Slice.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-205,FLG-161,FLG-212,FLG-231	int64Slice: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/int8.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-172	int8: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/intSlice.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-204,FLG-161,FLG-212,FLG-231	intSlice: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/ip.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-180,FLG-181	ip: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/ipMask.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-182	ipMask: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/ipNet.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-183	ipNet: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/ipNetSlice.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-211,FLG-161,FLG-212,FLG-231	ipNetSlice: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/ipSlice.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-210,FLG-161,FLG-212,FLG-231	ipSlice: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/string.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-175,FLG-146	string: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/stringArray.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-203,FLG-202,FLG-161,FLG-212,FLG-231	stringArray: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/stringSlice.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-201,FLG-202,FLG-213,FLG-161,FLG-212,FLG-231	stringSlice: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/stringToInt.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-224,FLG-225,DEVIATION	stringToInt: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/stringToInt64.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-224,FLG-225,DEVIATION	stringToInt64: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/stringToString.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-220,FLG-221,FLG-223	stringToString: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/time.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-190,FLG-191	time: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/uint.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-173	uint: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/uint16.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-173	uint16: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/uint32.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-173	uint32: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/uint64.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-173	uint64: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/uint8.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-173	uint8: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice
+values/uintSlice.json	FLG-020,FLG-160,FLG-241,FLG-247,FLG-248,FLG-206,FLG-161,FLG-212,FLG-231	uintSlice: DefValue/usage per default; Value.Set sequences (String, getter, error); slice append/replace/get_slice

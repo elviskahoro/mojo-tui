@@ -1,0 +1,23 @@
+{
+  "setup": {
+    "height": 5,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 20,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "Display(\"Hello\\nWorld\")",
+      "out": "\r\u001b[JHello\r\nWorld"
+    },
+    {
+      "op": "Display(\"Hello\\nWorlD\")",
+      "out": "\u001b[DD"
+    },
+    {
+      "op": "Display(nil) no change",
+      "out": ""
+    }
+  ]
+}

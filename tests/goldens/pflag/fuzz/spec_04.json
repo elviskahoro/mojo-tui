@@ -1,0 +1,3791 @@
+{
+  "rows": [
+    {
+      "argv": [
+        "--help",
+        "-1",
+        "--name=v",
+        "-n=",
+        "--unknown"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--name",
+        "-",
+        "-n",
+        "value"
+      ],
+      "error": "invalid argument \"value\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "-"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name="
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": ""
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "--",
+        "--help",
+        "-a",
+        "--name"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n",
+        "-n=",
+        "--name",
+        "--help"
+      ],
+      "error": "invalid argument \"-n=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "-ab",
+        "-n",
+        "",
+        "-"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u",
+        "-h",
+        "--",
+        "-n=",
+        "-h"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "",
+        "---x",
+        "-1",
+        "--",
+        "-n"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [
+        ""
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5",
+        "-1",
+        "-h",
+        "--name=",
+        "-1",
+        ""
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u",
+        "-1",
+        "--name=",
+        "-1",
+        "-n=",
+        "--name=v"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "-1"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-n",
+        "-n"
+      ],
+      "error": "invalid argument \"-n\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-n5",
+        "-1",
+        "-n",
+        "--name"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v",
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-u",
+        "value",
+        "-h"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "--name=",
+        "--",
+        "-a",
+        "-"
+      ],
+      "error": null,
+      "args": [
+        "-",
+        "-a",
+        "-"
+      ],
+      "args_len_at_dash": 1,
+      "changed": {
+        "name": ""
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "-a",
+        "--name=v",
+        "-h",
+        "-",
+        "-h"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "name": "v"
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--unknown",
+        "--name"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "--unknown"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n"
+      ],
+      "error": "flag needs an argument: 'n' in -n",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "",
+        "-n=",
+        "---x",
+        "-a",
+        "value",
+        "---x"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [
+        ""
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name"
+      ],
+      "error": "flag needs an argument: --name",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "---x",
+        "--unknown",
+        "-a",
+        "--"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name",
+        "value",
+        "-u",
+        "--name=v",
+        "-ab",
+        "-n5"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "value"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "-u",
+        "--name=v"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u",
+        "--",
+        "-",
+        "-ab"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n="
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "",
+        "-1",
+        "--name=v"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [
+        ""
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name"
+      ],
+      "error": "flag needs an argument: --name",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "--name=",
+        "-ab",
+        "-n"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "-ab",
+        "-1",
+        "-n",
+        "-n5"
+      ],
+      "error": null,
+      "args": [
+        "-ab",
+        "-1",
+        "-n",
+        "-n5"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-ab",
+        "-n"
+      ],
+      "error": "flag needs an argument: 'n' in -n",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "-h",
+        "-ab",
+        "---x",
+        "--unknown",
+        "-"
+      ],
+      "error": null,
+      "args": [
+        "-h",
+        "-ab",
+        "---x",
+        "--unknown",
+        "-"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--help",
+        "--unknown",
+        "value",
+        "-n=",
+        "--name=v",
+        "-n="
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-"
+      ],
+      "error": null,
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n",
+        "-n5",
+        "---x",
+        "--",
+        "-a",
+        "---x"
+      ],
+      "error": "invalid argument \"-n5\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "-n5",
+        "",
+        "-",
+        "--name="
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "--help"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--",
+        "-u",
+        "value",
+        "-1",
+        "-a"
+      ],
+      "error": null,
+      "args": [
+        "-u",
+        "value",
+        "-1",
+        "-a"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        ""
+      ],
+      "error": null,
+      "args": [
+        ""
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=",
+        "",
+        "-",
+        ""
+      ],
+      "error": null,
+      "args": [
+        "",
+        "-",
+        ""
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": ""
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        ""
+      ],
+      "error": null,
+      "args": [
+        ""
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "value"
+      ],
+      "error": null,
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-n=",
+        "--unknown",
+        "-u"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "---x",
+        "--unknown"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "---x",
+        "--name=v",
+        "--name="
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "-n",
+        "-",
+        "-"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "-u",
+        "--unknown",
+        ""
+      ],
+      "error": null,
+      "args": [
+        "-u",
+        "--unknown",
+        ""
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "-u",
+        "-n"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-ab",
+        "-",
+        "--name=",
+        "value",
+        "-n5"
+      ],
+      "error": null,
+      "args": [
+        "-",
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "name": "",
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "value",
+        "value",
+        "-n",
+        "--unknown"
+      ],
+      "error": null,
+      "args": [
+        "value",
+        "value",
+        "-n",
+        "--unknown"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "---x",
+        "---x",
+        "--unknown",
+        "--",
+        "--help"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n",
+        "-u",
+        "--name=v",
+        "-h",
+        "--name=",
+        "--help"
+      ],
+      "error": "invalid argument \"-u\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "--",
+        "value",
+        "",
+        "--name="
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "-n",
+        "--help",
+        "---x",
+        "-ab",
+        "---x"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-",
+        "-n="
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name",
+        "--",
+        "-u"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "--"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "--unknown",
+        "-n",
+        "--name=v",
+        "value"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--help",
+        "--",
+        "--name=v",
+        "-n5",
+        "-n"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-a",
+        "-h"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--name",
+        "-u",
+        "-a",
+        "-u"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "name": "-u"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "--help",
+        "-1",
+        "value",
+        "value"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-h",
+        "-h"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-a",
+        "--unknown",
+        "--name=",
+        "---x",
+        "--"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "value",
+        "--",
+        "--",
+        "--unknown",
+        "-ab"
+      ],
+      "error": null,
+      "args": [
+        "value",
+        "--",
+        "--unknown",
+        "-ab"
+      ],
+      "args_len_at_dash": 1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "--",
+        "---x"
+      ],
+      "error": null,
+      "args": [
+        "---x"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-n="
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "-",
+        "---x",
+        "-",
+        "-n="
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-ab",
+        "",
+        "--help",
+        "-a"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [
+        ""
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true"
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-",
+        "-",
+        "--help"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [
+        "-",
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-1",
+        "--"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=",
+        "--name=",
+        "--name=v"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-ab",
+        "--help",
+        "--unknown",
+        "-a",
+        "--help",
+        "-1"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true"
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "value",
+        "-n5",
+        "-1",
+        "--name=v",
+        "-n5"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "--name",
+        "--",
+        "-",
+        "--name="
+      ],
+      "error": null,
+      "args": [
+        "-",
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": ""
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5",
+        "---x",
+        "-1",
+        "-",
+        "",
+        "-ab"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "-u",
+        "--help"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "--name=",
+        "--",
+        "--",
+        "-u"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "-h",
+        "value",
+        "-n5",
+        "-n",
+        "-"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-u",
+        "-n=",
+        "--name",
+        "-n="
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=",
+        "--help",
+        "--name=",
+        "-n",
+        "-ab"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": ""
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-h",
+        "---x",
+        "value",
+        "-u",
+        "--name="
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "---x"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "--",
+        "--",
+        "--name=v"
+      ],
+      "error": null,
+      "args": [
+        "--",
+        "--",
+        "--name=v"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "",
+        "--name=",
+        "-n5",
+        "value",
+        "--name=",
+        "---x"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [
+        "",
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "",
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-ab",
+        "-ab",
+        "-",
+        "-a"
+      ],
+      "error": null,
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-ab",
+        "-n=",
+        "-a",
+        "--unknown",
+        "--"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "--help",
+        "-a"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "-h",
+        "-a"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--name=v",
+        "--",
+        "--help",
+        "-u"
+      ],
+      "error": null,
+      "args": [
+        "--help",
+        "-u"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "-u",
+        "--name"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "value",
+        "-h"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-",
+        "-",
+        "--unknown",
+        "-n=",
+        "--",
+        "--help"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [
+        "-",
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5",
+        "--",
+        "--"
+      ],
+      "error": null,
+      "args": [
+        "--"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n",
+        "--help",
+        "-n5"
+      ],
+      "error": "invalid argument \"--help\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-ab",
+        "value",
+        "--name=",
+        "-h",
+        "--name=v"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "name": ""
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--unknown",
+        "-",
+        "-n=",
+        "",
+        "-1"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--help",
+        "value",
+        "-n=",
+        "-1"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-1",
+        "value"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "-h",
+        "--unknown",
+        "-n5",
+        "-"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "--unknown",
+        "",
+        "--name="
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "--name",
+        "--name="
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "name": "--name="
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "-ab",
+        "-u",
+        "---x"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "-a"
+      ],
+      "error": null,
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "--name",
+        "--help",
+        "--unknown",
+        "-ab"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "--help"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=",
+        "--name=v",
+        "-n",
+        "--name="
+      ],
+      "error": "invalid argument \"--name=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--help",
+        "-",
+        "-n=",
+        "--name=v",
+        "--name",
+        "--"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-a",
+        "--",
+        "--name",
+        "value"
+      ],
+      "error": null,
+      "args": [
+        "--name",
+        "value"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {
+        "alpha": "true",
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name",
+        "-h"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "-h"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-h",
+        "--name=v",
+        "--name=",
+        "-h"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-h",
+        "--",
+        "",
+        "-n",
+        "-"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--name",
+        "-a"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "-a"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name"
+      ],
+      "error": "flag needs an argument: --name",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "--",
+        "--help",
+        "--"
+      ],
+      "error": null,
+      "args": [
+        "--",
+        "--help",
+        "--"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "--help",
+        "-h",
+        "-",
+        "-a",
+        "--"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u",
+        "--name=v",
+        "",
+        "-n=",
+        "-",
+        "--name="
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "value"
+      ],
+      "error": null,
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "-n",
+        "-h",
+        "--"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name="
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": ""
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-u",
+        "--name"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "---x",
+        "-h",
+        "-n=",
+        "-a",
+        "value"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "-u",
+        "-u",
+        "--unknown",
+        "-"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n"
+      ],
+      "error": "flag needs an argument: 'n' in -n",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "--name=v"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-ab"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-ab",
+        "---x"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "value",
+        "--unknown"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n",
+        "-a",
+        "value"
+      ],
+      "error": "invalid argument \"-a\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "-n=",
+        "-1",
+        "-u",
+        "---x"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "value",
+        "--name"
+      ],
+      "error": "flag needs an argument: --name",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "--",
+        "-h",
+        "-",
+        "--help",
+        "--name=v"
+      ],
+      "error": null,
+      "args": [
+        "-h",
+        "-",
+        "--help",
+        "--name=v"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "---x",
+        "--help",
+        "-1"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "--help"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name",
+        "--name=v",
+        "--help",
+        "-n",
+        "-u"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "--name=v"
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-u",
+        "--unknown",
+        "--name=",
+        "--",
+        "--help"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "-n",
+        "-n=",
+        ""
+      ],
+      "error": "invalid argument \"-n=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-h",
+        "-u",
+        "-a"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--unknown",
+        "-",
+        "-h",
+        "-n",
+        "value",
+        "-ab"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--help"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--name",
+        "--name=",
+        "value",
+        "--help"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "--name="
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--name",
+        "--name=v",
+        "-",
+        "--",
+        "--"
+      ],
+      "error": null,
+      "args": [
+        "-",
+        "--"
+      ],
+      "args_len_at_dash": 1,
+      "changed": {
+        "name": "--name=v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "-a"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-h",
+        "-n5",
+        "---x",
+        "-n",
+        "--unknown"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-u",
+        "-a",
+        "--name=v"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "--unknown"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=",
+        "-1",
+        "--name",
+        "-u"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": ""
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name",
+        "-h",
+        "value"
+      ],
+      "error": null,
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "-h"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "--name=v",
+        "-u",
+        "-n5",
+        ""
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "---x",
+        "--",
+        "-n",
+        "-ab",
+        "-h"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "-n=",
+        "-ab",
+        "---x",
+        "",
+        "-"
+      ],
+      "error": null,
+      "args": [
+        "-n=",
+        "-ab",
+        "---x",
+        "",
+        "-"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-h",
+        "--name",
+        "-n5",
+        "-a"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--name",
+        "-u",
+        "-n5",
+        "-ab"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "name": "-u",
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "value",
+        "-n=",
+        "--name=v",
+        "-n=",
+        "--name"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name="
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": ""
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--help",
+        "-n=",
+        "-u",
+        "--name=",
+        "-a"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-n=",
+        ""
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name",
+        "--name=",
+        "-n=",
+        "-u",
+        "--name=",
+        "---x"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "--name="
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-"
+      ],
+      "error": null,
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "value",
+        "-ab",
+        "--unknown",
+        "-ab",
+        "-u"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u",
+        "---x",
+        "-n",
+        "-h",
+        "--name=",
+        "--name=v"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5",
+        "--unknown",
+        "--help",
+        "--",
+        "--name=",
+        "--help"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "--name",
+        "-n=",
+        "-n5"
+      ],
+      "error": null,
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "-n=",
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "-n=",
+        "---x",
+        "-",
+        "--unknown"
+      ],
+      "error": null,
+      "args": [
+        "-n=",
+        "---x",
+        "-",
+        "--unknown"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=",
+        "-u",
+        "-u",
+        "-a",
+        "-n=",
+        "-n"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": ""
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name"
+      ],
+      "error": "flag needs an argument: --name",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "value",
+        "-",
+        "-n"
+      ],
+      "error": "flag needs an argument: 'n' in -n",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [
+        "value",
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        ""
+      ],
+      "error": null,
+      "args": [
+        ""
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u",
+        "--unknown",
+        "-ab",
+        "-n"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "-n5",
+        "value",
+        "--name",
+        "",
+        "-1"
+      ],
+      "error": null,
+      "args": [
+        "-n5",
+        "value",
+        "--name",
+        "",
+        "-1"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "-n5",
+        "-ab",
+        "-1",
+        "value",
+        "--name"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "-ab",
+        "value",
+        "--name"
+      ],
+      "error": "flag needs an argument: --name",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [
+        "-",
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "--name",
+        "-u",
+        "-n=",
+        "--unknown"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "-n"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--help",
+        "-n5",
+        "-u",
+        "--name"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-n5",
+        "-",
+        "value",
+        "--name=",
+        "-",
+        "-n"
+      ],
+      "error": "flag needs an argument: 'n' in -n",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [
+        "-",
+        "value",
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "",
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "---x",
+        "-ab",
+        "-u"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "-1"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "value",
+        "-n5",
+        "--unknown",
+        "--name=",
+        "--"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5",
+        "--name",
+        "---x",
+        "-",
+        "-u"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "---x",
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "-n5"
+      ],
+      "error": null,
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--help",
+        "-n",
+        "--help"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--name",
+        "--help",
+        "-n=",
+        "-n=",
+        "-n",
+        "--name"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "--help"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "---x"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n="
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u",
+        "-u",
+        "-ab",
+        "--"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "--name=",
+        "-h",
+        "-n=",
+        "-u",
+        ""
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": ""
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-h",
+        "-1",
+        "-n"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--help",
+        "--name"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-u",
+        "-1"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-h",
+        "--help",
+        ""
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--name=v",
+        "---x",
+        ""
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "value",
+        "-n5"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "value"
+      ],
+      "error": null,
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n="
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u",
+        ""
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "--help"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-h",
+        "-n5"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "---x",
+        "-n=",
+        "",
+        "-n"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "-n5",
+        "--help"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "num": "5"
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-ab",
+        "-n=",
+        "--name=",
+        "-a",
+        "-ab",
+        "--name"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n",
+        "---x",
+        "-n",
+        "--help"
+      ],
+      "error": "invalid argument \"---x\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name",
+        "---x"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "---x"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name",
+        "-a",
+        "--name=v"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "---x",
+        ""
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "-n5",
+        "-n=",
+        ""
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-ab",
+        "-n5",
+        "-n",
+        "value",
+        "--name=v"
+      ],
+      "error": "invalid argument \"value\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "-1",
+        "--name=v",
+        "--unknown"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=",
+        "--",
+        "--name=v",
+        "--name=",
+        "--name=v",
+        "-ab"
+      ],
+      "error": null,
+      "args": [
+        "--name=v",
+        "--name=",
+        "--name=v",
+        "-ab"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {
+        "name": ""
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "---x",
+        "-",
+        "-u",
+        "--name"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "-",
+        "-",
+        "-n",
+        "-n=",
+        "---x"
+      ],
+      "error": "invalid argument \"-n=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [
+        "-",
+        "-"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5",
+        "-a",
+        "---x"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "value",
+        "-ab"
+      ],
+      "error": null,
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u",
+        "---x",
+        "--name",
+        "--unknown",
+        "value"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n"
+      ],
+      "error": "flag needs an argument: 'n' in -n",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "--name="
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-h",
+        "-",
+        "--help",
+        ""
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-u",
+        "value",
+        "value",
+        "-n="
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name"
+      ],
+      "error": "flag needs an argument: --name",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n="
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "value"
+      ],
+      "error": null,
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "-n5",
+        "-a",
+        "--unknown",
+        "---x"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "value"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "--name=",
+        "-1",
+        "-n5",
+        "-1",
+        "-a"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": ""
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5",
+        "--name=",
+        "-n"
+      ],
+      "error": "flag needs an argument: 'n' in -n",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "",
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "---x",
+        "-n",
+        "-n=",
+        "--name=v",
+        "--name"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "---x"
+      ],
+      "error": null,
+      "args": [
+        "---x"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name",
+        "--help",
+        "-n5",
+        "--help",
+        "--name"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "--help",
+        "num": "5"
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--",
+        "--unknown",
+        "--help"
+      ],
+      "error": null,
+      "args": [
+        "--unknown",
+        "--help"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "",
+        "-h",
+        "--name"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [
+        ""
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "---x",
+        "-",
+        "",
+        "--name=v",
+        "--"
+      ],
+      "error": "bad flag syntax: ---x",
+      "error_kind": "INVALID_SYNTAX",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "",
+        "--name",
+        "---x",
+        "-1",
+        "value"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [
+        ""
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "---x"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "--name",
+        "--help",
+        "-"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5",
+        "-u",
+        "--name=v"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n",
+        "-h",
+        "-n=",
+        "---x",
+        "-u"
+      ],
+      "error": "invalid argument \"-h\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "",
+        "-n5",
+        "--name=v"
+      ],
+      "error": null,
+      "args": [
+        "",
+        "-n5",
+        "--name=v"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n=",
+        "",
+        "-n",
+        "-h",
+        "--help",
+        "--help"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=",
+        "-n5"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "",
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "value",
+        "value",
+        "value"
+      ],
+      "error": null,
+      "args": [
+        "value",
+        "value",
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n"
+      ],
+      "error": "flag needs an argument: 'n' in -n",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    }
+  ],
+  "seed": 1,
+  "set": {
+    "name": "test",
+    "sort_flags": true,
+    "interspersed": true,
+    "unknown_flags": "error",
+    "normalizer": "identity"
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "ipMask",
+      "def_value": "<nil>",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag ipMask   usage text\n",
+      "getter": {
+        "error": "unable to parse <nil> as net.IPMask"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "255.255.255.0",
+      "type": "ipMask",
+      "def_value": "ffffff00",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag ipMask   usage text (default ffffff00)\n",
+      "getter": {
+        "value": "ffffff00"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "0.0.0.0",
+      "type": "ipMask",
+      "def_value": "00000000",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag ipMask   usage text (default 00000000)\n",
+      "getter": {
+        "value": "00000000"
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "255.255.255.0",
+      "error": null,
+      "value": "ffffff00",
+      "getter": {
+        "value": "ffffff00"
+      }
+    },
+    {
+      "input": "ffffff00",
+      "error": null,
+      "value": "ffffff00",
+      "getter": {
+        "value": "ffffff00"
+      }
+    },
+    {
+      "input": "FFFF0000",
+      "error": null,
+      "value": "ffff0000",
+      "getter": {
+        "value": "ffff0000"
+      }
+    },
+    {
+      "input": "::ffff:255.255.0.0",
+      "error": null,
+      "value": "ffff0000",
+      "getter": {
+        "value": "ffff0000"
+      }
+    },
+    {
+      "input": "255.0.255.0",
+      "error": null,
+      "value": "ff00ff00",
+      "getter": {
+        "value": "ff00ff00"
+      }
+    },
+    {
+      "input": "0.0.0.0",
+      "error": null,
+      "value": "00000000",
+      "getter": {
+        "value": "00000000"
+      }
+    },
+    {
+      "input": "::",
+      "error": "failed to parse IP mask: \"::\"",
+      "value": "<nil>",
+      "getter": {
+        "error": "unable to parse <nil> as net.IPMask"
+      }
+    },
+    {
+      "input": "2001:db8::1",
+      "error": "failed to parse IP mask: \"2001:db8::1\"",
+      "value": "<nil>",
+      "getter": {
+        "error": "unable to parse <nil> as net.IPMask"
+      }
+    },
+    {
+      "input": "ffffff",
+      "error": "failed to parse IP mask: \"ffffff\"",
+      "value": "<nil>",
+      "getter": {
+        "error": "unable to parse <nil> as net.IPMask"
+      }
+    },
+    {
+      "input": "fffffg00",
+      "error": "failed to parse IP mask: \"fffffg00\"",
+      "value": "<nil>",
+      "getter": {
+        "error": "unable to parse <nil> as net.IPMask"
+      }
+    },
+    {
+      "input": "256.0.0.0",
+      "error": "failed to parse IP mask: \"256.0.0.0\"",
+      "value": "<nil>",
+      "getter": {
+        "error": "unable to parse <nil> as net.IPMask"
+      }
+    },
+    {
+      "input": "ffffff000",
+      "error": "failed to parse IP mask: \"ffffff000\"",
+      "value": "<nil>",
+      "getter": {
+        "error": "unable to parse <nil> as net.IPMask"
+      }
+    },
+    {
+      "input": " 255.255.255.0",
+      "error": "failed to parse IP mask: \" 255.255.255.0\"",
+      "value": "<nil>",
+      "getter": {
+        "error": "unable to parse <nil> as net.IPMask"
+      }
+    },
+    {
+      "input": "",
+      "error": "failed to parse IP mask: \"\"",
+      "value": "<nil>",
+      "getter": {
+        "error": "unable to parse <nil> as net.IPMask"
+      }
+    }
+  ],
+  "kind": "ipMask",
+  "sequential_value_set": [
+    {
+      "input": "255.255.255.0",
+      "error": null,
+      "value": "ffffff00",
+      "getter": {
+        "value": "ffffff00"
+      }
+    },
+    {
+      "input": "ffffff00",
+      "error": null,
+      "value": "ffffff00",
+      "getter": {
+        "value": "ffffff00"
+      }
+    },
+    {
+      "input": "FFFF0000",
+      "error": null,
+      "value": "ffff0000",
+      "getter": {
+        "value": "ffff0000"
+      }
+    },
+    {
+      "input": "::ffff:255.255.0.0",
+      "error": null,
+      "value": "ffff0000",
+      "getter": {
+        "value": "ffff0000"
+      }
+    },
+    {
+      "input": "255.0.255.0",
+      "error": null,
+      "value": "ff00ff00",
+      "getter": {
+        "value": "ff00ff00"
+      }
+    },
+    {
+      "input": "0.0.0.0",
+      "error": null,
+      "value": "00000000",
+      "getter": {
+        "value": "00000000"
+      }
+    },
+    {
+      "input": "::",
+      "error": "failed to parse IP mask: \"::\"",
+      "value": "00000000",
+      "getter": {
+        "value": "00000000"
+      }
+    },
+    {
+      "input": "2001:db8::1",
+      "error": "failed to parse IP mask: \"2001:db8::1\"",
+      "value": "00000000",
+      "getter": {
+        "value": "00000000"
+      }
+    },
+    {
+      "input": "ffffff",
+      "error": "failed to parse IP mask: \"ffffff\"",
+      "value": "00000000",
+      "getter": {
+        "value": "00000000"
+      }
+    },
+    {
+      "input": "fffffg00",
+      "error": "failed to parse IP mask: \"fffffg00\"",
+      "value": "00000000",
+      "getter": {
+        "value": "00000000"
+      }
+    },
+    {
+      "input": "256.0.0.0",
+      "error": "failed to parse IP mask: \"256.0.0.0\"",
+      "value": "00000000",
+      "getter": {
+        "value": "00000000"
+      }
+    },
+    {
+      "input": "ffffff000",
+      "error": "failed to parse IP mask: \"ffffff000\"",
+      "value": "00000000",
+      "getter": {
+        "value": "00000000"
+      }
+    },
+    {
+      "input": " 255.255.255.0",
+      "error": "failed to parse IP mask: \" 255.255.255.0\"",
+      "value": "00000000",
+      "getter": {
+        "value": "00000000"
+      }
+    },
+    {
+      "input": "",
+      "error": "failed to parse IP mask: \"\"",
+      "value": "00000000",
+      "getter": {
+        "value": "00000000"
+      }
+    }
+  ]
+}

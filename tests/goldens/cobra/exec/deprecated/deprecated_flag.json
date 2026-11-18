@@ -1,0 +1,21 @@
+{
+  "fixture": "deprecated",
+  "argv": [
+    "--old",
+    "x"
+  ],
+  "writers": "set",
+  "out": "Flag --old has been deprecated, use --new\nrun: root args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root",
+  "changed_flags": [
+    {
+      "name": "old",
+      "type": "string",
+      "value": "x"
+    }
+  ]
+}

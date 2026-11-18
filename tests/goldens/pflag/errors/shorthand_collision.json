@@ -1,0 +1,56 @@
+{
+  "final_flags": [
+    {
+      "name": "first",
+      "shorthand": "x",
+      "type": "bool",
+      "value": "false",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "name": "second",
+      "shorthand": "x",
+      "type": "int",
+      "value": "0",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": "0"
+      }
+    }
+  ],
+  "ops": [
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "first",
+        "x"
+      ],
+      "output": ""
+    },
+    {
+      "op": "define",
+      "args": [
+        "int",
+        "second",
+        "x"
+      ],
+      "panic": "unable to redefine 'x' shorthand in \"my set\" flagset: it's already used for \"first\" flag",
+      "output": "unable to redefine 'x' shorthand in \"my set\" flagset: it's already used for \"first\" flag"
+    }
+  ],
+  "set_name": "my set"
+}

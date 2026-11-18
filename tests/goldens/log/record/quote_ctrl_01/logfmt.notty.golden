@@ -1,0 +1,1 @@
+level=info msg=msg key="a\u0001b"

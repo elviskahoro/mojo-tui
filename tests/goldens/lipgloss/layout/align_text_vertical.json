@@ -1,0 +1,1472 @@
+[
+  {
+    "input": "Foo",
+    "pos": 0,
+    "size": 0,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0,
+    "size": 1,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0,
+    "size": 2,
+    "output": "Foo\n"
+  },
+  {
+    "input": "Foo",
+    "pos": 0,
+    "size": 3,
+    "output": "Foo\n\n"
+  },
+  {
+    "input": "Foo",
+    "pos": 0,
+    "size": 5,
+    "output": "Foo\n\n\n\n"
+  },
+  {
+    "input": "Foo",
+    "pos": 0,
+    "size": 9,
+    "output": "Foo\n\n\n\n\n\n\n\n"
+  },
+  {
+    "input": "Foo",
+    "pos": 0,
+    "size": 10,
+    "output": "Foo\n\n\n\n\n\n\n\n\n"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.5,
+    "size": 0,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.5,
+    "size": 1,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.5,
+    "size": 2,
+    "output": "Foo\n"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.5,
+    "size": 3,
+    "output": "\nFoo\n"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.5,
+    "size": 5,
+    "output": "\n\nFoo\n\n"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.5,
+    "size": 9,
+    "output": "\n\n\n\nFoo\n\n\n\n"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.5,
+    "size": 10,
+    "output": "\n\n\n\nFoo\n\n\n\n\n"
+  },
+  {
+    "input": "Foo",
+    "pos": 1,
+    "size": 0,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 1,
+    "size": 1,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 1,
+    "size": 2,
+    "output": "\nFoo"
+  },
+  {
+    "input": "Foo",
+    "pos": 1,
+    "size": 3,
+    "output": "\n\nFoo"
+  },
+  {
+    "input": "Foo",
+    "pos": 1,
+    "size": 5,
+    "output": "\n\n\n\nFoo"
+  },
+  {
+    "input": "Foo",
+    "pos": 1,
+    "size": 9,
+    "output": "\n\n\n\n\n\n\n\nFoo"
+  },
+  {
+    "input": "Foo",
+    "pos": 1,
+    "size": 10,
+    "output": "\n\n\n\n\n\n\n\n\nFoo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.25,
+    "size": 0,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.25,
+    "size": 1,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.25,
+    "size": 2,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.25,
+    "size": 3,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.25,
+    "size": 5,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.25,
+    "size": 9,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.25,
+    "size": 10,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.75,
+    "size": 0,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.75,
+    "size": 1,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.75,
+    "size": 2,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.75,
+    "size": 3,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.75,
+    "size": 5,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.75,
+    "size": 9,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 0.75,
+    "size": 10,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": -1,
+    "size": 0,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": -1,
+    "size": 1,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": -1,
+    "size": 2,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": -1,
+    "size": 3,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": -1,
+    "size": 5,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": -1,
+    "size": 9,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": -1,
+    "size": 10,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 2,
+    "size": 0,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 2,
+    "size": 1,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 2,
+    "size": 2,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 2,
+    "size": 3,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 2,
+    "size": 5,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 2,
+    "size": 9,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo",
+    "pos": 2,
+    "size": 10,
+    "output": "Foo"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0,
+    "size": 0,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0,
+    "size": 1,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0,
+    "size": 2,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0,
+    "size": 3,
+    "output": "Foo\nBar\n"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0,
+    "size": 5,
+    "output": "Foo\nBar\n\n\n"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0,
+    "size": 9,
+    "output": "Foo\nBar\n\n\n\n\n\n\n"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0,
+    "size": 10,
+    "output": "Foo\nBar\n\n\n\n\n\n\n\n"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.5,
+    "size": 0,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.5,
+    "size": 1,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.5,
+    "size": 2,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.5,
+    "size": 3,
+    "output": "Foo\nBar\n"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.5,
+    "size": 5,
+    "output": "\nFoo\nBar\n\n"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.5,
+    "size": 9,
+    "output": "\n\n\nFoo\nBar\n\n\n\n"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.5,
+    "size": 10,
+    "output": "\n\n\n\nFoo\nBar\n\n\n\n"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 1,
+    "size": 0,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 1,
+    "size": 1,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 1,
+    "size": 2,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 1,
+    "size": 3,
+    "output": "\nFoo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 1,
+    "size": 5,
+    "output": "\n\n\nFoo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 1,
+    "size": 9,
+    "output": "\n\n\n\n\n\n\nFoo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 1,
+    "size": 10,
+    "output": "\n\n\n\n\n\n\n\nFoo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.25,
+    "size": 0,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.25,
+    "size": 1,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.25,
+    "size": 2,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.25,
+    "size": 3,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.25,
+    "size": 5,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.25,
+    "size": 9,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.25,
+    "size": 10,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.75,
+    "size": 0,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.75,
+    "size": 1,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.75,
+    "size": 2,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.75,
+    "size": 3,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.75,
+    "size": 5,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.75,
+    "size": 9,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 0.75,
+    "size": 10,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": -1,
+    "size": 0,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": -1,
+    "size": 1,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": -1,
+    "size": 2,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": -1,
+    "size": 3,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": -1,
+    "size": 5,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": -1,
+    "size": 9,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": -1,
+    "size": 10,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 2,
+    "size": 0,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 2,
+    "size": 1,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 2,
+    "size": 2,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 2,
+    "size": 3,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 2,
+    "size": 5,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 2,
+    "size": 9,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar",
+    "pos": 2,
+    "size": 10,
+    "output": "Foo\nBar"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0,
+    "size": 0,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0,
+    "size": 1,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0,
+    "size": 2,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0,
+    "size": 3,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0,
+    "size": 5,
+    "output": "Foo\nBar\nBaz\n\n"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0,
+    "size": 9,
+    "output": "Foo\nBar\nBaz\n\n\n\n\n\n"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0,
+    "size": 10,
+    "output": "Foo\nBar\nBaz\n\n\n\n\n\n\n"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.5,
+    "size": 0,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.5,
+    "size": 1,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.5,
+    "size": 2,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.5,
+    "size": 3,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.5,
+    "size": 5,
+    "output": "\nFoo\nBar\nBaz\n"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.5,
+    "size": 9,
+    "output": "\n\n\nFoo\nBar\nBaz\n\n\n"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.5,
+    "size": 10,
+    "output": "\n\n\nFoo\nBar\nBaz\n\n\n\n"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 1,
+    "size": 0,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 1,
+    "size": 1,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 1,
+    "size": 2,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 1,
+    "size": 3,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 1,
+    "size": 5,
+    "output": "\n\nFoo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 1,
+    "size": 9,
+    "output": "\n\n\n\n\n\nFoo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 1,
+    "size": 10,
+    "output": "\n\n\n\n\n\n\nFoo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.25,
+    "size": 0,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.25,
+    "size": 1,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.25,
+    "size": 2,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.25,
+    "size": 3,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.25,
+    "size": 5,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.25,
+    "size": 9,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.25,
+    "size": 10,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.75,
+    "size": 0,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.75,
+    "size": 1,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.75,
+    "size": 2,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.75,
+    "size": 3,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.75,
+    "size": 5,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.75,
+    "size": 9,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 0.75,
+    "size": 10,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": -1,
+    "size": 0,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": -1,
+    "size": 1,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": -1,
+    "size": 2,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": -1,
+    "size": 3,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": -1,
+    "size": 5,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": -1,
+    "size": 9,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": -1,
+    "size": 10,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 2,
+    "size": 0,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 2,
+    "size": 1,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 2,
+    "size": 2,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 2,
+    "size": 3,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 2,
+    "size": 5,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 2,
+    "size": 9,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\nBar\nBaz",
+    "pos": 2,
+    "size": 10,
+    "output": "Foo\nBar\nBaz"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0,
+    "size": 0,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0,
+    "size": 1,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0,
+    "size": 2,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0,
+    "size": 3,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0,
+    "size": 5,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0,
+    "size": 9,
+    "output": "Foo\n\n\n\nBar\n\n\n\n"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0,
+    "size": 10,
+    "output": "Foo\n\n\n\nBar\n\n\n\n\n"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.5,
+    "size": 0,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.5,
+    "size": 1,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.5,
+    "size": 2,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.5,
+    "size": 3,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.5,
+    "size": 5,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.5,
+    "size": 9,
+    "output": "\n\nFoo\n\n\n\nBar\n\n"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.5,
+    "size": 10,
+    "output": "\n\nFoo\n\n\n\nBar\n\n\n"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 1,
+    "size": 0,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 1,
+    "size": 1,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 1,
+    "size": 2,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 1,
+    "size": 3,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 1,
+    "size": 5,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 1,
+    "size": 9,
+    "output": "\n\n\n\nFoo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 1,
+    "size": 10,
+    "output": "\n\n\n\n\nFoo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.25,
+    "size": 0,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.25,
+    "size": 1,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.25,
+    "size": 2,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.25,
+    "size": 3,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.25,
+    "size": 5,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.25,
+    "size": 9,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.25,
+    "size": 10,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.75,
+    "size": 0,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.75,
+    "size": 1,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.75,
+    "size": 2,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.75,
+    "size": 3,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.75,
+    "size": 5,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.75,
+    "size": 9,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 0.75,
+    "size": 10,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": -1,
+    "size": 0,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": -1,
+    "size": 1,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": -1,
+    "size": 2,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": -1,
+    "size": 3,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": -1,
+    "size": 5,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": -1,
+    "size": 9,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": -1,
+    "size": 10,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 2,
+    "size": 0,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 2,
+    "size": 1,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 2,
+    "size": 2,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 2,
+    "size": 3,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 2,
+    "size": 5,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 2,
+    "size": 9,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "Foo\n\n\n\nBar",
+    "pos": 2,
+    "size": 10,
+    "output": "Foo\n\n\n\nBar"
+  },
+  {
+    "input": "",
+    "pos": 0,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0,
+    "size": 1,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0,
+    "size": 2,
+    "output": "\n"
+  },
+  {
+    "input": "",
+    "pos": 0,
+    "size": 3,
+    "output": "\n\n"
+  },
+  {
+    "input": "",
+    "pos": 0,
+    "size": 5,
+    "output": "\n\n\n\n"
+  },
+  {
+    "input": "",
+    "pos": 0,
+    "size": 9,
+    "output": "\n\n\n\n\n\n\n\n"
+  },
+  {
+    "input": "",
+    "pos": 0,
+    "size": 10,
+    "output": "\n\n\n\n\n\n\n\n\n"
+  },
+  {
+    "input": "",
+    "pos": 0.5,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.5,
+    "size": 1,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.5,
+    "size": 2,
+    "output": "\n"
+  },
+  {
+    "input": "",
+    "pos": 0.5,
+    "size": 3,
+    "output": "\n\n"
+  },
+  {
+    "input": "",
+    "pos": 0.5,
+    "size": 5,
+    "output": "\n\n\n\n"
+  },
+  {
+    "input": "",
+    "pos": 0.5,
+    "size": 9,
+    "output": "\n\n\n\n\n\n\n\n"
+  },
+  {
+    "input": "",
+    "pos": 0.5,
+    "size": 10,
+    "output": "\n\n\n\n\n\n\n\n\n"
+  },
+  {
+    "input": "",
+    "pos": 1,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 1,
+    "size": 1,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 1,
+    "size": 2,
+    "output": "\n"
+  },
+  {
+    "input": "",
+    "pos": 1,
+    "size": 3,
+    "output": "\n\n"
+  },
+  {
+    "input": "",
+    "pos": 1,
+    "size": 5,
+    "output": "\n\n\n\n"
+  },
+  {
+    "input": "",
+    "pos": 1,
+    "size": 9,
+    "output": "\n\n\n\n\n\n\n\n"
+  },
+  {
+    "input": "",
+    "pos": 1,
+    "size": 10,
+    "output": "\n\n\n\n\n\n\n\n\n"
+  },
+  {
+    "input": "",
+    "pos": 0.25,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.25,
+    "size": 1,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.25,
+    "size": 2,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.25,
+    "size": 3,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.25,
+    "size": 5,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.25,
+    "size": 9,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.25,
+    "size": 10,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.75,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.75,
+    "size": 1,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.75,
+    "size": 2,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.75,
+    "size": 3,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.75,
+    "size": 5,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.75,
+    "size": 9,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.75,
+    "size": 10,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": -1,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": -1,
+    "size": 1,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": -1,
+    "size": 2,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": -1,
+    "size": 3,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": -1,
+    "size": 5,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": -1,
+    "size": 9,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": -1,
+    "size": 10,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 2,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 2,
+    "size": 1,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 2,
+    "size": 2,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 2,
+    "size": 3,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 2,
+    "size": 5,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 2,
+    "size": 9,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 2,
+    "size": 10,
+    "output": ""
+  }
+]

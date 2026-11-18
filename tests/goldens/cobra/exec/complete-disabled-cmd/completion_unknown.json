@@ -1,0 +1,14 @@
+{
+  "fixture": "complete-disabled-cmd",
+  "argv": [
+    "completion"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "Error: unknown command \"completion\" for \"prog\"\nRun 'prog --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"completion\" for \"prog\"",
+  "command_path": "prog",
+  "changed_flags": []
+}

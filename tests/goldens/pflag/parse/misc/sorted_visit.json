@@ -1,0 +1,123 @@
+{
+  "input": {
+    "name": "sorted_visit",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "b",
+        "usage": "b usage"
+      },
+      {
+        "kind": "bool",
+        "name": "B",
+        "usage": "B usage"
+      },
+      {
+        "kind": "bool",
+        "name": "a",
+        "usage": "a usage"
+      },
+      {
+        "kind": "bool",
+        "name": "A",
+        "usage": "A usage"
+      }
+    ],
+    "args": [
+      "--b",
+      "--A",
+      "--a"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 3,
+    "visit_all_order": [
+      "A",
+      "B",
+      "a",
+      "b"
+    ],
+    "visit_order": [
+      "A",
+      "a",
+      "b"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "A",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "B",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "a",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "b",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      }
+    ],
+    "flag_usages": "      --A[=true|false]   A usage\n      --B[=true|false]   B usage\n      --a[=true|false]   a usage\n      --b[=true|false]   b usage\n"
+  }
+}

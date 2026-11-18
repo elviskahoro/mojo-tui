@@ -1,0 +1,12 @@
+{
+  "blink": true,
+  "color_is_nil": true,
+  "shape": 0,
+  "shapes": {
+    "CursorBar": 2,
+    "CursorBlock": 0,
+    "CursorUnderline": 1
+  },
+  "x": 3,
+  "y": 4
+}

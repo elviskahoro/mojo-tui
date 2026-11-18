@@ -1,0 +1,14 @@
+{
+  "fixture": "version",
+  "argv": [
+    "help"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sub         \n  vsub        \n\nFlags:\n  -h, --help[=true|false]      help for root\n  -v, --version[=true|false]   version for root\n\nUse \"root [command] --help\" for more information about a command.\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root help",
+  "changed_flags": []
+}

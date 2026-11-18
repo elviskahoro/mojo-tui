@@ -1,0 +1,63 @@
+
+  [37mShort help[m                                                                    
+         
+  [1;34mUSAGE[m  
+         
+    [37mexample [command] [--flags][m                                               
+            
+  [1;34mEXAMPLES[m  
+            
+    [37m[90m# Run it:[m[m                                                                 
+    [37mexample[m                                                                   
+    [37m[m                                                                          
+    [37m[90m# Run it with some arguments:[m[m                                             
+    [37m[35mFOO=[m[37mbar[m [35mZAZ=[m[32m"quoted[m [32mvalue"[m example [35m--name=[m[37mCarlos[m [35m-a[m [35m-s[m [37mBecker[m [35m-a[m[m          
+    [37m[m                                                                          
+    [37m[90m# Run a subcommand with an argument:[m[m                                      
+    [37mexample [36msub[m [35m--async[m [35m--name=[m[37mxyz[m [35m--async[m [37marguments[m[m                          
+    [37m[m                                                                          
+    [37m[90m# Run with a quoted string:[m[m                                               
+    [37mexample [36msub[m [32m"quoted[m [32mstring"[m[m                                               
+    [37m[m                                                                          
+    [37m[90m# Mix and match:[m[m                                                          
+    [37mexample [36msub[m [32m"multi-word[m [32mquoted[m [32mstring"[m [35m--name[m [32m"another[m [32mquoted[m [32mstring"[m [35m-a[m[m  
+    [37m[m                                                                          
+    [37m[90m# Multi-line:[m[m                                                             
+    [37m[35mENV_A=[m[37m0[m [35mENV_B=[m[37m0[m [35mENV_C=[m[37m0[m \[m                                                 
+    [37m  [35mCERT_FILE=[m[37m/path/to/chain.pem[m [35mKEY_FILE=[m[37m/path/to/key.pem[m \[m                
+    [37m  example [36msub[m [32m"quoted[m [32margument"[m[m                                           
+    [37m[m                                                                          
+    [37m[90m# Run a subcommand's subcommand with an argument:[m[m                         
+    [37mexample [36msub[m [36manother[m [37margs[m [35m--async[m[m                                          
+    [37m[m                                                                          
+    [37m[90m# Pipe example:[m[m                                                           
+    [37m[37mecho[m [32m"foo"[m | example > bar.txt[m                                            
+    [37m[m                                                                          
+    [37m[90m# Redirects:[m[m                                                              
+    [37mexample < in.txt > out.txt[m                                                
+    [37mexample 2>&1 1>/dev/null[m                                                  
+    [37mexample 1>&2 2>/dev/null[m                                                  
+    [37m[m                                                                          
+    [37m[90m# And / Or:[m[m                                                               
+    [37m[37mfoo[m || example[m                                                            
+    [37mexample && [37mfoo[m[m                                                            
+    [37m[m                                                                          
+    [37m[90m# Another pipe example:[m[m                                                   
+    [37m[37mecho[m [32m'foo'[m |[m                                                              
+    [37m  example [36msub[m |[m                                                           
+    [37m  [37mcat[m -[m                                                                   
+            
+  [1;34mCOMMANDS[m  
+            
+    [36mcompletion[m [command]  [37mGenerate the autocompletion script for the specified shell[m
+    [36mhelp[m [command]        [37mHelp about any command[m
+    [36msub[m                   [37mA sub command[m
+         
+  [1;34mFLAGS[m  
+         
+    [35m-a --async[m            [37mAsync?[m
+    [35m-h --help[m             [37mHelp for example[m
+    [35m--name[m                [37mThe name[m
+    [35m-s --surname[m          [37mThe surname[m
+    [35m-v --version[m          [37mVersion for example[m
+

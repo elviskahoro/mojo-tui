@@ -1,0 +1,27 @@
+name: root echo deprecated
+synopsis: A command which is deprecated
+description: |
+    an absolutely utterly useless command for testing deprecation!.
+options:
+    - name: help
+      shorthand: h
+      default_value: "false"
+      usage: help for deprecated
+inherited_options:
+    - name: persistentbool
+      shorthand: p
+      default_value: "false"
+      usage: help message for flag persistentbool
+    - name: rootflag
+      shorthand: r
+      default_value: two
+    - name: strone
+      shorthand: s
+      default_value: one
+      usage: help message for flag strone
+    - name: strtwo
+      shorthand: t
+      default_value: two
+      usage: help message for parent flag strtwo
+see_also:
+    - root echo - Echo anything to the screen

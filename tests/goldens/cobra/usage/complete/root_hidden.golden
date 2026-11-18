@@ -1,0 +1,6 @@
+Usage:
+  prog hidden [flags]
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

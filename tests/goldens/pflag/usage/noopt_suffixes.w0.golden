@@ -1,0 +1,14 @@
+      --str string[="x "q""]           str usage
+      --b-false[=true|false][=false]   b-false usage
+      --b-true[=true|false]            b-true usage
+      --b-empty[=true|false]           b-empty usage
+      --cnt count                      cnt usage
+      --cnt3 count[=3]                 cnt3 usage
+      --num int[=9]                    num usage
+      --bf                             bf usage
+      --bf2[=no]                       bf2 usage
+      --cb[=true]                      cb usage
+      --ts[=true]                      ts usage
+      --fn value                       fn usage
+      --fn2 value[=v]                  fn2 usage
+      --ss strings[=a,b]               ss usage

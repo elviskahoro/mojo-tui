@@ -1,0 +1,20 @@
+{
+  "name": "valid-args",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "args": {
+      "kind": "only_valid"
+    },
+    "valid_args": [
+      "pod\tA pod",
+      "service\tA service",
+      "node"
+    ],
+    "arg_aliases": [
+      "po",
+      "svc"
+    ]
+  }
+}

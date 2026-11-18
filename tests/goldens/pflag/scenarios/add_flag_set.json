@@ -1,0 +1,66 @@
+{
+  "observations": [
+    {
+      "step": "old",
+      "value": {
+        "args": [],
+        "flags": [
+          {
+            "name": "flag1",
+            "shorthand": "",
+            "type": "string",
+            "value": "flag1",
+            "def_value": "flag1",
+            "no_opt_def_val": "",
+            "changed": false,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": "flag1"
+            }
+          },
+          {
+            "name": "flag2",
+            "shorthand": "",
+            "type": "string",
+            "value": "flag2",
+            "def_value": "flag2",
+            "no_opt_def_val": "",
+            "changed": false,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": "flag2"
+            }
+          },
+          {
+            "name": "flag3",
+            "shorthand": "",
+            "type": "string",
+            "value": "flag3",
+            "def_value": "flag3",
+            "no_opt_def_val": "",
+            "changed": false,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": "flag3"
+            }
+          }
+        ],
+        "visit_all_order": [
+          "flag1",
+          "flag2",
+          "flag3"
+        ],
+        "visit_order": []
+      }
+    }
+  ],
+  "steps": [
+    "old: flag1, flag2; new: flag2, flag3; old.AddFlagSet(new)"
+  ]
+}

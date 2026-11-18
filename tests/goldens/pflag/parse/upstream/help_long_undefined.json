@@ -1,0 +1,59 @@
+{
+  "input": {
+    "name": "help_long_undefined",
+    "set": {
+      "name": "help test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "flag",
+        "usage": "regular flag"
+      }
+    ],
+    "args": [
+      "--help"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "pflag: help requested",
+      "go_type": "*errors.errorString",
+      "kind": "HELP",
+      "is_usage_error": false
+    },
+    "output": "Usage of help test:\n      --flag[=true|false]   regular flag\n",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      }
+    ],
+    "flag_usages": "      --flag[=true|false]   regular flag\n"
+  }
+}

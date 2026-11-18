@@ -1,0 +1,35 @@
+{
+  "input": {
+    "name": "sorted_order",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "zeta",
+        "short": "z",
+        "usage": "zeta usage"
+      },
+      {
+        "kind": "int",
+        "name": "alpha",
+        "usage": "alpha usage"
+      },
+      {
+        "kind": "string",
+        "name": "Mid",
+        "short": "m",
+        "usage": "Mid usage"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0
+  ]
+}

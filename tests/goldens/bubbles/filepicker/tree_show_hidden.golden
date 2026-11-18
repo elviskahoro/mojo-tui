@@ -1,0 +1,12 @@
+[38;5;212m>[m[1;38;5;212m drwxr-xr-x .hiddendir[m
+[38;5;212m [m [38;5;244mdrwxr-xr-x[m [38;5;99malpha[m
+[38;5;212m [m [38;5;244mdrwxr-xr-x[m [38;5;99mbeta[m
+[38;5;212m [m [38;5;244m-rw-------[m .env
+[38;5;212m [m [38;5;244m-rw-r--r--[m README.md
+[38;5;212m [m [38;5;244m-r--r--r--[m Zeta.txt
+[38;5;212m [m [38;5;244m-rw-r--r--[m image.png
+[38;5;212m [m [38;5;244mLrwxrwxrwx[m [38;5;36mlink-to-dir[m → tree/alpha
+[38;5;212m [m [38;5;244mLrwxrwxrwx[m [38;5;36mlink-to-file[m → tree/main.go
+[38;5;212m [m [38;5;244m-rw-r--r--[m main.go
+[38;5;212m [m [38;5;244m-rwxr-xr-x[m script.sh
+

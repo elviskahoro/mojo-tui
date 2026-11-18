@@ -1,0 +1,14 @@
+{
+  "fixture": "suggest-distance",
+  "argv": [
+    "stattimes"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "Error: unknown command \"stattimes\" for \"root\"\n\nDid you mean this?\n\ttimes\n\tstatus\n\nRun 'root --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"stattimes\" for \"root\"\n\nDid you mean this?\n\ttimes\n\tstatus\n",
+  "command_path": "root",
+  "changed_flags": []
+}

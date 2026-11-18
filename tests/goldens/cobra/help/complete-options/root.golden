@@ -1,0 +1,15 @@
+Usage:
+  prog [flags]
+  prog [command]
+
+Available Commands:
+  completion  Generate the autocompletion script for the specified shell
+  fn          Has fn
+  help        Help about any command
+  own         Own directive
+  sub         Sub cmd
+
+Flags:
+  -h, --help[=true|false]   help for prog
+
+Use "prog [command] --help" for more information about a command.

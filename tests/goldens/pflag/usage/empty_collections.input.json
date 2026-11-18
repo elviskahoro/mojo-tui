@@ -1,0 +1,120 @@
+{
+  "input": {
+    "name": "empty_collections",
+    "set": {
+      "name": "test",
+      "sort_flags": false,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bytesHex",
+        "name": "e-bytesHex",
+        "default": "",
+        "usage": "empty bytesHex"
+      },
+      {
+        "kind": "bytesBase64",
+        "name": "e-bytesBase64",
+        "default": "",
+        "usage": "empty bytesBase64"
+      },
+      {
+        "kind": "boolSlice",
+        "name": "e-boolSlice",
+        "default": "",
+        "usage": "empty boolSlice"
+      },
+      {
+        "kind": "intSlice",
+        "name": "e-intSlice",
+        "default": "",
+        "usage": "empty intSlice"
+      },
+      {
+        "kind": "int32Slice",
+        "name": "e-int32Slice",
+        "default": "",
+        "usage": "empty int32Slice"
+      },
+      {
+        "kind": "int64Slice",
+        "name": "e-int64Slice",
+        "default": "",
+        "usage": "empty int64Slice"
+      },
+      {
+        "kind": "uintSlice",
+        "name": "e-uintSlice",
+        "default": "",
+        "usage": "empty uintSlice"
+      },
+      {
+        "kind": "float32Slice",
+        "name": "e-float32Slice",
+        "default": "",
+        "usage": "empty float32Slice"
+      },
+      {
+        "kind": "float64Slice",
+        "name": "e-float64Slice",
+        "default": "",
+        "usage": "empty float64Slice"
+      },
+      {
+        "kind": "durationSlice",
+        "name": "e-durationSlice",
+        "default": "",
+        "usage": "empty durationSlice"
+      },
+      {
+        "kind": "ipSlice",
+        "name": "e-ipSlice",
+        "default": "",
+        "usage": "empty ipSlice"
+      },
+      {
+        "kind": "ipNetSlice",
+        "name": "e-ipNetSlice",
+        "default": "",
+        "usage": "empty ipNetSlice"
+      },
+      {
+        "kind": "stringSlice",
+        "name": "e-stringSlice",
+        "default": "",
+        "usage": "empty stringSlice"
+      },
+      {
+        "kind": "stringArray",
+        "name": "e-stringArray",
+        "default": "",
+        "usage": "empty stringArray"
+      },
+      {
+        "kind": "stringToString",
+        "name": "e-stringToString",
+        "default": "",
+        "usage": "empty stringToString"
+      },
+      {
+        "kind": "stringToInt",
+        "name": "e-stringToInt",
+        "default": "",
+        "usage": "empty stringToInt"
+      },
+      {
+        "kind": "stringToInt64",
+        "name": "e-stringToInt64",
+        "default": "",
+        "usage": "empty stringToInt64"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0
+  ]
+}

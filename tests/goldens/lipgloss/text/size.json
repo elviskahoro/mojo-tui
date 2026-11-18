@@ -1,0 +1,192 @@
+[
+  {
+    "input": "",
+    "width": 0,
+    "height": 1
+  },
+  {
+    "input": "a",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "input": "hello",
+    "width": 5,
+    "height": 1
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "width": 3,
+    "height": 3
+  },
+  {
+    "input": "\n",
+    "width": 0,
+    "height": 2
+  },
+  {
+    "input": "\n\n",
+    "width": 0,
+    "height": 3
+  },
+  {
+    "input": "a\n",
+    "width": 1,
+    "height": 2
+  },
+  {
+    "input": "こんにちは",
+    "width": 10,
+    "height": 1
+  },
+  {
+    "input": "Nǐn hǎo",
+    "width": 7,
+    "height": 1
+  },
+  {
+    "input": "你好世界",
+    "width": 8,
+    "height": 1
+  },
+  {
+    "input": "é",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "input": "à́̂",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "input": "👍",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "input": "👍🏽",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "input": "👩‍💻",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "input": "👨‍👩‍👧‍👦",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "input": "🇯🇵",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "input": "❤",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "input": "❤️",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "input": "☀️x",
+    "width": 3,
+    "height": 1
+  },
+  {
+    "input": "\u001b[1mbold\u001b[m",
+    "width": 4,
+    "height": 1
+  },
+  {
+    "input": "\u001b]8;;https://x\u0007link\u001b]8;;\u0007",
+    "width": 4,
+    "height": 1
+  },
+  {
+    "input": "\u001b[38;2;1;2;3m你\u001b[m",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "input": "a\tb",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "input": "a\r\nb",
+    "width": 1,
+    "height": 2
+  },
+  {
+    "input": "a\rb",
+    "width": 2,
+    "height": 1
+  },
+  {
+    "input": "​",
+    "width": 0,
+    "height": 1
+  },
+  {
+    "input": "‍",
+    "width": 0,
+    "height": 1
+  },
+  {
+    "input": "­",
+    "width": 0,
+    "height": 1
+  },
+  {
+    "input": "ｆｕｌｌ",
+    "width": 8,
+    "height": 1
+  },
+  {
+    "input": "한국어",
+    "width": 6,
+    "height": 1
+  },
+  {
+    "input": "ﾊﾝｶｸ",
+    "width": 4,
+    "height": 1
+  },
+  {
+    "input": "Ω≈ç√",
+    "width": 4,
+    "height": 1
+  },
+  {
+    "input": "ā̈",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "input": "ॐ",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "input": "நி",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "input": "\u0000",
+    "width": 0,
+    "height": 1
+  },
+  {
+    "input": "\u0007bell",
+    "width": 4,
+    "height": 1
+  }
+]

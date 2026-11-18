@@ -1,0 +1,79 @@
+[
+  {
+    "step": "CharLimit=5",
+    "value": "",
+    "position": 0,
+    "err": "",
+    "view_plain": ">  "
+  },
+  {
+    "step": "type a",
+    "value": "a",
+    "position": 1,
+    "err": "",
+    "view_plain": "> a "
+  },
+  {
+    "step": "type b",
+    "value": "ab",
+    "position": 2,
+    "err": "",
+    "view_plain": "> ab "
+  },
+  {
+    "step": "type c",
+    "value": "abc",
+    "position": 3,
+    "err": "",
+    "view_plain": "> abc "
+  },
+  {
+    "step": "type d",
+    "value": "abcd",
+    "position": 4,
+    "err": "",
+    "view_plain": "> abcd "
+  },
+  {
+    "step": "type e",
+    "value": "abcde",
+    "position": 5,
+    "err": "",
+    "view_plain": "> abcde "
+  },
+  {
+    "step": "type f",
+    "value": "abcde",
+    "position": 5,
+    "err": "",
+    "view_plain": "> abcde "
+  },
+  {
+    "step": "type g",
+    "value": "abcde",
+    "position": 5,
+    "err": "",
+    "view_plain": "> abcde "
+  },
+  {
+    "step": "paste at 2 when full",
+    "value": "abcde",
+    "position": 2,
+    "err": "",
+    "view_plain": "> abcde"
+  },
+  {
+    "step": "backspace then paste XYZ (1 rune of room)",
+    "value": "aXcde",
+    "position": 2,
+    "err": "",
+    "view_plain": "> aXcde"
+  },
+  {
+    "step": "SetValue 10 runes",
+    "value": "01234",
+    "position": 2,
+    "err": "",
+    "view_plain": "> 01234"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "method": "traverse",
+  "argv": [
+    "nope",
+    "x"
+  ],
+  "command_path": "root",
+  "args": [
+    "nope",
+    "x"
+  ],
+  "error": null
+}

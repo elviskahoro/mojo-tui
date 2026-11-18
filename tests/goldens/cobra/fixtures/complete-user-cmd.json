@@ -1,0 +1,18 @@
+{
+  "name": "complete-user-cmd",
+  "config": {},
+  "root": {
+    "use": "prog",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "gen",
+        "aliases": [
+          "completion"
+        ],
+        "short": "User completion",
+        "runnable": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+[
+  {
+    "step": "SetSuggestions",
+    "value": "",
+    "matched": [],
+    "index": 0,
+    "current": "",
+    "view": "\u001b[37m> \u001b[m\u001b[7;37m \u001b[m"
+  },
+  {
+    "step": "type a",
+    "value": "a",
+    "matched": [
+      "apple",
+      "Apricot",
+      "application",
+      "ap"
+    ],
+    "index": 0,
+    "current": "apple",
+    "view": "\u001b[37m> \u001b[ma\u001b[7;37mp\u001b[m\u001b[38;5;240mple\u001b[m"
+  },
+  {
+    "step": "type p",
+    "value": "ap",
+    "matched": [
+      "apple",
+      "Apricot",
+      "application",
+      "ap"
+    ],
+    "index": 0,
+    "current": "apple",
+    "view": "\u001b[37m> \u001b[map\u001b[7;37mp\u001b[m\u001b[38;5;240mle\u001b[m"
+  },
+  {
+    "step": "down",
+    "value": "ap",
+    "matched": [
+      "apple",
+      "Apricot",
+      "application",
+      "ap"
+    ],
+    "index": 1,
+    "current": "Apricot",
+    "view": "\u001b[37m> \u001b[map\u001b[7;37mr\u001b[m\u001b[38;5;240micot\u001b[m"
+  },
+  {
+    "step": "down",
+    "value": "ap",
+    "matched": [
+      "apple",
+      "Apricot",
+      "application",
+      "ap"
+    ],
+    "index": 2,
+    "current": "application",
+    "view": "\u001b[37m> \u001b[map\u001b[7;37mp\u001b[m\u001b[38;5;240mlication\u001b[m"
+  },
+  {
+    "step": "down",
+    "value": "ap",
+    "matched": [
+      "apple",
+      "Apricot",
+      "application",
+      "ap"
+    ],
+    "index": 3,
+    "current": "ap",
+    "view": "\u001b[37m> \u001b[map\u001b[7;37m \u001b[m"
+  },
+  {
+    "step": "down",
+    "value": "ap",
+    "matched": [
+      "apple",
+      "Apricot",
+      "application",
+      "ap"
+    ],
+    "index": 0,
+    "current": "apple",
+    "view": "\u001b[37m> \u001b[map\u001b[7;37mp\u001b[m\u001b[38;5;240mle\u001b[m"
+  },
+  {
+    "step": "ctrl+p",
+    "value": "ap",
+    "matched": [
+      "apple",
+      "Apricot",
+      "application",
+      "ap"
+    ],
+    "index": 3,
+    "current": "ap",
+    "view": "\u001b[37m> \u001b[map\u001b[7;37m \u001b[m"
+  },
+  {
+    "step": "up",
+    "value": "ap",
+    "matched": [
+      "apple",
+      "Apricot",
+      "application",
+      "ap"
+    ],
+    "index": 2,
+    "current": "application",
+    "view": "\u001b[37m> \u001b[map\u001b[7;37mp\u001b[m\u001b[38;5;240mlication\u001b[m"
+  },
+  {
+    "step": "Blur() (completion not rendered)",
+    "value": "ap",
+    "matched": [
+      "apple",
+      "Apricot",
+      "application",
+      "ap"
+    ],
+    "index": 2,
+    "current": "application",
+    "view": "\u001b[37m> \u001b[m\u001b[37map\u001b[m "
+  },
+  {
+    "step": "Focus() then tab accepts",
+    "value": "application",
+    "matched": [
+      "application"
+    ],
+    "index": 0,
+    "current": "application",
+    "view": "\u001b[37m> \u001b[mapplication\u001b[7;37m \u001b[m"
+  },
+  {
+    "step": "type x (no match)",
+    "value": "applicationx",
+    "matched": [],
+    "index": 0,
+    "current": "",
+    "view": "\u001b[37m> \u001b[mapplicationx\u001b[7;37m \u001b[m"
+  },
+  {
+    "step": "SetValue(\"\") type B (case-insensitive)",
+    "value": "B",
+    "matched": [
+      "banana"
+    ],
+    "index": 0,
+    "current": "banana",
+    "view": "\u001b[37m> \u001b[mB\u001b[7;37ma\u001b[m\u001b[38;5;240mnana\u001b[m"
+  }
+]

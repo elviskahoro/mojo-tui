@@ -1,0 +1,19 @@
+name: root
+synopsis: Root short description
+description: Root long description
+usage: root [flags]
+options:
+    - name: help
+      shorthand: h
+      default_value: "false"
+      usage: help for root
+    - name: rootflag
+      shorthand: r
+      default_value: two
+    - name: strtwo
+      shorthand: t
+      default_value: two
+      usage: help message for parent flag strtwo
+see_also:
+    - root echo - Echo anything to the screen
+    - root rich - Rich formatting <tags> & *stars* `ticks`

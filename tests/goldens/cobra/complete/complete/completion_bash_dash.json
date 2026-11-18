@@ -1,0 +1,17 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "completion",
+    "bash",
+    "-"
+  ],
+  "writers": "set",
+  "out": "--pbool\tpersistent bool\n--pflag\tpersistent flag\n-p\tpersistent flag\n--help\thelp for bash\n-h\thelp for bash\n--no-descriptions\tdisable completion descriptions\n:4\n",
+  "err": "Completion ended with directive: ShellCompDirectiveNoFileComp\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

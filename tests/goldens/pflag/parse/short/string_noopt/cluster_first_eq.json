@@ -1,0 +1,104 @@
+{
+  "input": {
+    "name": "cluster_first_eq",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "flag",
+        "short": "f",
+        "default": "init",
+        "usage": "flag usage",
+        "no_opt_def_val": "dflt"
+      },
+      {
+        "kind": "bool",
+        "name": "alpha",
+        "short": "a",
+        "usage": "alpha usage"
+      },
+      {
+        "kind": "bool",
+        "name": "beta",
+        "short": "b",
+        "usage": "beta usage"
+      }
+    ],
+    "args": [
+      "-af=3b"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 2,
+    "visit_all_order": [
+      "alpha",
+      "beta",
+      "flag"
+    ],
+    "visit_order": [
+      "alpha",
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "alpha",
+        "shorthand": "a",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "beta",
+        "shorthand": "b",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "string",
+        "value": "3b",
+        "def_value": "init",
+        "no_opt_def_val": "dflt",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "3b"
+        }
+      }
+    ],
+    "flag_usages": "  -a, --alpha[=true|false]     alpha usage\n  -b, --beta[=true|false]      beta usage\n  -f, --flag string[=\"dflt\"]   flag usage (default \"init\")\n"
+  }
+}

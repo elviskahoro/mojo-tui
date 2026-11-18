@@ -1,0 +1,17 @@
+Flag groups
+
+Usage:
+  prog fgroups [flags]
+
+Flags:
+  -h, --help[=true|false]   help for fgroups
+      --oa string           oa
+      --ob string           ob
+      --ra string           ra
+      --rb string           rb
+      --xa string           xa
+      --xb string           xb
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

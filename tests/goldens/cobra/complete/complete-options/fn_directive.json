@@ -1,0 +1,16 @@
+{
+  "fixture": "complete-options",
+  "argv": [
+    "__complete",
+    "fn",
+    ""
+  ],
+  "writers": "set",
+  "out": "yaml\n:8\n",
+  "err": "Completion ended with directive: ShellCompDirectiveFilterFileExt\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

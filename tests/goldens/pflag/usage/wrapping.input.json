@@ -1,0 +1,83 @@
+{
+  "input": {
+    "name": "wrapping",
+    "set": {
+      "name": "test",
+      "sort_flags": false,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "a",
+        "short": "a",
+        "usage": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      },
+      {
+        "kind": "string",
+        "name": "bb",
+        "default": "default with spaces",
+        "usage": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\nSecond paragraph line.\n\nAfter blank line."
+      },
+      {
+        "kind": "bool",
+        "name": "c",
+        "usage": "tab\tseparated\twords that go on and on and on and on to wrap"
+      },
+      {
+        "kind": "string",
+        "name": "d",
+        "usage": "averyveryveryveryveryveryverylongwordwithoutanyspacesatallthatexceedseverywidth then short words after it"
+      },
+      {
+        "kind": "string",
+        "name": "e",
+        "usage": ""
+      },
+      {
+        "kind": "string",
+        "name": "f",
+        "usage": "short"
+      },
+      {
+        "kind": "string",
+        "name": "g",
+        "usage": "ends with newline\n"
+      },
+      {
+        "kind": "string",
+        "name": "h",
+        "usage": "ünïcödé wörds äre böth wïdé and narrow at the same time for byte-length wrapping"
+      },
+      {
+        "kind": "int",
+        "name": "i",
+        "default": "5",
+        "usage": "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"
+      },
+      {
+        "kind": "string",
+        "name": "j",
+        "usage": "word\n   indented continuation that is long enough to need wrapping at narrow widths"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0,
+    10,
+    20,
+    24,
+    30,
+    35,
+    40,
+    45,
+    50,
+    60,
+    80,
+    100,
+    120
+  ]
+}

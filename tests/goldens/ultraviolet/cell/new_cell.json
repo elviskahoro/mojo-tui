@@ -1,0 +1,29 @@
+{
+  "empty_cell": [" ",1],
+  "title": "NewCell",
+  "cases": [
+    {"grapheme":{"cell":["",0],"is_zero":true,"string_width":0},"input":"","wcwidth":{"cell":["",0],"is_zero":true,"string_width":0}},
+    {"grapheme":{"cell":[" ",1],"is_zero":false,"string_width":1},"input":" ","wcwidth":{"cell":[" ",1],"is_zero":false,"string_width":1}},
+    {"grapheme":{"cell":["a",1],"is_zero":false,"string_width":1},"input":"a","wcwidth":{"cell":["a",1],"is_zero":false,"string_width":1}},
+    {"grapheme":{"cell":["ab",2],"is_zero":false,"string_width":2},"input":"ab","wcwidth":{"cell":["ab",2],"is_zero":false,"string_width":2}},
+    {"grapheme":{"cell":["é",1],"is_zero":false,"string_width":1},"input":"é","wcwidth":{"cell":["é",1],"is_zero":false,"string_width":1}},
+    {"grapheme":{"cell":["é",1],"is_zero":false,"string_width":1},"input":"é","wcwidth":{"cell":["é",1],"is_zero":false,"string_width":1}},
+    {"grapheme":{"cell":["日",2],"is_zero":false,"string_width":2},"input":"日","wcwidth":{"cell":["日",2],"is_zero":false,"string_width":2}},
+    {"grapheme":{"cell":["日本",4],"is_zero":false,"string_width":4},"input":"日本","wcwidth":{"cell":["日本",4],"is_zero":false,"string_width":4}},
+    {"grapheme":{"cell":["😀",2],"is_zero":false,"string_width":2},"input":"😀","wcwidth":{"cell":["😀",2],"is_zero":false,"string_width":2}},
+    {"grapheme":{"cell":["👍🏽",2],"is_zero":false,"string_width":2},"input":"👍🏽","wcwidth":{"cell":["👍🏽",4],"is_zero":false,"string_width":4}},
+    {"grapheme":{"cell":["👨‍👩‍👧",2],"is_zero":false,"string_width":2},"input":"👨‍👩‍👧","wcwidth":{"cell":["👨‍👩‍👧",6],"is_zero":false,"string_width":6}},
+    {"grapheme":{"cell":["🇯🇵",2],"is_zero":false,"string_width":2},"input":"🇯🇵","wcwidth":{"cell":["🇯🇵",2],"is_zero":false,"string_width":2}},
+    {"grapheme":{"cell":["❤",1],"is_zero":false,"string_width":1},"input":"❤","wcwidth":{"cell":["❤",1],"is_zero":false,"string_width":1}},
+    {"grapheme":{"cell":["❤️",2],"is_zero":false,"string_width":2},"input":"❤️","wcwidth":{"cell":["❤️",1],"is_zero":false,"string_width":1}},
+    {"grapheme":{"cell":["​",0],"is_zero":false,"string_width":0},"input":"​","wcwidth":{"cell":["​",0],"is_zero":false,"string_width":0}},
+    {"grapheme":{"cell":["\t",0],"is_zero":false,"string_width":0},"input":"\t","wcwidth":{"cell":["\t",0],"is_zero":false,"string_width":0}},
+    {"grapheme":{"cell":["\u001b",0],"is_zero":false,"string_width":0},"input":"\u001b","wcwidth":{"cell":["\u001b",0],"is_zero":false,"string_width":0}},
+    {"grapheme":{"cell":["กั",1],"is_zero":false,"string_width":1},"input":"กั","wcwidth":{"cell":["กั",1],"is_zero":false,"string_width":1}},
+    {"grapheme":{"cell":["́",0],"is_zero":false,"string_width":0},"input":"́","wcwidth":{"cell":["́",0],"is_zero":false,"string_width":0}},
+    {"grapheme":{"cell":["Ａ",2],"is_zero":false,"string_width":2},"input":"Ａ","wcwidth":{"cell":["Ａ",2],"is_zero":false,"string_width":2}},
+    {"grapheme":{"cell":["ｱ",1],"is_zero":false,"string_width":1},"input":"ｱ","wcwidth":{"cell":["ｱ",1],"is_zero":false,"string_width":1}},
+    {"grapheme":{"cell":["⌚",2],"is_zero":false,"string_width":2},"input":"⌚","wcwidth":{"cell":["⌚",2],"is_zero":false,"string_width":2}},
+    {"grapheme":{"cell":["☃",1],"is_zero":false,"string_width":1},"input":"☃","wcwidth":{"cell":["☃",1],"is_zero":false,"string_width":1}}
+  ]
+}

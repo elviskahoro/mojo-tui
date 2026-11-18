@@ -1,0 +1,3 @@
+  -z, --zeta[=true|false]   zeta usage
+      --alpha int           alpha usage
+  -m, --Mid string          Mid usage

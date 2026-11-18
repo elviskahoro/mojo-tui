@@ -1,0 +1,56 @@
+{
+  "final_flags": [
+    {
+      "name": "first",
+      "shorthand": "'",
+      "type": "bool",
+      "value": "false",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "name": "second",
+      "shorthand": "'",
+      "type": "int",
+      "value": "0",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": "0"
+      }
+    }
+  ],
+  "ops": [
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "first",
+        "'"
+      ],
+      "output": ""
+    },
+    {
+      "op": "define",
+      "args": [
+        "int",
+        "second",
+        "'"
+      ],
+      "panic": "unable to redefine '\\'' shorthand in \"\" flagset: it's already used for \"first\" flag",
+      "output": "unable to redefine '\\'' shorthand in \"\" flagset: it's already used for \"first\" flag"
+    }
+  ],
+  "set_name": ""
+}

@@ -1,0 +1,57 @@
+{
+  "append_two_opens": [
+    "p first",
+    "p second",
+    ""
+  ],
+  "prefix_cases": [
+    {
+      "file_content": "message\n",
+      "file_mode": "0600",
+      "logger_prefix": "",
+      "prefix": ""
+    },
+    {
+      "file_content": "debug message\n",
+      "file_mode": "0600",
+      "logger_prefix": "debug ",
+      "prefix": "debug"
+    },
+    {
+      "file_content": "debug message\n",
+      "file_mode": "0600",
+      "logger_prefix": "debug ",
+      "prefix": "debug "
+    },
+    {
+      "file_content": "debug\tmessage\n",
+      "file_mode": "0600",
+      "logger_prefix": "debug\t",
+      "prefix": "debug\t"
+    },
+    {
+      "file_content": "debug: message\n",
+      "file_mode": "0600",
+      "logger_prefix": "debug: ",
+      "prefix": "debug:"
+    },
+    {
+      "file_content": "日本 message\n",
+      "file_mode": "0600",
+      "logger_prefix": "日本 ",
+      "prefix": "日本"
+    },
+    {
+      "file_content": "x\nmessage\n",
+      "file_mode": "0600",
+      "logger_prefix": "x\n",
+      "prefix": "x\n"
+    },
+    {
+      "file_content": "trailing nbsp message\n",
+      "file_mode": "0600",
+      "logger_prefix": "trailing nbsp ",
+      "prefix": "trailing nbsp "
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "input": {
+    "name": "print_usage",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "long-form",
+        "usage": "Some description"
+      },
+      {
+        "kind": "bool",
+        "name": "long-form2",
+        "usage": "Some description\n  with multiline"
+      },
+      {
+        "kind": "bool",
+        "name": "long-name",
+        "short": "s",
+        "usage": "Some description"
+      },
+      {
+        "kind": "bool",
+        "name": "long-name2",
+        "short": "t",
+        "usage": "Some description with\n  multiline"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    80,
+    120
+  ]
+}

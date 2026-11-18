@@ -1,0 +1,67 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      20,
+      3
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "inline (relative cursor)",
+    "profile": "TrueColor",
+    "scroll_optim": false,
+    "term": "xterm-256color",
+    "terminal_size": [
+      20,
+      10
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        5,
+        2
+      ],
+      "frame": "one\ntwo\nthree",
+      "op": "draw+render",
+      "out": "\rone\r\ntwo\r\nthree"
+    },
+    {
+      "cursor_after": [
+        3,
+        1
+      ],
+      "frame": "one\ntwO\nthree",
+      "op": "draw+render",
+      "out": "\r\u001bMtwO"
+    },
+    {
+      "cursor_after": [
+        5,
+        2
+      ],
+      "frame": "ONE\ntwO\nthreE",
+      "op": "draw+render",
+      "out": "\r\u001b[AONE\n\neE"
+    },
+    {
+      "cursor_after": [
+        3,
+        0
+      ],
+      "frame": "one",
+      "op": "draw+render",
+      "out": "\r\u001bM\u001b[J\u001b[Aone"
+    }
+  ]
+}

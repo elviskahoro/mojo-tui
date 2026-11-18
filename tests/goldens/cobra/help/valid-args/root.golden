@@ -1,0 +1,5 @@
+Usage:
+  root [flags]
+
+Flags:
+  -h, --help[=true|false]   help for root

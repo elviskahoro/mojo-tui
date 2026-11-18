@@ -1,0 +1,44 @@
+[
+  {
+    "call": "Gt(2, 1)",
+    "result": "true",
+    "error": null,
+    "panic": null
+  },
+  {
+    "call": "Gt(\"10\", \"9\")",
+    "result": "true",
+    "error": null,
+    "panic": null
+  },
+  {
+    "call": "Gt(\"x\", \"-1\")",
+    "result": "true",
+    "error": null,
+    "panic": null
+  },
+  {
+    "call": "Gt([a b], [c])",
+    "result": "true",
+    "error": null,
+    "panic": null
+  },
+  {
+    "call": "Eq(1, 1)",
+    "result": "true",
+    "error": null,
+    "panic": null
+  },
+  {
+    "call": "Eq(\"a\", \"a\")",
+    "result": "true",
+    "error": null,
+    "panic": null
+  },
+  {
+    "call": "Eq([a], [a])",
+    "result": null,
+    "error": null,
+    "panic": "Eq called on unsupported type"
+  }
+]

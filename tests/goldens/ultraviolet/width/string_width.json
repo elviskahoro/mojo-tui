@@ -1,0 +1,31 @@
+{
+  "title": "string width",
+  "cases": [
+    {"grapheme":3,"input":"abc","styled_unicode_width":3,"styled_wcwidth":3,"wcwidth":3},
+    {"grapheme":6,"input":"日本語","styled_unicode_width":6,"styled_wcwidth":6,"wcwidth":6},
+    {"grapheme":2,"input":"😀","styled_unicode_width":2,"styled_wcwidth":2,"wcwidth":2},
+    {"grapheme":2,"input":"👍🏽","styled_unicode_width":2,"styled_wcwidth":4,"wcwidth":4},
+    {"grapheme":2,"input":"👨‍👩‍👧‍👦","styled_unicode_width":2,"styled_wcwidth":8,"wcwidth":8},
+    {"grapheme":4,"input":"🇯🇵🇺🇸","styled_unicode_width":4,"styled_wcwidth":4,"wcwidth":4},
+    {"grapheme":2,"input":"❤️","styled_unicode_width":2,"styled_wcwidth":1,"wcwidth":1},
+    {"grapheme":1,"input":"❤","styled_unicode_width":1,"styled_wcwidth":1,"wcwidth":1},
+    {"grapheme":2,"input":"☃️","styled_unicode_width":2,"styled_wcwidth":1,"wcwidth":1},
+    {"grapheme":1,"input":"é","styled_unicode_width":1,"styled_wcwidth":1,"wcwidth":1},
+    {"grapheme":1,"input":"กั","styled_unicode_width":1,"styled_wcwidth":1,"wcwidth":1},
+    {"grapheme":0,"input":"​","styled_unicode_width":0,"styled_wcwidth":0,"wcwidth":0},
+    {"grapheme":2,"input":"a‍b","styled_unicode_width":2,"styled_wcwidth":2,"wcwidth":2},
+    {"grapheme":6,"input":"Ａｂｃ","styled_unicode_width":6,"styled_wcwidth":6,"wcwidth":6},
+    {"grapheme":3,"input":"ｱｲｳ","styled_unicode_width":3,"styled_wcwidth":3,"wcwidth":3},
+    {"grapheme":2,"input":"⌚","styled_unicode_width":2,"styled_wcwidth":2,"wcwidth":2},
+    {"grapheme":2,"input":"1️⃣","styled_unicode_width":2,"styled_wcwidth":1,"wcwidth":1},
+    {"grapheme":2,"input":"🏳️‍🌈","styled_unicode_width":2,"styled_wcwidth":3,"wcwidth":3},
+    {"grapheme":0,"input":"­","styled_unicode_width":0,"styled_wcwidth":0,"wcwidth":0},
+    {"grapheme":6,"input":"한국어","styled_unicode_width":6,"styled_wcwidth":6,"wcwidth":6},
+    {"grapheme":2,"input":"각","styled_unicode_width":2,"styled_wcwidth":4,"wcwidth":4},
+    {"grapheme":4,"input":"Ω≈ç√","styled_unicode_width":4,"styled_wcwidth":4,"wcwidth":4},
+    {"grapheme":3,"input":"\u001b[31mred\u001b[m","styled_unicode_width":3,"styled_wcwidth":3,"wcwidth":3},
+    {"grapheme":7,"input":"tab\there","styled_unicode_width":7,"styled_wcwidth":7,"wcwidth":7},
+    {"grapheme":2,"input":"😶‍🌫️","styled_unicode_width":2,"styled_wcwidth":3,"wcwidth":3},
+    {"grapheme":2,"input":"🧑🏻‍💻","styled_unicode_width":2,"styled_wcwidth":6,"wcwidth":6}
+  ]
+}

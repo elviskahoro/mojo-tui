@@ -1,0 +1,16 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "nodup",
+    "a",
+    "b"
+  ],
+  "writers": "set",
+  "out": "run: root nodup args=[\"a\",\"b\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root nodup",
+  "changed_flags": []
+}

@@ -1,0 +1,15 @@
+{
+  "fixture": "version",
+  "argv": [
+    "sub",
+    "-v"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n\n",
+  "err": "Error: unknown shorthand flag: 'v' in -v\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown shorthand flag: 'v' in -v",
+  "command_path": "root sub",
+  "changed_flags": []
+}

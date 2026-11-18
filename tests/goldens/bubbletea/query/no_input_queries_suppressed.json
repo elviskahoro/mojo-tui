@@ -1,0 +1,15 @@
+{
+  "run_error": null,
+  "update_msgs": [
+    "tea.readClipboardMsg",
+    "tea.backgroundColorMsg",
+    "tea.foregroundColorMsg",
+    "tea.cursorColorMsg",
+    "tea.requestCursorPosMsg",
+    "tea.terminalVersion",
+    "tea.requestCapabilityMsg",
+    "tea.programStatusSupportMsg",
+    "tea.setClipboardMsg",
+    "tea.RawMsg {Msg:RAW}"
+  ]
+}

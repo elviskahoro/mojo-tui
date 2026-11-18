@@ -1,0 +1,12 @@
+{
+  "method": "find",
+  "argv": [
+    "-i=10",
+    "echo"
+  ],
+  "command_path": "c echo",
+  "args": [
+    "-i=10"
+  ],
+  "error": null
+}

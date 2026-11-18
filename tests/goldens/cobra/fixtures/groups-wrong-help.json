@@ -1,0 +1,15 @@
+{
+  "name": "groups-wrong-help",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "help_command_group_id": "nope",
+    "commands": [
+      {
+        "use": "a",
+        "runnable": true
+      }
+    ]
+  }
+}

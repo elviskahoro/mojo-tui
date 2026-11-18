@@ -1,0 +1,15 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "onlyvalid",
+    "four"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root onlyvalid [flags]\n\nFlags:\n  -h, --help[=true|false]   help for onlyvalid\n\n",
+  "err": "Error: invalid argument \"four\" for \"root onlyvalid\"\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "invalid argument \"four\" for \"root onlyvalid\"",
+  "command_path": "root onlyvalid",
+  "changed_flags": []
+}

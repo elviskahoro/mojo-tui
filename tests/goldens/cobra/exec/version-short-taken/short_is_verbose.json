@@ -1,0 +1,20 @@
+{
+  "fixture": "version-short-taken",
+  "argv": [
+    "-v"
+  ],
+  "writers": "set",
+  "out": "run: root args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root",
+  "changed_flags": [
+    {
+      "name": "verbose",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

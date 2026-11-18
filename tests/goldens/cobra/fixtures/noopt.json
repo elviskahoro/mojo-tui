@@ -1,0 +1,37 @@
+{
+  "name": "noopt",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "color",
+        "shorthand": "c",
+        "type": "string",
+        "default": "auto",
+        "usage": "colour mode",
+        "no_opt_def_val": "always",
+        "persistent": true
+      },
+      {
+        "name": "quiet",
+        "shorthand": "q",
+        "type": "bool",
+        "default": "false",
+        "usage": "quiet",
+        "persistent": true
+      }
+    ],
+    "commands": [
+      {
+        "use": "sub",
+        "runnable": true
+      },
+      {
+        "use": "always",
+        "runnable": true
+      }
+    ]
+  }
+}

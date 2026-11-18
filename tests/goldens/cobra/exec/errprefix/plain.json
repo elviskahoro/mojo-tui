@@ -1,0 +1,15 @@
+{
+  "fixture": "errprefix",
+  "argv": [
+    "plain",
+    "--unknown-flag"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root plain [flags]\n\nFlags:\n  -h, --help[=true|false]   help for plain\n\n",
+  "err": "root error prefix: unknown flag: --unknown-flag\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown flag: --unknown-flag",
+  "command_path": "root plain",
+  "changed_flags": []
+}

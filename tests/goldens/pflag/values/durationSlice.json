@@ -1,0 +1,524 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "durationSlice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag durationSlice   usage text (default [])\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "1s,2m",
+      "type": "durationSlice",
+      "def_value": "[1s,2m0s]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag durationSlice   usage text (default [1s,2m0s])\n",
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "",
+      "type": "durationSlice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag durationSlice   usage text (default [])\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "0s",
+      "type": "durationSlice",
+      "def_value": "[0s]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag durationSlice   usage text (default [0s])\n",
+      "getter": {
+        "value": [
+          "0"
+        ]
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "1s,2m",
+      "error": null,
+      "value": "[1s,2m0s]",
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000"
+        ]
+      }
+    },
+    {
+      "input": "1h2m3.5s",
+      "error": null,
+      "value": "[1h2m3.5s]",
+      "getter": {
+        "value": [
+          "3723500000000"
+        ]
+      }
+    },
+    {
+      "input": "-1ns,0",
+      "error": null,
+      "value": "[-1ns,0s]",
+      "getter": {
+        "value": [
+          "-1",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": "1",
+      "error": "time: missing unit in duration \"1\"",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "x",
+      "error": "time: invalid duration \"x\"",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "1x",
+      "error": "time: unknown unit \"x\" in duration \"1x\"",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "1s,,2s",
+      "error": "time: invalid duration \"\"",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": " 1s",
+      "error": "time: invalid duration \" 1s\"",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "",
+      "error": "time: invalid duration \"\"",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    }
+  ],
+  "kind": "durationSlice",
+  "sequential_value_set": [
+    {
+      "input": "1s,2m",
+      "error": null,
+      "value": "[1s,2m0s]",
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000"
+        ]
+      }
+    },
+    {
+      "input": "1h2m3.5s",
+      "error": null,
+      "value": "[1s,2m0s,1h2m3.5s]",
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000",
+          "3723500000000"
+        ]
+      }
+    },
+    {
+      "input": "-1ns,0",
+      "error": null,
+      "value": "[1s,2m0s,1h2m3.5s,-1ns,0s]",
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000",
+          "3723500000000",
+          "-1",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": "1",
+      "error": "time: missing unit in duration \"1\"",
+      "value": "[1s,2m0s,1h2m3.5s,-1ns,0s]",
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000",
+          "3723500000000",
+          "-1",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": "x",
+      "error": "time: invalid duration \"x\"",
+      "value": "[1s,2m0s,1h2m3.5s,-1ns,0s]",
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000",
+          "3723500000000",
+          "-1",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": "1x",
+      "error": "time: unknown unit \"x\" in duration \"1x\"",
+      "value": "[1s,2m0s,1h2m3.5s,-1ns,0s]",
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000",
+          "3723500000000",
+          "-1",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": "1s,,2s",
+      "error": "time: invalid duration \"\"",
+      "value": "[1s,2m0s,1h2m3.5s,-1ns,0s]",
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000",
+          "3723500000000",
+          "-1",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": " 1s",
+      "error": "time: invalid duration \" 1s\"",
+      "value": "[1s,2m0s,1h2m3.5s,-1ns,0s]",
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000",
+          "3723500000000",
+          "-1",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": "time: invalid duration \"\"",
+      "value": "[1s,2m0s,1h2m3.5s,-1ns,0s]",
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000",
+          "3723500000000",
+          "-1",
+          "0"
+        ]
+      }
+    }
+  ],
+  "slice_ops": [
+    {
+      "op": "initial",
+      "arg": null,
+      "error": null,
+      "value": "[1s]",
+      "get_slice": [
+        "1s"
+      ],
+      "getter": {
+        "value": [
+          "1000000000"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1s",
+      "error": null,
+      "value": "[1s,1s]",
+      "get_slice": [
+        "1s",
+        "1s"
+      ],
+      "getter": {
+        "value": [
+          "1000000000",
+          "1000000000"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1h2m3.5s",
+      "error": null,
+      "value": "[1s,1s,1h2m3.5s]",
+      "get_slice": [
+        "1s",
+        "1s",
+        "1h2m3.5s"
+      ],
+      "getter": {
+        "value": [
+          "1000000000",
+          "1000000000",
+          "3723500000000"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "-1ns",
+      "error": null,
+      "value": "[1s,1s,1h2m3.5s,-1ns]",
+      "get_slice": [
+        "1s",
+        "1s",
+        "1h2m3.5s",
+        "-1ns"
+      ],
+      "getter": {
+        "value": [
+          "1000000000",
+          "1000000000",
+          "3723500000000",
+          "-1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1",
+      "error": "time: missing unit in duration \"1\"",
+      "value": "[1s,1s,1h2m3.5s,-1ns]",
+      "get_slice": [
+        "1s",
+        "1s",
+        "1h2m3.5s",
+        "-1ns"
+      ],
+      "getter": {
+        "value": [
+          "1000000000",
+          "1000000000",
+          "3723500000000",
+          "-1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "x",
+      "error": "time: invalid duration \"x\"",
+      "value": "[1s,1s,1h2m3.5s,-1ns]",
+      "get_slice": [
+        "1s",
+        "1s",
+        "1h2m3.5s",
+        "-1ns"
+      ],
+      "getter": {
+        "value": [
+          "1000000000",
+          "1000000000",
+          "3723500000000",
+          "-1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1x",
+      "error": "time: unknown unit \"x\" in duration \"1x\"",
+      "value": "[1s,1s,1h2m3.5s,-1ns]",
+      "get_slice": [
+        "1s",
+        "1s",
+        "1h2m3.5s",
+        "-1ns"
+      ],
+      "getter": {
+        "value": [
+          "1000000000",
+          "1000000000",
+          "3723500000000",
+          "-1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1s",
+      "error": null,
+      "value": "[1s,1s,1h2m3.5s,-1ns,1s]",
+      "get_slice": [
+        "1s",
+        "1s",
+        "1h2m3.5s",
+        "-1ns",
+        "1s"
+      ],
+      "getter": {
+        "value": [
+          "1000000000",
+          "1000000000",
+          "3723500000000",
+          "-1",
+          "1000000000"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": " 1s",
+      "error": "time: invalid duration \" 1s\"",
+      "value": "[1s,1s,1h2m3.5s,-1ns,1s]",
+      "get_slice": [
+        "1s",
+        "1s",
+        "1h2m3.5s",
+        "-1ns",
+        "1s"
+      ],
+      "getter": {
+        "value": [
+          "1000000000",
+          "1000000000",
+          "3723500000000",
+          "-1",
+          "1000000000"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "1s",
+        "1h2m3.5s",
+        "-1ns"
+      ],
+      "error": null,
+      "value": "[1s,1h2m3.5s,-1ns]",
+      "get_slice": [
+        "1s",
+        "1h2m3.5s",
+        "-1ns"
+      ],
+      "getter": {
+        "value": [
+          "1000000000",
+          "3723500000000",
+          "-1"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "1s",
+        "1h2m3.5s",
+        "-1ns",
+        "1"
+      ],
+      "error": "time: missing unit in duration \"1\"",
+      "value": "[1s,1h2m3.5s,-1ns]",
+      "get_slice": [
+        "1s",
+        "1h2m3.5s",
+        "-1ns"
+      ],
+      "getter": {
+        "value": [
+          "1000000000",
+          "3723500000000",
+          "-1"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [],
+      "error": null,
+      "value": "[]",
+      "get_slice": [],
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "op": "set",
+      "arg": "1s,2m",
+      "error": null,
+      "value": "[1s,2m0s]",
+      "get_slice": [
+        "1s",
+        "2m0s"
+      ],
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000"
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "arg": "1s,2m",
+      "error": null,
+      "value": "[1s,2m0s,1s,2m0s]",
+      "get_slice": [
+        "1s",
+        "2m0s",
+        "1s",
+        "2m0s"
+      ],
+      "getter": {
+        "value": [
+          "1000000000",
+          "120000000000",
+          "1000000000",
+          "120000000000"
+        ]
+      }
+    }
+  ]
+}

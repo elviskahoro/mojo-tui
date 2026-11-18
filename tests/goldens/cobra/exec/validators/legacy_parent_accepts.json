@@ -1,0 +1,15 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "legacy-parent",
+    "nope"
+  ],
+  "writers": "set",
+  "out": "run: root legacy-parent args=[\"nope\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root legacy-parent",
+  "changed_flags": []
+}

@@ -1,0 +1,60 @@
+{
+  "input": {
+    "name": "valid_01",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "stringToInt",
+        "name": "flag",
+        "short": "f",
+        "default": "a=1",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=b=-3"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "stringToInt",
+        "value": "[b=-3]",
+        "def_value": "[a=1]",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": {
+            "b": "-3"
+          }
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag stringToInt   the flag (default [a=1])\n"
+  }
+}

@@ -1,0 +1,26 @@
+
+  [38;2;223;219;221mTest multiline flag descriptions[m                                              
+         
+  [1;38;2;107;80;255mUSAGE[m  
+         
+  [48;2;47;46;54m                                 [m
+  [48;2;47;46;54m  [m[38;2;223;219;221;48;2;47;46;54m[38;2;114;114;255;48;2;47;46;54mmultiline[m[38;2;96;95;107;48;2;47;46;54m [command][m[38;2;96;95;107;48;2;47;46;54m [--flags][m[m[48;2;47;46;54m  [m
+  [48;2;47;46;54m                                 [m
+            
+  [1;38;2;107;80;255mCOMMANDS[m  
+            
+    [38;2;255;121;208mcompletion[m[38;2;96;95;107m [command][m  [38;2;223;219;221mGenerate the autocompletion script for the specified shell[m
+    [38;2;255;121;208mhelp[m[38;2;96;95;107m [command][m        [38;2;223;219;221mHelp about any command[m
+         
+  [1;38;2;107;80;255mFLAGS[m  
+         
+    [38;2;18;199;143m--format[m              [38;2;223;219;221mPretty-Print the output using a Go template or one of the following special values[m                                 
+                          [38;2;223;219;221m'table':            Print output in table format with column headers (default)[m                                     
+                          [38;2;223;219;221m'table TEMPLATE':   Print output in table format using the given Go template[m                                       
+                          [38;2;223;219;221m'json':             Print in JSON format[m                                                                           
+                          [38;2;223;219;221m'TEMPLATE':         Print output using the given Go template.[m                                                      
+                          [38;2;223;219;221mRefer to https://docs.docker.com/go/formatting/ for more information about formatting output with templates[m[38;2;133;131;146m (table)[m
+    [38;2;18;199;143m-h --help[m             [38;2;223;219;221mHelp for multiline[m
+    [38;2;18;199;143m--simple[m              [38;2;223;219;221mA simple single-line flag[m
+    [38;2;18;199;143m-v --version[m          [38;2;223;219;221mVersion for multiline[m
+

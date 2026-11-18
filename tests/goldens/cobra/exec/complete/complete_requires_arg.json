@@ -1,0 +1,14 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  prog __complete [command-line]\n\nAliases:\n  __complete, __completeNoDesc\n\nFlags:\n  -h, --help[=true|false]   help for __complete\n\nGlobal Flags:\n      --pbool[=true|false]   persistent bool\n  -p, --pflag string         persistent flag\n\n",
+  "err": "Error: requires at least 1 arg(s), only received 0\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "requires at least 1 arg(s), only received 0",
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

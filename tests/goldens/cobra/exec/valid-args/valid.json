@@ -1,0 +1,14 @@
+{
+  "fixture": "valid-args",
+  "argv": [
+    "pod"
+  ],
+  "writers": "set",
+  "out": "run: root args=[\"pod\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root",
+  "changed_flags": []
+}

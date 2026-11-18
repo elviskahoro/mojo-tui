@@ -1,0 +1,10 @@
+Usage:
+  prog echo [flags]
+
+Flags:
+  -b, --bool[=true|false]   a bool
+  -s, --str string          a string
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

@@ -1,0 +1,57 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      10,
+      4
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "inline (relative cursor)",
+    "profile": "TrueColor",
+    "scroll_optim": false,
+    "term": "xterm-256color",
+    "terminal_size": [
+      10,
+      10
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        3,
+        3
+      ],
+      "frame": "aaa\nbbb\nccc\nddd",
+      "op": "draw+render",
+      "out": "\raaa\r\nbbb\r\nccc\r\nddd"
+    },
+    {
+      "cursor_after": [
+        3,
+        3
+      ],
+      "op": "frame buffer Resize(10,2)",
+      "out": ""
+    },
+    {
+      "cursor_after": [
+        0,
+        1
+      ],
+      "frame": "aaa\nbbb",
+      "op": "draw+render",
+      "out": "\r\u001bM\u001b[J\u001bM"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "input": {
+    "name": "valid_then_invalid",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bytesHex",
+        "name": "flag",
+        "short": "f",
+        "default": "ff",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=01",
+      "--flag=1",
+      "pos"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"1\" for \"-f, --flag\" flag: encoding/hex: odd length hex string",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "1",
+      "cause": "encoding/hex: odd length hex string"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "bytesHex",
+        "value": "01",
+        "def_value": "FF",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "01"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag bytesHex   the flag (default FF)\n"
+  }
+}

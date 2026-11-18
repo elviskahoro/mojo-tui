@@ -1,0 +1,14 @@
+{
+  "fixture": "prefix",
+  "argv": [
+    "sa"
+  ],
+  "writers": "set",
+  "out": "run: root echo args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root echo",
+  "changed_flags": []
+}

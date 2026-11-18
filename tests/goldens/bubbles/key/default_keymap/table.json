@@ -1,0 +1,91 @@
+[
+  {
+    "field": "LineUp",
+    "keys": [
+      "up",
+      "k"
+    ],
+    "keys_nil": false,
+    "help_key": "↑/k",
+    "help_desc": "up",
+    "enabled": true
+  },
+  {
+    "field": "LineDown",
+    "keys": [
+      "down",
+      "j"
+    ],
+    "keys_nil": false,
+    "help_key": "↓/j",
+    "help_desc": "down",
+    "enabled": true
+  },
+  {
+    "field": "PageUp",
+    "keys": [
+      "b",
+      "pgup"
+    ],
+    "keys_nil": false,
+    "help_key": "b/pgup",
+    "help_desc": "page up",
+    "enabled": true
+  },
+  {
+    "field": "PageDown",
+    "keys": [
+      "f",
+      "pgdown",
+      "space"
+    ],
+    "keys_nil": false,
+    "help_key": "f/pgdn",
+    "help_desc": "page down",
+    "enabled": true
+  },
+  {
+    "field": "HalfPageUp",
+    "keys": [
+      "u",
+      "ctrl+u"
+    ],
+    "keys_nil": false,
+    "help_key": "u",
+    "help_desc": "½ page up",
+    "enabled": true
+  },
+  {
+    "field": "HalfPageDown",
+    "keys": [
+      "d",
+      "ctrl+d"
+    ],
+    "keys_nil": false,
+    "help_key": "d",
+    "help_desc": "½ page down",
+    "enabled": true
+  },
+  {
+    "field": "GotoTop",
+    "keys": [
+      "home",
+      "g"
+    ],
+    "keys_nil": false,
+    "help_key": "g/home",
+    "help_desc": "go to start",
+    "enabled": true
+  },
+  {
+    "field": "GotoBottom",
+    "keys": [
+      "end",
+      "G"
+    ],
+    "keys_nil": false,
+    "help_key": "G/end",
+    "help_desc": "go to end",
+    "enabled": true
+  }
+]

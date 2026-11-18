@@ -1,0 +1,32 @@
+{
+  "final_flags": [
+    {
+      "name": "flag",
+      "shorthand": "é",
+      "type": "bool",
+      "value": "false",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": false
+      }
+    }
+  ],
+  "ops": [
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "flag",
+        "é"
+      ],
+      "panic": "\"é\" shorthand is more than one ASCII character",
+      "output": "\"é\" shorthand is more than one ASCII character"
+    }
+  ],
+  "set_name": "defs"
+}

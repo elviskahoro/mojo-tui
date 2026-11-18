@@ -1,0 +1,84 @@
+{
+  "name": "flaggroups-persistent-one-required-fail",
+  "config": {},
+  "root": {
+    "use": "testcmd",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "a",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "b",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "c",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "d",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "e",
+        "type": "string",
+        "usage": "",
+        "persistent": true
+      },
+      {
+        "name": "f",
+        "type": "string",
+        "usage": "",
+        "persistent": true
+      },
+      {
+        "name": "g",
+        "type": "string",
+        "usage": "",
+        "persistent": true
+      }
+    ],
+    "flag_groups": [
+      {
+        "kind": "one_required",
+        "flags": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "kind": "one_required",
+        "flags": [
+          "e",
+          "f"
+        ]
+      },
+      {
+        "kind": "mutually_exclusive",
+        "flags": [
+          "e",
+          "f"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "use": "subcmd",
+        "runnable": true,
+        "flags": [
+          {
+            "name": "subonly",
+            "type": "string",
+            "usage": ""
+          }
+        ]
+      }
+    ]
+  }
+}

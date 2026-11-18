@@ -1,0 +1,17 @@
+{
+  "name": "complete-no-desc-flag",
+  "config": {},
+  "root": {
+    "use": "prog",
+    "runnable": true,
+    "completion_options": {
+      "disable_no_desc_flag": true
+    },
+    "commands": [
+      {
+        "use": "sub",
+        "runnable": true
+      }
+    ]
+  }
+}

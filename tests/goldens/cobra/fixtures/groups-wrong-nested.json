@@ -1,0 +1,27 @@
+{
+  "name": "groups-wrong-nested",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "a",
+        "groups": [
+          {
+            "id": "g1",
+            "title": "G1"
+          }
+        ],
+        "runnable": true,
+        "commands": [
+          {
+            "use": "b",
+            "group_id": "g2",
+            "runnable": true
+          }
+        ]
+      }
+    ]
+  }
+}

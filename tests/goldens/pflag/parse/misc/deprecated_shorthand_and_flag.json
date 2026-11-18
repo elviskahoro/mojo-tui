@@ -1,0 +1,61 @@
+{
+  "input": {
+    "name": "deprecated_shorthand_and_flag",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "int",
+        "name": "num",
+        "short": "n",
+        "usage": "num usage",
+        "deprecated": "gone",
+        "shorthand_deprecated": "use --num"
+      }
+    ],
+    "args": [
+      "-n",
+      "3",
+      "--num=4"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "Flag shorthand -n has been deprecated, use --num\nFlag --num has been deprecated, gone\nFlag --num has been deprecated, gone\n",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "num"
+    ],
+    "visit_order": [
+      "num"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "num",
+        "shorthand": "n",
+        "type": "int",
+        "value": "4",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": true,
+        "deprecated": "gone",
+        "shorthand_deprecated": "use --num",
+        "getter": {
+          "value": "4"
+        }
+      }
+    ],
+    "flag_usages": ""
+  }
+}

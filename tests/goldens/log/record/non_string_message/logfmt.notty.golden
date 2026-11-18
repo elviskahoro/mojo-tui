@@ -1,0 +1,3 @@
+level=info msg=42
+level=info msg=boom
+level=info msg="[1 2]"

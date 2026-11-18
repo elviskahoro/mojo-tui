@@ -1,0 +1,16 @@
+{
+  "name": "script-a-very-long-program-name-over-36-chars",
+  "config": {},
+  "root": {
+    "use": "a-very-long-program-name-over-36-chars",
+    "short": "Program",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "sub",
+        "short": "Sub command",
+        "runnable": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      20,
+      3
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "inline (relative cursor)",
+    "profile": "TrueColor",
+    "scroll_optim": false,
+    "term": "xterm-256color",
+    "terminal_size": [
+      20,
+      10
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        5,
+        2
+      ],
+      "frame": "Hello, World!\nsecond\nthird",
+      "op": "draw+render",
+      "out": "\rHello, World!\r\nsecond\r\nthird"
+    }
+  ]
+}

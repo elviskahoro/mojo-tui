@@ -1,0 +1,31 @@
+{
+  "name": "disable-flag-parsing",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "req",
+        "type": "string",
+        "usage": "required persistent",
+        "persistent": true,
+        "required": true
+      },
+      {
+        "name": "pv",
+        "type": "bool",
+        "default": "false",
+        "usage": "",
+        "persistent": true
+      }
+    ],
+    "commands": [
+      {
+        "use": "raw",
+        "runnable": true,
+        "disable_flag_parsing": true
+      }
+    ]
+  }
+}

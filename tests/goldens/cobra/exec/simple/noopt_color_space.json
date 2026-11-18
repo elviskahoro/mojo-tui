@@ -1,0 +1,15 @@
+{
+  "fixture": "simple",
+  "argv": [
+    "--color",
+    "never"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "Error: unknown command \"never\" for \"simple\"\nRun 'simple --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"never\" for \"simple\"",
+  "command_path": "simple",
+  "changed_flags": []
+}

@@ -1,0 +1,8 @@
+Usage:
+  root legacy-parent
+  root legacy-parent [command]
+
+Available Commands:
+  kid         
+
+Use "root legacy-parent [command] --help" for more information about a command.

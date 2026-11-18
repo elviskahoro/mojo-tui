@@ -1,0 +1,27 @@
+{
+  "setup": {
+    "height": 3,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 10,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "ShowCursor; SetKeyboardEnhancements(3); Flush",
+      "out": "\u001b[?25l\u001b[?25h\u001b[=3;1u\u001b[?25h"
+    },
+    {
+      "op": "EnterAltScreen; Flush",
+      "out": "\u001b[?25l\u001b[?1049h\u001b[?25h\u001b[=3;1u\u001b[?25h"
+    },
+    {
+      "op": "EnterAltScreen again; Flush",
+      "out": "\u001b[?25l\u001b[?1049h\u001b[?25h\u001b[=3;1u\u001b[?25h"
+    },
+    {
+      "op": "ExitAltScreen; Flush",
+      "out": "\u001b[?25l\u001b[?1049l\u001b[?25h\u001b[=3;1u\u001b[?25h"
+    }
+  ]
+}

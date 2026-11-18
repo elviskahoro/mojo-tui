@@ -1,0 +1,246 @@
+{
+  "final_flags": [
+    {
+      "name": "flag",
+      "shorthand": "f",
+      "type": "bool",
+      "value": "true",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "changed": true,
+      "hidden": true,
+      "deprecated": "gone",
+      "shorthand_deprecated": "use --flag",
+      "annotations": {
+        "empty": [],
+        "k": [
+          "v3"
+        ]
+      },
+      "getter": {
+        "value": true
+      }
+    }
+  ],
+  "ops": [
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "flag",
+        "f"
+      ],
+      "output": ""
+    },
+    {
+      "op": "set",
+      "args": [
+        "nope",
+        "1"
+      ],
+      "error": {
+        "message": "no such flag -nope",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NO_SUCH_FLAG",
+        "is_usage_error": false,
+        "specified_name": "nope",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "set",
+      "args": [
+        "flag",
+        "maybe"
+      ],
+      "error": {
+        "message": "invalid argument \"maybe\" for \"-f, --flag\" flag: must be true or false",
+        "go_type": "*pflag.InvalidValueError",
+        "kind": "INVALID_VALUE",
+        "is_usage_error": true,
+        "flag": "flag",
+        "value": "maybe",
+        "cause": "must be true or false"
+      },
+      "output": ""
+    },
+    {
+      "op": "set",
+      "args": [
+        "flag",
+        "true"
+      ],
+      "output": ""
+    },
+    {
+      "op": "set_annotation",
+      "args": [
+        "nope",
+        "k"
+      ],
+      "error": {
+        "message": "no such flag -nope",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NO_SUCH_FLAG",
+        "is_usage_error": false,
+        "specified_name": "nope",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "set_annotation",
+      "args": [
+        "flag",
+        "k",
+        "v1",
+        "v2"
+      ],
+      "output": ""
+    },
+    {
+      "op": "set_annotation",
+      "args": [
+        "flag",
+        "k",
+        "v3"
+      ],
+      "output": ""
+    },
+    {
+      "op": "set_annotation",
+      "args": [
+        "flag",
+        "empty"
+      ],
+      "output": ""
+    },
+    {
+      "op": "mark_deprecated",
+      "args": [
+        "nope",
+        "m"
+      ],
+      "error": {
+        "message": "flag \"nope\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "nope",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "mark_deprecated",
+      "args": [
+        "flag",
+        ""
+      ],
+      "error": {
+        "message": "deprecated message for flag \"flag\" must be set",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "mark_shorthand_deprecated",
+      "args": [
+        "nope",
+        "m"
+      ],
+      "error": {
+        "message": "flag \"nope\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "nope",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "mark_shorthand_deprecated",
+      "args": [
+        "flag",
+        ""
+      ],
+      "error": {
+        "message": "deprecated message for flag \"flag\" must be set",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "mark_hidden",
+      "args": [
+        "nope"
+      ],
+      "error": {
+        "message": "flag \"nope\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "nope",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "mark_shorthand_deprecated",
+      "args": [
+        "flag",
+        "use --flag"
+      ],
+      "output": ""
+    },
+    {
+      "op": "mark_deprecated",
+      "args": [
+        "flag",
+        "gone"
+      ],
+      "output": ""
+    },
+    {
+      "op": "changed",
+      "args": [
+        "flag"
+      ],
+      "result": true,
+      "output": ""
+    },
+    {
+      "op": "changed",
+      "args": [
+        "nope"
+      ],
+      "result": false,
+      "output": ""
+    },
+    {
+      "op": "n_flag",
+      "args": [],
+      "result": 1,
+      "output": ""
+    },
+    {
+      "op": "has_flags",
+      "args": [],
+      "result": true,
+      "output": ""
+    },
+    {
+      "op": "has_available_flags",
+      "args": [],
+      "result": false,
+      "output": ""
+    }
+  ],
+  "set_name": "marks"
+}

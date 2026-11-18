@@ -1,0 +1,2 @@
+level=info msg=m a="missing value" b=c
+level=info msg=m a="missing value" b="missing value"

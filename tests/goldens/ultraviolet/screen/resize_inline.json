@@ -1,0 +1,23 @@
+{
+  "setup": {
+    "height": 3,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 10,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "Display(\"aaaa\\nbbbb\\ncccc\")",
+      "out": "\r\u001b[Jaaaa\r\nbbbb\r\ncccc"
+    },
+    {
+      "op": "Resize(8,2); Display(\"aaaa\\nbbbb\")",
+      "out": "\r\u001b[2A\u001b[Jaaaa\r\nbbbb\r"
+    },
+    {
+      "op": "Resize(12,4); Display(\"aaaa\\nbbbb\\ncccc\\ndddd\")",
+      "out": "\u001b[A\u001b[Jaaaa\r\nbbbb\r\ncccc\r\ndddd\r"
+    }
+  ]
+}

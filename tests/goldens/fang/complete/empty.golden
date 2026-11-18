@@ -1,0 +1,14 @@
+check	needs at least two args
+completion	Generate the autocompletion script for the specified shell
+db	database commands
+fail	returns a long non-usage error
+fail-empty	returns an empty error message
+fail-multiline	returns a multi-line error
+fail-usage	returns a user error that looks like a usage error
+help	Help about any command
+login	flags with requirements and groups
+none	accepts no args
+one	accepts at most one arg
+pick	pick a colour
+serve	start the HTTP server
+:4

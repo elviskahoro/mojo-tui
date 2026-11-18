@@ -1,0 +1,58 @@
+{
+  "input": {
+    "name": "deprecated_usage_alias",
+    "set": {
+      "name": "bob",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "alias_dir_src",
+      "normalizer_after": 1
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "src",
+        "usage": "src directory or file",
+        "deprecated": "use --dest"
+      }
+    ],
+    "args": [
+      "--dir=x"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "Flag --dir has been deprecated, use --dest\n",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "src"
+    ],
+    "visit_order": [
+      "src"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "src",
+        "shorthand": "",
+        "type": "string",
+        "value": "x",
+        "def_value": "",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": true,
+        "deprecated": "use --dest",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "x"
+        }
+      }
+    ],
+    "flag_usages": ""
+  }
+}

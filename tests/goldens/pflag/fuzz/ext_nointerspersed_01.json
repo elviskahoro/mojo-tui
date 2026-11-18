@@ -1,0 +1,839 @@
+{
+  "rows": [
+    {
+      "argv": [
+        "--name",
+        "-s",
+        "",
+        "--name=v",
+        "-x3",
+        "-a"
+      ],
+      "error": null,
+      "args": [
+        "",
+        "--name=v",
+        "-x3",
+        "-a"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "-s"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-q",
+        "-d",
+        "",
+        "--old",
+        "a,b"
+      ],
+      "error": "invalid argument \"\" for \"-d, --dur\" flag: must be a duration like \"30s\" or \"5m\"",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "old": "true"
+      },
+      "output": "Flag shorthand -q has been deprecated, use -a\nFlag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "-1",
+        "-vab"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-d",
+        "-uk",
+        "--unknown=1",
+        "a,b"
+      ],
+      "error": "invalid argument \"-uk\" for \"-d, --dur\" flag: must be a duration like \"30s\" or \"5m\"",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "-u",
+        "-ab",
+        "--unknown"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-vab",
+        "-d",
+        "--list=c"
+      ],
+      "error": "invalid argument \"--list=c\" for \"-d, --dur\" flag: must be a duration like \"30s\" or \"5m\"",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "name": "v",
+        "verbose": "1"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "-uk",
+        "-",
+        "-n",
+        "-x"
+      ],
+      "error": null,
+      "args": [
+        "-uk",
+        "-",
+        "-n",
+        "-x"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--old",
+        "-q",
+        "-u",
+        "--name",
+        "--unknown=1"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "old": "true"
+      },
+      "output": "Flag --old has been deprecated, use --alpha\nFlag shorthand -q has been deprecated, use -a\nFlag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "-",
+        "-u",
+        "--unknown=1",
+        "-n5",
+        "-vv"
+      ],
+      "error": null,
+      "args": [
+        "-",
+        "-u",
+        "--unknown=1",
+        "-n5",
+        "-vv"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u",
+        "value",
+        "-a",
+        "-h",
+        "--tri=maybe",
+        "-1"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-vab",
+        "x",
+        "-ox",
+        "--list=c"
+      ],
+      "error": null,
+      "args": [
+        "x",
+        "-ox",
+        "--list=c"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "verbose": "1"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "--unknown",
+        "-n5",
+        "-d",
+        "-a",
+        "-1"
+      ],
+      "error": null,
+      "args": [
+        "-",
+        "--unknown",
+        "-n5",
+        "-d",
+        "-a",
+        "-1"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--tri=maybe",
+        "-h",
+        "-d",
+        "-n=",
+        "-t",
+        "-"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "tri": "maybe"
+      },
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-q",
+        "-n=",
+        "1e3"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "old": "true"
+      },
+      "output": "Flag shorthand -q has been deprecated, use -a\nFlag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "-vv",
+        "-u",
+        "-ab"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "verbose": "2"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-r",
+        "1e3",
+        "-t",
+        "",
+        "-u"
+      ],
+      "error": null,
+      "args": [
+        "",
+        "-u"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "ratio": "1000",
+        "tri": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n",
+        "-s",
+        "-x",
+        "-a"
+      ],
+      "error": "invalid argument \"-s\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-h",
+        "-vv",
+        "-u",
+        "-n="
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-h",
+        "-o",
+        "",
+        "-ab",
+        "-uk",
+        "-v"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "-1",
+        "-s",
+        "--name",
+        "-u"
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-q",
+        "--tri=maybe",
+        "-vv",
+        "",
+        "--unknown=1"
+      ],
+      "error": "invalid argument \"\" for \"-v, --verbose\" flag: strconv.ParseInt: parsing \"\": invalid syntax",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "old": "true",
+        "tri": "maybe",
+        "verbose": "1"
+      },
+      "output": "Flag shorthand -q has been deprecated, use -a\nFlag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "-t",
+        "-v",
+        "--unknown=1",
+        "-vab",
+        "-s",
+        "-a"
+      ],
+      "error": "unknown flag: --unknown",
+      "error_kind": "UNKNOWN_FLAG",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "tri": "true",
+        "verbose": "1"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n",
+        "--name",
+        "-1",
+        "1s",
+        "-n=",
+        "-ox"
+      ],
+      "error": "invalid argument \"--name\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--tri=maybe",
+        "-d",
+        "-n",
+        "-vab",
+        "-uk"
+      ],
+      "error": "invalid argument \"-n\" for \"-d, --dur\" flag: must be a duration like \"30s\" or \"5m\"",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "tri": "maybe"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-ab",
+        "-n=",
+        "-ab",
+        "--tri=maybe"
+      ],
+      "error": "invalid argument \"=\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "value",
+        "1s"
+      ],
+      "error": null,
+      "args": [
+        "value",
+        "1s"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-h",
+        "-q",
+        "-n=",
+        "-t",
+        "-ox"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "1e3",
+        "-n",
+        "-d",
+        "-1"
+      ],
+      "error": null,
+      "args": [
+        "1e3",
+        "-n",
+        "-d",
+        "-1"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-h",
+        "-v"
+      ],
+      "error": "pflag: help requested",
+      "error_kind": "HELP",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": "Usage of test:\n  -a, --alpha[=true|false]    alpha usage\n  -b, --beta[=true|false]     beta usage\n  -d, --dur duration          dur usage\n  -x, --level int[=9]         level usage\n  -s, --list strings          list usage\n      --name string           name usage\n  -n, --num int               num usage\n  -o, --opt string[=\"dflt\"]   opt usage\n  -r, --ratio float           ratio usage\n  -t, --tri[=true]            tri usage\n  -v, --verbose count         verbose usage\n"
+    },
+    {
+      "argv": [
+        "--name=v"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--list=c",
+        "-d",
+        "-n=",
+        "-ox"
+      ],
+      "error": "invalid argument \"-n=\" for \"-d, --dur\" flag: must be a duration like \"30s\" or \"5m\"",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "list": "[c]"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-",
+        "--name",
+        "--name",
+        "-h"
+      ],
+      "error": null,
+      "args": [
+        "-",
+        "--name",
+        "--name",
+        "-h"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-d",
+        "--list=c"
+      ],
+      "error": "invalid argument \"--list=c\" for \"-d, --dur\" flag: must be a duration like \"30s\" or \"5m\"",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-o",
+        "-u"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "opt": "dflt"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "a,b",
+        "-a",
+        "--list=c",
+        "x"
+      ],
+      "error": null,
+      "args": [
+        "a,b",
+        "-a",
+        "--list=c",
+        "x"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--tri=maybe",
+        "-1",
+        "-r",
+        "-ox",
+        "-r",
+        "-n="
+      ],
+      "error": "unknown shorthand flag: '1' in -1",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "tri": "maybe"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "1s",
+        "-r",
+        "-s",
+        "-v",
+        "",
+        "-v"
+      ],
+      "error": null,
+      "args": [
+        "1s",
+        "-r",
+        "-s",
+        "-v",
+        "",
+        "-v"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-r",
+        "-h"
+      ],
+      "error": "invalid argument \"-h\" for \"-r, --ratio\" flag: must be a number",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--old",
+        "-ox"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "level": "9",
+        "old": "true",
+        "opt": "dflt"
+      },
+      "output": "Flag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "-a",
+        "-t",
+        "--name",
+        "-ab",
+        "-u"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "name": "-ab",
+        "tri": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "1e3",
+        "--unknown",
+        "-uk",
+        "-u",
+        "-x3"
+      ],
+      "error": null,
+      "args": [
+        "1e3",
+        "--unknown",
+        "-uk",
+        "-u",
+        "-x3"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-t",
+        "value"
+      ],
+      "error": null,
+      "args": [
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "tri": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "-s",
+        "-a",
+        "-r"
+      ],
+      "error": null,
+      "args": [
+        "-s",
+        "-a",
+        "-r"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-d",
+        "--unknown=1",
+        "-x",
+        "-1"
+      ],
+      "error": "invalid argument \"--unknown=1\" for \"-d, --dur\" flag: must be a duration like \"30s\" or \"5m\"",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n",
+        "--tri=maybe",
+        "1e3",
+        "-ab",
+        "-n="
+      ],
+      "error": "invalid argument \"--tri=maybe\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "-ab",
+        "-ox",
+        "--list=c",
+        "a,b"
+      ],
+      "error": null,
+      "args": [
+        "a,b"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "level": "9",
+        "list": "[c]",
+        "opt": "dflt"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-vab",
+        "-q",
+        "-u",
+        "-n=",
+        "-h"
+      ],
+      "error": "unknown shorthand flag: 'u' in -u",
+      "error_kind": "UNKNOWN_SHORTHAND",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "old": "true",
+        "verbose": "1"
+      },
+      "output": "Flag shorthand -q has been deprecated, use -a\nFlag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "--",
+        "--old",
+        "a,b",
+        "--"
+      ],
+      "error": null,
+      "args": [
+        "--old",
+        "a,b",
+        "--"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-x"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "level": "9"
+      },
+      "output": ""
+    }
+  ],
+  "seed": 5,
+  "set": {
+    "name": "test",
+    "sort_flags": true,
+    "interspersed": false,
+    "unknown_flags": "error",
+    "normalizer": "identity"
+  }
+}

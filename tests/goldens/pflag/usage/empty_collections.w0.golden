@@ -1,0 +1,17 @@
+      --e-bytesHex bytesHex               empty bytesHex
+      --e-bytesBase64 bytesBase64         empty bytesBase64
+      --e-boolSlice bools                 empty boolSlice (default [])
+      --e-intSlice ints                   empty intSlice
+      --e-int32Slice int32Slice           empty int32Slice (default [])
+      --e-int64Slice int64Slice           empty int64Slice (default [])
+      --e-uintSlice uints                 empty uintSlice (default [])
+      --e-float32Slice float32Slice       empty float32Slice (default [])
+      --e-float64Slice float64Slice       empty float64Slice (default [])
+      --e-durationSlice durationSlice     empty durationSlice (default [])
+      --e-ipSlice ipSlice                 empty ipSlice (default [])
+      --e-ipNetSlice ipNetSlice           empty ipNetSlice (default [])
+      --e-stringSlice strings             empty stringSlice
+      --e-stringArray stringArray         empty stringArray
+      --e-stringToString stringToString   empty stringToString (default [])
+      --e-stringToInt stringToInt         empty stringToInt (default [])
+      --e-stringToInt64 stringToInt64     empty stringToInt64 (default [])

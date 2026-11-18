@@ -1,0 +1,29 @@
+Unknown help topic [`nope`]
+Usage:
+  app [command]
+
+Examples:
+app serve --addr=:9090 -c ./config.toml
+app db migrate 42
+
+Available Commands:
+  check          needs at least two args
+  completion     Generate the autocompletion script for the specified shell
+  db             database commands
+  fail           returns a long non-usage error
+  fail-empty     returns an empty error message
+  fail-multiline returns a multi-line error
+  fail-usage     returns a user error that looks like a usage error
+  help           Help about any command
+  login          flags with requirements and groups
+  none           accepts no args
+  one            accepts at most one arg
+  pick           pick a colour
+  serve          start the HTTP server
+
+Flags:
+  -c, --config string      config file path
+      --log-level string   log level: debug, info, warn, error (default "info")
+  -V, --verbose count      increase verbosity (repeatable)
+
+Use "app [command] --help" for more information about a command.

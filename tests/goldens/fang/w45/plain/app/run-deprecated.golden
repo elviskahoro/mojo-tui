@@ -1,0 +1,2 @@
+Command "reset" is deprecated, use "db migrate 0" instead
+ran "app db reset" args=[]

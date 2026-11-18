@@ -1,0 +1,27 @@
+{
+  "setup": {
+    "height": 2,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 10,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "SetProgramStatus(working 40%); Flush",
+      "out": "\u001b]7501;state=working:progress=40\u0007"
+    },
+    {
+      "op": "Reset; Flush",
+      "out": "\u001b[?25h"
+    },
+    {
+      "op": "Restore; Flush",
+      "out": "\u001b[?25l\u001b]7501;state=working:progress=40\u0007\r\n\u001b[A\u001b[J"
+    },
+    {
+      "op": "SetProgramStatus(nil); Flush",
+      "out": "\u001b]7501;state=clear\u0007"
+    }
+  ]
+}

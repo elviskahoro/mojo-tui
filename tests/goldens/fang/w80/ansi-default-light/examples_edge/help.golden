@@ -1,0 +1,39 @@
+
+  [30mExamples edge cases[m                                                           
+         
+  [1;94mUSAGE[m  
+         
+  [107m                                                                            [m
+  [107m  [m[30;107m[94;107mex[m[90;107m [command][m[90;107m [--flags][m[m[107m  [m[107m                                                  [m
+  [107m                                                                            [m
+            
+  [1;94mEXAMPLES[m  
+            
+  [107m                                                                            [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m  [m[30;107m[94;107mexx[m[90;107m [m[91;107mrun[m[90;107m [m[32;107m--flag=[m[30;107mvalue[m[90;107m [m[91;107m'single[m[90;107m [m[91;107mquoted[m[90;107m [m[91;107mwords[m[90;107m [m[91;107mhere'[m[90;107m [m[32;107m-q[m[m[107m  [m[107m                      [m
+  [107m  [m[30;107m[94;107mex[m[90;107m [m[91;107mrun[m[90;107m [m[91;107mnested[m[90;107m [m[30;107mdeep[m[90;107m [m[32;107m--k=[m[30;107m"v[m[90;107m [m[30;107mw"[m[90;107m [m[90;107m>[m[90;107m [m[90;107mout.log[m[90;107m [m[90;107m2>>[m[90;107m [m[90;107merr.log[m[90;107m [m[90;107m&>[m[90;107m [m[90;107mall.log[m[m[107m  [m[107m           [m
+  [107m  [m[30;107m[32;107mA=[m[30;107m1[m[90;107m [m[32;107mB=[m[91;107m"two[m[90;107m [m[91;107mwords"[m[90;107m [m[32;107mC=[m[30;107m'x'[m[90;107m [m[94;107mex[m[90;107m [m[91;107mrun[m[m[107m  [m[107m                                          [m
+  [107m  [m[30;107m[94;107mex[m[90;107m [m[91;107mrun[m[90;107m [m[90;107m\[m[m[107m  [m[107m                                                                [m
+  [107m  [m[30;107m[90;107m  [m[32;107m--continued[m[m[107m  [m[107m                                                           [m
+  [107m  [m[30;107m[94;107mex[m[90;107m [m[91;107mrun[m[90;107m [m[90;107m|[m[90;107m [m[30;107mgrep[m[90;107m [m[30;107mx[m[90;107m [m[90;107m||[m[90;107m [m[30;107mtrue[m[90;107m [m[90;107m&&[m[90;107m [m[30;107mecho[m[90;107m [m[30;107mdone[m[90;107m [m[90;107m-[m[90;107m [m[90;107m&[m[m[107m  [m[107m                                [m
+  [107m  [m[30;107m[94;107mex[m[90;107m [m[30;107mthis-is-a-very-long-line-that-will-certainly-be-truncated-at-narrow-…[m[90;107m[m[32;107m[m[30;107m[m[m[107m  [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m  [m[30;107m[90;107m# comment with  two  spaces[m[m[107m  [m[107m                                             [m
+  [107m  [m[30;107m[30;107m#not-a-comment-without-space[m[m[107m  [m[107m                                            [m
+  [107m  [m[30;107m[94;107mex[m[90;107m [m[30;107munknown[m[90;107m [m[30;107mtokens[m[90;107m [m[30;107mcollapsed[m[m[107m  [m[107m                                             [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m                                                                            [m
+            
+  [1;94mCOMMANDS[m  
+            
+    [91mcompletion[m[90m [command][m  [30mGenerate the autocompletion script for the specified shell[m
+    [91mhelp[m[90m [command][m        [30mHelp about any command[m
+    [91mrun[m[90m [command][m         [30mRun things[m
+         
+  [1;94mFLAGS[m  
+         
+    [32m-h --help[m             [30mHelp for ex[m
+    [32m-q --quiet[m            [30mQuiet[m
+    [32m-v --version[m          [30mVersion for ex[m
+

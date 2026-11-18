@@ -1,0 +1,56 @@
+{
+  "name": "groups",
+  "config": {},
+  "root": {
+    "use": "root",
+    "short": "Root",
+    "groups": [
+      {
+        "id": "core",
+        "title": "Core Commands:"
+      },
+      {
+        "id": "extra",
+        "title": "Extra Commands:"
+      },
+      {
+        "id": "help",
+        "title": "Help Commands:"
+      }
+    ],
+    "runnable": true,
+    "help_command_group_id": "help",
+    "completion_command_group_id": "help",
+    "commands": [
+      {
+        "use": "start",
+        "short": "Start it",
+        "group_id": "core",
+        "runnable": true
+      },
+      {
+        "use": "stop",
+        "short": "Stop it",
+        "group_id": "core",
+        "runnable": true
+      },
+      {
+        "use": "plug",
+        "short": "Plug it",
+        "group_id": "extra",
+        "runnable": true
+      },
+      {
+        "use": "loose",
+        "short": "No group",
+        "runnable": true
+      },
+      {
+        "use": "hidden",
+        "group_id": "core",
+        "hidden": true,
+        "runnable": true
+      }
+    ]
+  }
+}

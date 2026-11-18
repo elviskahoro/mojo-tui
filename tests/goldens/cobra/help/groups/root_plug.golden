@@ -1,0 +1,7 @@
+Plug it
+
+Usage:
+  root plug [flags]
+
+Flags:
+  -h, --help[=true|false]   help for plug

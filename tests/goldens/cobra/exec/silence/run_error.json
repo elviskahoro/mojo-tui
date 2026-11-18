@@ -1,0 +1,14 @@
+{
+  "fixture": "silence",
+  "argv": [
+    "sub"
+  ],
+  "writers": "set",
+  "out": "run: root sub args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "boom",
+  "command_path": "root sub",
+  "changed_flags": []
+}

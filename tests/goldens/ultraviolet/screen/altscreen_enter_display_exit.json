@@ -1,0 +1,31 @@
+{
+  "setup": {
+    "height": 4,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 20,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "Display(\"inline\")",
+      "out": "\r\u001b[Jinline"
+    },
+    {
+      "op": "EnterAltScreen; Flush",
+      "out": "\u001b[?1049h\u001b[?25l"
+    },
+    {
+      "op": "Display(\"full\\nscreen\")",
+      "out": "\u001b[H\u001b[2Jfull\r\nscreen"
+    },
+    {
+      "op": "ExitAltScreen; Flush",
+      "out": "\u001b[?1049l\u001b[?25l"
+    },
+    {
+      "op": "Display(\"inline again\")",
+      "out": "\r\u001b[Jinline again"
+    }
+  ]
+}

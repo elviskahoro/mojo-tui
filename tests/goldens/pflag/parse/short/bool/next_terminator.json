@@ -1,0 +1,105 @@
+{
+  "input": {
+    "name": "next_terminator",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "flag",
+        "short": "f",
+        "usage": "flag usage"
+      },
+      {
+        "kind": "bool",
+        "name": "alpha",
+        "short": "a",
+        "usage": "alpha usage"
+      },
+      {
+        "kind": "bool",
+        "name": "beta",
+        "short": "b",
+        "usage": "beta usage"
+      }
+    ],
+    "args": [
+      "-f",
+      "--",
+      "x"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [
+      "x"
+    ],
+    "n_arg": 1,
+    "args_len_at_dash": 0,
+    "n_flag": 1,
+    "visit_all_order": [
+      "alpha",
+      "beta",
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "alpha",
+        "shorthand": "a",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "beta",
+        "shorthand": "b",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      }
+    ],
+    "flag_usages": "  -a, --alpha[=true|false]   alpha usage\n  -b, --beta[=true|false]    beta usage\n  -f, --flag[=true|false]    flag usage\n"
+  }
+}

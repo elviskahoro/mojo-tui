@@ -1,0 +1,18 @@
+{
+  "fixture": "nested",
+  "argv": [
+    "parent",
+    "child",
+    "--",
+    "-v",
+    "x"
+  ],
+  "writers": "set",
+  "out": "run: root parent child args=[\"-v\",\"x\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root parent child",
+  "changed_flags": []
+}

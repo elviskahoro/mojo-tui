@@ -1,0 +1,14 @@
+{
+  "fixture": "hooks",
+  "argv": [
+    "runfail"
+  ],
+  "writers": "set",
+  "out": "persistent_pre_run: root runfail args=[]\npre_run: root runfail args=[]\nrun: root runfail args=[]\nUsage:\n  root runfail [flags]\n\nFlags:\n  -h, --help[=true|false]   help for runfail\n\n",
+  "err": "Error: run failed\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "run failed",
+  "command_path": "root runfail",
+  "changed_flags": []
+}

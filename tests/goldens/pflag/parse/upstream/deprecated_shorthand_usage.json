@@ -1,0 +1,59 @@
+{
+  "input": {
+    "name": "deprecated_shorthand_usage",
+    "set": {
+      "name": "bob",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "noshorthandflag",
+        "short": "n",
+        "default": "true",
+        "usage": "always true",
+        "shorthand_deprecated": "use --noshorthandflag instead"
+      }
+    ],
+    "args": [
+      "-n"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "Flag shorthand -n has been deprecated, use --noshorthandflag instead\n",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "noshorthandflag"
+    ],
+    "visit_order": [
+      "noshorthandflag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "noshorthandflag",
+        "shorthand": "n",
+        "type": "bool",
+        "value": "true",
+        "def_value": "true",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "use --noshorthandflag instead",
+        "getter": {
+          "value": true
+        }
+      }
+    ],
+    "flag_usages": "      --noshorthandflag[=true|false]   always true (default true)\n"
+  }
+}

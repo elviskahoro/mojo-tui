@@ -1,0 +1,5 @@
+Usage:
+  root hidden [flags]
+
+Flags:
+  -h, --help[=true|false]   help for hidden

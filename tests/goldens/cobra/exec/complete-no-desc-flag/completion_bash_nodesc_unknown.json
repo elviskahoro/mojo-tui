@@ -1,0 +1,16 @@
+{
+  "fixture": "complete-no-desc-flag",
+  "argv": [
+    "completion",
+    "bash",
+    "--no-descriptions"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  prog completion bash\n\nFlags:\n  -h, --help[=true|false]   help for bash\n\n",
+  "err": "Error: unknown flag: --no-descriptions\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown flag: --no-descriptions",
+  "command_path": "prog completion bash",
+  "changed_flags": []
+}

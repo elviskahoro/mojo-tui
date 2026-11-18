@@ -1,0 +1,22 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "noargs",
+    "--help",
+    "x"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root noargs [flags]\n\nFlags:\n  -h, --help[=true|false]   help for noargs\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root noargs",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "fixture": "groups-wrong-nested",
+  "argv": [
+    "a"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "panic": "group id 'g2' is not defined for subcommand 'root a b'",
+  "command_path": null,
+  "changed_flags": []
+}

@@ -1,0 +1,64 @@
+{
+  "input": {
+    "name": "invalid_05",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "ipNet",
+        "name": "flag",
+        "short": "f",
+        "default": "10.0.0.0/8",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=0.0.0.0/ 24"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"0.0.0.0/ 24\" for \"-f, --flag\" flag: invalid CIDR address: 0.0.0.0/ 24",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "0.0.0.0/ 24",
+      "cause": "invalid CIDR address: 0.0.0.0/ 24"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "ipNet",
+        "value": "10.0.0.0/8",
+        "def_value": "10.0.0.0/8",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "10.0.0.0/8"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag ipNet   the flag (default 10.0.0.0/8)\n"
+  }
+}

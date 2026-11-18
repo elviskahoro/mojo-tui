@@ -1,0 +1,60 @@
+{
+  "input": {
+    "name": "whitespace_00",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "ipNetSlice",
+        "name": "flag",
+        "short": "f",
+        "default": "10.0.0.0/8",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag= 1.2.3.4/8 "
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "ipNetSlice",
+        "value": "[1.0.0.0/8]",
+        "def_value": "[10.0.0.0/8]",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": [
+            "1.0.0.0/8"
+          ]
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag ipNetSlice   the flag (default [10.0.0.0/8])\n"
+  }
+}

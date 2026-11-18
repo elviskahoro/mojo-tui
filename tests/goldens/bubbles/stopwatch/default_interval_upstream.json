@@ -1,0 +1,22 @@
+[
+  {
+    "step": "New() default interval",
+    "view": "0s",
+    "running": false
+  },
+  {
+    "step": "tick 1",
+    "view": "0s",
+    "running": true
+  },
+  {
+    "step": "tick 2",
+    "view": "0s",
+    "running": true
+  },
+  {
+    "step": "tick 3",
+    "view": "0s",
+    "running": true
+  }
+]

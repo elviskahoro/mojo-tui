@@ -1,0 +1,104 @@
+{
+  "input": {
+    "name": "cluster_last",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "count",
+        "name": "flag",
+        "short": "f",
+        "usage": "flag usage"
+      },
+      {
+        "kind": "bool",
+        "name": "alpha",
+        "short": "a",
+        "usage": "alpha usage"
+      },
+      {
+        "kind": "bool",
+        "name": "beta",
+        "short": "b",
+        "usage": "beta usage"
+      }
+    ],
+    "args": [
+      "-abf",
+      "7"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 3,
+    "visit_all_order": [
+      "alpha",
+      "beta",
+      "flag"
+    ],
+    "visit_order": [
+      "alpha",
+      "beta",
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "alpha",
+        "shorthand": "a",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "beta",
+        "shorthand": "b",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "count",
+        "value": "7",
+        "def_value": "0",
+        "no_opt_def_val": "+1",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "7"
+        }
+      }
+    ],
+    "flag_usages": "  -a, --alpha[=true|false]   alpha usage\n  -b, --beta[=true|false]    beta usage\n  -f, --flag count           flag usage\n"
+  }
+}

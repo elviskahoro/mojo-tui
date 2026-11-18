@@ -1,0 +1,25 @@
+{
+  "name": "case-insensitive",
+  "config": {
+    "enable_case_insensitive": true
+  },
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "child",
+        "aliases": [
+          "alternative"
+        ],
+        "runnable": true,
+        "commands": [
+          {
+            "use": "GrandChild",
+            "runnable": true
+          }
+        ]
+      }
+    ]
+  }
+}

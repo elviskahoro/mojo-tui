@@ -1,0 +1,107 @@
+{
+  "input": {
+    "name": "long_eq_empty",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "flag",
+        "short": "f",
+        "usage": "flag usage"
+      },
+      {
+        "kind": "bool",
+        "name": "alpha",
+        "short": "a",
+        "usage": "alpha usage"
+      },
+      {
+        "kind": "bool",
+        "name": "beta",
+        "short": "b",
+        "usage": "beta usage"
+      }
+    ],
+    "args": [
+      "--flag="
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"\" for \"-f, --flag\" flag: must be true or false",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "",
+      "cause": "must be true or false"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "alpha",
+      "beta",
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "alpha",
+        "shorthand": "a",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "beta",
+        "shorthand": "b",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      }
+    ],
+    "flag_usages": "  -a, --alpha[=true|false]   alpha usage\n  -b, --beta[=true|false]    beta usage\n  -f, --flag[=true|false]    flag usage\n"
+  }
+}

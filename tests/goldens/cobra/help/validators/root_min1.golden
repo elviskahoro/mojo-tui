@@ -1,0 +1,5 @@
+Usage:
+  root min1 [flags]
+
+Flags:
+  -h, --help[=true|false]   help for min1

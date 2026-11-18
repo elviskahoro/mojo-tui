@@ -1,0 +1,12 @@
+{
+  "method": "traverse",
+  "argv": [
+    "--config",
+    "f",
+    "parent",
+    "child"
+  ],
+  "command_path": "root parent child",
+  "args": [],
+  "error": null
+}

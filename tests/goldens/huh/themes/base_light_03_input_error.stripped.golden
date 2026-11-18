@@ -1,0 +1,25 @@
+Order
+Fill in the details.
+                                                            
+┃ Name                                                      
+┃ Your name.                                                
+┃ > Jane                                                    
+                                                            
+  Color                                                     
+    Red                                                     
+  > Green                                                   
+    Blue                                                    
+                                                            
+  Toppings                                                  
+    [•] Cheese                                              
+    [ ] Olives                                              
+                                                            
+  Notes                                                     
+  Anything else?                                            
+                                                            
+                                                            
+  Agree?                                                    
+                                                            
+    Yes     No                                              
+
+ * input cannot be empty

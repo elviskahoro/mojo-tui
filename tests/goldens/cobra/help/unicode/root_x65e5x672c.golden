@@ -1,0 +1,7 @@
+日本語の説明
+
+Usage:
+  héllo 日本 [flags]
+
+Flags:
+  -h, --help[=true|false]   help for 日本

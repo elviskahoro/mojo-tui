@@ -1,0 +1,15 @@
+{
+  "setup": {
+    "height": 2,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 20,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "Display(styled)",
+      "out": "\r\u001b[J\u001b[91;1mred\u001b[m \u001b[44mblue\u001b[m\r\n\u001b[58;5;0;4:3mcurly\u001b[m"
+    }
+  ]
+}

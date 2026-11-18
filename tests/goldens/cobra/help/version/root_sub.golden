@@ -1,0 +1,5 @@
+Usage:
+  root sub [flags]
+
+Flags:
+  -h, --help[=true|false]   help for sub

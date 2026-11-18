@@ -1,0 +1,62 @@
+{
+  "observations": [
+    {
+      "step": "f",
+      "value": {
+        "args": [],
+        "flags": [
+          {
+            "name": "valid.flag",
+            "shorthand": "",
+            "type": "bool",
+            "value": "false",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": false,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": false
+            }
+          }
+        ],
+        "visit_all_order": [
+          "valid.flag"
+        ],
+        "visit_order": []
+      }
+    },
+    {
+      "step": "g",
+      "value": {
+        "args": [],
+        "flags": [
+          {
+            "name": "valid.flag",
+            "shorthand": "",
+            "type": "bool",
+            "value": "false",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": false,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": false
+            }
+          }
+        ],
+        "visit_all_order": [
+          "valid.flag"
+        ],
+        "visit_order": []
+      }
+    }
+  ],
+  "steps": [
+    "f: Bool valid_flag then SetNormalizeFunc(word_sep_dot)",
+    "g: SetNormalizeFunc(word_sep_dot) then Bool valid_flag"
+  ]
+}

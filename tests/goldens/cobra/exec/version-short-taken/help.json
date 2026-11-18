@@ -1,0 +1,20 @@
+{
+  "fixture": "version-short-taken",
+  "argv": [
+    "--help"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help for root\n  -v, --verbose[=true|false]   verbose\n      --version[=true|false]   version for root\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

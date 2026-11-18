@@ -1,0 +1,13 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "func",
+      "def_value": "",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag value   usage text\n",
+      "is_bool_flag": false
+    }
+  ],
+  "kind": "func"
+}

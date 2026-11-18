@@ -1,0 +1,82 @@
+[
+  {
+    "step": "SetValue(\"one\\ntwo\\nthree\")",
+    "value": "one\ntwo\nthree",
+    "line": 2,
+    "column": 5,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 one                     \n┃   2 two                     \n┃   3 three                   \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "up",
+    "value": "one\ntwo\nthree",
+    "line": 1,
+    "column": 3,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 one                     \n┃   2 two                     \n┃   3 three                   \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "home",
+    "value": "one\ntwo\nthree",
+    "line": 1,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 one                     \n┃   2 two                     \n┃   3 three                   \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "backspace",
+    "value": "onetwo\nthree",
+    "line": 0,
+    "column": 3,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 onetwo                  \n┃   2 three                   \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+e",
+    "value": "onetwo\nthree",
+    "line": 0,
+    "column": 6,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 onetwo                  \n┃   2 three                   \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "delete",
+    "value": "onetwothree",
+    "line": 0,
+    "column": 6,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 onetwothree             \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+k",
+    "value": "onetwo",
+    "line": 0,
+    "column": 6,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 onetwo                  \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+k",
+    "value": "onetwo",
+    "line": 0,
+    "column": 6,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 onetwo                  \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  }
+]

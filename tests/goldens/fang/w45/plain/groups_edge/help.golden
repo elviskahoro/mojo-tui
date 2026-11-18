@@ -1,0 +1,26 @@
+
+  Groups                                     
+         
+  USAGE  
+         
+    grp [command] [--flags]  
+            
+  COMMANDS  
+            
+    plain                 No group
+                 
+  CORE COMMANDS  
+                 
+    alpha                 First alphabetically
+    zeta                  Last alphabetically
+        
+  MISC  
+        
+    completion [command]  Generate the autocompletion script for the specified shell
+    help [command]        Help about any command
+         
+  FLAGS  
+         
+    -h --help             Help for grp
+    -v --version          Version for grp
+

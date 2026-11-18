@@ -1,0 +1,100 @@
+[
+  {
+    "input": "DEBUG debug message",
+    "n": 19,
+    "err": "",
+    "output": "DEBUG DEBUG debug message\n",
+    "via_print_output": "DEBUG DEBUG debug message\n"
+  },
+  {
+    "input": "INFO info message",
+    "n": 17,
+    "err": "",
+    "output": "DEBUG INFO info message\n",
+    "via_print_output": "DEBUG INFO info message\n"
+  },
+  {
+    "input": "WARN  warn   message  ",
+    "n": 22,
+    "err": "",
+    "output": "DEBUG WARN  warn   message  \n",
+    "via_print_output": "DEBUG WARN  warn   message  \n"
+  },
+  {
+    "input": "ERROR error message",
+    "n": 19,
+    "err": "",
+    "output": "DEBUG ERROR error message\n",
+    "via_print_output": "DEBUG ERROR error message\n"
+  },
+  {
+    "input": "ERR err message",
+    "n": 15,
+    "err": "",
+    "output": "DEBUG ERR err message\n",
+    "via_print_output": "DEBUG ERR err message\n"
+  },
+  {
+    "input": "ERRORS plural",
+    "n": 13,
+    "err": "",
+    "output": "DEBUG ERRORS plural\n",
+    "via_print_output": "DEBUG ERRORS plural\n"
+  },
+  {
+    "input": "INFORMATION word",
+    "n": 16,
+    "err": "",
+    "output": "DEBUG INFORMATION word\n",
+    "via_print_output": "DEBUG INFORMATION word\n"
+  },
+  {
+    "input": "no prefix here",
+    "n": 14,
+    "err": "",
+    "output": "DEBUG no prefix here\n",
+    "via_print_output": "DEBUG no prefix here\n"
+  },
+  {
+    "input": "info lowercase",
+    "n": 14,
+    "err": "",
+    "output": "DEBUG info lowercase\n",
+    "via_print_output": "DEBUG info lowercase\n"
+  },
+  {
+    "input": "WARNING long",
+    "n": 12,
+    "err": "",
+    "output": "DEBUG WARNING long\n",
+    "via_print_output": "DEBUG WARNING long\n"
+  },
+  {
+    "input": "trailing\n\n",
+    "n": 10,
+    "err": "",
+    "output": "DEBUG trailing\n\n",
+    "via_print_output": "DEBUG trailing\n\n"
+  },
+  {
+    "input": "",
+    "n": 0,
+    "err": "",
+    "output": "DEBUG\n",
+    "via_print_output": "DEBUG\n"
+  },
+  {
+    "input": "DEBUG",
+    "n": 5,
+    "err": "",
+    "output": "DEBUG DEBUG\n",
+    "via_print_output": "DEBUG DEBUG\n"
+  },
+  {
+    "input": "  INFO leading space",
+    "n": 20,
+    "err": "",
+    "output": "DEBUG   INFO leading space\n",
+    "via_print_output": "DEBUG   INFO leading space\n"
+  }
+]

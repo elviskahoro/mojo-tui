@@ -1,0 +1,65 @@
+[
+  {
+    "step": "SetValue(\"foo  bar baz\") SetCursor(12)",
+    "value": "foo  bar baz",
+    "position": 12,
+    "err": "",
+    "view_plain": "> foo  bar baz "
+  },
+  {
+    "step": "alt+left",
+    "value": "foo  bar baz",
+    "position": 9,
+    "err": "",
+    "view_plain": "> foo  bar baz"
+  },
+  {
+    "step": "alt+b",
+    "value": "foo  bar baz",
+    "position": 5,
+    "err": "",
+    "view_plain": "> foo  bar baz"
+  },
+  {
+    "step": "ctrl+left",
+    "value": "foo  bar baz",
+    "position": 0,
+    "err": "",
+    "view_plain": "> foo  bar baz"
+  },
+  {
+    "step": "alt+left",
+    "value": "foo  bar baz",
+    "position": 0,
+    "err": "",
+    "view_plain": "> foo  bar baz"
+  },
+  {
+    "step": "alt+right",
+    "value": "foo  bar baz",
+    "position": 3,
+    "err": "",
+    "view_plain": "> foo  bar baz"
+  },
+  {
+    "step": "alt+f",
+    "value": "foo  bar baz",
+    "position": 8,
+    "err": "",
+    "view_plain": "> foo  bar baz"
+  },
+  {
+    "step": "ctrl+right",
+    "value": "foo  bar baz",
+    "position": 12,
+    "err": "",
+    "view_plain": "> foo  bar baz "
+  },
+  {
+    "step": "ctrl+right",
+    "value": "foo  bar baz",
+    "position": 12,
+    "err": "",
+    "view_plain": "> foo  bar baz "
+  }
+]

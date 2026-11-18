@@ -1,0 +1,12 @@
+{
+  "method": "find",
+  "argv": [
+    "parent",
+    "nope"
+  ],
+  "command_path": "root parent",
+  "args": [
+    "nope"
+  ],
+  "error": null
+}

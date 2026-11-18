@@ -1,0 +1,64 @@
+{
+  "input": {
+    "name": "invalid_05",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "ip",
+        "name": "flag",
+        "short": "f",
+        "default": "127.0.0.1",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=0.0.0.256"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"0.0.0.256\" for \"-f, --flag\" flag: failed to parse IP: \"0.0.0.256\"",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "0.0.0.256",
+      "cause": "failed to parse IP: \"0.0.0.256\""
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "ip",
+        "value": "127.0.0.1",
+        "def_value": "127.0.0.1",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "127.0.0.1"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag ip   the flag (default 127.0.0.1)\n"
+  }
+}

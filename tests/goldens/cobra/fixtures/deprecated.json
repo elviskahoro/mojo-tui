@@ -1,0 +1,41 @@
+{
+  "name": "deprecated",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "old",
+        "type": "string",
+        "usage": "old flag",
+        "deprecated": "use --new"
+      },
+      {
+        "name": "new",
+        "type": "string",
+        "usage": "new flag"
+      },
+      {
+        "name": "both",
+        "shorthand": "b",
+        "type": "bool",
+        "usage": "short deprecated",
+        "shorthand_deprecated": "use --both"
+      }
+    ],
+    "commands": [
+      {
+        "use": "olds",
+        "short": "Old sub",
+        "deprecated": "use news instead",
+        "runnable": true
+      },
+      {
+        "use": "news",
+        "short": "New sub",
+        "runnable": true
+      }
+    ]
+  }
+}

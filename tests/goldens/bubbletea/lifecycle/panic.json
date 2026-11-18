@@ -1,0 +1,50 @@
+{
+  "cmd": {
+    "err": {
+      "error": "program was killed: program experienced a panic",
+      "is_DeadlineExceeded": false,
+      "is_ErrInterrupted": false,
+      "is_ErrProgramKilled": true,
+      "is_ErrProgramPanic": true,
+      "is_context_Canceled": false
+    },
+    "stack_follows_with_crlf": true,
+    "stderr_prefix": "Caught panic:\r\n\r\ntesting goroutine panic behavior\r\n\r\nRestoring terminal...\r\n\r\n"
+  },
+  "init": {
+    "err": {
+      "error": "program was killed: program experienced a panic",
+      "is_DeadlineExceeded": false,
+      "is_ErrInterrupted": false,
+      "is_ErrProgramKilled": true,
+      "is_ErrProgramPanic": true,
+      "is_context_Canceled": false
+    },
+    "stack_follows_with_crlf": true,
+    "stderr_prefix": "Caught panic:\r\n\r\npanic in init\r\n\r\nRestoring terminal...\r\n\r\n"
+  },
+  "multiline": {
+    "err": {
+      "error": "program was killed: program experienced a panic",
+      "is_DeadlineExceeded": false,
+      "is_ErrInterrupted": false,
+      "is_ErrProgramKilled": true,
+      "is_ErrProgramPanic": true,
+      "is_context_Canceled": false
+    },
+    "stack_follows_with_crlf": true,
+    "stderr_prefix": "Caught panic:\r\n\r\nline one\r\nline two\r\n\r\nRestoring terminal...\r\n\r\n"
+  },
+  "update": {
+    "err": {
+      "error": "program was killed: program experienced a panic",
+      "is_DeadlineExceeded": false,
+      "is_ErrInterrupted": false,
+      "is_ErrProgramKilled": true,
+      "is_ErrProgramPanic": true,
+      "is_context_Canceled": false
+    },
+    "stack_follows_with_crlf": true,
+    "stderr_prefix": "Caught panic:\r\n\r\ntesting panic behavior\r\n\r\nRestoring terminal...\r\n\r\n"
+  }
+}

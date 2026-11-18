@@ -1,0 +1,15 @@
+
+  sub command                                
+         
+  USAGE  
+         
+    sect sub [--flags]  
+         
+  FLAGS  
+         
+    -h --help  Help for sub
+             
+  SUB NOTES  
+             
+    Only shown for sub.                      
+

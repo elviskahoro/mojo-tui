@@ -11,7 +11,12 @@ Source of truth: the [tui-landscape spec] in SanhedrinTech/bristol-ventures
 ## Layout
 
 - `src/`: the Mojo source, imported as the `tui` package (`scripts/test.sh` links `build/tui` to it).
-- `tests/`: Mojo tests.
+- `tests/`: Mojo tests, plus `tests/goldens/` — expected-output data pinning
+  upstream behaviour (decision D16), one directory per library with a
+  `MANIFEST.tsv` mapping files to requirement IDs; see
+  [tests/goldens/README.md](tests/goldens/README.md).
+- `docs/`: registry of places where goldens contradict spec prose
+  ([docs/spec-corrections.md](docs/spec-corrections.md)).
 - `web/`: the Reflex starter web app (Python), with its own tooling and deploy config.
 
 ## Modules
@@ -42,14 +47,21 @@ pixi run format         # format src/ and tests/ in place
 ```
 
 CI runs on [RWX](https://cloud.rwx.com): `.rwx/tui-landscape.yml` runs
-`pixi run test` on every push to `main` and on pull requests.
+`pixi run test` on every push to `main` and on pull requests, and
+`.rwx/tui-goldens.yml` regenerates every library's committed goldens from
+the pinned upstream Go sources and fails on any byte difference.
 
 ## Credits and licences
 
 - The [Charm](https://github.com/charmbracelet) libraries — ultraviolet,
   lipgloss, bubbletea, bubbles, huh, log, fang and tone — are **MIT** licensed.
   This project reads their sources and tests to pin behaviour and reimplements
-  it in Mojo; it is not affiliated with or endorsed by Charm.
+  it in Mojo; it is not affiliated with or endorsed by Charm. Upstream's own
+  test goldens are copied verbatim under `tests/goldens/<lib>/upstream/` with
+  their MIT license files kept; all other goldens were generated from the
+  pinned upstream sources by the Go generator in `tests/goldens/gen/`
+  (originally built in SanhedrinTech/bristol-ventures, `projects/tui-landscape/goldens`).
+  No upstream implementation code is copied.
 - [spf13/cobra](https://github.com/spf13/cobra) is **Apache-2.0** licensed and
   is ported in full (fang's command layer).
 - [spf13/pflag](https://github.com/spf13/pflag) is **BSD-3-Clause** licensed

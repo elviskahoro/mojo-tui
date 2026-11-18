@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "--help"
+  ],
+  "exit_code": 0,
+  "mode": "exit_custom_usage",
+  "set": "NewFlagSet(prog, <mode>) or the global CommandLine with argv0=prog; flags: BoolP verbose/v false 'verbose output', String name world 'who to greet', Int n 1 'repeat `count`'",
+  "stderr": "custom usage\n",
+  "stdout": ""
+}

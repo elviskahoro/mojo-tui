@@ -1,0 +1,15 @@
+{
+  "fixture": "version",
+  "argv": [
+    "sub",
+    "--version"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n\n",
+  "err": "Error: unknown flag: --version\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown flag: --version",
+  "command_path": "root sub",
+  "changed_flags": []
+}

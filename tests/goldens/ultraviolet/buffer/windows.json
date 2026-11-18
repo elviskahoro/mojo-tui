@@ -1,0 +1,9 @@
+{
+  "title": "windows and views",
+  "cases": [
+    {"root":[[["r",1],["o",1],["o",1],["t",1],[".",1],[".",1],[".",1],[".",1]],[["r",1],["o",1],["V",1],["V",1],["V",1],["V",1],[".",1],[".",1]],[["r",1],["o",1],["V",1],["V",1],["V",1],["V",1],[".",1],[".",1]],[["r",1],["o",1],["o",1],["t",1],[".",1],[".",1],[".",1],[".",1]]],"step":"root 8x4 + view(2,1,4,2) drawn V + window(1,2,3,2) drawn W","view_bounds":{"h":2,"w":4,"x":2,"y":1},"view_has_parent":true,"window":[[null,null,null],[null,null,null]],"window_bounds":{"h":2,"w":3,"x":1,"y":2}},
+    {"step":"view.MoveTo(0,0)","view_bounds":{"h":2,"w":4,"x":0,"y":0}},
+    {"step":"view.MoveBy(1,1)","view_bounds":{"h":2,"w":4,"x":1,"y":1}},
+    {"step":"view.Resize(2,2)","view_bounds":{"h":2,"w":2,"x":1,"y":1}}
+  ]
+}

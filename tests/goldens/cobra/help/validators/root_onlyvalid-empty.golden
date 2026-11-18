@@ -1,0 +1,5 @@
+Usage:
+  root onlyvalid-empty [flags]
+
+Flags:
+  -h, --help[=true|false]   help for onlyvalid-empty

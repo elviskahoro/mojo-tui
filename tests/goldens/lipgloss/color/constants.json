@@ -1,0 +1,239 @@
+[
+  {
+    "name": "Black",
+    "color": {
+      "type": "BasicColor",
+      "index": 0,
+      "hex": "#000000",
+      "rgba16": [
+        0,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "Red",
+    "color": {
+      "type": "BasicColor",
+      "index": 1,
+      "hex": "#800000",
+      "rgba16": [
+        32896,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "Green",
+    "color": {
+      "type": "BasicColor",
+      "index": 2,
+      "hex": "#008000",
+      "rgba16": [
+        0,
+        32896,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "Yellow",
+    "color": {
+      "type": "BasicColor",
+      "index": 3,
+      "hex": "#808000",
+      "rgba16": [
+        32896,
+        32896,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "Blue",
+    "color": {
+      "type": "BasicColor",
+      "index": 4,
+      "hex": "#000080",
+      "rgba16": [
+        0,
+        0,
+        32896,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "Magenta",
+    "color": {
+      "type": "BasicColor",
+      "index": 5,
+      "hex": "#800080",
+      "rgba16": [
+        32896,
+        0,
+        32896,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "Cyan",
+    "color": {
+      "type": "BasicColor",
+      "index": 6,
+      "hex": "#008080",
+      "rgba16": [
+        0,
+        32896,
+        32896,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "White",
+    "color": {
+      "type": "BasicColor",
+      "index": 7,
+      "hex": "#c0c0c0",
+      "rgba16": [
+        49344,
+        49344,
+        49344,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "BrightBlack",
+    "color": {
+      "type": "BasicColor",
+      "index": 8,
+      "hex": "#808080",
+      "rgba16": [
+        32896,
+        32896,
+        32896,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "BrightRed",
+    "color": {
+      "type": "BasicColor",
+      "index": 9,
+      "hex": "#ff0000",
+      "rgba16": [
+        65535,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "BrightGreen",
+    "color": {
+      "type": "BasicColor",
+      "index": 10,
+      "hex": "#00ff00",
+      "rgba16": [
+        0,
+        65535,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "BrightYellow",
+    "color": {
+      "type": "BasicColor",
+      "index": 11,
+      "hex": "#ffff00",
+      "rgba16": [
+        65535,
+        65535,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "BrightBlue",
+    "color": {
+      "type": "BasicColor",
+      "index": 12,
+      "hex": "#0000ff",
+      "rgba16": [
+        0,
+        0,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "BrightMagenta",
+    "color": {
+      "type": "BasicColor",
+      "index": 13,
+      "hex": "#ff00ff",
+      "rgba16": [
+        65535,
+        0,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "BrightCyan",
+    "color": {
+      "type": "BasicColor",
+      "index": 14,
+      "hex": "#00ffff",
+      "rgba16": [
+        0,
+        65535,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "BrightWhite",
+    "color": {
+      "type": "BasicColor",
+      "index": 15,
+      "hex": "#ffffff",
+      "rgba16": [
+        65535,
+        65535,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "NoColor",
+    "color": {
+      "type": "NoColor",
+      "hex": "#000000",
+      "rgba16": [
+        0,
+        0,
+        0,
+        65535
+      ]
+    }
+  }
+]

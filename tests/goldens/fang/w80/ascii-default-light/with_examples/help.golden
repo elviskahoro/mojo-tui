@@ -1,0 +1,63 @@
+
+  [mShort help[m                                                                    
+         
+  [1mUSAGE[m  
+         
+  [m  [m[m[mexample[m[m [command][m[m [--flags][m[m[m  [m[m                                             [m
+            
+  [1mEXAMPLES[m  
+            
+  [m  [m[m[m# Run it:[m[m[m  [m[m                                                               [m
+  [m  [m[m[mexample[m[m[m  [m[m                                                                 [m
+  [m  [m[m[m[m  [m[m                                                                        [m
+  [m  [m[m[m# Run it with some arguments:[m[m[m  [m[m                                           [m
+  [m  [m[m[mFOO=[m[mbar[m[m [m[mZAZ=[m[m"quoted[m[m [m[mvalue"[m[m [m[mexample[m[m [m[m--name=[m[mCarlos[m[m [m[m-a[m[m [m[m-s[m[m [m[mBecker[m[m [m[m-a[m[m[m  [m[m        [m
+  [m  [m[m[m[m  [m[m                                                                        [m
+  [m  [m[m[m# Run a subcommand with an argument:[m[m[m  [m[m                                    [m
+  [m  [m[m[mexample[m[m [m[msub[m[m [m[m--async[m[m [m[m--name=[m[mxyz[m[m [m[m--async[m[m [m[marguments[m[m[m  [m[m                        [m
+  [m  [m[m[m[m  [m[m                                                                        [m
+  [m  [m[m[m# Run with a quoted string:[m[m[m  [m[m                                             [m
+  [m  [m[m[mexample[m[m [m[msub[m[m [m[m"quoted[m[m [m[mstring"[m[m[m  [m[m                                             [m
+  [m  [m[m[m[m  [m[m                                                                        [m
+  [m  [m[m[m# Mix and match:[m[m[m  [m[m                                                        [m
+  [m  [m[m[mexample[m[m [m[msub[m[m [m[m"multi-word[m[m [m[mquoted[m[m [m[mstring"[m[m [m[m--name[m[m [m[m"another[m[m [m[mquoted[m[m [m[mstring"[m[m [m[m-a[m[m[m  [m
+  [m  [m[m[m[m  [m[m                                                                        [m
+  [m  [m[m[m# Multi-line:[m[m[m  [m[m                                                           [m
+  [m  [m[m[mENV_A=[m[m0[m[m [m[mENV_B=[m[m0[m[m [m[mENV_C=[m[m0[m[m [m[m\[m[m[m  [m[m                                               [m
+  [m  [m[m[m  [m[mCERT_FILE=[m[m/path/to/chain.pem[m[m [m[mKEY_FILE=[m[m/path/to/key.pem[m[m [m[m\[m[m[m  [m[m              [m
+  [m  [m[m[m  [m[mexample[m[m [m[msub[m[m [m[m"quoted[m[m [m[margument"[m[m[m  [m[m                                         [m
+  [m  [m[m[m[m  [m[m                                                                        [m
+  [m  [m[m[m# Run a subcommand's subcommand with an argument:[m[m[m  [m[m                       [m
+  [m  [m[m[mexample[m[m [m[msub[m[m [m[manother[m[m [m[margs[m[m [m[m--async[m[m[m  [m[m                                        [m
+  [m  [m[m[m[m  [m[m                                                                        [m
+  [m  [m[m[m# Pipe example:[m[m[m  [m[m                                                         [m
+  [m  [m[m[mecho[m[m [m[m"foo"[m[m [m[m|[m[m [m[mexample[m[m [m[m>[m[m [m[mbar.txt[m[m[m  [m[m                                          [m
+  [m  [m[m[m[m  [m[m                                                                        [m
+  [m  [m[m[m# Redirects:[m[m[m  [m[m                                                            [m
+  [m  [m[m[mexample[m[m [m[m<[m[m [m[min.txt[m[m [m[m>[m[m [m[mout.txt[m[m[m  [m[m                                              [m
+  [m  [m[m[mexample[m[m [m[m2>&1[m[m [m[m1>/dev/null[m[m[m  [m[m                                                [m
+  [m  [m[m[mexample[m[m [m[m1>&2[m[m [m[m2>/dev/null[m[m[m  [m[m                                                [m
+  [m  [m[m[m[m  [m[m                                                                        [m
+  [m  [m[m[m# And / Or:[m[m[m  [m[m                                                             [m
+  [m  [m[m[mfoo[m[m [m[m||[m[m [m[mexample[m[m[m  [m[m                                                          [m
+  [m  [m[m[mexample[m[m [m[m&&[m[m [m[mfoo[m[m[m  [m[m                                                          [m
+  [m  [m[m[m[m  [m[m                                                                        [m
+  [m  [m[m[m# Another pipe example:[m[m[m  [m[m                                                 [m
+  [m  [m[m[mecho[m[m [m[m'foo'[m[m [m[m|[m[m[m  [m[m                                                            [m
+  [m  [m[m[m  [m[mexample[m[m [m[msub[m[m [m[m|[m[m[m  [m[m                                                         [m
+  [m  [m[m[m  [m[mcat[m[m [m[m-[m[m[m  [m[m                                                                 [m
+            
+  [1mCOMMANDS[m  
+            
+    [mcompletion[m[m [command][m  [mGenerate the autocompletion script for the specified shell[m
+    [mhelp[m[m [command][m        [mHelp about any command[m
+    [msub[m                   [mA sub command[m
+         
+  [1mFLAGS[m  
+         
+    [m-a --async[m            [mAsync?[m
+    [m-h --help[m             [mHelp for example[m
+    [m--name[m                [mThe name[m
+    [m-s --surname[m          [mThe surname[m
+    [m-v --version[m          [mVersion for example[m
+

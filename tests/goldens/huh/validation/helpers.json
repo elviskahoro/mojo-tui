@@ -1,0 +1,147 @@
+[
+  {
+    "validator": "ValidateNotEmpty()",
+    "input": "",
+    "error": "input cannot be empty"
+  },
+  {
+    "validator": "ValidateNotEmpty()",
+    "input": " ",
+    "error": null
+  },
+  {
+    "validator": "ValidateNotEmpty()",
+    "input": "a",
+    "error": null
+  },
+  {
+    "validator": "ValidateNotEmpty()",
+    "input": "日",
+    "error": null
+  },
+  {
+    "validator": "ValidateMinLength(3)",
+    "input": "",
+    "error": "input must be at least 3 characters long"
+  },
+  {
+    "validator": "ValidateMinLength(3)",
+    "input": "ab",
+    "error": "input must be at least 3 characters long"
+  },
+  {
+    "validator": "ValidateMinLength(3)",
+    "input": "abc",
+    "error": null
+  },
+  {
+    "validator": "ValidateMinLength(3)",
+    "input": "héé",
+    "error": null
+  },
+  {
+    "validator": "ValidateMinLength(3)",
+    "input": "日本",
+    "error": "input must be at least 3 characters long"
+  },
+  {
+    "validator": "ValidateMinLength(3)",
+    "input": "日本語",
+    "error": null
+  },
+  {
+    "validator": "ValidateMinLength(3)",
+    "input": "🎉🎉",
+    "error": "input must be at least 3 characters long"
+  },
+  {
+    "validator": "ValidateMinLength(3)",
+    "input": "ée",
+    "error": null
+  },
+  {
+    "validator": "ValidateMaxLength(3)",
+    "input": "",
+    "error": null
+  },
+  {
+    "validator": "ValidateMaxLength(3)",
+    "input": "abc",
+    "error": null
+  },
+  {
+    "validator": "ValidateMaxLength(3)",
+    "input": "abcd",
+    "error": "input must be at most 3 characters long"
+  },
+  {
+    "validator": "ValidateMaxLength(3)",
+    "input": "héé",
+    "error": null
+  },
+  {
+    "validator": "ValidateMaxLength(3)",
+    "input": "日本語",
+    "error": null
+  },
+  {
+    "validator": "ValidateMaxLength(3)",
+    "input": "日本語x",
+    "error": "input must be at most 3 characters long"
+  },
+  {
+    "validator": "ValidateMaxLength(3)",
+    "input": "éé",
+    "error": "input must be at most 3 characters long"
+  },
+  {
+    "validator": "ValidateLength(2,4)",
+    "input": "",
+    "error": "input must be at least 2 characters long"
+  },
+  {
+    "validator": "ValidateLength(2,4)",
+    "input": "a",
+    "error": "input must be at least 2 characters long"
+  },
+  {
+    "validator": "ValidateLength(2,4)",
+    "input": "ab",
+    "error": null
+  },
+  {
+    "validator": "ValidateLength(2,4)",
+    "input": "abcd",
+    "error": null
+  },
+  {
+    "validator": "ValidateLength(2,4)",
+    "input": "abcde",
+    "error": "input must be at most 4 characters long"
+  },
+  {
+    "validator": "ValidateOneOf(red,green)",
+    "input": "red",
+    "error": null
+  },
+  {
+    "validator": "ValidateOneOf(red,green)",
+    "input": "green",
+    "error": null
+  },
+  {
+    "validator": "ValidateOneOf(red,green)",
+    "input": "blue",
+    "error": "invalid option: blue"
+  },
+  {
+    "validator": "ValidateOneOf(red,green)",
+    "input": "",
+    "error": "invalid option: "
+  },
+  {
+    "validator": "ValidateOneOf(red,green)",
+    "input": "Red",
+    "error": "invalid option: Red"
+  }
+]

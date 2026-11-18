@@ -1,0 +1,74 @@
+[
+  {
+    "file": "/home/user/go/src/github.com/charmbracelet/log/text_test.go",
+    "line": 52,
+    "short": "log/text_test.go:52",
+    "long": "/home/user/go/src/github.com/charmbracelet/log/text_test.go:52"
+  },
+  {
+    "file": "log/text_test.go",
+    "line": 52,
+    "short": "log/text_test.go:52",
+    "long": "log/text_test.go:52"
+  },
+  {
+    "file": "text_test.go",
+    "line": 52,
+    "short": "text_test.go:52",
+    "long": "text_test.go:52"
+  },
+  {
+    "file": "a/b",
+    "line": 52,
+    "short": "a/b:52",
+    "long": "a/b:52"
+  },
+  {
+    "file": "/a",
+    "line": 52,
+    "short": "/a:52",
+    "long": "/a:52"
+  },
+  {
+    "file": "/",
+    "line": 52,
+    "short": "/:52",
+    "long": "/:52"
+  },
+  {
+    "file": "",
+    "line": 52,
+    "short": ":52",
+    "long": ":52"
+  },
+  {
+    "file": "a//b//c",
+    "line": 52,
+    "short": "/c:52",
+    "long": "a//b//c:52"
+  },
+  {
+    "file": "C:\\Users\\x\\proj\\main.go",
+    "line": 52,
+    "short": "C:\\Users\\x\\proj\\main.go:52",
+    "long": "C:\\Users\\x\\proj\\main.go:52"
+  },
+  {
+    "file": "C:/Users/x/proj/main.go",
+    "line": 52,
+    "short": "proj/main.go:52",
+    "long": "C:/Users/x/proj/main.go:52"
+  },
+  {
+    "file": "dir/",
+    "line": 52,
+    "short": "dir/:52",
+    "long": "dir/:52"
+  },
+  {
+    "file": "/dir/sub/",
+    "line": 52,
+    "short": "sub/:52",
+    "long": "/dir/sub/:52"
+  }
+]

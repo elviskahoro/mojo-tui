@@ -1,0 +1,5 @@
+2023/09/14 13:45:30 INFO  <file.go:1> pre: msg a=1 q="x y"
+  m=
+  │ l1
+  │ l2
+ z=""

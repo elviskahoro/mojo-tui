@@ -1,0 +1,31 @@
+{
+  "input": {
+    "name": "unbreakable_word",
+    "set": {
+      "name": "example",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "mount",
+        "usage": "a mount specification e.g. 'type=bind,source=/opt,destination=/hostopt'. The rest of this description is never wrapped."
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    80,
+    120
+  ]
+}

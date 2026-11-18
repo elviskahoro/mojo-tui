@@ -1,0 +1,20 @@
+{
+  "name": "plugin",
+  "config": {},
+  "root": {
+    "use": "kubectl-plugin",
+    "version": "1.0.0",
+    "runnable": true,
+    "args": {
+      "kind": "no_args"
+    },
+    "display_name": "kubectl plugin",
+    "commands": [
+      {
+        "use": "sub [arg]",
+        "short": "Sub command",
+        "runnable": true
+      }
+    ]
+  }
+}

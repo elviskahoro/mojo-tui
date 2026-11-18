@@ -1,0 +1,15 @@
+{
+  "fixture": "required",
+  "argv": [
+    "raw",
+    "--x"
+  ],
+  "writers": "set",
+  "out": "run: root raw args=[\"--x\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root raw",
+  "changed_flags": []
+}

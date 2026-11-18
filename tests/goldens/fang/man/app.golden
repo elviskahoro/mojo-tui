@@ -1,0 +1,203 @@
+.TH APP 1 "1970-01-01" "app" "An example application"
+.SH NAME
+app - An example application
+.SH SYNOPSIS
+\fBapp\fP [\fIoptions\&.\&.\&.\fP] [\fIargument\&.\&.\&.\fP]
+.SH DESCRIPTION
+App is a demo CLI used to pin fang's help, error and version output\&.
+.PP
+.PP
+It has persistent flags, aliases, hidden and deprecated commands, argument validators and flag groups\&.
+.SH OPTIONS
+.TP
+\fB--c --config\fP
+config file path
+.TP
+\fB--log-level\fP
+log level: debug, info, warn, error
+.TP
+\fB--V --verbose\fP
+increase verbosity (repeatable)
+.SH COMMANDS
+.TP
+\fBcheck\fP <a> <b>\&.\&.\&.
+.RS 4
+needs at least two args
+.RE
+.TP
+\fBcompletion\fP
+.RS 4
+Generate the autocompletion script for the specified shell
+.RE
+.TP
+\fBCOMMANDS\fP
+.RS 4
+\fBbash\fP
+.RS 4
+Generate the autocompletion script for bash
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--no-descriptions\fP
+disable completion descriptions
+.RE
+.TP
+\fBfish\fP
+.RS 4
+Generate the autocompletion script for fish
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--no-descriptions\fP
+disable completion descriptions
+.RE
+.TP
+\fBpowershell\fP
+.RS 4
+Generate the autocompletion script for powershell
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--no-descriptions\fP
+disable completion descriptions
+.RE
+.TP
+\fBzsh\fP
+.RS 4
+Generate the autocompletion script for zsh
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--no-descriptions\fP
+disable completion descriptions
+.RE
+.RE
+.TP
+\fBdb\fP
+.RS 4
+database commands
+.RE
+.TP
+\fBCOMMANDS\fP
+.RS 4
+\fBmigrate\fP <version>
+.RS 4
+migrate to a version
+.RE
+.TP
+\fBreset\fP
+.RS 4
+reset the database
+.RE
+.RE
+.TP
+\fBfail\fP
+.RS 4
+returns a long non-usage error
+.RE
+.TP
+\fBfail-empty\fP
+.RS 4
+returns an empty error message
+.RE
+.TP
+\fBfail-multiline\fP
+.RS 4
+returns a multi-line error
+.RE
+.TP
+\fBfail-usage\fP
+.RS 4
+returns a user error that looks like a usage error
+.RE
+.TP
+\fBhelp\fP [command]
+.RS 4
+Help about any command
+.RE
+.TP
+\fBlogin\fP
+.RS 4
+flags with requirements and groups
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--cert\fP
+client certificate
+.TP
+\fB--json\fP
+JSON output
+.TP
+\fB--key\fP
+client key
+.TP
+\fB--token\fP
+API token
+.TP
+\fB--user\fP
+user name
+.TP
+\fB--yaml\fP
+YAML output
+.RE
+.TP
+\fBnone\fP
+.RS 4
+accepts no args
+.RE
+.TP
+\fBone\fP [x]
+.RS 4
+accepts at most one arg
+.RE
+.TP
+\fBpick\fP [color]
+.RS 4
+pick a colour
+.RE
+.TP
+\fBserve\fP [port]
+.RS 4
+start the HTTP server
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--addr\fP
+listen address
+.TP
+\fB--grace\fP
+shutdown grace period
+.TP
+\fB--header\fP
+extra response headers
+.TP
+\fB--hosts\fP
+allowed hosts
+.TP
+\fB--mode\fP
+server mode
+.TP
+\fB--ports\fP
+extra ports
+.TP
+\fB--ratio\fP
+sampling ratio
+.TP
+\fB--retries\fP
+number of retries
+.TP
+\fB--tags\fP
+tags to attach
+.TP
+\fB--timeout\fP
+request timeout
+.TP
+\fB--tls\fP
+enable TLS
+.RE

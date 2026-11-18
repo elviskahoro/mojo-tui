@@ -1,0 +1,34 @@
+
+  日本語のテキストと English text mixed together, long enough to wrap:          
+  漢字漢字漢字漢字漢字漢字漢字漢字漢字漢字.                                     
+         
+  USAGE  
+         
+    wide [command] [--flags]       
+            
+  EXAMPLES  
+            
+    wide --名前 太郎               
+    wide list "引用された 文字列"  
+    # コメント 行                  
+    été wide                       
+            
+  COMMANDS  
+            
+    completion [command]  Generate the autocompletion script for the specified shell
+    help [command]        Help about any command
+    list                  一覧を表示する
+    show [名前]           Été: show one
+         
+  FLAGS  
+         
+    --ascii               Été IS UPPER
+    -h --help             Help for wide
+    -l --lang             Été chaud: language (日本語)
+    -v --version          Version for wide
+    --名前                名前を指定します
+            
+  環境変数  
+            
+    名前_ENV              環境
+

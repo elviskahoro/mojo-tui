@@ -1,0 +1,18 @@
+[
+  {
+    "alias": "Charcoal",
+    "equals": "Char",
+    "hex": "#3A3943",
+    "name_from_hex": "Char",
+    "string": "Char",
+    "value": 51
+  },
+  {
+    "alias": "Ash",
+    "equals": "Sash",
+    "hex": "#ECEBF0",
+    "name_from_hex": "Sash",
+    "string": "Sash",
+    "value": 58
+  }
+]

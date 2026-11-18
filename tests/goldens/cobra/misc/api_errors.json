@@ -1,0 +1,104 @@
+[
+  {
+    "call": "root.AddCommand(root)",
+    "result": null,
+    "error": null,
+    "panic": "Command can't be a child of itself"
+  },
+  {
+    "call": "MarkFlagRequired(\"nope\")",
+    "result": null,
+    "error": "no such flag -nope",
+    "panic": null
+  },
+  {
+    "call": "MarkPersistentFlagRequired(\"nope\")",
+    "result": null,
+    "error": "no such flag -nope",
+    "panic": null
+  },
+  {
+    "call": "MarkFlagFilename(\"nope\", \"yaml\")",
+    "result": null,
+    "error": "no such flag -nope",
+    "panic": null
+  },
+  {
+    "call": "MarkFlagDirname(\"nope\")",
+    "result": null,
+    "error": "no such flag -nope",
+    "panic": null
+  },
+  {
+    "call": "MarkFlagCustom(\"nope\", \"f\")",
+    "result": null,
+    "error": "no such flag -nope",
+    "panic": null
+  },
+  {
+    "call": "MarkFlagsRequiredTogether(\"a\", \"nope\")",
+    "result": null,
+    "error": null,
+    "panic": "Failed to find flag \"nope\" and mark it as being required in a flag group"
+  },
+  {
+    "call": "MarkFlagsOneRequired(\"a\", \"nope\")",
+    "result": null,
+    "error": null,
+    "panic": "Failed to find flag \"nope\" and mark it as being in a one-required flag group"
+  },
+  {
+    "call": "MarkFlagsMutuallyExclusive(\"a\", \"nope\")",
+    "result": null,
+    "error": null,
+    "panic": "Failed to find flag \"nope\" and mark it as being in a mutually exclusive flag group"
+  },
+  {
+    "call": "RegisterFlagCompletionFunc(\"nope\", ...)",
+    "result": null,
+    "error": "RegisterFlagCompletionFunc: flag 'nope' does not exist",
+    "panic": null
+  },
+  {
+    "call": "RegisterFlagCompletionFunc(\"a\", ...) twice",
+    "result": null,
+    "error": "RegisterFlagCompletionFunc: flag 'a' already registered",
+    "panic": null
+  },
+  {
+    "call": "GenFishCompletionFile(\"nonexistent-dir/x\", true)",
+    "result": null,
+    "error": "open nonexistent-dir/x: no such file or directory",
+    "panic": null
+  },
+  {
+    "call": "CompletionWithDesc(\"a\", \"b c\")",
+    "result": "a\tb c",
+    "error": null,
+    "panic": null
+  },
+  {
+    "call": "AppendActiveHelp([\"a\"], \"msg\")",
+    "result": "[\"a\" \"_activeHelp_ msg\"]",
+    "error": null,
+    "panic": null
+  },
+  {
+    "call": "MarkZshCompPositionalArgumentFile(1, \"*.txt\")",
+    "result": "",
+    "error": null,
+    "panic": null
+  },
+  {
+    "call": "MarkZshCompPositionalArgumentWords(1, \"a\")",
+    "result": "",
+    "error": null,
+    "panic": null
+  },
+  {
+    "call": "root with flag host/-h executed with --help",
+    "result": null,
+    "error": null,
+    "panic": "unable to redefine 'h' shorthand in \"root\" flagset: it's already used for \"host\" flag"
+  }
+]

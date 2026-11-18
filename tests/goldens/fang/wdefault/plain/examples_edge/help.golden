@@ -1,0 +1,35 @@
+
+  Examples edge cases                                                                                                   
+         
+  USAGE  
+         
+    ex [command] [--flags]                                                                              
+            
+  EXAMPLES  
+            
+                                                                                                        
+    exx run --flag=value 'single quoted words here' -q                                                  
+    ex run nested deep --k="v w" > out.log 2>> err.log &> all.log                                       
+    A=1 B="two words" C='x' ex run                                                                      
+    ex run \                                                                                            
+      --continued                                                                                       
+    ex run | grep x || true && echo done - &                                                            
+    ex this-is-a-very-long-line-that-will-certainly-be-truncated-at-narrow-widths --and-more-flags=yes  
+                                                                                                        
+    # comment with  two  spaces                                                                         
+    #not-a-comment-without-space                                                                        
+    ex unknown tokens collapsed                                                                         
+                                                                                                        
+            
+  COMMANDS  
+            
+    completion [command]  Generate the autocompletion script for the specified shell
+    help [command]        Help about any command
+    run [command]         Run things
+         
+  FLAGS  
+         
+    -h --help             Help for ex
+    -q --quiet            Quiet
+    -v --version          Version for ex
+

@@ -1,0 +1,124 @@
+{
+  "input": {
+    "name": "changed_helper",
+    "set": {
+      "name": "changedtest",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "changed",
+        "usage": "changed bool"
+      },
+      {
+        "kind": "bool",
+        "name": "settrue",
+        "default": "true",
+        "usage": "true to true"
+      },
+      {
+        "kind": "bool",
+        "name": "setfalse",
+        "usage": "false to false"
+      },
+      {
+        "kind": "bool",
+        "name": "unchanged",
+        "usage": "unchanged bool"
+      }
+    ],
+    "args": [
+      "--changed",
+      "--settrue",
+      "--setfalse=false"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 3,
+    "visit_all_order": [
+      "changed",
+      "setfalse",
+      "settrue",
+      "unchanged"
+    ],
+    "visit_order": [
+      "changed",
+      "setfalse",
+      "settrue"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "changed",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "setfalse",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "settrue",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "true",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "unchanged",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      }
+    ],
+    "flag_usages": "      --changed[=true|false]     changed bool\n      --setfalse[=true|false]    false to false\n      --settrue[=true|false]     true to true (default true)\n      --unchanged[=true|false]   unchanged bool\n"
+  }
+}

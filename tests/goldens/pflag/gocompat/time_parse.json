@@ -1,0 +1,450 @@
+[
+  {
+    "error": null,
+    "input": "2022-01-01T01:01:01.01+02:00",
+    "is_zero": false,
+    "layout": "2006-01-02T15:04:05.999999999Z07:00",
+    "rfc3339nano": "2022-01-01T01:01:01.01+02:00"
+  },
+  {
+    "error": "parsing time \"2022-01-01T01:01:01.01+02:00\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"2022-01-01T01:01:01.01+02:00\" as \"Mon\"",
+    "input": "2022-01-01T01:01:01.01+02:00",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": null,
+    "input": "2022-01-01T01:01:01.01+02:00",
+    "is_zero": false,
+    "layout": "2006-01-02T15:04:05Z07:00",
+    "rfc3339nano": "2022-01-01T01:01:01.01+02:00"
+  },
+  {
+    "error": "parsing time \"2022-01-01T01:01:01.01+02:00\" as \"2006-01-02 15:04:05\": cannot parse \"T01:01:01.01+02:00\" as \" \"",
+    "input": "2022-01-01T01:01:01.01+02:00",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": "parsing time \"2022-01-01T01:01:01.01+02:00\": extra text: \"T01:01:01.01+02:00\"",
+    "input": "2022-01-01T01:01:01.01+02:00",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": "parsing time \"2022-01-01T01:01:01.01+02:00\": hour out of range",
+    "input": "2022-01-01T01:01:01.01+02:00",
+    "layout": "3:04PM"
+  },
+  {
+    "error": null,
+    "input": "2022-01-01T00:00:00Z",
+    "is_zero": false,
+    "layout": "2006-01-02T15:04:05.999999999Z07:00",
+    "rfc3339nano": "2022-01-01T00:00:00Z"
+  },
+  {
+    "error": "parsing time \"2022-01-01T00:00:00Z\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"2022-01-01T00:00:00Z\" as \"Mon\"",
+    "input": "2022-01-01T00:00:00Z",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": null,
+    "input": "2022-01-01T00:00:00Z",
+    "is_zero": false,
+    "layout": "2006-01-02T15:04:05Z07:00",
+    "rfc3339nano": "2022-01-01T00:00:00Z"
+  },
+  {
+    "error": "parsing time \"2022-01-01T00:00:00Z\" as \"2006-01-02 15:04:05\": cannot parse \"T00:00:00Z\" as \" \"",
+    "input": "2022-01-01T00:00:00Z",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": "parsing time \"2022-01-01T00:00:00Z\": extra text: \"T00:00:00Z\"",
+    "input": "2022-01-01T00:00:00Z",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": "parsing time \"2022-01-01T00:00:00Z\": hour out of range",
+    "input": "2022-01-01T00:00:00Z",
+    "layout": "3:04PM"
+  },
+  {
+    "error": null,
+    "input": "2022-01-01T00:00:00.123456789Z",
+    "is_zero": false,
+    "layout": "2006-01-02T15:04:05.999999999Z07:00",
+    "rfc3339nano": "2022-01-01T00:00:00.123456789Z"
+  },
+  {
+    "error": "parsing time \"2022-01-01T00:00:00.123456789Z\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"2022-01-01T00:00:00.123456789Z\" as \"Mon\"",
+    "input": "2022-01-01T00:00:00.123456789Z",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": null,
+    "input": "2022-01-01T00:00:00.123456789Z",
+    "is_zero": false,
+    "layout": "2006-01-02T15:04:05Z07:00",
+    "rfc3339nano": "2022-01-01T00:00:00.123456789Z"
+  },
+  {
+    "error": "parsing time \"2022-01-01T00:00:00.123456789Z\" as \"2006-01-02 15:04:05\": cannot parse \"T00:00:00.123456789Z\" as \" \"",
+    "input": "2022-01-01T00:00:00.123456789Z",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": "parsing time \"2022-01-01T00:00:00.123456789Z\": extra text: \"T00:00:00.123456789Z\"",
+    "input": "2022-01-01T00:00:00.123456789Z",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": "parsing time \"2022-01-01T00:00:00.123456789Z\": hour out of range",
+    "input": "2022-01-01T00:00:00.123456789Z",
+    "layout": "3:04PM"
+  },
+  {
+    "error": null,
+    "input": "2022-01-01T00:00:00.100Z",
+    "is_zero": false,
+    "layout": "2006-01-02T15:04:05.999999999Z07:00",
+    "rfc3339nano": "2022-01-01T00:00:00.1Z"
+  },
+  {
+    "error": "parsing time \"2022-01-01T00:00:00.100Z\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"2022-01-01T00:00:00.100Z\" as \"Mon\"",
+    "input": "2022-01-01T00:00:00.100Z",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": null,
+    "input": "2022-01-01T00:00:00.100Z",
+    "is_zero": false,
+    "layout": "2006-01-02T15:04:05Z07:00",
+    "rfc3339nano": "2022-01-01T00:00:00.1Z"
+  },
+  {
+    "error": "parsing time \"2022-01-01T00:00:00.100Z\" as \"2006-01-02 15:04:05\": cannot parse \"T00:00:00.100Z\" as \" \"",
+    "input": "2022-01-01T00:00:00.100Z",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": "parsing time \"2022-01-01T00:00:00.100Z\": extra text: \"T00:00:00.100Z\"",
+    "input": "2022-01-01T00:00:00.100Z",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": "parsing time \"2022-01-01T00:00:00.100Z\": hour out of range",
+    "input": "2022-01-01T00:00:00.100Z",
+    "layout": "3:04PM"
+  },
+  {
+    "error": "parsing time \"Sat, 01 Jan 2022 01:01:01 +0200\" as \"2006-01-02T15:04:05.999999999Z07:00\": cannot parse \"Sat, 01 Jan 2022 01:01:01 +0200\" as \"2006\"",
+    "input": "Sat, 01 Jan 2022 01:01:01 +0200",
+    "layout": "2006-01-02T15:04:05.999999999Z07:00"
+  },
+  {
+    "error": null,
+    "input": "Sat, 01 Jan 2022 01:01:01 +0200",
+    "is_zero": false,
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700",
+    "rfc3339nano": "2022-01-01T01:01:01+02:00"
+  },
+  {
+    "error": "parsing time \"Sat, 01 Jan 2022 01:01:01 +0200\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \"Sat, 01 Jan 2022 01:01:01 +0200\" as \"2006\"",
+    "input": "Sat, 01 Jan 2022 01:01:01 +0200",
+    "layout": "2006-01-02T15:04:05Z07:00"
+  },
+  {
+    "error": "parsing time \"Sat, 01 Jan 2022 01:01:01 +0200\" as \"2006-01-02 15:04:05\": cannot parse \"Sat, 01 Jan 2022 01:01:01 +0200\" as \"2006\"",
+    "input": "Sat, 01 Jan 2022 01:01:01 +0200",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": "parsing time \"Sat, 01 Jan 2022 01:01:01 +0200\" as \"2006-01-02\": cannot parse \"Sat, 01 Jan 2022 01:01:01 +0200\" as \"2006\"",
+    "input": "Sat, 01 Jan 2022 01:01:01 +0200",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": "parsing time \"Sat, 01 Jan 2022 01:01:01 +0200\" as \"3:04PM\": cannot parse \"Sat, 01 Jan 2022 01:01:01 +0200\" as \"3\"",
+    "input": "Sat, 01 Jan 2022 01:01:01 +0200",
+    "layout": "3:04PM"
+  },
+  {
+    "error": "parsing time \"Sat, 01 Jan 2022 01:01:01\" as \"2006-01-02T15:04:05.999999999Z07:00\": cannot parse \"Sat, 01 Jan 2022 01:01:01\" as \"2006\"",
+    "input": "Sat, 01 Jan 2022 01:01:01",
+    "layout": "2006-01-02T15:04:05.999999999Z07:00"
+  },
+  {
+    "error": "parsing time \"Sat, 01 Jan 2022 01:01:01\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"\" as \"-0700\"",
+    "input": "Sat, 01 Jan 2022 01:01:01",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": "parsing time \"Sat, 01 Jan 2022 01:01:01\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \"Sat, 01 Jan 2022 01:01:01\" as \"2006\"",
+    "input": "Sat, 01 Jan 2022 01:01:01",
+    "layout": "2006-01-02T15:04:05Z07:00"
+  },
+  {
+    "error": "parsing time \"Sat, 01 Jan 2022 01:01:01\" as \"2006-01-02 15:04:05\": cannot parse \"Sat, 01 Jan 2022 01:01:01\" as \"2006\"",
+    "input": "Sat, 01 Jan 2022 01:01:01",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": "parsing time \"Sat, 01 Jan 2022 01:01:01\" as \"2006-01-02\": cannot parse \"Sat, 01 Jan 2022 01:01:01\" as \"2006\"",
+    "input": "Sat, 01 Jan 2022 01:01:01",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": "parsing time \"Sat, 01 Jan 2022 01:01:01\" as \"3:04PM\": cannot parse \"Sat, 01 Jan 2022 01:01:01\" as \"3\"",
+    "input": "Sat, 01 Jan 2022 01:01:01",
+    "layout": "3:04PM"
+  },
+  {
+    "error": "parsing time \"2022-01-01 01:01:01\" as \"2006-01-02T15:04:05.999999999Z07:00\": cannot parse \" 01:01:01\" as \"T\"",
+    "input": "2022-01-01 01:01:01",
+    "layout": "2006-01-02T15:04:05.999999999Z07:00"
+  },
+  {
+    "error": "parsing time \"2022-01-01 01:01:01\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"2022-01-01 01:01:01\" as \"Mon\"",
+    "input": "2022-01-01 01:01:01",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": "parsing time \"2022-01-01 01:01:01\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \" 01:01:01\" as \"T\"",
+    "input": "2022-01-01 01:01:01",
+    "layout": "2006-01-02T15:04:05Z07:00"
+  },
+  {
+    "error": null,
+    "input": "2022-01-01 01:01:01",
+    "is_zero": false,
+    "layout": "2006-01-02 15:04:05",
+    "rfc3339nano": "2022-01-01T01:01:01Z"
+  },
+  {
+    "error": "parsing time \"2022-01-01 01:01:01\": extra text: \" 01:01:01\"",
+    "input": "2022-01-01 01:01:01",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": "parsing time \"2022-01-01 01:01:01\": hour out of range",
+    "input": "2022-01-01 01:01:01",
+    "layout": "3:04PM"
+  },
+  {
+    "error": "parsing time \"2022-01-01\" as \"2006-01-02T15:04:05.999999999Z07:00\": cannot parse \"\" as \"T\"",
+    "input": "2022-01-01",
+    "layout": "2006-01-02T15:04:05.999999999Z07:00"
+  },
+  {
+    "error": "parsing time \"2022-01-01\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"2022-01-01\" as \"Mon\"",
+    "input": "2022-01-01",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": "parsing time \"2022-01-01\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \"\" as \"T\"",
+    "input": "2022-01-01",
+    "layout": "2006-01-02T15:04:05Z07:00"
+  },
+  {
+    "error": "parsing time \"2022-01-01\" as \"2006-01-02 15:04:05\": cannot parse \"\" as \"15\"",
+    "input": "2022-01-01",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": null,
+    "input": "2022-01-01",
+    "is_zero": false,
+    "layout": "2006-01-02",
+    "rfc3339nano": "2022-01-01T00:00:00Z"
+  },
+  {
+    "error": "parsing time \"2022-01-01\": hour out of range",
+    "input": "2022-01-01",
+    "layout": "3:04PM"
+  },
+  {
+    "error": "parsing time \"3:04PM\" as \"2006-01-02T15:04:05.999999999Z07:00\": cannot parse \"3:04PM\" as \"2006\"",
+    "input": "3:04PM",
+    "layout": "2006-01-02T15:04:05.999999999Z07:00"
+  },
+  {
+    "error": "parsing time \"3:04PM\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"3:04PM\" as \"Mon\"",
+    "input": "3:04PM",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": "parsing time \"3:04PM\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \"3:04PM\" as \"2006\"",
+    "input": "3:04PM",
+    "layout": "2006-01-02T15:04:05Z07:00"
+  },
+  {
+    "error": "parsing time \"3:04PM\" as \"2006-01-02 15:04:05\": cannot parse \"3:04PM\" as \"2006\"",
+    "input": "3:04PM",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": "parsing time \"3:04PM\" as \"2006-01-02\": cannot parse \"3:04PM\" as \"2006\"",
+    "input": "3:04PM",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": null,
+    "input": "3:04PM",
+    "is_zero": false,
+    "layout": "3:04PM",
+    "rfc3339nano": "0000-01-01T15:04:00Z"
+  },
+  {
+    "error": "parsing time \"2022-13-01T00:00:00Z\": month out of range",
+    "input": "2022-13-01T00:00:00Z",
+    "layout": "2006-01-02T15:04:05.999999999Z07:00"
+  },
+  {
+    "error": "parsing time \"2022-13-01T00:00:00Z\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"2022-13-01T00:00:00Z\" as \"Mon\"",
+    "input": "2022-13-01T00:00:00Z",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": "parsing time \"2022-13-01T00:00:00Z\": month out of range",
+    "input": "2022-13-01T00:00:00Z",
+    "layout": "2006-01-02T15:04:05Z07:00"
+  },
+  {
+    "error": "parsing time \"2022-13-01T00:00:00Z\": month out of range",
+    "input": "2022-13-01T00:00:00Z",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": "parsing time \"2022-13-01T00:00:00Z\": month out of range",
+    "input": "2022-13-01T00:00:00Z",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": "parsing time \"2022-13-01T00:00:00Z\": hour out of range",
+    "input": "2022-13-01T00:00:00Z",
+    "layout": "3:04PM"
+  },
+  {
+    "error": "parsing time \"2022-02-30T00:00:00Z\": day out of range",
+    "input": "2022-02-30T00:00:00Z",
+    "layout": "2006-01-02T15:04:05.999999999Z07:00"
+  },
+  {
+    "error": "parsing time \"2022-02-30T00:00:00Z\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"2022-02-30T00:00:00Z\" as \"Mon\"",
+    "input": "2022-02-30T00:00:00Z",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": "parsing time \"2022-02-30T00:00:00Z\": day out of range",
+    "input": "2022-02-30T00:00:00Z",
+    "layout": "2006-01-02T15:04:05Z07:00"
+  },
+  {
+    "error": "parsing time \"2022-02-30T00:00:00Z\" as \"2006-01-02 15:04:05\": cannot parse \"T00:00:00Z\" as \" \"",
+    "input": "2022-02-30T00:00:00Z",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": "parsing time \"2022-02-30T00:00:00Z\": extra text: \"T00:00:00Z\"",
+    "input": "2022-02-30T00:00:00Z",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": "parsing time \"2022-02-30T00:00:00Z\": hour out of range",
+    "input": "2022-02-30T00:00:00Z",
+    "layout": "3:04PM"
+  },
+  {
+    "error": null,
+    "input": "0001-01-01T00:00:00Z",
+    "is_zero": true,
+    "layout": "2006-01-02T15:04:05.999999999Z07:00",
+    "rfc3339nano": "0001-01-01T00:00:00Z"
+  },
+  {
+    "error": "parsing time \"0001-01-01T00:00:00Z\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"0001-01-01T00:00:00Z\" as \"Mon\"",
+    "input": "0001-01-01T00:00:00Z",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": null,
+    "input": "0001-01-01T00:00:00Z",
+    "is_zero": true,
+    "layout": "2006-01-02T15:04:05Z07:00",
+    "rfc3339nano": "0001-01-01T00:00:00Z"
+  },
+  {
+    "error": "parsing time \"0001-01-01T00:00:00Z\" as \"2006-01-02 15:04:05\": cannot parse \"T00:00:00Z\" as \" \"",
+    "input": "0001-01-01T00:00:00Z",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": "parsing time \"0001-01-01T00:00:00Z\": extra text: \"T00:00:00Z\"",
+    "input": "0001-01-01T00:00:00Z",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": "parsing time \"0001-01-01T00:00:00Z\" as \"3:04PM\": cannot parse \"01-01-01T00:00:00Z\" as \":\"",
+    "input": "0001-01-01T00:00:00Z",
+    "layout": "3:04PM"
+  },
+  {
+    "error": "parsing time \"x\" as \"2006-01-02T15:04:05.999999999Z07:00\": cannot parse \"x\" as \"2006\"",
+    "input": "x",
+    "layout": "2006-01-02T15:04:05.999999999Z07:00"
+  },
+  {
+    "error": "parsing time \"x\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"x\" as \"Mon\"",
+    "input": "x",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": "parsing time \"x\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \"x\" as \"2006\"",
+    "input": "x",
+    "layout": "2006-01-02T15:04:05Z07:00"
+  },
+  {
+    "error": "parsing time \"x\" as \"2006-01-02 15:04:05\": cannot parse \"x\" as \"2006\"",
+    "input": "x",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": "parsing time \"x\" as \"2006-01-02\": cannot parse \"x\" as \"2006\"",
+    "input": "x",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": "parsing time \"x\" as \"3:04PM\": cannot parse \"x\" as \"3\"",
+    "input": "x",
+    "layout": "3:04PM"
+  },
+  {
+    "error": "parsing time \"\" as \"2006-01-02T15:04:05.999999999Z07:00\": cannot parse \"\" as \"2006\"",
+    "input": "",
+    "layout": "2006-01-02T15:04:05.999999999Z07:00"
+  },
+  {
+    "error": "parsing time \"\" as \"Mon, 02 Jan 2006 15:04:05 -0700\": cannot parse \"\" as \"Mon\"",
+    "input": "",
+    "layout": "Mon, 02 Jan 2006 15:04:05 -0700"
+  },
+  {
+    "error": "parsing time \"\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \"\" as \"2006\"",
+    "input": "",
+    "layout": "2006-01-02T15:04:05Z07:00"
+  },
+  {
+    "error": "parsing time \"\" as \"2006-01-02 15:04:05\": cannot parse \"\" as \"2006\"",
+    "input": "",
+    "layout": "2006-01-02 15:04:05"
+  },
+  {
+    "error": "parsing time \"\" as \"2006-01-02\": cannot parse \"\" as \"2006\"",
+    "input": "",
+    "layout": "2006-01-02"
+  },
+  {
+    "error": "parsing time \"\" as \"3:04PM\": cannot parse \"\" as \"3\"",
+    "input": "",
+    "layout": "3:04PM"
+  }
+]

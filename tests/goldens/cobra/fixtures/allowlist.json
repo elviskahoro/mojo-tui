@@ -1,0 +1,19 @@
+{
+  "name": "allowlist",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "child",
+        "runnable": true,
+        "fparse_err_whitelist_unknown_flags": true
+      },
+      {
+        "use": "sibling",
+        "runnable": true
+      }
+    ]
+  }
+}

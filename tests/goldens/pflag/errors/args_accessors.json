@@ -1,0 +1,96 @@
+{
+  "final_flags": [
+    {
+      "name": "b",
+      "shorthand": "",
+      "type": "bool",
+      "value": "true",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "changed": true,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": true
+      }
+    }
+  ],
+  "ops": [
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "b",
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "op": "parse",
+      "args": [
+        "x",
+        "--b",
+        "y"
+      ],
+      "output": ""
+    },
+    {
+      "op": "arg",
+      "args": [
+        "-1"
+      ],
+      "result": "",
+      "output": ""
+    },
+    {
+      "op": "arg",
+      "args": [
+        "0"
+      ],
+      "result": "x",
+      "output": ""
+    },
+    {
+      "op": "arg",
+      "args": [
+        "1"
+      ],
+      "result": "y",
+      "output": ""
+    },
+    {
+      "op": "arg",
+      "args": [
+        "2"
+      ],
+      "result": "",
+      "output": ""
+    },
+    {
+      "op": "n_arg",
+      "args": [],
+      "result": 2,
+      "output": ""
+    },
+    {
+      "op": "args_len_at_dash",
+      "args": [],
+      "result": -1,
+      "output": ""
+    },
+    {
+      "op": "parsed",
+      "args": [],
+      "result": true,
+      "output": ""
+    },
+    {
+      "op": "name",
+      "args": [],
+      "result": "args",
+      "output": ""
+    }
+  ],
+  "set_name": "args"
+}

@@ -1,0 +1,8 @@
+Usage:
+  prog
+  prog [command]
+
+Available Commands:
+  gen         User completion
+
+Use "prog [command] --help" for more information about a command.

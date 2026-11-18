@@ -1,0 +1,105 @@
+{
+  "input": {
+    "name": "help_usage_lists_flags",
+    "set": {
+      "name": "app",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "flag",
+        "short": "f",
+        "usage": "a flag"
+      },
+      {
+        "kind": "string",
+        "name": "name",
+        "short": "n",
+        "default": "x",
+        "usage": "a name"
+      },
+      {
+        "kind": "int",
+        "name": "hidden",
+        "usage": "hidden usage",
+        "hidden": true
+      }
+    ],
+    "args": [
+      "--help"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "pflag: help requested",
+      "go_type": "*errors.errorString",
+      "kind": "HELP",
+      "is_usage_error": false
+    },
+    "output": "Usage of app:\n  -f, --flag[=true|false]   a flag\n  -n, --name string         a name (default \"x\")\n",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag",
+      "hidden",
+      "name"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "hidden",
+        "shorthand": "",
+        "type": "int",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": true,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "name",
+        "shorthand": "n",
+        "type": "string",
+        "value": "x",
+        "def_value": "x",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "x"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag[=true|false]   a flag\n  -n, --name string         a name (default \"x\")\n"
+  }
+}

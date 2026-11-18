@@ -1,0 +1,17 @@
+{
+  "fixture": "nested",
+  "argv": [
+    "-l",
+    "x",
+    "parent",
+    "child"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root parent child [file] [flags]\n\nFlags:\n      --baz[=true|false]    child baz usage\n      --config string       shadows root config (default \"child.yaml\")\n      --foo[=true|false]    child foo usage\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -p, --pflag int              parent persistent (default 1)\n  -v, --verbose[=true|false]   verbose output\n\n",
+  "err": "Error: unknown shorthand flag: 'l' in -l\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown shorthand flag: 'l' in -l",
+  "command_path": "root parent child",
+  "changed_flags": []
+}

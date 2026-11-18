@@ -1,0 +1,2485 @@
+[
+  {
+    "name": "message_only",
+    "requirement_ids": "LOG-060,LOG-062,LOG-100,LOG-120",
+    "description": "Info(\"info\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "levels_all",
+    "requirement_ids": "LOG-001,LOG-003,LOG-061,LOG-062,LOG-009",
+    "description": "level Debug; Debug/Info/Warn/Error/Print(\"msg\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "level_filter_default",
+    "requirement_ids": "LOG-002,LOG-006",
+    "description": "default level: Debug(\"d\") filtered, Info(\"i\") shown",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "level_999",
+    "requirement_ids": "LOG-007",
+    "description": "SetLevel(999); Info(\"x\") suppressed, Print(\"p\") shown",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "level_minus_999",
+    "requirement_ids": "LOG-007",
+    "description": "SetLevel(-999); Info(\"x\"); Log(-500,\"low\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "custom_level_unstyled",
+    "requirement_ids": "LOG-008,LOG-010,LOG-011",
+    "description": "SetLevel(500); Logf(500,\"foo\"); Log(500,\"bar\",\"k\",\"v\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "print_passes_fatal_filter",
+    "requirement_ids": "LOG-009",
+    "description": "SetLevel(Fatal); Print(\"msg\",\"k\",\"v\"); Printf(\"n=%d\",3)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "logf_variants",
+    "requirement_ids": "LOG-054",
+    "description": "level Debug; Debugf/Infof/Warnf/Errorf/Logf with %s/%d/%v",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "empty_message",
+    "requirement_ids": "LOG-045,LOG-063,LOG-108",
+    "description": "Info(\"\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "empty_message_fields",
+    "requirement_ids": "LOG-045,LOG-064",
+    "description": "Info(\"\",\"foo\",\"bar\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "nil_message",
+    "requirement_ids": "LOG-045",
+    "description": "Info(nil); Info(nil,\"k\",\"v\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "non_string_message",
+    "requirement_ids": "LOG-045",
+    "description": "Info(42); Info(errors.New(\"boom\")); Info([]int{1,2})",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "print_empty",
+    "requirement_ids": "LOG-009,LOG-108",
+    "description": "Print(\"\") (no elements at all)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "message_emoji",
+    "requirement_ids": "LOG-079,LOG-068",
+    "description": "Info(\"👍 🐱\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "message_controls",
+    "requirement_ids": "LOG-068,LOG-102,LOG-122",
+    "description": "Info(\"a\\tb \\\"q\\\" \\x01 \\x1b[1mB\\x1b[0m\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "text.ansi256",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "prefix",
+    "requirement_ids": "LOG-044,LOG-067,LOG-101",
+    "description": "SetPrefix(\"prefix\"); Info(\"info\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "prefix_needs_quoting",
+    "requirement_ids": "LOG-067,LOG-122",
+    "description": "SetPrefix(\"my app\"); Info(\"m\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "timestamp_default_format",
+    "requirement_ids": "LOG-021,LOG-041,LOG-065,LOG-101,LOG-121",
+    "description": "ReportTimestamp, fixed clock 2023-09-14T13:45:30.123456789Z; Info(\"info\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "timestamp_year2",
+    "requirement_ids": "LOG-065,LOG-158",
+    "description": "ReportTimestamp, clock = time.Time{}.AddDate(1,0,0); Info(\"info\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "timestamp_kitchen",
+    "requirement_ids": "LOG-065,LOG-158",
+    "description": "ReportTimestamp, TimeFormat time.Kitchen, year-2 clock; Error(\"error\",\"foo\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "timestamp_rfc3339nano",
+    "requirement_ids": "LOG-159",
+    "description": "ReportTimestamp, TimeFormat time.RFC3339Nano; Info(\"m\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "timestamp_zero_omitted",
+    "requirement_ids": "LOG-041",
+    "description": "ReportTimestamp, clock returns time.Time{} (zero): no timestamp element",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "timestamp_utc_conversion",
+    "requirement_ids": "LOG-032,LOG-042",
+    "description": "clock 13:45:30 +05:30 then log.NowUTC; ReportTimestamp; Info(\"m\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "caller",
+    "requirement_ids": "LOG-043,LOG-066,LOG-101,LOG-153",
+    "description": "ReportCaller, CallerFormatter returns \"file.go:1\"; Info(\"info\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "caller_custom_formatter",
+    "requirement_ids": "LOG-153",
+    "description": "ReportCaller, CallerFormatter returns \"foo\"; Info(\"hi\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "caller_empty_formatter",
+    "requirement_ids": "LOG-043,LOG-066",
+    "description": "ReportCaller, CallerFormatter returns \"\"; Info(\"hi\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "all_elements_order",
+    "requirement_ids": "LOG-040,LOG-060,LOG-100,LOG-120",
+    "description": "timestamp+caller+prefix+With(\"a\",1)+Warn(\"msg\",\"b\",2)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "odd_kvs",
+    "requirement_ids": "LOG-047,LOG-086,LOG-106,LOG-123",
+    "description": "Info(\"info\",\"key1\",\"val1\",\"key2\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "odd_kvs_single",
+    "requirement_ids": "LOG-047,LOG-106,LOG-123",
+    "description": "Info(\"info\",\"baz\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "odd_logger_fields",
+    "requirement_ids": "LOG-046",
+    "description": "Options.Fields {\"a\"} (odd); Info(\"m\",\"b\",\"c\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "fields_order",
+    "requirement_ids": "LOG-023,LOG-040,LOG-130,LOG-132",
+    "description": "Options.Fields {\"x\",1}; With(\"y\",2); Info(\"m\",\"z\",3)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "duplicate_keys",
+    "requirement_ids": "LOG-115",
+    "description": "With(\"k\",1); Info(\"m\",\"k\",2,\"k\",3)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "empty_key",
+    "requirement_ids": "LOG-072,LOG-125",
+    "description": "Info(\"m\",\"\",\"v\",\"k\",\"w\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "empty_value",
+    "requirement_ids": "LOG-073,LOG-127",
+    "description": "Info(\"m\",\"k\",\"\",\"k2\",\"v\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "key_special_chars",
+    "requirement_ids": "LOG-087,LOG-126",
+    "description": "keys \"a b\", \"a=b\", \"q\\\"\", \"t\\tab\", \"ключ\", each with value \"v\"",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "key_types",
+    "requirement_ids": "LOG-087,LOG-114,LOG-125",
+    "description": "non-string keys: 1, true, error, Stringer, nil, 1.5",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "reserved_key_msg",
+    "requirement_ids": "LOG-048",
+    "description": "Info(\"m\",\"msg\",\"x\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "reserved_key_level_string",
+    "requirement_ids": "LOG-048",
+    "description": "Info(\"m\",\"level\",\"x\") (non-Level value)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "reserved_key_level_value",
+    "requirement_ids": "LOG-048",
+    "description": "Info(\"m\",\"level\",log.ErrorLevel)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "reserved_key_time",
+    "requirement_ids": "LOG-048",
+    "description": "Info(\"m\",\"time\",\"x\"); Info(\"m\",\"time\",fixedTime)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "reserved_key_caller_prefix",
+    "requirement_ids": "LOG-048",
+    "description": "Info(\"m\",\"caller\",\"c.go:9\",\"prefix\",\"p\"); Info(\"m\",\"caller\",7,\"prefix\",8)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "formatter_unknown_falls_back_to_text",
+    "requirement_ids": "LOG-031",
+    "description": "SetFormatter(Formatter(99)); Info(\"m\",\"k\",\"v\") (all formatter columns render as text)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "slog_group_top_level",
+    "requirement_ids": "LOG-110,LOG-198",
+    "description": "Info(\"m\", slog.Group(\"g\", slog.Bool(\"b\",true)), \"k\",\"v\") (top-level Group consumes one slot; Text/logfmt quirk is a Deviation)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "slog_attr_top_level",
+    "requirement_ids": "LOG-110,LOG-198",
+    "description": "Info(\"m\", slog.String(\"a\",\"b\"), slog.Int(\"n\",1)) (attrs as keyvals)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "slog_nested_group_then_field",
+    "requirement_ids": "LOG-109,LOG-110,LOG-198",
+    "description": "Info(\"m\",\"g\",slog.GroupValue(slog.Group(\"h\",slog.Int(\"x\",1))),\"after\",2)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "slog_empty_group_then_field",
+    "requirement_ids": "LOG-108,LOG-110,LOG-198",
+    "description": "Info(\"m\",\"g\",slog.GroupValue(),\"after\",2) (upstream JSON omits the comma after an empty group: invalid JSON; spec silent)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "multiline_last",
+    "requirement_ids": "LOG-082,LOG-083",
+    "description": "Error(\"info\",\"key1\",\"val1\\nval2\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "multiline_middle",
+    "requirement_ids": "LOG-082,LOG-085",
+    "description": "Info(\"m\",\"k1\",\"a\\nb\",\"k2\",\"v\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "multiline_two_blocks",
+    "requirement_ids": "LOG-082,LOG-085",
+    "description": "Info(\"m\",\"k1\",\"a\\nb\",\"k2\",\"c\\nd\",\"k3\",\"e\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "multiline_trailing_newline",
+    "requirement_ids": "LOG-084",
+    "description": "Info(\"m\",\"k\",\"a\\nb\\n\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "multiline_trailing_newline_more",
+    "requirement_ids": "LOG-084,LOG-085",
+    "description": "Info(\"m\",\"k\",\"a\\nb\\n\",\"k2\",\"v\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "multiline_empty_middle",
+    "requirement_ids": "LOG-084",
+    "description": "Info(\"m\",\"k\",\"a\\n\\nb\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "multiline_only_newline",
+    "requirement_ids": "LOG-084",
+    "description": "Info(\"m\",\"k\",\"\\n\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "multiline_quotes_and_tabs",
+    "requirement_ids": "LOG-082",
+    "description": "Info(\"m\",\"k\",\"say \\\"a\\\"\\n\\tb\\x01\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "multiline_first_field",
+    "requirement_ids": "LOG-082",
+    "description": "Print(\"\", \"k\",\"a\\nb\") (block form as first element)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "multiline_message",
+    "requirement_ids": "LOG-068,LOG-122",
+    "description": "Info(\"line1\\nline2\",\"k\",\"v\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "multiline_odd_missing",
+    "requirement_ids": "LOG-082,LOG-086",
+    "description": "Info(\"m\",\"k\",\"a\\nb\",\"dangling\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_string",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<string>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_string_space",
+    "requirement_ids": "LOG-074,LOG-077",
+    "description": "Info(\"msg\",\"key\",<string_space>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_empty_string",
+    "requirement_ids": "LOG-073,LOG-127",
+    "description": "Info(\"msg\",\"key\",<empty_string>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_bool_true",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<bool_true>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_bool_false",
+    "requirement_ids": "LOG-074,LOG-112",
+    "description": "Info(\"msg\",\"key\",<bool_false>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_int",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<int>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_int_negative",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<int_negative>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_int64_min",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<int64_min>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_uint64_max",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<uint64_max>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_float_0_1",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<float_0_1>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_float_0_5",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<float_0_5>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_float_123",
+    "requirement_ids": "LOG-074,LOG-112",
+    "description": "Info(\"msg\",\"key\",<float_123>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_float_1e6",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<float_1e6>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_float_1e20",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<float_1e20>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_float_1e21",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<float_1e21>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_float_1e-7",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<float_1e-7>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_float_neg_zero",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<float_neg_zero>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_float_nan",
+    "requirement_ids": "LOG-074,LOG-117",
+    "description": "Info(\"msg\",\"key\",<float_nan>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_float_inf",
+    "requirement_ids": "LOG-074,LOG-117",
+    "description": "Info(\"msg\",\"key\",<float_inf>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_float_neg_inf",
+    "requirement_ids": "LOG-074,LOG-117",
+    "description": "Info(\"msg\",\"key\",<float_neg_inf>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_float32",
+    "requirement_ids": "LOG-074",
+    "description": "Info(\"msg\",\"key\",<float32>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_nil",
+    "requirement_ids": "LOG-127",
+    "description": "Info(\"msg\",\"key\",<nil>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_error",
+    "requirement_ids": "LOG-074,LOG-103",
+    "description": "Info(\"msg\",\"key\",<error>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_error_wrapped",
+    "requirement_ids": "LOG-074,LOG-122",
+    "description": "Info(\"msg\",\"key\",<error_wrapped>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_error_with_json_hook",
+    "requirement_ids": "LOG-113",
+    "description": "Info(\"msg\",\"key\",<error_with_json_hook>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_stringer",
+    "requirement_ids": "LOG-103",
+    "description": "Info(\"msg\",\"key\",<stringer>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_json_marshaler",
+    "requirement_ids": "LOG-109",
+    "description": "Info(\"msg\",\"key\",<json_marshaler>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_json_marshaler_fails",
+    "requirement_ids": "LOG-107",
+    "description": "Info(\"msg\",\"key\",<json_marshaler_fails>)",
+    "formatters": [
+      "json"
+    ],
+    "profiles": [
+      "json.notty"
+    ]
+  },
+  {
+    "name": "value_slice_strings",
+    "requirement_ids": "LOG-075,LOG-104,LOG-124",
+    "description": "Info(\"msg\",\"key\",<slice_strings>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slice_ints",
+    "requirement_ids": "LOG-075,LOG-104",
+    "description": "Info(\"msg\",\"key\",<slice_ints>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slice_empty",
+    "requirement_ids": "LOG-075,LOG-104",
+    "description": "Info(\"msg\",\"key\",<slice_empty>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slice_errors",
+    "requirement_ids": "LOG-116,LOG-124",
+    "description": "Info(\"msg\",\"key\",<slice_errors>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_map_sorted",
+    "requirement_ids": "LOG-075,LOG-104",
+    "description": "Info(\"msg\",\"key\",<map_sorted>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_map_one",
+    "requirement_ids": "LOG-075,LOG-124",
+    "description": "Info(\"msg\",\"key\",<map_one>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_map_nested",
+    "requirement_ids": "LOG-075,LOG-109",
+    "description": "Info(\"msg\",\"key\",<map_nested>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_map_int_keys",
+    "requirement_ids": "LOG-075,LOG-104",
+    "description": "Info(\"msg\",\"key\",<map_int_keys>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_map_struct_keys",
+    "requirement_ids": "LOG-107",
+    "description": "Info(\"msg\",\"key\",<map_struct_keys>)",
+    "formatters": [
+      "json"
+    ],
+    "profiles": [
+      "json.notty"
+    ]
+  },
+  {
+    "name": "value_struct_unexported",
+    "requirement_ids": "LOG-076,LOG-116,LOG-124",
+    "description": "Info(\"msg\",\"key\",<struct_unexported>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_struct_unexported_space",
+    "requirement_ids": "LOG-076,LOG-124",
+    "description": "Info(\"msg\",\"key\",<struct_unexported_space>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_struct_exported",
+    "requirement_ids": "LOG-076,LOG-124",
+    "description": "Info(\"msg\",\"key\",<struct_exported>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_struct_nested",
+    "requirement_ids": "LOG-076",
+    "description": "Info(\"msg\",\"key\",<struct_nested>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_bytes",
+    "requirement_ids": "LOG-105",
+    "description": "Info(\"msg\",\"key\",<bytes>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_bytes_text",
+    "requirement_ids": "LOG-105",
+    "description": "Info(\"msg\",\"key\",<bytes_text>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_duration",
+    "requirement_ids": "LOG-112",
+    "description": "Info(\"msg\",\"key\",<duration>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_duration_fraction",
+    "requirement_ids": "LOG-112",
+    "description": "Info(\"msg\",\"key\",<duration_fraction>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_time",
+    "requirement_ids": "LOG-112",
+    "description": "Info(\"msg\",\"key\",<time>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_pointer_pointer",
+    "requirement_ids": "LOG-109",
+    "description": "Info(\"msg\",\"key\",<pointer_pointer>)",
+    "formatters": [
+      "json"
+    ],
+    "profiles": [
+      "json.notty"
+    ]
+  },
+  {
+    "name": "value_chan",
+    "requirement_ids": "LOG-107",
+    "description": "Info(\"msg\",\"key\",<chan>)",
+    "formatters": [
+      "json"
+    ],
+    "profiles": [
+      "json.notty"
+    ]
+  },
+  {
+    "name": "value_func",
+    "requirement_ids": "LOG-107",
+    "description": "Info(\"msg\",\"key\",<func>)",
+    "formatters": [
+      "json"
+    ],
+    "profiles": [
+      "json.notty"
+    ]
+  },
+  {
+    "name": "value_slog_any",
+    "requirement_ids": "LOG-112",
+    "description": "Info(\"msg\",\"key\",<slog_any>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slog_bool",
+    "requirement_ids": "LOG-112",
+    "description": "Info(\"msg\",\"key\",<slog_bool>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slog_duration",
+    "requirement_ids": "LOG-112",
+    "description": "Info(\"msg\",\"key\",<slog_duration>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slog_float64",
+    "requirement_ids": "LOG-112",
+    "description": "Info(\"msg\",\"key\",<slog_float64>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slog_string",
+    "requirement_ids": "LOG-112",
+    "description": "Info(\"msg\",\"key\",<slog_string>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slog_time",
+    "requirement_ids": "LOG-112",
+    "description": "Info(\"msg\",\"key\",<slog_time>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slog_uint64",
+    "requirement_ids": "LOG-112",
+    "description": "Info(\"msg\",\"key\",<slog_uint64>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slog_error_with_json_hook",
+    "requirement_ids": "LOG-113",
+    "description": "Info(\"msg\",\"key\",<slog_error_with_json_hook>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slog_error",
+    "requirement_ids": "LOG-113",
+    "description": "Info(\"msg\",\"key\",<slog_error>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slog_group_value",
+    "requirement_ids": "LOG-110",
+    "description": "Info(\"msg\",\"key\",<slog_group_value>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_slog_group_empty",
+    "requirement_ids": "LOG-110",
+    "description": "Info(\"msg\",\"key\",<slog_group_empty>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_log_valuer_int",
+    "requirement_ids": "LOG-111",
+    "description": "Info(\"msg\",\"key\",<log_valuer_int>)",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "value_log_valuer_group",
+    "requirement_ids": "LOG-111",
+    "description": "Info(\"msg\",\"key\",<log_valuer_group>)",
+    "formatters": [
+      "json"
+    ],
+    "profiles": [
+      "json.notty"
+    ]
+  },
+  {
+    "name": "quote_plain_ascii",
+    "requirement_ids": "LOG-077,LOG-081",
+    "description": "Info(\"msg\",\"key\",\"abc-_.:/123\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_dquote",
+    "requirement_ids": "LOG-078,LOG-080,LOG-102,LOG-122",
+    "description": "Info(\"msg\",\"key\",\"say \\\"hi\\\"\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_dquote_only",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"\\\"\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_equals",
+    "requirement_ids": "LOG-078,LOG-122",
+    "description": "Info(\"msg\",\"key\",\"a=b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_space",
+    "requirement_ids": "LOG-078,LOG-122",
+    "description": "Info(\"msg\",\"key\",\"a b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_leading_space",
+    "requirement_ids": "LOG-078",
+    "description": "Info(\"msg\",\"key\",\" a\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_tab",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\tb\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_cr",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\rb\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_vt",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\vb\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_ff",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\fb\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_bell",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\ab\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_backspace",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\bb\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_nul",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\x00b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_ctrl_01",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\x01b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_ctrl_1f",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\x1fb\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_esc_raw_ansi",
+    "requirement_ids": "LOG-078,LOG-080,LOG-128",
+    "description": "Info(\"msg\",\"key\",\"\\x1b[31mred\\x1b[0m\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_del",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\x7fb\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_backslash",
+    "requirement_ids": "LOG-080,LOG-081",
+    "description": "Info(\"msg\",\"key\",\"a\\\\b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_backslash_space",
+    "requirement_ids": "LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\\\ b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_nbsp",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\u00a0b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_em_space",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\u2003b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_line_separator",
+    "requirement_ids": "LOG-078,LOG-080,LOG-102",
+    "description": "Info(\"msg\",\"key\",\"a\\u2028b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_paragraph_separator",
+    "requirement_ids": "LOG-078,LOG-102",
+    "description": "Info(\"msg\",\"key\",\"a\\u2029b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_nel_0085",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\u0085b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_zwsp_200b",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\u200bb\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_bom_feff",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\ufeffb\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_private_use_e000",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\ue000b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_private_use_f0000",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\U000f0000b\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_invalid_utf8",
+    "requirement_ids": "LOG-078,LOG-080,LOG-102",
+    "description": "Info(\"msg\",\"key\",\"a\\xffb\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_invalid_utf8_truncated",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\xe2\\x82\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_invalid_utf8_with_tab",
+    "requirement_ids": "LOG-078,LOG-080",
+    "description": "Info(\"msg\",\"key\",\"a\\xff\\tb\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_emoji",
+    "requirement_ids": "LOG-079",
+    "description": "Info(\"msg\",\"key\",\"👍🐱\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_emoji_zwj",
+    "requirement_ids": "LOG-079",
+    "description": "Info(\"msg\",\"key\",\"👩\\u200d💻\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_cjk",
+    "requirement_ids": "LOG-079",
+    "description": "Info(\"msg\",\"key\",\"日本語\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_combining",
+    "requirement_ids": "LOG-079",
+    "description": "Info(\"msg\",\"key\",\"é\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_html",
+    "requirement_ids": "LOG-102",
+    "description": "Info(\"msg\",\"key\",\"<a&b>\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_unicode_letters",
+    "requirement_ids": "LOG-079",
+    "description": "Info(\"msg\",\"key\",\"ключ\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  },
+  {
+    "name": "quote_dquote_and_tab",
+    "requirement_ids": "LOG-080",
+    "description": "Info(\"msg\",\"key\",\"\\\"\\t\\\"\")",
+    "formatters": [
+      "text",
+      "json",
+      "logfmt"
+    ],
+    "profiles": [
+      "text.notty",
+      "text.truecolor",
+      "json.notty",
+      "logfmt.notty"
+    ]
+  }
+]

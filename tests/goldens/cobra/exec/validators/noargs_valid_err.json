@@ -1,0 +1,15 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "noargs-valid",
+    "one"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root noargs-valid [flags]\n\nFlags:\n  -h, --help[=true|false]   help for noargs-valid\n\n",
+  "err": "Error: unknown command \"one\" for \"root noargs-valid\"\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"one\" for \"root noargs-valid\"",
+  "command_path": "root noargs-valid",
+  "changed_flags": []
+}

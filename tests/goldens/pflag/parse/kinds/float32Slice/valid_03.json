@@ -1,0 +1,61 @@
+{
+  "input": {
+    "name": "valid_03",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "float32Slice",
+        "name": "flag",
+        "short": "f",
+        "default": "1.5",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=inf,NaN"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "float32Slice",
+        "value": "[+Inf,NaN]",
+        "def_value": "[1.500000]",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": [
+            "+Inf",
+            "NaN"
+          ]
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag float32Slice   the flag (default [1.500000])\n"
+  }
+}

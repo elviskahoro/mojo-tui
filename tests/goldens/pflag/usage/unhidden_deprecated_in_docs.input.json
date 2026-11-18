@@ -1,0 +1,26 @@
+{
+  "input": {
+    "name": "unhidden_deprecated_in_docs",
+    "set": {
+      "name": "bob",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "badflag",
+        "default": "true",
+        "usage": "always true",
+        "deprecated": "use --good-flag instead"
+      }
+    ],
+    "args": []
+  },
+  "note": "flag fields were adjusted after definition; see the description in MANIFEST.tsv",
+  "widths": [
+    0
+  ]
+}

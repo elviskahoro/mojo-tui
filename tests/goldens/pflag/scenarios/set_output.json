@@ -1,0 +1,11 @@
+{
+  "observations": [
+    {
+      "step": "buffer",
+      "value": "Flag --b has been deprecated, gone\n"
+    }
+  ],
+  "steps": [
+    "SetOutput(buf); Bool b; MarkDeprecated(b, gone); Parse(--b); PrintDefaults()"
+  ]
+}

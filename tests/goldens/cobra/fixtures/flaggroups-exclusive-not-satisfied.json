@@ -1,0 +1,71 @@
+{
+  "name": "flaggroups-exclusive-not-satisfied",
+  "config": {},
+  "root": {
+    "use": "testcmd",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "a",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "b",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "c",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "d",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "e",
+        "type": "string",
+        "usage": "",
+        "persistent": true
+      },
+      {
+        "name": "f",
+        "type": "string",
+        "usage": "",
+        "persistent": true
+      },
+      {
+        "name": "g",
+        "type": "string",
+        "usage": "",
+        "persistent": true
+      }
+    ],
+    "flag_groups": [
+      {
+        "kind": "mutually_exclusive",
+        "flags": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "use": "subcmd",
+        "runnable": true,
+        "flags": [
+          {
+            "name": "subonly",
+            "type": "string",
+            "usage": ""
+          }
+        ]
+      }
+    ]
+  }
+}

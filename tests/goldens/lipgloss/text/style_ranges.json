@@ -1,0 +1,153 @@
+[
+  {
+    "input": "hello world",
+    "ranges": null,
+    "output": "hello world"
+  },
+  {
+    "input": "hello world",
+    "ranges": [
+      {
+        "start": 6,
+        "end": 11,
+        "style": "bold"
+      }
+    ],
+    "output": "hello \u001b[1mworld\u001b[m"
+  },
+  {
+    "input": "hello world",
+    "ranges": [
+      {
+        "start": 0,
+        "end": 5,
+        "style": "bold"
+      },
+      {
+        "start": 6,
+        "end": 11,
+        "style": "italic"
+      }
+    ],
+    "output": "\u001b[1mhello\u001b[m \u001b[3mworld\u001b[m"
+  },
+  {
+    "input": "hello \u001b[32mworld\u001b[m",
+    "ranges": [
+      {
+        "start": 0,
+        "end": 5,
+        "style": "bold"
+      }
+    ],
+    "output": "\u001b[1mhello\u001b[m \u001b[32mworld\u001b[m"
+  },
+  {
+    "input": "hello world",
+    "ranges": [
+      {
+        "start": 0,
+        "end": 5,
+        "style": "bold"
+      }
+    ],
+    "output": "\u001b[1mhello\u001b[m world"
+  },
+  {
+    "input": "hello beautiful world",
+    "ranges": [
+      {
+        "start": 0,
+        "end": 5,
+        "style": "bold"
+      },
+      {
+        "start": 16,
+        "end": 23,
+        "style": "italic"
+      }
+    ],
+    "output": "\u001b[1mhello\u001b[m beautiful \u001b[3mworld\u001b[m"
+  },
+  {
+    "input": "Hello 你好 世界",
+    "ranges": [
+      {
+        "start": 0,
+        "end": 5,
+        "style": "bold"
+      },
+      {
+        "start": 7,
+        "end": 10,
+        "style": "italic"
+      },
+      {
+        "start": 11,
+        "end": 50,
+        "style": "bold"
+      }
+    ],
+    "output": "\u001b[1mHello\u001b[m \u001b[3m你好\u001b[m \u001b[1m世界\u001b[m"
+  },
+  {
+    "input": "\u001b[90m\u001b[39m \u001b[3mDownloads",
+    "ranges": [
+      {
+        "start": 2,
+        "end": 5,
+        "style": "fg2"
+      }
+    ],
+    "output": "\u001b[90m\u001b[39m \u001b[3m\u001b[32mDow\u001b[m\u001b[90m\u001b[39m\u001b[3mnloads"
+  },
+  {
+    "input": "hello world",
+    "ranges": [
+      {
+        "start": 3,
+        "end": 3,
+        "style": "bold"
+      }
+    ],
+    "output": "hel\u001b[1m\u001b[mlo world"
+  },
+  {
+    "input": "abcdef",
+    "ranges": [
+      {
+        "start": 1,
+        "end": 2,
+        "style": "reverse"
+      },
+      {
+        "start": 2,
+        "end": 4,
+        "style": "bold"
+      }
+    ],
+    "output": "a\u001b[7mb\u001b[m\u001b[1mcd\u001b[mef"
+  },
+  {
+    "input": "你好世界",
+    "ranges": [
+      {
+        "start": 1,
+        "end": 3,
+        "style": "bold"
+      }
+    ],
+    "output": "\u001b[1m你\u001b[m好世界"
+  },
+  {
+    "input": "\u001b[1mbold\u001b[m plain",
+    "ranges": [
+      {
+        "start": 2,
+        "end": 7,
+        "style": "italic"
+      }
+    ],
+    "output": "\u001b[1mbo\u001b[m\u001b[3mld pl\u001b[m\u001b[1m\u001b[main"
+  }
+]

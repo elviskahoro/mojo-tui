@@ -1,0 +1,58 @@
+{
+  "input": {
+    "name": "count_cases",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "count",
+        "name": "verbose",
+        "short": "v",
+        "usage": "a counter"
+      }
+    ],
+    "args": [
+      "-v=3",
+      "-v"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "verbose"
+    ],
+    "visit_order": [
+      "verbose"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "verbose",
+        "shorthand": "v",
+        "type": "count",
+        "value": "4",
+        "def_value": "0",
+        "no_opt_def_val": "+1",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "4"
+        }
+      }
+    ],
+    "flag_usages": "  -v, --verbose count   a counter\n"
+  }
+}

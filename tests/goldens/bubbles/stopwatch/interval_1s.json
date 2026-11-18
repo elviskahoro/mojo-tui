@@ -1,0 +1,52 @@
+[
+  {
+    "step": "New(WithInterval(1s))",
+    "view": "0s",
+    "running": false
+  },
+  {
+    "step": "tick before start (ignored)",
+    "view": "0s",
+    "running": false
+  },
+  {
+    "step": "StartStopMsg from Start()",
+    "view": "0s",
+    "running": true
+  },
+  {
+    "step": "tick 1",
+    "view": "1s",
+    "running": true
+  },
+  {
+    "step": "tick 2",
+    "view": "2s",
+    "running": true
+  },
+  {
+    "step": "tick 3",
+    "view": "3s",
+    "running": true
+  },
+  {
+    "step": "ID 0 tick (no wildcard, ignored)",
+    "view": "3s",
+    "running": true
+  },
+  {
+    "step": "Stop()",
+    "view": "3s",
+    "running": false
+  },
+  {
+    "step": "tick while stopped",
+    "view": "3s",
+    "running": false
+  },
+  {
+    "step": "Reset()",
+    "view": "0s",
+    "running": false
+  }
+]

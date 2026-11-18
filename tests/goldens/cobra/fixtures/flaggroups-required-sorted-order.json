@@ -1,0 +1,84 @@
+{
+  "name": "flaggroups-required-sorted-order",
+  "config": {},
+  "root": {
+    "use": "testcmd",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "a",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "b",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "c",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "d",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "e",
+        "type": "string",
+        "usage": "",
+        "persistent": true
+      },
+      {
+        "name": "f",
+        "type": "string",
+        "usage": "",
+        "persistent": true
+      },
+      {
+        "name": "g",
+        "type": "string",
+        "usage": "",
+        "persistent": true
+      }
+    ],
+    "flag_groups": [
+      {
+        "kind": "required_together",
+        "flags": [
+          "a",
+          "d"
+        ]
+      },
+      {
+        "kind": "required_together",
+        "flags": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "kind": "required_together",
+        "flags": [
+          "a",
+          "c"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "use": "subcmd",
+        "runnable": true,
+        "flags": [
+          {
+            "name": "subonly",
+            "type": "string",
+            "usage": ""
+          }
+        ]
+      }
+    ]
+  }
+}

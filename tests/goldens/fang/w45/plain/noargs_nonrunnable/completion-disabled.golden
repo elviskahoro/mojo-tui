@@ -1,0 +1,17 @@
+
+  no args                                    
+         
+  USAGE  
+         
+    simple [command] [--flags]  
+            
+  COMMANDS  
+            
+    help [command]  Help about any command
+    sub             A sub command
+         
+  FLAGS  
+         
+    -h --help       Help for simple
+    -v --version    Version for simple
+

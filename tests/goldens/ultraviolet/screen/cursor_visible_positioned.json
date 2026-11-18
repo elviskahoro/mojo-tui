@@ -1,0 +1,23 @@
+{
+  "setup": {
+    "height": 3,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 20,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "ShowCursor; SetCursorPosition(3,1); Display(\"ab\\ncd\")",
+      "out": "\u001b[?25l\u001b[?25h\r\u001b[Jab\r\ncd\u001b[?25h"
+    },
+    {
+      "op": "SetCursorPosition(0,0); Display(\"ab\\ncX\")",
+      "out": "\u001b[?25l\u001b[C\rcX\u001b[?25h"
+    },
+    {
+      "op": "Flush with nothing pending",
+      "out": ""
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [],
+    "frame_size": [
+      20,
+      1
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "fullscreen (absolute cursor; SaveCursor+Erase before first frame)",
+    "profile": "TrueColor",
+    "scroll_optim": true,
+    "term": "dumb",
+    "terminal_size": [
+      20,
+      1
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        16,
+        0
+      ],
+      "frame": "abcdefghijklmnop",
+      "op": "draw+render",
+      "out": "\u001b[H\u001b[2Jabcdefghijklmnop"
+    },
+    {
+      "cursor_after": [
+        4,
+        0
+      ],
+      "frame": "abXcdefghijklmnop",
+      "op": "draw+render",
+      "out": "\rabX\u001b[4hc\u001b[4l"
+    }
+  ]
+}

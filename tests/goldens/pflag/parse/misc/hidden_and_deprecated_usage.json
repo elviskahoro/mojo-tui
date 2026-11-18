@@ -1,0 +1,104 @@
+{
+  "input": {
+    "name": "hidden_and_deprecated_usage",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "visible",
+        "usage": "visible usage"
+      },
+      {
+        "kind": "bool",
+        "name": "secret",
+        "usage": "secret usage",
+        "hidden": true
+      },
+      {
+        "kind": "bool",
+        "name": "old",
+        "usage": "old usage",
+        "deprecated": "use --visible"
+      }
+    ],
+    "args": []
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "old",
+      "secret",
+      "visible"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "old",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": true,
+        "deprecated": "use --visible",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "secret",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": true,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "visible",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      }
+    ],
+    "flag_usages": "      --visible[=true|false]   visible usage\n",
+    "usages_wrapped": {
+      "0": "      --visible[=true|false]   visible usage\n",
+      "120": "      --visible[=true|false]   visible usage\n",
+      "20": "      --visible[=true|false]   visible usage\n",
+      "40": "      --visible[=true|false]   \n                visible usage\n",
+      "60": "      --visible[=true|false]   visible usage\n",
+      "80": "      --visible[=true|false]   visible usage\n"
+    }
+  }
+}

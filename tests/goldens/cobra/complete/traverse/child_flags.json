@@ -1,0 +1,18 @@
+{
+  "fixture": "traverse",
+  "argv": [
+    "__complete",
+    "--str",
+    "x",
+    "child",
+    "-"
+  ],
+  "writers": "set",
+  "out": "--help\thelp for child\n-h\thelp for child\n--int\n-i\n:4\n",
+  "err": "Completion ended with directive: ShellCompDirectiveNoFileComp\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root __complete",
+  "changed_flags": []
+}

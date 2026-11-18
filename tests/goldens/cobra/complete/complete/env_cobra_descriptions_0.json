@@ -1,0 +1,19 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "first",
+    ""
+  ],
+  "env": {
+    "COBRA_COMPLETION_DESCRIPTIONS": "0"
+  },
+  "writers": "set",
+  "out": "alpha\nbeta\ngamma\n:4\n",
+  "err": "Completion ended with directive: ShellCompDirectiveNoFileComp\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

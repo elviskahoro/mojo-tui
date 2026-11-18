@@ -1,0 +1,21 @@
+{
+  "name": "version-nonbool",
+  "config": {},
+  "root": {
+    "use": "root",
+    "version": "1.0.0",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "version",
+        "type": "string",
+        "usage": "string version flag"
+      },
+      {
+        "name": "help",
+        "type": "string",
+        "usage": "string help flag"
+      }
+    ]
+  }
+}

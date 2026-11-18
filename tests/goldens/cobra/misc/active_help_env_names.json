@@ -1,0 +1,32 @@
+[
+  {
+    "root": "prog",
+    "env_var": "PROG_ACTIVE_HELP",
+    "active_help_config_is_0_when_env_var_is_0": true
+  },
+  {
+    "root": "foo.bar",
+    "env_var": "FOO_BAR_ACTIVE_HELP",
+    "active_help_config_is_0_when_env_var_is_0": true
+  },
+  {
+    "root": "quux-BAZ",
+    "env_var": "QUUX_BAZ_ACTIVE_HELP",
+    "active_help_config_is_0_when_env_var_is_0": true
+  },
+  {
+    "root": "prog:colon",
+    "env_var": "PROG_COLON_ACTIVE_HELP",
+    "active_help_config_is_0_when_env_var_is_0": true
+  },
+  {
+    "root": "héllo",
+    "env_var": "H_LLO_ACTIVE_HELP",
+    "active_help_config_is_0_when_env_var_is_0": true
+  },
+  {
+    "root": "a b",
+    "env_var": "A_ACTIVE_HELP",
+    "active_help_config_is_0_when_env_var_is_0": true
+  }
+]

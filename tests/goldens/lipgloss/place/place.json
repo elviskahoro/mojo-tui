@@ -1,0 +1,2306 @@
+[
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0,
+    "vpos": 0,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0,
+    "vpos": 1,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.25,
+    "vpos": 0,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.25,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.25,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.25,
+    "vpos": 1,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.5,
+    "vpos": 0,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.5,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.5,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.5,
+    "vpos": 1,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 1,
+    "vpos": 0,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 1,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 1,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 1,
+    "vpos": 1,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": -1,
+    "vpos": 0,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": -1,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": -1,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": -1,
+    "vpos": 1,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 3,
+    "vpos": 0,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 3,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 3,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 3,
+    "vpos": 1,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0,
+    "vpos": 0,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0,
+    "vpos": 1,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.25,
+    "vpos": 0,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.25,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.25,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.25,
+    "vpos": 1,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.5,
+    "vpos": 0,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.5,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.5,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.5,
+    "vpos": 1,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 1,
+    "vpos": 0,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 1,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 1,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 1,
+    "vpos": 1,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": -1,
+    "vpos": 0,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": -1,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": -1,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": -1,
+    "vpos": 1,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 3,
+    "vpos": 0,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 3,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 3,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 3,
+    "vpos": 1,
+    "input": "x",
+    "output": "x"
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0,
+    "vpos": 0,
+    "input": "x",
+    "output": "x    \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "     \nx    \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x    \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0,
+    "vpos": 1,
+    "input": "x",
+    "output": "     \n     \nx    "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.25,
+    "vpos": 0,
+    "input": "x",
+    "output": "   x \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.25,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "     \n   x \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.25,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "   x \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.25,
+    "vpos": 1,
+    "input": "x",
+    "output": "     \n     \n   x "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.5,
+    "vpos": 0,
+    "input": "x",
+    "output": "  x  \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.5,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "     \n  x  \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.5,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "  x  \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.5,
+    "vpos": 1,
+    "input": "x",
+    "output": "     \n     \n  x  "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 1,
+    "vpos": 0,
+    "input": "x",
+    "output": "    x\n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 1,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "     \n    x\n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 1,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "    x\n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 1,
+    "vpos": 1,
+    "input": "x",
+    "output": "     \n     \n    x"
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": -1,
+    "vpos": 0,
+    "input": "x",
+    "output": "    x\n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": -1,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "     \n    x\n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": -1,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "    x\n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": -1,
+    "vpos": 1,
+    "input": "x",
+    "output": "     \n     \n    x"
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 3,
+    "vpos": 0,
+    "input": "x",
+    "output": "x    \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 3,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "     \nx    \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 3,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "x    \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 3,
+    "vpos": 1,
+    "input": "x",
+    "output": "     \n     \nx    "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0,
+    "vpos": 0,
+    "input": "x",
+    "output": "x       \n        \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "        \nx       \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "        \nx       \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0,
+    "vpos": 1,
+    "input": "x",
+    "output": "        \n        \n        \nx       "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.25,
+    "vpos": 0,
+    "input": "x",
+    "output": "     x  \n        \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.25,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "        \n     x  \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.25,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "        \n     x  \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.25,
+    "vpos": 1,
+    "input": "x",
+    "output": "        \n        \n        \n     x  "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.5,
+    "vpos": 0,
+    "input": "x",
+    "output": "   x    \n        \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.5,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "        \n   x    \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.5,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "        \n   x    \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.5,
+    "vpos": 1,
+    "input": "x",
+    "output": "        \n        \n        \n   x    "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 1,
+    "vpos": 0,
+    "input": "x",
+    "output": "       x\n        \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 1,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "        \n       x\n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 1,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "        \n       x\n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 1,
+    "vpos": 1,
+    "input": "x",
+    "output": "        \n        \n        \n       x"
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": -1,
+    "vpos": 0,
+    "input": "x",
+    "output": "       x\n        \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": -1,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "        \n       x\n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": -1,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "        \n       x\n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": -1,
+    "vpos": 1,
+    "input": "x",
+    "output": "        \n        \n        \n       x"
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 3,
+    "vpos": 0,
+    "input": "x",
+    "output": "x       \n        \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 3,
+    "vpos": 0.5,
+    "input": "x",
+    "output": "        \nx       \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 3,
+    "vpos": 0.75,
+    "input": "x",
+    "output": "        \nx       \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 3,
+    "vpos": 1,
+    "input": "x",
+    "output": "        \n        \n        \nx       "
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.25,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.25,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.25,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.25,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.5,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.5,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.5,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.5,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 1,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 1,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 1,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 1,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": -1,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": -1,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": -1,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": -1,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 3,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 3,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 3,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 3,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.25,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.25,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.25,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.25,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.5,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.5,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.5,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.5,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 1,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 1,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 1,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 1,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": -1,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": -1,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": -1,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": -1,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 3,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 3,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 3,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 3,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "ab\ncde"
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab   \ncde  \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab   \ncde  \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab   \ncde  \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "     \nab   \ncde  "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.25,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "  ab \n cde \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.25,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "  ab \n cde \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.25,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "  ab \n cde \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.25,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "     \n  ab \n cde "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.5,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": " ab  \n cde \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.5,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": " ab  \n cde \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.5,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": " ab  \n cde \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.5,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "     \n ab  \n cde "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 1,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "   ab\n  cde\n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 1,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "   ab\n  cde\n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 1,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "   ab\n  cde\n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 1,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "     \n   ab\n  cde"
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": -1,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "   ab\n  cde\n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": -1,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "   ab\n  cde\n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": -1,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "   ab\n  cde\n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": -1,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "     \n   ab\n  cde"
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 3,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab   \ncde  \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 3,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "ab   \ncde  \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 3,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab   \ncde  \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 3,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "     \nab   \ncde  "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab      \ncde     \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "        \nab      \ncde     \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab      \ncde     \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "        \n        \nab      \ncde     "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.25,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "    ab  \n    cde \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.25,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "        \n    ab  \n    cde \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.25,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "    ab  \n    cde \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.25,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "        \n        \n    ab  \n    cde "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.5,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "   ab   \n  cde   \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.5,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "        \n   ab   \n  cde   \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.5,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "   ab   \n  cde   \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.5,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "        \n        \n   ab   \n  cde   "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 1,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "      ab\n     cde\n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 1,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "        \n      ab\n     cde\n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 1,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "      ab\n     cde\n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 1,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "        \n        \n      ab\n     cde"
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": -1,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "      ab\n     cde\n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": -1,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "        \n      ab\n     cde\n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": -1,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "      ab\n     cde\n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": -1,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "        \n        \n      ab\n     cde"
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 3,
+    "vpos": 0,
+    "input": "ab\ncde",
+    "output": "ab      \ncde     \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 3,
+    "vpos": 0.5,
+    "input": "ab\ncde",
+    "output": "        \nab      \ncde     \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 3,
+    "vpos": 0.75,
+    "input": "ab\ncde",
+    "output": "ab      \ncde     \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 3,
+    "vpos": 1,
+    "input": "ab\ncde",
+    "output": "        \n        \nab      \ncde     "
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0,
+    "vpos": 1,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.25,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.25,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.25,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.25,
+    "vpos": 1,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.5,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.5,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.5,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 0.5,
+    "vpos": 1,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 1,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 1,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 1,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 1,
+    "vpos": 1,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": -1,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": -1,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": -1,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": -1,
+    "vpos": 1,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 3,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 3,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 3,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 0,
+    "height": 0,
+    "hpos": 3,
+    "vpos": 1,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0,
+    "vpos": 1,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.25,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.25,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.25,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.25,
+    "vpos": 1,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.5,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.5,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.5,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 0.5,
+    "vpos": 1,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 1,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 1,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 1,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 1,
+    "vpos": 1,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": -1,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": -1,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": -1,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": -1,
+    "vpos": 1,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 3,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 3,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 3,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 1,
+    "height": 1,
+    "hpos": 3,
+    "vpos": 1,
+    "input": "你好",
+    "output": "你好"
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好 \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "     \n你好 \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好 \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0,
+    "vpos": 1,
+    "input": "你好",
+    "output": "     \n     \n你好 "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.25,
+    "vpos": 0,
+    "input": "你好",
+    "output": " 你好\n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.25,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "     \n 你好\n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.25,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": " 你好\n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.25,
+    "vpos": 1,
+    "input": "你好",
+    "output": "     \n     \n 你好"
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.5,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好 \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.5,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "     \n你好 \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.5,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好 \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 0.5,
+    "vpos": 1,
+    "input": "你好",
+    "output": "     \n     \n你好 "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 1,
+    "vpos": 0,
+    "input": "你好",
+    "output": " 你好\n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 1,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "     \n 你好\n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 1,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": " 你好\n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 1,
+    "vpos": 1,
+    "input": "你好",
+    "output": "     \n     \n 你好"
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": -1,
+    "vpos": 0,
+    "input": "你好",
+    "output": " 你好\n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": -1,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "     \n 你好\n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": -1,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": " 你好\n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": -1,
+    "vpos": 1,
+    "input": "你好",
+    "output": "     \n     \n 你好"
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 3,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好 \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 3,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "     \n你好 \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 3,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "你好 \n     \n     "
+  },
+  {
+    "width": 5,
+    "height": 3,
+    "hpos": 3,
+    "vpos": 1,
+    "input": "你好",
+    "output": "     \n     \n你好 "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好    \n        \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "        \n你好    \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "        \n你好    \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0,
+    "vpos": 1,
+    "input": "你好",
+    "output": "        \n        \n        \n你好    "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.25,
+    "vpos": 0,
+    "input": "你好",
+    "output": "   你好 \n        \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.25,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "        \n   你好 \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.25,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "        \n   你好 \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.25,
+    "vpos": 1,
+    "input": "你好",
+    "output": "        \n        \n        \n   你好 "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.5,
+    "vpos": 0,
+    "input": "你好",
+    "output": "  你好  \n        \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.5,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "        \n  你好  \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.5,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "        \n  你好  \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 0.5,
+    "vpos": 1,
+    "input": "你好",
+    "output": "        \n        \n        \n  你好  "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 1,
+    "vpos": 0,
+    "input": "你好",
+    "output": "    你好\n        \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 1,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "        \n    你好\n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 1,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "        \n    你好\n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 1,
+    "vpos": 1,
+    "input": "你好",
+    "output": "        \n        \n        \n    你好"
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": -1,
+    "vpos": 0,
+    "input": "你好",
+    "output": "    你好\n        \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": -1,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "        \n    你好\n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": -1,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "        \n    你好\n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": -1,
+    "vpos": 1,
+    "input": "你好",
+    "output": "        \n        \n        \n    你好"
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 3,
+    "vpos": 0,
+    "input": "你好",
+    "output": "你好    \n        \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 3,
+    "vpos": 0.5,
+    "input": "你好",
+    "output": "        \n你好    \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 3,
+    "vpos": 0.75,
+    "input": "你好",
+    "output": "        \n你好    \n        \n        "
+  },
+  {
+    "width": 8,
+    "height": 4,
+    "hpos": 3,
+    "vpos": 1,
+    "input": "你好",
+    "output": "        \n        \n        \n你好    "
+  }
+]

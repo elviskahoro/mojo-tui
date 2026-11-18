@@ -1,0 +1,21 @@
+{
+  "name": "groups-wrong",
+  "config": {},
+  "root": {
+    "use": "root",
+    "groups": [
+      {
+        "id": "g1",
+        "title": "G1"
+      }
+    ],
+    "runnable": true,
+    "commands": [
+      {
+        "use": "a",
+        "group_id": "nope",
+        "runnable": true
+      }
+    ]
+  }
+}

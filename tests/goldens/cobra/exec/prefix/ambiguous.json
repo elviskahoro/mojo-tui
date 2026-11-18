@@ -1,0 +1,14 @@
+{
+  "fixture": "prefix",
+  "argv": [
+    "st"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "Error: unknown command \"st\" for \"root\"\n\nDid you mean this?\n\tstatus\n\tstart\n\nRun 'root --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"st\" for \"root\"\n\nDid you mean this?\n\tstatus\n\tstart\n",
+  "command_path": "root",
+  "changed_flags": []
+}

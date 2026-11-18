@@ -1,0 +1,5 @@
+Usage:
+  root noargs [flags]
+
+Flags:
+  -h, --help[=true|false]   help for noargs

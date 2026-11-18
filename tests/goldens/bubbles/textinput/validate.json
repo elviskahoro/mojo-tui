@@ -1,0 +1,44 @@
+[
+  {
+    "step": "Validate set",
+    "value": "",
+    "position": 0,
+    "err": "",
+    "view_plain": ">  "
+  },
+  {
+    "step": "type a",
+    "value": "a",
+    "position": 1,
+    "err": "",
+    "view_plain": "> a "
+  },
+  {
+    "step": "type b",
+    "value": "ab",
+    "position": 2,
+    "err": "",
+    "view_plain": "> ab "
+  },
+  {
+    "step": "type 1",
+    "value": "ab1",
+    "position": 3,
+    "err": "digits not allowed",
+    "view_plain": "> ab1 "
+  },
+  {
+    "step": "backspace",
+    "value": "ab",
+    "position": 2,
+    "err": "",
+    "view_plain": "> ab "
+  },
+  {
+    "step": "SetValue(\"9\")",
+    "value": "9",
+    "position": 1,
+    "err": "digits not allowed",
+    "view_plain": "> 9 "
+  }
+]

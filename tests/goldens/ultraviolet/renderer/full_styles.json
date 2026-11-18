@@ -1,0 +1,49 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      20,
+      3
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "fullscreen (absolute cursor; SaveCursor+Erase before first frame)",
+    "profile": "TrueColor",
+    "scroll_optim": true,
+    "term": "xterm-256color",
+    "terminal_size": [
+      20,
+      3
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        12,
+        2
+      ],
+      "frame": "\u001b[1mbold\u001b[m \u001b[3;31mit\u001b[m\n\u001b[38;2;148;138;227mpurple\u001b[48;5;236m on\u001b[m\n\u001b[4:3;58;5;9mcurly\u001b[24m \u001b[9mstrike\u001b[m",
+      "op": "draw+render",
+      "out": "\u001b[H\u001b[2J\u001b[1mbold\u001b[m \u001b[31;3mit\u001b[m\r\n\u001b[38;2;148;138;227mpurple\u001b[48;5;236m on\u001b[m\r\n\u001b[58;5;9;4:3mcurly\u001b[24m \u001b[9mstrike\u001b[m"
+    },
+    {
+      "cursor_after": [
+        7,
+        0
+      ],
+      "frame": "\u001b[1mbold\u001b[m \u001b[3;32mit\u001b[m\n\u001b[38;2;148;138;227mpurple\u001b[48;5;236m on\u001b[m\n\u001b[4:3;58;5;9mcurly\u001b[24m \u001b[9mstrike\u001b[m",
+      "op": "draw+render",
+      "out": "\u001b[1;6H\u001b[32;3mit\u001b[m"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "input": {
+    "name": "all_kinds_zero_default",
+    "set": {
+      "name": "test",
+      "sort_flags": false,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "z-bool",
+        "usage": "zero bool"
+      },
+      {
+        "kind": "int",
+        "name": "z-int",
+        "usage": "zero int"
+      },
+      {
+        "kind": "int8",
+        "name": "z-int8",
+        "usage": "zero int8"
+      },
+      {
+        "kind": "int16",
+        "name": "z-int16",
+        "usage": "zero int16"
+      },
+      {
+        "kind": "int32",
+        "name": "z-int32",
+        "usage": "zero int32"
+      },
+      {
+        "kind": "int64",
+        "name": "z-int64",
+        "usage": "zero int64"
+      },
+      {
+        "kind": "uint",
+        "name": "z-uint",
+        "usage": "zero uint"
+      },
+      {
+        "kind": "uint8",
+        "name": "z-uint8",
+        "usage": "zero uint8"
+      },
+      {
+        "kind": "uint16",
+        "name": "z-uint16",
+        "usage": "zero uint16"
+      },
+      {
+        "kind": "uint32",
+        "name": "z-uint32",
+        "usage": "zero uint32"
+      },
+      {
+        "kind": "uint64",
+        "name": "z-uint64",
+        "usage": "zero uint64"
+      },
+      {
+        "kind": "float32",
+        "name": "z-float32",
+        "usage": "zero float32"
+      },
+      {
+        "kind": "float64",
+        "name": "z-float64",
+        "usage": "zero float64"
+      },
+      {
+        "kind": "string",
+        "name": "z-string",
+        "usage": "zero string"
+      },
+      {
+        "kind": "count",
+        "name": "z-count",
+        "usage": "zero count"
+      },
+      {
+        "kind": "duration",
+        "name": "z-duration",
+        "usage": "zero duration"
+      },
+      {
+        "kind": "ip",
+        "name": "z-ip",
+        "usage": "zero ip"
+      },
+      {
+        "kind": "ipMask",
+        "name": "z-ipMask",
+        "usage": "zero ipMask"
+      },
+      {
+        "kind": "ipNet",
+        "name": "z-ipNet",
+        "usage": "zero ipNet"
+      },
+      {
+        "kind": "bytesHex",
+        "name": "z-bytesHex",
+        "usage": "zero bytesHex"
+      },
+      {
+        "kind": "bytesBase64",
+        "name": "z-bytesBase64",
+        "usage": "zero bytesBase64"
+      },
+      {
+        "kind": "time",
+        "name": "z-time",
+        "usage": "zero time"
+      },
+      {
+        "kind": "func",
+        "name": "z-func",
+        "usage": "zero func"
+      },
+      {
+        "kind": "boolfunc",
+        "name": "z-boolfunc",
+        "usage": "zero boolfunc"
+      },
+      {
+        "kind": "boolSlice",
+        "name": "z-boolSlice",
+        "usage": "zero boolSlice"
+      },
+      {
+        "kind": "intSlice",
+        "name": "z-intSlice",
+        "usage": "zero intSlice"
+      },
+      {
+        "kind": "int32Slice",
+        "name": "z-int32Slice",
+        "usage": "zero int32Slice"
+      },
+      {
+        "kind": "int64Slice",
+        "name": "z-int64Slice",
+        "usage": "zero int64Slice"
+      },
+      {
+        "kind": "uintSlice",
+        "name": "z-uintSlice",
+        "usage": "zero uintSlice"
+      },
+      {
+        "kind": "float32Slice",
+        "name": "z-float32Slice",
+        "usage": "zero float32Slice"
+      },
+      {
+        "kind": "float64Slice",
+        "name": "z-float64Slice",
+        "usage": "zero float64Slice"
+      },
+      {
+        "kind": "durationSlice",
+        "name": "z-durationSlice",
+        "usage": "zero durationSlice"
+      },
+      {
+        "kind": "ipSlice",
+        "name": "z-ipSlice",
+        "usage": "zero ipSlice"
+      },
+      {
+        "kind": "ipNetSlice",
+        "name": "z-ipNetSlice",
+        "usage": "zero ipNetSlice"
+      },
+      {
+        "kind": "stringSlice",
+        "name": "z-stringSlice",
+        "usage": "zero stringSlice"
+      },
+      {
+        "kind": "stringArray",
+        "name": "z-stringArray",
+        "usage": "zero stringArray"
+      },
+      {
+        "kind": "stringToString",
+        "name": "z-stringToString",
+        "usage": "zero stringToString"
+      },
+      {
+        "kind": "stringToInt",
+        "name": "z-stringToInt",
+        "usage": "zero stringToInt"
+      },
+      {
+        "kind": "stringToInt64",
+        "name": "z-stringToInt64",
+        "usage": "zero stringToInt64"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0,
+    80
+  ]
+}

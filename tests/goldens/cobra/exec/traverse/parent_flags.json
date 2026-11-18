@@ -1,0 +1,24 @@
+{
+  "fixture": "traverse",
+  "argv": [
+    "--str",
+    "ok",
+    "child",
+    "-i",
+    "3"
+  ],
+  "writers": "set",
+  "out": "run: root child args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root child",
+  "changed_flags": [
+    {
+      "name": "int",
+      "type": "int",
+      "value": "3"
+    }
+  ]
+}

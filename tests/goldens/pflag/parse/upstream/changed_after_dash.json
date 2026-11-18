@@ -1,0 +1,57 @@
+{
+  "input": {
+    "name": "changed_after_dash",
+    "set": {
+      "name": "changedtest",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "changed",
+        "usage": "changed bool"
+      }
+    ],
+    "args": [
+      "--",
+      "--changed"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [
+      "--changed"
+    ],
+    "n_arg": 1,
+    "args_len_at_dash": 0,
+    "n_flag": 0,
+    "visit_all_order": [
+      "changed"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "changed",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      }
+    ],
+    "flag_usages": "      --changed[=true|false]   changed bool\n"
+  }
+}

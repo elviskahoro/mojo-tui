@@ -1,0 +1,132 @@
+{
+  "observations": [
+    {
+      "step": "parse error",
+      "value": null
+    },
+    {
+      "step": "child",
+      "value": {
+        "args": [],
+        "flags": [
+          {
+            "name": "config",
+            "shorthand": "c",
+            "type": "string",
+            "value": "x.yaml",
+            "def_value": "default.yaml",
+            "no_opt_def_val": "",
+            "changed": true,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": "x.yaml"
+            }
+          },
+          {
+            "name": "debug",
+            "shorthand": "",
+            "type": "bool",
+            "value": "true",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": true,
+            "hidden": true,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": true
+            }
+          },
+          {
+            "name": "port",
+            "shorthand": "",
+            "type": "int",
+            "value": "8080",
+            "def_value": "80",
+            "no_opt_def_val": "",
+            "changed": true,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": "8080"
+            }
+          }
+        ],
+        "visit_all_order": [
+          "config",
+          "debug",
+          "port"
+        ],
+        "visit_order": [
+          "config",
+          "debug",
+          "port"
+        ]
+      }
+    },
+    {
+      "step": "parent",
+      "value": {
+        "args": [],
+        "flags": [
+          {
+            "name": "config",
+            "shorthand": "c",
+            "type": "string",
+            "value": "x.yaml",
+            "def_value": "default.yaml",
+            "no_opt_def_val": "",
+            "changed": true,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": "x.yaml"
+            }
+          },
+          {
+            "name": "debug",
+            "shorthand": "",
+            "type": "bool",
+            "value": "true",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": true,
+            "hidden": true,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": true
+            }
+          }
+        ],
+        "visit_all_order": [
+          "config",
+          "debug"
+        ],
+        "visit_order": []
+      }
+    },
+    {
+      "step": "parent.Changed(config)",
+      "value": true
+    },
+    {
+      "step": "parent.NFlag()",
+      "value": 0
+    },
+    {
+      "step": "parent.FlagUsages()",
+      "value": "  -c, --config string   config file (default \"default.yaml\")\n"
+    }
+  ],
+  "steps": [
+    "parent: StringP config/c default default.yaml; Bool debug",
+    "child: Int port default 80; child.AddFlagSet(parent)",
+    "child.Parse(-c x.yaml --port=8080 --debug)",
+    "child.Lookup(debug).Hidden = true"
+  ]
+}

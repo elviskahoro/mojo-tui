@@ -1,0 +1,57 @@
+{
+  "input": {
+    "name": "user_defined_custom_list",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "flagvar",
+        "name": "v",
+        "short": "v",
+        "usage": "usage"
+      }
+    ],
+    "args": [
+      "--v=1",
+      "-v2",
+      "-v",
+      "3"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "v"
+    ],
+    "visit_order": [
+      "v"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "v",
+        "shorthand": "v",
+        "type": "flagVar",
+        "value": "[1 2 3]",
+        "def_value": "[]",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": ""
+      }
+    ],
+    "flag_usages": "  -v, --v flagVar   usage (default [])\n"
+  }
+}

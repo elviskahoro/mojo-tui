@@ -1,0 +1,26 @@
+[
+  {
+    "field": "PrevPage",
+    "keys": [
+      "pgup",
+      "left",
+      "h"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "NextPage",
+    "keys": [
+      "pgdown",
+      "right",
+      "l"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  }
+]

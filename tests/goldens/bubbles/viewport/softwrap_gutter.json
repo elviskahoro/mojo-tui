@@ -1,0 +1,80 @@
+[
+  {
+    "step": "softwrap+gutter initial",
+    "y_offset": 0,
+    "x_offset": 0,
+    "at_top": true,
+    "at_bottom": false,
+    "past_bottom": false,
+    "scroll_percent": 0,
+    "horizontal_scroll_percent": 0,
+    "total_line_count": 9,
+    "visible_line_count": 6,
+    "view": "  1 │ The quick \nb               \n   ┆ rown fox ju\n   ┆ mps over th\n   ┆ e lazy dog.\n  2 │           \n  3 │ 世界世界世"
+  },
+  {
+    "step": "key j",
+    "y_offset": 1,
+    "x_offset": 0,
+    "at_top": false,
+    "at_bottom": false,
+    "past_bottom": false,
+    "scroll_percent": 0.3333333333333333,
+    "horizontal_scroll_percent": 0,
+    "total_line_count": 9,
+    "visible_line_count": 6,
+    "view": "   ┆ rown fox ju\n   ┆ mps over th\n   ┆ e lazy dog.\n  2 │           \n  3 │ 世界世界世\n   ┆            \n界世界世界世    "
+  },
+  {
+    "step": "key j",
+    "y_offset": 2,
+    "x_offset": 0,
+    "at_top": false,
+    "at_bottom": false,
+    "past_bottom": false,
+    "scroll_percent": 0.6666666666666666,
+    "horizontal_scroll_percent": 0,
+    "total_line_count": 9,
+    "visible_line_count": 6,
+    "view": "   ┆ mps over th\n   ┆ e lazy dog.\n  2 │           \n  3 │ 世界世界世\n   ┆            \n界世界世界世    \n   ┆ 界         "
+  },
+  {
+    "step": "key j",
+    "y_offset": 3,
+    "x_offset": 0,
+    "at_top": false,
+    "at_bottom": true,
+    "past_bottom": false,
+    "scroll_percent": 1,
+    "horizontal_scroll_percent": 0,
+    "total_line_count": 9,
+    "visible_line_count": 6,
+    "view": "   ┆ e lazy dog.\n  2 │           \n  3 │ 世界世界世\n   ┆            \n界世界世界世    \n   ┆ 界         \n  4 │ end       "
+  },
+  {
+    "step": "key j",
+    "y_offset": 3,
+    "x_offset": 0,
+    "at_top": false,
+    "at_bottom": true,
+    "past_bottom": false,
+    "scroll_percent": 1,
+    "horizontal_scroll_percent": 0,
+    "total_line_count": 9,
+    "visible_line_count": 6,
+    "view": "   ┆ e lazy dog.\n  2 │           \n  3 │ 世界世界世\n   ┆            \n界世界世界世    \n   ┆ 界         \n  4 │ end       "
+  },
+  {
+    "step": "SetXOffset(3) ignored under soft wrap",
+    "y_offset": 3,
+    "x_offset": 0,
+    "at_top": false,
+    "at_bottom": true,
+    "past_bottom": false,
+    "scroll_percent": 1,
+    "horizontal_scroll_percent": 0,
+    "total_line_count": 9,
+    "visible_line_count": 6,
+    "view": "   ┆ e lazy dog.\n  2 │           \n  3 │ 世界世界世\n   ┆            \n界世界世界世    \n   ┆ 界         \n  4 │ end       "
+  }
+]

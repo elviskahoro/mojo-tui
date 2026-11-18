@@ -1,0 +1,10 @@
+User completion
+
+Usage:
+  prog gen [flags]
+
+Aliases:
+  gen, completion
+
+Flags:
+  -h, --help[=true|false]   help for gen

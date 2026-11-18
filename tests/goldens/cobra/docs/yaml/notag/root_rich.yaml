@@ -1,0 +1,52 @@
+name: root rich
+synopsis: Rich formatting <tags> & *stars* `ticks`
+description: |-
+    First paragraph with **bold**, _under_, a \backslash and a - dash.
+
+    Second paragraph:
+      indented line
+    - bullet one
+    - bullet two
+    .dot at line start
+    'quote at line start
+usage: root rich [flags]
+options:
+    - name: color
+      default_value: auto
+      usage: colour mode
+    - name: help
+      shorthand: h
+      default_value: "false"
+      usage: help for rich
+    - name: hid
+      usage: hidden flag
+    - name: level
+      shorthand: l
+      default_value: "0"
+      usage: verbosity level
+    - name: long-usage
+      usage: |
+        a very long usage string that goes on and on and on to exceed sixty bytes for yaml
+    - name: mode
+      shorthand: m
+      default_value: auto
+      usage: the `mode` to use
+    - name: sd
+      default_value: "false"
+      usage: shorthand deprecated
+    - name: tags
+      default_value: '[a,b]'
+      usage: tags to apply
+inherited_options:
+    - name: rootflag
+      shorthand: r
+      default_value: two
+    - name: strtwo
+      shorthand: t
+      default_value: two
+      usage: help message for parent flag strtwo
+example: |4-
+      rich --mode=fast file.txt
+      rich -l 3 # comment
+see_also:
+    - root - Root short description

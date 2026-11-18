@@ -1,0 +1,997 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "stringSlice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag strings   usage text\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "a,b",
+      "type": "stringSlice",
+      "def_value": "[a,b]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag strings   usage text (default [a,b])\n",
+      "getter": {
+        "value": [
+          "a",
+          "b"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "",
+      "type": "stringSlice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag strings   usage text\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "x y",
+      "type": "stringSlice",
+      "def_value": "[x y]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag strings   usage text (default [x y])\n",
+      "getter": {
+        "value": [
+          "x y"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "\"a\"\"b\"",
+      "type": "stringSlice",
+      "def_value": "[\"a\"\"b\"]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag strings   usage text (default [\"a\"\"b\"])\n",
+      "getter": {
+        "value": [
+          "a\"b"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": " lead",
+      "type": "stringSlice",
+      "def_value": "[\" lead\"]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag strings   usage text (default [\" lead\"])\n",
+      "getter": {
+        "value": [
+          " lead"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "\"comma,in\"",
+      "type": "stringSlice",
+      "def_value": "[\"comma,in\"]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag strings   usage text (default [\"comma,in\"])\n",
+      "getter": {
+        "value": [
+          "comma,in"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "\\.",
+      "type": "stringSlice",
+      "def_value": "[\"\\.\"]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag strings   usage text (default [\"\\.\"])\n",
+      "getter": {
+        "value": [
+          "\\."
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "\"\\.\"",
+      "type": "stringSlice",
+      "def_value": "[\"\\.\"]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag strings   usage text (default [\"\\.\"])\n",
+      "getter": {
+        "value": [
+          "\\."
+        ]
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "one,two",
+      "error": null,
+      "value": "[one,two]",
+      "getter": {
+        "value": [
+          "one",
+          "two"
+        ]
+      }
+    },
+    {
+      "input": "\"one,two\",three",
+      "error": null,
+      "value": "[\"one,two\",three]",
+      "getter": {
+        "value": [
+          "one,two",
+          "three"
+        ]
+      }
+    },
+    {
+      "input": "\"a-z\"",
+      "error": null,
+      "value": "[a-z]",
+      "getter": {
+        "value": [
+          "a-z"
+        ]
+      }
+    },
+    {
+      "input": "a,\"b\"\"c\",d",
+      "error": null,
+      "value": "[a,\"b\"\"c\",d]",
+      "getter": {
+        "value": [
+          "a",
+          "b\"c",
+          "d"
+        ]
+      }
+    },
+    {
+      "input": " lead,space",
+      "error": null,
+      "value": "[\" lead\",space]",
+      "getter": {
+        "value": [
+          " lead",
+          "space"
+        ]
+      }
+    },
+    {
+      "input": "a,b\nc,d",
+      "error": null,
+      "value": "[a,b]",
+      "getter": {
+        "value": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "input": "\"a\r\nb\"",
+      "error": null,
+      "value": "[\"a\nb\"]",
+      "getter": {
+        "value": [
+          "a\nb"
+        ]
+      }
+    },
+    {
+      "input": "x",
+      "error": null,
+      "value": "[x]",
+      "getter": {
+        "value": [
+          "x"
+        ]
+      }
+    },
+    {
+      "input": "a\"b",
+      "error": "parse error on line 1, column 2: bare \" in non-quoted-field",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "\"unterminated",
+      "error": "parse error on line 1, column 14: extraneous or missing \" in quoted-field",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "\"a\"b",
+      "error": "parse error on line 1, column 3: extraneous or missing \" in quoted-field",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": " padded ",
+      "error": null,
+      "value": "[\" padded \"]",
+      "getter": {
+        "value": [
+          " padded "
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    }
+  ],
+  "kind": "stringSlice",
+  "sequential_value_set": [
+    {
+      "input": "one,two",
+      "error": null,
+      "value": "[one,two]",
+      "getter": {
+        "value": [
+          "one",
+          "two"
+        ]
+      }
+    },
+    {
+      "input": "\"one,two\",three",
+      "error": null,
+      "value": "[one,two,\"one,two\",three]",
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one,two",
+          "three"
+        ]
+      }
+    },
+    {
+      "input": "\"a-z\"",
+      "error": null,
+      "value": "[one,two,\"one,two\",three,a-z]",
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one,two",
+          "three",
+          "a-z"
+        ]
+      }
+    },
+    {
+      "input": "a,\"b\"\"c\",d",
+      "error": null,
+      "value": "[one,two,\"one,two\",three,a-z,a,\"b\"\"c\",d]",
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one,two",
+          "three",
+          "a-z",
+          "a",
+          "b\"c",
+          "d"
+        ]
+      }
+    },
+    {
+      "input": " lead,space",
+      "error": null,
+      "value": "[one,two,\"one,two\",three,a-z,a,\"b\"\"c\",d,\" lead\",space]",
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one,two",
+          "three",
+          "a-z",
+          "a",
+          "b\"c",
+          "d",
+          " lead",
+          "space"
+        ]
+      }
+    },
+    {
+      "input": "a,b\nc,d",
+      "error": null,
+      "value": "[one,two,\"one,two\",three,a-z,a,\"b\"\"c\",d,\" lead\",space,a,b]",
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one,two",
+          "three",
+          "a-z",
+          "a",
+          "b\"c",
+          "d",
+          " lead",
+          "space",
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "input": "\"a\r\nb\"",
+      "error": null,
+      "value": "[one,two,\"one,two\",three,a-z,a,\"b\"\"c\",d,\" lead\",space,a,b,\"a\nb\"]",
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one,two",
+          "three",
+          "a-z",
+          "a",
+          "b\"c",
+          "d",
+          " lead",
+          "space",
+          "a",
+          "b",
+          "a\nb"
+        ]
+      }
+    },
+    {
+      "input": "x",
+      "error": null,
+      "value": "[one,two,\"one,two\",three,a-z,a,\"b\"\"c\",d,\" lead\",space,a,b,\"a\nb\",x]",
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one,two",
+          "three",
+          "a-z",
+          "a",
+          "b\"c",
+          "d",
+          " lead",
+          "space",
+          "a",
+          "b",
+          "a\nb",
+          "x"
+        ]
+      }
+    },
+    {
+      "input": "a\"b",
+      "error": "parse error on line 1, column 2: bare \" in non-quoted-field",
+      "value": "[one,two,\"one,two\",three,a-z,a,\"b\"\"c\",d,\" lead\",space,a,b,\"a\nb\",x]",
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one,two",
+          "three",
+          "a-z",
+          "a",
+          "b\"c",
+          "d",
+          " lead",
+          "space",
+          "a",
+          "b",
+          "a\nb",
+          "x"
+        ]
+      }
+    },
+    {
+      "input": "\"unterminated",
+      "error": "parse error on line 1, column 14: extraneous or missing \" in quoted-field",
+      "value": "[one,two,\"one,two\",three,a-z,a,\"b\"\"c\",d,\" lead\",space,a,b,\"a\nb\",x]",
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one,two",
+          "three",
+          "a-z",
+          "a",
+          "b\"c",
+          "d",
+          " lead",
+          "space",
+          "a",
+          "b",
+          "a\nb",
+          "x"
+        ]
+      }
+    },
+    {
+      "input": "\"a\"b",
+      "error": "parse error on line 1, column 3: extraneous or missing \" in quoted-field",
+      "value": "[one,two,\"one,two\",three,a-z,a,\"b\"\"c\",d,\" lead\",space,a,b,\"a\nb\",x]",
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one,two",
+          "three",
+          "a-z",
+          "a",
+          "b\"c",
+          "d",
+          " lead",
+          "space",
+          "a",
+          "b",
+          "a\nb",
+          "x"
+        ]
+      }
+    },
+    {
+      "input": " padded ",
+      "error": null,
+      "value": "[one,two,\"one,two\",three,a-z,a,\"b\"\"c\",d,\" lead\",space,a,b,\"a\nb\",x,\" padded \"]",
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one,two",
+          "three",
+          "a-z",
+          "a",
+          "b\"c",
+          "d",
+          " lead",
+          "space",
+          "a",
+          "b",
+          "a\nb",
+          "x",
+          " padded "
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "[one,two,\"one,two\",three,a-z,a,\"b\"\"c\",d,\" lead\",space,a,b,\"a\nb\",x,\" padded \"]",
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one,two",
+          "three",
+          "a-z",
+          "a",
+          "b\"c",
+          "d",
+          " lead",
+          "space",
+          "a",
+          "b",
+          "a\nb",
+          "x",
+          " padded "
+        ]
+      }
+    }
+  ],
+  "slice_ops": [
+    {
+      "op": "initial",
+      "arg": null,
+      "error": null,
+      "value": "[a,b]",
+      "get_slice": [
+        "a",
+        "b"
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "one",
+      "error": null,
+      "value": "[a,b,one]",
+      "get_slice": [
+        "a",
+        "b",
+        "one"
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b",
+          "one"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "\"one",
+      "error": null,
+      "value": "[a,b,one,\"\"\"one\"]",
+      "get_slice": [
+        "a",
+        "b",
+        "one",
+        "\"one"
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b",
+          "one",
+          "\"one"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "\"a-z\"",
+      "error": null,
+      "value": "[a,b,one,\"\"\"one\",\"\"\"a-z\"\"\"]",
+      "get_slice": [
+        "a",
+        "b",
+        "one",
+        "\"one",
+        "\"a-z\""
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b",
+          "one",
+          "\"one",
+          "\"a-z\""
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "a",
+      "error": null,
+      "value": "[a,b,one,\"\"\"one\",\"\"\"a-z\"\"\",a]",
+      "get_slice": [
+        "a",
+        "b",
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a"
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b",
+          "one",
+          "\"one",
+          "\"a-z\"",
+          "a"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": " lead",
+      "error": null,
+      "value": "[a,b,one,\"\"\"one\",\"\"\"a-z\"\"\",a,\" lead\"]",
+      "get_slice": [
+        "a",
+        "b",
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a",
+        " lead"
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b",
+          "one",
+          "\"one",
+          "\"a-z\"",
+          "a",
+          " lead"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "a",
+      "error": null,
+      "value": "[a,b,one,\"\"\"one\",\"\"\"a-z\"\"\",a,\" lead\",a]",
+      "get_slice": [
+        "a",
+        "b",
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a",
+        " lead",
+        "a"
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b",
+          "one",
+          "\"one",
+          "\"a-z\"",
+          "a",
+          " lead",
+          "a"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "\"a\r\nb\"",
+      "error": null,
+      "value": "[a,b,one,\"\"\"one\",\"\"\"a-z\"\"\",a,\" lead\",a,\"\"\"a\r\nb\"\"\"]",
+      "get_slice": [
+        "a",
+        "b",
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a",
+        " lead",
+        "a",
+        "\"a\r\nb\""
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b",
+          "one",
+          "\"one",
+          "\"a-z\"",
+          "a",
+          " lead",
+          "a",
+          "\"a\nb\""
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "x",
+      "error": null,
+      "value": "[a,b,one,\"\"\"one\",\"\"\"a-z\"\"\",a,\" lead\",a,\"\"\"a\r\nb\"\"\",x]",
+      "get_slice": [
+        "a",
+        "b",
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a",
+        " lead",
+        "a",
+        "\"a\r\nb\"",
+        "x"
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b",
+          "one",
+          "\"one",
+          "\"a-z\"",
+          "a",
+          " lead",
+          "a",
+          "\"a\nb\"",
+          "x"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "a\"b",
+      "error": null,
+      "value": "[a,b,one,\"\"\"one\",\"\"\"a-z\"\"\",a,\" lead\",a,\"\"\"a\r\nb\"\"\",x,\"a\"\"b\"]",
+      "get_slice": [
+        "a",
+        "b",
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a",
+        " lead",
+        "a",
+        "\"a\r\nb\"",
+        "x",
+        "a\"b"
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b",
+          "one",
+          "\"one",
+          "\"a-z\"",
+          "a",
+          " lead",
+          "a",
+          "\"a\nb\"",
+          "x",
+          "a\"b"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "\"unterminated",
+      "error": null,
+      "value": "[a,b,one,\"\"\"one\",\"\"\"a-z\"\"\",a,\" lead\",a,\"\"\"a\r\nb\"\"\",x,\"a\"\"b\",\"\"\"unterminated\"]",
+      "get_slice": [
+        "a",
+        "b",
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a",
+        " lead",
+        "a",
+        "\"a\r\nb\"",
+        "x",
+        "a\"b",
+        "\"unterminated"
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b",
+          "one",
+          "\"one",
+          "\"a-z\"",
+          "a",
+          " lead",
+          "a",
+          "\"a\nb\"",
+          "x",
+          "a\"b",
+          "\"unterminated"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "\"a\"b",
+      "error": null,
+      "value": "[a,b,one,\"\"\"one\",\"\"\"a-z\"\"\",a,\" lead\",a,\"\"\"a\r\nb\"\"\",x,\"a\"\"b\",\"\"\"unterminated\",\"\"\"a\"\"b\"]",
+      "get_slice": [
+        "a",
+        "b",
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a",
+        " lead",
+        "a",
+        "\"a\r\nb\"",
+        "x",
+        "a\"b",
+        "\"unterminated",
+        "\"a\"b"
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b",
+          "one",
+          "\"one",
+          "\"a-z\"",
+          "a",
+          " lead",
+          "a",
+          "\"a\nb\"",
+          "x",
+          "a\"b",
+          "\"unterminated",
+          "\"a\"b"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": " padded ",
+      "error": null,
+      "value": "[a,b,one,\"\"\"one\",\"\"\"a-z\"\"\",a,\" lead\",a,\"\"\"a\r\nb\"\"\",x,\"a\"\"b\",\"\"\"unterminated\",\"\"\"a\"\"b\",\" padded \"]",
+      "get_slice": [
+        "a",
+        "b",
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a",
+        " lead",
+        "a",
+        "\"a\r\nb\"",
+        "x",
+        "a\"b",
+        "\"unterminated",
+        "\"a\"b",
+        " padded "
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "b",
+          "one",
+          "\"one",
+          "\"a-z\"",
+          "a",
+          " lead",
+          "a",
+          "\"a\nb\"",
+          "x",
+          "a\"b",
+          "\"unterminated",
+          "\"a\"b",
+          " padded "
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a",
+        " lead",
+        "a",
+        "\"a\r\nb\"",
+        "x"
+      ],
+      "error": null,
+      "value": "[one,\"\"\"one\",\"\"\"a-z\"\"\",a,\" lead\",a,\"\"\"a\r\nb\"\"\",x]",
+      "get_slice": [
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a",
+        " lead",
+        "a",
+        "\"a\r\nb\"",
+        "x"
+      ],
+      "getter": {
+        "value": [
+          "one",
+          "\"one",
+          "\"a-z\"",
+          "a",
+          " lead",
+          "a",
+          "\"a\nb\"",
+          "x"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a",
+        " lead",
+        "a",
+        "\"a\r\nb\"",
+        "x",
+        "a\"b"
+      ],
+      "error": null,
+      "value": "[one,\"\"\"one\",\"\"\"a-z\"\"\",a,\" lead\",a,\"\"\"a\r\nb\"\"\",x,\"a\"\"b\"]",
+      "get_slice": [
+        "one",
+        "\"one",
+        "\"a-z\"",
+        "a",
+        " lead",
+        "a",
+        "\"a\r\nb\"",
+        "x",
+        "a\"b"
+      ],
+      "getter": {
+        "value": [
+          "one",
+          "\"one",
+          "\"a-z\"",
+          "a",
+          " lead",
+          "a",
+          "\"a\nb\"",
+          "x",
+          "a\"b"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [],
+      "error": null,
+      "value": "[]",
+      "get_slice": [],
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "op": "set",
+      "arg": "one,two",
+      "error": null,
+      "value": "[one,two]",
+      "get_slice": [
+        "one",
+        "two"
+      ],
+      "getter": {
+        "value": [
+          "one",
+          "two"
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "arg": "one,two",
+      "error": null,
+      "value": "[one,two,one,two]",
+      "get_slice": [
+        "one",
+        "two",
+        "one",
+        "two"
+      ],
+      "getter": {
+        "value": [
+          "one",
+          "two",
+          "one",
+          "two"
+        ]
+      }
+    }
+  ]
+}

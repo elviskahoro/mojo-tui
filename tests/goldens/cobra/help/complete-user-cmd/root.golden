@@ -1,0 +1,12 @@
+Usage:
+  prog [flags]
+  prog [command]
+
+Available Commands:
+  gen         User completion
+  help        Help about any command
+
+Flags:
+  -h, --help[=true|false]   help for prog
+
+Use "prog [command] --help" for more information about a command.

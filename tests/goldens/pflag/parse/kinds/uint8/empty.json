@@ -1,0 +1,64 @@
+{
+  "input": {
+    "name": "empty",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "uint8",
+        "name": "flag",
+        "short": "f",
+        "default": "7",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag="
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"\" for \"-f, --flag\" flag: must be a non-negative integer",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "",
+      "cause": "must be a non-negative integer"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "uint8",
+        "value": "7",
+        "def_value": "7",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "7"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag uint8   the flag (default 7)\n"
+  }
+}

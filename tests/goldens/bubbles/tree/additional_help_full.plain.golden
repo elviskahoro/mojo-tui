@@ -1,0 +1,20 @@
+→ ▼ ~/charm                                                           
+  ├──ayman                                                            
+  ├──▼ bash                                                           
+  │  └──▼ tools                                                       
+  │     ├──zsh                                                        
+  │     └──doom-emacs                                                 
+  ├──▼ carlos                                                         
+  │  └──▼ emotes                                                      
+  │     ├──chefkiss.png                                               
+  │     └──kekw.png                                                   
+  └──maas                                                             
+                                                                      
+                                                                      
+                                                                      
+                                                                      
+↓/j down      f/pgdn page down      g top       x delete …            
+↑/k up        b/pgup page up        G bottom                          
+→/l open      d      ½ page down                                      
+←/h close     u      ½ page up                                        
+⏎   toggle                                                            

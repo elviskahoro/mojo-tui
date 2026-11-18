@@ -1,0 +1,16 @@
+[38;5;238m┃[m [1;38;2;90;86;224mA long title that[m 
+[38;5;238m┃[m [1;38;2;90;86;224mwill wrap when the[m
+[38;5;238m┃[m [1;38;2;90;86;224mterminal becomes[m  
+[38;5;238m┃[m [1;38;2;90;86;224mnarrow[m            
+[38;5;238m┃[m And a description 
+[38;5;238m┃[m that also wraps at
+[38;5;238m┃[m narrow widths.    
+[38;5;238m┃[m [38;2;247;128;226m> [m[7;38;2;2;186;132m [m               
+                    
+[38;5;238m [m [1;38;2;90;86;224mOptions[m           
+[38;5;238m [m [38;2;247;128;226m> [m[38;2;2;186;132mFirst long[m      
+[38;5;238m [m   [38;2;2;186;132moption label[m    
+[38;5;238m [m   [38;5;252mSecond long[m     
+[38;5;238m [m   [38;5;252moption label[m    
+
+[38;2;98;98;98menter[m [38;2;74;74;74mnext[m

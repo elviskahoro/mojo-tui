@@ -1,0 +1,93 @@
+[
+  {
+    "step": "New+Focus",
+    "value": "",
+    "position": 0,
+    "err": "",
+    "view_plain": ">  "
+  },
+  {
+    "step": "type h",
+    "value": "h",
+    "position": 1,
+    "err": "",
+    "view_plain": "> h "
+  },
+  {
+    "step": "type é",
+    "value": "hé",
+    "position": 2,
+    "err": "",
+    "view_plain": "> hé "
+  },
+  {
+    "step": "type l",
+    "value": "hél",
+    "position": 3,
+    "err": "",
+    "view_plain": "> hél "
+  },
+  {
+    "step": "type l",
+    "value": "héll",
+    "position": 4,
+    "err": "",
+    "view_plain": "> héll "
+  },
+  {
+    "step": "type o",
+    "value": "héllo",
+    "position": 5,
+    "err": "",
+    "view_plain": "> héllo "
+  },
+  {
+    "step": "type space",
+    "value": "héllo ",
+    "position": 6,
+    "err": "",
+    "view_plain": "> héllo  "
+  },
+  {
+    "step": "type 世",
+    "value": "héllo 世",
+    "position": 7,
+    "err": "",
+    "view_plain": "> héllo 世 "
+  },
+  {
+    "step": "type 界",
+    "value": "héllo 世界",
+    "position": 8,
+    "err": "",
+    "view_plain": "> héllo 世界 "
+  },
+  {
+    "step": "paste \"\\ta\\r\\nb\\x1bc\\xffd\"",
+    "value": "héllo 世界 a  bcd",
+    "position": 15,
+    "err": "",
+    "view_plain": "> héllo 世界 a  bcd "
+  },
+  {
+    "step": "SetCursor(0) paste \"<<\"",
+    "value": "<<héllo 世界 a  bcd",
+    "position": 2,
+    "err": "",
+    "view_plain": "> <<héllo 世界 a  bcd"
+  },
+  {
+    "step": "SetValue(\"x\\ty\\nz\")",
+    "value": "x y z",
+    "position": 2,
+    "err": "",
+    "view_plain": "> x y z"
+  },
+  {
+    "step": "Reset()",
+    "value": "",
+    "position": 0,
+    "err": "",
+    "view_plain": ">  "
+  }
+]

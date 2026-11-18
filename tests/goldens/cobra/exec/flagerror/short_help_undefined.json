@@ -1,0 +1,14 @@
+{
+  "fixture": "flagerror",
+  "argv": [
+    "-h"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  c [flags]\n\nFlags:\n      --help[=true|false]   help for c\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "c",
+  "changed_flags": []
+}

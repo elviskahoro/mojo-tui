@@ -1,0 +1,163 @@
+{
+  "observations": [
+    {
+      "step": "set 1",
+      "value": {
+        "args": [],
+        "flags": [
+          {
+            "name": "C",
+            "shorthand": "",
+            "type": "bool",
+            "value": "false",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": false,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": false
+            }
+          },
+          {
+            "name": "B",
+            "shorthand": "",
+            "type": "bool",
+            "value": "false",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": false,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": false
+            }
+          },
+          {
+            "name": "A",
+            "shorthand": "",
+            "type": "bool",
+            "value": "false",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": false,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": false
+            }
+          },
+          {
+            "name": "D",
+            "shorthand": "",
+            "type": "bool",
+            "value": "false",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": false,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": false
+            }
+          }
+        ],
+        "visit_all_order": [
+          "C",
+          "B",
+          "A",
+          "D"
+        ],
+        "visit_order": []
+      }
+    },
+    {
+      "step": "set 2",
+      "value": {
+        "args": [],
+        "flags": [
+          {
+            "name": "C",
+            "shorthand": "",
+            "type": "bool",
+            "value": "true",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": true,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": true
+            }
+          },
+          {
+            "name": "B",
+            "shorthand": "",
+            "type": "bool",
+            "value": "true",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": true,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": true
+            }
+          },
+          {
+            "name": "A",
+            "shorthand": "",
+            "type": "bool",
+            "value": "true",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": true,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": true
+            }
+          },
+          {
+            "name": "D",
+            "shorthand": "",
+            "type": "bool",
+            "value": "true",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": true,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": true
+            }
+          }
+        ],
+        "visit_all_order": [
+          "C",
+          "B",
+          "A",
+          "D"
+        ],
+        "visit_order": [
+          "C",
+          "B",
+          "A",
+          "D"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    "set 1: sort off, identity normalizer, Bool C B A D",
+    "set 2: sort off, Bool+Set C B A D"
+  ]
+}

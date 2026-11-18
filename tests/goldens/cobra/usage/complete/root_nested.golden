@@ -1,0 +1,12 @@
+Usage:
+  prog nested [command]
+
+Available Commands:
+  leaf1       Leaf one
+  leaf2       Leaf two
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag
+
+Use "prog nested [command] --help" for more information about a command.

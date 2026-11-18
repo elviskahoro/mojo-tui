@@ -1,0 +1,524 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "ipSlice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag ipSlice   usage text (default [])\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "1.2.3.4,::1",
+      "type": "ipSlice",
+      "def_value": "[1.2.3.4,::1]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag ipSlice   usage text (default [1.2.3.4,::1])\n",
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "",
+      "type": "ipSlice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag ipSlice   usage text (default [])\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "1.2.3.4,::1",
+      "error": null,
+      "value": "[1.2.3.4,::1]",
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1"
+        ]
+      }
+    },
+    {
+      "input": " 1.2.3.4 , 5.6.7.8",
+      "error": null,
+      "value": "[1.2.3.4,5.6.7.8]",
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "5.6.7.8"
+        ]
+      }
+    },
+    {
+      "input": "\"1.2.3.4\"",
+      "error": null,
+      "value": "[1.2.3.4]",
+      "getter": {
+        "value": [
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "input": "'::1'",
+      "error": null,
+      "value": "[::1]",
+      "getter": {
+        "value": [
+          "::1"
+        ]
+      }
+    },
+    {
+      "input": "1.2.3,4.5.6.7",
+      "error": "invalid string being converted to IP address: 1.2.3",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "x",
+      "error": "invalid string being converted to IP address: x",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "1.2.3.4, x ",
+      "error": "invalid string being converted to IP address:  x ",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": " 1.2.3.4 ",
+      "error": null,
+      "value": "[1.2.3.4]",
+      "getter": {
+        "value": [
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    }
+  ],
+  "kind": "ipSlice",
+  "sequential_value_set": [
+    {
+      "input": "1.2.3.4,::1",
+      "error": null,
+      "value": "[1.2.3.4,::1]",
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1"
+        ]
+      }
+    },
+    {
+      "input": " 1.2.3.4 , 5.6.7.8",
+      "error": null,
+      "value": "[1.2.3.4,::1,1.2.3.4,5.6.7.8]",
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1",
+          "1.2.3.4",
+          "5.6.7.8"
+        ]
+      }
+    },
+    {
+      "input": "\"1.2.3.4\"",
+      "error": null,
+      "value": "[1.2.3.4,::1,1.2.3.4,5.6.7.8,1.2.3.4]",
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1",
+          "1.2.3.4",
+          "5.6.7.8",
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "input": "'::1'",
+      "error": null,
+      "value": "[1.2.3.4,::1,1.2.3.4,5.6.7.8,1.2.3.4,::1]",
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1",
+          "1.2.3.4",
+          "5.6.7.8",
+          "1.2.3.4",
+          "::1"
+        ]
+      }
+    },
+    {
+      "input": "1.2.3,4.5.6.7",
+      "error": "invalid string being converted to IP address: 1.2.3",
+      "value": "[1.2.3.4,::1,1.2.3.4,5.6.7.8,1.2.3.4,::1]",
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1",
+          "1.2.3.4",
+          "5.6.7.8",
+          "1.2.3.4",
+          "::1"
+        ]
+      }
+    },
+    {
+      "input": "x",
+      "error": "invalid string being converted to IP address: x",
+      "value": "[1.2.3.4,::1,1.2.3.4,5.6.7.8,1.2.3.4,::1]",
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1",
+          "1.2.3.4",
+          "5.6.7.8",
+          "1.2.3.4",
+          "::1"
+        ]
+      }
+    },
+    {
+      "input": "1.2.3.4, x ",
+      "error": "invalid string being converted to IP address:  x ",
+      "value": "[1.2.3.4,::1,1.2.3.4,5.6.7.8,1.2.3.4,::1]",
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1",
+          "1.2.3.4",
+          "5.6.7.8",
+          "1.2.3.4",
+          "::1"
+        ]
+      }
+    },
+    {
+      "input": " 1.2.3.4 ",
+      "error": null,
+      "value": "[1.2.3.4,::1,1.2.3.4,5.6.7.8,1.2.3.4,::1,1.2.3.4]",
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1",
+          "1.2.3.4",
+          "5.6.7.8",
+          "1.2.3.4",
+          "::1",
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "[1.2.3.4,::1,1.2.3.4,5.6.7.8,1.2.3.4,::1,1.2.3.4]",
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1",
+          "1.2.3.4",
+          "5.6.7.8",
+          "1.2.3.4",
+          "::1",
+          "1.2.3.4"
+        ]
+      }
+    }
+  ],
+  "slice_ops": [
+    {
+      "op": "initial",
+      "arg": null,
+      "error": null,
+      "value": "[10.0.0.1]",
+      "get_slice": [
+        "10.0.0.1"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1.2.3.4",
+      "error": null,
+      "value": "[10.0.0.1,1.2.3.4]",
+      "get_slice": [
+        "10.0.0.1",
+        "1.2.3.4"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.1",
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": " 1.2.3.4 ",
+      "error": null,
+      "value": "[10.0.0.1,1.2.3.4,1.2.3.4]",
+      "get_slice": [
+        "10.0.0.1",
+        "1.2.3.4",
+        "1.2.3.4"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.1",
+          "1.2.3.4",
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "\"1.2.3.4\"",
+      "error": "invalid string being converted to IP address: \"1.2.3.4\"",
+      "value": "[10.0.0.1,1.2.3.4,1.2.3.4]",
+      "get_slice": [
+        "10.0.0.1",
+        "1.2.3.4",
+        "1.2.3.4"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.1",
+          "1.2.3.4",
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "'::1'",
+      "error": "invalid string being converted to IP address: '::1'",
+      "value": "[10.0.0.1,1.2.3.4,1.2.3.4]",
+      "get_slice": [
+        "10.0.0.1",
+        "1.2.3.4",
+        "1.2.3.4"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.1",
+          "1.2.3.4",
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1.2.3",
+      "error": "invalid string being converted to IP address: 1.2.3",
+      "value": "[10.0.0.1,1.2.3.4,1.2.3.4]",
+      "get_slice": [
+        "10.0.0.1",
+        "1.2.3.4",
+        "1.2.3.4"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.1",
+          "1.2.3.4",
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "x",
+      "error": "invalid string being converted to IP address: x",
+      "value": "[10.0.0.1,1.2.3.4,1.2.3.4]",
+      "get_slice": [
+        "10.0.0.1",
+        "1.2.3.4",
+        "1.2.3.4"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.1",
+          "1.2.3.4",
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1.2.3.4",
+      "error": null,
+      "value": "[10.0.0.1,1.2.3.4,1.2.3.4,1.2.3.4]",
+      "get_slice": [
+        "10.0.0.1",
+        "1.2.3.4",
+        "1.2.3.4",
+        "1.2.3.4"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.1",
+          "1.2.3.4",
+          "1.2.3.4",
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": " 1.2.3.4 ",
+      "error": null,
+      "value": "[10.0.0.1,1.2.3.4,1.2.3.4,1.2.3.4,1.2.3.4]",
+      "get_slice": [
+        "10.0.0.1",
+        "1.2.3.4",
+        "1.2.3.4",
+        "1.2.3.4",
+        "1.2.3.4"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.1",
+          "1.2.3.4",
+          "1.2.3.4",
+          "1.2.3.4",
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "1.2.3.4",
+        " 1.2.3.4 ",
+        "\"1.2.3.4\"",
+        "'::1'"
+      ],
+      "error": "invalid string being converted to IP address: \"1.2.3.4\"",
+      "value": "[10.0.0.1,1.2.3.4,1.2.3.4,1.2.3.4,1.2.3.4]",
+      "get_slice": [
+        "10.0.0.1",
+        "1.2.3.4",
+        "1.2.3.4",
+        "1.2.3.4",
+        "1.2.3.4"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.1",
+          "1.2.3.4",
+          "1.2.3.4",
+          "1.2.3.4",
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "1.2.3.4",
+        " 1.2.3.4 ",
+        "\"1.2.3.4\"",
+        "'::1'",
+        "1.2.3"
+      ],
+      "error": "invalid string being converted to IP address: \"1.2.3.4\"",
+      "value": "[10.0.0.1,1.2.3.4,1.2.3.4,1.2.3.4,1.2.3.4]",
+      "get_slice": [
+        "10.0.0.1",
+        "1.2.3.4",
+        "1.2.3.4",
+        "1.2.3.4",
+        "1.2.3.4"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.1",
+          "1.2.3.4",
+          "1.2.3.4",
+          "1.2.3.4",
+          "1.2.3.4"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [],
+      "error": null,
+      "value": "[]",
+      "get_slice": [],
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "op": "set",
+      "arg": "1.2.3.4,::1",
+      "error": null,
+      "value": "[1.2.3.4,::1]",
+      "get_slice": [
+        "1.2.3.4",
+        "::1"
+      ],
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1"
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "arg": "1.2.3.4,::1",
+      "error": null,
+      "value": "[1.2.3.4,::1,1.2.3.4,::1]",
+      "get_slice": [
+        "1.2.3.4",
+        "::1",
+        "1.2.3.4",
+        "::1"
+      ],
+      "getter": {
+        "value": [
+          "1.2.3.4",
+          "::1",
+          "1.2.3.4",
+          "::1"
+        ]
+      }
+    }
+  ]
+}

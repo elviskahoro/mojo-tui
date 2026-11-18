@@ -1,0 +1,15 @@
+{
+  "fixture": "nested",
+  "argv": [
+    "parent",
+    "nope"
+  ],
+  "writers": "set",
+  "out": "run: root parent args=[\"nope\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root parent",
+  "changed_flags": []
+}

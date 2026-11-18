@@ -1,0 +1,15 @@
+
+  [30mrun things[m                                                                    
+         
+  [1;34mUSAGE[m  
+         
+    [30mex[36m run[m [command] [--flags][m  
+            
+  [1;34mCOMMANDS[m  
+            
+    [36mnested[m     [30mNested[m
+         
+  [1;34mFLAGS[m  
+         
+    [35m-h --help[m  [30mHelp for run[m
+

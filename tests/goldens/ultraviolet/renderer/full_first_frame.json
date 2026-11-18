@@ -1,0 +1,40 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      10,
+      4
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "fullscreen (absolute cursor; SaveCursor+Erase before first frame)",
+    "profile": "TrueColor",
+    "scroll_optim": true,
+    "term": "xterm-256color",
+    "terminal_size": [
+      10,
+      4
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        5,
+        1
+      ],
+      "frame": "Hello\nWorld",
+      "op": "draw+render",
+      "out": "\u001b[H\u001b[2JHello\r\nWorld"
+    }
+  ]
+}

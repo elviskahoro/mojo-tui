@@ -1,0 +1,47 @@
+{
+  "name": "required",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "foo2",
+        "type": "string",
+        "usage": "",
+        "persistent": true,
+        "required": true
+      },
+      {
+        "name": "foo1",
+        "type": "string",
+        "usage": "",
+        "persistent": true,
+        "required": true
+      },
+      {
+        "name": "bar2",
+        "type": "string",
+        "usage": "",
+        "required": true
+      },
+      {
+        "name": "bar1",
+        "type": "string",
+        "usage": "",
+        "required": true
+      }
+    ],
+    "commands": [
+      {
+        "use": "child",
+        "runnable": true
+      },
+      {
+        "use": "raw",
+        "runnable": true,
+        "disable_flag_parsing": true
+      }
+    ]
+  }
+}

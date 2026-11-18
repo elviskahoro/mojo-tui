@@ -1,0 +1,60 @@
+{
+  "input": {
+    "name": "string_to_int_multi_key",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "stringToInt",
+        "name": "m",
+        "usage": "m usage"
+      }
+    ],
+    "args": [
+      "--m=b=2,a=1,c=3"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "m"
+    ],
+    "visit_order": [
+      "m"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "m",
+        "shorthand": "",
+        "type": "stringToInt",
+        "value": "[a=1,b=2,c=3]",
+        "def_value": "[]",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": {
+            "a": "1",
+            "b": "2",
+            "c": "3"
+          }
+        }
+      }
+    ],
+    "flag_usages": "      --m stringToInt   m usage (default [])\n"
+  }
+}

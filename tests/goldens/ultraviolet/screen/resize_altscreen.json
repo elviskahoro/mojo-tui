@@ -1,0 +1,19 @@
+{
+  "setup": {
+    "height": 3,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 10,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "EnterAltScreen; Display(\"aaaa\\nbbbb\")",
+      "out": "\u001b[?1049h\u001b[?25l\u001b[H\u001b[2Jaaaa\r\nbbbb"
+    },
+    {
+      "op": "Resize(6,2); Display(\"aaaa\\nbbbb\")",
+      "out": "\u001b[H\u001b[2Jaaaa\r\nbbbb"
+    }
+  ]
+}

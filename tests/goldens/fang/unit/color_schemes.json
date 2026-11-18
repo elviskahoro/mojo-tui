@@ -1,0 +1,298 @@
+[
+  {
+    "name": "default",
+    "is_dark": false,
+    "slots": [
+      {
+        "color": "#3a3943",
+        "slot": "base"
+      },
+      {
+        "color": "#6b50ff",
+        "slot": "title"
+      },
+      {
+        "color": "#3a3943",
+        "slot": "description"
+      },
+      {
+        "color": "#f1efef",
+        "slot": "codeblock"
+      },
+      {
+        "color": "#00a4ff",
+        "slot": "program"
+      },
+      {
+        "color": "#858392",
+        "slot": "dimmed_argument"
+      },
+      {
+        "color": "#858392",
+        "slot": "comment"
+      },
+      {
+        "color": "#0cb37f",
+        "slot": "flag"
+      },
+      {
+        "color": "#bfbcc8",
+        "slot": "flag_default"
+      },
+      {
+        "color": "#ff4fbf",
+        "slot": "command"
+      },
+      {
+        "color": "#ff577d",
+        "slot": "quoted_string"
+      },
+      {
+        "color": "#3a3943",
+        "slot": "argument"
+      },
+      {
+        "color": null,
+        "slot": "help"
+      },
+      {
+        "color": null,
+        "slot": "dash"
+      },
+      {
+        "color": "#fffaf1",
+        "slot": "error_header_fg"
+      },
+      {
+        "color": "#ff388b",
+        "slot": "error_header_bg"
+      },
+      {
+        "color": null,
+        "slot": "error_details"
+      }
+    ]
+  },
+  {
+    "name": "default",
+    "is_dark": true,
+    "slots": [
+      {
+        "color": "#dfdbdd",
+        "slot": "base"
+      },
+      {
+        "color": "#6b50ff",
+        "slot": "title"
+      },
+      {
+        "color": "#dfdbdd",
+        "slot": "description"
+      },
+      {
+        "color": "#2f2e36",
+        "slot": "codeblock"
+      },
+      {
+        "color": "#7272ff",
+        "slot": "program"
+      },
+      {
+        "color": "#605f6b",
+        "slot": "dimmed_argument"
+      },
+      {
+        "color": "#747282",
+        "slot": "comment"
+      },
+      {
+        "color": "#12c78f",
+        "slot": "flag"
+      },
+      {
+        "color": "#858392",
+        "slot": "flag_default"
+      },
+      {
+        "color": "#ff79d0",
+        "slot": "command"
+      },
+      {
+        "color": "#ff7f90",
+        "slot": "quoted_string"
+      },
+      {
+        "color": "#dfdbdd",
+        "slot": "argument"
+      },
+      {
+        "color": null,
+        "slot": "help"
+      },
+      {
+        "color": null,
+        "slot": "dash"
+      },
+      {
+        "color": "#fffaf1",
+        "slot": "error_header_fg"
+      },
+      {
+        "color": "#ff388b",
+        "slot": "error_header_bg"
+      },
+      {
+        "color": null,
+        "slot": "error_details"
+      }
+    ]
+  },
+  {
+    "name": "ansi",
+    "is_dark": false,
+    "slots": [
+      {
+        "color": "ansi16:0",
+        "slot": "base"
+      },
+      {
+        "color": "ansi16:4",
+        "slot": "title"
+      },
+      {
+        "color": "ansi16:0",
+        "slot": "description"
+      },
+      {
+        "color": null,
+        "slot": "codeblock"
+      },
+      {
+        "color": null,
+        "slot": "program"
+      },
+      {
+        "color": null,
+        "slot": "dimmed_argument"
+      },
+      {
+        "color": "ansi16:15",
+        "slot": "comment"
+      },
+      {
+        "color": "ansi16:5",
+        "slot": "flag"
+      },
+      {
+        "color": "ansi16:13",
+        "slot": "flag_default"
+      },
+      {
+        "color": "ansi16:6",
+        "slot": "command"
+      },
+      {
+        "color": "ansi16:2",
+        "slot": "quoted_string"
+      },
+      {
+        "color": "ansi16:0",
+        "slot": "argument"
+      },
+      {
+        "color": "ansi16:0",
+        "slot": "help"
+      },
+      {
+        "color": "ansi16:0",
+        "slot": "dash"
+      },
+      {
+        "color": "ansi16:0",
+        "slot": "error_header_fg"
+      },
+      {
+        "color": "ansi16:1",
+        "slot": "error_header_bg"
+      },
+      {
+        "color": "ansi16:1",
+        "slot": "error_details"
+      }
+    ]
+  },
+  {
+    "name": "ansi",
+    "is_dark": true,
+    "slots": [
+      {
+        "color": "ansi16:7",
+        "slot": "base"
+      },
+      {
+        "color": "ansi16:4",
+        "slot": "title"
+      },
+      {
+        "color": "ansi16:7",
+        "slot": "description"
+      },
+      {
+        "color": null,
+        "slot": "codeblock"
+      },
+      {
+        "color": null,
+        "slot": "program"
+      },
+      {
+        "color": null,
+        "slot": "dimmed_argument"
+      },
+      {
+        "color": "ansi16:8",
+        "slot": "comment"
+      },
+      {
+        "color": "ansi16:5",
+        "slot": "flag"
+      },
+      {
+        "color": "ansi16:13",
+        "slot": "flag_default"
+      },
+      {
+        "color": "ansi16:6",
+        "slot": "command"
+      },
+      {
+        "color": "ansi16:2",
+        "slot": "quoted_string"
+      },
+      {
+        "color": "ansi16:7",
+        "slot": "argument"
+      },
+      {
+        "color": "ansi16:7",
+        "slot": "help"
+      },
+      {
+        "color": "ansi16:7",
+        "slot": "dash"
+      },
+      {
+        "color": "ansi16:0",
+        "slot": "error_header_fg"
+      },
+      {
+        "color": "ansi16:1",
+        "slot": "error_header_bg"
+      },
+      {
+        "color": "ansi16:1",
+        "slot": "error_details"
+      }
+    ]
+  }
+]

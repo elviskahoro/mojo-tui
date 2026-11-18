@@ -1,0 +1,601 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "float64Slice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag float64Slice   usage text (default [])\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "1.5,2",
+      "type": "float64Slice",
+      "def_value": "[1.500000,2.000000]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag float64Slice   usage text (default [1.500000,2.000000])\n",
+      "getter": {
+        "value": [
+          "1.5",
+          "2"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "",
+      "type": "float64Slice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag float64Slice   usage text (default [])\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "0.1",
+      "type": "float64Slice",
+      "def_value": "[0.100000]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag float64Slice   usage text (default [0.100000])\n",
+      "getter": {
+        "value": [
+          "0.1"
+        ]
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "1.5,2",
+      "error": null,
+      "value": "[1.500000,2.000000]",
+      "getter": {
+        "value": [
+          "1.5",
+          "2"
+        ]
+      }
+    },
+    {
+      "input": "3.14159265",
+      "error": null,
+      "value": "[3.141593]",
+      "getter": {
+        "value": [
+          "3.141593"
+        ]
+      }
+    },
+    {
+      "input": "1e3,-0.5",
+      "error": null,
+      "value": "[1000.000000,-0.500000]",
+      "getter": {
+        "value": [
+          "1000",
+          "-0.5"
+        ]
+      }
+    },
+    {
+      "input": "inf,NaN",
+      "error": null,
+      "value": "[+Inf,NaN]",
+      "getter": {
+        "value": [
+          "+Inf",
+          "NaN"
+        ]
+      }
+    },
+    {
+      "input": "0.0000005",
+      "error": null,
+      "value": "[0.000000]",
+      "getter": {
+        "value": [
+          "0"
+        ]
+      }
+    },
+    {
+      "input": "a",
+      "error": "strconv.ParseFloat: parsing \"a\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "1,,2",
+      "error": "strconv.ParseFloat: parsing \"\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": " 1",
+      "error": "strconv.ParseFloat: parsing \" 1\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "1.8e308",
+      "error": "strconv.ParseFloat: parsing \"1.8e308\": value out of range",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "",
+      "error": "strconv.ParseFloat: parsing \"\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    }
+  ],
+  "kind": "float64Slice",
+  "sequential_value_set": [
+    {
+      "input": "1.5,2",
+      "error": null,
+      "value": "[1.500000,2.000000]",
+      "getter": {
+        "value": [
+          "1.5",
+          "2"
+        ]
+      }
+    },
+    {
+      "input": "3.14159265",
+      "error": null,
+      "value": "[1.500000,2.000000,3.141593]",
+      "getter": {
+        "value": [
+          "1.5",
+          "2",
+          "3.141593"
+        ]
+      }
+    },
+    {
+      "input": "1e3,-0.5",
+      "error": null,
+      "value": "[1.500000,2.000000,3.141593,1000.000000,-0.500000]",
+      "getter": {
+        "value": [
+          "1.5",
+          "2",
+          "3.141593",
+          "1000",
+          "-0.5"
+        ]
+      }
+    },
+    {
+      "input": "inf,NaN",
+      "error": null,
+      "value": "[1.500000,2.000000,3.141593,1000.000000,-0.500000,+Inf,NaN]",
+      "getter": {
+        "value": [
+          "1.5",
+          "2",
+          "3.141593",
+          "1000",
+          "-0.5",
+          "+Inf",
+          "NaN"
+        ]
+      }
+    },
+    {
+      "input": "0.0000005",
+      "error": null,
+      "value": "[1.500000,2.000000,3.141593,1000.000000,-0.500000,+Inf,NaN,0.000000]",
+      "getter": {
+        "value": [
+          "1.5",
+          "2",
+          "3.141593",
+          "1000",
+          "-0.5",
+          "+Inf",
+          "NaN",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": "a",
+      "error": "strconv.ParseFloat: parsing \"a\": invalid syntax",
+      "value": "[1.500000,2.000000,3.141593,1000.000000,-0.500000,+Inf,NaN,0.000000]",
+      "getter": {
+        "value": [
+          "1.5",
+          "2",
+          "3.141593",
+          "1000",
+          "-0.5",
+          "+Inf",
+          "NaN",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": "1,,2",
+      "error": "strconv.ParseFloat: parsing \"\": invalid syntax",
+      "value": "[1.500000,2.000000,3.141593,1000.000000,-0.500000,+Inf,NaN,0.000000]",
+      "getter": {
+        "value": [
+          "1.5",
+          "2",
+          "3.141593",
+          "1000",
+          "-0.5",
+          "+Inf",
+          "NaN",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": " 1",
+      "error": "strconv.ParseFloat: parsing \" 1\": invalid syntax",
+      "value": "[1.500000,2.000000,3.141593,1000.000000,-0.500000,+Inf,NaN,0.000000]",
+      "getter": {
+        "value": [
+          "1.5",
+          "2",
+          "3.141593",
+          "1000",
+          "-0.5",
+          "+Inf",
+          "NaN",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": "1.8e308",
+      "error": "strconv.ParseFloat: parsing \"1.8e308\": value out of range",
+      "value": "[1.500000,2.000000,3.141593,1000.000000,-0.500000,+Inf,NaN,0.000000]",
+      "getter": {
+        "value": [
+          "1.5",
+          "2",
+          "3.141593",
+          "1000",
+          "-0.5",
+          "+Inf",
+          "NaN",
+          "0"
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": "strconv.ParseFloat: parsing \"\": invalid syntax",
+      "value": "[1.500000,2.000000,3.141593,1000.000000,-0.500000,+Inf,NaN,0.000000]",
+      "getter": {
+        "value": [
+          "1.5",
+          "2",
+          "3.141593",
+          "1000",
+          "-0.5",
+          "+Inf",
+          "NaN",
+          "0"
+        ]
+      }
+    }
+  ],
+  "slice_ops": [
+    {
+      "op": "initial",
+      "arg": null,
+      "error": null,
+      "value": "[1.500000]",
+      "get_slice": [
+        "1.500000"
+      ],
+      "getter": {
+        "value": [
+          "1.5"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1.5",
+      "error": null,
+      "value": "[1.500000,1.500000]",
+      "get_slice": [
+        "1.500000",
+        "1.500000"
+      ],
+      "getter": {
+        "value": [
+          "1.5",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "3.14159265",
+      "error": null,
+      "value": "[1.500000,1.500000,3.141593]",
+      "get_slice": [
+        "1.500000",
+        "1.500000",
+        "3.141593"
+      ],
+      "getter": {
+        "value": [
+          "1.5",
+          "1.5",
+          "3.141593"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1e3",
+      "error": null,
+      "value": "[1.500000,1.500000,3.141593,1000.000000]",
+      "get_slice": [
+        "1.500000",
+        "1.500000",
+        "3.141593",
+        "1000.000000"
+      ],
+      "getter": {
+        "value": [
+          "1.5",
+          "1.5",
+          "3.141593",
+          "1000"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "inf",
+      "error": null,
+      "value": "[1.500000,1.500000,3.141593,1000.000000,+Inf]",
+      "get_slice": [
+        "1.500000",
+        "1.500000",
+        "3.141593",
+        "1000.000000",
+        "+Inf"
+      ],
+      "getter": {
+        "value": [
+          "1.5",
+          "1.5",
+          "3.141593",
+          "1000",
+          "+Inf"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "0.0000005",
+      "error": null,
+      "value": "[1.500000,1.500000,3.141593,1000.000000,+Inf,0.000000]",
+      "get_slice": [
+        "1.500000",
+        "1.500000",
+        "3.141593",
+        "1000.000000",
+        "+Inf",
+        "0.000000"
+      ],
+      "getter": {
+        "value": [
+          "1.5",
+          "1.5",
+          "3.141593",
+          "1000",
+          "+Inf",
+          "0"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "a",
+      "error": "strconv.ParseFloat: parsing \"a\": invalid syntax",
+      "value": "[1.500000,1.500000,3.141593,1000.000000,+Inf,0.000000]",
+      "get_slice": [
+        "1.500000",
+        "1.500000",
+        "3.141593",
+        "1000.000000",
+        "+Inf",
+        "0.000000"
+      ],
+      "getter": {
+        "value": [
+          "1.5",
+          "1.5",
+          "3.141593",
+          "1000",
+          "+Inf",
+          "0"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1",
+      "error": null,
+      "value": "[1.500000,1.500000,3.141593,1000.000000,+Inf,0.000000,1.000000]",
+      "get_slice": [
+        "1.500000",
+        "1.500000",
+        "3.141593",
+        "1000.000000",
+        "+Inf",
+        "0.000000",
+        "1.000000"
+      ],
+      "getter": {
+        "value": [
+          "1.5",
+          "1.5",
+          "3.141593",
+          "1000",
+          "+Inf",
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": " 1",
+      "error": "strconv.ParseFloat: parsing \" 1\": invalid syntax",
+      "value": "[1.500000,1.500000,3.141593,1000.000000,+Inf,0.000000,1.000000]",
+      "get_slice": [
+        "1.500000",
+        "1.500000",
+        "3.141593",
+        "1000.000000",
+        "+Inf",
+        "0.000000",
+        "1.000000"
+      ],
+      "getter": {
+        "value": [
+          "1.5",
+          "1.5",
+          "3.141593",
+          "1000",
+          "+Inf",
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "1.5",
+        "3.14159265",
+        "1e3",
+        "inf",
+        "0.0000005"
+      ],
+      "error": null,
+      "value": "[1.500000,3.141593,1000.000000,+Inf,0.000000]",
+      "get_slice": [
+        "1.500000",
+        "3.141593",
+        "1000.000000",
+        "+Inf",
+        "0.000000"
+      ],
+      "getter": {
+        "value": [
+          "1.5",
+          "3.141593",
+          "1000",
+          "+Inf",
+          "0"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "1.5",
+        "3.14159265",
+        "1e3",
+        "inf",
+        "0.0000005",
+        "a"
+      ],
+      "error": "strconv.ParseFloat: parsing \"a\": invalid syntax",
+      "value": "[1.500000,3.141593,1000.000000,+Inf,0.000000]",
+      "get_slice": [
+        "1.500000",
+        "3.141593",
+        "1000.000000",
+        "+Inf",
+        "0.000000"
+      ],
+      "getter": {
+        "value": [
+          "1.5",
+          "3.141593",
+          "1000",
+          "+Inf",
+          "0"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [],
+      "error": null,
+      "value": "[]",
+      "get_slice": [],
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "op": "set",
+      "arg": "1.5,2",
+      "error": null,
+      "value": "[1.500000,2.000000]",
+      "get_slice": [
+        "1.500000",
+        "2.000000"
+      ],
+      "getter": {
+        "value": [
+          "1.5",
+          "2"
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "arg": "1.5,2",
+      "error": null,
+      "value": "[1.500000,2.000000,1.500000,2.000000]",
+      "get_slice": [
+        "1.500000",
+        "2.000000",
+        "1.500000",
+        "2.000000"
+      ],
+      "getter": {
+        "value": [
+          "1.5",
+          "2",
+          "1.5",
+          "2"
+        ]
+      }
+    }
+  ]
+}

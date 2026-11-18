@@ -1,0 +1,16 @@
+{
+  "fixture": "simple",
+  "argv": [
+    "completion",
+    "bash",
+    "extra"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  simple completion bash\n\nFlags:\n  -h, --help[=true|false]              help for bash\n      --no-descriptions[=true|false]   disable completion descriptions\n\n",
+  "err": "Error: unknown command \"extra\" for \"simple completion bash\"\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"extra\" for \"simple completion bash\"",
+  "command_path": "simple completion bash",
+  "changed_flags": []
+}

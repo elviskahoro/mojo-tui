@@ -1,0 +1,64 @@
+{
+  "input": {
+    "name": "invalid_01",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bytesBase64",
+        "name": "flag",
+        "short": "f",
+        "default": "AQ==",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=!!!!"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"!!!!\" for \"-f, --flag\" flag: illegal base64 data at input byte 0",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "!!!!",
+      "cause": "illegal base64 data at input byte 0"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "bytesBase64",
+        "value": "AQ==",
+        "def_value": "AQ==",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "01"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag bytesBase64   the flag (default AQ==)\n"
+  }
+}

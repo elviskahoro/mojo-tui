@@ -1,0 +1,6 @@
+Usage:
+  root vsub [flags]
+
+Flags:
+  -h, --help[=true|false]      help for vsub
+  -v, --version[=true|false]   version for vsub

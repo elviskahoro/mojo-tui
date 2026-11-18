@@ -1,0 +1,2393 @@
+[
+  {
+    "name": "bold_from_parent",
+    "getters": {
+      "Align": 0,
+      "AlignHorizontal": 0,
+      "AlignVertical": 0,
+      "Background": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "Blink": false,
+      "Bold": true,
+      "Border": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderBottom": false,
+      "BorderBottomBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomSize": 0,
+      "BorderFlags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "BorderForegroundBlend": [],
+      "BorderForegroundBlendOffset": 0,
+      "BorderLeft": false,
+      "BorderLeftBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftSize": 0,
+      "BorderRight": false,
+      "BorderRightBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightSize": 0,
+      "BorderStyle": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderTop": false,
+      "BorderTopBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopSize": 0,
+      "BorderTopWidth": 0,
+      "ColorWhitespace": false,
+      "Faint": false,
+      "Foreground": {
+        "type": "RGBA",
+        "fields": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "hex": "#ff0000",
+        "rgba16": [
+          65535,
+          0,
+          0,
+          65535
+        ]
+      },
+      "FrameSize": [
+        0,
+        0
+      ],
+      "HasTransform": false,
+      "Height": 0,
+      "HorizontalBorderSize": 0,
+      "HorizontalFrameSize": 0,
+      "HorizontalMargins": 0,
+      "HorizontalPadding": 0,
+      "Hyperlink": [
+        "",
+        ""
+      ],
+      "Inline": false,
+      "Italic": false,
+      "Margin": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MarginChar": " ",
+      "MaxHeight": 0,
+      "MaxWidth": 0,
+      "Padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "PaddingChar": " ",
+      "Reverse": false,
+      "Strikethrough": false,
+      "StrikethroughSpaces": false,
+      "TabWidth": 0,
+      "Underline": false,
+      "UnderlineColor": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "UnderlineSpaces": false,
+      "UnderlineStyle": 0,
+      "Value": "",
+      "VerticalBorderSize": 0,
+      "VerticalFrameSize": 0,
+      "VerticalMargins": 0,
+      "VerticalPadding": 0,
+      "Width": 0
+    }
+  },
+  {
+    "name": "bold_false_blocks",
+    "getters": {
+      "Align": 0,
+      "AlignHorizontal": 0,
+      "AlignVertical": 0,
+      "Background": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "Blink": false,
+      "Bold": false,
+      "Border": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderBottom": false,
+      "BorderBottomBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomSize": 0,
+      "BorderFlags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "BorderForegroundBlend": [],
+      "BorderForegroundBlendOffset": 0,
+      "BorderLeft": false,
+      "BorderLeftBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftSize": 0,
+      "BorderRight": false,
+      "BorderRightBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightSize": 0,
+      "BorderStyle": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderTop": false,
+      "BorderTopBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopSize": 0,
+      "BorderTopWidth": 0,
+      "ColorWhitespace": false,
+      "Faint": false,
+      "Foreground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "FrameSize": [
+        0,
+        0
+      ],
+      "HasTransform": false,
+      "Height": 0,
+      "HorizontalBorderSize": 0,
+      "HorizontalFrameSize": 0,
+      "HorizontalMargins": 0,
+      "HorizontalPadding": 0,
+      "Hyperlink": [
+        "",
+        ""
+      ],
+      "Inline": false,
+      "Italic": false,
+      "Margin": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MarginChar": " ",
+      "MaxHeight": 0,
+      "MaxWidth": 0,
+      "Padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "PaddingChar": " ",
+      "Reverse": false,
+      "Strikethrough": false,
+      "StrikethroughSpaces": false,
+      "TabWidth": 0,
+      "Underline": false,
+      "UnderlineColor": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "UnderlineSpaces": false,
+      "UnderlineStyle": 0,
+      "Value": "",
+      "VerticalBorderSize": 0,
+      "VerticalFrameSize": 0,
+      "VerticalMargins": 0,
+      "VerticalPadding": 0,
+      "Width": 0
+    }
+  },
+  {
+    "name": "no_padding_margin",
+    "getters": {
+      "Align": 0,
+      "AlignHorizontal": 0,
+      "AlignVertical": 0,
+      "Background": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "Blink": false,
+      "Bold": true,
+      "Border": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderBottom": false,
+      "BorderBottomBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomSize": 0,
+      "BorderFlags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "BorderForegroundBlend": [],
+      "BorderForegroundBlendOffset": 0,
+      "BorderLeft": false,
+      "BorderLeftBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftSize": 0,
+      "BorderRight": false,
+      "BorderRightBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightSize": 0,
+      "BorderStyle": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderTop": false,
+      "BorderTopBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopSize": 0,
+      "BorderTopWidth": 0,
+      "ColorWhitespace": false,
+      "Faint": false,
+      "Foreground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "FrameSize": [
+        0,
+        0
+      ],
+      "HasTransform": false,
+      "Height": 0,
+      "HorizontalBorderSize": 0,
+      "HorizontalFrameSize": 0,
+      "HorizontalMargins": 0,
+      "HorizontalPadding": 0,
+      "Hyperlink": [
+        "",
+        ""
+      ],
+      "Inline": false,
+      "Italic": false,
+      "Margin": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MarginChar": " ",
+      "MaxHeight": 0,
+      "MaxWidth": 0,
+      "Padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "PaddingChar": " ",
+      "Reverse": false,
+      "Strikethrough": false,
+      "StrikethroughSpaces": false,
+      "TabWidth": 0,
+      "Underline": false,
+      "UnderlineColor": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "UnderlineSpaces": false,
+      "UnderlineStyle": 0,
+      "Value": "",
+      "VerticalBorderSize": 0,
+      "VerticalFrameSize": 0,
+      "VerticalMargins": 0,
+      "VerticalPadding": 0,
+      "Width": 0
+    }
+  },
+  {
+    "name": "bg_to_margin_bg",
+    "getters": {
+      "Align": 0,
+      "AlignHorizontal": 0,
+      "AlignVertical": 0,
+      "Background": {
+        "type": "BasicColor",
+        "index": 9,
+        "hex": "#ff0000",
+        "rgba16": [
+          65535,
+          0,
+          0,
+          65535
+        ]
+      },
+      "Blink": false,
+      "Bold": false,
+      "Border": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderBottom": false,
+      "BorderBottomBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomSize": 0,
+      "BorderFlags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "BorderForegroundBlend": [],
+      "BorderForegroundBlendOffset": 0,
+      "BorderLeft": false,
+      "BorderLeftBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftSize": 0,
+      "BorderRight": false,
+      "BorderRightBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightSize": 0,
+      "BorderStyle": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderTop": false,
+      "BorderTopBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopSize": 0,
+      "BorderTopWidth": 0,
+      "ColorWhitespace": false,
+      "Faint": false,
+      "Foreground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "FrameSize": [
+        2,
+        2
+      ],
+      "HasTransform": false,
+      "Height": 0,
+      "HorizontalBorderSize": 0,
+      "HorizontalFrameSize": 2,
+      "HorizontalMargins": 2,
+      "HorizontalPadding": 0,
+      "Hyperlink": [
+        "",
+        ""
+      ],
+      "Inline": false,
+      "Italic": false,
+      "Margin": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "MarginChar": " ",
+      "MaxHeight": 0,
+      "MaxWidth": 0,
+      "Padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "PaddingChar": " ",
+      "Reverse": false,
+      "Strikethrough": false,
+      "StrikethroughSpaces": false,
+      "TabWidth": 0,
+      "Underline": false,
+      "UnderlineColor": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "UnderlineSpaces": false,
+      "UnderlineStyle": 0,
+      "Value": "",
+      "VerticalBorderSize": 0,
+      "VerticalFrameSize": 2,
+      "VerticalMargins": 2,
+      "VerticalPadding": 0,
+      "Width": 0
+    }
+  },
+  {
+    "name": "bg_to_margin_bg_own_bg",
+    "getters": {
+      "Align": 0,
+      "AlignHorizontal": 0,
+      "AlignVertical": 0,
+      "Background": {
+        "type": "RGBA",
+        "fields": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "hex": "#0000ff",
+        "rgba16": [
+          0,
+          0,
+          65535,
+          65535
+        ]
+      },
+      "Blink": false,
+      "Bold": false,
+      "Border": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderBottom": false,
+      "BorderBottomBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomSize": 0,
+      "BorderFlags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "BorderForegroundBlend": [],
+      "BorderForegroundBlendOffset": 0,
+      "BorderLeft": false,
+      "BorderLeftBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftSize": 0,
+      "BorderRight": false,
+      "BorderRightBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightSize": 0,
+      "BorderStyle": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderTop": false,
+      "BorderTopBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopSize": 0,
+      "BorderTopWidth": 0,
+      "ColorWhitespace": false,
+      "Faint": false,
+      "Foreground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "FrameSize": [
+        2,
+        2
+      ],
+      "HasTransform": false,
+      "Height": 0,
+      "HorizontalBorderSize": 0,
+      "HorizontalFrameSize": 2,
+      "HorizontalMargins": 2,
+      "HorizontalPadding": 0,
+      "Hyperlink": [
+        "",
+        ""
+      ],
+      "Inline": false,
+      "Italic": false,
+      "Margin": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "MarginChar": " ",
+      "MaxHeight": 0,
+      "MaxWidth": 0,
+      "Padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "PaddingChar": " ",
+      "Reverse": false,
+      "Strikethrough": false,
+      "StrikethroughSpaces": false,
+      "TabWidth": 0,
+      "Underline": false,
+      "UnderlineColor": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "UnderlineSpaces": false,
+      "UnderlineStyle": 0,
+      "Value": "",
+      "VerticalBorderSize": 0,
+      "VerticalFrameSize": 2,
+      "VerticalMargins": 2,
+      "VerticalPadding": 0,
+      "Width": 0
+    }
+  },
+  {
+    "name": "no_link",
+    "getters": {
+      "Align": 0,
+      "AlignHorizontal": 0,
+      "AlignVertical": 0,
+      "Background": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "Blink": false,
+      "Bold": true,
+      "Border": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderBottom": false,
+      "BorderBottomBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomSize": 0,
+      "BorderFlags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "BorderForegroundBlend": [],
+      "BorderForegroundBlendOffset": 0,
+      "BorderLeft": false,
+      "BorderLeftBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftSize": 0,
+      "BorderRight": false,
+      "BorderRightBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightSize": 0,
+      "BorderStyle": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderTop": false,
+      "BorderTopBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopSize": 0,
+      "BorderTopWidth": 0,
+      "ColorWhitespace": false,
+      "Faint": false,
+      "Foreground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "FrameSize": [
+        0,
+        0
+      ],
+      "HasTransform": false,
+      "Height": 0,
+      "HorizontalBorderSize": 0,
+      "HorizontalFrameSize": 0,
+      "HorizontalMargins": 0,
+      "HorizontalPadding": 0,
+      "Hyperlink": [
+        "",
+        ""
+      ],
+      "Inline": false,
+      "Italic": false,
+      "Margin": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MarginChar": " ",
+      "MaxHeight": 0,
+      "MaxWidth": 0,
+      "Padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "PaddingChar": " ",
+      "Reverse": false,
+      "Strikethrough": false,
+      "StrikethroughSpaces": false,
+      "TabWidth": 0,
+      "Underline": false,
+      "UnderlineColor": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "UnderlineSpaces": false,
+      "UnderlineStyle": 0,
+      "Value": "",
+      "VerticalBorderSize": 0,
+      "VerticalFrameSize": 0,
+      "VerticalMargins": 0,
+      "VerticalPadding": 0,
+      "Width": 0
+    }
+  },
+  {
+    "name": "no_value",
+    "getters": {
+      "Align": 0,
+      "AlignHorizontal": 0,
+      "AlignVertical": 0,
+      "Background": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "Blink": false,
+      "Bold": true,
+      "Border": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderBottom": false,
+      "BorderBottomBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomSize": 0,
+      "BorderFlags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "BorderForegroundBlend": [],
+      "BorderForegroundBlendOffset": 0,
+      "BorderLeft": false,
+      "BorderLeftBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftSize": 0,
+      "BorderRight": false,
+      "BorderRightBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightSize": 0,
+      "BorderStyle": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderTop": false,
+      "BorderTopBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopSize": 0,
+      "BorderTopWidth": 0,
+      "ColorWhitespace": false,
+      "Faint": false,
+      "Foreground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "FrameSize": [
+        0,
+        0
+      ],
+      "HasTransform": false,
+      "Height": 0,
+      "HorizontalBorderSize": 0,
+      "HorizontalFrameSize": 0,
+      "HorizontalMargins": 0,
+      "HorizontalPadding": 0,
+      "Hyperlink": [
+        "",
+        ""
+      ],
+      "Inline": false,
+      "Italic": false,
+      "Margin": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MarginChar": " ",
+      "MaxHeight": 0,
+      "MaxWidth": 0,
+      "Padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "PaddingChar": " ",
+      "Reverse": false,
+      "Strikethrough": false,
+      "StrikethroughSpaces": false,
+      "TabWidth": 0,
+      "Underline": false,
+      "UnderlineColor": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "UnderlineSpaces": false,
+      "UnderlineStyle": 0,
+      "Value": "",
+      "VerticalBorderSize": 0,
+      "VerticalFrameSize": 0,
+      "VerticalMargins": 0,
+      "VerticalPadding": 0,
+      "Width": 0
+    }
+  },
+  {
+    "name": "underline_false_blocks",
+    "getters": {
+      "Align": 0,
+      "AlignHorizontal": 0,
+      "AlignVertical": 0,
+      "Background": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "Blink": false,
+      "Bold": false,
+      "Border": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderBottom": false,
+      "BorderBottomBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomSize": 0,
+      "BorderFlags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "BorderForegroundBlend": [],
+      "BorderForegroundBlendOffset": 0,
+      "BorderLeft": false,
+      "BorderLeftBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftSize": 0,
+      "BorderRight": false,
+      "BorderRightBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightSize": 0,
+      "BorderStyle": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderTop": false,
+      "BorderTopBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopSize": 0,
+      "BorderTopWidth": 0,
+      "ColorWhitespace": false,
+      "Faint": false,
+      "Foreground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "FrameSize": [
+        0,
+        0
+      ],
+      "HasTransform": false,
+      "Height": 0,
+      "HorizontalBorderSize": 0,
+      "HorizontalFrameSize": 0,
+      "HorizontalMargins": 0,
+      "HorizontalPadding": 0,
+      "Hyperlink": [
+        "",
+        ""
+      ],
+      "Inline": false,
+      "Italic": false,
+      "Margin": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MarginChar": " ",
+      "MaxHeight": 0,
+      "MaxWidth": 0,
+      "Padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "PaddingChar": " ",
+      "Reverse": false,
+      "Strikethrough": false,
+      "StrikethroughSpaces": false,
+      "TabWidth": 0,
+      "Underline": false,
+      "UnderlineColor": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "UnderlineSpaces": false,
+      "UnderlineStyle": 0,
+      "Value": "",
+      "VerticalBorderSize": 0,
+      "VerticalFrameSize": 0,
+      "VerticalMargins": 0,
+      "VerticalPadding": 0,
+      "Width": 0
+    }
+  },
+  {
+    "name": "unset_underline_allows",
+    "getters": {
+      "Align": 0,
+      "AlignHorizontal": 0,
+      "AlignVertical": 0,
+      "Background": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "Blink": false,
+      "Bold": false,
+      "Border": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderBottom": false,
+      "BorderBottomBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomSize": 0,
+      "BorderFlags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "BorderForegroundBlend": [],
+      "BorderForegroundBlendOffset": 0,
+      "BorderLeft": false,
+      "BorderLeftBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftSize": 0,
+      "BorderRight": false,
+      "BorderRightBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightSize": 0,
+      "BorderStyle": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderTop": false,
+      "BorderTopBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopSize": 0,
+      "BorderTopWidth": 0,
+      "ColorWhitespace": false,
+      "Faint": false,
+      "Foreground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "FrameSize": [
+        0,
+        0
+      ],
+      "HasTransform": false,
+      "Height": 0,
+      "HorizontalBorderSize": 0,
+      "HorizontalFrameSize": 0,
+      "HorizontalMargins": 0,
+      "HorizontalPadding": 0,
+      "Hyperlink": [
+        "",
+        ""
+      ],
+      "Inline": false,
+      "Italic": false,
+      "Margin": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MarginChar": " ",
+      "MaxHeight": 0,
+      "MaxWidth": 0,
+      "Padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "PaddingChar": " ",
+      "Reverse": false,
+      "Strikethrough": false,
+      "StrikethroughSpaces": false,
+      "TabWidth": 0,
+      "Underline": true,
+      "UnderlineColor": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "UnderlineSpaces": false,
+      "UnderlineStyle": 1,
+      "Value": "",
+      "VerticalBorderSize": 0,
+      "VerticalFrameSize": 0,
+      "VerticalMargins": 0,
+      "VerticalPadding": 0,
+      "Width": 0
+    }
+  },
+  {
+    "name": "border_and_align",
+    "getters": {
+      "Align": 0.5,
+      "AlignHorizontal": 0.5,
+      "AlignVertical": 0,
+      "Background": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "Blink": false,
+      "Bold": false,
+      "Border": {
+        "Bottom": "─",
+        "BottomLeft": "╰",
+        "BottomRight": "╯",
+        "Left": "│",
+        "Middle": "┼",
+        "MiddleBottom": "┴",
+        "MiddleLeft": "├",
+        "MiddleRight": "┤",
+        "MiddleTop": "┬",
+        "Right": "│",
+        "Top": "─",
+        "TopLeft": "╭",
+        "TopRight": "╮"
+      },
+      "BorderBottom": true,
+      "BorderBottomBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomForeground": {
+        "type": "RGBA",
+        "fields": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "hex": "#ff0000",
+        "rgba16": [
+          65535,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomSize": 1,
+      "BorderFlags": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "BorderForegroundBlend": [],
+      "BorderForegroundBlendOffset": 0,
+      "BorderLeft": true,
+      "BorderLeftBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftForeground": {
+        "type": "RGBA",
+        "fields": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "hex": "#ff0000",
+        "rgba16": [
+          65535,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftSize": 1,
+      "BorderRight": true,
+      "BorderRightBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightForeground": {
+        "type": "RGBA",
+        "fields": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "hex": "#ff0000",
+        "rgba16": [
+          65535,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightSize": 1,
+      "BorderStyle": {
+        "Bottom": "─",
+        "BottomLeft": "╰",
+        "BottomRight": "╯",
+        "Left": "│",
+        "Middle": "┼",
+        "MiddleBottom": "┴",
+        "MiddleLeft": "├",
+        "MiddleRight": "┤",
+        "MiddleTop": "┬",
+        "Right": "│",
+        "Top": "─",
+        "TopLeft": "╭",
+        "TopRight": "╮"
+      },
+      "BorderTop": true,
+      "BorderTopBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopForeground": {
+        "type": "RGBA",
+        "fields": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "hex": "#ff0000",
+        "rgba16": [
+          65535,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopSize": 1,
+      "BorderTopWidth": 1,
+      "ColorWhitespace": false,
+      "Faint": false,
+      "Foreground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "FrameSize": [
+        2,
+        2
+      ],
+      "HasTransform": false,
+      "Height": 0,
+      "HorizontalBorderSize": 2,
+      "HorizontalFrameSize": 2,
+      "HorizontalMargins": 0,
+      "HorizontalPadding": 0,
+      "Hyperlink": [
+        "",
+        ""
+      ],
+      "Inline": false,
+      "Italic": false,
+      "Margin": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MarginChar": " ",
+      "MaxHeight": 0,
+      "MaxWidth": 0,
+      "Padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "PaddingChar": " ",
+      "Reverse": false,
+      "Strikethrough": false,
+      "StrikethroughSpaces": false,
+      "TabWidth": 0,
+      "Underline": false,
+      "UnderlineColor": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "UnderlineSpaces": false,
+      "UnderlineStyle": 0,
+      "Value": "",
+      "VerticalBorderSize": 2,
+      "VerticalFrameSize": 2,
+      "VerticalMargins": 0,
+      "VerticalPadding": 0,
+      "Width": 9
+    }
+  },
+  {
+    "name": "transform",
+    "getters": {
+      "Align": 0,
+      "AlignHorizontal": 0,
+      "AlignVertical": 0,
+      "Background": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "Blink": false,
+      "Bold": false,
+      "Border": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderBottom": false,
+      "BorderBottomBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderBottomSize": 0,
+      "BorderFlags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "BorderForegroundBlend": [],
+      "BorderForegroundBlendOffset": 0,
+      "BorderLeft": false,
+      "BorderLeftBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderLeftSize": 0,
+      "BorderRight": false,
+      "BorderRightBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderRightSize": 0,
+      "BorderStyle": {
+        "Bottom": "",
+        "BottomLeft": "",
+        "BottomRight": "",
+        "Left": "",
+        "Middle": "",
+        "MiddleBottom": "",
+        "MiddleLeft": "",
+        "MiddleRight": "",
+        "MiddleTop": "",
+        "Right": "",
+        "Top": "",
+        "TopLeft": "",
+        "TopRight": ""
+      },
+      "BorderTop": false,
+      "BorderTopBackground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopForeground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "BorderTopSize": 0,
+      "BorderTopWidth": 0,
+      "ColorWhitespace": false,
+      "Faint": false,
+      "Foreground": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "FrameSize": [
+        0,
+        0
+      ],
+      "HasTransform": true,
+      "Height": 0,
+      "HorizontalBorderSize": 0,
+      "HorizontalFrameSize": 0,
+      "HorizontalMargins": 0,
+      "HorizontalPadding": 0,
+      "Hyperlink": [
+        "",
+        ""
+      ],
+      "Inline": false,
+      "Italic": false,
+      "Margin": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "MarginChar": " ",
+      "MaxHeight": 0,
+      "MaxWidth": 0,
+      "Padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "PaddingChar": " ",
+      "Reverse": false,
+      "Strikethrough": false,
+      "StrikethroughSpaces": false,
+      "TabWidth": 0,
+      "Underline": false,
+      "UnderlineColor": {
+        "type": "NoColor",
+        "hex": "#000000",
+        "rgba16": [
+          0,
+          0,
+          0,
+          65535
+        ]
+      },
+      "UnderlineSpaces": false,
+      "UnderlineStyle": 0,
+      "Value": "",
+      "VerticalBorderSize": 0,
+      "VerticalFrameSize": 0,
+      "VerticalMargins": 0,
+      "VerticalPadding": 0,
+      "Width": 0
+    }
+  }
+]

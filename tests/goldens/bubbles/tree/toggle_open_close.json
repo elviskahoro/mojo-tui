@@ -1,0 +1,146 @@
+[
+  {
+    "step": "initial",
+    "y_offset": 0,
+    "selected_value": "project",
+    "selected_line_offset": 0,
+    "viewport_y_offset": 0,
+    "root_size": 23,
+    "view_plain": "→ ▼ project                             \n  ├──▼ dir1                             \n  │  ├──file1_1.go                      \n  │  ├──file1_2.go                      \n  │  ├──file1_3.go                      \n  │  └──file1_4.go                      \n  ├──▼ dir2                             \n  │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "j",
+    "y_offset": 1,
+    "selected_value": "dir1",
+    "selected_line_offset": 1,
+    "viewport_y_offset": 0,
+    "root_size": 23,
+    "view_plain": "  ▼ project                             \n→ ├──▼ dir1                             \n  │  ├──file1_1.go                      \n  │  ├──file1_2.go                      \n  │  ├──file1_3.go                      \n  │  └──file1_4.go                      \n  ├──▼ dir2                             \n  │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "enter",
+    "y_offset": 1,
+    "selected_value": "dir1",
+    "selected_line_offset": 1,
+    "viewport_y_offset": 0,
+    "root_size": 19,
+    "view_plain": "  ▼ project                             \n→ ├──▶ dir1                             \n  ├──▼ dir2                             \n  │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "j",
+    "y_offset": 2,
+    "selected_value": "dir2",
+    "selected_line_offset": 2,
+    "viewport_y_offset": 0,
+    "root_size": 19,
+    "view_plain": "  ▼ project                             \n  ├──▶ dir1                             \n→ ├──▼ dir2                             \n  │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "j",
+    "y_offset": 3,
+    "selected_value": "file2_1.go",
+    "selected_line_offset": 3,
+    "viewport_y_offset": 0,
+    "root_size": 19,
+    "view_plain": "  ▼ project                             \n  ├──▶ dir1                             \n  ├──▼ dir2                             \n→ │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "enter",
+    "y_offset": 3,
+    "selected_value": "file2_1.go",
+    "selected_line_offset": 3,
+    "viewport_y_offset": 0,
+    "root_size": 19,
+    "view_plain": "  ▼ project                             \n  ├──▶ dir1                             \n  ├──▼ dir2                             \n→ │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "h",
+    "y_offset": 3,
+    "selected_value": "file2_1.go",
+    "selected_line_offset": 3,
+    "viewport_y_offset": 0,
+    "root_size": 19,
+    "view_plain": "  ▼ project                             \n  ├──▶ dir1                             \n  ├──▼ dir2                             \n→ │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "l",
+    "y_offset": 3,
+    "selected_value": "file2_1.go",
+    "selected_line_offset": 3,
+    "viewport_y_offset": 0,
+    "root_size": 19,
+    "view_plain": "  ▼ project                             \n  ├──▶ dir1                             \n  ├──▼ dir2                             \n→ │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "k",
+    "y_offset": 2,
+    "selected_value": "dir2",
+    "selected_line_offset": 2,
+    "viewport_y_offset": 0,
+    "root_size": 19,
+    "view_plain": "  ▼ project                             \n  ├──▶ dir1                             \n→ ├──▼ dir2                             \n  │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "left",
+    "y_offset": 2,
+    "selected_value": "dir2",
+    "selected_line_offset": 2,
+    "viewport_y_offset": 0,
+    "root_size": 15,
+    "view_plain": "  ▼ project                             \n  ├──▶ dir1                             \n→ ├──▶ dir2                             \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "right",
+    "y_offset": 2,
+    "selected_value": "dir2",
+    "selected_line_offset": 2,
+    "viewport_y_offset": 0,
+    "root_size": 19,
+    "view_plain": "  ▼ project                             \n  ├──▶ dir1                             \n→ ├──▼ dir2                             \n  │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "G",
+    "y_offset": 18,
+    "selected_value": "README.md",
+    "selected_line_offset": 18,
+    "viewport_y_offset": 0,
+    "root_size": 19,
+    "view_plain": "  ▼ project                             \n  ├──▶ dir1                             \n  ├──▼ dir2                             \n  │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n→ └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "enter",
+    "y_offset": 18,
+    "selected_value": "README.md",
+    "selected_line_offset": 18,
+    "viewport_y_offset": 0,
+    "root_size": 19,
+    "view_plain": "  ▼ project                             \n  ├──▶ dir1                             \n  ├──▼ dir2                             \n  │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n→ └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "g",
+    "y_offset": 0,
+    "selected_value": "project",
+    "selected_line_offset": 0,
+    "viewport_y_offset": 0,
+    "root_size": 19,
+    "view_plain": "→ ▼ project                             \n  ├──▶ dir1                             \n  ├──▼ dir2                             \n  │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "enter",
+    "y_offset": 0,
+    "selected_value": "project",
+    "selected_line_offset": 0,
+    "viewport_y_offset": 0,
+    "root_size": 1,
+    "view_plain": "→ ▶ project                             \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  },
+  {
+    "step": "enter",
+    "y_offset": 0,
+    "selected_value": "project",
+    "selected_line_offset": 0,
+    "viewport_y_offset": 0,
+    "root_size": 19,
+    "view_plain": "→ ▼ project                             \n  ├──▶ dir1                             \n  ├──▼ dir2                             \n  │  ├──file2_1.go                      \n  │  ├──file2_2.go                      \n  │  ├──file2_3.go                      \n  │  └──file2_4.go                      \n  ├──▼ dir3                             \n  │  ├──file3_1.go                      \n  │  ├──file3_2.go                      \n  │  ├──file3_3.go                      \n  │  └──file3_4.go                      \n  ├──▼ dir4                             \n  │  ├──file4_1.go                      \n  │  ├──file4_2.go                      \n  │  ├──file4_3.go                      \n  │  └──file4_4.go                      \n  ├──LICENSE                            \n  └──README.md                          \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n↓/j down • ↑/k up • ⏎ toggle • ? more   "
+  }
+]

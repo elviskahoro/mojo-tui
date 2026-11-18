@@ -1,0 +1,14 @@
+{
+  "fixture": "prefix",
+  "argv": [
+    "star"
+  ],
+  "writers": "set",
+  "out": "run: root start args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root start",
+  "changed_flags": []
+}

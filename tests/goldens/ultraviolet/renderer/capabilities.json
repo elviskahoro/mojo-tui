@@ -1,0 +1,27 @@
+{
+  "title": "capabilities by TERM",
+  "cases": [
+    {"caps":["VPA","CHA","CBT","ECH","ICH","SD","SU"],"term":"xterm"},
+    {"caps":["VPA","CHA","CBT","ECH","ICH","SD","SU"],"term":"xterm-256color"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","REP","ECH","ICH","SD","SU"],"term":"xterm-ghostty"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","REP","ECH","ICH","SD","SU"],"term":"xterm-kitty"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","REP","ECH","ICH","SD","SU"],"term":"xterm-rio"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","REP","ECH","ICH","SD","SU"],"term":"kitty"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","REP","ECH","ICH","SD","SU"],"term":"ghostty"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","REP","ECH","ICH","SD","SU"],"term":"contour"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","REP","ECH","ICH","SD","SU"],"term":"foot"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","REP","ECH","ICH","SD","SU"],"term":"rio"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","REP","ECH","ICH","SD","SU"],"term":"st-256color"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","REP","ECH","ICH","SD","SU"],"term":"tmux-256color"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","REP","ECH","ICH","SD","SU"],"term":"wezterm"},
+    {"caps":["VPA","HPA","CHA","CBT","REP","ECH","ICH","SD","SU"],"term":"alacritty"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","ECH","ICH","SD","SU"],"term":"screen"},
+    {"caps":["VPA","HPA","CHA","CHT","CBT","ECH","ICH","SD","SU"],"term":"screen-256color"},
+    {"caps":["VPA","HPA","CHA","ECH","ICH"],"term":"linux"},
+    {"caps":[],"term":"vt100"},
+    {"caps":[],"term":"dumb"},
+    {"caps":[],"term":""},
+    {"caps":[],"term":"rxvt-unicode-256color"},
+    {"caps":[],"term":"konsole"}
+  ]
+}

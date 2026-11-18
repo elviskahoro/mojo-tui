@@ -1,0 +1,64 @@
+{
+  "input": {
+    "name": "invalid_06",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "duration",
+        "name": "flag",
+        "short": "f",
+        "default": "5s",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=s"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"s\" for \"-f, --flag\" flag: must be a duration like \"30s\" or \"5m\"",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "s",
+      "cause": "must be a duration like \"30s\" or \"5m\""
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "duration",
+        "value": "5s",
+        "def_value": "5s",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "5000000000"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag duration   the flag (default 5s)\n"
+  }
+}

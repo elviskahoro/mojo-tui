@@ -1,0 +1,68 @@
+{
+  "input": {
+    "name": "print_usage_2",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "long-form",
+        "usage": "Some description"
+      },
+      {
+        "kind": "bool",
+        "name": "long-form2",
+        "usage": "Some description\n  with multiline"
+      },
+      {
+        "kind": "bool",
+        "name": "long-name",
+        "short": "s",
+        "usage": "Some description"
+      },
+      {
+        "kind": "bool",
+        "name": "long-name2",
+        "short": "t",
+        "usage": "Some description with\n  multiline"
+      },
+      {
+        "kind": "string",
+        "name": "some-very-long-arg",
+        "short": "l",
+        "default": "test",
+        "usage": "Some very long description having break the limit"
+      },
+      {
+        "kind": "string",
+        "name": "other-very-long-arg",
+        "short": "o",
+        "default": "long-default-value",
+        "usage": "Some very long description having break the limit"
+      },
+      {
+        "kind": "string",
+        "name": "some-very-long-arg2",
+        "default": "very long default value",
+        "usage": "Some very long description\nwith line break\nmultiple"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    80,
+    120
+  ]
+}

@@ -1,0 +1,12 @@
+┌──┬────────────────────────────┬──────┐
+│ID│DESCRIPTION                 │STATUS│
+├──┼────────────────────────────┼──────┤
+│1 │A fairly long description   │ok    │
+│  │that will need to wrap      │      │
+│  │inside its column           │      │
+│2 │short                       │a     │
+│  │                            │multi │
+│  │                            │line  │
+│3 │carriage                    │x     │
+│  │return                      │      │
+└──┴────────────────────────────┴──────┘

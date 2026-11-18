@@ -1,0 +1,16 @@
+{
+  "fixture": "complete-options",
+  "argv": [
+    "__complete",
+    "own",
+    ""
+  ],
+  "writers": "set",
+  "out": ":2\n",
+  "err": "Completion ended with directive: ShellCompDirectiveNoSpace\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

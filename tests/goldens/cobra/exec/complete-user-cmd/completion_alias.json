@@ -1,0 +1,14 @@
+{
+  "fixture": "complete-user-cmd",
+  "argv": [
+    "completion"
+  ],
+  "writers": "set",
+  "out": "run: prog gen args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog gen",
+  "changed_flags": []
+}

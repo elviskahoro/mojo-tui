@@ -1,0 +1,17 @@
+{
+  "name": "suggest",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "times",
+        "suggest_for": [
+          "counts"
+        ],
+        "runnable": true
+      }
+    ]
+  }
+}

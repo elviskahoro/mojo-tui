@@ -1,0 +1,5 @@
+[1;38;5;63mDEBUG[m debug
+[1;38;5;86mINFO[m  info
+[1;38;5;192mWARN[m  warn
+[1;38;5;204mERROR[m error
+print

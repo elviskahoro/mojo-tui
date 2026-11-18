@@ -1,0 +1,87 @@
+{
+  "input": {
+    "name": "as_error",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "a",
+        "short": "a",
+        "usage": "a usage"
+      },
+      {
+        "kind": "string",
+        "name": "s",
+        "short": "s",
+        "usage": "s usage"
+      }
+    ],
+    "args": [
+      "-as"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "flag needs an argument: 's' in -s",
+      "go_type": "*pflag.ValueRequiredError",
+      "kind": "VALUE_REQUIRED",
+      "is_usage_error": true,
+      "specified_name": "s",
+      "specified_shorthands": "s",
+      "flag": "s"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "a",
+      "s"
+    ],
+    "visit_order": [
+      "a"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "a",
+        "shorthand": "a",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "s",
+        "shorthand": "s",
+        "type": "string",
+        "value": "",
+        "def_value": "",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": ""
+        }
+      }
+    ],
+    "flag_usages": "  -a, --a[=true|false]   a usage\n  -s, --s string         s usage\n"
+  }
+}

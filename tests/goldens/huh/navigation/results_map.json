@@ -1,0 +1,8 @@
+{
+  "a": "one",
+  "b": null,
+  "c": null,
+  "get_bool_missing": false,
+  "get_int_a": 0,
+  "get_string_a": "one"
+}

@@ -1,0 +1,59 @@
+{
+  "input": {
+    "name": "long_bool_next_positional",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "b",
+        "usage": "b usage"
+      }
+    ],
+    "args": [
+      "--b",
+      "false"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [
+      "false"
+    ],
+    "n_arg": 1,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "b"
+    ],
+    "visit_order": [
+      "b"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "b",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      }
+    ],
+    "flag_usages": "      --b[=true|false]   b usage\n"
+  }
+}

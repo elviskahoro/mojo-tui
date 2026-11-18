@@ -1,0 +1,102 @@
+[
+  {
+    "step": "SetValue(\"  lead  words\\n  next\")",
+    "value": "  lead  words\n  next",
+    "line": 1,
+    "column": 6,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1   lead  words           \n┃   2   next                  \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+<",
+    "value": "  lead  words\n  next",
+    "line": 0,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1   lead  words           \n┃   2   next                  \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+right",
+    "value": "  lead  words\n  next",
+    "line": 0,
+    "column": 6,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1   lead  words           \n┃   2   next                  \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+right",
+    "value": "  lead  words\n  next",
+    "line": 0,
+    "column": 13,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1   lead  words           \n┃   2   next                  \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+right",
+    "value": "  lead  words\n  next",
+    "line": 1,
+    "column": 6,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1   lead  words           \n┃   2   next                  \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+left",
+    "value": "  lead  words\n  next",
+    "line": 1,
+    "column": 2,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1   lead  words           \n┃   2   next                  \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+left",
+    "value": "  lead  words\n  next",
+    "line": 0,
+    "column": 8,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1   lead  words           \n┃   2   next                  \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+left",
+    "value": "  lead  words\n  next",
+    "line": 0,
+    "column": 2,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1   lead  words           \n┃   2   next                  \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+left",
+    "value": "  lead  words\n  next",
+    "line": 0,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1   lead  words           \n┃   2   next                  \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+end",
+    "value": "  lead  words\n  next",
+    "line": 1,
+    "column": 6,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1   lead  words           \n┃   2   next                  \n┃                             \n┃                             \n┃                             \n┃                             "
+  }
+]

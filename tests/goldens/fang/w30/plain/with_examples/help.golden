@@ -1,0 +1,64 @@
+
+  Short help                  
+         
+  USAGE  
+         
+    example [command] [--   
+    flags]                  
+            
+  EXAMPLES  
+            
+    # Run it:               
+    example                 
+                            
+    # Run it with some ar…  
+    FOO=bar ZAZ="quoted v…  
+                            
+    # Run a subcommand wi…  
+    example sub --async -…  
+                            
+    # Run with a quoted s…  
+    example sub "quoted s…  
+                            
+    # Mix and match:        
+    example sub "multi-wo…  
+                            
+    # Multi-line:           
+    ENV_A=0 ENV_B=0 ENV_C…  
+      CERT_FILE=/path/to/…  
+      example sub "quoted…  
+                            
+    # Run a subcommand's …  
+    example sub another a…  
+                            
+    # Pipe example:         
+    echo "foo" | example …  
+                            
+    # Redirects:            
+    example < in.txt > ou…  
+    example 2>&1 1>/dev/n…  
+    example 1>&2 2>/dev/n…  
+                            
+    # And / Or:             
+    foo || example          
+    example && foo          
+                            
+    # Another pipe exampl…  
+    echo 'foo' |            
+      example sub |         
+      cat -                 
+            
+  COMMANDS  
+            
+    completion [command]  Generate the autocompletion script for the specified shell
+    help [command]        Help about any command
+    sub                   A sub command
+         
+  FLAGS  
+         
+    -a --async            Async?
+    -h --help             Help for example
+    --name                The name
+    -s --surname          The surname
+    -v --version          Version for example
+

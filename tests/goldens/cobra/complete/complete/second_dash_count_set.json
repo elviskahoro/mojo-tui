@@ -1,0 +1,18 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "second",
+    "--count",
+    "1",
+    "-"
+  ],
+  "writers": "set",
+  "out": "--pbool\tpersistent bool\n--pflag\tpersistent flag\n-p\tpersistent flag\n--anyfile\tany file\n--dir\ta directory\n--file\tinput file\n-f\tinput file\n--help\thelp for second\n-h\thelp for second\n--level\tlevel\n-l\tlevel\n--mode\tthe mode\n-m\tthe mode\n--opt\toptional value\n-o\toptional value\n--tags\ttags\n--verbose\tverbose\n-v\tverbose\n:4\n",
+  "err": "Completion ended with directive: ShellCompDirectiveNoFileComp\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

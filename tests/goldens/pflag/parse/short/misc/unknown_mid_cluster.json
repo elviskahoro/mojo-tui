@@ -1,0 +1,87 @@
+{
+  "input": {
+    "name": "unknown_mid_cluster",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "a",
+        "short": "a",
+        "usage": "a usage"
+      },
+      {
+        "kind": "bool",
+        "name": "b",
+        "short": "b",
+        "usage": "b usage"
+      }
+    ],
+    "args": [
+      "-abz"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "unknown shorthand flag: 'z' in -z",
+      "go_type": "*pflag.NotExistError",
+      "kind": "UNKNOWN_SHORTHAND",
+      "is_usage_error": true,
+      "specified_name": "z",
+      "specified_shorthands": "z"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 2,
+    "visit_all_order": [
+      "a",
+      "b"
+    ],
+    "visit_order": [
+      "a",
+      "b"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "a",
+        "shorthand": "a",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "b",
+        "shorthand": "b",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      }
+    ],
+    "flag_usages": "  -a, --a[=true|false]   a usage\n  -b, --b[=true|false]   b usage\n"
+  }
+}

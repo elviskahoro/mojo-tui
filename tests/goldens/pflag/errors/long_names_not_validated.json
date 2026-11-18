@@ -1,0 +1,133 @@
+{
+  "final_flags": [
+    {
+      "name": "",
+      "shorthand": "",
+      "type": "bool",
+      "value": "false",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "name": "-dash",
+      "shorthand": "",
+      "type": "bool",
+      "value": "false",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "name": "=eq",
+      "shorthand": "",
+      "type": "bool",
+      "value": "false",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "name": "sp ace",
+      "shorthand": "",
+      "type": "bool",
+      "value": "false",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": false
+      }
+    }
+  ],
+  "ops": [
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "",
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "=eq",
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "-dash",
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "sp ace",
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "op": "parse",
+      "args": [
+        "--=eq"
+      ],
+      "error": {
+        "message": "bad flag syntax: --=eq",
+        "go_type": "*pflag.InvalidSyntaxError",
+        "kind": "INVALID_SYNTAX",
+        "is_usage_error": true,
+        "specified_flag": "--=eq"
+      },
+      "output": ""
+    },
+    {
+      "op": "lookup",
+      "args": [
+        ""
+      ],
+      "result": "",
+      "output": ""
+    },
+    {
+      "op": "lookup",
+      "args": [
+        "sp ace"
+      ],
+      "result": "sp ace",
+      "output": ""
+    }
+  ],
+  "set_name": "x"
+}

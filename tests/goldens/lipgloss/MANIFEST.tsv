@@ -1,0 +1,859 @@
+file	requirement_ids	description
+blend/blend1d.json	STY-025,STY-026,STY-027,STY-028	Blend1D(steps, stops...) as #RRGGBB lists (nil = absent)
+blend/blend2d.json	STY-029,STY-030	Blend2D(w, h, angle, stops...) row-major #RRGGBB lists (null = nil result)
+border/blend/empty.golden	STY-143	blend around empty string
+border/blend/left_only.golden	STY-143	blend with only left side
+border/blend/offset_100.golden	STY-143	blend offset larger than perimeter
+border/blend/offset_5.golden	STY-143	blend offset 5
+border/blend/offset_neg3.golden	STY-143	blend offset -3
+border/blend/one_is_fg.golden	STY-064	BorderForegroundBlend(red) == BorderForeground(red)
+border/blend/overrides_fg.golden	STY-143	blend overrides per-side fg; bg kept
+border/blend/three.golden	STY-143	BorderForegroundBlend(red, green, blue)
+border/blend/top_bottom_only.golden	STY-143	blend with only top and bottom sides
+border/blend/two.golden	STY-064,STY-143	BorderForegroundBlend(red, blue)
+border/blend/wide_content.golden	STY-143	blend around wide content
+border/blend/width_padding.golden	STY-143	blend with width and padding
+border/box/all_colors.golden	STY-128,STY-142,STY-152	everything colored
+border/box/height_bottom.golden	STY-110	border + Height(5) + AlignVertical(Bottom)
+border/box/margin_bg.golden	STY-152,STY-153	border + margin background
+border/box/padding_margin.golden	STY-109,STY-112,STY-144	border + padding + margin
+border/box/width_center.golden	STY-106,STY-111	border + Width(12) + Align(Center)
+border/color/bg_all.golden	STY-063,STY-142	BorderBackground(9)
+border/color/content_bg_border_none.golden	STY-142	content background does not color the border
+border/color/fg_2.golden	STY-063,STY-142	BorderForeground(red, blue)
+border/color/fg_3.golden	STY-063,STY-142	BorderForeground(red, blue, green)
+border/color/fg_4.golden	STY-063,STY-142	BorderForeground(red, blue, green, yellow)
+border/color/fg_all.golden	STY-063,STY-142	BorderForeground(red)
+border/color/fg_bg_per_side.golden	STY-142	per-side fg and bg
+border/color/fg_indexed_basic.golden	STY-142	border fg indexed + content fg basic
+border/custom/combining_glyph.golden	STY-146	glyph with combining mark
+border/custom/emoji.golden	STY-146,STY-147	emoji glyphs
+border/custom/empty_glyphs.golden	STY-138,STY-139,STY-140	empty side and corner glyphs become spaces
+border/custom/left_top.golden	STY-139	top + left only
+border/custom/multi_rune_corners.golden	STY-139	corners truncated to first rune
+border/custom/multi_rune_top.golden	STY-140,STY-147	Top "ab" cycled, Left "<>" alternates per line
+border/custom/top_only_corner_dropped.golden	STY-139	top only: corners dropped when vertical side off
+border/custom/wide_glyphs.golden	STY-140,STY-145,STY-147	wide top glyph overshoots odd widths
+border/custom/wide_glyphs_even.golden	STY-140,STY-147	wide glyphs with even width
+border/custom/zero_border.golden	STY-137	zero Border{} with sides on: unchanged
+border/default_sides/ascii.golden	STY-136	BorderStyle(ascii) with no side flags renders all four sides
+border/default_sides/block.golden	STY-136	BorderStyle(block) with no side flags renders all four sides
+border/default_sides/double.golden	STY-136	BorderStyle(double) with no side flags renders all four sides
+border/default_sides/hidden.golden	STY-136	BorderStyle(hidden) with no side flags renders all four sides
+border/default_sides/inner_half_block.golden	STY-136	BorderStyle(inner_half_block) with no side flags renders all four sides
+border/default_sides/markdown.golden	STY-136	BorderStyle(markdown) with no side flags renders all four sides
+border/default_sides/normal.golden	STY-136	BorderStyle(normal) with no side flags renders all four sides
+border/default_sides/outer_half_block.golden	STY-136	BorderStyle(outer_half_block) with no side flags renders all four sides
+border/default_sides/rounded.golden	STY-136	BorderStyle(rounded) with no side flags renders all four sides
+border/default_sides/thick.golden	STY-136	BorderStyle(thick) with no side flags renders all four sides
+border/presets.json	STY-135,STY-145	glyphs and edge sizes of the 10 border presets
+border/sides/ascii/t0r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t0r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t0r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t0r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t0r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t0r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t0r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t0r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t1r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t1r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t1r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t1r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t1r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t1r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t1r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/ascii/t1r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(ascii, top,right,bottom,left) around two lines
+border/sides/block/t0r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t0r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t0r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t0r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t0r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t0r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t0r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t0r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t1r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t1r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t1r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t1r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t1r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t1r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t1r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/block/t1r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(block, top,right,bottom,left) around two lines
+border/sides/double/t0r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t0r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t0r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t0r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t0r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t0r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t0r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t0r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t1r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t1r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t1r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t1r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t1r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t1r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t1r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/double/t1r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(double, top,right,bottom,left) around two lines
+border/sides/hidden/t0r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t0r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t0r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t0r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t0r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t0r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t0r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t0r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t1r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t1r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t1r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t1r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t1r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t1r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t1r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/hidden/t1r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(hidden, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t0r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t0r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t0r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t0r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t0r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t0r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t0r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t0r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t1r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t1r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t1r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t1r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t1r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t1r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t1r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/inner_half_block/t1r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(inner_half_block, top,right,bottom,left) around two lines
+border/sides/markdown/t0r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t0r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t0r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t0r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t0r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t0r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t0r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t0r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t1r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t1r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t1r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t1r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t1r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t1r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t1r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/markdown/t1r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(markdown, top,right,bottom,left) around two lines
+border/sides/normal/t0r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t0r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t0r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t0r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t0r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t0r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t0r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t0r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t1r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t1r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t1r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t1r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t1r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t1r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t1r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/normal/t1r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(normal, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t0r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t0r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t0r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t0r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t0r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t0r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t0r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t0r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t1r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t1r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t1r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t1r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t1r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t1r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t1r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/outer_half_block/t1r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(outer_half_block, top,right,bottom,left) around two lines
+border/sides/rounded/t0r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t0r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t0r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t0r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t0r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t0r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t0r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t0r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t1r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t1r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t1r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t1r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t1r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t1r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t1r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/rounded/t1r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(rounded, top,right,bottom,left) around two lines
+border/sides/thick/t0r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t0r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t0r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t0r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t0r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t0r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t0r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t0r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t1r0b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t1r0b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t1r0b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t1r0b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t1r1b0l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t1r1b0l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t1r1b1l0.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/sides/thick/t1r1b1l1.golden	STY-135,STY-137,STY-139,STY-140,STY-141,STY-144	Border(thick, top,right,bottom,left) around two lines
+border/wide_content/ascii.golden	STY-138,STY-176	Border(ascii) around wide chars and emoji
+border/wide_content/block.golden	STY-138,STY-176	Border(block) around wide chars and emoji
+border/wide_content/double.golden	STY-138,STY-176	Border(double) around wide chars and emoji
+border/wide_content/hidden.golden	STY-138,STY-176	Border(hidden) around wide chars and emoji
+border/wide_content/inner_half_block.golden	STY-138,STY-176	Border(inner_half_block) around wide chars and emoji
+border/wide_content/markdown.golden	STY-138,STY-176	Border(markdown) around wide chars and emoji
+border/wide_content/normal.golden	STY-138,STY-176	Border(normal) around wide chars and emoji
+border/wide_content/outer_half_block.golden	STY-138,STY-176	Border(outer_half_block) around wide chars and emoji
+border/wide_content/rounded.golden	STY-138,STY-176	Border(rounded) around wide chars and emoji
+border/wide_content/thick.golden	STY-138,STY-176	Border(thick) around wide chars and emoji
+canvas/clear.golden	STY-185	Clear after resize
+canvas/compose_later_on_top.golden	STY-187	later Compose draws on top (layer X/Y ignored by Canvas.Compose)
+canvas/compose_styled.golden	STY-186,STY-187	Compose styled string onto a 12x4 canvas (cell-buffer SGR serialization)
+canvas/compose_wide_clip.golden	STY-185,STY-187	wide chars clipped by a 6-wide canvas
+canvas/empty.golden	STY-185,STY-186	empty 4x2 canvas renders blank lines
+canvas/render_dots.golden	STY-185,STY-186	TestCanvasRender: 5x3 dots with a # rectangle
+canvas/render_trailing_spaces.golden	STY-186	TestCanvasRenderWithTrailingSpaces
+canvas/resize.golden	STY-185	Resize 3x2 -> 5x3 keeps content
+canvas/set_cell_wide.golden	STY-185	SetCell with a wide cell
+color/alpha.json	STY-018	Alpha(c, a) for clamped/truncated alpha values; result is color.RGBA with raw fields
+color/complementary.json	STY-019	Complementary(c) (HSV hue +180, colorful.Color result)
+color/complete.json	STY-016	Complete(profile)(ansi=1, ansi256=124, truecolor=#FF0000)
+color/constants.json	STY-007,STY-009	basic color constants and NoColor RGBA
+color/darken.json	STY-020	Darken(c, p)
+color/is_dark.json	STY-017,STY-041	isDarkColor (CIELAB L < 0.5) for pinned colors
+color/light_dark.json	STY-015	LightDark(isDark)(light=#FFFFFF, dark=#000000)
+color/lighten.json	STY-021	Lighten(c, p)
+color/palette256.json	STY-004,STY-005	RGBA of Color("0")..Color("255") (basic 0-15 and xterm 256 palette)
+color/parse.json	STY-001,STY-002,STY-003,STY-004,STY-005,STY-006,STY-007	lipgloss.Color(s) for hex, numeric, negative and invalid inputs
+color/rgbcolor.json	STY-008	RGBColor RGBA() values (8-bit -> c*0x101)
+getters/getters.json	STY-055,STY-057,STY-058,STY-059,STY-060,STY-061,STY-062,STY-063,STY-064,STY-065,STY-066,STY-067,STY-068,STY-069,STY-075,STY-076,STY-077,STY-078,STY-079,STY-080,STY-081,STY-082,STY-083,STY-084	all getters for setter/unsetter edge cases
+inherit/bg_to_margin_bg.golden	STY-090	parent background becomes margin background (render of "in")
+inherit/bg_to_margin_bg_own_bg.golden	STY-090	margin bg set from parent bg even when child has its own bg (render of "in")
+inherit/bold_false_blocks.golden	STY-058,STY-092	Bold(false) on child blocks parent Bold (render of "in")
+inherit/bold_from_parent.golden	STY-088,STY-092	child inherits Bold+fg (render of "in")
+inherit/border_and_align.golden	STY-088	border, border colors and align inherited (render of "in")
+inherit/getters.json	STY-088,STY-089,STY-090,STY-091,STY-092,STY-093	getters of each inherit/* style
+inherit/no_link.golden	STY-091	hyperlink not inherited (render of "in")
+inherit/no_padding_margin.golden	STY-089	padding/margin not inherited (render of "in")
+inherit/no_value.golden	STY-091	SetString value not inherited (render of "in")
+inherit/transform.golden	STY-088	transform inherited (render of "in")
+inherit/underline_false_blocks.golden	STY-093	Underline(false) blocks inheriting underline (render of "in")
+inherit/unset_underline_allows.golden	STY-069,STY-093	UnsetUnderline allows inheriting (render of "in")
+join/boxes_horizontal_center.golden	STY-165	JoinHorizontal(Center) of two bordered boxes
+join/boxes_vertical_right.golden	STY-166	JoinVertical(Right) of two bordered boxes
+join/horizontal.json	STY-165,STY-170,STY-177	JoinHorizontal(pos, ...) incl. TestJoinHorizontal cases
+join/vertical.json	STY-166,STY-170,STY-177	JoinVertical(pos, ...) incl. TestJoinVertical cases
+layer/children_offsets.golden	STY-188,STY-191	nested children: offsets summed, z not summed
+layer/equal_z_many.golden	STY-191,STY-193	30 layers at (0,0) with equal z; stable sort shows the last added (D)
+layer/hit.json	STY-188,STY-189,STY-190,STY-191,STY-193	Compositor.Hit over a grid, bounds, layer sizes, GetLayer, MaxZ, nil-child panic
+layer/hit_scene.golden	STY-192,STY-194	scene used by layer/hit.json
+layer/mixed_z_many.golden	STY-191,STY-193	40 layers at (0,0) with z=i%3; upstream slices.SortFunc is unstable and shows R (M17) where the stable sort required by STY-191 gives M (M38)
+layer/negative_offset.golden	STY-195	layer at negative offset (canvas origin 0,0 clips)
+layer/only_negative.golden	STY-195	only layer at negative offset
+layer/overlap_z.golden	STY-191,STY-192,STY-194	two overlapping boxes, second has higher z
+layer/overlap_z_reversed.golden	STY-191,STY-192	same boxes, first has higher z
+layer/positive_offset_only.golden	STY-191,STY-194	only layer at X(3).Y(2): canvas is bounds-sized but layers draw at absolute coords so content is lost
+layer/refresh.golden	STY-194	render before mutation / after mutation without Refresh / after Refresh, separated by ---
+layer/single.golden	STY-191,STY-194	one layer
+layer/styled_overlap.golden	STY-192	styled layer over styled layer
+layer/transparent_spaces.golden	STY-192	spaces in upper layer overwrite lower cells
+layer/wide_overlap.golden	STY-192	narrow layer covering half of a wide char
+layout/align/both_center.golden	STY-110,STY-111	Width(7) Height(5) Align(Center, Center)
+layout/align/center_bg.golden	STY-111,STY-128	Center fill styled with bg
+layout/align/center_multiline_nowidth.golden	STY-111,STY-160	multi-line Center without Width aligns to widest
+layout/align/center_wide.golden	STY-160,STY-176	Center of 你 in width 3
+layout/align/center_width.golden	STY-111,STY-160	Width(9) Align(Center)
+layout/align/left_width.golden	STY-111,STY-160	Width(9) Align(Left)
+layout/align/quarter_width.golden	STY-160	Width(9) Align(0.25) behaves as Left
+layout/align/right_emoji.golden	STY-160,STY-176	Right align of emoji lines
+layout/align/right_width.golden	STY-111,STY-160	Width(9) Align(Right)
+layout/align_text_horizontal.json	STY-160	internal alignTextHorizontal(str, pos, width, nil style)
+layout/align_text_vertical.json	STY-161	internal alignTextVertical(str, pos, height) incl. TestAlignTextVertical cases
+layout/margin/bg_all.golden	STY-152,STY-153	MarginBackground(9).Margin(1,2)
+layout/margin/bg_from_background.golden	STY-090,STY-152	Background without MarginBackground: margins unstyled
+layout/margin/bg_vertical.golden	STY-153	MarginBackground(9).Margin(1,0)
+layout/margin/char.golden	STY-152,STY-153	MarginChar('.') only left/right, top/bottom spaces
+layout/margin/char_bg.golden	STY-152,STY-153	MarginChar('.') with margin background
+layout/margin/fg_not_applied.golden	STY-152	margin uses margin bg only, not fg
+layout/margin/four.golden	STY-061	Margin(1, 2, 3, 4)
+layout/margin/one.golden	STY-061,STY-112	Margin(1)
+layout/margin/uneven_lines.golden	STY-152,STY-153	margin around lines of different widths
+layout/padding/bg.golden	STY-109,STY-128	padding styled with background
+layout/padding/bg_fg_bold.golden	STY-128	padding styled with bg only (no fg/bold)
+layout/padding/char_wide.golden	STY-150	PaddingChar('語')
+layout/padding/char_x.golden	STY-150	Padding(0,3).PaddingChar('x')
+layout/padding/five_noop.golden	STY-061	Padding(1,2,3,4,5) is a no-op
+layout/padding/four.golden	STY-061,STY-109	Padding(1, 2, 3, 4)
+layout/padding/one.golden	STY-061,STY-109	Padding(1)
+layout/padding/three.golden	STY-061,STY-109	Padding(1, 2, 3)
+layout/padding/two.golden	STY-061,STY-109	Padding(1, 2)
+layout/padding/underline_bg.golden	STY-128	padding with underline color + bg
+layout/padding/wrapped_lines.golden	STY-151	padding on every wrapped line
+list/align/alphabet_30.golden	STY-LST-004	alphabet enumerator right-aligned over 30 items
+list/align/arabic_30.golden	STY-LST-004	arabic enumerator right-aligned over 30 items
+list/align/asterisk_30.golden	STY-LST-004	asterisk enumerator right-aligned over 30 items
+list/align/bullet_30.golden	STY-LST-004	bullet enumerator right-aligned over 30 items
+list/align/dash_30.golden	STY-LST-004	dash enumerator right-aligned over 30 items
+list/align/roman_30.golden	STY-LST-004	roman enumerator right-aligned over 30 items
+list/custom_indenter.golden	STY-LST-005	custom indenter on nested list
+list/enum/alphabet.golden	STY-LST-001,STY-LST-003	alphabet enumerator
+list/enum/arabic.golden	STY-LST-001,STY-LST-003	arabic enumerator
+list/enum/asterisk.golden	STY-LST-001,STY-LST-003	asterisk enumerator
+list/enum/bullet.golden	STY-LST-001,STY-LST-003	bullet enumerator
+list/enum/dash.golden	STY-LST-001,STY-LST-003	dash enumerator
+list/enum/roman.golden	STY-LST-001,STY-LST-003	roman enumerator
+list/enumerators.json	STY-LST-003	built-in enumerator strings for selected indices
+list/hidden.golden	STY-LST-005,STY-TREE-005	hidden list renders empty
+list/multiline.golden	STY-TREE-010	multiline items
+list/nested.golden	STY-LST-002,STY-TREE-012	nested lists with different enumerators
+list/offset.golden	STY-LST-005,STY-TREE-004	Offset(1,1) shows the middle item
+list/style_func.golden	STY-LST-005	ItemStyleFunc highlights index 1
+list/styled.golden	STY-LST-005	enumerator/item styles with colors
+list/wide_items.golden	STY-176	wide and emoji items
+place/chars_cycle.golden	STY-169	Place(9,3) with chars "abc" cycled
+place/chars_dots.golden	STY-167,STY-169	PlaceHorizontal(10, Center) with chars "."
+place/chars_tab.golden	STY-169	tab as whitespace char does not loop
+place/chars_wide.golden	STY-169	wide whitespace chars padded with spaces
+place/chars_zwj.golden	STY-169	zero-width joiner as whitespace char
+place/place.json	STY-167,STY-168,STY-170	Place(w, h, hpos, vpos, s) with default whitespace
+place/style_and_chars.golden	STY-169	whitespace style + chars
+place/style_bg.golden	STY-169	whitespace style background
+place/styled_block.golden	STY-167,STY-168	Place a bordered block
+place/vertical_only.golden	STY-168	PlaceVertical(4, Bottom)
+profile/convert.json	STY-050	colorprofile.Profile.Convert for an RGB grid, grays, palette colors and all 256 indexed colors, per profile
+profile/writer/attrs_all.ansi.golden	STY-048,STY-050	bold italic underline reverse blink faint strikethrough + colors rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/attrs_all.ansi256.golden	STY-048,STY-050	bold italic underline reverse blink faint strikethrough + colors rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/attrs_all.ascii.golden	STY-048,STY-050	bold italic underline reverse blink faint strikethrough + colors rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/attrs_all.notty.golden	STY-048,STY-050	bold italic underline reverse blink faint strikethrough + colors rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/attrs_all.truecolor.golden	STY-048,STY-050	bold italic underline reverse blink faint strikethrough + colors rendered then written through colorprofile.Writer{Profile: TrueColor}
+profile/writer/basic.ansi.golden	STY-048,STY-050	fg 1 bg 9 (basic) rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/basic.ansi256.golden	STY-048,STY-050	fg 1 bg 9 (basic) rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/basic.ascii.golden	STY-048,STY-050	fg 1 bg 9 (basic) rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/basic.notty.golden	STY-048,STY-050	fg 1 bg 9 (basic) rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/basic.truecolor.golden	STY-048,STY-050	fg 1 bg 9 (basic) rendered then written through colorprofile.Writer{Profile: TrueColor}
+profile/writer/bg_truecolor.ansi.golden	STY-048,STY-050	background #5ad4e6 rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/bg_truecolor.ansi256.golden	STY-048,STY-050	background #5ad4e6 rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/bg_truecolor.ascii.golden	STY-048,STY-050	background #5ad4e6 rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/bg_truecolor.notty.golden	STY-048,STY-050	background #5ad4e6 rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/bg_truecolor.truecolor.golden	STY-048,STY-050	background #5ad4e6 rendered then written through colorprofile.Writer{Profile: TrueColor}
+profile/writer/border_blend.ansi.golden	STY-048,STY-050,STY-143	rounded border with blended foreground rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/border_blend.ansi256.golden	STY-048,STY-050,STY-143	rounded border with blended foreground rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/border_blend.ascii.golden	STY-048,STY-050,STY-143	rounded border with blended foreground rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/border_blend.notty.golden	STY-048,STY-050,STY-143	rounded border with blended foreground rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/border_blend.truecolor.golden	STY-048,STY-050,STY-143	rounded border with blended foreground rendered then written through colorprofile.Writer{Profile: TrueColor}
+profile/writer/fg_bg_bold.ansi.golden	STY-048,STY-050	bold + fg #7bd88f + bg #222222 rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/fg_bg_bold.ansi256.golden	STY-048,STY-050	bold + fg #7bd88f + bg #222222 rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/fg_bg_bold.ascii.golden	STY-048,STY-050	bold + fg #7bd88f + bg #222222 rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/fg_bg_bold.notty.golden	STY-048,STY-050	bold + fg #7bd88f + bg #222222 rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/fg_bg_bold.truecolor.golden	STY-048,STY-050	bold + fg #7bd88f + bg #222222 rendered then written through colorprofile.Writer{Profile: TrueColor}
+profile/writer/fg_truecolor.ansi.golden	STY-048,STY-050	foreground #fc618d rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/fg_truecolor.ansi256.golden	STY-048,STY-050	foreground #fc618d rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/fg_truecolor.ascii.golden	STY-048,STY-050	foreground #fc618d rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/fg_truecolor.notty.golden	STY-048,STY-050	foreground #fc618d rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/fg_truecolor.truecolor.golden	STY-048,STY-050	foreground #fc618d rendered then written through colorprofile.Writer{Profile: TrueColor}
+profile/writer/hyperlink.ansi.golden	STY-048,STY-050,STY-129	hyperlink with fg color rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/hyperlink.ansi256.golden	STY-048,STY-050,STY-129	hyperlink with fg color rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/hyperlink.ascii.golden	STY-048,STY-050,STY-129	hyperlink with fg color rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/hyperlink.notty.golden	STY-048,STY-050,STY-129	hyperlink with fg color rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/hyperlink.truecolor.golden	STY-048,STY-050,STY-129	hyperlink with fg color rendered then written through colorprofile.Writer{Profile: TrueColor}
+profile/writer/indexed.ansi.golden	STY-048,STY-050	fg 234 bg 196 rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/indexed.ansi256.golden	STY-048,STY-050	fg 234 bg 196 rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/indexed.ascii.golden	STY-048,STY-050	fg 234 bg 196 rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/indexed.notty.golden	STY-048,STY-050	fg 234 bg 196 rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/indexed.truecolor.golden	STY-048,STY-050	fg 234 bg 196 rendered then written through colorprofile.Writer{Profile: TrueColor}
+profile/writer/non_sgr_sequences.ansi.golden	STY-050	cursor movement, OSC title and OSC 8 pass through unchanged except NoTTY rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/non_sgr_sequences.ansi256.golden	STY-050	cursor movement, OSC title and OSC 8 pass through unchanged except NoTTY rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/non_sgr_sequences.ascii.golden	STY-050	cursor movement, OSC title and OSC 8 pass through unchanged except NoTTY rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/non_sgr_sequences.notty.golden	STY-050	cursor movement, OSC title and OSC 8 pass through unchanged except NoTTY rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/non_sgr_sequences.truecolor.golden	STY-050	cursor movement, OSC title and OSC 8 pass through unchanged except NoTTY rendered then written through colorprofile.Writer{Profile: TrueColor}
+profile/writer/padding_margin_bg.ansi.golden	STY-048,STY-050	padding + margin background rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/padding_margin_bg.ansi256.golden	STY-048,STY-050	padding + margin background rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/padding_margin_bg.ascii.golden	STY-048,STY-050	padding + margin background rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/padding_margin_bg.notty.golden	STY-048,STY-050	padding + margin background rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/padding_margin_bg.truecolor.golden	STY-048,STY-050	padding + margin background rendered then written through colorprofile.Writer{Profile: TrueColor}
+profile/writer/raw_sgr_reset_variants.ansi.golden	STY-050	raw SGR input: 0, 39, 49, 59 defaults, 38;5, 48;2 and plain text rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/raw_sgr_reset_variants.ansi256.golden	STY-050	raw SGR input: 0, 39, 49, 59 defaults, 38;5, 48;2 and plain text rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/raw_sgr_reset_variants.ascii.golden	STY-050	raw SGR input: 0, 39, 49, 59 defaults, 38;5, 48;2 and plain text rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/raw_sgr_reset_variants.notty.golden	STY-050	raw SGR input: 0, 39, 49, 59 defaults, 38;5, 48;2 and plain text rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/raw_sgr_reset_variants.truecolor.golden	STY-050	raw SGR input: 0, 39, 49, 59 defaults, 38;5, 48;2 and plain text rendered then written through colorprofile.Writer{Profile: TrueColor}
+profile/writer/table.ansi.golden	STY-048,STY-050	table with colored border and header style rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/table.ansi256.golden	STY-048,STY-050	table with colored border and header style rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/table.ascii.golden	STY-048,STY-050	table with colored border and header style rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/table.notty.golden	STY-048,STY-050	table with colored border and header style rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/table.truecolor.golden	STY-048,STY-050	table with colored border and header style rendered then written through colorprofile.Writer{Profile: TrueColor}
+profile/writer/underline_color_curly.ansi.golden	STY-048,STY-050	curly underline with red underline color rendered then written through colorprofile.Writer{Profile: ANSI}
+profile/writer/underline_color_curly.ansi256.golden	STY-048,STY-050	curly underline with red underline color rendered then written through colorprofile.Writer{Profile: ANSI256}
+profile/writer/underline_color_curly.ascii.golden	STY-048,STY-050	curly underline with red underline color rendered then written through colorprofile.Writer{Profile: Ascii}
+profile/writer/underline_color_curly.notty.golden	STY-048,STY-050	curly underline with red underline color rendered then written through colorprofile.Writer{Profile: NoTTY}
+profile/writer/underline_color_curly.truecolor.golden	STY-048,STY-050	curly underline with red underline color rendered then written through colorprofile.Writer{Profile: TrueColor}
+style/attr/all.golden	STY-120,STY-124,STY-126	all attributes + fg + bg + underline color, curly
+style/attr/all_no_underline.golden	STY-120	bold italic reverse blink faint + fg + bg in one SGR
+style/attr/blink.golden	STY-120,STY-122	Blink
+style/attr/bold.golden	STY-120,STY-122,STY-123	Bold
+style/attr/bold_false.golden	STY-058,STY-122	Bold(false) is set but emits no SGR
+style/attr/empty_input_bold.golden	STY-122	Bold rendering empty string
+style/attr/faint.golden	STY-120,STY-122	Faint
+style/attr/italic.golden	STY-120,STY-122	Italic
+style/attr/multiline_bold.golden	STY-108,STY-123	each line styled as its own run
+style/attr/no_props_tab.golden	STY-102	no properties: only tab conversion
+style/attr/reverse.golden	STY-120,STY-122	Reverse
+style/attr/strikethrough.golden	STY-120,STY-124,STY-125	Strikethrough (space styler)
+style/attr/underline.golden	STY-120,STY-124,STY-125	Underline (space styler, per-grapheme runs)
+style/color/bg_basic_1.golden	STY-121	bg 1
+style/color/bg_basic_9.golden	STY-121	bg 9
+style/color/bg_indexed.golden	STY-121	bg 234
+style/color/bg_padding_width.golden	STY-109,STY-111,STY-128	bg with padding and width: fill styled
+style/color/bg_rgb.golden	STY-121	bg #0000FF
+style/color/colorwhitespace_false.golden	STY-128,STY-154	ColorWhitespace(false): fill unstyled
+style/color/fg_alpha_half.golden	STY-018,STY-121	fg Alpha(#FF0000, 0.5)
+style/color/fg_basic_1.golden	STY-121	fg 1
+style/color/fg_basic_9.golden	STY-121	fg 9
+style/color/fg_indexed.golden	STY-121	fg 234
+style/color/fg_invalid.golden	STY-006,STY-007	fg Color("invalid") emits nothing
+style/color/fg_nil.golden	STY-010	fg nil emits nothing
+style/color/fg_nocolor.golden	STY-007,STY-122	fg NoColor emits nothing
+style/color/fg_rgb.golden	STY-121	fg #FF0000
+style/color/fg_rgbcolor.golden	STY-121	fg RGBColor{1,2,3}
+style/color/reverse_fill.golden	STY-128,STY-154	Reverse + fg: fill gets fg+reverse even with ColorWhitespace(false)
+style/crlf/crlf_bold.golden	STY-104	\r\n normalised to \n
+style/crlf/crlf_border.golden	STY-104,STY-177	\r\n with border
+style/crlf/lf_bold.golden	STY-104	same input with \n
+style/crlf/lone_cr.golden	STY-104	lone \r untouched
+style/embedded/border_around_styled.golden	STY-138	border around pre-styled text
+style/embedded/width_wrap_styled.golden	STY-107,STY-178	wrap pre-styled text
+style/hyperlink/bold.golden	STY-129	SGR sits inside the link
+style/hyperlink/multiline_border.golden	STY-108,STY-129	link wraps whole block before padding and border
+style/hyperlink/params.golden	STY-067,STY-129	Hyperlink with id param
+style/hyperlink/plain.golden	STY-108,STY-129	Hyperlink
+style/hyperlink/two_params.golden	STY-067	Hyperlink with two params joined by :
+style/inline/bold_newlines.golden	STY-105	Inline + Bold
+style/inline/ignores_box.golden	STY-112	Inline ignores padding, border, margin
+style/inline/newlines.golden	STY-105	Inline replaces newlines with spaces
+style/inline/width.golden	STY-106,STY-111	Inline with Width still aligns
+style/max/height.golden	STY-114	MaxHeight(2)
+style/max/height_border.golden	STY-114	MaxHeight cuts border
+style/max/width.golden	STY-113	MaxWidth(5)
+style/max/width_border.golden	STY-113	MaxWidth truncates after border
+style/max/width_emoji.golden	STY-180	MaxWidth(3) through emoji ZWJ
+style/max/width_styled.golden	STY-113,STY-180	MaxWidth(3) of bold text keeps escape sequences
+style/max/width_wide.golden	STY-180	MaxWidth(3) through wide chars
+style/max/width_wide_odd.golden	STY-180	MaxWidth(1) through wide chars
+style/max/zero.golden	STY-113,STY-114	MaxWidth(0)/MaxHeight(0) = no limit
+style/size/empty_border.golden	STY-137	Render("") with border
+style/size/height_border.golden	STY-106	Height(4) + border: content height 2
+style/size/height_bottom_bg.golden	STY-110,STY-161	Height(4) AlignVertical(Bottom) with bg
+style/size/height_center.golden	STY-110,STY-161	Height(5) AlignVertical(Center)
+style/size/height_top.golden	STY-110,STY-161	Height(4)
+style/size/negative_clamped.golden	STY-059	negative Width/Padding/Margin clamp to 0
+style/size/width_long_word.golden	STY-107	hard break of long word
+style/size/width_smaller_than_frame.golden	STY-106,STY-107	Width(2) with border + padding 2
+style/size/width_wide_wrap.golden	STY-107,STY-176	wrapping wide chars
+style/size/width_wrap.golden	STY-106,STY-107	Width(10) wraps
+style/size/width_wrap_border.golden	STY-106	Width(12) + border: content 10
+style/size/width_wrap_padding.golden	STY-107,STY-151	Width(12) + padding 0,2 wraps at 8
+style/size/zero.golden	STY-106	Width(0) Height(0) = unset
+style/strikethrough/plain.golden	STY-124,STY-125	Strikethrough
+style/strikethrough/spaces_false.golden	STY-125	Strikethrough + StrikethroughSpaces(false)
+style/strikethrough/spaces_true_only.golden	STY-125	StrikethroughSpaces(true) alone
+style/strikethrough/with_underline.golden	STY-124,STY-126	Strikethrough + Underline
+style/tabs/default.golden	STY-103	default tab width 4
+style/tabs/multiline.golden	STY-103	tabs in several lines with border
+style/tabs/width0.golden	STY-103	TabWidth(0) deletes tabs
+style/tabs/width2.golden	STY-103	TabWidth(2)
+style/tabs/width_minus1.golden	STY-060,STY-103	TabWidth(-1) keeps tabs
+style/tabs/width_minus5.golden	STY-060	TabWidth(-5) clamps to -1
+style/testheight/border.golden	STY-106,STY-116	Height(20-frame) of short text
+style/testheight/padding.golden	STY-106,STY-116	Height(20-frame) of short text
+style/testheight/padding_border.golden	STY-106,STY-116	Height(20-frame) of short text
+style/testheight/padding_border_left.golden	STY-106,STY-116	Height(20-frame) of short text
+style/testheight/padding_border_tb.golden	STY-106,STY-116	Height(20-frame) of short text
+style/testwidth/border.golden	STY-106,STY-115	Width(80-frame) of long text
+style/testwidth/padding.golden	STY-106,STY-115	Width(80-frame) of long text
+style/testwidth/padding_border.golden	STY-106,STY-115	Width(80-frame) of long text
+style/testwidth/padding_border_left.golden	STY-106,STY-115	Width(80-frame) of long text
+style/testwidth/padding_border_tb.golden	STY-106,STY-115	Width(80-frame) of long text
+style/transform/add_tab.golden	STY-101,STY-103	Transform output containing a tab gets converted
+style/transform/upper.golden	STY-101	Transform(ToUpper)
+style/transform/upper_bold_width.golden	STY-101	Transform runs before wrapping
+style/underline/color_only.golden	STY-120	UnderlineColor without underline
+style/underline/curly.golden	STY-120,STY-124	UnderlineStyle(Curly)
+style/underline/curly_red_color.golden	STY-120,STY-126	curly underline + red underline color
+style/underline/dashed.golden	STY-120,STY-124	UnderlineStyle(Dashed)
+style/underline/dotted.golden	STY-120,STY-124	UnderlineStyle(Dotted)
+style/underline/double.golden	STY-120,STY-124	UnderlineStyle(Double)
+style/underline/embedded_ansi.golden	STY-124,STY-127	Underline over pre-rendered bold text
+style/underline/false.golden	STY-066	Underline(false)
+style/underline/fg_bg.golden	STY-126	underline with fg/bg: space run carries colors
+style/underline/none.golden	STY-066	UnderlineStyle(None)
+style/underline/single.golden	STY-066,STY-120,STY-124	UnderlineStyle(Single)
+style/underline/spaces_false.golden	STY-125	Underline + UnderlineSpaces(false)
+style/underline/spaces_true_only.golden	STY-125	UnderlineSpaces(true) alone
+style/underline/wide_and_emoji.golden	STY-124	underline over wide chars, emoji ZWJ and combining marks
+style/value/margin_left_empty.golden	STY-117	MarginLeft(1).Render("")
+style/value/margin_right.golden	STY-117	MarginRight(1).Render("foo")
+style/value/no_args.golden	STY-100	Render() with nothing
+style/value/setstring_multi.golden	STY-068,STY-100	SetString("a","b").Render("c","d") joined by spaces
+style/value/setstring_render.golden	STY-068,STY-100	SetString("bar").Render("foo")
+table/ansi_cells.golden	STY-TBL-023	pre-styled cells keep width
+table/base_then_border.golden	STY-TBL-005	BaseStyle(bg) then BorderStyle(fg): border inherits bg
+table/border/ascii.golden	STY-TBL-006	table with ascii border, row separators on
+table/border/block.golden	STY-TBL-006	table with block border, row separators on
+table/border/double.golden	STY-TBL-006	table with double border, row separators on
+table/border/hidden.golden	STY-TBL-006	table with hidden border, row separators on
+table/border/inner_half_block.golden	STY-TBL-006	table with inner_half_block border, row separators on
+table/border/markdown.golden	STY-TBL-006	table with markdown border, row separators on
+table/border/no_column_no_header.golden	STY-TBL-006	column and header separators off
+table/border/none_inner.golden	STY-TBL-006	outer borders off, column+header on
+table/border/normal.golden	STY-TBL-006	table with normal border, row separators on
+table/border/outer_half_block.golden	STY-TBL-006	table with outer_half_block border, row separators on
+table/border/rounded.golden	STY-TBL-006	table with rounded border, row separators on
+table/border/style_colored.golden	STY-TBL-005,STY-TBL-006	BorderStyle fg color
+table/border/thick.golden	STY-TBL-006	table with thick border, row separators on
+table/border_then_base.golden	STY-TBL-005	BorderStyle(fg) then BaseStyle(bg): call order matters
+table/data/clear_rows.golden	STY-TBL-019	ClearRows then Row
+table/data/custom_row_noop.golden	STY-TBL-019	Row/Rows on non-StringData are no-ops
+table/data/filter_odd.golden	STY-TBL-021	Filter keeping odd rows
+table/data/string_data_at.json	STY-TBL-020	StringData.At in and out of range ("<panic>" if it panics); Columns=3
+table/empty.golden	STY-TBL-002	no headers no rows
+table/fit_content_narrow.golden	STY-TBL-012	FitContent with Width(30)
+table/fit_content_wide.golden	STY-TBL-012	FitContent with Width(200)
+table/headers_only.golden	STY-TBL-003	headers, no rows
+table/headers_padded.golden	STY-TBL-003	rows wider than headers: headers padded with ""
+table/height/h0_off-2_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(0) YOffset(-2) BorderRow(false) over 20 rows
+table/height/h0_off-2_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(0) YOffset(-2) BorderRow(true) over 20 rows
+table/height/h0_off0_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(0) YOffset(0) BorderRow(false) over 20 rows
+table/height/h0_off0_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(0) YOffset(0) BorderRow(true) over 20 rows
+table/height/h0_off18_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(0) YOffset(18) BorderRow(false) over 20 rows
+table/height/h0_off18_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(0) YOffset(18) BorderRow(true) over 20 rows
+table/height/h0_off25_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(0) YOffset(25) BorderRow(false) over 20 rows
+table/height/h0_off25_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(0) YOffset(25) BorderRow(true) over 20 rows
+table/height/h0_off5_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(0) YOffset(5) BorderRow(false) over 20 rows
+table/height/h0_off5_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(0) YOffset(5) BorderRow(true) over 20 rows
+table/height/h12_off-2_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(12) YOffset(-2) BorderRow(false) over 20 rows
+table/height/h12_off-2_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(12) YOffset(-2) BorderRow(true) over 20 rows
+table/height/h12_off0_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(12) YOffset(0) BorderRow(false) over 20 rows
+table/height/h12_off0_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(12) YOffset(0) BorderRow(true) over 20 rows
+table/height/h12_off18_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(12) YOffset(18) BorderRow(false) over 20 rows
+table/height/h12_off18_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(12) YOffset(18) BorderRow(true) over 20 rows
+table/height/h12_off25_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(12) YOffset(25) BorderRow(false) over 20 rows
+table/height/h12_off25_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(12) YOffset(25) BorderRow(true) over 20 rows
+table/height/h12_off5_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(12) YOffset(5) BorderRow(false) over 20 rows
+table/height/h12_off5_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(12) YOffset(5) BorderRow(true) over 20 rows
+table/height/h30_off-2_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(30) YOffset(-2) BorderRow(false) over 20 rows
+table/height/h30_off-2_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(30) YOffset(-2) BorderRow(true) over 20 rows
+table/height/h30_off0_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(30) YOffset(0) BorderRow(false) over 20 rows
+table/height/h30_off0_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(30) YOffset(0) BorderRow(true) over 20 rows
+table/height/h30_off18_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(30) YOffset(18) BorderRow(false) over 20 rows
+table/height/h30_off18_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(30) YOffset(18) BorderRow(true) over 20 rows
+table/height/h30_off25_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(30) YOffset(25) BorderRow(false) over 20 rows
+table/height/h30_off25_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(30) YOffset(25) BorderRow(true) over 20 rows
+table/height/h30_off5_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(30) YOffset(5) BorderRow(false) over 20 rows
+table/height/h30_off5_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(30) YOffset(5) BorderRow(true) over 20 rows
+table/height/h3_off-2_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(3) YOffset(-2) BorderRow(false) over 20 rows
+table/height/h3_off-2_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(3) YOffset(-2) BorderRow(true) over 20 rows
+table/height/h3_off0_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(3) YOffset(0) BorderRow(false) over 20 rows
+table/height/h3_off0_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(3) YOffset(0) BorderRow(true) over 20 rows
+table/height/h3_off18_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(3) YOffset(18) BorderRow(false) over 20 rows
+table/height/h3_off18_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(3) YOffset(18) BorderRow(true) over 20 rows
+table/height/h3_off25_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(3) YOffset(25) BorderRow(false) over 20 rows
+table/height/h3_off25_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(3) YOffset(25) BorderRow(true) over 20 rows
+table/height/h3_off5_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(3) YOffset(5) BorderRow(false) over 20 rows
+table/height/h3_off5_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(3) YOffset(5) BorderRow(true) over 20 rows
+table/height/h5_off-2_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(5) YOffset(-2) BorderRow(false) over 20 rows
+table/height/h5_off-2_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(5) YOffset(-2) BorderRow(true) over 20 rows
+table/height/h5_off0_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(5) YOffset(0) BorderRow(false) over 20 rows
+table/height/h5_off0_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(5) YOffset(0) BorderRow(true) over 20 rows
+table/height/h5_off18_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(5) YOffset(18) BorderRow(false) over 20 rows
+table/height/h5_off18_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(5) YOffset(18) BorderRow(true) over 20 rows
+table/height/h5_off25_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(5) YOffset(25) BorderRow(false) over 20 rows
+table/height/h5_off25_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(5) YOffset(25) BorderRow(true) over 20 rows
+table/height/h5_off5_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(5) YOffset(5) BorderRow(false) over 20 rows
+table/height/h5_off5_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(5) YOffset(5) BorderRow(true) over 20 rows
+table/height/h8_off-2_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(8) YOffset(-2) BorderRow(false) over 20 rows
+table/height/h8_off-2_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(8) YOffset(-2) BorderRow(true) over 20 rows
+table/height/h8_off0_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(8) YOffset(0) BorderRow(false) over 20 rows
+table/height/h8_off0_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(8) YOffset(0) BorderRow(true) over 20 rows
+table/height/h8_off18_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(8) YOffset(18) BorderRow(false) over 20 rows
+table/height/h8_off18_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(8) YOffset(18) BorderRow(true) over 20 rows
+table/height/h8_off25_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(8) YOffset(25) BorderRow(false) over 20 rows
+table/height/h8_off25_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(8) YOffset(25) BorderRow(true) over 20 rows
+table/height/h8_off5_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(8) YOffset(5) BorderRow(false) over 20 rows
+table/height/h8_off5_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height(8) YOffset(5) BorderRow(true) over 20 rows
+table/height/hunset_off-2_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height unset YOffset(-2) BorderRow(false) over 20 rows
+table/height/hunset_off-2_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height unset YOffset(-2) BorderRow(true) over 20 rows
+table/height/hunset_off0_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height unset YOffset(0) BorderRow(false) over 20 rows
+table/height/hunset_off0_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height unset YOffset(0) BorderRow(true) over 20 rows
+table/height/hunset_off18_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height unset YOffset(18) BorderRow(false) over 20 rows
+table/height/hunset_off18_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height unset YOffset(18) BorderRow(true) over 20 rows
+table/height/hunset_off25_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height unset YOffset(25) BorderRow(false) over 20 rows
+table/height/hunset_off25_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height unset YOffset(25) BorderRow(true) over 20 rows
+table/height/hunset_off5_row0.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height unset YOffset(5) BorderRow(false) over 20 rows
+table/height/hunset_off5_row1.golden	STY-TBL-009,STY-TBL-016,STY-TBL-017,STY-TBL-018	Height unset YOffset(5) BorderRow(true) over 20 rows
+table/height/visible_rows.json	STY-TBL-016,STY-TBL-018	FirstVisibleRowIndex/LastVisibleRowIndex/VisibleRows/GetYOffset after each height/* render (Height -1 = never called)
+table/lang_default.golden	STY-TBL-001,STY-TBL-006,STY-176	default table with wide chars and emoji
+table/lang_padded.golden	STY-TBL-007,STY-TBL-011	StyleFunc Padding(0,1)
+table/max_width_border.golden	STY-TBL-009	table rendered then cut by Width
+table/ragged_rows.golden	STY-TBL-020	ragged rows: missing cells empty
+table/rows_only.golden	STY-TBL-001	no headers
+table/stylefunc_colors.golden	STY-TBL-004	StyleFunc: header bold purple, zebra rows, column alignment
+table/stylefunc_fixed_width.golden	STY-TBL-011,STY-TBL-013	column 0 fixed width 14 within table width 50
+table/stylefunc_margins.golden	STY-TBL-007,STY-TBL-011	cell margins and vertical padding
+table/width/1.golden	STY-TBL-012,STY-TBL-013,STY-TBL-014,STY-TBL-015	table Width(1)
+table/width/10.golden	STY-TBL-012,STY-TBL-013,STY-TBL-014,STY-TBL-015	table Width(10)
+table/width/20.golden	STY-TBL-012,STY-TBL-013,STY-TBL-014,STY-TBL-015	table Width(20)
+table/width/30.golden	STY-TBL-012,STY-TBL-013,STY-TBL-014,STY-TBL-015	table Width(30)
+table/width/40.golden	STY-TBL-012,STY-TBL-013,STY-TBL-014,STY-TBL-015	table Width(40)
+table/width/5.golden	STY-TBL-012,STY-TBL-013,STY-TBL-014,STY-TBL-015	table Width(5)
+table/width/60.golden	STY-TBL-012,STY-TBL-013,STY-TBL-014,STY-TBL-015	table Width(60)
+table/width/80.golden	STY-TBL-012,STY-TBL-013,STY-TBL-014,STY-TBL-015	table Width(80)
+table/width_nowrap/1.golden	STY-TBL-008,STY-TBL-014	table Width(1) Wrap(false)
+table/width_nowrap/10.golden	STY-TBL-008,STY-TBL-014	table Width(10) Wrap(false)
+table/width_nowrap/20.golden	STY-TBL-008,STY-TBL-014	table Width(20) Wrap(false)
+table/width_nowrap/30.golden	STY-TBL-008,STY-TBL-014	table Width(30) Wrap(false)
+table/width_nowrap/40.golden	STY-TBL-008,STY-TBL-014	table Width(40) Wrap(false)
+table/width_nowrap/5.golden	STY-TBL-008,STY-TBL-014	table Width(5) Wrap(false)
+table/width_nowrap/60.golden	STY-TBL-008,STY-TBL-014	table Width(60) Wrap(false)
+table/width_nowrap/80.golden	STY-TBL-008,STY-TBL-014	table Width(80) Wrap(false)
+table/wrap/header_truncated.golden	STY-TBL-008	long header truncated with ellipsis
+table/wrap/long.golden	STY-TBL-015,STY-TBL-022	wrapping long cells, multiline and \r\n at width 40
+table/wrap/long_nowrap.golden	STY-TBL-008	same with Wrap(false)
+table/wrap/row_separators.golden	STY-TBL-006,STY-TBL-015	multi-line rows with row separators
+text/size.json	STY-147,STY-175,STY-176	Width/Height/Size for ASCII, wide, combining, emoji, ZWJ, flags, escapes, tabs
+text/style_ranges.json	STY-182	StyleRanges with named styles (bold, italic, fg2=Color("2"), reverse)
+text/style_runes.json	STY-181	StyleRunes with Reverse matched / empty unmatched (last case: Bold/Faint)
+text/wrap.json	STY-107,STY-178	lipgloss.Wrap(s, width, breakpoints) incl. SGR/hyperlink re-open per line
+text/wrap_hyperlink_styled.golden	STY-178	Wrap of bold hyperlinked text at width 8 (raw bytes)
+text/wrap_sgr_open.golden	STY-178	Wrap of an unterminated SGR at width 10 (raw bytes)
+text/wrap_writer.json	STY-178,STY-179	WrapWriter across split writes, then Write after Close
+tree/all_hidden.golden	STY-TREE-005	hidden tree
+tree/basic.golden	STY-TREE-006,STY-TREE-007	default enumerator/indenter
+tree/custom_enum.golden	STY-TREE-009	custom enumerator with varying widths
+tree/deep.golden	STY-TREE-012	five levels deep with rounded enumerator at level 3
+tree/enum_style_func.golden	STY-TREE-009	EnumeratorStyleFunc with backgrounds
+tree/hidden_children.golden	STY-TREE-005,STY-TREE-008	hidden middle and last children
+tree/list_child.golden	STY-TREE-016	list embedded as a child
+tree/multiline.golden	STY-TREE-010	multiline items and multiline root
+tree/nil_style_funcs.golden	STY-TREE-013	nil style funcs fall back to empty styles
+tree/no_root.golden	STY-TREE-007	tree without root
+tree/node_children.json	STY-TREE-014,STY-TREE-015	NodeChildren Remove/At out of range, nil Leaf/Tree values
+tree/offset.golden	STY-TREE-004	Offset(2,1) on 5 children
+tree/offset_clamped.golden	STY-TREE-004	Offset(-3, 10) clamps
+tree/rounded.golden	STY-TREE-006	RoundedEnumerator
+tree/styled.golden	STY-TREE-009,STY-TREE-012	enumerator/root/item styles with colors
+tree/table_child.golden	STY-TREE-016	table embedded as a child
+tree/types_separate.golden	STY-TREE-001,STY-TREE-003	same values passed in separate Child calls
+tree/types_string_then_int.golden	STY-TREE-001	Child("a", 1, "b"): "b" dropped by the early return
+tree/types_variadic.golden	STY-TREE-001,STY-TREE-003	Child(1, 2.5, true, nil, []string, []any) in ONE call: upstream returns after the first non-string/non-Node arg, dropping the rest
+tree/unnamed_after_leaf.golden	STY-TREE-002	unnamed subtree after a leaf replaces it
+tree/unnamed_after_tree.golden	STY-TREE-002	unnamed subtree after a tree appends children
+tree/wide.golden	STY-176	wide and emoji items
+tree/width_padding.golden	STY-TREE-011	Width(20) pads lines with item-styled spaces
+upstream/LICENSE	-	lipgloss MIT license (credit for copied upstream goldens)
+upstream/list/testdata/TestComplexSublist.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestComplexSublist.golden
+upstream/list/testdata/TestEnumerators/alphabet.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestEnumerators/alphabet.golden
+upstream/list/testdata/TestEnumerators/arabic.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestEnumerators/arabic.golden
+upstream/list/testdata/TestEnumerators/asterisk.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestEnumerators/asterisk.golden
+upstream/list/testdata/TestEnumerators/bullet.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestEnumerators/bullet.golden
+upstream/list/testdata/TestEnumerators/dash.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestEnumerators/dash.golden
+upstream/list/testdata/TestEnumerators/roman.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestEnumerators/roman.golden
+upstream/list/testdata/TestEnumeratorsAlign.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestEnumeratorsAlign.golden
+upstream/list/testdata/TestEnumeratorsTransform/alphabet_lower.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestEnumeratorsTransform/alphabet_lower.golden
+upstream/list/testdata/TestEnumeratorsTransform/arabic).golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestEnumeratorsTransform/arabic).golden
+upstream/list/testdata/TestEnumeratorsTransform/bullet_is_dash.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestEnumeratorsTransform/bullet_is_dash.golden
+upstream/list/testdata/TestEnumeratorsTransform/roman_within_().golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestEnumeratorsTransform/roman_within_().golden
+upstream/list/testdata/TestList.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestList.golden
+upstream/list/testdata/TestListIntegers.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestListIntegers.golden
+upstream/list/testdata/TestListItems.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestListItems.golden
+upstream/list/testdata/TestMultiline.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestMultiline.golden
+upstream/list/testdata/TestSubListItems2.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestSubListItems2.golden
+upstream/list/testdata/TestSublist.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestSublist.golden
+upstream/list/testdata/TestSublistItems.golden	STY-LST-006	copied verbatim from upstream lipgloss list/testdata/TestSublistItems.golden
+upstream/table/testdata/TestBorderColumnsWithExtraRows.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestBorderColumnsWithExtraRows.golden
+upstream/table/testdata/TestBorderStyles/ASCIIBorder.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestBorderStyles/ASCIIBorder.golden
+upstream/table/testdata/TestBorderStyles/BlockBorder.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestBorderStyles/BlockBorder.golden
+upstream/table/testdata/TestBorderStyles/HiddenBorder.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestBorderStyles/HiddenBorder.golden
+upstream/table/testdata/TestBorderStyles/MarkdownBorder.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestBorderStyles/MarkdownBorder.golden
+upstream/table/testdata/TestBorderStyles/NormalBorder.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestBorderStyles/NormalBorder.golden
+upstream/table/testdata/TestBorderStyles/RoundedBorder.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestBorderStyles/RoundedBorder.golden
+upstream/table/testdata/TestBorderStyles/ThickBorder.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestBorderStyles/ThickBorder.golden
+upstream/table/testdata/TestBorderedCells.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestBorderedCells.golden
+upstream/table/testdata/TestCarriageReturn.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestCarriageReturn.golden
+upstream/table/testdata/TestContentWrapping/LongHeaderContentLongAndShortRows.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping/LongHeaderContentLongAndShortRows.golden
+upstream/table/testdata/TestContentWrapping/LongRowContent.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping/LongRowContent.golden
+upstream/table/testdata/TestContentWrapping/LongRowContentNoWrap.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping/LongRowContentNoWrap.golden
+upstream/table/testdata/TestContentWrapping/LongRowContentNoWrapCustomMargins.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping/LongRowContentNoWrapCustomMargins.golden
+upstream/table/testdata/TestContentWrapping/LongRowContentNoWrapNoMargins.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping/LongRowContentNoWrapNoMargins.golden
+upstream/table/testdata/TestContentWrapping/LongTextDifferentLanguages.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping/LongTextDifferentLanguages.golden
+upstream/table/testdata/TestContentWrapping/MissingRowContent.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping/MissingRowContent.golden
+upstream/table/testdata/TestContentWrapping_ColumnWidth/LongHeaderContentLongAndShortRows.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_ColumnWidth/LongHeaderContentLongAndShortRows.golden
+upstream/table/testdata/TestContentWrapping_ColumnWidth/LongRowContent.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_ColumnWidth/LongRowContent.golden
+upstream/table/testdata/TestContentWrapping_ColumnWidth/LongTextDifferentLanguages.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_ColumnWidth/LongTextDifferentLanguages.golden
+upstream/table/testdata/TestContentWrapping_ColumnWidth/MissingRowContent.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_ColumnWidth/MissingRowContent.golden
+upstream/table/testdata/TestContentWrapping_WithHeight/LongHeaderContentLongAndShortRows/HeightOf05.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_WithHeight/LongHeaderContentLongAndShortRows/HeightOf05.golden
+upstream/table/testdata/TestContentWrapping_WithHeight/LongHeaderContentLongAndShortRows/HeightOf15.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_WithHeight/LongHeaderContentLongAndShortRows/HeightOf15.golden
+upstream/table/testdata/TestContentWrapping_WithHeight/LongHeaderContentLongAndShortRows/HeightOf25.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_WithHeight/LongHeaderContentLongAndShortRows/HeightOf25.golden
+upstream/table/testdata/TestContentWrapping_WithHeight/LongHeaderContentLongAndShortRows/HeightOf35.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_WithHeight/LongHeaderContentLongAndShortRows/HeightOf35.golden
+upstream/table/testdata/TestContentWrapping_WithMargins/LongHeaderContentLongAndShortRows.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_WithMargins/LongHeaderContentLongAndShortRows.golden
+upstream/table/testdata/TestContentWrapping_WithMargins/LongRowContent.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_WithMargins/LongRowContent.golden
+upstream/table/testdata/TestContentWrapping_WithMargins/LongTextDifferentLanguages.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_WithMargins/LongTextDifferentLanguages.golden
+upstream/table/testdata/TestContentWrapping_WithMargins/MissingRowContent.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_WithMargins/MissingRowContent.golden
+upstream/table/testdata/TestContentWrapping_WithPadding/LongHeaderContentLongAndShortRows.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_WithPadding/LongHeaderContentLongAndShortRows.golden
+upstream/table/testdata/TestContentWrapping_WithPadding/LongRowContent.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_WithPadding/LongRowContent.golden
+upstream/table/testdata/TestContentWrapping_WithPadding/LongTextDifferentLanguages.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_WithPadding/LongTextDifferentLanguages.golden
+upstream/table/testdata/TestContentWrapping_WithPadding/MissingRowContent.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestContentWrapping_WithPadding/MissingRowContent.golden
+upstream/table/testdata/TestExtraPaddingHeading.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestExtraPaddingHeading.golden
+upstream/table/testdata/TestExtraPaddingHeadingLong.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestExtraPaddingHeadingLong.golden
+upstream/table/testdata/TestFilter.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestFilter.golden
+upstream/table/testdata/TestFilterInverse.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestFilterInverse.golden
+upstream/table/testdata/TestFitContent/narrow-default.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestFitContent/narrow-default.golden
+upstream/table/testdata/TestFitContent/narrow-fit-content.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestFitContent/narrow-fit-content.golden
+upstream/table/testdata/TestFitContent/wide-default.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestFitContent/wide-default.golden
+upstream/table/testdata/TestFitContent/wide-fit-content.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestFitContent/wide-fit-content.golden
+upstream/table/testdata/TestInnerBordersOnly.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestInnerBordersOnly.golden
+upstream/table/testdata/TestMoreCellsThanHeaders.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestMoreCellsThanHeaders.golden
+upstream/table/testdata/TestMoreCellsThanHeadersExtra.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestMoreCellsThanHeadersExtra.golden
+upstream/table/testdata/TestNoFinalEmptyRowWhenOverflow.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestNoFinalEmptyRowWhenOverflow.golden
+upstream/table/testdata/TestStyleFunc/MarginAndPaddingSet.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestStyleFunc/MarginAndPaddingSet.golden
+upstream/table/testdata/TestStyleFunc/RightAlignedTextWithMargins.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestStyleFunc/RightAlignedTextWithMargins.golden
+upstream/table/testdata/TestTable.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTable.golden
+upstream/table/testdata/TestTableANSI.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableANSI.golden
+upstream/table/testdata/TestTableBorder.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableBorder.golden
+upstream/table/testdata/TestTableEmpty.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableEmpty.golden
+upstream/table/testdata/TestTableExample.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableExample.golden
+upstream/table/testdata/TestTableHeightExact.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightExact.golden
+upstream/table/testdata/TestTableHeightExtra.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightExtra.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf01.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf01.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf02.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf02.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf03.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf03.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf04.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf04.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf05.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf05.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf06.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf06.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf07.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf07.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf08.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf08.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf09.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRow/HeightOf09.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf01.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf01.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf02.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf02.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf03.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf03.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf04.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf04.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf05.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf05.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf06.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf06.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf07.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf07.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf08.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf08.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf09.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf09.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf10.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf10.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf11.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf11.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf12.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf12.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf13.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf13.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf14.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf14.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf15.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf15.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf16.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf16.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf17.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf17.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf18.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf18.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf19.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf19.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf20.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf20.golden
+upstream/table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf21.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/NoBorderRowPadding/HeightOf21.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf01.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf01.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf02.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf02.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf03.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf03.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf04.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf04.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf05.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf05.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf06.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf06.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf07.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf07.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf08.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf08.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf09.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf09.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf10.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf10.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf11.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf11.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf12.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf12.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf13.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRow/HeightOf13.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf01.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf01.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf02.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf02.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf03.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf03.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf04.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf04.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf05.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf05.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf06.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf06.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf07.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf07.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf08.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf08.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf09.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf09.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf10.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf10.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf11.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf11.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf12.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf12.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf13.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf13.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf14.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf14.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf15.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf15.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf16.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf16.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf17.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf17.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf18.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf18.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf19.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf19.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf20.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf20.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf21.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf21.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf22.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf22.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf23.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf23.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf24.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf24.golden
+upstream/table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf25.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightShrink/WithBorderRowPadding/HeightOf25.golden
+upstream/table/testdata/TestTableHeightWithYOffset.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeightWithYOffset.golden
+upstream/table/testdata/TestTableHeights.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableHeights.golden
+upstream/table/testdata/TestTableMarginAndRightAlignment.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableMarginAndRightAlignment.golden
+upstream/table/testdata/TestTableMultiLineRowSeparator.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableMultiLineRowSeparator.golden
+upstream/table/testdata/TestTableNoColumnSeparators.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableNoColumnSeparators.golden
+upstream/table/testdata/TestTableNoColumnSeparatorsWithHeaders.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableNoColumnSeparatorsWithHeaders.golden
+upstream/table/testdata/TestTableNoHeaders.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableNoHeaders.golden
+upstream/table/testdata/TestTableNoStyleFunc.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableNoStyleFunc.golden
+upstream/table/testdata/TestTableOverFlowNoWrap.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableOverFlowNoWrap.golden
+upstream/table/testdata/TestTableRowSeparators.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableRowSeparators.golden
+upstream/table/testdata/TestTableRowSeparators/no_overflow.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableRowSeparators/no_overflow.golden
+upstream/table/testdata/TestTableRowSeparators/with_overflow.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableRowSeparators/with_overflow.golden
+upstream/table/testdata/TestTableSetRows.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableSetRows.golden
+upstream/table/testdata/TestTableShrinkWithYOffset/NoHeaders.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableShrinkWithYOffset/NoHeaders.golden
+upstream/table/testdata/TestTableShrinkWithYOffset/WithBorderRow.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableShrinkWithYOffset/WithBorderRow.golden
+upstream/table/testdata/TestTableShrinkWithYOffset/WithHeaders.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableShrinkWithYOffset/WithHeaders.golden
+upstream/table/testdata/TestTableUnsetBorders.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableUnsetBorders.golden
+upstream/table/testdata/TestTableUnsetHeaderSeparator.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableUnsetHeaderSeparator.golden
+upstream/table/testdata/TestTableUnsetHeaderSeparatorWithBorder.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableUnsetHeaderSeparatorWithBorder.golden
+upstream/table/testdata/TestTableWidthExpand.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableWidthExpand.golden
+upstream/table/testdata/TestTableWidthShrink/DefaultBorders.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableWidthShrink/DefaultBorders.golden
+upstream/table/testdata/TestTableWidthShrink/NoBorders.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableWidthShrink/NoBorders.golden
+upstream/table/testdata/TestTableWidthShrink/OutlineBordersOnly.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableWidthShrink/OutlineBordersOnly.golden
+upstream/table/testdata/TestTableWidthSmartCrop.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableWidthSmartCrop.golden
+upstream/table/testdata/TestTableWidthSmartCropExtensive.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableWidthSmartCropExtensive.golden
+upstream/table/testdata/TestTableWidthSmartCropTiny.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableWidthSmartCropTiny.golden
+upstream/table/testdata/TestTableWidths.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableWidths.golden
+upstream/table/testdata/TestTableWithBackground.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableWithBackground.golden
+upstream/table/testdata/TestTableYOffset.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestTableYOffset.golden
+upstream/table/testdata/TestWrapPreStyledContent.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestWrapPreStyledContent.golden
+upstream/table/testdata/TestWrapStyleFuncContent.golden	STY-TBL-023	copied verbatim from upstream lipgloss table/testdata/TestWrapStyleFuncContent.golden
+upstream/tree/testdata/TestAddItemWithAndWithoutRoot/with_root.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestAddItemWithAndWithoutRoot/with_root.golden
+upstream/tree/testdata/TestAddItemWithAndWithoutRoot/without_root.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestAddItemWithAndWithoutRoot/without_root.golden
+upstream/tree/testdata/TestEmbedListWithinTree.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestEmbedListWithinTree.golden
+upstream/tree/testdata/TestFilter.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestFilter.golden
+upstream/tree/testdata/TestMultilinePrefix.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestMultilinePrefix.golden
+upstream/tree/testdata/TestMultilinePrefixInception.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestMultilinePrefixInception.golden
+upstream/tree/testdata/TestMultilinePrefixSubtree.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestMultilinePrefixSubtree.golden
+upstream/tree/testdata/TestRootStyle.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestRootStyle.golden
+upstream/tree/testdata/TestTree/after.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTree/after.golden
+upstream/tree/testdata/TestTree/before.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTree/before.golden
+upstream/tree/testdata/TestTreeAddTwoSubTreesWithoutName.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeAddTwoSubTreesWithoutName.golden
+upstream/tree/testdata/TestTreeAllHidden.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeAllHidden.golden
+upstream/tree/testdata/TestTreeCustom.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeCustom.golden
+upstream/tree/testdata/TestTreeHidden.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeHidden.golden
+upstream/tree/testdata/TestTreeLastNodeIsSubTree.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeLastNodeIsSubTree.golden
+upstream/tree/testdata/TestTreeMixedEnumeratorSize.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeMixedEnumeratorSize.golden
+upstream/tree/testdata/TestTreeMultilineNode.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeMultilineNode.golden
+upstream/tree/testdata/TestTreeNil.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeNil.golden
+upstream/tree/testdata/TestTreeRoot.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeRoot.golden
+upstream/tree/testdata/TestTreeStartsWithSubtree.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeStartsWithSubtree.golden
+upstream/tree/testdata/TestTreeStyleAt.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeStyleAt.golden
+upstream/tree/testdata/TestTreeStyleNilFuncs.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeStyleNilFuncs.golden
+upstream/tree/testdata/TestTreeSubTreeWithCustomEnumerator.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeSubTreeWithCustomEnumerator.golden
+upstream/tree/testdata/TestTreeTable.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTreeTable.golden
+upstream/tree/testdata/TestTypes.golden	STY-TREE-016	copied verbatim from upstream lipgloss tree/testdata/TestTypes.golden

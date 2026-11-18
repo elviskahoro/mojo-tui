@@ -1,0 +1,14 @@
+{
+  "fixture": "silence-usage",
+  "argv": [
+    "loud"
+  ],
+  "writers": "set",
+  "out": "run: root loud args=[]\nUsage:\n  root loud [flags]\n\nFlags:\n  -h, --help[=true|false]   help for loud\n\n",
+  "err": "Error: boom\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "boom",
+  "command_path": "root loud",
+  "changed_flags": []
+}

@@ -1,0 +1,37 @@
+name: root echo
+synopsis: Echo anything to the screen
+description: an utterly useless command for testing
+options:
+    - name: boolone
+      shorthand: b
+      default_value: "true"
+      usage: help message for flag boolone
+    - name: help
+      shorthand: h
+      default_value: "false"
+      usage: help for echo
+    - name: intone
+      shorthand: i
+      default_value: "123"
+      usage: help message for flag intone
+    - name: persistentbool
+      shorthand: p
+      default_value: "false"
+      usage: help message for flag persistentbool
+    - name: strone
+      shorthand: s
+      default_value: one
+      usage: help message for flag strone
+inherited_options:
+    - name: rootflag
+      shorthand: r
+      default_value: two
+    - name: strtwo
+      shorthand: t
+      default_value: two
+      usage: help message for parent flag strtwo
+example: Just run cobra-test echo
+see_also:
+    - root - Root short description
+    - root echo echosub - second sub command for echo
+    - root echo times - Echo anything to the screen more times

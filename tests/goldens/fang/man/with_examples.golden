@@ -1,0 +1,87 @@
+.TH EXAMPLE 1 "1970-01-01" "example" "Short help"
+.SH NAME
+example - Short help
+.SH SYNOPSIS
+\fBexample\fP [\fIoptions\&.\&.\&.\fP] [\fIargument\&.\&.\&.\fP]
+.SH DESCRIPTION
+.SH OPTIONS
+.TP
+\fB--a --async\fP
+async?
+.TP
+\fB--name\fP
+the name
+.TP
+\fB--s --surname\fP
+the surname
+.SH COMMANDS
+.TP
+\fBcompletion\fP
+.RS 4
+Generate the autocompletion script for the specified shell
+.RE
+.TP
+\fBCOMMANDS\fP
+.RS 4
+\fBbash\fP
+.RS 4
+Generate the autocompletion script for bash
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--no-descriptions\fP
+disable completion descriptions
+.RE
+.TP
+\fBfish\fP
+.RS 4
+Generate the autocompletion script for fish
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--no-descriptions\fP
+disable completion descriptions
+.RE
+.TP
+\fBpowershell\fP
+.RS 4
+Generate the autocompletion script for powershell
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--no-descriptions\fP
+disable completion descriptions
+.RE
+.TP
+\fBzsh\fP
+.RS 4
+Generate the autocompletion script for zsh
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--no-descriptions\fP
+disable completion descriptions
+.RE
+.RE
+.TP
+\fBhelp\fP [command]
+.RS 4
+Help about any command
+.RE
+.TP
+\fBsub\fP
+.RS 4
+a sub command
+.RE
+.TP
+\fBCOMMANDS\fP
+.RS 4
+\fBanother\fP
+.RS 4
+Another sub command
+.RE
+.RE

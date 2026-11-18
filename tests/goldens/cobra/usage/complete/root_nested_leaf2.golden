@@ -1,0 +1,6 @@
+Usage:
+  prog nested leaf2 [flags]
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

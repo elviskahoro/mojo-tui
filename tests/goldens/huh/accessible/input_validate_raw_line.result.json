@@ -1,0 +1,5 @@
+{
+  "error": null,
+  "stdin": "  ab  \n ab\n",
+  "value": "ab"
+}

@@ -1,0 +1,20 @@
+{
+  "fixture": "templates",
+  "argv": [
+    "--help"
+  ],
+  "writers": "set",
+  "out": "WORKS root [flags]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

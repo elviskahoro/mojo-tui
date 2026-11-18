@@ -1,0 +1,63 @@
+
+  Short help
+         
+  USAGE  
+         
+    example [command] [--flags]  
+            
+  EXAMPLES  
+            
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+            
+  COMMANDS  
+            
+    completion [command]  Generate the autocompletion script for the specified shell
+    help [command]        Help about any command
+    sub                   A sub command
+         
+  FLAGS  
+         
+    -a --async            Async?
+    -h --help             Help for example
+    --name                The name
+    -s --surname          The surname
+    -v --version          Version for example
+

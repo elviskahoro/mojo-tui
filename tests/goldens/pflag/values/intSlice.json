@@ -1,0 +1,716 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "intSlice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag ints   usage text\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "1,2",
+      "type": "intSlice",
+      "def_value": "[1,2]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag ints   usage text (default [1,2])\n",
+      "getter": {
+        "value": [
+          "1",
+          "2"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "",
+      "type": "intSlice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag ints   usage text\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "1,2,3",
+      "error": null,
+      "value": "[1,2,3]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "input": "-1",
+      "error": null,
+      "value": "[-1]",
+      "getter": {
+        "value": [
+          "-1"
+        ]
+      }
+    },
+    {
+      "input": "007",
+      "error": null,
+      "value": "[7]",
+      "getter": {
+        "value": [
+          "7"
+        ]
+      }
+    },
+    {
+      "input": "+4",
+      "error": null,
+      "value": "[4]",
+      "getter": {
+        "value": [
+          "4"
+        ]
+      }
+    },
+    {
+      "input": "1,,2",
+      "error": "strconv.Atoi: parsing \"\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "0x1",
+      "error": "strconv.Atoi: parsing \"0x1\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "1 ,2",
+      "error": "strconv.Atoi: parsing \"1 \": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "a",
+      "error": "strconv.Atoi: parsing \"a\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": ",",
+      "error": "strconv.Atoi: parsing \"\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": " 1",
+      "error": "strconv.Atoi: parsing \" 1\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "9223372036854775807",
+      "error": null,
+      "value": "[9223372036854775807]",
+      "getter": {
+        "value": [
+          "9223372036854775807"
+        ]
+      }
+    },
+    {
+      "input": "9223372036854775808",
+      "error": "strconv.Atoi: parsing \"9223372036854775808\": value out of range",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "",
+      "error": "strconv.Atoi: parsing \"\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    }
+  ],
+  "kind": "intSlice",
+  "sequential_value_set": [
+    {
+      "input": "1,2,3",
+      "error": null,
+      "value": "[1,2,3]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "input": "-1",
+      "error": null,
+      "value": "[1,2,3,-1]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "-1"
+        ]
+      }
+    },
+    {
+      "input": "007",
+      "error": null,
+      "value": "[1,2,3,-1,7]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "-1",
+          "7"
+        ]
+      }
+    },
+    {
+      "input": "+4",
+      "error": null,
+      "value": "[1,2,3,-1,7,4]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "-1",
+          "7",
+          "4"
+        ]
+      }
+    },
+    {
+      "input": "1,,2",
+      "error": "strconv.Atoi: parsing \"\": invalid syntax",
+      "value": "[1,2,3,-1,7,4]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "-1",
+          "7",
+          "4"
+        ]
+      }
+    },
+    {
+      "input": "0x1",
+      "error": "strconv.Atoi: parsing \"0x1\": invalid syntax",
+      "value": "[1,2,3,-1,7,4]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "-1",
+          "7",
+          "4"
+        ]
+      }
+    },
+    {
+      "input": "1 ,2",
+      "error": "strconv.Atoi: parsing \"1 \": invalid syntax",
+      "value": "[1,2,3,-1,7,4]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "-1",
+          "7",
+          "4"
+        ]
+      }
+    },
+    {
+      "input": "a",
+      "error": "strconv.Atoi: parsing \"a\": invalid syntax",
+      "value": "[1,2,3,-1,7,4]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "-1",
+          "7",
+          "4"
+        ]
+      }
+    },
+    {
+      "input": ",",
+      "error": "strconv.Atoi: parsing \"\": invalid syntax",
+      "value": "[1,2,3,-1,7,4]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "-1",
+          "7",
+          "4"
+        ]
+      }
+    },
+    {
+      "input": " 1",
+      "error": "strconv.Atoi: parsing \" 1\": invalid syntax",
+      "value": "[1,2,3,-1,7,4]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "-1",
+          "7",
+          "4"
+        ]
+      }
+    },
+    {
+      "input": "9223372036854775807",
+      "error": null,
+      "value": "[1,2,3,-1,7,4,9223372036854775807]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "-1",
+          "7",
+          "4",
+          "9223372036854775807"
+        ]
+      }
+    },
+    {
+      "input": "9223372036854775808",
+      "error": "strconv.Atoi: parsing \"9223372036854775808\": value out of range",
+      "value": "[1,2,3,-1,7,4,9223372036854775807]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "-1",
+          "7",
+          "4",
+          "9223372036854775807"
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": "strconv.Atoi: parsing \"\": invalid syntax",
+      "value": "[1,2,3,-1,7,4,9223372036854775807]",
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "-1",
+          "7",
+          "4",
+          "9223372036854775807"
+        ]
+      }
+    }
+  ],
+  "slice_ops": [
+    {
+      "op": "initial",
+      "arg": null,
+      "error": null,
+      "value": "[1,2]",
+      "get_slice": [
+        "1",
+        "2"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1",
+      "error": null,
+      "value": "[1,2,1]",
+      "get_slice": [
+        "1",
+        "2",
+        "1"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "-1",
+      "error": null,
+      "value": "[1,2,1,-1]",
+      "get_slice": [
+        "1",
+        "2",
+        "1",
+        "-1"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "1",
+          "-1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "007",
+      "error": null,
+      "value": "[1,2,1,-1,7]",
+      "get_slice": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "7"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "1",
+          "-1",
+          "7"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "+4",
+      "error": null,
+      "value": "[1,2,1,-1,7,4]",
+      "get_slice": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "7",
+        "4"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "1",
+          "-1",
+          "7",
+          "4"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1",
+      "error": null,
+      "value": "[1,2,1,-1,7,4,1]",
+      "get_slice": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "7",
+        "4",
+        "1"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "1",
+          "-1",
+          "7",
+          "4",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "0x1",
+      "error": "strconv.Atoi: parsing \"0x1\": invalid syntax",
+      "value": "[1,2,1,-1,7,4,1]",
+      "get_slice": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "7",
+        "4",
+        "1"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "1",
+          "-1",
+          "7",
+          "4",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1 ",
+      "error": "strconv.Atoi: parsing \"1 \": invalid syntax",
+      "value": "[1,2,1,-1,7,4,1]",
+      "get_slice": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "7",
+        "4",
+        "1"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "1",
+          "-1",
+          "7",
+          "4",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "a",
+      "error": "strconv.Atoi: parsing \"a\": invalid syntax",
+      "value": "[1,2,1,-1,7,4,1]",
+      "get_slice": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "7",
+        "4",
+        "1"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "1",
+          "-1",
+          "7",
+          "4",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "",
+      "error": "strconv.Atoi: parsing \"\": invalid syntax",
+      "value": "[1,2,1,-1,7,4,1]",
+      "get_slice": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "7",
+        "4",
+        "1"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "1",
+          "-1",
+          "7",
+          "4",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": " 1",
+      "error": "strconv.Atoi: parsing \" 1\": invalid syntax",
+      "value": "[1,2,1,-1,7,4,1]",
+      "get_slice": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "7",
+        "4",
+        "1"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "1",
+          "-1",
+          "7",
+          "4",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "1",
+        "-1",
+        "007",
+        "+4"
+      ],
+      "error": null,
+      "value": "[1,-1,7,4]",
+      "get_slice": [
+        "1",
+        "-1",
+        "7",
+        "4"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "-1",
+          "7",
+          "4"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "1",
+        "-1",
+        "007",
+        "+4",
+        "1"
+      ],
+      "error": null,
+      "value": "[1,-1,7,4,1]",
+      "get_slice": [
+        "1",
+        "-1",
+        "7",
+        "4",
+        "1"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "-1",
+          "7",
+          "4",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [],
+      "error": null,
+      "value": "[]",
+      "get_slice": [],
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "op": "set",
+      "arg": "1,2,3",
+      "error": null,
+      "value": "[1,2,3]",
+      "get_slice": [
+        "1",
+        "2",
+        "3"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "arg": "1,2,3",
+      "error": null,
+      "value": "[1,2,3,1,2,3]",
+      "get_slice": [
+        "1",
+        "2",
+        "3",
+        "1",
+        "2",
+        "3"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "2",
+          "3",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    }
+  ]
+}

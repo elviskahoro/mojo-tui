@@ -1,0 +1,30 @@
+{
+  "name": "unicode",
+  "config": {},
+  "root": {
+    "use": "héllo",
+    "short": "Greeter",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "日本",
+        "short": "日本語の説明",
+        "runnable": true
+      },
+      {
+        "use": "ab",
+        "short": "ascii",
+        "runnable": true
+      },
+      {
+        "use": "ñandú",
+        "short": "bird",
+        "runnable": true
+      },
+      {
+        "use": "über",
+        "short": "topic"
+      }
+    ]
+  }
+}

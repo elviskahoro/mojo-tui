@@ -1,0 +1,67 @@
+{
+  "environ": [
+    "TERM=xterm-256color",
+    "EMPTY=",
+    "DUP=first",
+    "DUP=second",
+    "EQ=a=b",
+    "NOEQUALS",
+    "lower=1"
+  ],
+  "lookups": [
+    {
+      "Getenv": "xterm-256color",
+      "LookupEnv_found": true,
+      "LookupEnv_value": "xterm-256color",
+      "key": "TERM"
+    },
+    {
+      "Getenv": "",
+      "LookupEnv_found": true,
+      "LookupEnv_value": "",
+      "key": "EMPTY"
+    },
+    {
+      "Getenv": "second",
+      "LookupEnv_found": true,
+      "LookupEnv_value": "second",
+      "key": "DUP"
+    },
+    {
+      "Getenv": "a=b",
+      "LookupEnv_found": true,
+      "LookupEnv_value": "a=b",
+      "key": "EQ"
+    },
+    {
+      "Getenv": "",
+      "LookupEnv_found": false,
+      "LookupEnv_value": "",
+      "key": "NOEQUALS"
+    },
+    {
+      "Getenv": "",
+      "LookupEnv_found": false,
+      "LookupEnv_value": "",
+      "key": "MISSING"
+    },
+    {
+      "Getenv": "1",
+      "LookupEnv_found": true,
+      "LookupEnv_value": "1",
+      "key": "lower"
+    },
+    {
+      "Getenv": "",
+      "LookupEnv_found": false,
+      "LookupEnv_value": "",
+      "key": "LOWER"
+    },
+    {
+      "Getenv": "",
+      "LookupEnv_found": false,
+      "LookupEnv_value": "",
+      "key": ""
+    }
+  ]
+}

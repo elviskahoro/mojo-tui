@@ -1,0 +1,58 @@
+[
+  {
+    "message": "flag needs an argument: --x",
+    "is_usage_error": true
+  },
+  {
+    "message": "unknown flag: --x",
+    "is_usage_error": true
+  },
+  {
+    "message": "unknown shorthand flag: 'x' in -x",
+    "is_usage_error": true
+  },
+  {
+    "message": "unknown command \"x\" for \"u\"",
+    "is_usage_error": true
+  },
+  {
+    "message": "unknown commandx",
+    "is_usage_error": true
+  },
+  {
+    "message": "invalid argument \"x\" for \"--n\" flag: strconv.ParseInt: parsing \"x\": invalid syntax",
+    "is_usage_error": true
+  },
+  {
+    "message": "invalid argument",
+    "is_usage_error": true
+  },
+  {
+    "message": "Unknown flag: --x",
+    "is_usage_error": false
+  },
+  {
+    "message": " unknown flag: --x",
+    "is_usage_error": false
+  },
+  {
+    "message": "error: unknown flag: --x",
+    "is_usage_error": false
+  },
+  {
+    "message": "required flag(s) \"a\" not set",
+    "is_usage_error": false
+  },
+  {
+    "message": "accepts 1 arg(s), received 0",
+    "is_usage_error": false
+  },
+  {
+    "message": "if any flags in the group [a b] are set none of the others can be; [a b] were all set",
+    "is_usage_error": false
+  },
+  {
+    "message": "something else",
+    "is_usage_error": false
+  }
+]

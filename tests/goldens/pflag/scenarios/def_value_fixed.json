@@ -1,0 +1,39 @@
+{
+  "observations": [
+    {
+      "step": "set",
+      "value": {
+        "args": [],
+        "flags": [
+          {
+            "name": "s",
+            "shorthand": "",
+            "type": "string",
+            "value": "changed",
+            "def_value": "a",
+            "no_opt_def_val": "",
+            "changed": false,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": "changed"
+            }
+          }
+        ],
+        "visit_all_order": [
+          "s"
+        ],
+        "visit_order": []
+      }
+    },
+    {
+      "step": "usages",
+      "value": "      --s string   s (default \"a\")\n"
+    }
+  ],
+  "steps": [
+    "String s default a",
+    "*p = changed (direct write)"
+  ]
+}

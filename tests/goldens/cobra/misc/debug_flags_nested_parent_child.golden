@@ -1,0 +1,6 @@
+DebugFlags called on child
+child
+  -, --baz [false]  false   [L]
+  -, --config [child.yaml]  child.yaml   [L]
+  -, --foo [false]  false   [L]
+

@@ -1,0 +1,93 @@
+[
+  {
+    "column": 0,
+    "word": "",
+    "line_info": {
+      "Width": 10,
+      "CharWidth": 10,
+      "Height": 4,
+      "StartColumn": 0,
+      "ColumnOffset": 0,
+      "RowOffset": 0,
+      "CharOffset": 0
+    }
+  },
+  {
+    "column": 3,
+    "word": "the",
+    "line_info": {
+      "Width": 10,
+      "CharWidth": 10,
+      "Height": 4,
+      "StartColumn": 0,
+      "ColumnOffset": 3,
+      "RowOffset": 0,
+      "CharOffset": 3
+    }
+  },
+  {
+    "column": 4,
+    "word": "",
+    "line_info": {
+      "Width": 10,
+      "CharWidth": 10,
+      "Height": 4,
+      "StartColumn": 0,
+      "ColumnOffset": 4,
+      "RowOffset": 0,
+      "CharOffset": 4
+    }
+  },
+  {
+    "column": 10,
+    "word": "",
+    "line_info": {
+      "Width": 10,
+      "CharWidth": 10,
+      "Height": 4,
+      "StartColumn": 10,
+      "ColumnOffset": 0,
+      "RowOffset": 1,
+      "CharOffset": 0
+    }
+  },
+  {
+    "column": 11,
+    "word": "brown",
+    "line_info": {
+      "Width": 10,
+      "CharWidth": 10,
+      "Height": 4,
+      "StartColumn": 10,
+      "ColumnOffset": 1,
+      "RowOffset": 1,
+      "CharOffset": 1
+    }
+  },
+  {
+    "column": 20,
+    "word": "",
+    "line_info": {
+      "Width": 6,
+      "CharWidth": 10,
+      "Height": 4,
+      "StartColumn": 20,
+      "ColumnOffset": 0,
+      "RowOffset": 2,
+      "CharOffset": 0
+    }
+  },
+  {
+    "column": 30,
+    "word": "over",
+    "line_info": {
+      "Width": 5,
+      "CharWidth": 5,
+      "Height": 4,
+      "StartColumn": 26,
+      "ColumnOffset": 4,
+      "RowOffset": 3,
+      "CharOffset": 4
+    }
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "field": "Down",
+    "keys": [
+      "down",
+      "j",
+      "ctrl+n"
+    ],
+    "keys_nil": false,
+    "help_key": "↓/j",
+    "help_desc": "down",
+    "enabled": true
+  },
+  {
+    "field": "Up",
+    "keys": [
+      "up",
+      "k",
+      "ctrl+p"
+    ],
+    "keys_nil": false,
+    "help_key": "↑/k",
+    "help_desc": "up",
+    "enabled": true
+  },
+  {
+    "field": "PageDown",
+    "keys": [
+      "pgdown",
+      " ",
+      "f"
+    ],
+    "keys_nil": false,
+    "help_key": "f/pgdn",
+    "help_desc": "page down",
+    "enabled": true
+  },
+  {
+    "field": "PageUp",
+    "keys": [
+      "pgup",
+      "b"
+    ],
+    "keys_nil": false,
+    "help_key": "b/pgup",
+    "help_desc": "page up",
+    "enabled": true
+  },
+  {
+    "field": "HalfPageUp",
+    "keys": [
+      "u",
+      "ctrl+u"
+    ],
+    "keys_nil": false,
+    "help_key": "u",
+    "help_desc": "½ page up",
+    "enabled": true
+  },
+  {
+    "field": "HalfPageDown",
+    "keys": [
+      "d",
+      "ctrl+d"
+    ],
+    "keys_nil": false,
+    "help_key": "d",
+    "help_desc": "½ page down",
+    "enabled": true
+  },
+  {
+    "field": "GoToTop",
+    "keys": [
+      "g",
+      "home"
+    ],
+    "keys_nil": false,
+    "help_key": "g",
+    "help_desc": "top",
+    "enabled": true
+  },
+  {
+    "field": "GoToBottom",
+    "keys": [
+      "G",
+      "shift+g",
+      "end"
+    ],
+    "keys_nil": false,
+    "help_key": "G",
+    "help_desc": "bottom",
+    "enabled": true
+  },
+  {
+    "field": "Toggle",
+    "keys": [
+      "enter"
+    ],
+    "keys_nil": false,
+    "help_key": "⏎",
+    "help_desc": "toggle",
+    "enabled": true
+  },
+  {
+    "field": "Open",
+    "keys": [
+      "l",
+      "right"
+    ],
+    "keys_nil": false,
+    "help_key": "→/l",
+    "help_desc": "open",
+    "enabled": true
+  },
+  {
+    "field": "Close",
+    "keys": [
+      "h",
+      "left"
+    ],
+    "keys_nil": false,
+    "help_key": "←/h",
+    "help_desc": "close",
+    "enabled": true
+  },
+  {
+    "field": "ShowFullHelp",
+    "keys": [
+      "?"
+    ],
+    "keys_nil": false,
+    "help_key": "?",
+    "help_desc": "more",
+    "enabled": true
+  },
+  {
+    "field": "CloseFullHelp",
+    "keys": [
+      "?"
+    ],
+    "keys_nil": false,
+    "help_key": "?",
+    "help_desc": "close help",
+    "enabled": true
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "name": "prefix",
+  "config": {
+    "enable_prefix_matching": true
+  },
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "aCmd",
+        "runnable": true
+      },
+      {
+        "use": "echo",
+        "aliases": [
+          "say"
+        ],
+        "runnable": true
+      },
+      {
+        "use": "status",
+        "runnable": true
+      },
+      {
+        "use": "start",
+        "runnable": true
+      }
+    ]
+  }
+}

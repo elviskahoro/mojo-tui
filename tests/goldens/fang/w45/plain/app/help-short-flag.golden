@@ -1,0 +1,41 @@
+
+  App is a demo CLI used to pin fang's help, 
+  error and version output.                  
+                                             
+  It has persistent flags, aliases, hidden   
+  and deprecated commands, argument          
+  validators and flag groups.                
+         
+  USAGE  
+         
+    app [command] [--flags]                
+            
+  EXAMPLES  
+            
+    app serve --addr=:9090 -c ./config.t…  
+    app db migrate 42                      
+            
+  COMMANDS  
+            
+    check <a> <b>...        Needs at least two args
+    completion [command]    Generate the autocompletion script for the specified shell
+    db [command] [--flags]  Database commands
+    fail                    Returns a long non-usage error
+    fail-empty              Returns an empty error message
+    fail-multiline          Returns a multi-line error
+    fail-usage              Returns a user error that looks like a usage error
+    help [command]          Help about any command
+    login [--flags]         Flags with requirements and groups
+    none                    Accepts no args
+    one [x]                 Accepts at most one arg
+    pick [color]            Pick a colour
+    serve [port] [--flags]  Start the HTTP server
+         
+  FLAGS  
+         
+    -c --config             Config file path
+    -h --help               Help for app
+    --log-level             Log level: debug, info, warn, error (info)
+    -V --verbose            Increase verbosity (repeatable)
+    -v --version            Version for app
+

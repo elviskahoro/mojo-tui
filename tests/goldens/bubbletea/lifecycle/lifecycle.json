@@ -1,0 +1,433 @@
+{
+  "RT-001_nil_model": {
+    "error": "bubbletea: InitialModel cannot be nil",
+    "is_DeadlineExceeded": false,
+    "is_ErrInterrupted": false,
+    "is_ErrProgramKilled": false,
+    "is_ErrProgramPanic": false,
+    "is_context_Canceled": false
+  },
+  "RT-007_startup_msgs_window_0x0": {
+    "err": {
+      "error": null
+    },
+    "msgs_sorted": [
+      "ColorProfileMsg ANSI",
+      "EnvMsg [\"TERM=dumb\" \"COLUMNS=132\" \"LINES=50\"] TERM=\"dumb\"",
+      "WindowSizeMsg 0x0"
+    ]
+  },
+  "RT-007_startup_msgs_window_100x40": {
+    "err": {
+      "error": null
+    },
+    "msgs_sorted": [
+      "ColorProfileMsg ANSI",
+      "EnvMsg [\"TERM=dumb\" \"COLUMNS=132\" \"LINES=50\"] TERM=\"dumb\"",
+      "WindowSizeMsg 100x40"
+    ]
+  },
+  "RT-012_run_twice": {
+    "first": {
+      "error": null
+    },
+    "second": {
+      "error": null
+    },
+    "update_tags": [
+      "done",
+      "done"
+    ]
+  },
+  "RT-013_kill_before_run": {
+    "err": {
+      "error": "program was killed",
+      "is_DeadlineExceeded": false,
+      "is_ErrInterrupted": false,
+      "is_ErrProgramKilled": true,
+      "is_ErrProgramPanic": false,
+      "is_context_Canceled": false
+    },
+    "returned": true
+  },
+  "RT-016_send_before_run": {
+    "err": {
+      "error": null
+    },
+    "update_tags": [
+      "before-run",
+      "done"
+    ]
+  },
+  "RT-017_RT-050_send_println_after_exit": {
+    "returned_without_blocking": true,
+    "update_tags": []
+  },
+  "RT-018_quit_before_run_preserves_messages": {
+    "err": {
+      "error": null
+    },
+    "update_tags": [
+      "first",
+      "second",
+      "done"
+    ]
+  },
+  "RT-019_quit_during_init": {
+    "err": {
+      "error": null
+    },
+    "returned": true
+  },
+  "RT-021_kill_during_run": {
+    "error": "program was killed",
+    "is_DeadlineExceeded": false,
+    "is_ErrInterrupted": false,
+    "is_ErrProgramKilled": true,
+    "is_ErrProgramPanic": false,
+    "is_context_Canceled": false
+  },
+  "RT-022_wait_kill_false": {
+    "err": {
+      "error": null
+    },
+    "wait_returned": true
+  },
+  "RT-022_wait_kill_true": {
+    "err": {
+      "error": "program was killed",
+      "is_DeadlineExceeded": false,
+      "is_ErrInterrupted": false,
+      "is_ErrProgramKilled": true,
+      "is_ErrProgramPanic": false,
+      "is_context_Canceled": false
+    },
+    "wait_returned": true
+  },
+  "RT-023_quit_cmd": {
+    "error": null
+  },
+  "RT-024_interrupt_cmd": {
+    "error": "program was killed: program was interrupted",
+    "is_DeadlineExceeded": false,
+    "is_ErrInterrupted": true,
+    "is_ErrProgramKilled": true,
+    "is_ErrProgramPanic": false,
+    "is_context_Canceled": false
+  },
+  "RT-025_context_cancel": {
+    "error": "program was killed: context canceled",
+    "is_DeadlineExceeded": false,
+    "is_ErrInterrupted": false,
+    "is_ErrProgramKilled": true,
+    "is_ErrProgramPanic": false,
+    "is_context_Canceled": true
+  },
+  "RT-025_context_cancel_cause": {
+    "context_Cause": "custom cause",
+    "error": "program was killed: context canceled",
+    "is_DeadlineExceeded": false,
+    "is_ErrInterrupted": false,
+    "is_ErrProgramKilled": true,
+    "is_ErrProgramPanic": false,
+    "is_context_Canceled": true,
+    "is_custom_cause": false
+  },
+  "RT-027_context_implode": {
+    "err": {
+      "error": "program was killed: context canceled",
+      "is_DeadlineExceeded": false,
+      "is_ErrInterrupted": false,
+      "is_ErrProgramKilled": true,
+      "is_ErrProgramPanic": false,
+      "is_context_Canceled": true
+    },
+    "returned": true
+  },
+  "RT-033_read_error": {
+    "error": "program was killed: read boom",
+    "is_DeadlineExceeded": false,
+    "is_ErrInterrupted": false,
+    "is_ErrProgramKilled": true,
+    "is_ErrProgramPanic": false,
+    "is_context_Canceled": false
+  },
+  "RT-038_batch_100_all_delivered": {
+    "delivered": 100,
+    "err": {
+      "error": null
+    }
+  },
+  "RT-039_sequence_order": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "done"
+  ],
+  "RT-040_sequence_with_batch": {
+    "batch_children_sorted": [
+      "b1",
+      "b2",
+      "b3"
+    ],
+    "first": "s1",
+    "rest": [
+      "s2",
+      "done"
+    ]
+  },
+  "RT-041_nested_sequence": {
+    "batch_sorted": [
+      "d1",
+      "d2"
+    ],
+    "head": [
+      "a",
+      "b",
+      "c"
+    ],
+    "tail": [
+      "e",
+      "done"
+    ]
+  },
+  "RT-046_tick_every": {
+    "every": "every ms",
+    "tick": "tick"
+  },
+  "RT-072_plausible_window_size": {
+    "err": {
+      "error": null
+    },
+    "filter_saw": [
+      "80x24",
+      "0x0",
+      "500x200",
+      "4096x1",
+      "1x4096",
+      "4096x256",
+      "1024x1024",
+      "2x3"
+    ],
+    "table": [
+      {
+        "height": 24,
+        "plausible": true,
+        "width": 80
+      },
+      {
+        "height": 0,
+        "plausible": true,
+        "width": 0
+      },
+      {
+        "height": 200,
+        "plausible": true,
+        "width": 500
+      },
+      {
+        "height": 24,
+        "plausible": false,
+        "width": -1
+      },
+      {
+        "height": -1,
+        "plausible": false,
+        "width": 80
+      },
+      {
+        "height": 1,
+        "plausible": false,
+        "width": 5000
+      },
+      {
+        "height": 23000,
+        "plausible": false,
+        "width": 23000
+      },
+      {
+        "height": 29000,
+        "plausible": false,
+        "width": 29000
+      },
+      {
+        "height": 2000,
+        "plausible": false,
+        "width": 2000
+      },
+      {
+        "height": 1,
+        "plausible": true,
+        "width": 4096
+      },
+      {
+        "height": 1,
+        "plausible": false,
+        "width": 4097
+      },
+      {
+        "height": 4096,
+        "plausible": true,
+        "width": 1
+      },
+      {
+        "height": 4097,
+        "plausible": false,
+        "width": 1
+      },
+      {
+        "height": 256,
+        "plausible": true,
+        "width": 4096
+      },
+      {
+        "height": 257,
+        "plausible": false,
+        "width": 4096
+      },
+      {
+        "height": 1024,
+        "plausible": true,
+        "width": 1024
+      },
+      {
+        "height": 1024,
+        "plausible": false,
+        "width": 1025
+      },
+      {
+        "height": 3,
+        "plausible": true,
+        "width": 2
+      }
+    ]
+  },
+  "RT-091_without_renderer_output": {
+    "err": {
+      "error": null
+    },
+    "output": "\u001b]52;c;eA==\u0007"
+  },
+  "RT-094_context_deadline": {
+    "error": "program was killed: context deadline exceeded",
+    "is_DeadlineExceeded": true,
+    "is_ErrInterrupted": false,
+    "is_ErrProgramKilled": true,
+    "is_ErrProgramPanic": false,
+    "is_context_Canceled": false
+  },
+  "RT-098_filter_vetoes_quit": {
+    "err": {
+      "error": null
+    },
+    "events": [
+      "vetoed quit #1",
+      "vetoed quit #2",
+      "vetoed quit #3",
+      "accepted quit"
+    ]
+  },
+  "RT-106_should_query_synchronized_output": [
+    {
+      "environ": [
+        "TERM=xterm-256color"
+      ],
+      "queries_sync_output": true
+    },
+    {
+      "environ": [
+        "TERM=xterm-256color",
+        "SSH_TTY=/dev/pts/0"
+      ],
+      "queries_sync_output": false
+    },
+    {
+      "environ": [
+        "TERM=xterm-256color",
+        "TERM_PROGRAM=Apple_Terminal"
+      ],
+      "queries_sync_output": false
+    },
+    {
+      "environ": [
+        "TERM=xterm-256color",
+        "TERM_PROGRAM=iTerm.app"
+      ],
+      "queries_sync_output": true
+    },
+    {
+      "environ": [
+        "TERM=xterm-256color",
+        "TERM_PROGRAM=iTerm.app",
+        "SSH_TTY=/dev/pts/0"
+      ],
+      "queries_sync_output": false
+    },
+    {
+      "environ": [
+        "TERM=xterm-256color",
+        "TERM_PROGRAM=Apple_Terminal",
+        "WT_SESSION=1"
+      ],
+      "queries_sync_output": true
+    },
+    {
+      "environ": [
+        "TERM=xterm-256color",
+        "SSH_TTY=/dev/pts/0",
+        "WT_SESSION=1"
+      ],
+      "queries_sync_output": true
+    },
+    {
+      "environ": [
+        "TERM=xterm-ghostty",
+        "TERM_PROGRAM=Apple_Terminal"
+      ],
+      "queries_sync_output": true
+    },
+    {
+      "environ": [
+        "TERM=wezterm",
+        "SSH_TTY=x"
+      ],
+      "queries_sync_output": true
+    },
+    {
+      "environ": [
+        "TERM=alacritty",
+        "SSH_TTY=x"
+      ],
+      "queries_sync_output": true
+    },
+    {
+      "environ": [
+        "TERM=xterm-kitty",
+        "SSH_TTY=x"
+      ],
+      "queries_sync_output": true
+    },
+    {
+      "environ": [
+        "TERM=rio",
+        "SSH_TTY=x"
+      ],
+      "queries_sync_output": true
+    },
+    {
+      "environ": [
+        "TERM=screen",
+        "SSH_TTY=x"
+      ],
+      "queries_sync_output": false
+    },
+    {
+      "environ": [
+        "TERM=",
+        "TERM_PROGRAM=Apple_Terminal"
+      ],
+      "queries_sync_output": false
+    }
+  ]
+}

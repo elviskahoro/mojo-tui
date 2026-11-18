@@ -1,0 +1,21 @@
+  -a, --a string         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                         eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      --bb string        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                         eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                         Second paragraph line.
+                         
+                         After blank line. (default "default with spaces")
+      --c[=true|false]   tab	separated	words that go on and on and on and on to wrap
+      --d string         averyveryveryveryveryveryverylongwordwithoutanyspacesatallthatexceedseverywidth
+                         then short words after it
+      --e string         
+      --f string         short
+      --g string         ends with newline
+                         
+      --h string         ünïcödé wörds äre böth wïdé and narrow at the same time for
+                         byte-length wrapping
+      --i int            x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x
+                         x x x x (default 5)
+      --j string         word
+                            indented continuation that is long enough to need wrapping at
+                         narrow widths

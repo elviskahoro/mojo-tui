@@ -1,0 +1,21 @@
+{
+  "fixture": "flaggroups-subcmd-group-ignored-when-flag-missing",
+  "argv": [
+    "subcmd",
+    "--e=foo"
+  ],
+  "writers": "set",
+  "out": "run: testcmd subcmd args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "testcmd subcmd",
+  "changed_flags": [
+    {
+      "name": "e",
+      "type": "string",
+      "value": "foo"
+    }
+  ]
+}

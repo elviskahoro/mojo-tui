@@ -1,0 +1,23 @@
+[1;38;2;90;86;224mSelect:[m 
+Select up to 3 options.
+1.   a
+2.   b
+3.   c
+0.   Confirm selection
+Enter a number between 0 and 3: 
+[38;2;2;186;132m1. ✓ a[m
+2.   b
+3.   c
+0.   Confirm selection
+Enter a number between 0 and 3: 
+1.   a
+2.   b
+3.   c
+0.   Confirm selection
+Enter a number between 0 and 3: 
+1.   a
+2.   b
+[38;2;2;186;132m3. ✓ c[m
+0.   Confirm selection
+Enter a number between 0 and 3: Invalid: must be a number between 0 and 3
+Enter a number between 0 and 3: 

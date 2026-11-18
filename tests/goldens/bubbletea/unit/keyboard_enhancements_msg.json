@@ -1,0 +1,258 @@
+[
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": false,
+    "flags": 0
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 1
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 2
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 3
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 4
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 5
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 6
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 7
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 8
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 9
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 10
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 11
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 12
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 13
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 14
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": false,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 15
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 16
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 17
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 18
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 19
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 20
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 21
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 22
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": false,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 23
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 24
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 25
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 26
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": false,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 27
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 28
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": false,
+    "SupportsKeyDisambiguation": true,
+    "flags": 29
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 30
+  },
+  {
+    "SupportsAllKeysAsEscapeCodes": true,
+    "SupportsAlternateKeys": true,
+    "SupportsAssociatedText": true,
+    "SupportsEventTypes": true,
+    "SupportsKeyDisambiguation": true,
+    "flags": 31
+  }
+]

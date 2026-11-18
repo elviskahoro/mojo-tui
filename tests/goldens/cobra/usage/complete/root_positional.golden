@@ -1,0 +1,15 @@
+Usage:
+  prog positional [flags]
+  prog positional [command]
+
+Available Commands:
+  inner       Inner
+
+Flags:
+      --loc[=true|false]   local
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag
+
+Use "prog positional [command] --help" for more information about a command.

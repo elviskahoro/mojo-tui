@@ -1,0 +1,122 @@
+[
+  {
+    "steps": 4,
+    "stops": [
+      "Hazy",
+      "Blush"
+    ],
+    "hex": [
+      "#8B75FF",
+      "#B67AFF",
+      "#DC7FFF",
+      "#FF84FF"
+    ]
+  },
+  {
+    "steps": 1,
+    "stops": [
+      "Hazy",
+      "Blush"
+    ],
+    "hex": [
+      "#8B75FF"
+    ]
+  },
+  {
+    "steps": 2,
+    "stops": [
+      "Hazy",
+      "Blush"
+    ],
+    "hex": [
+      "#8B75FF",
+      "#FF84FF"
+    ]
+  },
+  {
+    "steps": 10,
+    "stops": [
+      "Hazy",
+      "Blush"
+    ],
+    "hex": [
+      "#8B75FF",
+      "#9A77FF",
+      "#A978FF",
+      "#B67AFF",
+      "#C37CFF",
+      "#D07EFF",
+      "#DC7FFF",
+      "#E881FF",
+      "#F482FF",
+      "#FF84FF"
+    ]
+  },
+  {
+    "steps": 10,
+    "stops": [
+      "Bok",
+      "Zest"
+    ],
+    "hex": [
+      "#68FFD6",
+      "#7EFFCF",
+      "#91FFC8",
+      "#A1FFC1",
+      "#AFFFBA",
+      "#BCFFB3",
+      "#C8FFAC",
+      "#D3FFA5",
+      "#DEFF9E",
+      "#E8FE96"
+    ]
+  },
+  {
+    "steps": 20,
+    "stops": [
+      "Uni",
+      "Coral",
+      "Tuna",
+      "Violet",
+      "Malibu",
+      "Turtle"
+    ],
+    "hex": [
+      "#FF937D",
+      "#FF817D",
+      "#FF6D7D",
+      "#FF577D",
+      "#FF577D",
+      "#FF5E8C",
+      "#FF669B",
+      "#FF6DAA",
+      "#FF6DAA",
+      "#EF65C7",
+      "#DB5FE3",
+      "#C259FF",
+      "#C259FF",
+      "#A079FF",
+      "#7391FF",
+      "#00A4FF",
+      "#00A4FF",
+      "#1EB7F3",
+      "#20CAE6",
+      "#0ADCD9"
+    ]
+  },
+  {
+    "steps": 7,
+    "stops": [
+      "Charple"
+    ],
+    "hex": [
+      "#6B50FF",
+      "#6B50FF",
+      "#6B50FF",
+      "#6B50FF",
+      "#6B50FF",
+      "#6B50FF",
+      "#6B50FF"
+    ]
+  }
+]

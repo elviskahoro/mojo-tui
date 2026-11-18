@@ -1,0 +1,35 @@
+
+  Examples edge cases         
+         
+  USAGE  
+         
+    ex [command] [--flags]  
+            
+  EXAMPLES  
+            
+                            
+    exx run --flag=value …  
+    ex run nested deep --…  
+    A=1 B="two words" C='…  
+    ex run \                
+      --continued           
+    ex run | grep x || tr…  
+    ex this-is-a-very-lon…  
+                            
+    # comment with  two  …  
+    #not-a-comment-withou…  
+    ex unknown tokens col…  
+                            
+            
+  COMMANDS  
+            
+    completion [command]  Generate the autocompletion script for the specified shell
+    help [command]        Help about any command
+    run [command]         Run things
+         
+  FLAGS  
+         
+    -h --help             Help for ex
+    -q --quiet            Quiet
+    -v --version          Version for ex
+

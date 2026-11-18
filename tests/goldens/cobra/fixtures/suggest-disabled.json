@@ -1,0 +1,18 @@
+{
+  "name": "suggest-disabled",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "disable_suggestions": true,
+    "commands": [
+      {
+        "use": "times",
+        "suggest_for": [
+          "counts"
+        ],
+        "runnable": true
+      }
+    ]
+  }
+}

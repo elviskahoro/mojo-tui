@@ -1,0 +1,8 @@
+Usage:
+  kubectl plugin
+  kubectl plugin [command]
+
+Available Commands:
+  sub         Sub command
+
+Use "kubectl plugin [command] --help" for more information about a command.

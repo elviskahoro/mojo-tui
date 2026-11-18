@@ -1,0 +1,12 @@
+{
+  "method": "find",
+  "argv": [
+    "-q",
+    "sub"
+  ],
+  "command_path": "root sub",
+  "args": [
+    "-q"
+  ],
+  "error": null
+}

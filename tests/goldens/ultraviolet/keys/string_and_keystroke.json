@@ -1,0 +1,29 @@
+{
+  "title": "Key.String and Key.Keystroke",
+  "cases": [
+    {"code":97,"code_name":"a","keystroke":"a","mod":0,"mods":[],"string":"a","text":"a","type":"Key"},
+    {"code":97,"code_name":"a","keystroke":"shift+a","mod":1,"mods":["shift"],"shifted_code":65,"string":"A","text":"A","type":"Key"},
+    {"code":97,"code_name":"a","keystroke":"shift+a","mod":1,"mods":["shift"],"string":"shift+a","text":"","type":"Key"},
+    {"code":97,"code_name":"a","keystroke":"ctrl+a","mod":4,"mods":["ctrl"],"string":"ctrl+a","text":"","type":"Key"},
+    {"code":97,"code_name":"a","keystroke":"a","mod":64,"mods":["capslock"],"string":"A","text":"A","type":"Key"},
+    {"code":32,"code_name":"space","keystroke":"space","mod":0,"mods":[],"string":"space","text":" ","type":"Key"},
+    {"code":32,"code_name":"space","keystroke":"ctrl+space","mod":4,"mods":["ctrl"],"string":"ctrl+space","text":"","type":"Key"},
+    {"code":1114112,"code_name":"","keystroke":"👨‍👩‍👧","mod":0,"mods":[],"string":"👨‍👩‍👧","text":"👨‍👩‍👧","type":"Key"},
+    {"code":1114112,"code_name":"","keystroke":"alt+é","mod":2,"mods":["alt"],"string":"é","text":"é","type":"Key"},
+    {"base_code":97,"code":1092,"code_name":"ф","keystroke":"a","mod":0,"mods":[],"string":"ф","text":"ф","type":"Key"},
+    {"base_code":97,"code":1092,"code_name":"ф","keystroke":"ctrl+a","mod":4,"mods":["ctrl"],"string":"ctrl+a","text":"","type":"Key"},
+    {"base_code":97,"code":113,"code_name":"q","keystroke":"ctrl+a","mod":4,"mods":["ctrl"],"string":"ctrl+a","text":"","type":"Key"},
+    {"code":13,"code_name":"enter","keystroke":"enter","mod":0,"mods":[],"string":"\r","text":"\r","type":"Key"},
+    {"code":9,"code_name":"tab","keystroke":"tab","mod":0,"mods":[],"string":"\t","text":"\t","type":"Key"},
+    {"code":1114240,"code_name":"leftctrl","keystroke":"leftctrl","mod":4,"mods":["ctrl"],"string":"leftctrl","text":"","type":"Key"},
+    {"code":1114245,"code_name":"rightalt","keystroke":"ctrl+rightalt","mod":6,"mods":["alt","ctrl"],"string":"ctrl+rightalt","text":"","type":"Key"},
+    {"code":1114238,"code_name":"leftshift","keystroke":"leftshift","mod":1,"mods":["shift"],"string":"leftshift","text":"","type":"Key"},
+    {"code":1114241,"code_name":"leftsuper","keystroke":"shift+leftsuper","mod":33,"mods":["shift","super"],"string":"shift+leftsuper","text":"","type":"Key"},
+    {"code":1114248,"code_name":"righthyper","keystroke":"righthyper","mod":16,"mods":["hyper"],"string":"righthyper","text":"","type":"Key"},
+    {"code":1114243,"code_name":"leftmeta","keystroke":"leftmeta","mod":8,"mods":["meta"],"string":"leftmeta","text":"","type":"Key"},
+    {"code":49,"code_name":"1","keystroke":"shift+1","mod":1,"mods":["shift"],"shifted_code":33,"string":"!","text":"!","type":"Key"},
+    {"code":47,"code_name":"/","keystroke":"shift+/","mod":1,"mods":["shift"],"shifted_code":63,"string":"?","text":"?","type":"Key"},
+    {"code":97,"code_name":"a","is_repeat":true,"keystroke":"a","mod":0,"mods":[],"string":"a","text":"a","type":"Key"},
+    {"code":0,"code_name":"","keystroke":"\u0000","mod":0,"mods":[],"string":"\u0000","text":"","type":"Key"}
+  ]
+}

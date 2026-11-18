@@ -1,0 +1,12 @@
+Usage:
+  root parent child [file] [flags]
+
+Flags:
+      --baz[=true|false]   child baz usage
+      --config string      shadows root config (default "child.yaml")
+      --foo[=true|false]   child foo usage
+
+Global Flags:
+      --bar[=true|false]       parent bar usage
+  -p, --pflag int              parent persistent (default 1)
+  -v, --verbose[=true|false]   verbose output

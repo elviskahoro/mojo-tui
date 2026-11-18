@@ -1,0 +1,753 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "float64",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag float   usage text\n",
+      "getter": {
+        "value": "0"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "0",
+      "type": "float64",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag float   usage text\n",
+      "getter": {
+        "value": "0"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "2.7",
+      "type": "float64",
+      "def_value": "2.7",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag float   usage text (default 2.7)\n",
+      "getter": {
+        "value": "2.7"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "2.718e+31",
+      "type": "float64",
+      "def_value": "2.718e+31",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag float   usage text (default 2.718e+31)\n",
+      "getter": {
+        "value": "2.718e+31"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "1e+21",
+      "type": "float64",
+      "def_value": "1e+21",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag float   usage text (default 1e+21)\n",
+      "getter": {
+        "value": "1e+21"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "1e+20",
+      "type": "float64",
+      "def_value": "1e+20",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag float   usage text (default 1e+20)\n",
+      "getter": {
+        "value": "1e+20"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "0.000001",
+      "type": "float64",
+      "def_value": "1e-06",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag float   usage text (default 1e-06)\n",
+      "getter": {
+        "value": "1e-06"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "1e-07",
+      "type": "float64",
+      "def_value": "1e-07",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag float   usage text (default 1e-07)\n",
+      "getter": {
+        "value": "1e-07"
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "2.7",
+      "error": null,
+      "value": "2.7",
+      "getter": {
+        "value": "2.7"
+      }
+    },
+    {
+      "input": "10",
+      "error": null,
+      "value": "10",
+      "getter": {
+        "value": "10"
+      }
+    },
+    {
+      "input": "1e6",
+      "error": null,
+      "value": "1e+06",
+      "getter": {
+        "value": "1e+06"
+      }
+    },
+    {
+      "input": "1000000",
+      "error": null,
+      "value": "1e+06",
+      "getter": {
+        "value": "1e+06"
+      }
+    },
+    {
+      "input": "100000",
+      "error": null,
+      "value": "100000",
+      "getter": {
+        "value": "100000"
+      }
+    },
+    {
+      "input": "2718e28",
+      "error": null,
+      "value": "2.718e+31",
+      "getter": {
+        "value": "2.718e+31"
+      }
+    },
+    {
+      "input": "-172e12",
+      "error": null,
+      "value": "-1.72e+14",
+      "getter": {
+        "value": "-1.72e+14"
+      }
+    },
+    {
+      "input": "0x1p-2",
+      "error": null,
+      "value": "0.25",
+      "getter": {
+        "value": "0.25"
+      }
+    },
+    {
+      "input": "0x1.8p1",
+      "error": null,
+      "value": "3",
+      "getter": {
+        "value": "3"
+      }
+    },
+    {
+      "input": "inf",
+      "error": null,
+      "value": "+Inf",
+      "getter": {
+        "value": "+Inf"
+      }
+    },
+    {
+      "input": "-Inf",
+      "error": null,
+      "value": "-Inf",
+      "getter": {
+        "value": "-Inf"
+      }
+    },
+    {
+      "input": "+infinity",
+      "error": null,
+      "value": "+Inf",
+      "getter": {
+        "value": "+Inf"
+      }
+    },
+    {
+      "input": "NaN",
+      "error": null,
+      "value": "NaN",
+      "getter": {
+        "value": "NaN"
+      }
+    },
+    {
+      "input": "1_000.5",
+      "error": null,
+      "value": "1000.5",
+      "getter": {
+        "value": "1000.5"
+      }
+    },
+    {
+      "input": ".5",
+      "error": null,
+      "value": "0.5",
+      "getter": {
+        "value": "0.5"
+      }
+    },
+    {
+      "input": "5.",
+      "error": null,
+      "value": "5",
+      "getter": {
+        "value": "5"
+      }
+    },
+    {
+      "input": "1e-7",
+      "error": null,
+      "value": "1e-07",
+      "getter": {
+        "value": "1e-07"
+      }
+    },
+    {
+      "input": "0.0001",
+      "error": null,
+      "value": "0.0001",
+      "getter": {
+        "value": "0.0001"
+      }
+    },
+    {
+      "input": "0.00001",
+      "error": null,
+      "value": "1e-05",
+      "getter": {
+        "value": "1e-05"
+      }
+    },
+    {
+      "input": "123456789",
+      "error": null,
+      "value": "1.23456789e+08",
+      "getter": {
+        "value": "1.23456789e+08"
+      }
+    },
+    {
+      "input": "1.234567e+06",
+      "error": null,
+      "value": "1.234567e+06",
+      "getter": {
+        "value": "1.234567e+06"
+      }
+    },
+    {
+      "input": "-0",
+      "error": null,
+      "value": "-0",
+      "getter": {
+        "value": "-0"
+      }
+    },
+    {
+      "input": "1E3",
+      "error": null,
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": "abc",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "1e",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "0x1",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "1..2",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "_1",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "infinit",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "1_",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "0x1p",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": " 1",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "1 ",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "1.7976931348623157e308",
+      "error": null,
+      "value": "1.7976931348623157e+308",
+      "getter": {
+        "value": "1.7976931348623157e+308"
+      }
+    },
+    {
+      "input": "1.8e308",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "-1.8e308",
+      "error": "must be a number",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "5e-324",
+      "error": null,
+      "value": "5e-324",
+      "getter": {
+        "value": "5e-324"
+      }
+    },
+    {
+      "input": "1e-400",
+      "error": null,
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "0.1",
+      "error": null,
+      "value": "0.1",
+      "getter": {
+        "value": "0.1"
+      }
+    },
+    {
+      "input": "9007199254740993",
+      "error": null,
+      "value": "9.007199254740992e+15",
+      "getter": {
+        "value": "9.007199254740992e+15"
+      }
+    }
+  ],
+  "kind": "float64",
+  "sequential_value_set": [
+    {
+      "input": "2.7",
+      "error": null,
+      "value": "2.7",
+      "getter": {
+        "value": "2.7"
+      }
+    },
+    {
+      "input": "10",
+      "error": null,
+      "value": "10",
+      "getter": {
+        "value": "10"
+      }
+    },
+    {
+      "input": "1e6",
+      "error": null,
+      "value": "1e+06",
+      "getter": {
+        "value": "1e+06"
+      }
+    },
+    {
+      "input": "1000000",
+      "error": null,
+      "value": "1e+06",
+      "getter": {
+        "value": "1e+06"
+      }
+    },
+    {
+      "input": "100000",
+      "error": null,
+      "value": "100000",
+      "getter": {
+        "value": "100000"
+      }
+    },
+    {
+      "input": "2718e28",
+      "error": null,
+      "value": "2.718e+31",
+      "getter": {
+        "value": "2.718e+31"
+      }
+    },
+    {
+      "input": "-172e12",
+      "error": null,
+      "value": "-1.72e+14",
+      "getter": {
+        "value": "-1.72e+14"
+      }
+    },
+    {
+      "input": "0x1p-2",
+      "error": null,
+      "value": "0.25",
+      "getter": {
+        "value": "0.25"
+      }
+    },
+    {
+      "input": "0x1.8p1",
+      "error": null,
+      "value": "3",
+      "getter": {
+        "value": "3"
+      }
+    },
+    {
+      "input": "inf",
+      "error": null,
+      "value": "+Inf",
+      "getter": {
+        "value": "+Inf"
+      }
+    },
+    {
+      "input": "-Inf",
+      "error": null,
+      "value": "-Inf",
+      "getter": {
+        "value": "-Inf"
+      }
+    },
+    {
+      "input": "+infinity",
+      "error": null,
+      "value": "+Inf",
+      "getter": {
+        "value": "+Inf"
+      }
+    },
+    {
+      "input": "NaN",
+      "error": null,
+      "value": "NaN",
+      "getter": {
+        "value": "NaN"
+      }
+    },
+    {
+      "input": "1_000.5",
+      "error": null,
+      "value": "1000.5",
+      "getter": {
+        "value": "1000.5"
+      }
+    },
+    {
+      "input": ".5",
+      "error": null,
+      "value": "0.5",
+      "getter": {
+        "value": "0.5"
+      }
+    },
+    {
+      "input": "5.",
+      "error": null,
+      "value": "5",
+      "getter": {
+        "value": "5"
+      }
+    },
+    {
+      "input": "1e-7",
+      "error": null,
+      "value": "1e-07",
+      "getter": {
+        "value": "1e-07"
+      }
+    },
+    {
+      "input": "0.0001",
+      "error": null,
+      "value": "0.0001",
+      "getter": {
+        "value": "0.0001"
+      }
+    },
+    {
+      "input": "0.00001",
+      "error": null,
+      "value": "1e-05",
+      "getter": {
+        "value": "1e-05"
+      }
+    },
+    {
+      "input": "123456789",
+      "error": null,
+      "value": "1.23456789e+08",
+      "getter": {
+        "value": "1.23456789e+08"
+      }
+    },
+    {
+      "input": "1.234567e+06",
+      "error": null,
+      "value": "1.234567e+06",
+      "getter": {
+        "value": "1.234567e+06"
+      }
+    },
+    {
+      "input": "-0",
+      "error": null,
+      "value": "-0",
+      "getter": {
+        "value": "-0"
+      }
+    },
+    {
+      "input": "1E3",
+      "error": null,
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": "abc",
+      "error": "must be a number",
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": "1e",
+      "error": "must be a number",
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": "0x1",
+      "error": "must be a number",
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": "",
+      "error": "must be a number",
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": "1..2",
+      "error": "must be a number",
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": "_1",
+      "error": "must be a number",
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": "infinit",
+      "error": "must be a number",
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": "1_",
+      "error": "must be a number",
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": "0x1p",
+      "error": "must be a number",
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": " 1",
+      "error": "must be a number",
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": "1 ",
+      "error": "must be a number",
+      "value": "1000",
+      "getter": {
+        "value": "1000"
+      }
+    },
+    {
+      "input": "1.7976931348623157e308",
+      "error": null,
+      "value": "1.7976931348623157e+308",
+      "getter": {
+        "value": "1.7976931348623157e+308"
+      }
+    },
+    {
+      "input": "1.8e308",
+      "error": "must be a number",
+      "value": "1.7976931348623157e+308",
+      "getter": {
+        "value": "1.7976931348623157e+308"
+      }
+    },
+    {
+      "input": "-1.8e308",
+      "error": "must be a number",
+      "value": "1.7976931348623157e+308",
+      "getter": {
+        "value": "1.7976931348623157e+308"
+      }
+    },
+    {
+      "input": "5e-324",
+      "error": null,
+      "value": "5e-324",
+      "getter": {
+        "value": "5e-324"
+      }
+    },
+    {
+      "input": "1e-400",
+      "error": null,
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "0.1",
+      "error": null,
+      "value": "0.1",
+      "getter": {
+        "value": "0.1"
+      }
+    },
+    {
+      "input": "9007199254740993",
+      "error": null,
+      "value": "9.007199254740992e+15",
+      "getter": {
+        "value": "9.007199254740992e+15"
+      }
+    }
+  ]
+}

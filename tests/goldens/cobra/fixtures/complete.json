@@ -1,0 +1,455 @@
+{
+  "name": "complete",
+  "config": {},
+  "root": {
+    "use": "prog",
+    "short": "Program",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "pflag",
+        "shorthand": "p",
+        "type": "string",
+        "usage": "persistent flag",
+        "persistent": true,
+        "completion": {
+          "kind": "prefix",
+          "values": [
+            "red\tthe colour red",
+            "green",
+            "blue"
+          ],
+          "directive": 4
+        }
+      },
+      {
+        "name": "pbool",
+        "type": "bool",
+        "usage": "persistent bool",
+        "persistent": true
+      },
+      {
+        "name": "rlocal",
+        "type": "string",
+        "usage": "root local"
+      }
+    ],
+    "commands": [
+      {
+        "use": "first",
+        "aliases": [
+          "one"
+        ],
+        "short": "First command",
+        "runnable": true,
+        "valid_args": [
+          "alpha\tA desc",
+          "beta\tB desc",
+          "gamma"
+        ],
+        "arg_aliases": [
+          "delta"
+        ]
+      },
+      {
+        "use": "second",
+        "short": "Second command",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "prefix",
+          "values": [
+            "apple\tfruit",
+            "banana",
+            "_activeHelp_ pick a fruit"
+          ],
+          "directive": 4
+        },
+        "flags": [
+          {
+            "name": "file",
+            "shorthand": "f",
+            "type": "string",
+            "usage": "input file",
+            "filename_exts": [
+              "yaml",
+              "json"
+            ]
+          },
+          {
+            "name": "anyfile",
+            "type": "string",
+            "usage": "any file",
+            "filename_any": true
+          },
+          {
+            "name": "dir",
+            "type": "string",
+            "usage": "a directory",
+            "dirname": true
+          },
+          {
+            "name": "mode",
+            "shorthand": "m",
+            "type": "string",
+            "usage": "the mode",
+            "completion": {
+              "kind": "prefix",
+              "values": [
+                "fast\tquick mode",
+                "slow\tslow mode",
+                "_activeHelp_ choose a mode"
+              ],
+              "directive": 36
+            }
+          },
+          {
+            "name": "count",
+            "type": "int",
+            "usage": "how many",
+            "required": true
+          },
+          {
+            "name": "verbose",
+            "shorthand": "v",
+            "type": "bool",
+            "usage": "verbose"
+          },
+          {
+            "name": "level",
+            "shorthand": "l",
+            "type": "count",
+            "usage": "level"
+          },
+          {
+            "name": "tags",
+            "type": "stringSlice",
+            "usage": "tags"
+          },
+          {
+            "name": "opt",
+            "shorthand": "o",
+            "type": "string",
+            "usage": "optional value",
+            "no_opt_def_val": "yes",
+            "completion": {
+              "kind": "fixed",
+              "values": [
+                "yes",
+                "no"
+              ],
+              "directive": 4
+            }
+          },
+          {
+            "name": "secret",
+            "type": "string",
+            "usage": "hidden",
+            "hidden": true
+          },
+          {
+            "name": "old",
+            "type": "string",
+            "usage": "deprecated",
+            "deprecated": "do not use"
+          }
+        ]
+      },
+      {
+        "use": "echo",
+        "short": "Echo args",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "echo",
+          "directive": 0
+        },
+        "flags": [
+          {
+            "name": "str",
+            "shorthand": "s",
+            "type": "string",
+            "usage": "a string"
+          },
+          {
+            "name": "bool",
+            "shorthand": "b",
+            "type": "bool",
+            "usage": "a bool"
+          }
+        ]
+      },
+      {
+        "use": "hidden",
+        "short": "Hidden",
+        "hidden": true,
+        "runnable": true
+      },
+      {
+        "use": "deprecated",
+        "short": "Deprecated",
+        "deprecated": "no",
+        "runnable": true
+      },
+      {
+        "use": "nested",
+        "short": "Nested parent",
+        "commands": [
+          {
+            "use": "leaf1",
+            "short": "Leaf one",
+            "runnable": true
+          },
+          {
+            "use": "leaf2",
+            "short": "Leaf two",
+            "runnable": true
+          }
+        ]
+      },
+      {
+        "use": "noparse",
+        "short": "No flag parsing",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "echo",
+          "directive": 0
+        },
+        "disable_flag_parsing": true
+      },
+      {
+        "use": "fgroups",
+        "short": "Flag groups",
+        "runnable": true,
+        "flags": [
+          {
+            "name": "ra",
+            "type": "string",
+            "usage": "ra"
+          },
+          {
+            "name": "rb",
+            "type": "string",
+            "usage": "rb"
+          },
+          {
+            "name": "oa",
+            "type": "string",
+            "usage": "oa"
+          },
+          {
+            "name": "ob",
+            "type": "string",
+            "usage": "ob"
+          },
+          {
+            "name": "xa",
+            "type": "string",
+            "usage": "xa"
+          },
+          {
+            "name": "xb",
+            "type": "string",
+            "usage": "xb"
+          }
+        ],
+        "flag_groups": [
+          {
+            "kind": "required_together",
+            "flags": [
+              "ra",
+              "rb"
+            ]
+          },
+          {
+            "kind": "one_required",
+            "flags": [
+              "oa",
+              "ob"
+            ]
+          },
+          {
+            "kind": "mutually_exclusive",
+            "flags": [
+              "xa",
+              "xb"
+            ]
+          }
+        ]
+      },
+      {
+        "use": "multi",
+        "short": "Shorthand clusters",
+        "runnable": true,
+        "flags": [
+          {
+            "name": "aaa",
+            "shorthand": "a",
+            "type": "bool",
+            "default": "false",
+            "usage": "a"
+          },
+          {
+            "name": "sss",
+            "shorthand": "s",
+            "type": "bool",
+            "default": "false",
+            "usage": "s"
+          },
+          {
+            "name": "ddd",
+            "shorthand": "d",
+            "type": "string",
+            "usage": "d",
+            "completion": {
+              "kind": "fixed",
+              "values": [
+                "d1",
+                "d2"
+              ],
+              "directive": 4
+            }
+          }
+        ]
+      },
+      {
+        "use": "positional",
+        "short": "No subcommands after args",
+        "runnable": true,
+        "flags": [
+          {
+            "name": "loc",
+            "type": "bool",
+            "default": "false",
+            "usage": "local"
+          }
+        ],
+        "commands": [
+          {
+            "use": "inner",
+            "short": "Inner",
+            "runnable": true
+          }
+        ]
+      },
+      {
+        "use": "d0",
+        "short": "directive 0",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "fixed",
+          "values": [
+            "x\tdesc x"
+          ],
+          "directive": 0
+        }
+      },
+      {
+        "use": "d1",
+        "short": "directive 1",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "fixed",
+          "values": [
+            "x\tdesc x"
+          ],
+          "directive": 1
+        }
+      },
+      {
+        "use": "d2",
+        "short": "directive 2",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "fixed",
+          "values": [
+            "x\tdesc x"
+          ],
+          "directive": 2
+        }
+      },
+      {
+        "use": "d4",
+        "short": "directive 4",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "fixed",
+          "values": [
+            "x\tdesc x"
+          ],
+          "directive": 4
+        }
+      },
+      {
+        "use": "d8",
+        "short": "directive 8",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "fixed",
+          "values": [
+            "x\tdesc x"
+          ],
+          "directive": 8
+        }
+      },
+      {
+        "use": "d16",
+        "short": "directive 16",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "fixed",
+          "values": [
+            "x\tdesc x"
+          ],
+          "directive": 16
+        }
+      },
+      {
+        "use": "d32",
+        "short": "directive 32",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "fixed",
+          "values": [
+            "x\tdesc x"
+          ],
+          "directive": 32
+        }
+      },
+      {
+        "use": "d6",
+        "short": "directive 6",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "fixed",
+          "values": [
+            "x\tdesc x"
+          ],
+          "directive": 6
+        }
+      },
+      {
+        "use": "d63",
+        "short": "directive 63",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "fixed",
+          "values": [
+            "x\tdesc x"
+          ],
+          "directive": 63
+        }
+      },
+      {
+        "use": "d64",
+        "short": "directive 64",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "fixed",
+          "values": [
+            "x\tdesc x"
+          ],
+          "directive": 64
+        }
+      }
+    ]
+  }
+}

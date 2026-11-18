@@ -1,0 +1,14 @@
+      --p1 path           set path here
+      --p2 string         one ` backquote
+      --p3 a              a and `b`
+      --p4[=true|false]   bool ignored placeholder
+      --p5 name           boolfunc name placeholder
+      --p6 value          func default placeholder
+  -p, --p7                empty placeholder
+      --p8 bool[=true]    custom bool placeholder
+      --p9 float          float
+      --p10 int           int64
+      --p11 uint          uint64
+      --p12 float32       float32
+      --p13 custom        custom
+      --p14 é            é non-ascii placeholder

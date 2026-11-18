@@ -1,0 +1,48 @@
+{
+  "input": {
+    "name": "zero_value_by_type",
+    "set": {
+      "name": "test",
+      "sort_flags": false,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "int16",
+        "name": "zv-int16",
+        "usage": "u"
+      },
+      {
+        "kind": "float64Slice",
+        "name": "zv-float64Slice",
+        "usage": "u"
+      },
+      {
+        "kind": "stringToString",
+        "name": "zv-stringToString",
+        "usage": "u"
+      },
+      {
+        "kind": "bytesHex",
+        "name": "zv-bytesHex",
+        "usage": "u"
+      },
+      {
+        "kind": "time",
+        "name": "zv-time",
+        "usage": "u"
+      },
+      {
+        "kind": "custom",
+        "name": "zv-custom",
+        "usage": "u"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0
+  ]
+}

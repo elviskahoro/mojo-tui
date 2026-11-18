@@ -1,0 +1,499 @@
+[
+  {
+    "step": "SetValue (cursor at end)",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 32,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 31,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 30,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 29,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 28,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 27,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 26,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 25,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 24,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 23,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 22,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 21,
+    "err": "",
+    "view_plain": "> tuvwxyz0123"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 20,
+    "err": "",
+    "view_plain": "> stuvwxyz012"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 19,
+    "err": "",
+    "view_plain": "> rstuvwxyz01"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 18,
+    "err": "",
+    "view_plain": "> qrstuvwxyz0"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 17,
+    "err": "",
+    "view_plain": "> pqrstuvwxyz"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 16,
+    "err": "",
+    "view_plain": "> opqrstuvwxy"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 15,
+    "err": "",
+    "view_plain": "> nopqrstuvwx"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 14,
+    "err": "",
+    "view_plain": "> mnopqrstuvw"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 13,
+    "err": "",
+    "view_plain": "> lmnopqrstuv"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 12,
+    "err": "",
+    "view_plain": "> klmnopqrstu"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 11,
+    "err": "",
+    "view_plain": "> 界klmnopqrs"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 10,
+    "err": "",
+    "view_plain": "> 世界klmnopq"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 9,
+    "err": "",
+    "view_plain": "> j世界klmnop"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 8,
+    "err": "",
+    "view_plain": "> ij世界klmno"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 7,
+    "err": "",
+    "view_plain": "> hij世界klmn"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 6,
+    "err": "",
+    "view_plain": "> ghij世界klm"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 5,
+    "err": "",
+    "view_plain": "> fghij世界kl"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 4,
+    "err": "",
+    "view_plain": "> efghij世界k"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 3,
+    "err": "",
+    "view_plain": "> defghij世界"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 2,
+    "err": "",
+    "view_plain": "> cdefghij世 "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 1,
+    "err": "",
+    "view_plain": "> bcdefghij世"
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 0,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 0,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "left",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 0,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 1,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 2,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 3,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 4,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 5,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 6,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 7,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 8,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 9,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 10,
+    "err": "",
+    "view_plain": "> bcdefghij  "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 11,
+    "err": "",
+    "view_plain": "> cdefghij世 "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 12,
+    "err": "",
+    "view_plain": "> efghij世界 "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 13,
+    "err": "",
+    "view_plain": "> fghij世界k "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 14,
+    "err": "",
+    "view_plain": "> ghij世界kl "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 15,
+    "err": "",
+    "view_plain": "> hij世界klm "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 16,
+    "err": "",
+    "view_plain": "> ij世界klmn "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 17,
+    "err": "",
+    "view_plain": "> j世界klmno "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 18,
+    "err": "",
+    "view_plain": "> 世界klmnop "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 19,
+    "err": "",
+    "view_plain": "> 界klmnopq  "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 20,
+    "err": "",
+    "view_plain": "> 界klmnopqr "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 21,
+    "err": "",
+    "view_plain": "> klmnopqrs  "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 22,
+    "err": "",
+    "view_plain": "> klmnopqrst "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 23,
+    "err": "",
+    "view_plain": "> lmnopqrstu "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 24,
+    "err": "",
+    "view_plain": "> mnopqrstuv "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 25,
+    "err": "",
+    "view_plain": "> nopqrstuvw "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 26,
+    "err": "",
+    "view_plain": "> opqrstuvwx "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 27,
+    "err": "",
+    "view_plain": "> pqrstuvwxy "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 28,
+    "err": "",
+    "view_plain": "> qrstuvwxyz "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 29,
+    "err": "",
+    "view_plain": "> rstuvwxyz0 "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 30,
+    "err": "",
+    "view_plain": "> stuvwxyz01 "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 31,
+    "err": "",
+    "view_plain": "> tuvwxyz012 "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 32,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 32,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "right",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 32,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  },
+  {
+    "step": "home",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 0,
+    "err": "",
+    "view_plain": "> abcdefghij "
+  },
+  {
+    "step": "end",
+    "value": "abcdefghij世界klmnopqrstuvwxyz0123",
+    "position": 32,
+    "err": "",
+    "view_plain": "> uvwxyz0123 "
+  }
+]

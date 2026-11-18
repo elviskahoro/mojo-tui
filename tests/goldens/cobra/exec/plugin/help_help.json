@@ -1,0 +1,15 @@
+{
+  "fixture": "plugin",
+  "argv": [
+    "help",
+    "help"
+  ],
+  "writers": "set",
+  "out": "Help provides help for any command in the application.\nSimply type kubectl plugin help [path to command] for full details.\n\nUsage:\n  kubectl plugin help [command] [flags]\n\nFlags:\n  -h, --help[=true|false]   help for help\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "kubectl plugin help",
+  "changed_flags": []
+}

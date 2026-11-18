@@ -1,0 +1,8 @@
+Command "olds" is deprecated, use news instead
+Old sub
+
+Usage:
+  root olds [flags]
+
+Flags:
+  -h, --help[=true|false]   help for olds

@@ -1,0 +1,5 @@
+{
+  "error": null,
+  "stdin": "nope.txt\nREADME.md\n",
+  "value": "README.md"
+}

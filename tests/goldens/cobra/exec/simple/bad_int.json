@@ -1,0 +1,15 @@
+{
+  "fixture": "simple",
+  "argv": [
+    "--int1",
+    "abc"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple --string1 x\n  simple -b=false\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n\nFlags:\n      --arr stringArray          a string array flag\n      --bool1[=true|false]       a bool flag\n      --bool2[=true|false]       a bool flag (default true)\n  -b, --bool3[=true|false]       a bool flag (default true)\n      --color color[=\"always\"]   when to use color (default \"auto\")\n  -d, --dur duration             a duration flag (default 1m30s)\n      --float1 float             a float flag\n  -f, --float3 float             a float flag (default 10)\n  -h, --help[=true|false]        help for simple\n      --int1 int                 an int flag\n      --int2 int                 an int flag (default 10)\n  -i, --int3 int                 an int flag (default 10)\n      --ints ints                an int slice flag (default [1,2])\n      --labels stringToString    a map flag (default [])\n      --string1 string           a string flag (default \"default-value\")\n      --string2 string           a string flag\n  -s, --string3 string           a string flag\n  -t, --tags strings             a string slice flag (default [a,b])\n  -v, --verbose count            a count flag\n\nUse \"simple [command] --help\" for more information about a command.\n\n",
+  "err": "Error: invalid argument \"abc\" for \"--int1\" flag: must be an integer\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "invalid argument \"abc\" for \"--int1\" flag: must be an integer",
+  "command_path": "simple",
+  "changed_flags": []
+}

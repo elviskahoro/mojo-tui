@@ -1,0 +1,11 @@
+Usage:
+  prog multi [flags]
+
+Flags:
+  -a, --aaa[=true|false]   a
+  -d, --ddd string         d
+  -s, --sss[=true|false]   s
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

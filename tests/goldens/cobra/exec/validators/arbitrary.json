@@ -1,0 +1,16 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "arbitrary",
+    "x",
+    "y"
+  ],
+  "writers": "set",
+  "out": "run: root arbitrary args=[\"x\",\"y\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root arbitrary",
+  "changed_flags": []
+}

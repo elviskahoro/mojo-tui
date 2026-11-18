@@ -1,0 +1,5 @@
+{
+  "error": null,
+  "stdin": "toolongvalue\nabcdef\nabc\n",
+  "value": "abc"
+}

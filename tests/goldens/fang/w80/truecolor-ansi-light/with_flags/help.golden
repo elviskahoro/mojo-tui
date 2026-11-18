@@ -1,0 +1,30 @@
+
+  [30mLong help[m                                                                     
+         
+  [1;34mUSAGE[m  
+         
+    [30msimple [command] [--flags][m  
+            
+  [1;34mCOMMANDS[m  
+            
+    [36mcompletion[m [command]  [30mGenerate the autocompletion script for the specified shell[m
+    [36mhelp[m [command]        [30mHelp about any command[m
+         
+  [1;34mFLAGS[m  
+         
+    [35m--bool1[m               [30mA bool flag[m
+    [35m--bool2[m               [30mA bool flag[m[95m (true)[m
+    [35m-b --bool3[m            [30mA bool flag[m[95m (true)[m
+    [35m--float1[m              [30mA float flag[m
+    [35m--float2[m              [30mA float flag[m[95m (10)[m
+    [35m-f --float3[m           [30mA float flag[m[95m (10)[m
+    [35m-h --help[m             [30mHelp for simple[m
+    [35m--int1[m                [30mAn int flag[m
+    [35m--int2[m                [30mAn int flag[m[95m (10)[m
+    [35m-i --int3[m             [30mAn int flag[m[95m (10)[m
+    [35m--no-help[m             
+    [35m--string1[m             [30mA string flag[m[95m (default-value)[m
+    [35m--string2[m             [30mA string flag[m
+    [35m-s --string3[m          [30mA string flag[m
+    [35m-v --version[m          [30mVersion for simple[m
+

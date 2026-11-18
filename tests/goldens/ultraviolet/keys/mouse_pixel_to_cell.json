@@ -1,0 +1,13 @@
+{
+  "title": "MousePixelToCell",
+  "cases": [
+    {"in":{"x":0,"y":0},"out":{"button":1,"mod":4,"x":0,"y":0},"winsize":{"col":80,"row":24,"xpixel":800,"ypixel":480}},
+    {"in":{"x":9,"y":19},"out":{"button":1,"mod":4,"x":0,"y":0},"winsize":{"col":80,"row":24,"xpixel":800,"ypixel":480}},
+    {"in":{"x":10,"y":20},"out":{"button":1,"mod":4,"x":1,"y":1},"winsize":{"col":80,"row":24,"xpixel":800,"ypixel":480}},
+    {"in":{"x":799,"y":479},"out":{"button":1,"mod":4,"x":79,"y":23},"winsize":{"col":80,"row":24,"xpixel":800,"ypixel":480}},
+    {"in":{"x":100,"y":100},"out":{"button":1,"mod":4,"x":0,"y":0},"winsize":{"col":80,"row":24,"xpixel":0,"ypixel":0}},
+    {"in":{"x":100,"y":100},"out":{"button":1,"mod":4,"x":10,"y":0},"winsize":{"col":80,"row":24,"xpixel":800,"ypixel":0}},
+    {"in":{"x":100,"y":100},"out":{"button":1,"mod":4,"x":0,"y":5},"winsize":{"col":80,"row":24,"xpixel":0,"ypixel":480}},
+    {"in":{"x":1000,"y":1000},"out":{"button":1,"mod":4,"x":124,"y":50},"winsize":{"col":200,"row":50,"xpixel":1601,"ypixel":999}}
+  ]
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "key": "(initial)",
+    "cursor": 0,
+    "view_plain": " #    Name              Stars  \n 1    Item number 1     *      \n 2    Item number 2     **     \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** "
+  },
+  {
+    "key": "down",
+    "cursor": 1,
+    "view_plain": " #    Name              Stars  \n 1    Item number 1     *      \n 2    Item number 2     **     \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** "
+  },
+  {
+    "key": "j",
+    "cursor": 2,
+    "view_plain": " #    Name              Stars  \n 1    Item number 1     *      \n 2    Item number 2     **     \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** "
+  },
+  {
+    "key": "j",
+    "cursor": 3,
+    "view_plain": " #    Name              Stars  \n 1    Item number 1     *      \n 2    Item number 2     **     \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** "
+  },
+  {
+    "key": "j",
+    "cursor": 4,
+    "view_plain": " #    Name              Stars  \n 1    Item number 1     *      \n 2    Item number 2     **     \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** "
+  },
+  {
+    "key": "j",
+    "cursor": 5,
+    "view_plain": " #    Name              Stars  \n 1    Item number 1     *      \n 2    Item number 2     **     \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** "
+  },
+  {
+    "key": "j",
+    "cursor": 6,
+    "view_plain": " #    Name              Stars  \n 2    Item number 2     **     \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** \n 7    Item number 7            "
+  },
+  {
+    "key": "j",
+    "cursor": 7,
+    "view_plain": " #    Name              Stars  \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** \n 7    Item number 7            \n 8    Item number 8     *      "
+  },
+  {
+    "key": "pgdown",
+    "cursor": 13,
+    "view_plain": " #    Name              Stars  \n 9    Item number 9     **     \n 10   Item number 10    ***    \n 11   Item number 11    ****   \n 12   Item number 12    *****  \n 13   Item number 13    ****** \n 14   Item number 14           "
+  },
+  {
+    "key": "f",
+    "cursor": 19,
+    "view_plain": " #    Name              Stars  \n 15   Item number 15    *      \n 16   Item number 16    **     \n 17   Item number 17    ***    \n 18   Item number 18    ****   \n 19   Item number 19    *****  \n 20   Item number 20    ****** "
+  },
+  {
+    "key": "space",
+    "cursor": 19,
+    "view_plain": " #    Name              Stars  \n 15   Item number 15    *      \n 16   Item number 16    **     \n 17   Item number 17    ***    \n 18   Item number 18    ****   \n 19   Item number 19    *****  \n 20   Item number 20    ****** "
+  },
+  {
+    "key": "d",
+    "cursor": 19,
+    "view_plain": " #    Name              Stars  \n 15   Item number 15    *      \n 16   Item number 16    **     \n 17   Item number 17    ***    \n 18   Item number 18    ****   \n 19   Item number 19    *****  \n 20   Item number 20    ****** "
+  },
+  {
+    "key": "ctrl+d",
+    "cursor": 19,
+    "view_plain": " #    Name              Stars  \n 15   Item number 15    *      \n 16   Item number 16    **     \n 17   Item number 17    ***    \n 18   Item number 18    ****   \n 19   Item number 19    *****  \n 20   Item number 20    ****** "
+  },
+  {
+    "key": "up",
+    "cursor": 18,
+    "view_plain": " #    Name              Stars  \n 14   Item number 14           \n 15   Item number 15    *      \n 16   Item number 16    **     \n 17   Item number 17    ***    \n 18   Item number 18    ****   \n 19   Item number 19    *****  "
+  },
+  {
+    "key": "k",
+    "cursor": 17,
+    "view_plain": " #    Name              Stars  \n 14   Item number 14           \n 15   Item number 15    *      \n 16   Item number 16    **     \n 17   Item number 17    ***    \n 18   Item number 18    ****   \n 19   Item number 19    *****  "
+  },
+  {
+    "key": "b",
+    "cursor": 11,
+    "view_plain": " #    Name              Stars  \n 9    Item number 9     **     \n 10   Item number 10    ***    \n 11   Item number 11    ****   \n 12   Item number 12    *****  \n 13   Item number 13    ****** \n 14   Item number 14           "
+  },
+  {
+    "key": "pgup",
+    "cursor": 5,
+    "view_plain": " #    Name              Stars  \n 6    Item number 6     ****** \n 7    Item number 7            \n 8    Item number 8     *      \n 9    Item number 9     **     \n 10   Item number 10    ***    \n 11   Item number 11    ****   "
+  },
+  {
+    "key": "u",
+    "cursor": 2,
+    "view_plain": " #    Name              Stars  \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** \n 7    Item number 7            \n 8    Item number 8     *      "
+  },
+  {
+    "key": "ctrl+u",
+    "cursor": 0,
+    "view_plain": " #    Name              Stars  \n 1    Item number 1     *      \n 2    Item number 2     **     \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** "
+  },
+  {
+    "key": "G",
+    "cursor": 19,
+    "view_plain": " #    Name              Stars  \n 15   Item number 15    *      \n 16   Item number 16    **     \n 17   Item number 17    ***    \n 18   Item number 18    ****   \n 19   Item number 19    *****  \n 20   Item number 20    ****** "
+  },
+  {
+    "key": "end",
+    "cursor": 19,
+    "view_plain": " #    Name              Stars  \n 15   Item number 15    *      \n 16   Item number 16    **     \n 17   Item number 17    ***    \n 18   Item number 18    ****   \n 19   Item number 19    *****  \n 20   Item number 20    ****** "
+  },
+  {
+    "key": "g",
+    "cursor": 0,
+    "view_plain": " #    Name              Stars  \n 1    Item number 1     *      \n 2    Item number 2     **     \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** "
+  },
+  {
+    "key": "home",
+    "cursor": 0,
+    "view_plain": " #    Name              Stars  \n 1    Item number 1     *      \n 2    Item number 2     **     \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** "
+  },
+  {
+    "key": "down while blurred (ignored)",
+    "cursor": 0,
+    "view_plain": " #    Name              Stars  \n 1    Item number 1     *      \n 2    Item number 2     **     \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** "
+  },
+  {
+    "key": "MoveDown(3) while blurred",
+    "cursor": 3,
+    "view_plain": " #    Name              Stars  \n 1    Item number 1     *      \n 2    Item number 2     **     \n 3    Item number 3     ***    \n 4    Item number 4     ****   \n 5    Item number 5     *****  \n 6    Item number 6     ****** "
+  },
+  {
+    "key": "SetCursor(50) clamps",
+    "cursor": 19,
+    "view_plain": " #    Name              Stars  \n 14   Item number 14           \n 15   Item number 15    *      \n 16   Item number 16    **     \n 17   Item number 17    ***    \n 18   Item number 18    ****   \n 19   Item number 19    *****  "
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "input": {
+    "name": "boundary_04",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "duration",
+        "name": "flag",
+        "short": "f",
+        "default": "5s",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=-9223372036854775808ns"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "duration",
+        "value": "-2562047h47m16.854775808s",
+        "def_value": "5s",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "-9223372036854775808"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag duration   the flag (default 5s)\n"
+  }
+}

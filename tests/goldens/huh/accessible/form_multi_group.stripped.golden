@@ -1,0 +1,19 @@
+Welcome
+Accessible mode asks every field.
+
+Name 
+Color 
+1. Red
+2. Blue
+Enter a number between 1 and 2: 
+Toppings 
+Select up to 2 options.
+1.   Cheese
+2.   Olives
+0.   Confirm selection
+Enter a number between 0 and 2: 
+1. ✓ Cheese
+2.   Olives
+0.   Confirm selection
+Enter a number between 0 and 2: 
+Done? [y/N] 

@@ -1,0 +1,138 @@
+{
+  "ext_alphabet": [
+    "--",
+    "-",
+    "",
+    "-a",
+    "-ab",
+    "-n5",
+    "-n",
+    "-n=",
+    "--name",
+    "--name=v",
+    "--unknown",
+    "--unknown=1",
+    "-u",
+    "-uk",
+    "-h",
+    "value",
+    "-1",
+    "-v",
+    "-vv",
+    "-vab",
+    "-o",
+    "-ox",
+    "-x",
+    "-x3",
+    "-t",
+    "-q",
+    "--old",
+    "-s",
+    "a,b",
+    "--list=c",
+    "-d",
+    "1s",
+    "-r",
+    "1e3",
+    "--tri=maybe",
+    "x"
+  ],
+  "flags": [
+    {
+      "kind": "bool",
+      "name": "alpha",
+      "short": "a",
+      "usage": "alpha usage"
+    },
+    {
+      "kind": "bool",
+      "name": "beta",
+      "short": "b",
+      "usage": "beta usage"
+    },
+    {
+      "kind": "int",
+      "name": "num",
+      "short": "n",
+      "usage": "num usage"
+    },
+    {
+      "kind": "string",
+      "name": "name",
+      "usage": "name usage"
+    },
+    {
+      "kind": "count",
+      "name": "verbose",
+      "short": "v",
+      "usage": "verbose usage"
+    },
+    {
+      "kind": "string",
+      "name": "opt",
+      "short": "o",
+      "usage": "opt usage",
+      "no_opt_def_val": "dflt"
+    },
+    {
+      "kind": "stringSlice",
+      "name": "list",
+      "short": "s",
+      "usage": "list usage"
+    },
+    {
+      "kind": "duration",
+      "name": "dur",
+      "short": "d",
+      "usage": "dur usage"
+    },
+    {
+      "kind": "float64",
+      "name": "ratio",
+      "short": "r",
+      "usage": "ratio usage"
+    },
+    {
+      "kind": "int",
+      "name": "level",
+      "short": "x",
+      "usage": "level usage",
+      "no_opt_def_val": "9"
+    },
+    {
+      "kind": "tristate",
+      "name": "tri",
+      "short": "t",
+      "usage": "tri usage"
+    },
+    {
+      "kind": "bool",
+      "name": "old",
+      "short": "q",
+      "usage": "old usage",
+      "deprecated": "use --alpha",
+      "shorthand_deprecated": "use -a"
+    }
+  ],
+  "note": "every fuzz_*.json file records its set config; each row is parsed on a fresh set",
+  "spec_alphabet": [
+    "--",
+    "-",
+    "",
+    "-a",
+    "-ab",
+    "-n5",
+    "-n",
+    "-n=",
+    "--name",
+    "--name=",
+    "--name=v",
+    "--unknown",
+    "-u",
+    "-h",
+    "--help",
+    "value",
+    "-1",
+    "---x"
+  ]
+}

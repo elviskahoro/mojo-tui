@@ -1,0 +1,17 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "min2",
+    "a",
+    "b",
+    "c"
+  ],
+  "writers": "set",
+  "out": "run: root min2 args=[\"a\",\"b\",\"c\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root min2",
+  "changed_flags": []
+}

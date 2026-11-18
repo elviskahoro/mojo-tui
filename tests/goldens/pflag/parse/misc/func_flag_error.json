@@ -1,0 +1,66 @@
+{
+  "input": {
+    "name": "func_flag_error",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "func",
+        "name": "flag1",
+        "short": "f",
+        "usage": "flag1 usage"
+      }
+    ],
+    "args": [
+      "-f",
+      "bad"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"bad\" for \"-f, --flag1\" flag: callback rejected bad",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag1",
+      "value": "bad",
+      "cause": "callback rejected bad"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag1"
+    ],
+    "visit_order": [],
+    "callbacks": [
+      [
+        "flag1",
+        "bad"
+      ]
+    ],
+    "flags": [
+      {
+        "name": "flag1",
+        "shorthand": "f",
+        "type": "func",
+        "value": "",
+        "def_value": "",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": ""
+      }
+    ],
+    "flag_usages": "  -f, --flag1 value   flag1 usage\n"
+  }
+}

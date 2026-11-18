@@ -1,0 +1,22 @@
+{
+  "fixture": "simple",
+  "argv": [
+    "completion",
+    "zsh",
+    "--help"
+  ],
+  "writers": "set",
+  "out": "Generate the autocompletion script for the zsh shell.\n\nIf shell completion is not already enabled in your environment you will need\nto enable it.  You can execute the following once:\n\n\techo \"autoload -U compinit; compinit\" >> ~/.zshrc\n\nTo load completions in your current shell session:\n\n\tsource <(simple completion zsh)\n\nTo load completions for every new session, execute once:\n\n#### Linux:\n\n\tsimple completion zsh > \"${fpath[1]}/_simple\"\n\n#### macOS:\n\n\tsimple completion zsh > $(brew --prefix)/share/zsh/site-functions/_simple\n\nYou will need to start a new shell for this setup to take effect.\n\nUsage:\n  simple completion zsh [flags]\n\nFlags:\n  -h, --help[=true|false]              help for zsh\n      --no-descriptions[=true|false]   disable completion descriptions\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "simple completion zsh",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

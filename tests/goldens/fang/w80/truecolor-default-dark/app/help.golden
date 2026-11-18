@@ -1,0 +1,43 @@
+
+  [38;2;223;219;221mApp is a demo CLI used to pin fang's help, error and version output.[m          
+  [38;2;223;219;221m[m                                                                              
+  [38;2;223;219;221mIt has persistent flags, aliases, hidden and deprecated commands, argument[m    
+  [38;2;223;219;221mvalidators and flag groups.[m                                                   
+         
+  [1;38;2;107;80;255mUSAGE[m  
+         
+  [48;2;47;46;54m                                           [m
+  [48;2;47;46;54m  [m[38;2;223;219;221;48;2;47;46;54m[38;2;114;114;255;48;2;47;46;54mapp[m[38;2;96;95;107;48;2;47;46;54m [command][m[38;2;96;95;107;48;2;47;46;54m [--flags][m[m[48;2;47;46;54m  [m[48;2;47;46;54m                [m
+  [48;2;47;46;54m                                           [m
+            
+  [1;38;2;107;80;255mEXAMPLES[m  
+            
+  [48;2;47;46;54m                                           [m
+  [48;2;47;46;54m  [m[38;2;223;219;221;48;2;47;46;54m[38;2;114;114;255;48;2;47;46;54mapp[m[38;2;96;95;107;48;2;47;46;54m [m[38;2;255;121;208;48;2;47;46;54mserve[m[38;2;96;95;107;48;2;47;46;54m [m[38;2;18;199;143;48;2;47;46;54m--addr=[m[38;2;223;219;221;48;2;47;46;54m:9090[m[38;2;96;95;107;48;2;47;46;54m [m[38;2;18;199;143;48;2;47;46;54m-c[m[38;2;96;95;107;48;2;47;46;54m [m[38;2;223;219;221;48;2;47;46;54m./config.toml[m[m[48;2;47;46;54m  [m
+  [48;2;47;46;54m  [m[38;2;223;219;221;48;2;47;46;54m[38;2;114;114;255;48;2;47;46;54mapp[m[38;2;96;95;107;48;2;47;46;54m [m[38;2;255;121;208;48;2;47;46;54mdb[m[38;2;96;95;107;48;2;47;46;54m [m[38;2;255;121;208;48;2;47;46;54mmigrate[m[38;2;96;95;107;48;2;47;46;54m [m[38;2;223;219;221;48;2;47;46;54m42[m[m[48;2;47;46;54m  [m[48;2;47;46;54m                      [m
+  [48;2;47;46;54m                                           [m
+            
+  [1;38;2;107;80;255mCOMMANDS[m  
+            
+    [38;2;255;121;208mcheck <a> <b>...[m        [38;2;223;219;221mNeeds at least two args[m
+    [38;2;255;121;208mcompletion[m[38;2;96;95;107m [command][m    [38;2;223;219;221mGenerate the autocompletion script for the specified shell[m
+    [38;2;255;121;208mdb[m[38;2;96;95;107m [command][m[38;2;96;95;107m [--flags][m  [38;2;223;219;221mDatabase commands[m
+    [38;2;255;121;208mfail[m                    [38;2;223;219;221mReturns a long non-usage error[m
+    [38;2;255;121;208mfail-empty[m              [38;2;223;219;221mReturns an empty error message[m
+    [38;2;255;121;208mfail-multiline[m          [38;2;223;219;221mReturns a multi-line error[m
+    [38;2;255;121;208mfail-usage[m              [38;2;223;219;221mReturns a user error that looks like a usage error[m
+    [38;2;255;121;208mhelp[m[38;2;96;95;107m [command][m          [38;2;223;219;221mHelp about any command[m
+    [38;2;255;121;208mlogin[m[38;2;96;95;107m [--flags][m         [38;2;223;219;221mFlags with requirements and groups[m
+    [38;2;255;121;208mnone[m                    [38;2;223;219;221mAccepts no args[m
+    [38;2;255;121;208mone[m[38;2;96;95;107m [x][m                 [38;2;223;219;221mAccepts at most one arg[m
+    [38;2;255;121;208mpick[m[38;2;96;95;107m [color][m            [38;2;223;219;221mPick a colour[m
+    [38;2;255;121;208mserve[m[38;2;96;95;107m [port][m[38;2;96;95;107m [--flags][m  [38;2;223;219;221mStart the HTTP server[m
+         
+  [1;38;2;107;80;255mFLAGS[m  
+         
+    [38;2;18;199;143m-c --config[m             [38;2;223;219;221mConfig file path[m
+    [38;2;18;199;143m-h --help[m               [38;2;223;219;221mHelp for app[m
+    [38;2;18;199;143m--log-level[m             [38;2;223;219;221mLog level: debug, info, warn, error[m[38;2;133;131;146m (info)[m
+    [38;2;18;199;143m-V --verbose[m            [38;2;223;219;221mIncrease verbosity (repeatable)[m
+    [38;2;18;199;143m-v --version[m            [38;2;223;219;221mVersion for app[m
+

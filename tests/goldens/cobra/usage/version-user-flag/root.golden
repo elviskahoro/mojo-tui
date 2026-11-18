@@ -1,0 +1,5 @@
+Usage:
+  root [flags]
+
+Flags:
+      --version[=true|false]   user version flag

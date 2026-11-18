@@ -1,0 +1,11 @@
+directive 4
+
+Usage:
+  prog d4 [flags]
+
+Flags:
+  -h, --help[=true|false]   help for d4
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

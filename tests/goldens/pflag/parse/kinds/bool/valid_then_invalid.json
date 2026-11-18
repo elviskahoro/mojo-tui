@@ -1,0 +1,67 @@
+{
+  "input": {
+    "name": "valid_then_invalid",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "flag",
+        "short": "f",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=true",
+      "--flag=yes",
+      "pos"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"yes\" for \"-f, --flag\" flag: must be true or false",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "yes",
+      "cause": "must be true or false"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag[=true|false]   the flag\n"
+  }
+}

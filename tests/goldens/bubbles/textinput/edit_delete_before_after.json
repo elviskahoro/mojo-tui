@@ -1,0 +1,37 @@
+[
+  {
+    "step": "SetValue(\"hello world\") SetCursor(5)",
+    "value": "hello world",
+    "position": 5,
+    "err": "",
+    "view_plain": "> hello world"
+  },
+  {
+    "step": "ctrl+k",
+    "value": "hello",
+    "position": 5,
+    "err": "",
+    "view_plain": "> hello "
+  },
+  {
+    "step": "ctrl+a",
+    "value": "hello",
+    "position": 0,
+    "err": "",
+    "view_plain": "> hello"
+  },
+  {
+    "step": "ctrl+e",
+    "value": "hello",
+    "position": 5,
+    "err": "",
+    "view_plain": "> hello "
+  },
+  {
+    "step": "ctrl+u",
+    "value": "",
+    "position": 0,
+    "err": "",
+    "view_plain": ">  "
+  }
+]

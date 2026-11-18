@@ -1,0 +1,80 @@
+{
+  "input": {
+    "name": "custom_normalized_names",
+    "set": {
+      "name": "normalized",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "alias_old_valid",
+      "normalizer_after": 2
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "valid-flag",
+        "usage": "bool value"
+      },
+      {
+        "kind": "bool",
+        "name": "some-other-flag",
+        "usage": "bool value"
+      }
+    ],
+    "args": [
+      "--old_valid_flag",
+      "--some-other_flag"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 2,
+    "visit_all_order": [
+      "some.other.flag",
+      "valid.flag"
+    ],
+    "visit_order": [
+      "some.other.flag",
+      "valid.flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "some.other.flag",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "valid.flag",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      }
+    ],
+    "flag_usages": "      --some.other.flag[=true|false]   bool value\n      --valid.flag[=true|false]        bool value\n"
+  }
+}

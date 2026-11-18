@@ -1,0 +1,50 @@
+{
+  "observations": [
+    {
+      "step": "set error",
+      "value": null
+    },
+    {
+      "step": "f",
+      "value": {
+        "args": [],
+        "flags": [
+          {
+            "name": "valid.flag",
+            "shorthand": "",
+            "type": "bool",
+            "value": "true",
+            "def_value": "false",
+            "no_opt_def_val": "true",
+            "changed": true,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "getter": {
+              "value": true
+            }
+          }
+        ],
+        "visit_all_order": [
+          "valid.flag"
+        ],
+        "visit_order": [
+          "valid.flag"
+        ]
+      }
+    },
+    {
+      "step": "Changed(valid-flag)",
+      "value": true
+    },
+    {
+      "step": "NFlag",
+      "value": 1
+    }
+  ],
+  "steps": [
+    "Bool valid_flag",
+    "Set(valid_flag, true)",
+    "SetNormalizeFunc(word_sep_dot)"
+  ]
+}

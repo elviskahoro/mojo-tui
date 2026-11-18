@@ -1,0 +1,15 @@
+{
+  "fixture": "traverse",
+  "argv": [
+    "child",
+    "x"
+  ],
+  "writers": "set",
+  "out": "run: root child args=[\"x\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root child",
+  "changed_flags": []
+}

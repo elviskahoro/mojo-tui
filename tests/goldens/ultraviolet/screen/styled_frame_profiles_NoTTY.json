@@ -1,0 +1,15 @@
+{
+  "setup": {
+    "height": 2,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 20,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "Display(styled)",
+      "out": "\r\u001b[Jred blue\r\ncurly"
+    }
+  ]
+}

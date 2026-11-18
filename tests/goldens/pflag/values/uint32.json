@@ -1,0 +1,202 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "uint32",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag uint32   usage text\n",
+      "getter": {
+        "value": "0"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "0",
+      "type": "uint32",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag uint32   usage text\n",
+      "getter": {
+        "value": "0"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "32",
+      "type": "uint32",
+      "def_value": "32",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag uint32   usage text (default 32)\n",
+      "getter": {
+        "value": "32"
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "42",
+      "error": null,
+      "value": "42",
+      "getter": {
+        "value": "42"
+      }
+    },
+    {
+      "input": "0x1F",
+      "error": null,
+      "value": "31",
+      "getter": {
+        "value": "31"
+      }
+    },
+    {
+      "input": "0o17",
+      "error": null,
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "017",
+      "error": null,
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "-1",
+      "error": "must be a non-negative integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "+1",
+      "error": "must be a non-negative integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "abc",
+      "error": "must be a non-negative integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": " 1",
+      "error": "must be a non-negative integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "4294967295",
+      "error": null,
+      "value": "4294967295",
+      "getter": {
+        "value": "4294967295"
+      }
+    },
+    {
+      "input": "4294967296",
+      "error": "must be a non-negative integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    }
+  ],
+  "kind": "uint32",
+  "sequential_value_set": [
+    {
+      "input": "42",
+      "error": null,
+      "value": "42",
+      "getter": {
+        "value": "42"
+      }
+    },
+    {
+      "input": "0x1F",
+      "error": null,
+      "value": "31",
+      "getter": {
+        "value": "31"
+      }
+    },
+    {
+      "input": "0o17",
+      "error": null,
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "017",
+      "error": null,
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "-1",
+      "error": "must be a non-negative integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "+1",
+      "error": "must be a non-negative integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "abc",
+      "error": "must be a non-negative integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": " 1",
+      "error": "must be a non-negative integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "4294967295",
+      "error": null,
+      "value": "4294967295",
+      "getter": {
+        "value": "4294967295"
+      }
+    },
+    {
+      "input": "4294967296",
+      "error": "must be a non-negative integer",
+      "value": "4294967295",
+      "getter": {
+        "value": "4294967295"
+      }
+    }
+  ]
+}

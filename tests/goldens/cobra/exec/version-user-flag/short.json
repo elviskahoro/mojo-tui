@@ -1,0 +1,14 @@
+{
+  "fixture": "version-user-flag",
+  "argv": [
+    "-v"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help for root\n      --version[=true|false]   user version flag\n\n",
+  "err": "Error: unknown shorthand flag: 'v' in -v\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown shorthand flag: 'v' in -v",
+  "command_path": "root",
+  "changed_flags": []
+}

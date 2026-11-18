@@ -1,0 +1,65 @@
+[
+  {
+    "step": "initial",
+    "y_offset": 0,
+    "selected_value": "~/charm",
+    "selected_line_offset": 0,
+    "viewport_y_offset": 0,
+    "root_size": 7,
+    "view_plain": "→ ▼ ~/charm                                                           \n  ├──ayman                                                            \n  ├──two                                                              \n  │  lines                                                            \n  ├──▼ bash                                                           \n  │  ├──zsh                                                           \n  │  └──doom                                                          \n  │     emacs                                                         \n  └──maas                                                             \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n↓/j down • ↑/k up • ⏎ toggle • ? more                                 "
+  },
+  {
+    "step": "Down()",
+    "y_offset": 1,
+    "selected_value": "ayman",
+    "selected_line_offset": 1,
+    "viewport_y_offset": 0,
+    "root_size": 7,
+    "view_plain": "  ▼ ~/charm                                                           \n→ ├──ayman                                                            \n  ├──two                                                              \n  │  lines                                                            \n  ├──▼ bash                                                           \n  │  ├──zsh                                                           \n  │  └──doom                                                          \n  │     emacs                                                         \n  └──maas                                                             \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n↓/j down • ↑/k up • ⏎ toggle • ? more                                 "
+  },
+  {
+    "step": "Down()",
+    "y_offset": 2,
+    "selected_value": "two\nlines",
+    "selected_line_offset": 2,
+    "viewport_y_offset": 0,
+    "root_size": 7,
+    "view_plain": "  ▼ ~/charm                                                           \n  ├──ayman                                                            \n→ ├──two                                                              \n  │  lines                                                            \n  ├──▼ bash                                                           \n  │  ├──zsh                                                           \n  │  └──doom                                                          \n  │     emacs                                                         \n  └──maas                                                             \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n↓/j down • ↑/k up • ⏎ toggle • ? more                                 "
+  },
+  {
+    "step": "Down()",
+    "y_offset": 3,
+    "selected_value": "bash",
+    "selected_line_offset": 4,
+    "viewport_y_offset": 0,
+    "root_size": 7,
+    "view_plain": "  ▼ ~/charm                                                           \n  ├──ayman                                                            \n  ├──two                                                              \n  │  lines                                                            \n→ ├──▼ bash                                                           \n  │  ├──zsh                                                           \n  │  └──doom                                                          \n  │     emacs                                                         \n  └──maas                                                             \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n↓/j down • ↑/k up • ⏎ toggle • ? more                                 "
+  },
+  {
+    "step": "Down()",
+    "y_offset": 4,
+    "selected_value": "zsh",
+    "selected_line_offset": 5,
+    "viewport_y_offset": 0,
+    "root_size": 7,
+    "view_plain": "  ▼ ~/charm                                                           \n  ├──ayman                                                            \n  ├──two                                                              \n  │  lines                                                            \n  ├──▼ bash                                                           \n→ │  ├──zsh                                                           \n  │  └──doom                                                          \n  │     emacs                                                         \n  └──maas                                                             \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n↓/j down • ↑/k up • ⏎ toggle • ? more                                 "
+  },
+  {
+    "step": "Down()",
+    "y_offset": 5,
+    "selected_value": "doom\nemacs",
+    "selected_line_offset": 6,
+    "viewport_y_offset": 0,
+    "root_size": 7,
+    "view_plain": "  ▼ ~/charm                                                           \n  ├──ayman                                                            \n  ├──two                                                              \n  │  lines                                                            \n  ├──▼ bash                                                           \n  │  ├──zsh                                                           \n→ │  └──doom                                                          \n  │     emacs                                                         \n  └──maas                                                             \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n↓/j down • ↑/k up • ⏎ toggle • ? more                                 "
+  },
+  {
+    "step": "Down()",
+    "y_offset": 6,
+    "selected_value": "maas",
+    "selected_line_offset": 8,
+    "viewport_y_offset": 0,
+    "root_size": 7,
+    "view_plain": "  ▼ ~/charm                                                           \n  ├──ayman                                                            \n  ├──two                                                              \n  │  lines                                                            \n  ├──▼ bash                                                           \n  │  ├──zsh                                                           \n  │  └──doom                                                          \n  │     emacs                                                         \n→ └──maas                                                             \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n                                                                      \n↓/j down • ↑/k up • ⏎ toggle • ? more                                 "
+  }
+]

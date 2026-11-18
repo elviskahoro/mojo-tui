@@ -1,0 +1,6 @@
+Usage:
+  prog d4 [flags]
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

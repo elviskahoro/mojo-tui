@@ -1,0 +1,90 @@
+{
+  "input": {
+    "name": "placeholders",
+    "set": {
+      "name": "test",
+      "sort_flags": false,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "p1",
+        "usage": "set `path` here"
+      },
+      {
+        "kind": "string",
+        "name": "p2",
+        "usage": "one ` backquote"
+      },
+      {
+        "kind": "string",
+        "name": "p3",
+        "usage": "`a` and `b`"
+      },
+      {
+        "kind": "bool",
+        "name": "p4",
+        "usage": "bool `ignored` placeholder"
+      },
+      {
+        "kind": "boolfunc",
+        "name": "p5",
+        "usage": "boolfunc `name` placeholder"
+      },
+      {
+        "kind": "func",
+        "name": "p6",
+        "usage": "func default placeholder"
+      },
+      {
+        "kind": "int",
+        "name": "p7",
+        "short": "p",
+        "usage": "``empty placeholder"
+      },
+      {
+        "kind": "custom_bool",
+        "name": "p8",
+        "usage": "custom `bool` placeholder"
+      },
+      {
+        "kind": "float64",
+        "name": "p9",
+        "usage": "float"
+      },
+      {
+        "kind": "int64",
+        "name": "p10",
+        "usage": "int64"
+      },
+      {
+        "kind": "uint64",
+        "name": "p11",
+        "usage": "uint64"
+      },
+      {
+        "kind": "float32",
+        "name": "p12",
+        "usage": "float32"
+      },
+      {
+        "kind": "custom",
+        "name": "p13",
+        "usage": "custom"
+      },
+      {
+        "kind": "string",
+        "name": "p14",
+        "usage": "`é` non-ascii placeholder"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0,
+    40
+  ]
+}

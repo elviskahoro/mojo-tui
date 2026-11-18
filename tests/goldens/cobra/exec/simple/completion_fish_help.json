@@ -1,0 +1,22 @@
+{
+  "fixture": "simple",
+  "argv": [
+    "completion",
+    "fish",
+    "--help"
+  ],
+  "writers": "set",
+  "out": "Generate the autocompletion script for the fish shell.\n\nTo load completions in your current shell session:\n\n\tsimple completion fish | source\n\nTo load completions for every new session, execute once:\n\n\tsimple completion fish > ~/.config/fish/completions/simple.fish\n\nYou will need to start a new shell for this setup to take effect.\n\nUsage:\n  simple completion fish [flags]\n\nFlags:\n  -h, --help[=true|false]              help for fish\n      --no-descriptions[=true|false]   disable completion descriptions\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "simple completion fish",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

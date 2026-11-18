@@ -1,0 +1,155 @@
+[
+  {
+    "step": "initial",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 0,
+    "page": 0,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Apple                                           \n│ Fruit number 1, a apple                         \n                                                  \n  Apricot                                         \n  Fruit number 2, a apricot                       \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "up",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 0,
+    "page": 0,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Apple                                           \n│ Fruit number 1, a apple                         \n                                                  \n  Apricot                                         \n  Fruit number 2, a apricot                       \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "k",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 0,
+    "page": 0,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Apple                                           \n│ Fruit number 1, a apple                         \n                                                  \n  Apricot                                         \n  Fruit number 2, a apricot                       \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "down",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 1,
+    "page": 0,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n  Apple                                           \n  Fruit number 1, a apple                         \n                                                  \n│ Apricot                                         \n│ Fruit number 2, a apricot                       \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "down",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 2,
+    "page": 1,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Avocado                                         \n│ Fruit number 3, a avocado                       \n                                                  \n  Banana                                          \n  Fruit number 4, a banana                        \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "down",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 3,
+    "page": 1,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n  Avocado                                         \n  Fruit number 3, a avocado                       \n                                                  \n│ Banana                                          \n│ Fruit number 4, a banana                        \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "down",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 4,
+    "page": 2,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Blackberry                                      \n│ Fruit number 5, a blackberry                    \n                                                  \n  Blueberry                                       \n  Fruit number 6, a blueberry                     \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "down",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 5,
+    "page": 2,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n  Blackberry                                      \n  Fruit number 5, a blackberry                    \n                                                  \n│ Blueberry                                       \n│ Fruit number 6, a blueberry                     \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "down",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 6,
+    "page": 3,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Cherry                                          \n│ Fruit number 7, a cherry                        \n                                                  \n                                                  \n                                                  \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "down",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 6,
+    "page": 3,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Cherry                                          \n│ Fruit number 7, a cherry                        \n                                                  \n                                                  \n                                                  \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "down",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 6,
+    "page": 3,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Cherry                                          \n│ Fruit number 7, a cherry                        \n                                                  \n                                                  \n                                                  \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "l",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 6,
+    "page": 3,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Cherry                                          \n│ Fruit number 7, a cherry                        \n                                                  \n                                                  \n                                                  \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "h",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 4,
+    "page": 2,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Blackberry                                      \n│ Fruit number 5, a blackberry                    \n                                                  \n  Blueberry                                       \n  Fruit number 6, a blueberry                     \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "G",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 6,
+    "page": 3,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Cherry                                          \n│ Fruit number 7, a cherry                        \n                                                  \n                                                  \n                                                  \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "g",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 0,
+    "page": 0,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Apple                                           \n│ Fruit number 1, a apple                         \n                                                  \n  Apricot                                         \n  Fruit number 2, a apricot                       \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "end",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 6,
+    "page": 3,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Cherry                                          \n│ Fruit number 7, a cherry                        \n                                                  \n                                                  \n                                                  \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "home",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 0,
+    "page": 0,
+    "visible_items": 7,
+    "view_plain": "   Fruits                                         \n                                                  \n  7 items                                         \n                                                  \n│ Apple                                           \n│ Fruit number 1, a apple                         \n                                                  \n  Apricot                                         \n  Fruit number 2, a apricot                       \n                                                  \n                                                  \n  ••••                                            \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  }
+]

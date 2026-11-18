@@ -1,0 +1,58 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      10,
+      2
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "inline (relative cursor)",
+    "profile": "TrueColor",
+    "scroll_optim": false,
+    "term": "xterm-256color",
+    "terminal_size": [
+      10,
+      5
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        5,
+        1
+      ],
+      "frame": "inline\nframe",
+      "op": "draw+render",
+      "out": "\rinline\r\nframe"
+    },
+    {
+      "cursor_after": [
+        3,
+        0
+      ],
+      "frame": "alt",
+      "op": "EnterAltScreen; resize frame to 10x5; draw+render",
+      "out": "\u001b[?1049h\u001b[H\u001b[2Jalt"
+    },
+    {
+      "cursor_after": [
+        0,
+        1
+      ],
+      "frame": "inline\nframe",
+      "op": "ExitAltScreen; resize frame to 10x2; draw+render",
+      "out": "\u001b[?1049l\r\u001b[A\u001b[Jinline\r\nframe\r"
+    }
+  ]
+}

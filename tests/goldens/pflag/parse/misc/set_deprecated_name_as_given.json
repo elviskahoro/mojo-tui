@@ -1,0 +1,64 @@
+{
+  "input": {
+    "name": "set_deprecated_name_as_given",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "word_sep_dot"
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "valid-flag",
+        "usage": "valid-flag usage",
+        "deprecated": "stop"
+      }
+    ],
+    "args": [],
+    "set_calls": [
+      [
+        "valid_flag",
+        "1"
+      ]
+    ]
+  },
+  "result": {
+    "set_call_errors": [
+      null
+    ],
+    "error": null,
+    "output": "Flag --valid_flag has been deprecated, stop\n",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "valid.flag"
+    ],
+    "visit_order": [
+      "valid.flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "valid.flag",
+        "shorthand": "",
+        "type": "string",
+        "value": "1",
+        "def_value": "",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": true,
+        "deprecated": "stop",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "1"
+        }
+      }
+    ],
+    "flag_usages": ""
+  }
+}

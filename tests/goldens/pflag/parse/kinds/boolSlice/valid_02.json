@@ -1,0 +1,62 @@
+{
+  "input": {
+    "name": "valid_02",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "boolSlice",
+        "name": "flag",
+        "short": "f",
+        "default": "true",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=t,F,1"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "boolSlice",
+        "value": "[true,false,true]",
+        "def_value": "[true]",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag bools   the flag (default [true])\n"
+  }
+}

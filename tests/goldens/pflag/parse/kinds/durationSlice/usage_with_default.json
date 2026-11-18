@@ -1,0 +1,56 @@
+{
+  "input": {
+    "name": "usage_with_default",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "durationSlice",
+        "name": "flag",
+        "short": "f",
+        "default": "1s",
+        "usage": "the flag"
+      }
+    ],
+    "args": []
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "durationSlice",
+        "value": "[1s]",
+        "def_value": "[1s]",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": [
+            "1000000000"
+          ]
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag durationSlice   the flag (default [1s])\n"
+  }
+}

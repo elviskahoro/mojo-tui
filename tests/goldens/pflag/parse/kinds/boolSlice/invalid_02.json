@@ -1,0 +1,66 @@
+{
+  "input": {
+    "name": "invalid_02",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "boolSlice",
+        "name": "flag",
+        "short": "f",
+        "default": "true",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=true,x"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"true,x\" for \"-f, --flag\" flag: strconv.ParseBool: parsing \"x\": invalid syntax",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "true,x",
+      "cause": "strconv.ParseBool: parsing \"x\": invalid syntax"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "boolSlice",
+        "value": "[true]",
+        "def_value": "[true]",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": [
+            true
+          ]
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag bools   the flag (default [true])\n"
+  }
+}
