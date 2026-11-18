@@ -7,31 +7,22 @@ agent = "pi"
 model = "fireworks/accounts/fireworks/models/glm-5p3-flash"
 
 review_guidelines = """
-- .web/ and reflex.lock/ are Reflex build output; do not review them.
+- `pixi.lock` is committed on purpose and `pixi install --locked` in CI proves
+  it matches `pixi.toml`; do not suggest ignoring or regenerating it loosely.
 
-- reflex is pinned to an exact version in pyproject.toml on purpose; do not
-  suggest loosening the pin.
+- Mojo is pinned to an exact version (`==`) on purpose; do not suggest
+  loosening the pin or floating the toolchain.
 
-- tach.toml is deliberately strict (default-deny modules, explicit
-  depends_on, exact = true). New cross-module imports must be declared
-  there; do not suggest relaxing the rules to make an import pass.
+- RWX installers (pixi) are version-pinned on purpose so a tampered or
+  drifting download fails closed; do not suggest unpinned or `latest` installs.
 
-- Linter, type-checker and tach settings are not to be weakened to make code
-  pass; flag any diff that does so.
+- `.pixi/` is build output and is gitignored; do not review it.
 
-- `[tool.uv] exclude-newer = "7 days"` in pyproject.toml is a deliberate
-  dependency cooldown (it mirrors the Dependabot cooldown); do not flag it
-  or suggest removing it. The `[options]` block it adds to uv.lock is
-  expected.
+- Tests follow the tui-landscape spec rule: every requirement ID (TERM-, STY-,
+  RT-, CMP-, FORM-, LOG-, CLI-, TONE-, COB-, FLG-) appears in the name or
+  docstring of a test that checks it. Flag any new requirement-touched code
+  without such a test.
 
-- `tach check-external` runs as its own task in .rwx/trunk-check.yml, not as
-  a Trunk lint command: Trunk lints from a sandbox holding only the diff, so
-  the audit would report every dependency as unused. Do not suggest moving
-  it into trunk.yaml.
-
-- RWX installers (uv, trunk) are checksum-pinned on purpose so a tampered
-  download fails closed; do not suggest unpinned or `latest` installs.
-
-- Tests marked `network` are deselected by default (`addopts` in
-  pyproject.toml); do not flag their absence from the default run.
+- Golden tests compare bytes exactly against committed goldens; missing
+  goldens are listed in the PR, never faked.
 """

@@ -1,0 +1,68 @@
+# CI for elviskahoro/tui, adapted from the tui-landscape probe config in
+# SanhedrinTech/bristol-ventures (`.rwx/tui-landscape.yml` at commit
+# 309e712a129401063d1f7bf742498f2386f1c5d6): shared `pixi` and `build-tools`
+# tasks, pinned inputs, one task per check.
+#   rwx run .rwx/tui-landscape.yml --wait --fail-fast
+#   rwx run .rwx/tui-landscape.yml --target test --wait
+
+on:
+  github:
+    push:
+      init:
+        commit-sha: ${{ event.git.sha }}
+        branch: ${{ event.git.branch }}
+        repository: https://github.com/elviskahoro/tui.git
+        event-type: push
+        before-sha: ${{ event.github.push.before }}
+      if: ${{ event.git.branch == 'main' }}
+      status-checks:
+        name: test
+    pull_request:
+      init:
+        commit-sha: ${{ event.git.sha }}
+        repository: https://github.com/elviskahoro/tui.git
+        event-type: pull_request
+        base-sha: ${{ event.github.pull_request.pull_request.base.sha }}
+      if: ${{ event.github.pull_request.pull_request.base.ref == 'main' }}
+      status-checks:
+        name: test
+  cli:
+    init:
+      commit-sha: ${{ event.git.sha }}
+      branch: ${{ event.git.branch }}
+      repository: https://github.com/elviskahoro/tui.git
+      event-type: push
+      before-sha: ""
+
+base:
+  image: ubuntu:26.04
+  config: rwx/base 1.2.1
+
+tasks:
+  - key: code
+    call: git/clone 2.4.1
+    with:
+      repository: ${{ init.repository }}
+      ref: ${{ init.commit-sha }}
+
+  - key: pixi
+    run: |
+      curl -fsSL --retry 3 https://pixi.sh/install.sh -o /tmp/pixi-install.sh
+      PIXI_VERSION=v0.84.2 PIXI_NO_PATH_UPDATE=1 DO_NOT_TRACK=1 bash /tmp/pixi-install.sh
+      echo "$HOME/.pixi/bin" >> "$RWX_ENV/PATH"
+      echo "1" > "$RWX_ENV/DO_NOT_TRACK"
+
+  - key: build-tools
+    run: |
+      sudo apt-get update -qq
+      sudo apt-get install -y -qq build-essential git
+
+  # `pixi run test` executes the (currently near-empty) Mojo suite; the
+  # --locked install proves pixi.toml and the committed pixi.lock agree.
+  - key: test
+    use: [code, pixi, build-tools]
+    timeout: 15m
+    run: |
+      set -euo pipefail
+      pixi install --locked
+      pixi run test
