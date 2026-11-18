@@ -22,7 +22,7 @@ yet. Find the golden file behind an item with
 | COB-069 | cobra | In `-v parent`, the root's persistent bool `-v` takes `parent` as its value. | pending |
 | FLG-201 | pflag | The CSV error reads `bare " in non-quoted-field`. | pending |
 | FLG-231, FLG-234 | pflag | Getters fail on an empty-default ipMask or ipNet. | pending |
-| FLG-075, FLG-047 | pflag | A shared parent flag shows `Changed`, but `NFlag()` is 0. | pending |
+| FLG-075, FLG-047 | pflag | A shared parent flag shows `Changed`, but `NFlag()` is 0. | spec error — follow golden (W5.8) |
 | CLI-233 | fang | A subcommand that can't run prints help and returns no error. | pending |
 | CLI-045, CLI-046 | fang | The man page renders shorthands as `--b`, lists hidden flags and drops defaults. | pending |
 | CLI-154 | fang | `FOO= example` makes upstream panic. | pending |
@@ -63,4 +63,14 @@ with a short evidence note (golden path, upstream source) appended below.
 
 ## Decisions
 
-(none yet)
+- **FLG-075, FLG-047 (W5.8, tui-r9y): spec error — follow golden.**
+  `scenarios/shared_flags_add_flag_set.json`: after the child parses
+  `--config/--debug`, the parent's shared flags show `changed: true` but
+  the parent observation's `visit_order` (its actual map) is `[]`, so
+  upstream `NFlag()` is 0 for the parent. `NFlag()` counts the set's own
+  actual map, not global flag state; the spec's "number of distinct flags
+  set" wording is the error. The port implements `n_flag() ==
+  len(actual)` (src/pflag/flagset.mojo), asserted in
+  tests/test_w58_pflag_flagset.mojo (`test_FLG_075_shared_flags_visible_everywhere`,
+  `test_FLG_047_n_flag_counts_this_set_only`). Upstream the owner should
+  tighten FLG-047's wording to "flags set through this set".

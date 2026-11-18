@@ -1,0 +1,1243 @@
+"""tui.pflag.flagset: Flag, FlagSet, errors and configuration
+(10-pflag §3.3-§3.4; W5.8 scope: §4.1-§4.5, §4.24).
+
+Implemented here (task W5.8): FlagSet construction/configuration, flag
+definition (generic `add[K]`/`add_var[K]` plus thin named wrappers,
+FLG-285), lookup/set/changed/annotations/marking, normalization,
+ordering/visiting/merging, the shared `Binding[T]` binding model
+(FLG-280), shared `ArcPointer[Flag]` handles (FLG-282), definition-time
+errors that raise after writing the upstream text to `output()`
+(FLG-283), `Optional[FlagError]` returns (FLG-284), and the default
+usage printer with an unwrapped `flag_usages()` (FLG-006; the wrapped
+formatter is W5.11).
+
+Deferred by the work breakdown (and why): the parser (§4.6-§4.12,
+W5.9 — `begin_parse` below is the shared entry bookkeeping it calls),
+value kinds needing the gocompat module (§4.13-§4.20, W5.10), usage
+wrapping (§4.21, W5.11), the process-global set (§4.22, W5.11), typed
+getters (§4.20, W5.10).
+
+Toolchain adaptations (Mojo 1.2.0; details and probes in
+docs/decisions/w5-8-pflag-flagset.md):
+
+- `NormalizeFn`/`UsageFn` cannot be storable struct fields (function
+  values exist only as compile-time parameters), so the normalizer is a
+  closed `NormalizerKind` enum covering every generator normalizer
+  (identity, word_sep_dot, alias_old_valid, alias_dir_src) and only the
+  default usage printer exists. Custom normalizers/usage hooks stay
+  blocked on the toolchain (tracked).
+- Everything crossing a generic boundary is pointer-shaped (`Binding`,
+  `ArcPointer[Flag]`); that is the payload class the W0.2 spike proved
+  safe.
+- `output()` defaults to stderr, written through a `writev(2)` FFI (the
+  obvious `write(2)` extern collides with the stdlib's own declaration
+  and fails to lower).
+"""
+
+from std.collections import Dict, List
+from std.ffi import external_call
+from std.memory import ArcPointer, alloc, dealloc, Layout, Pointer
+from std.utils import Variant
+
+from tui.binding import Binding
+from tui.pflag.values import (
+    FlagValue,
+    Kind,
+    KBool,
+    KCount,
+    KString,
+    KInt,
+    KInt8,
+    KInt16,
+    KInt32,
+    KInt64,
+    KUint,
+    KUint8,
+    KUint16,
+    KUint32,
+    KUint64,
+    ValueKind,
+    fv_is_bool_flag,
+    fv_kind,
+    fv_set,
+    fv_string,
+    fv_type_name,
+    go_quote,
+    go_quote_rune,
+)
+
+# ---------------------------------------------------------------------------
+# Flag (10 §3.3) — defined first: FlagError carries a FlagRef
+# ---------------------------------------------------------------------------
+
+
+@fieldwise_init
+struct Flag(Copyable, Movable):
+    """One defined flag; held by sets through a shared `FlagRef`."""
+
+    var name: String
+    var shorthand: String
+    var usage: String
+    var value: FlagValue
+    var def_value: String
+    var changed: Bool
+    var no_opt_def_val: String
+    var deprecated: String
+    var hidden: Bool
+    var shorthand_deprecated: String
+    var annotations: Dict[String, List[String]]
+
+
+comptime FlagRef = ArcPointer[Flag]
+
+
+# ---------------------------------------------------------------------------
+# Configuration types (10 §3.3)
+# ---------------------------------------------------------------------------
+
+
+@fieldwise_init
+struct ErrorHandling(Copyable, ImplicitlyCopyable, Movable):
+    """The three error-handling modes, in upstream order (FLG-003)."""
+
+    var _v: UInt8
+
+    comptime CONTINUE_ON_ERROR = ErrorHandling(0)
+    comptime EXIT_ON_ERROR = ErrorHandling(1)
+    comptime PANIC_ON_ERROR = ErrorHandling(2)
+
+    def __eq__(self, other: ErrorHandling) -> Bool:
+        return self._v == other._v
+
+
+@fieldwise_init
+struct UnknownFlagsHandling(Copyable, ImplicitlyCopyable, Movable):
+    """Unknown-flag policy (resolved by FLG-120 in the W5.9 parser)."""
+
+    var _v: UInt8
+
+    comptime ERROR_ON_UNKNOWN_FLAG = UnknownFlagsHandling(0)
+    comptime IGNORE_UNKNOWN_FLAG = UnknownFlagsHandling(1)
+    comptime PASS_UNKNOWN_FLAG_TO_ARGS = UnknownFlagsHandling(2)
+
+    def __eq__(self, other: UnknownFlagsHandling) -> Bool:
+        return self._v == other._v
+
+
+@fieldwise_init
+struct ParseErrorsAllowlist(Copyable, Movable):
+    """Upstream `ParseErrorsAllowlist` (FLG-120; consumed by W5.9)."""
+
+    var unknown_flags: Bool
+    var unknown_flags_handling: UnknownFlagsHandling
+
+
+@fieldwise_init
+struct NormalizerKind(Copyable, ImplicitlyCopyable, Movable):
+    """Flag-name normalizer, one of the generator's fixed set (FLG-060).
+
+    A closed enum instead of a stored function pointer: struct fields
+    cannot hold callable values on this toolchain. Every normalizer the
+    goldens use (`identity | word_sep_dot | alias_old_valid |
+    alias_dir_src`) is here; `set_normalize_func` taking an arbitrary
+    function returns with the toolchain fix (tracked in the decision
+    doc).
+    """
+
+    var _v: UInt8
+
+    comptime IDENTITY = NormalizerKind(0)
+    comptime WORD_SEP_DOT = NormalizerKind(1)
+    comptime ALIAS_OLD_VALID = NormalizerKind(2)
+    comptime ALIAS_DIR_SRC = NormalizerKind(3)
+
+    def __eq__(self, other: NormalizerKind) -> Bool:
+        return self._v == other._v
+
+
+def normalize_name(kind: NormalizerKind, name: String) raises -> String:
+    """Apply the normalizer (fixtures/format.json "normalizers")."""
+    if kind == NormalizerKind.WORD_SEP_DOT or kind == NormalizerKind.ALIAS_OLD_VALID:
+        var out = String()
+        for c in name:
+            if c == "-" or c == "_":
+                out += "."
+            else:
+                out += c
+        if kind == NormalizerKind.ALIAS_OLD_VALID and out == "old.valid.flag":
+            return "valid.flag"
+        return out
+    if kind == NormalizerKind.ALIAS_DIR_SRC:
+        if name == "dir":
+            return "src"
+        return name
+    return name
+
+
+# ---------------------------------------------------------------------------
+# Output plumbing (FLG-005, FLG-136)
+# ---------------------------------------------------------------------------
+
+
+comptime _BytePtr = Pointer[mut=True, UInt8, MutUntrackedOrigin]
+
+
+@fieldwise_init
+struct _IOVec(Copyable, Movable):
+    var base: _BytePtr
+    var len: Int
+
+
+def write_stderr(s: String) raises:
+    """Write `s` to fd 2 via `writev(2)`.
+
+    `external_call["write", ...]` fails to lower on this toolchain (the
+    stdlib already declares that extern with a conflicting signature), so
+    the bytes take the `writev` route with a stack iovec.
+    """
+    var n = s.byte_length()
+    if n == 0:
+        return
+    var a = alloc(Layout[UInt8](count=n))
+    var buf = a.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
+    var src = s.as_bytes()
+    for i in range(n):
+        buf[unsafe_offset=i] = src[i]
+    var iov = _IOVec(buf, n)
+    var iovp = Pointer(to=iov)
+    var w = external_call["writev", Int](2, iovp, 1)
+    dealloc(a^)
+    if w < 0:
+        raise Error("pflag: stderr write failed")
+
+
+struct OutputBuffer(Copyable, ImplicitlyCopyable, Movable):
+    """A capture buffer for `set_output` (Go `SetOutput(&buf)`)."""
+
+    var _buf: ArcPointer[String]
+
+    def __init__(out self):
+        self._buf = ArcPointer[String](String())
+
+    def write(self, s: String):
+        # Borrowed self is fine: the write goes through the ArcPointer's
+        # interior mutability, so any holder can append.
+        var cur = self._buf[].copy()
+        cur += s
+        self._buf[] = cur^
+
+    def text(self) -> String:
+        return self._buf[]
+
+
+# ---------------------------------------------------------------------------
+# Errors (10 §3.4; messages FLG-140..FLG-147)
+# ---------------------------------------------------------------------------
+
+
+@fieldwise_init
+struct FlagErrorKind(Copyable, ImplicitlyCopyable, Movable):
+    """Closed error-kind tag (drives `message()` and `is_usage_error()`)."""
+
+    var _v: UInt8
+
+    comptime NOT_EXIST = FlagErrorKind(0)
+    comptime NO_SUCH_FLAG = FlagErrorKind(1)
+    comptime UNKNOWN_FLAG = FlagErrorKind(2)
+    comptime UNKNOWN_SHORTHAND = FlagErrorKind(3)
+    comptime VALUE_REQUIRED = FlagErrorKind(4)
+    comptime INVALID_VALUE = FlagErrorKind(5)
+    comptime INVALID_SYNTAX = FlagErrorKind(6)
+    comptime HELP = FlagErrorKind(7)
+    comptime TYPE_MISMATCH = FlagErrorKind(8)
+    comptime NOT_DEFINED = FlagErrorKind(9)
+    comptime DEPRECATION_MESSAGE = FlagErrorKind(10)
+    comptime CALLBACK = FlagErrorKind(11)
+    comptime OTHER = FlagErrorKind(12)
+
+    def __eq__(self, other: FlagErrorKind) -> Bool:
+        return self._v == other._v
+
+
+@fieldwise_init
+struct FlagError(Copyable, Movable):
+    """A pflag error with upstream accessors and exact message text."""
+
+    var kind: FlagErrorKind
+    var name: String
+    var specified_shorthands: String
+    var specified_flag: String
+    var value: String
+    var cause: String
+    var raw: String
+    var flag: Optional[FlagRef]
+
+    @staticmethod
+    def not_exist(name: String) -> FlagError:
+        return FlagError(
+            FlagErrorKind.NOT_EXIST,
+            name,
+            "",
+            "",
+            "",
+            "",
+            "",
+            Optional[FlagRef](None),
+        )
+
+    @staticmethod
+    def no_such_flag(name: String) -> FlagError:
+        return FlagError(
+            FlagErrorKind.NO_SUCH_FLAG,
+            name,
+            "",
+            "",
+            "",
+            "",
+            "",
+            Optional[FlagRef](None),
+        )
+
+    @staticmethod
+    def other(raw: String) -> FlagError:
+        return FlagError(
+            FlagErrorKind.OTHER,
+            "",
+            "",
+            "",
+            "",
+            "",
+            raw,
+            Optional[FlagRef](None),
+        )
+
+    def message(self) raises -> String:
+        """The exact upstream text (FLG-140..FLG-146)."""
+        if self.kind == FlagErrorKind.NOT_EXIST:
+            return "flag " + go_quote(self.name) + " does not exist"
+        if self.kind == FlagErrorKind.NO_SUCH_FLAG:
+            return "no such flag -" + self.name
+        if self.kind == FlagErrorKind.UNKNOWN_FLAG:
+            return "unknown flag: --" + self.name
+        if self.kind == FlagErrorKind.UNKNOWN_SHORTHAND:
+            return (
+                "unknown shorthand flag: "
+                + go_quote_rune(self.name)
+                + " in -"
+                + self.specified_shorthands
+            )
+        if self.kind == FlagErrorKind.VALUE_REQUIRED:
+            if self.specified_shorthands != "":
+                return (
+                    "flag needs an argument: "
+                    + go_quote_rune(self.name)
+                    + " in -"
+                    + self.specified_shorthands
+                )
+            return "flag needs an argument: --" + self.name
+        if self.kind == FlagErrorKind.INVALID_VALUE:
+            var desc = "--" + self.name
+            if self.flag:
+                var f = self.flag[]
+                desc = "--" + f[].name
+                if f[].shorthand != "" and f[].shorthand_deprecated == "":
+                    desc = "-" + f[].shorthand + ", --" + f[].name
+            return (
+                "invalid argument "
+                + go_quote(self.value)
+                + " for "
+                + go_quote(desc)
+                + " flag: "
+                + self.cause
+            )
+        if self.kind == FlagErrorKind.INVALID_SYNTAX:
+            return "bad flag syntax: " + self.specified_flag
+        if self.kind == FlagErrorKind.HELP:
+            return "pflag: help requested"
+        if self.kind == FlagErrorKind.DEPRECATION_MESSAGE:
+            return "deprecated message for flag " + go_quote(self.name) + " must be set"
+        return self.raw
+
+    def is_usage_error(self) -> Bool:
+        """True for the errors that make cobra/fang set ErrorKind.USAGE
+        (FLG-147)."""
+        if self.kind == FlagErrorKind.UNKNOWN_FLAG:
+            return True
+        if self.kind == FlagErrorKind.UNKNOWN_SHORTHAND:
+            return True
+        if self.kind == FlagErrorKind.VALUE_REQUIRED:
+            return True
+        if self.kind == FlagErrorKind.INVALID_VALUE:
+            return True
+        if self.kind == FlagErrorKind.INVALID_SYNTAX:
+            return True
+        return False
+
+
+# ---------------------------------------------------------------------------
+# FlagSet (10 §3.3)
+# ---------------------------------------------------------------------------
+
+
+struct FlagSet:
+    """A pflag flag set (construction through merging in W5.8 scope)."""
+
+    var sort_flags: Bool
+    var parse_errors_allowlist: ParseErrorsAllowlist
+    var _name: String
+    var _parsed: Bool
+    var _formal: Dict[String, FlagRef]
+    var _ordered_formal: List[FlagRef]
+    var _actual: Dict[String, FlagRef]
+    var _ordered_actual: List[FlagRef]
+    var _shorthands: Dict[Int, FlagRef]
+    var _args: List[String]
+    var _args_len_at_dash: Int
+    var _error_handling: ErrorHandling
+    var _output: Optional[OutputBuffer]
+    var _interspersed: Bool
+    var _normalize: Optional[NormalizerKind]
+
+    def __init__(out self, name: String, error_handling: ErrorHandling):
+        """`FlagSet(name, error_handling)` (FLG-001)."""
+        self.sort_flags = True
+        self.parse_errors_allowlist = ParseErrorsAllowlist(
+            False, UnknownFlagsHandling.ERROR_ON_UNKNOWN_FLAG
+        )
+        self._name = name
+        self._parsed = False
+        self._formal = Dict[String, FlagRef]()
+        self._ordered_formal = List[FlagRef]()
+        self._actual = Dict[String, FlagRef]()
+        self._ordered_actual = List[FlagRef]()
+        self._shorthands = Dict[Int, FlagRef]()
+        self._args = List[String]()
+        self._args_len_at_dash = -1
+        self._error_handling = error_handling
+        self._output = Optional[OutputBuffer](None)
+        self._interspersed = True
+        self._normalize = Optional[NormalizerKind](None)
+
+    def __init__(out self):
+        """Default construction: ContinueOnError with an empty name (FLG-002)."""
+        self.sort_flags = True
+        self.parse_errors_allowlist = ParseErrorsAllowlist(
+            False, UnknownFlagsHandling.ERROR_ON_UNKNOWN_FLAG
+        )
+        self._name = ""
+        self._parsed = False
+        self._formal = Dict[String, FlagRef]()
+        self._ordered_formal = List[FlagRef]()
+        self._actual = Dict[String, FlagRef]()
+        self._ordered_actual = List[FlagRef]()
+        self._shorthands = Dict[Int, FlagRef]()
+        self._args = List[String]()
+        self._args_len_at_dash = -1
+        self._error_handling = ErrorHandling.CONTINUE_ON_ERROR
+        self._output = Optional[OutputBuffer](None)
+        self._interspersed = True
+        self._normalize = Optional[NormalizerKind](None)
+
+    def init(mut self, name: String, error_handling: ErrorHandling):
+        """Re-initialize name/error handling, keeping defined flags (FLG-002)."""
+        self._name = name
+        self._error_handling = error_handling
+        self._args_len_at_dash = -1
+
+    # -- configuration -----------------------------------------------------
+
+    def name(self) -> String:
+        return self._name
+
+    def error_handling(self) -> ErrorHandling:
+        return self._error_handling
+
+    def parsed(self) -> Bool:
+        """FLG-009: false until `parse`/`parse_all` (W5.9) runs."""
+        return self._parsed
+
+    def set_interspersed(mut self, b: Bool):
+        """FLG-008."""
+        self._interspersed = b
+
+    def interspersed(self) -> Bool:
+        return self._interspersed
+
+    def set_output(mut self, w: Optional[OutputBuffer]):
+        """FLG-005: `None` (or never set) means stderr."""
+        self._output = w
+
+    def set_normalize_func(mut self, kind: NormalizerKind) raises:
+        """Install a normalizer and rename existing flags (FLG-061,
+        FLG-062, FLG-064)."""
+        # Snapshot keys first: the rename loop below mutates the map.
+        var keys = List[String]()
+        for k in self._formal.keys():
+            keys.append(k)
+        # FLG-064 (Deviation): refuse a rename that would merge two
+        # flags into one name. The check runs before anything changes,
+        # so a failed install leaves the set (normalizer included)
+        # untouched.
+        var targets = Dict[String, FlagRef]()
+        for k in keys:
+            var fr = self._formal[k]
+            var nname = normalize_name(kind, fr[].name)
+            if nname in targets:
+                var msg = self._name + " flag redefined: " + nname
+                self._emit(msg + "\n")
+                raise Error(msg)
+            targets[nname] = fr
+        self._normalize = Optional[NormalizerKind](kind)
+        for k in keys:
+            var fr = self._formal[k]
+            var nname = self._normalize_one(fr[].name)
+            if k == nname:
+                continue
+            fr[].name = nname
+            _ = self._formal.pop(String(k))
+            self._formal[nname] = fr
+            if k in self._actual:
+                _ = self._actual.pop(String(k))
+                self._actual[nname] = fr
+        return
+
+    def normalize(self, name: String) raises -> String:
+        """Apply the current normalizer (FLG-060)."""
+        return self._normalize_one(name)
+
+    def _normalize_one(self, name: String) raises -> String:
+        if self._normalize:
+            return normalize_name(self._normalize[], name)
+        return name
+
+    def _emit(self, s: String) raises:
+        if self._output:
+            self._output[].write(s)
+        else:
+            write_stderr(s)
+
+    # -- defining flags (FLG-020..FLG-033, FLG-280, FLG-285) ---------------
+
+    def add[
+        K: Kind
+    ](
+        mut self,
+        name: String,
+        var default_value: K.Native,
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[K.Native]:
+        """Generic definer: define a flag and return its new cell."""
+        var cell = Binding[K.Native](default_value^)
+        _ = self._define_value[K](cell.copy(), name, usage, short)
+        return cell^
+
+    def add_var[
+        K: Kind
+    ](
+        mut self,
+        cell: Binding[K.Native],
+        name: String,
+        var default_value: K.Native,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        """Generic `_var` definer: overwrite the caller's cell with the
+        default and register the flag on it (FLG-031, FLG-280)."""
+        cell[] = default_value^
+        return self._define_value[K](cell.copy(), name, usage, short)
+
+    def _define_value[
+        K: Kind
+    ](
+        mut self, cell: Binding[K.Native], name: String, usage: String, short: String
+    ) raises -> FlagRef:
+        var value = K.make_value(cell.copy())
+        # FLG-020: DefValue is captured here and never recomputed.
+        var def_value = fv_string(value)
+        var flag = Flag(
+            name,
+            short,
+            usage,
+            value^,
+            def_value,
+            False,
+            "",
+            "",
+            False,
+            "",
+            Dict[String, List[String]](),
+        )
+        return self.add_flag(flag^)
+
+    def add_flag(mut self, var flag: Flag) raises -> FlagRef:
+        """Register a pre-built `Flag` (FLG-029)."""
+        return self.add_flag_ref(FlagRef(flag^))
+
+    def add_flag_ref(mut self, flag: FlagRef) raises -> FlagRef:
+        """Register (and share) an existing flag handle (FLG-029, FLG-073).
+
+        FLG-026 (Deviation): every definition check runs before the set
+        is mutated, so a failed definition leaves the set unchanged
+        (upstream registers the long name before the shorthand checks
+        panic).
+        """
+        var normalized = self._normalize_one(flag[].name)
+        if normalized in self._formal:
+            # FLG-023: written to output with a trailing newline, then raise.
+            var msg = self._name + " flag redefined: " + flag[].name
+            self._emit(msg + "\n")
+            raise Error(msg)
+        if flag[].shorthand != "":
+            if flag[].shorthand.byte_length() > 1:
+                # FLG-024: no trailing newline.
+                var msg = (
+                    go_quote(flag[].shorthand)
+                    + " shorthand is more than one ASCII character"
+                )
+                self._emit(msg)
+                raise Error(msg)
+            var key = Int(flag[].shorthand.unsafe_ptr()[unsafe_offset=0])
+            if key in self._shorthands:
+                # FLG-025: no trailing newline.
+                var msg = (
+                    "unable to redefine "
+                    + go_quote_rune(flag[].shorthand)
+                    + " shorthand in "
+                    + go_quote(self._name)
+                    + " flagset: it's already used for "
+                    + go_quote(self._shorthands[key][].name)
+                    + " flag"
+                )
+                self._emit(msg)
+                raise Error(msg)
+        # All checks passed; mutate the set.
+        flag[].name = normalized
+        if flag[].no_opt_def_val == "" and fv_is_bool_flag(flag[].value):
+            flag[].no_opt_def_val = "true"  # FLG-027
+        self._formal[normalized] = flag
+        self._ordered_formal.append(flag)
+        if flag[].shorthand != "":
+            self._shorthands[Int(flag[].shorthand.unsafe_ptr()[unsafe_offset=0])] = flag
+        return flag
+
+    def add_flag_set(mut self, other: FlagSet) raises:
+        """Merge `other`'s flags into this set (FLG-073, FLG-074).
+
+        Walks `other` in its `visit_all` order; a flag whose name
+        (normalized by *this* set) already exists here is skipped
+        silently; added flags are shared handles, not copies (FLG-075).
+        Go's nil `newSet` case is unrepresentable with a by-value
+        parameter.
+        """
+        for fr in other.flags():
+            if not (self._normalize_one(fr[].name) in self._formal):
+                _ = self.add_flag_ref(fr)
+        return
+
+    # -- lookup / state (FLG-040..FLG-055) ----------------------------------
+
+    def lookup(self, name: String) raises -> Optional[FlagRef]:
+        """FLG-040: normalizes `name`; None when absent."""
+        var key = self._normalize_one(name)
+        if key in self._formal:
+            return Optional[FlagRef](self._formal[key])
+        return Optional[FlagRef](None)
+
+    def shorthand_lookup(self, name: String) raises -> Optional[FlagRef]:
+        """FLG-041."""
+        if name == "":
+            return Optional[FlagRef](None)
+        if name.byte_length() > 1:
+            var msg = (
+                "can not look up shorthand which is more than one ASCII"
+                + " character: "
+                + go_quote(name)
+            )
+            self._emit(msg)
+            raise Error(msg)
+        var key = Int(name.unsafe_ptr()[unsafe_offset=0])
+        if key in self._shorthands:
+            return Optional[FlagRef](self._shorthands[key])
+        return Optional[FlagRef](None)
+
+    def set(mut self, name: String, value: String) raises -> Optional[FlagError]:
+        """FLG-042..FLG-045."""
+        var key = self._normalize_one(name)
+        if not (key in self._formal):
+            return Optional[FlagError](FlagError.no_such_flag(name))
+        var fr = self._formal[key]
+        try:
+            fv_set(fr[].value, value)
+        except e:
+            return Optional[FlagError](
+                FlagError(
+                    FlagErrorKind.INVALID_VALUE,
+                    fr[].name,
+                    "",
+                    "",
+                    value,
+                    String(e),
+                    "",
+                    Optional[FlagRef](fr),
+                )
+            )
+        if not fr[].changed:
+            self._actual[key] = fr
+            self._ordered_actual.append(fr)
+            fr[].changed = True
+        if fr[].deprecated != "":
+            # FLG-045: names the flag as passed, not normalized.
+            self._emit(
+                "Flag --" + name + " has been deprecated, " + fr[].deprecated + "\n"
+            )
+        return Optional[FlagError](None)
+
+    def changed(self, name: String) raises -> Bool:
+        """FLG-046."""
+        var maybe = self.lookup(name)
+        if maybe == None:
+            return False
+        var fr = maybe[]
+        return fr[].changed
+
+    def set_annotation(
+        mut self, name: String, key: String, values: List[String]
+    ) raises -> Optional[FlagError]:
+        """FLG-049: replaces the list for `key` (empty list stored as given)."""
+        var nkey = self._normalize_one(name)
+        if not (nkey in self._formal):
+            return Optional[FlagError](FlagError.no_such_flag(name))
+        var fr = self._formal[nkey]
+        fr[].annotations[key] = values.copy()
+        return Optional[FlagError](None)
+
+    def mark_deprecated(
+        mut self, name: String, usage_message: String
+    ) raises -> Optional[FlagError]:
+        """FLG-050."""
+        var maybe = self.lookup(name)
+        if maybe == None:
+            return Optional[FlagError](FlagError.not_exist(name))
+        if usage_message == "":
+            return Optional[FlagError](
+                FlagError.other(
+                    "deprecated message for flag " + go_quote(name) + " must be set"
+                )
+            )
+        var fr = maybe[]
+        fr[].deprecated = usage_message
+        fr[].hidden = True
+        return Optional[FlagError](None)
+
+    def mark_shorthand_deprecated(
+        mut self, name: String, usage_message: String
+    ) raises -> Optional[FlagError]:
+        """FLG-051."""
+        var maybe = self.lookup(name)
+        if maybe == None:
+            return Optional[FlagError](FlagError.not_exist(name))
+        if usage_message == "":
+            return Optional[FlagError](
+                FlagError.other(
+                    "deprecated message for flag " + go_quote(name) + " must be set"
+                )
+            )
+        var fr = maybe[]
+        fr[].shorthand_deprecated = usage_message
+        return Optional[FlagError](None)
+
+    def mark_hidden(mut self, name: String) raises -> Optional[FlagError]:
+        """FLG-052."""
+        var maybe = self.lookup(name)
+        if maybe == None:
+            return Optional[FlagError](FlagError.not_exist(name))
+        var fr = maybe[]
+        fr[].hidden = True
+        return Optional[FlagError](None)
+
+    # -- argument accessors (FLG-048, FLG-054; populated by the W5.9 parser)
+
+    def args(self) -> List[String]:
+        var out = List[String]()
+        for a in self._args:
+            out.append(a)
+        return out^
+
+    def arg(self, i: Int) -> String:
+        if i < 0 or i >= len(self._args):
+            return ""
+        return self._args[i]
+
+    def n_arg(self) -> Int:
+        return len(self._args)
+
+    def n_flag(self) -> Int:
+        """FLG-047: distinct flags set through *this* set (its actual map).
+
+        A flag shared with another set counts only there — see
+        docs/spec-corrections.md (FLG-047/FLG-075: the golden's
+        per-set counting wins over the spec's looser wording).
+        """
+        return len(self._actual)
+
+    def args_len_at_dash(self) -> Int:
+        """FLG-054."""
+        return self._args_len_at_dash
+
+    def begin_parse(mut self):
+        """Parse-entry bookkeeping shared by `parse`/`parse_all` (W5.9):
+        mark parsed, drop old positionals, reset the dash position.
+
+        FLG-055 (Deviation): the dash position resets to -1 on every
+        parse; upstream keeps a stale value from an earlier `--` parse.
+        FLG-080's args reset lives here too.
+        """
+        self._parsed = True
+        self._args = List[String]()
+        self._args_len_at_dash = -1
+
+    # -- iteration (FLG-070..FLG-072) ---------------------------------------
+
+    def flags(self) raises -> List[FlagRef]:
+        """Every flag in `visit_all` order (hidden included)."""
+        var out = List[FlagRef]()
+
+        @__parameter
+        def push(fr: FlagRef) raises:
+            out.append(fr)
+
+        self.visit_all[push]()
+        return out^
+
+    def set_flags(self) -> List[FlagRef]:
+        """Changed flags in order of first successful set (FLG-071/072)."""
+        var out = List[FlagRef]()
+        for fr in self._ordered_actual:
+            out.append(fr)
+        return out^
+
+    def visit_all[cb: def(FlagRef) capturing raises -> None](self) raises:
+        """FLG-070/072: sorted by normalized name (byte order) when
+        `sort_flags` is set, else definition order."""
+        if len(self._formal) == 0:
+            return
+        if self.sort_flags:
+            var names = List[String]()
+            for k in self._formal.keys():
+                names.append(k)
+            # Insertion sort, ascending byte order (sortFlags; FLG-070).
+            for i in range(len(names)):
+                var j = i
+                while j > 0 and names[j] < names[j - 1]:
+                    var tmp = names[j]
+                    names[j] = names[j - 1]
+                    names[j - 1] = tmp
+                    j -= 1
+            for n in names:
+                cb(self._formal[n])
+        else:
+            for fr in self._ordered_formal:
+                cb(fr)
+        return
+
+    def visit[cb: def(FlagRef) capturing raises -> None](self) raises:
+        """FLG-072: only changed flags, in first-set order."""
+        for fr in self._ordered_actual:
+            cb(fr)
+        return
+
+    def has_flags(self) -> Bool:
+        """FLG-007: true with at least one flag defined (hidden included)."""
+        return len(self._formal) > 0
+
+    def has_available_flags(self) raises -> Bool:
+        """FLG-007: true with at least one non-hidden flag."""
+        for fr in self._ordered_formal:
+            if not fr[].hidden:
+                return True
+        return False
+
+    # -- usage (FLG-006, FLG-137; wrapped formatting is W5.11) --------------
+
+    def usage(mut self) raises:
+        """The default usage printer (FLG-006)."""
+        self._emit("Usage of " + self._name + ":\n")
+        self.print_defaults()
+
+    def print_defaults(mut self) raises:
+        """FLG-137."""
+        self._emit(self.flag_usages())
+
+    def flag_usages(mut self) raises -> String:
+        """Unwrapped usage lines (`FlagUsagesWrapped(0)`)."""
+        return self.flag_usages_wrapped(0)
+
+    def flag_usages_wrapped(mut self, cols: Int) raises -> String:
+        """`FlagUsagesWrapped(cols)`.
+
+        Only `cols == 0` (no wrapping) is implemented in W5.8; column
+        wrapping (FLG-246, FLG-251) lands with W5.11.
+        """
+        if cols != 0:
+            raise Error("pflag: wrapped usage formatting lands with W5.11 (FLG-246)")
+        var lines = List[String]()
+        var maxlen: Int = 0
+
+        @__parameter
+        def build(fr: FlagRef) raises:
+            if fr[].hidden:
+                return
+            var line: String
+            if fr[].shorthand != "" and fr[].shorthand_deprecated == "":
+                line = "  -" + fr[].shorthand + ", --" + fr[].name
+            else:
+                line = "      --" + fr[].name
+            var pair = unquote_usage(fr)
+            var varname = pair[0]
+            var usage = pair[1]
+            if fv_is_bool_flag(fr[].value) and fv_type_name(fr[].value) == "bool":
+                line += "[=true|false]"
+            elif varname != "":
+                line += " " + varname
+            if fr[].no_opt_def_val != "":
+                var t = fv_type_name(fr[].value)
+                if t == "string":
+                    line += '[="' + fr[].no_opt_def_val + '"]'
+                elif t == "bool" or t == "boolfunc":
+                    if fr[].no_opt_def_val != "true":
+                        line += "[=" + fr[].no_opt_def_val + "]"
+                elif t == "count":
+                    if fr[].no_opt_def_val != "+1":
+                        line += "[=" + fr[].no_opt_def_val + "]"
+                else:
+                    line += "[=" + fr[].no_opt_def_val + "]"
+            # \x00 marker: replaced by alignment spacing below.
+            line += "\x00"
+            if line.byte_length() > maxlen:
+                maxlen = line.byte_length()
+            line += usage
+            if not _default_is_zero_value(fr):
+                if fv_type_name(fr[].value) == "string":
+                    line += " (default " + go_quote(fr[].def_value) + ")"
+                else:
+                    line += " (default " + fr[].def_value + ")"
+            if fr[].deprecated != "":
+                line += " (DEPRECATED: " + fr[].deprecated + ")"
+            lines.append(line^)
+
+        self.visit_all[build]()
+        var out = String()
+        for line in lines:
+            var sidx = _find_marker(line)
+            var spacing = String()
+            var i: Int = maxlen - sidx
+            while i > 0:
+                spacing += " "
+                i -= 1
+            # Fprintln(buf, prefix, spacing, rest) joins with single spaces.
+            out += (
+                String(line[byte=0:sidx])
+                + " "
+                + spacing
+                + " "
+                + String(line[byte = sidx + 1 : line.byte_length()])
+                + "\n"
+            )
+        return out
+
+    # -- thin named definers (FLG-285: one generic implementation) ----------
+
+    def bool(
+        mut self, name: String, default_value: Bool, usage: String, short: String = ""
+    ) raises -> Binding[Bool]:
+        return self.add[KBool](name, default_value, usage, short)
+
+    def bool_var(
+        mut self,
+        cell: Binding[Bool],
+        name: String,
+        default_value: Bool,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KBool](cell, name, default_value, usage, short)
+
+    def count(
+        mut self, name: String, usage: String, short: String = ""
+    ) raises -> Binding[Int]:
+        """Count definer: no default parameter (default 0), `no_opt_def_val`
+        "+1" (FLG-030)."""
+        var cell = self.add[KCount](name, 0, usage, short)
+        var maybe = self.lookup(name)
+        if maybe != None:
+            var fr = maybe[]
+            fr[].no_opt_def_val = "+1"
+        return cell^
+
+    def count_var(
+        mut self,
+        cell: Binding[Int],
+        name: String,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        var fr = self.add_var[KCount](cell, name, 0, usage, short)
+        fr[].no_opt_def_val = "+1"
+        return fr
+
+    def string(
+        mut self, name: String, default_value: String, usage: String, short: String = ""
+    ) raises -> Binding[String]:
+        return self.add[KString](name, default_value.copy(), usage, short)
+
+    def string_var(
+        mut self,
+        cell: Binding[String],
+        name: String,
+        default_value: String,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KString](cell, name, default_value^, usage, short)
+
+    def int(
+        mut self, name: String, default_value: Int, usage: String, short: String = ""
+    ) raises -> Binding[Int]:
+        return self.add[KInt](name, default_value, usage, short)
+
+    def int_var(
+        mut self,
+        cell: Binding[Int],
+        name: String,
+        default_value: Int,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KInt](cell, name, default_value, usage, short)
+
+    def int8(
+        mut self, name: String, default_value: Int8, usage: String, short: String = ""
+    ) raises -> Binding[Int8]:
+        return self.add[KInt8](name, default_value, usage, short)
+
+    def int8_var(
+        mut self,
+        cell: Binding[Int8],
+        name: String,
+        default_value: Int8,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KInt8](cell, name, default_value, usage, short)
+
+    def int16(
+        mut self, name: String, default_value: Int16, usage: String, short: String = ""
+    ) raises -> Binding[Int16]:
+        return self.add[KInt16](name, default_value, usage, short)
+
+    def int16_var(
+        mut self,
+        cell: Binding[Int16],
+        name: String,
+        default_value: Int16,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KInt16](cell, name, default_value, usage, short)
+
+    def int32(
+        mut self, name: String, default_value: Int32, usage: String, short: String = ""
+    ) raises -> Binding[Int32]:
+        return self.add[KInt32](name, default_value, usage, short)
+
+    def int32_var(
+        mut self,
+        cell: Binding[Int32],
+        name: String,
+        default_value: Int32,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KInt32](cell, name, default_value, usage, short)
+
+    def int64(
+        mut self, name: String, default_value: Int64, usage: String, short: String = ""
+    ) raises -> Binding[Int64]:
+        return self.add[KInt64](name, default_value, usage, short)
+
+    def int64_var(
+        mut self,
+        cell: Binding[Int64],
+        name: String,
+        default_value: Int64,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KInt64](cell, name, default_value, usage, short)
+
+    def uint(
+        mut self, name: String, default_value: UInt, usage: String, short: String = ""
+    ) raises -> Binding[UInt]:
+        return self.add[KUint](name, default_value, usage, short)
+
+    def uint_var(
+        mut self,
+        cell: Binding[UInt],
+        name: String,
+        default_value: UInt,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KUint](cell, name, default_value, usage, short)
+
+    def uint8(
+        mut self, name: String, default_value: UInt8, usage: String, short: String = ""
+    ) raises -> Binding[UInt8]:
+        return self.add[KUint8](name, default_value, usage, short)
+
+    def uint8_var(
+        mut self,
+        cell: Binding[UInt8],
+        name: String,
+        default_value: UInt8,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KUint8](cell, name, default_value, usage, short)
+
+    def uint16(
+        mut self, name: String, default_value: UInt16, usage: String, short: String = ""
+    ) raises -> Binding[UInt16]:
+        return self.add[KUint16](name, default_value, usage, short)
+
+    def uint16_var(
+        mut self,
+        cell: Binding[UInt16],
+        name: String,
+        default_value: UInt16,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KUint16](cell, name, default_value, usage, short)
+
+    def uint32(
+        mut self, name: String, default_value: UInt32, usage: String, short: String = ""
+    ) raises -> Binding[UInt32]:
+        return self.add[KUint32](name, default_value, usage, short)
+
+    def uint32_var(
+        mut self,
+        cell: Binding[UInt32],
+        name: String,
+        default_value: UInt32,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KUint32](cell, name, default_value, usage, short)
+
+    def uint64(
+        mut self, name: String, default_value: UInt64, usage: String, short: String = ""
+    ) raises -> Binding[UInt64]:
+        return self.add[KUint64](name, default_value, usage, short)
+
+    def uint64_var(
+        mut self,
+        cell: Binding[UInt64],
+        name: String,
+        default_value: UInt64,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KUint64](cell, name, default_value, usage, short)
+
+
+# ---------------------------------------------------------------------------
+# Usage helpers (upstream UnquoteUsage / defaultIsZeroValue)
+# ---------------------------------------------------------------------------
+
+
+def _find_marker(line: String) -> Int:
+    var n = line.byte_length()
+    var i: Int = 0
+    while i < n:
+        if Int(line.unsafe_ptr()[unsafe_offset=i]) == 0:
+            return i
+        i += 1
+    return n
+
+
+def unquote_usage(fr: FlagRef) -> Tuple[String, String]:
+    """Back-quoted placeholder extraction + type-name mapping (upstream
+    `UnquoteUsage`; full FLG-240/FLG-241 coverage lands with W5.11)."""
+    var usage = fr[].usage
+    var n = usage.byte_length()
+    var i: Int = 0
+    while i < n:
+        if Int(usage.unsafe_ptr()[unsafe_offset=i]) == Int(ord("`")):
+            var j = i + 1
+            while j < n:
+                if Int(usage.unsafe_ptr()[unsafe_offset=j]) == Int(ord("`")):
+                    var name = String(usage[byte = i + 1 : j])
+                    return (
+                        name,
+                        String(usage[byte=0:i])
+                        + name
+                        + String(usage[byte = j + 1 : n]),
+                    )
+                j += 1
+            break
+        i += 1
+    var name = fv_type_name(fr[].value)
+    if fv_is_bool_flag(fr[].value):
+        name = ""
+    if name == "bool" or name == "boolfunc":
+        name = ""
+    elif name == "func":
+        name = "value"
+    elif name == "float64":
+        name = "float"
+    elif name == "int64":
+        name = "int"
+    elif name == "uint64":
+        name = "uint"
+    elif name == "stringSlice":
+        name = "strings"
+    elif name == "intSlice":
+        name = "ints"
+    elif name == "uintSlice":
+        name = "uints"
+    elif name == "boolSlice":
+        name = "bools"
+    return (name, usage)
+
+
+def _default_is_zero_value(fr: FlagRef) -> Bool:
+    """Upstream `Flag.defaultIsZeroValue` for this wave's kinds."""
+    if fv_is_bool_flag(fr[].value):
+        return fr[].def_value == "false" or fr[].def_value == ""
+    var k = fv_kind(fr[].value)
+    if (
+        k == ValueKind.INT
+        or k == ValueKind.INT8
+        or k == ValueKind.INT16
+        or k == ValueKind.INT32
+        or k == ValueKind.INT64
+        or k == ValueKind.UINT
+        or k == ValueKind.UINT8
+        or k == ValueKind.UINT16
+        or k == ValueKind.UINT32
+        or k == ValueKind.UINT64
+        or k == ValueKind.COUNT
+        or k == ValueKind.FLOAT32
+        or k == ValueKind.FLOAT64
+    ):
+        return fr[].def_value == "0"
+    if k == ValueKind.STRING:
+        return fr[].def_value == ""
+    return (
+        fr[].def_value == "false"
+        or fr[].def_value == "<nil>"
+        or fr[].def_value == ""
+        or fr[].def_value == "0"
+    )
