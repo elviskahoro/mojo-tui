@@ -75,8 +75,6 @@ with a short evidence note (golden path, upstream source) appended below.
   tests/test_w58_pflag_flagset.mojo (`test_FLG_075_shared_flags_visible_everywhere`,
   `test_FLG_047_n_flag_counts_this_set_only`). Upstream the owner should
   tighten FLG-047's wording to "flags set through this set".
-||||||| parent of 8bbd502 (W2.4: style value semantics, getters, inherit (Closes #26))
-(none yet)
 
 - **STY-057 (decided W2.4, task elviskahoro/tui#26):** spec error. The
   golden `tests/goldens/lipgloss/getters/getters.json` (`inline_border_left`
