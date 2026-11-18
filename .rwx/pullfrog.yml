@@ -3,7 +3,7 @@
 # structured verdict ({approve, summary}). The run fails unless approve is true,
 # and its status is "RWX: pullfrog-approval". Pullfrog posts nothing on the PR:
 # its findings are printed at the end of this run's log.
-# Required via: GitHub ruleset 27529248 on main (required status check RWX: pullfrog-approval); the merge queue tests trunk-merge/** via push, so not in trunk required_statuses.
+# Required via: nothing (no ruleset; run is advisory). Owner removed the required gate.
 # Manual run (no status posted): rwx run .rwx/pullfrog.yml --init pr=123
 on:
   github:
