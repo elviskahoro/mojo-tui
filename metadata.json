@@ -3,7 +3,7 @@
   "checkpoint_id": "01M7PX5NHSRM7WR5J893PAH0PH",
   "strategy": "manual-commit",
   "branch": "land-w0",
-  "checkpoints_count": 5,
+  "checkpoints_count": 6,
   "files_touched": [
     ".gitignore"
   ],
@@ -42,22 +42,29 @@
       "compact_transcript": "/4/transcript.jsonl",
       "content_hash": "/4/content_hash.txt",
       "prompt": "/4/prompt.txt"
+    },
+    {
+      "metadata": "/5/metadata.json",
+      "transcript": "/5/full.jsonl",
+      "compact_transcript": "/5/transcript.jsonl",
+      "content_hash": "/5/content_hash.txt",
+      "prompt": "/5/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 77953,
+    "input_tokens": 92689,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 3620876,
-    "output_tokens": 55951,
-    "api_call_count": 91
+    "cache_read_tokens": 3874576,
+    "output_tokens": 72035,
+    "api_call_count": 104
   },
   "redaction": {
-    "replacements": 35,
+    "replacements": 36,
     "layers": {
       "betterleaks": 24,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 9,
+      "credential_value": 10,
       "credentialed_uri": 0,
       "entropy": 2,
       "key_context": 0,
