@@ -34,3 +34,27 @@ from tui.style.color import (
     BrightWhite,
     NoColor,
 )
+from tui.style.profile import (
+    ProfileWriter,
+    color_profile,
+    convert,
+    convert16,
+    convert256,
+    detect_profile,
+    downsample,
+    env_color_profile,
+    env_profile,
+    fprint,
+    fprintln,
+    new_writer,
+    print,
+    println,
+    profile_string,
+    profile_write,
+    sprint,
+    sprintln,
+    stdout_writer,
+    strip,
+    x_parse_color,
+)
+from tui.style.query import background_color, has_dark_background
