@@ -9,10 +9,10 @@ reimplemented from scratch and pinned by the committed goldens
 `tests/goldens/lipgloss/inherit/getters.json` (D16; generated from the
 pinned upstream commit, see `tools/style/gen_goldens.py`).
 
-The render pipeline (spec 01 §4.9-§4.10) is task W2.5; `render` here is
-the value-level slice upstream shares with `String()`: stored value plus
-arguments joined by single spaces, with the transform applied. SGR
-emission, layout, borders and margins come with W2.5.
+The render pipeline (spec 01 §4.9-§4.10, task W2.5) lives in
+`render(self, *strs)`: the full upstream `Render` port, with the SGR and
+layout helpers in `tui.style.render` (`AnsiStyle`, `wrap`, `truncate`,
+alignment, padding, border edges).
 
 Design notes (spec 01 §2-§3.2, decisions D2/D16):
 - `Style` is a value type: every builder copies `self` and returns the
@@ -43,8 +43,35 @@ from tui.style.borders import (
     border_left_size,
     border_right_size,
     border_top_size,
+    max_rune_width,
 )
-from tui.style.color import Color
+from tui.style.color import Color, blend_1d
+from tui.style.render import (
+    AnsiStyle,
+    BorderBlend,
+    RESET_STYLE,
+    _blend_side,
+    _bslice,
+    _first_rune,
+    _repeat_str,
+    _slice_colors,
+    _reverse_range,
+    align_text_horizontal,
+    align_text_vertical,
+    deref_color,
+    get_lines,
+    pad_left,
+    pad_right,
+    replace_all,
+    render_horizontal_edge,
+    reset_hyperlink,
+    set_hyperlink,
+    split_lines,
+    style_line_space_runs,
+    truncate,
+    wrap,
+)
+from tui.term.width import WidthTables, _bytes_of, next_cluster_len
 
 # ---------------------------------------------------------------------------
 # Property keys (upstream `style.go` const block, exact bit order)
@@ -1699,13 +1726,20 @@ struct Style(Copyable, Movable):
         return out^
 
     def render(self, *strs: String) -> String:
-        """Value-level render slice (STY-068).
+        """`Render(strs...)`: the full pipeline (STY-100 .. STY-117).
 
-        Prepends the stored value (when non-empty), joins all arguments
-        with single spaces and applies the transform — the part of
-        upstream `Render` that `String()` shares. SGR emission, layout,
-        borders, margins and tab conversion are the W2.5 render pipeline
-        (spec 01 §4.9-§4.10) and are deliberately not implemented here.
+        W2.5 port of upstream `style.go Render` in upstream's exact step
+        order: prepend the stored value and join with single spaces
+        (STY-100), apply the transform before anything else (STY-101),
+        short-circuit to tab conversion only when no property is set
+        (STY-102), tab conversion (STY-103), `\r\n` -> `\n` (STY-104),
+        inline newline folding (STY-105), content width/height net of the
+        border frame (STY-106), word wrap (STY-107), SGR per line plus the
+        hyperlink wrapper (STY-108, STY-120 .. STY-129), padding with the
+        whitespace style (STY-109, STY-128), vertical alignment (STY-110),
+        horizontal alignment to max(widest, width) (STY-111), border then
+        margins (STY-112), MaxWidth truncation (STY-113) and MaxHeight
+        (STY-114). See `tui.style.render` for the helper ports.
         """
         var parts = List[String]()
         if self._value != "":
@@ -1713,11 +1747,514 @@ struct Style(Copyable, Movable):
         for s in strs:
             parts.append(s)
         var str = " ".join(parts)
+
+        var t = WidthTables()
+
+        var bold = self._get_bool(BOLD_KEY, False)
+        var italic = self._get_bool(ITALIC_KEY, False)
+        var strikethrough = self._get_bool(STRIKETHROUGH_KEY, False)
+        var reverse = self._get_bool(REVERSE_KEY, False)
+        var blink = self._get_bool(BLINK_KEY, False)
+        var faint = self._get_bool(FAINT_KEY, False)
+
+        var fg = self._render_color(FOREGROUND_KEY)
+        var bg = self._render_color(BACKGROUND_KEY)
+        var ul_color = self._render_color(UNDERLINE_COLOR_KEY)
+
+        var underline = self._ul.value != 0
+
+        var width = self._get_int(WIDTH_KEY)
+        var height = self._get_int(HEIGHT_KEY)
+        var horizontal_align = self._align_horizontal
+        var vertical_align = self._align_vertical
+
+        var top_padding = self._get_int(PADDING_TOP_KEY)
+        var right_padding = self._get_int(PADDING_RIGHT_KEY)
+        var bottom_padding = self._get_int(PADDING_BOTTOM_KEY)
+        var left_padding = self._get_int(PADDING_LEFT_KEY)
+
+        var horizontal_border_size = self.get_horizontal_border_size()
+        var vertical_border_size = self.get_vertical_border_size()
+
+        var color_whitespace = self._get_bool(COLOR_WHITESPACE_KEY, True)
+        var inline = self._get_bool(INLINE_KEY, False)
+        var max_width = self._get_int(MAX_WIDTH_KEY)
+        var max_height = self._get_int(MAX_HEIGHT_KEY)
+
+        var underline_spaces = self._get_bool(UNDERLINE_SPACES_KEY, False) or (
+            underline and self._get_bool(UNDERLINE_SPACES_KEY, True)
+        )
+        var strikethrough_spaces = self._get_bool(STRIKETHROUGH_SPACES_KEY, False) or (
+            strikethrough and self._get_bool(STRIKETHROUGH_SPACES_KEY, True)
+        )
+
+        # Do we need to style whitespace (padding and alignment fill)?
+        var style_whitespace = reverse
+
+        # Do we need to style spaces separately from the text?
+        var use_space_styler = (
+            (underline and not underline_spaces)
+            or (strikethrough and not strikethrough_spaces)
+            or underline_spaces
+            or strikethrough_spaces
+        )
+
         var f = self._get_transform()
         if not f.is_none():
             str = f.apply(str)
+
+        if self._props == 0:
+            return self._maybe_convert_tabs(str)
+
+        var te = AnsiStyle()
+        var te_space = AnsiStyle()
+        var te_whitespace = AnsiStyle()
+
+        if bold:
+            te.bold()
+        if italic:
+            te.italic(True)
+        if underline:
+            te.underline(True)
+        if reverse:
+            te_whitespace.reverse(True)
+            te.reverse(True)
+        if blink:
+            te.blink(True)
+        if faint:
+            te.faint()
+
+        if not fg.is_none():
+            te.foreground_color(fg)
+            if style_whitespace:
+                te_whitespace.foreground_color(fg)
+            if use_space_styler:
+                te_space.foreground_color(fg)
+
+        if not bg.is_none():
+            te.background_color(bg)
+            if color_whitespace:
+                te_whitespace.background_color(bg)
+            if use_space_styler:
+                te_space.background_color(bg)
+
+        if not ul_color.is_none():
+            te.underline_color(ul_color)
+            if color_whitespace:
+                te_whitespace.underline_color(ul_color)
+            if use_space_styler:
+                te_space.underline_color(ul_color)
+
+        if underline:
+            te.underline_style(self._ul.value)
+        if strikethrough:
+            te.strikethrough(True)
+
+        if underline_spaces:
+            te_space.underline(True)
+        if strikethrough_spaces:
+            te_space.strikethrough(True)
+
+        # Tab conversion then carriage-return folding (STY-103, STY-104).
+        str = self._maybe_convert_tabs(str)
+        str = replace_all(str, "\r\n", "\n")
+
+        # Inline: newlines become spaces (STY-105).
+        if inline:
+            str = replace_all(str, "\n", " ")
+
+        # Borders count against the block size (STY-106).
+        width -= horizontal_border_size
+        height -= vertical_border_size
+
+        # Word wrap (STY-107).
+        if not inline and width > 0:
+            var wrap_at = width - left_padding - right_padding
+            str = wrap(str, wrap_at, "")
+
+        # Core text: SGR per line (STY-108, STY-122 .. STY-127), with the
+        # space styler emitting each grapheme cluster as its own run.
+        var styled = String()
+        var lines = split_lines(str)
+        var first = True
+        for line in lines:
+            if first:
+                first = False
+            else:
+                styled += "\n"
+            if use_space_styler:
+                styled += style_line_space_runs(t, line, te, te_space)
+            else:
+                styled += te.styled(line)
+        str = styled
+
+        # The hyperlink wraps the whole block (STY-108, STY-129).
+        if self._link != "":
+            str = (
+                set_hyperlink(self._link, self._link_params)
+                + str
+                + reset_hyperlink()
+            )
+
+        # Padding (STY-109, STY-128).
+        if not inline:
+            var pad_char = self._padding_char
+            if pad_char == 0:
+                pad_char = 0x20
+            var ws_on = color_whitespace or style_whitespace
+            if left_padding > 0:
+                str = pad_left(str, left_padding, ws_on, te_whitespace, pad_char)
+            if right_padding > 0:
+                str = pad_right(str, right_padding, ws_on, te_whitespace, pad_char)
+            if top_padding > 0:
+                str = _repeat_str("\n", top_padding) + str
+            if bottom_padding > 0:
+                str = str + _repeat_str("\n", bottom_padding)
+
+        # Height (STY-110).
+        if height > 0:
+            str = align_text_vertical(str, vertical_align.value, height)
+
+        # Alignment; also pads short lines to one width (STY-111).
+        var num_lines = str.count("\n")
+        if num_lines != 0 or width != 0:
+            var ws_on = color_whitespace or style_whitespace
+            str = align_text_horizontal(
+                t, str, horizontal_align.value, width, ws_on, te_whitespace
+            )
+
+        if not inline:
+            str = self._apply_border(t, str)
+            str = self._apply_margins(t, str)
+
+        # MaxWidth (STY-113).
+        if max_width > 0:
+            var cut = split_lines(str)
+            for k in range(len(cut)):
+                cut[k] = truncate(cut[k], max_width, "")
+            str = "\n".join(cut)
+
+        # MaxHeight (STY-114).
+        if max_height > 0:
+            var all_lines = split_lines(str)
+            var keep = max_height
+            if len(all_lines) < keep:
+                keep = len(all_lines)
+            var kept = List[String]()
+            for k in range(keep):
+                kept.append(all_lines[k])
+            str = "\n".join(kept)
+
         return str
 
     def __str__(self) -> String:
         """`String()`: `render()` of the stored value (STY-068)."""
         return self.render()
+
+    # -- render pipeline internals (upstream style.go helpers) ------------
+
+    def _render_color(self, k: UInt64) -> Color:
+        """`getAsColor` for the render path: unset/nil -> NoColor."""
+        return deref_color(self._get_color_opt(k))
+
+    def _maybe_convert_tabs(self, str: String) -> String:
+        """`maybeConvertTabs` (STY-103): default 4, 0 deletes, -1 keeps."""
+        var tw = 4
+        if self._is_set(TAB_WIDTH_KEY):
+            tw = self._get_int(TAB_WIDTH_KEY)
+        if tw == -1:
+            return str
+        if tw == 0:
+            return replace_all(str, "\t", "")
+        return replace_all(str, "\t", " " * tw)
+
+    def _apply_margins(self, t: WidthTables, src: String) -> String:
+        """`applyMargins` (STY-112, STY-117): pad + styled margin lines."""
+        var str = src
+        var top_margin = self._get_int(MARGIN_TOP_KEY)
+        var right_margin = self._get_int(MARGIN_RIGHT_KEY)
+        var bottom_margin = self._get_int(MARGIN_BOTTOM_KEY)
+        var left_margin = self._get_int(MARGIN_LEFT_KEY)
+
+        var style = AnsiStyle()
+        var bgc = self._render_color(MARGIN_BACKGROUND_KEY)
+        if not bgc.is_none():
+            style.background_color(bgc)
+
+        var margin_char = self._margin_char
+        if margin_char == 0:
+            margin_char = 0x20
+
+        # Margins always carry the (possibly empty) margin style.
+        str = pad_left(str, left_margin, True, style, margin_char)
+        str = pad_right(str, right_margin, True, style, margin_char)
+
+        var info = get_lines(t, str)
+        var spaces = _repeat_str(" ", info.widest)
+        if top_margin > 0:
+            var line = style.styled(spaces)
+            str = _repeat_str(line + "\n", top_margin) + str
+        if bottom_margin > 0:
+            var line = style.styled(spaces)
+            str = str + _repeat_str("\n" + line, bottom_margin)
+        return str
+
+    def _apply_border(self, t: WidthTables, str: String) -> String:
+        """`applyBorder` (STY-112): frame the block with the border glyphs.
+
+        Corners are limited to their first rune, empty edges/corners become
+        spaces, left/right edges cycle their runes across the lines, and
+        the whole edge rows and side runes are styled with the per-side
+        border colours (or the blend gradient when a blend is set).
+        """
+        var border = self._get_border_style()
+        var has_top = self._get_bool(BORDER_TOP_KEY, False)
+        var has_right = self._get_bool(BORDER_RIGHT_KEY, False)
+        var has_bottom = self._get_bool(BORDER_BOTTOM_KEY, False)
+        var has_left = self._get_bool(BORDER_LEFT_KEY, False)
+
+        if self._is_border_style_set_without_sides():
+            has_top = True
+            has_right = True
+            has_bottom = True
+            has_left = True
+
+        if border.is_empty() or (
+            not has_top and not has_right and not has_bottom and not has_left
+        ):
+            return str
+
+        var info = get_lines(t, str)
+        var lines = info.lines.copy()
+        var width = info.widest
+
+        if has_left:
+            if border.left == "":
+                border.left = " "
+            width += max_rune_width(border.left)
+        if has_right:
+            if border.right == "":
+                border.right = " "
+            width += max_rune_width(border.right)
+
+        # Empty corners become a space when their sides are drawn.
+        if has_top and has_left and border.top_left == "":
+            border.top_left = " "
+        if has_top and has_right and border.top_right == "":
+            border.top_right = " "
+        if has_bottom and has_left and border.bottom_left == "":
+            border.bottom_left = " "
+        if has_bottom and has_right and border.bottom_right == "":
+            border.bottom_right = " "
+
+        # Corners are dropped when their side is not drawn.
+        if has_top:
+            if not has_left and not has_right:
+                border.top_left = ""
+                border.top_right = ""
+            elif not has_left:
+                border.top_left = ""
+            elif not has_right:
+                border.top_right = ""
+        if has_bottom:
+            if not has_left and not has_right:
+                border.bottom_left = ""
+                border.bottom_right = ""
+            elif not has_left:
+                border.bottom_left = ""
+            elif not has_right:
+                border.bottom_right = ""
+
+        border.top_left = _first_rune(border.top_left)
+        border.top_right = _first_rune(border.top_right)
+        border.bottom_right = _first_rune(border.bottom_right)
+        border.bottom_left = _first_rune(border.bottom_left)
+
+        var blend_fg = self._border_blend_fg.copy()
+        var top_bg = self._render_color(BORDER_TOP_BACKGROUND_KEY)
+        var right_bg = self._render_color(BORDER_RIGHT_BACKGROUND_KEY)
+        var bottom_bg = self._render_color(BORDER_BOTTOM_BACKGROUND_KEY)
+        var left_bg = self._render_color(BORDER_LEFT_BACKGROUND_KEY)
+
+        var top_fg = Color.none()
+        var right_fg = Color.none()
+        var bottom_fg = Color.none()
+        var left_fg = Color.none()
+        var blend = BorderBlend()
+        var has_blend = len(blend_fg) > 0
+        if has_blend:
+            blend = self._border_blend(width, len(lines), blend_fg)
+        else:
+            top_fg = self._render_color(BORDER_TOP_FOREGROUND_KEY)
+            right_fg = self._render_color(BORDER_RIGHT_FOREGROUND_KEY)
+            bottom_fg = self._render_color(BORDER_BOTTOM_FOREGROUND_KEY)
+            left_fg = self._render_color(BORDER_LEFT_FOREGROUND_KEY)
+
+        var out = String()
+
+        if has_top:
+            var top = render_horizontal_edge(
+                t, border.top_left, border.top, border.top_right, width
+            )
+            if has_blend:
+                out += self._style_border_blend(
+                    top, blend.top_gradient.copy(), top_bg
+                )
+            else:
+                out += self._style_border(top, top_fg, top_bg)
+            out += "\n"
+
+        var left_runes = List[Codepoint]()
+        for cp in border.left.codepoints():
+            left_runes.append(cp)
+        var left_index = 0
+        var right_runes = List[Codepoint]()
+        for cp in border.right.codepoints():
+            right_runes.append(cp)
+        var right_index = 0
+
+        var total = len(lines)
+        for i in range(total):
+            var l = lines[i]
+            if has_left:
+                var r = String(left_runes[left_index])
+                left_index += 1
+                if left_index >= len(left_runes):
+                    left_index = 0
+                if has_blend:
+                    out += self._style_border_opt(
+                        r, _blend_side(blend, True, i), left_bg
+                    )
+                else:
+                    out += self._style_border(r, left_fg, left_bg)
+                out += l
+            else:
+                out += l
+            if has_right:
+                var r = String(right_runes[right_index])
+                right_index += 1
+                if right_index >= len(right_runes):
+                    right_index = 0
+                if has_blend:
+                    out += self._style_border_opt(
+                        r, _blend_side(blend, False, i), right_bg
+                    )
+                else:
+                    out += self._style_border(r, right_fg, right_bg)
+            if i < total - 1:
+                out += "\n"
+
+        if has_bottom:
+            var bottom = render_horizontal_edge(
+                t, border.bottom_left, border.bottom, border.bottom_right, width
+            )
+            out += "\n"
+            if has_blend:
+                out += self._style_border_blend(
+                    bottom, blend.bottom_gradient.copy(), bottom_bg
+                )
+            else:
+                out += self._style_border(bottom, bottom_fg, bottom_bg)
+
+        return out
+
+    def _border_blend(
+        self, width: Int, height: Int, colors: List[Optional[Color]]
+    ) -> BorderBlend:
+        """`borders.go borderBlend`: the rotated 1-D gradient, sliced."""
+        var gradient: List[Optional[Color]] = List[Optional[Color]]()
+        try:
+            var blended = blend_1d((height + width + 2) * 2, colors.copy())
+            if blended is not None:
+                gradient = blended[].copy()
+        except:
+            # blend_1d only raises on invalid colour math, which cannot
+            # happen for values that survived the W2.2 setters; treat a
+            # failure as an empty gradient (blend falls back to no style).
+            gradient = List[Optional[Color]]()
+        var n = len(gradient)
+        var rot = 0 - self._get_int(BORDER_FOREGROUND_BLEND_OFFSET_KEY)
+        if rot != 0 and n > 0:
+            rot = rot % n
+            if rot < 0:
+                rot += n
+            _reverse_range(gradient, 0, rot)
+            _reverse_range(gradient, rot, n)
+            _reverse_range(gradient, 0, n)
+        var out = BorderBlend()
+        var offset = 0
+        out.top_gradient = _slice_colors(gradient, offset, offset + width + 2)
+        offset += width + 2
+        out.right_gradient = _slice_colors(gradient, offset, offset + height)
+        offset += height
+        out.bottom_gradient = _slice_colors(gradient, offset, offset + width + 2)
+        offset += width + 2
+        out.left_gradient = _slice_colors(gradient, offset, offset + height)
+        # bottom and left are drawn in reverse order.
+        _reverse_range(out.bottom_gradient, 0, len(out.bottom_gradient))
+        _reverse_range(out.left_gradient, 0, len(out.left_gradient))
+        return out^
+
+    def _style_border(self, border: String, fg: Color, bg: Color) -> String:
+        """`styleBorder`: fg/bg SGR around the whole edge or side rune."""
+        if fg.is_none() and bg.is_none():
+            return border
+        var style = AnsiStyle()
+        if not fg.is_none():
+            style.foreground_color(fg)
+        if not bg.is_none():
+            style.background_color(bg)
+        return style.styled(border)
+
+    def _style_border_opt(
+        self, border: String, fg: Optional[Color], bg: Color
+    ) -> String:
+        """`styleBorder` on a blend gradient entry (Go nil -> `39`)."""
+        if fg is not None:
+            var c = deref_color(fg)
+            if c.is_none() and bg.is_none():
+                return border
+            var style = AnsiStyle()
+            if not c.is_none():
+                style.foreground_color(c)
+            if not bg.is_none():
+                style.background_color(bg)
+            return style.styled(border)
+        # Go's nil colour: ForegroundColor(nil) -> the default colour.
+        var nil_style = AnsiStyle()
+        nil_style.params.append("39")
+        if not bg.is_none():
+            nil_style.background_color(bg)
+        return nil_style.styled(border)
+
+    def _style_border_blend(
+        self, border: String, fg: List[Optional[Color]], bg: Color
+    ) -> String:
+        """`styleBorderBlend`: one styled run per grapheme, reset at end."""
+        var out = String()
+        var t = WidthTables()
+        var b = _bytes_of(border)
+        var n = len(b)
+        var i = 0
+        var k = 0
+        while i < n:
+            var clen = next_cluster_len(t, b, i)
+            var cluster = _bslice(border, i, i + clen)
+            i += clen
+            var style = AnsiStyle()
+            if k < len(fg):
+                var c = fg[k]
+                if c is None:
+                    # A nil stop is Go's nil colour: the default colour.
+                    style.params.append("39")
+                else:
+                    var cc = deref_color(c)
+                    if not cc.is_none():
+                        style.foreground_color(cc)
+            if not bg.is_none():
+                style.background_color(bg)
+            out += style.to_string()
+            out += cluster
+            k += 1
+        out += RESET_STYLE
+        return out
