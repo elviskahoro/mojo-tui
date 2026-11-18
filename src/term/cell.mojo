@@ -13,7 +13,7 @@ Spec corrections recorded in docs/spec-corrections.md:
 
 from std.collections import List
 
-from tui.term.color import (
+from tui.term.cellcolor import (
     Color,
     color_equal,
     color_sgr,

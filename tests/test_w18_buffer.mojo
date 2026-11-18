@@ -48,7 +48,7 @@ from tui.term.buffer import (
     rect,
 )
 from tui.term.cell import Cell, Style, Link, new_link
-from tui.term.color import Color, COLOR_BASIC
+from tui.term.cellcolor import Color, COLOR_BASIC
 from tui.term.styled import new_styled_string
 from tui.term.window import new_window, Window
 

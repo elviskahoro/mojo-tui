@@ -39,7 +39,7 @@ from tui.term.cell import (
     UNDERLINE_DOTTED,
     UNDERLINE_DASHED,
 )
-from tui.term.color import (
+from tui.term.cellcolor import (
     Color,
     COLOR_BASIC,
     COLOR_NONE,

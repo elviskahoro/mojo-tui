@@ -37,7 +37,7 @@ from tui.term.cell import (
     convert_link,
     ATTR_BOLD,
 )
-from tui.term.color import (
+from tui.term.cellcolor import (
     Color,
     COLOR_NONE,
     COLOR_BASIC,
