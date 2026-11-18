@@ -1,0 +1,14 @@
+[workspace]
+authors = ["Elvis Kahoro <github@elvis.ai>"]
+channels = ["https://conda.modular.com/max", "conda-forge"]
+description = "A Charm-style TUI stack written from scratch in Mojo: term, style, tone, tea, bubbles, huh, log, pflag, cobra, fang."
+name = "tui"
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+test = { cmd = "bash scripts/test.sh", description = "Run the Mojo test suite" }
+format = { cmd = "find tui tests -type f -name '*.mojo' -print0 | xargs -0 mojo format -l 88", description = "Format Mojo sources in place" }
+
+[dependencies]
+mojo = "==1.2.0"
