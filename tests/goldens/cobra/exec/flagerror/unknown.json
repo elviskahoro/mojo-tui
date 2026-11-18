@@ -1,0 +1,14 @@
+{
+  "fixture": "flagerror",
+  "argv": [
+    "--unknown-flag"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  c [flags]\n\nFlags:\n      --help[=true|false]   help for c\n\n",
+  "err": "Error: This is expected: unknown flag: --unknown-flag\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "This is expected: unknown flag: --unknown-flag",
+  "command_path": "c",
+  "changed_flags": []
+}

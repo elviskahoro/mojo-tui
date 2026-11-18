@@ -1,0 +1,345 @@
+{
+  "input": {
+    "name": "pass_unknown_flags_to_args",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "pass",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "boola",
+        "short": "a",
+        "usage": "bool value"
+      },
+      {
+        "kind": "bool",
+        "name": "boolb",
+        "short": "b",
+        "usage": "bool2 value"
+      },
+      {
+        "kind": "bool",
+        "name": "boolc",
+        "short": "c",
+        "usage": "bool3 value"
+      },
+      {
+        "kind": "bool",
+        "name": "boold",
+        "short": "d",
+        "usage": "bool4 value"
+      },
+      {
+        "kind": "bool",
+        "name": "boole",
+        "short": "e",
+        "usage": "bool4 value"
+      },
+      {
+        "kind": "string",
+        "name": "stringa",
+        "short": "s",
+        "default": "0",
+        "usage": "string value"
+      },
+      {
+        "kind": "string",
+        "name": "stringz",
+        "short": "z",
+        "default": "0",
+        "usage": "string value"
+      },
+      {
+        "kind": "string",
+        "name": "stringx",
+        "short": "x",
+        "default": "0",
+        "usage": "string value",
+        "no_opt_def_val": "1"
+      },
+      {
+        "kind": "string",
+        "name": "stringy",
+        "short": "y",
+        "default": "0",
+        "usage": "string value"
+      },
+      {
+        "kind": "string",
+        "name": "stringo",
+        "short": "o",
+        "default": "0",
+        "usage": "string value"
+      }
+    ],
+    "args": [
+      "-ab",
+      "-fcgs=xx",
+      "--stringz=something",
+      "--unknown1",
+      "unknown1Value",
+      "-d=true",
+      "-x",
+      "--unknown2=unknown2Value",
+      "-u=unknown3Value",
+      "-p",
+      "unknown4Value",
+      "-q",
+      "-y",
+      "ee",
+      "--unknown7=unknown7value",
+      "--stringo=ovalue",
+      "--unknown8=unknown8value",
+      "--boole",
+      "--unknown6",
+      "",
+      "-uuuuu",
+      "",
+      "--unknown10",
+      "--unknown11",
+      "arg0",
+      "arg1"
+    ],
+    "mode": "parse_all"
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [
+      "-fg",
+      "--unknown1",
+      "unknown1Value",
+      "--unknown2=unknown2Value",
+      "-u=unknown3Value",
+      "-p",
+      "unknown4Value",
+      "-q",
+      "--unknown7=unknown7value",
+      "--unknown8=unknown8value",
+      "--unknown6",
+      "",
+      "-uuuuu",
+      "",
+      "--unknown10",
+      "--unknown11",
+      "arg0",
+      "arg1"
+    ],
+    "n_arg": 18,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "boola",
+      "boolb",
+      "boolc",
+      "boold",
+      "boole",
+      "stringa",
+      "stringo",
+      "stringx",
+      "stringy",
+      "stringz"
+    ],
+    "visit_order": [],
+    "callbacks": [
+      [
+        "boola",
+        "true"
+      ],
+      [
+        "boolb",
+        "true"
+      ],
+      [
+        "boolc",
+        "true"
+      ],
+      [
+        "stringa",
+        "xx"
+      ],
+      [
+        "stringz",
+        "something"
+      ],
+      [
+        "boold",
+        "true"
+      ],
+      [
+        "stringx",
+        "1"
+      ],
+      [
+        "stringy",
+        "ee"
+      ],
+      [
+        "stringo",
+        "ovalue"
+      ],
+      [
+        "boole",
+        "true"
+      ]
+    ],
+    "flags": [
+      {
+        "name": "boola",
+        "shorthand": "a",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "boolb",
+        "shorthand": "b",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "boolc",
+        "shorthand": "c",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "boold",
+        "shorthand": "d",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "boole",
+        "shorthand": "e",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "stringa",
+        "shorthand": "s",
+        "type": "string",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "stringo",
+        "shorthand": "o",
+        "type": "string",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "stringx",
+        "shorthand": "x",
+        "type": "string",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "1",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "stringy",
+        "shorthand": "y",
+        "type": "string",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "stringz",
+        "shorthand": "z",
+        "type": "string",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      }
+    ],
+    "flag_usages": "  -a, --boola[=true|false]     bool value\n  -b, --boolb[=true|false]     bool2 value\n  -c, --boolc[=true|false]     bool3 value\n  -d, --boold[=true|false]     bool4 value\n  -e, --boole[=true|false]     bool4 value\n  -s, --stringa string         string value (default \"0\")\n  -o, --stringo string         string value (default \"0\")\n  -x, --stringx string[=\"1\"]   string value (default \"0\")\n  -y, --stringy string         string value (default \"0\")\n  -z, --stringz string         string value (default \"0\")\n"
+  }
+}

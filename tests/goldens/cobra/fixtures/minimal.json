@@ -1,0 +1,8 @@
+{
+  "name": "minimal",
+  "config": {},
+  "root": {
+    "use": "min",
+    "runnable": true
+  }
+}

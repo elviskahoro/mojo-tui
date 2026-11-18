@@ -1,0 +1,181 @@
+{
+  "bindings": [
+    {
+      "name": "enter",
+      "keys": [
+        "enter"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "space_word",
+      "keys": [
+        "space"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "space_literal",
+      "keys": [
+        " "
+      ],
+      "enabled": true
+    },
+    {
+      "name": "a",
+      "keys": [
+        "a"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "A",
+      "keys": [
+        "A"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "G_or_shift+g",
+      "keys": [
+        "G",
+        "shift+g"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "ctrl+c",
+      "keys": [
+        "ctrl+c"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "alt+b",
+      "keys": [
+        "alt+b"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "ctrl+shift+left",
+      "keys": [
+        "ctrl+shift+left"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "disabled_a",
+      "keys": [
+        "a"
+      ],
+      "enabled": false
+    },
+    {
+      "name": "<",
+      "keys": [
+        "alt+<"
+      ],
+      "enabled": true
+    }
+  ],
+  "presses": [
+    {
+      "press": "enter",
+      "string": "enter",
+      "matches": [
+        "enter"
+      ]
+    },
+    {
+      "press": "space",
+      "string": "space",
+      "matches": [
+        "space_word"
+      ]
+    },
+    {
+      "press": "a",
+      "string": "a",
+      "matches": [
+        "a"
+      ]
+    },
+    {
+      "press": "A",
+      "string": "A",
+      "matches": [
+        "A"
+      ]
+    },
+    {
+      "press": "G",
+      "string": "G",
+      "matches": [
+        "G_or_shift+g"
+      ]
+    },
+    {
+      "press": "shift+g",
+      "string": "G",
+      "matches": [
+        "G_or_shift+g"
+      ]
+    },
+    {
+      "press": "ctrl+c",
+      "string": "ctrl+c",
+      "matches": [
+        "ctrl+c"
+      ]
+    },
+    {
+      "press": "alt+b",
+      "string": "alt+b",
+      "matches": [
+        "alt+b"
+      ]
+    },
+    {
+      "press": "ctrl+shift+left",
+      "string": "ctrl+shift+left",
+      "matches": [
+        "ctrl+shift+left"
+      ]
+    },
+    {
+      "press": "shift+ctrl+left",
+      "string": "ctrl+shift+left",
+      "matches": [
+        "ctrl+shift+left"
+      ]
+    },
+    {
+      "press": "alt+<",
+      "string": "alt+<",
+      "matches": [
+        "<"
+      ]
+    },
+    {
+      "press": "tab",
+      "string": "tab",
+      "matches": []
+    },
+    {
+      "press": "esc",
+      "string": "esc",
+      "matches": []
+    },
+    {
+      "press": "ctrl+a",
+      "string": "ctrl+a",
+      "matches": []
+    },
+    {
+      "press": "pgdown",
+      "string": "pgdown",
+      "matches": []
+    }
+  ]
+}

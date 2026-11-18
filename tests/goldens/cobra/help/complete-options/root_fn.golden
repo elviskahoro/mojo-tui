@@ -1,0 +1,7 @@
+Has fn
+
+Usage:
+  prog fn [flags]
+
+Flags:
+  -h, --help[=true|false]   help for fn

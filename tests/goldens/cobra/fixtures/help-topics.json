@@ -1,0 +1,31 @@
+{
+  "name": "help-topics",
+  "config": {},
+  "root": {
+    "use": "root",
+    "short": "Root",
+    "commands": [
+      {
+        "use": "topic",
+        "short": "A help topic",
+        "long": "Topic long text."
+      },
+      {
+        "use": "group",
+        "short": "Non-runnable parent",
+        "commands": [
+          {
+            "use": "leaf",
+            "short": "Leaf",
+            "runnable": true
+          }
+        ]
+      },
+      {
+        "use": "cmd",
+        "short": "Runnable",
+        "runnable": true
+      }
+    ]
+  }
+}

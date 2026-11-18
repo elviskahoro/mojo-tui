@@ -1,0 +1,104 @@
+{
+  "input": {
+    "name": "help_long",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": false,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "known",
+        "short": "k",
+        "usage": "known usage"
+      },
+      {
+        "kind": "string",
+        "name": "str",
+        "short": "s",
+        "usage": "str usage"
+      },
+      {
+        "kind": "bool",
+        "name": "help-me",
+        "usage": "help-me usage"
+      }
+    ],
+    "args": [
+      "--help",
+      "pos"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "pflag: help requested",
+      "go_type": "*errors.errorString",
+      "kind": "HELP",
+      "is_usage_error": false
+    },
+    "output": "Usage of test:\n      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "help-me",
+      "known",
+      "str"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "help-me",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "known",
+        "shorthand": "k",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "str",
+        "shorthand": "s",
+        "type": "string",
+        "value": "",
+        "def_value": "",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": ""
+        }
+      }
+    ],
+    "flag_usages": "      --help-me[=true|false]   help-me usage\n  -k, --known[=true|false]     known usage\n  -s, --str string             str usage\n"
+  }
+}

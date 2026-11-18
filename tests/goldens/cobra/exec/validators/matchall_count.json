@@ -1,0 +1,15 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "matchall",
+    "one"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root matchall [flags]\n\nFlags:\n  -h, --help[=true|false]   help for matchall\n\n",
+  "err": "Error: accepts between 2 and 3 arg(s), received 1\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "accepts between 2 and 3 arg(s), received 1",
+  "command_path": "root matchall",
+  "changed_flags": []
+}

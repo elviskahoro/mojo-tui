@@ -1,0 +1,6 @@
+Usage:
+   [flags]
+
+Flags:
+  -h, --help[=true|false]      help for this command
+  -v, --version[=true|false]   version for

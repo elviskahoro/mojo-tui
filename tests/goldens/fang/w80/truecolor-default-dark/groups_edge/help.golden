@@ -1,0 +1,28 @@
+
+  [38;2;223;219;221mGroups[m                                                                        
+         
+  [1;38;2;107;80;255mUSAGE[m  
+         
+  [48;2;47;46;54m                           [m
+  [48;2;47;46;54m  [m[38;2;223;219;221;48;2;47;46;54m[38;2;114;114;255;48;2;47;46;54mgrp[m[38;2;96;95;107;48;2;47;46;54m [command][m[38;2;96;95;107;48;2;47;46;54m [--flags][m[m[48;2;47;46;54m  [m
+  [48;2;47;46;54m                           [m
+            
+  [1;38;2;107;80;255mCOMMANDS[m  
+            
+    [38;2;255;121;208mplain[m                 [38;2;223;219;221mNo group[m
+                 
+  [1;38;2;107;80;255mCORE COMMANDS[m  
+                 
+    [38;2;255;121;208malpha[m                 [38;2;223;219;221mFirst alphabetically[m
+    [38;2;255;121;208mzeta[m                  [38;2;223;219;221mLast alphabetically[m
+        
+  [1;38;2;107;80;255mMISC[m  
+        
+    [38;2;255;121;208mcompletion[m[38;2;96;95;107m [command][m  [38;2;223;219;221mGenerate the autocompletion script for the specified shell[m
+    [38;2;255;121;208mhelp[m[38;2;96;95;107m [command][m        [38;2;223;219;221mHelp about any command[m
+         
+  [1;38;2;107;80;255mFLAGS[m  
+         
+    [38;2;18;199;143m-h --help[m             [38;2;223;219;221mHelp for grp[m
+    [38;2;18;199;143m-v --version[m          [38;2;223;219;221mVersion for grp[m
+

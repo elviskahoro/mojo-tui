@@ -1,0 +1,12 @@
+{
+  "method": "find",
+  "argv": [
+    "foo",
+    "bar"
+  ],
+  "command_path": "c foo",
+  "args": [
+    "bar"
+  ],
+  "error": null
+}

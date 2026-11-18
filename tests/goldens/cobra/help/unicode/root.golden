@@ -1,0 +1,20 @@
+Greeter
+
+Usage:
+  héllo [flags]
+  héllo [command]
+
+Available Commands:
+  ab          ascii
+  completion  Generate the autocompletion script for the specified shell
+  help        Help about any command
+  ñandú       bird
+  日本          日本語の説明
+
+Flags:
+  -h, --help[=true|false]   help for héllo
+
+Additional help topics:
+  héllo über        topic
+
+Use "héllo [command] --help" for more information about a command.

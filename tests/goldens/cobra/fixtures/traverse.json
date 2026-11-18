@@ -1,0 +1,45 @@
+{
+  "name": "traverse",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "str",
+        "shorthand": "s",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "bool",
+        "default": "false",
+        "usage": ""
+      }
+    ],
+    "traverse_children": true,
+    "commands": [
+      {
+        "use": "child",
+        "runnable": true,
+        "flags": [
+          {
+            "name": "int",
+            "shorthand": "i",
+            "type": "int",
+            "default": "0",
+            "usage": ""
+          }
+        ],
+        "commands": [
+          {
+            "use": "grand",
+            "runnable": true
+          }
+        ]
+      }
+    ]
+  }
+}

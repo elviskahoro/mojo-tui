@@ -1,0 +1,35 @@
+
+  [30mExamples edge cases[m                                                           
+         
+  [1;34mUSAGE[m  
+         
+    [30mex [command] [--flags][m                                                    
+            
+  [1;34mEXAMPLES[m  
+            
+    [30m[m                                                                          
+    [30mexx [36mrun[m [35m--flag=[m[30mvalue[m [32m'single[m [32mquoted[m [32mwords[m [32mhere'[m [35m-q[m[m                        
+    [30mex [36mrun[m [36mnested[m [30mdeep[m [35m--k=[m[30m"v[m [30mw"[m > out.log 2>> err.log &> all.log[m             
+    [30m[35mA=[m[30m1[m [35mB=[m[32m"two[m [32mwords"[m [35mC=[m[30m'x'[m ex [36mrun[m[m                                            
+    [30mex [36mrun[m \[m                                                                  
+    [30m  [35m--continued[m[m                                                             
+    [30mex [36mrun[m | [30mgrep[m [30mx[m || [30mtrue[m && [30mecho[m [30mdone[m - &[m                                  
+    [30mex [30mthis-is-a-very-long-line-that-will-certainly-be-truncated-at-narrow-…[m[35m[m[30m[m[m  
+    [30m[m                                                                          
+    [30m[97m# comment with  two  spaces[m[m                                               
+    [30m[30m#not-a-comment-without-space[m[m                                              
+    [30mex [30munknown[m [30mtokens[m [30mcollapsed[m[m                                               
+    [30m[m                                                                          
+            
+  [1;34mCOMMANDS[m  
+            
+    [36mcompletion[m [command]  [30mGenerate the autocompletion script for the specified shell[m
+    [36mhelp[m [command]        [30mHelp about any command[m
+    [36mrun[m [command]         [30mRun things[m
+         
+  [1;34mFLAGS[m  
+         
+    [35m-h --help[m             [30mHelp for ex[m
+    [35m-q --quiet[m            [30mQuiet[m
+    [35m-v --version[m          [30mVersion for ex[m
+

@@ -1,0 +1,37 @@
+[
+  {
+    "step": "SetValue(\"one two   three\") SetCursor(0)",
+    "value": "one two   three",
+    "position": 0,
+    "err": "",
+    "view_plain": "> one two   three"
+  },
+  {
+    "step": "alt+delete",
+    "value": " two   three",
+    "position": 0,
+    "err": "",
+    "view_plain": ">  two   three"
+  },
+  {
+    "step": "alt+d",
+    "value": "   three",
+    "position": 0,
+    "err": "",
+    "view_plain": ">    three"
+  },
+  {
+    "step": "ctrl+delete",
+    "value": "",
+    "position": 0,
+    "err": "",
+    "view_plain": ">  "
+  },
+  {
+    "step": "alt+d",
+    "value": "",
+    "position": 0,
+    "err": "",
+    "view_plain": ">  "
+  }
+]

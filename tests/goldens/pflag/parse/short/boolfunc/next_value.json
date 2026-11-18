@@ -1,0 +1,106 @@
+{
+  "input": {
+    "name": "next_value",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "boolfunc",
+        "name": "flag",
+        "short": "f",
+        "usage": "flag usage"
+      },
+      {
+        "kind": "bool",
+        "name": "alpha",
+        "short": "a",
+        "usage": "alpha usage"
+      },
+      {
+        "kind": "bool",
+        "name": "beta",
+        "short": "b",
+        "usage": "beta usage"
+      }
+    ],
+    "args": [
+      "-f",
+      "5"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [
+      "5"
+    ],
+    "n_arg": 1,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "alpha",
+      "beta",
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [
+      [
+        "flag",
+        "true"
+      ]
+    ],
+    "flags": [
+      {
+        "name": "alpha",
+        "shorthand": "a",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "beta",
+        "shorthand": "b",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "boolfunc",
+        "value": "",
+        "def_value": "",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": ""
+      }
+    ],
+    "flag_usages": "  -a, --alpha[=true|false]   alpha usage\n  -b, --beta[=true|false]    beta usage\n  -f, --flag                 flag usage\n"
+  }
+}

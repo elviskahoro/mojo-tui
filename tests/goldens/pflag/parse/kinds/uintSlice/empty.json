@@ -1,0 +1,66 @@
+{
+  "input": {
+    "name": "empty",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "uintSlice",
+        "name": "flag",
+        "short": "f",
+        "default": "1",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag="
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"\" for \"-f, --flag\" flag: strconv.ParseUint: parsing \"\": invalid syntax",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "",
+      "cause": "strconv.ParseUint: parsing \"\": invalid syntax"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "uintSlice",
+        "value": "[1]",
+        "def_value": "[1]",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": [
+            "1"
+          ]
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag uints   the flag (default [1])\n"
+  }
+}

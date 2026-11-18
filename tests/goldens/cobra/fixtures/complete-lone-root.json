@@ -1,0 +1,12 @@
+{
+  "name": "complete-lone-root",
+  "config": {},
+  "root": {
+    "use": "prog",
+    "runnable": true,
+    "valid_args_function": {
+      "kind": "echo",
+      "directive": 4
+    }
+  }
+}

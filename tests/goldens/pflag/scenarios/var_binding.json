@@ -1,0 +1,16 @@
+{
+  "observations": [
+    {
+      "step": "x after IntVar",
+      "value": 5
+    },
+    {
+      "step": "x after Parse",
+      "value": 7
+    }
+  ],
+  "steps": [
+    "x := 99; IntVar(&x, x, 5)",
+    "Parse(--x=7)"
+  ]
+}

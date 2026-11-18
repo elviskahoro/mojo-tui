@@ -1,0 +1,601 @@
+file	requirement_ids	description
+cursor/blurred_default_style.golden	CMP-CUR-009	blurred cursor renders TextStyle (unstyled) char
+cursor/focused_default_style.golden	CMP-CUR-009	focused cursor renders reverse-video char with default Style
+cursor/focused_empty_char.golden	CMP-CUR-009	focused cursor with empty char
+cursor/focused_wide_char.golden	CMP-CUR-009,CMP-CUR-010	focused cursor over a wide character
+cursor/mode_strings.json	CMP-CUR-002	cursor Mode integer values and String()
+cursor/states.json	CMP-CUR-001,CMP-CUR-002,CMP-CUR-003,CMP-CUR-004,CMP-CUR-009,CMP-CUR-010	cursor mode/IsBlinked/View after Focus, SetMode and Blur; explicit Style/TextStyle colours
+filepicker/empty_directory.golden	CMP-FP-004,CMP-FP-012	empty directory: "Bummer. No Files Found." at model height 3 (raw, upstream default styles)
+filepicker/empty_directory.plain.golden	CMP-FP-004,CMP-FP-012	empty directory: "Bummer. No Files Found." at model height 3 (ANSI stripped)
+filepicker/files_sizes_permissions.golden	CMP-FP-001,CMP-FP-004,CMP-FP-005,CMP-FP-013,CMP-FP-014	files/symlink only: FileMode strings and humanize sizes (0B 999B 1.0kB 12kB 1.2MB 2.5MB), symlink → target; Linux modes (raw, upstream default styles)
+filepicker/files_sizes_permissions.plain.golden	CMP-FP-001,CMP-FP-004,CMP-FP-005,CMP-FP-013,CMP-FP-014	files/symlink only: FileMode strings and humanize sizes (0B 999B 1.0kB 12kB 1.2MB 2.5MB), symlink → target; Linux modes (ANSI stripped)
+filepicker/navigation.json	CMP-FP-003,CMP-FP-007,CMP-FP-008,CMP-FP-009,CMP-FP-010,CMP-FP-011,CMP-FP-015,CMP-FP-016,CMP-FP-018,CMP-FP-019	keys over the fixture with WindowSizeMsg height 9 (AutoHeight → 4 rows); relative paths; DidSelectFile/DidSelectDisabledFile per key
+filepicker/no_window_size.json	CMP-FP-011,CMP-FP-017	navigation into a directory without a WindowSizeMsg still renders entries; DirAllowed selection
+filepicker/read_error_dropped_upstream.json	CMP-FP-020,DEVIATION	UPSTREAM behaviour: reading a missing directory yields an errorMsg that Update ignores (empty-directory view); the port MAY surface it via an err field (Deviation)
+filepicker/tree_allowed_types.golden	CMP-FP-013,CMP-FP-015	AllowedTypes .go/.md: other files rendered disabled, no permissions or sizes (raw, upstream default styles)
+filepicker/tree_allowed_types.plain.golden	CMP-FP-013,CMP-FP-015	AllowedTypes .go/.md: other files rendered disabled, no permissions or sizes (ANSI stripped)
+filepicker/tree_allowed_types_last_selected.golden	CMP-FP-013,CMP-FP-015	last entry (disabled file) highlighted: DisabledCursor + DisabledSelected (raw, upstream default styles)
+filepicker/tree_allowed_types_last_selected.plain.golden	CMP-FP-013,CMP-FP-015	last entry (disabled file) highlighted: DisabledCursor + DisabledSelected (ANSI stripped)
+filepicker/tree_no_size.golden	CMP-FP-005,CMP-FP-006,CMP-FP-013	mixed dir (ShowSize=false: directory sizes are filesystem-dependent): dirs first, byte-order names, hidden entries dropped, symlinks to dir/file (raw, upstream default styles)
+filepicker/tree_no_size.plain.golden	CMP-FP-005,CMP-FP-006,CMP-FP-013	mixed dir (ShowSize=false: directory sizes are filesystem-dependent): dirs first, byte-order names, hidden entries dropped, symlinks to dir/file (ANSI stripped)
+filepicker/tree_show_hidden.golden	CMP-FP-005,CMP-FP-006	ShowHidden=true lists dot entries (raw, upstream default styles)
+filepicker/tree_show_hidden.plain.golden	CMP-FP-005,CMP-FP-006	ShowHidden=true lists dot entries (ANSI stripped)
+help/empty_full.golden	CMP-HLP-006	FullHelpView of no groups is empty
+help/empty_short.golden	CMP-HLP-004	ShortHelpView of no bindings is empty
+help/full_default.golden	CMP-HLP-001,CMP-HLP-002,CMP-HLP-003,CMP-HLP-006	help full view, default 4-space separator; nil group and all-disabled group skipped (raw, upstream default styles)
+help/full_default.plain.golden	CMP-HLP-001,CMP-HLP-002,CMP-HLP-003,CMP-HLP-006	help full view, default 4-space separator; nil group and all-disabled group skipped (ANSI stripped)
+help/full_explicit_styles.golden	CMP-HLP-006,CMP-CORE-015	help full view with explicit styles (FullKey bold), custom separator " | "
+help/full_width_01.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 1 (per-column ellipsis rule) (raw, upstream default styles)
+help/full_width_01.plain.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 1 (per-column ellipsis rule) (ANSI stripped)
+help/full_width_10.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 10 (per-column ellipsis rule) (raw, upstream default styles)
+help/full_width_10.plain.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 10 (per-column ellipsis rule) (ANSI stripped)
+help/full_width_20.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 20 (per-column ellipsis rule) (raw, upstream default styles)
+help/full_width_20.plain.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 20 (per-column ellipsis rule) (ANSI stripped)
+help/full_width_25.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 25 (per-column ellipsis rule) (raw, upstream default styles)
+help/full_width_25.plain.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 25 (per-column ellipsis rule) (ANSI stripped)
+help/full_width_30.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 30 (per-column ellipsis rule) (raw, upstream default styles)
+help/full_width_30.plain.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 30 (per-column ellipsis rule) (ANSI stripped)
+help/full_width_40.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 40 (per-column ellipsis rule) (raw, upstream default styles)
+help/full_width_40.plain.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 40 (per-column ellipsis rule) (ANSI stripped)
+help/full_width_60.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 60 (per-column ellipsis rule) (raw, upstream default styles)
+help/full_width_60.plain.golden	CMP-HLP-007,CMP-HLP-009	help full view limited to width 60 (per-column ellipsis rule) (ANSI stripped)
+help/short_default.golden	CMP-HLP-001,CMP-HLP-002,CMP-HLP-003,CMP-HLP-004,CMP-KEY-008	help short view, default separator " • ", unlimited width, disabled binding skipped (raw, upstream default styles)
+help/short_default.plain.golden	CMP-HLP-001,CMP-HLP-002,CMP-HLP-003,CMP-HLP-004,CMP-KEY-008	help short view, default separator " • ", unlimited width, disabled binding skipped (ANSI stripped)
+help/short_explicit_styles.golden	CMP-HLP-004,CMP-CORE-015	help short view with explicit styles, custom separator " | "
+help/short_explicit_styles_width_24.golden	CMP-HLP-005	help short view, explicit styles, custom ellipsis "...", width 24
+help/short_width_01.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 1 (ellipsis tail rule) (raw, upstream default styles)
+help/short_width_01.plain.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 1 (ellipsis tail rule) (ANSI stripped)
+help/short_width_10.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 10 (ellipsis tail rule) (raw, upstream default styles)
+help/short_width_10.plain.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 10 (ellipsis tail rule) (ANSI stripped)
+help/short_width_20.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 20 (ellipsis tail rule) (raw, upstream default styles)
+help/short_width_20.plain.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 20 (ellipsis tail rule) (ANSI stripped)
+help/short_width_25.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 25 (ellipsis tail rule) (raw, upstream default styles)
+help/short_width_25.plain.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 25 (ellipsis tail rule) (ANSI stripped)
+help/short_width_30.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 30 (ellipsis tail rule) (raw, upstream default styles)
+help/short_width_30.plain.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 30 (ellipsis tail rule) (ANSI stripped)
+help/short_width_40.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 40 (ellipsis tail rule) (raw, upstream default styles)
+help/short_width_40.plain.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 40 (ellipsis tail rule) (ANSI stripped)
+help/short_width_60.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 60 (ellipsis tail rule) (raw, upstream default styles)
+help/short_width_60.plain.golden	CMP-HLP-005,CMP-HLP-009	help short view limited to width 60 (ellipsis tail rule) (ANSI stripped)
+key/binding_states.json	CMP-KEY-001,CMP-KEY-002,CMP-KEY-003,CMP-KEY-004,CMP-KEY-005,CMP-KEY-006	key.Binding construction, SetEnabled and Unbind: resulting keys (nil vs empty), help and Enabled()
+key/default_keymap/filepicker.json	CMP-FP-003,CMP-KEY-002,CMP-KEY-003	filepicker.DefaultKeyMap(): every key.Binding field in declaration order with keys, help and Enabled()
+key/default_keymap/list.json	CMP-LST-002,CMP-KEY-002,CMP-KEY-003	list.DefaultKeyMap(): every key.Binding field in declaration order with keys, help and Enabled()
+key/default_keymap/paginator.json	CMP-PAG-002,CMP-KEY-002,CMP-KEY-003	paginator.DefaultKeyMap(): every key.Binding field in declaration order with keys, help and Enabled()
+key/default_keymap/table.json	CMP-TBL-002,CMP-KEY-002,CMP-KEY-003	table.DefaultKeyMap(): every key.Binding field in declaration order with keys, help and Enabled()
+key/default_keymap/textarea.json	CMP-TA-002,CMP-KEY-002,CMP-KEY-003	textarea.DefaultKeyMap(): every key.Binding field in declaration order with keys, help and Enabled()
+key/default_keymap/textinput.json	CMP-TI-003,CMP-KEY-002,CMP-KEY-003	textinput.DefaultKeyMap(): every key.Binding field in declaration order with keys, help and Enabled()
+key/default_keymap/tree.json	CMP-TREE-009,CMP-KEY-002,CMP-KEY-003	tree.DefaultKeyMap(): every key.Binding field in declaration order with keys, help and Enabled()
+key/default_keymap/viewport.json	CMP-VP-003,CMP-KEY-002,CMP-KEY-003	viewport.DefaultKeyMap(): every key.Binding field in declaration order with keys, help and Enabled()
+key/matches.json	CMP-KEY-007,CMP-KEY-008,CMP-CORE-007	key.Matches of constructed KeyPressMsgs (Code/Mod/Text as a terminal delivers them) against bindings; String() is the matched form
+list/additional_help_no_quit.golden	CMP-LST-006,CMP-LST-032	AdditionalShortHelpKeys plus DisableQuitKeybindings (raw, upstream default styles)
+list/additional_help_no_quit.plain.golden	CMP-LST-006,CMP-LST-032	AdditionalShortHelpKeys plus DisableQuitKeybindings (ANSI stripped)
+list/all_chrome_hidden.golden	CMP-LST-031,CMP-LST-034	title, status bar, help and pagination hidden (raw, upstream default styles)
+list/all_chrome_hidden.plain.golden	CMP-LST-031,CMP-LST-034	title, status bar, help and pagination hidden (ANSI stripped)
+list/all_chrome_hidden_no_filtering.golden	CMP-LST-034	same with filtering disabled (no title row at all) (raw, upstream default styles)
+list/all_chrome_hidden_no_filtering.plain.golden	CMP-LST-034	same with filtering disabled (no title row at all) (ANSI stripped)
+list/compact_no_description.golden	CMP-LST-037,CMP-LST-038,CMP-LST-040	delegate without descriptions and spacing 0 (pagination gets top margin) (raw, upstream default styles)
+list/compact_no_description.plain.golden	CMP-LST-037,CMP-LST-038,CMP-LST-040	delegate without descriptions and spacing 0 (pagination gets top margin) (ANSI stripped)
+list/default_00_items_40x20.golden	CMP-LST-001,CMP-LST-003,CMP-LST-034,CMP-LST-035,CMP-LST-036,CMP-LST-037,CMP-LST-038,CMP-LST-039,CMP-LST-041,CMP-LST-042,CMP-LST-043	default delegate, 0 items, 40x20, title "Fruits" (raw, upstream default styles)
+list/default_00_items_40x20.plain.golden	CMP-LST-001,CMP-LST-003,CMP-LST-034,CMP-LST-035,CMP-LST-036,CMP-LST-037,CMP-LST-038,CMP-LST-039,CMP-LST-041,CMP-LST-042,CMP-LST-043	default delegate, 0 items, 40x20, title "Fruits" (ANSI stripped)
+list/default_01_items_40x20.golden	CMP-LST-001,CMP-LST-003,CMP-LST-034,CMP-LST-035,CMP-LST-036,CMP-LST-037,CMP-LST-038,CMP-LST-039,CMP-LST-041,CMP-LST-042,CMP-LST-043	default delegate, 1 items, 40x20, title "Fruits" (raw, upstream default styles)
+list/default_01_items_40x20.plain.golden	CMP-LST-001,CMP-LST-003,CMP-LST-034,CMP-LST-035,CMP-LST-036,CMP-LST-037,CMP-LST-038,CMP-LST-039,CMP-LST-041,CMP-LST-042,CMP-LST-043	default delegate, 1 items, 40x20, title "Fruits" (ANSI stripped)
+list/default_25_items_40x20.golden	CMP-LST-001,CMP-LST-003,CMP-LST-034,CMP-LST-035,CMP-LST-036,CMP-LST-037,CMP-LST-038,CMP-LST-039,CMP-LST-041,CMP-LST-042,CMP-LST-043	default delegate, 25 items, 40x20, title "Fruits" (raw, upstream default styles)
+list/default_25_items_40x20.plain.golden	CMP-LST-001,CMP-LST-003,CMP-LST-034,CMP-LST-035,CMP-LST-036,CMP-LST-037,CMP-LST-038,CMP-LST-039,CMP-LST-041,CMP-LST-042,CMP-LST-043	default delegate, 25 items, 40x20, title "Fruits" (ANSI stripped)
+list/default_25_items_selected_7.golden	CMP-LST-001,CMP-LST-003,CMP-LST-034,CMP-LST-035,CMP-LST-036,CMP-LST-037,CMP-LST-038,CMP-LST-039,CMP-LST-041,CMP-LST-042,CMP-LST-043,CMP-LST-011	Select(7): second page, third row (raw, upstream default styles)
+list/default_25_items_selected_7.plain.golden	CMP-LST-001,CMP-LST-003,CMP-LST-034,CMP-LST-035,CMP-LST-036,CMP-LST-037,CMP-LST-038,CMP-LST-039,CMP-LST-041,CMP-LST-042,CMP-LST-043,CMP-LST-011	Select(7): second page, third row (ANSI stripped)
+list/explicit_styles.golden	CMP-LST-041,CMP-LST-043,CMP-CORE-015	explicit delegate and title styles
+list/explicit_styles_filter_applied.golden	CMP-LST-043	explicit styles, filter "ap" applied: matched runes styled via StyleRunes
+list/filter_applied.golden	CMP-LST-026,CMP-LST-036	filter "ap" applied: status shows “ap” prefix and filtered count (raw, upstream default styles)
+list/filter_applied.plain.golden	CMP-LST-026,CMP-LST-036	filter "ap" applied: status shows “ap” prefix and filtered count (ANSI stripped)
+list/filter_flow.json	CMP-LST-004,CMP-LST-005,CMP-LST-019,CMP-LST-020,CMP-LST-021,CMP-LST-022,CMP-LST-024,CMP-LST-026,CMP-LST-027	filtering driven by key presses (filter commands executed): state, index, visible count, stripped view after each step
+list/filtering_empty.golden	CMP-LST-024,CMP-LST-035,CMP-LST-036,CMP-LST-043	'/' pressed: filter input shown, all items dimmed (raw, upstream default styles)
+list/filtering_empty.plain.golden	CMP-LST-024,CMP-LST-035,CMP-LST-036,CMP-LST-043	'/' pressed: filter input shown, all items dimmed (ANSI stripped)
+list/filtering_matches.golden	CMP-LST-017,CMP-LST-018,CMP-LST-027,CMP-LST-036	typing "ap" while filtering: fuzzy matches with matched runes highlighted (raw, upstream default styles)
+list/filtering_matches.plain.golden	CMP-LST-017,CMP-LST-018,CMP-LST-027,CMP-LST-036	typing "ap" while filtering: fuzzy matches with matched runes highlighted (ANSI stripped)
+list/filtering_nothing_matched.golden	CMP-LST-036,CMP-LST-038	filter "zzq" while filtering: "Nothing matched" (raw, upstream default styles)
+list/filtering_nothing_matched.plain.golden	CMP-LST-036,CMP-LST-038	filter "zzq" while filtering: "Nothing matched" (ANSI stripped)
+list/fuzzy_filter_ranks.json	CMP-LST-017	DefaultFilter (sahilm/fuzzy v0.1.3 Find, stable by score) and UnsortedFilter: indexes and matched rune indexes
+list/help_full.golden	CMP-LST-033,CMP-LST-039	full help shown (Help.ShowAll) (raw, upstream default styles)
+list/help_full.plain.golden	CMP-LST-033,CMP-LST-039	full help shown (Help.ShowAll) (ANSI stripped)
+list/help_full_via_key.golden	CMP-LST-024,CMP-LST-033	'?' toggles full help (raw, upstream default styles)
+list/help_full_via_key.plain.golden	CMP-LST-024,CMP-LST-033	'?' toggles full help (ANSI stripped)
+list/key_enablement.json	CMP-LST-004,CMP-LST-005	which KeyMap bindings are enabled in each list state
+list/narrow_height_12.golden	CMP-LST-007,CMP-LST-037	height 12: fewer items per page, more pages (raw, upstream default styles)
+list/narrow_height_12.plain.golden	CMP-LST-007,CMP-LST-037	height 12: fewer items per page, more pages (ANSI stripped)
+list/narrow_width_24.golden	CMP-LST-037,CMP-LST-042	width 24: titles/descriptions truncated, pagination dots fall back to arabic when too wide (raw, upstream default styles)
+list/narrow_width_24.plain.golden	CMP-LST-037,CMP-LST-042	width 24: titles/descriptions truncated, pagination dots fall back to arabic when too wide (ANSI stripped)
+list/navigation_finite.json	CMP-LST-008,CMP-LST-009,CMP-LST-010,CMP-LST-011,CMP-LST-024	7 items, InfiniteScrolling=false: cursor/page after navigation keys
+list/navigation_infinite.json	CMP-LST-008,CMP-LST-009,CMP-LST-010,CMP-LST-011,CMP-LST-024	7 items, InfiniteScrolling=true: cursor/page after navigation keys
+list/new_without_setsize_25_items.golden	CMP-LST-001,CMP-LST-003,CMP-LST-034,CMP-LST-035,CMP-LST-036,CMP-LST-037,CMP-LST-038,CMP-LST-039,CMP-LST-041,CMP-LST-042,CMP-LST-043	list.New(…, 40, 20) without SetSize: help width stays 0 (unlimited), title "List" (raw, upstream default styles)
+list/new_without_setsize_25_items.plain.golden	CMP-LST-001,CMP-LST-003,CMP-LST-034,CMP-LST-035,CMP-LST-036,CMP-LST-037,CMP-LST-038,CMP-LST-039,CMP-LST-041,CMP-LST-042,CMP-LST-043	list.New(…, 40, 20) without SetSize: help width stays 0 (unlimited), title "List" (ANSI stripped)
+list/no_items_custom_name.golden	CMP-LST-036,CMP-LST-038	no items: "No fruits" status and "No fruits." body (raw, upstream default styles)
+list/no_items_custom_name.plain.golden	CMP-LST-036,CMP-LST-038	no items: "No fruits" status and "No fruits." body (ANSI stripped)
+list/spinner_left.golden	CMP-LST-029,CMP-LST-035	spinner shown left of the title (title bar left padding fits it) (raw, upstream default styles)
+list/spinner_left.plain.golden	CMP-LST-029,CMP-LST-035	spinner shown left of the title (title bar left padding fits it) (ANSI stripped)
+list/spinner_right.golden	CMP-LST-035	title bar without left padding: spinner rendered right-aligned (raw, upstream default styles)
+list/spinner_right.plain.golden	CMP-LST-035	title bar without left padding: spinner rendered right-aligned (ANSI stripped)
+list/status_custom_name_filtered.golden	CMP-LST-031,CMP-LST-036	custom item names with a filter applied (raw, upstream default styles)
+list/status_custom_name_filtered.plain.golden	CMP-LST-031,CMP-LST-036	custom item names with a filter applied (ANSI stripped)
+list/status_long_filter_truncated.golden	CMP-LST-036	applied filter longer than 10 cells truncated with … (raw, upstream default styles)
+list/status_long_filter_truncated.plain.golden	CMP-LST-036	applied filter longer than 10 cells truncated with … (ANSI stripped)
+list/status_message.golden	CMP-LST-028,CMP-LST-035	status message shown after the title (raw, upstream default styles)
+list/status_message.plain.golden	CMP-LST-028,CMP-LST-035	status message shown after the title (ANSI stripped)
+list/status_message_truncated.golden	CMP-LST-035	status message truncated with … to the title bar width (raw, upstream default styles)
+list/status_message_truncated.plain.golden	CMP-LST-035	status message truncated with … to the title bar width (ANSI stripped)
+list/status_one_item.golden	CMP-LST-036	status bar "1 item" (singular) (raw, upstream default styles)
+list/status_one_item.plain.golden	CMP-LST-036	status bar "1 item" (singular) (ANSI stripped)
+paginator/arabic_1_of_1.golden	CMP-PAG-009,CMP-PAG-010	paginator view arabic_1_of_1
+paginator/arabic_3_of_12.golden	CMP-PAG-009,CMP-PAG-010	paginator view arabic_3_of_12
+paginator/arabic_custom_format.golden	CMP-PAG-009,CMP-PAG-010	paginator view arabic_custom_format
+paginator/dots_1.golden	CMP-PAG-009,CMP-PAG-010	paginator view dots_1
+paginator/dots_first_of_6.golden	CMP-PAG-009,CMP-PAG-010	paginator view dots_first_of_6
+paginator/dots_last_of_6.golden	CMP-PAG-009,CMP-PAG-010	paginator view dots_last_of_6
+paginator/dots_styled.golden	CMP-PAG-009	paginator Dots with pre-styled custom dots, page 2 of 4
+paginator/keys_and_views.json	CMP-PAG-002,CMP-PAG-007,CMP-PAG-008,CMP-PAG-009	5 pages: key presses move Page (clamped at both ends); Arabic and Dots views after each
+paginator/new_defaults.json	CMP-PAG-001	paginator.New() defaults
+paginator/set_total_pages.json	CMP-PAG-003	SetTotalPages(items) starting from TotalPages=4: items<1 keeps the current total
+paginator/slice_bounds.json	CMP-PAG-005,CMP-PAG-007	GetSliceBounds/ItemsOnPage/OnFirst/OnLastPage for in-range pages
+paginator/slice_bounds_past_end_upstream.json	CMP-PAG-006,DEVIATION	UPSTREAM behaviour: Page past the data gives start > end and negative ItemsOnPage; the port clamps (Deviation) and must replace this
+progress/animate_0_to_1.json	CMP-PRG-006,CMP-PRG-007,CMP-PRG-008,CMP-PRG-009,CMP-PRG-010	SetPercent then FrameMsgs delivered through Update until no command: View() per frame (width 50, '#'/'.')
+progress/animate_1_to_0p25.json	CMP-PRG-006,CMP-PRG-007,CMP-PRG-008,CMP-PRG-009,CMP-PRG-010	SetPercent then FrameMsgs delivered through Update until no command: View() per frame (width 50, '#'/'.')
+progress/ascii_nopct_w20_0.golden	CMP-PRG-005,CMP-PRG-012,CMP-PRG-016	WithFillCharacters('#','.') WithoutPercentage width 20 ViewAs(0): round half away from zero
+progress/ascii_nopct_w20_0p024.golden	CMP-PRG-005,CMP-PRG-012,CMP-PRG-016	WithFillCharacters('#','.') WithoutPercentage width 20 ViewAs(0.024): round half away from zero
+progress/ascii_nopct_w20_0p025.golden	CMP-PRG-005,CMP-PRG-012,CMP-PRG-016	WithFillCharacters('#','.') WithoutPercentage width 20 ViewAs(0.025): round half away from zero
+progress/ascii_nopct_w20_0p026.golden	CMP-PRG-005,CMP-PRG-012,CMP-PRG-016	WithFillCharacters('#','.') WithoutPercentage width 20 ViewAs(0.026): round half away from zero
+progress/ascii_nopct_w20_0p074.golden	CMP-PRG-005,CMP-PRG-012,CMP-PRG-016	WithFillCharacters('#','.') WithoutPercentage width 20 ViewAs(0.074): round half away from zero
+progress/ascii_nopct_w20_0p075.golden	CMP-PRG-005,CMP-PRG-012,CMP-PRG-016	WithFillCharacters('#','.') WithoutPercentage width 20 ViewAs(0.075): round half away from zero
+progress/ascii_nopct_w20_0p5.golden	CMP-PRG-005,CMP-PRG-012,CMP-PRG-016	WithFillCharacters('#','.') WithoutPercentage width 20 ViewAs(0.5): round half away from zero
+progress/ascii_nopct_w20_0p975.golden	CMP-PRG-005,CMP-PRG-012,CMP-PRG-016	WithFillCharacters('#','.') WithoutPercentage width 20 ViewAs(0.975): round half away from zero
+progress/ascii_nopct_w20_1.golden	CMP-PRG-005,CMP-PRG-012,CMP-PRG-016	WithFillCharacters('#','.') WithoutPercentage width 20 ViewAs(1): round half away from zero
+progress/blend_then_one_colour_0p25.golden	CMP-PRG-004,CMP-PRG-016	WithDefaultBlend then WithColors(1): solid, ViewAs(0.25)
+progress/blend_then_one_colour_0p5.golden	CMP-PRG-004,CMP-PRG-016	WithDefaultBlend then WithColors(1): solid, ViewAs(0.5)
+progress/blend_then_one_colour_1.golden	CMP-PRG-004,CMP-PRG-016	WithDefaultBlend then WithColors(1): solid, ViewAs(1)
+progress/blend_then_zero_colours_0p25.golden	CMP-PRG-004,CMP-PRG-016	WithDefaultBlend then WithColors(): solid default colour, ViewAs(0.25)
+progress/blend_then_zero_colours_0p5.golden	CMP-PRG-004,CMP-PRG-016	WithDefaultBlend then WithColors(): solid default colour, ViewAs(0.5)
+progress/blend_then_zero_colours_1.golden	CMP-PRG-004,CMP-PRG-016	WithDefaultBlend then WithColors(): solid default colour, ViewAs(1)
+progress/colorfunc_fullblock_w20_0p25.golden	CMP-PRG-014	WithColorFunc full block (fg only) width 20, ViewAs(0.25)
+progress/colorfunc_fullblock_w20_0p5.golden	CMP-PRG-014	WithColorFunc full block (fg only) width 20, ViewAs(0.5)
+progress/colorfunc_fullblock_w20_1.golden	CMP-PRG-014	WithColorFunc full block (fg only) width 20, ViewAs(1)
+progress/colorfunc_halfblock_w20_0p25.golden	CMP-PRG-005,CMP-PRG-013,CMP-PRG-014	WithColorFunc half block (fg+bg per cell) width 20, ViewAs(0.25)
+progress/colorfunc_halfblock_w20_0p5.golden	CMP-PRG-005,CMP-PRG-013,CMP-PRG-014	WithColorFunc half block (fg+bg per cell) width 20, ViewAs(0.5)
+progress/colorfunc_halfblock_w20_1.golden	CMP-PRG-005,CMP-PRG-013,CMP-PRG-014	WithColorFunc half block (fg+bg per cell) width 20, ViewAs(1)
+progress/colorfunc_then_blend_0p25.golden	CMP-PRG-004,CMP-PRG-013	WithColorFunc then WithColors(2): colour func not cleared and takes precedence, ViewAs(0.25)
+progress/colorfunc_then_blend_0p5.golden	CMP-PRG-004,CMP-PRG-013	WithColorFunc then WithColors(2): colour func not cleared and takes precedence, ViewAs(0.5)
+progress/colorfunc_then_blend_1.golden	CMP-PRG-004,CMP-PRG-013	WithColorFunc then WithColors(2): colour func not cleared and takes precedence, ViewAs(1)
+progress/custom_percent_format.golden	CMP-PRG-011	PercentFormat " %5.1f%%" at 0.4567 (raw, upstream default styles)
+progress/custom_percent_format.plain.golden	CMP-PRG-011	PercentFormat " %5.1f%%" at 0.4567 (ANSI stripped)
+progress/default_blend_fullblock_0p25.golden	CMP-PRG-015	WithDefaultBlend full block width 40, ViewAs(0.25)
+progress/default_blend_fullblock_0p5.golden	CMP-PRG-015	WithDefaultBlend full block width 40, ViewAs(0.5)
+progress/default_blend_fullblock_1.golden	CMP-PRG-015	WithDefaultBlend full block width 40, ViewAs(1)
+progress/default_blend_halfblock_0p25.golden	CMP-PRG-005,CMP-PRG-015	WithDefaultBlend half block width 40, ViewAs(0.25)
+progress/default_blend_halfblock_0p5.golden	CMP-PRG-005,CMP-PRG-015	WithDefaultBlend half block width 40, ViewAs(0.5)
+progress/default_blend_halfblock_1.golden	CMP-PRG-005,CMP-PRG-015	WithDefaultBlend half block width 40, ViewAs(1)
+progress/default_blend_scaled_0p25.golden	CMP-PRG-005,CMP-PRG-015	WithDefaultBlend scaled half block width 40, ViewAs(0.25)
+progress/default_blend_scaled_0p5.golden	CMP-PRG-005,CMP-PRG-015	WithDefaultBlend scaled half block width 40, ViewAs(0.5)
+progress/default_blend_scaled_1.golden	CMP-PRG-005,CMP-PRG-015	WithDefaultBlend scaled half block width 40, ViewAs(1)
+progress/narrow_width_0_0p5.golden	CMP-PRG-010,CMP-PRG-018	width 0 smaller than or near the percentage text: bar width never negative (raw, upstream default styles)
+progress/narrow_width_0_0p5.plain.golden	CMP-PRG-010,CMP-PRG-018	width 0 smaller than or near the percentage text: bar width never negative (ANSI stripped)
+progress/narrow_width_3_0p5.golden	CMP-PRG-010,CMP-PRG-018	width 3 smaller than or near the percentage text: bar width never negative (raw, upstream default styles)
+progress/narrow_width_3_0p5.plain.golden	CMP-PRG-010,CMP-PRG-018	width 3 smaller than or near the percentage text: bar width never negative (ANSI stripped)
+progress/narrow_width_4_0p5.golden	CMP-PRG-010,CMP-PRG-018	width 4 smaller than or near the percentage text: bar width never negative (raw, upstream default styles)
+progress/narrow_width_4_0p5.plain.golden	CMP-PRG-010,CMP-PRG-018	width 4 smaller than or near the percentage text: bar width never negative (ANSI stripped)
+progress/narrow_width_5_0p5.golden	CMP-PRG-010,CMP-PRG-018	width 5 smaller than or near the percentage text: bar width never negative (raw, upstream default styles)
+progress/narrow_width_5_0p5.plain.golden	CMP-PRG-010,CMP-PRG-018	width 5 smaller than or near the percentage text: bar width never negative (ANSI stripped)
+progress/narrow_width_6_0p5.golden	CMP-PRG-010,CMP-PRG-018	width 6 smaller than or near the percentage text: bar width never negative (raw, upstream default styles)
+progress/narrow_width_6_0p5.plain.golden	CMP-PRG-010,CMP-PRG-018	width 6 smaller than or near the percentage text: bar width never negative (ANSI stripped)
+progress/solid_default_0.golden	CMP-PRG-001,CMP-PRG-002,CMP-PRG-003,CMP-PRG-010,CMP-PRG-011,CMP-PRG-012,CMP-PRG-016	progress.New() solid half-block bar, width 40, ViewAs(0) (raw, upstream default styles)
+progress/solid_default_0.plain.golden	CMP-PRG-001,CMP-PRG-002,CMP-PRG-003,CMP-PRG-010,CMP-PRG-011,CMP-PRG-012,CMP-PRG-016	progress.New() solid half-block bar, width 40, ViewAs(0) (ANSI stripped)
+progress/solid_default_0p333.golden	CMP-PRG-001,CMP-PRG-002,CMP-PRG-003,CMP-PRG-010,CMP-PRG-011,CMP-PRG-012,CMP-PRG-016	progress.New() solid half-block bar, width 40, ViewAs(0.333) (raw, upstream default styles)
+progress/solid_default_0p333.plain.golden	CMP-PRG-001,CMP-PRG-002,CMP-PRG-003,CMP-PRG-010,CMP-PRG-011,CMP-PRG-012,CMP-PRG-016	progress.New() solid half-block bar, width 40, ViewAs(0.333) (ANSI stripped)
+progress/solid_default_0p5.golden	CMP-PRG-001,CMP-PRG-002,CMP-PRG-003,CMP-PRG-010,CMP-PRG-011,CMP-PRG-012,CMP-PRG-016	progress.New() solid half-block bar, width 40, ViewAs(0.5) (raw, upstream default styles)
+progress/solid_default_0p5.plain.golden	CMP-PRG-001,CMP-PRG-002,CMP-PRG-003,CMP-PRG-010,CMP-PRG-011,CMP-PRG-012,CMP-PRG-016	progress.New() solid half-block bar, width 40, ViewAs(0.5) (ANSI stripped)
+progress/solid_default_0p999.golden	CMP-PRG-001,CMP-PRG-002,CMP-PRG-003,CMP-PRG-010,CMP-PRG-011,CMP-PRG-012,CMP-PRG-016	progress.New() solid half-block bar, width 40, ViewAs(0.999) (raw, upstream default styles)
+progress/solid_default_0p999.plain.golden	CMP-PRG-001,CMP-PRG-002,CMP-PRG-003,CMP-PRG-010,CMP-PRG-011,CMP-PRG-012,CMP-PRG-016	progress.New() solid half-block bar, width 40, ViewAs(0.999) (ANSI stripped)
+progress/solid_default_1.golden	CMP-PRG-001,CMP-PRG-002,CMP-PRG-003,CMP-PRG-010,CMP-PRG-011,CMP-PRG-012,CMP-PRG-016	progress.New() solid half-block bar, width 40, ViewAs(1) (raw, upstream default styles)
+progress/solid_default_1.plain.golden	CMP-PRG-001,CMP-PRG-002,CMP-PRG-003,CMP-PRG-010,CMP-PRG-011,CMP-PRG-012,CMP-PRG-016	progress.New() solid half-block bar, width 40, ViewAs(1) (ANSI stripped)
+progress/solid_default_out_of_range_1p5.golden	CMP-PRG-011,CMP-PRG-012	ViewAs(1.5): filled cells and percentage text clamp to [0,1] (raw, upstream default styles)
+progress/solid_default_out_of_range_1p5.plain.golden	CMP-PRG-011,CMP-PRG-012	ViewAs(1.5): filled cells and percentage text clamp to [0,1] (ANSI stripped)
+progress/solid_default_out_of_range_m0p25.golden	CMP-PRG-011,CMP-PRG-012	ViewAs(-0.25): filled cells and percentage text clamp to [0,1] (raw, upstream default styles)
+progress/solid_default_out_of_range_m0p25.plain.golden	CMP-PRG-011,CMP-PRG-012	ViewAs(-0.25): filled cells and percentage text clamp to [0,1] (ANSI stripped)
+progress/solid_explicit_0p5.golden	CMP-PRG-004,CMP-PRG-011,CMP-PRG-016	single explicit colour (WithColors(1)), width 30, styled percentage, ViewAs(0.5)
+progress/spring_default_f18_d1_critical.json	CMP-PRG-009	harmonica v0.2.0 NewSpring(FPS(60), 18, 1).Update from (0,0) toward 1.0: 60 frames, %.17g
+progress/spring_over_f18_d2.json	CMP-PRG-009	harmonica v0.2.0 NewSpring(FPS(60), 18, 2).Update from (0,0) toward 1.0: 60 frames, %.17g
+progress/spring_under_f18_d0p3.json	CMP-PRG-009	harmonica v0.2.0 NewSpring(FPS(60), 18, 0.3).Update from (0,0) toward 1.0: 60 frames, %.17g
+progress/spring_under_f6_d0p1.json	CMP-PRG-009	harmonica v0.2.0 NewSpring(FPS(60), 6, 0.1).Update from (0,0) toward 1.0: 60 frames, %.17g
+progress/stale_frame_and_clamp.json	CMP-PRG-006,CMP-PRG-007,CMP-CORE-004	a FrameMsg from a superseded SetPercent is ignored; IncrPercent/DecrPercent clamp the target
+progress/three_colour_blend_w24_0p25.golden	CMP-PRG-004,CMP-PRG-015	three-colour blend half block width 24 no percentage, ViewAs(0.25)
+progress/three_colour_blend_w24_0p5.golden	CMP-PRG-004,CMP-PRG-015	three-colour blend half block width 24 no percentage, ViewAs(0.5)
+progress/three_colour_blend_w24_1.golden	CMP-PRG-004,CMP-PRG-015	three-colour blend half block width 24 no percentage, ViewAs(1)
+spinner/builtin.json	CMP-SPN-001,CMP-SPN-004,CMP-SPN-007	every built-in spinner: frames, interval in ns, cell widths, styled View() after 0..len(frames) accepted ticks (wraps to frame 0)
+spinner/default_new.golden	CMP-SPN-002	spinner.New() defaults to Line frame 0 with zero style
+spinner/dot_frame0_styled.golden	CMP-SPN-001,CMP-SPN-007	Dot spinner first frame rendered with an explicit foreground style
+spinner/ellipsis_frame0_styled.golden	CMP-SPN-001,CMP-SPN-007	Ellipsis spinner first frame rendered with an explicit foreground style
+spinner/empty_frames_error.golden	CMP-SPN-007	spinner with no frames renders "(error)"
+spinner/globe_frame0_styled.golden	CMP-SPN-001,CMP-SPN-007	Globe spinner first frame rendered with an explicit foreground style
+spinner/hamburger_frame0_styled.golden	CMP-SPN-001,CMP-SPN-007	Hamburger spinner first frame rendered with an explicit foreground style
+spinner/jump_frame0_styled.golden	CMP-SPN-001,CMP-SPN-007	Jump spinner first frame rendered with an explicit foreground style
+spinner/line_frame0_styled.golden	CMP-SPN-001,CMP-SPN-007	Line spinner first frame rendered with an explicit foreground style
+spinner/meter_frame0_styled.golden	CMP-SPN-001,CMP-SPN-007	Meter spinner first frame rendered with an explicit foreground style
+spinner/minidot_frame0_styled.golden	CMP-SPN-001,CMP-SPN-007	MiniDot spinner first frame rendered with an explicit foreground style
+spinner/monkey_frame0_styled.golden	CMP-SPN-001,CMP-SPN-007	Monkey spinner first frame rendered with an explicit foreground style
+spinner/moon_frame0_styled.golden	CMP-SPN-001,CMP-SPN-007	Moon spinner first frame rendered with an explicit foreground style
+spinner/points_frame0_styled.golden	CMP-SPN-001,CMP-SPN-007	Points spinner first frame rendered with an explicit foreground style
+spinner/pulse_frame0_styled.golden	CMP-SPN-001,CMP-SPN-007	Pulse spinner first frame rendered with an explicit foreground style
+spinner/routing.json	CMP-SPN-003,CMP-SPN-004,CMP-SPN-006,CMP-CORE-002	two Line spinners: ticks routed by id, stale tags dropped, ID 0 accepted by both
+stopwatch/default_interval_upstream.json	CMP-SW-002,DEVIATION	UPSTREAM behaviour: stopwatch.New() leaves Interval 0 so ticks never advance (stays 0s); the port defaults to 1s (Deviation) and must replace this
+stopwatch/interval_1s.json	CMP-SW-001,CMP-SW-003,CMP-SW-004,CMP-SW-005,CMP-SW-006	stopwatch WithInterval(1s): start, ticks, ID-0 tick ignored, stop, reset
+table/default_styles_focused.golden	CMP-TBL-001,CMP-TBL-004,CMP-TBL-009,CMP-TBL-014,CMP-TBL-015	20 rows, height 7 (6 body rows), width 31, default styles, cursor on row 1 (raw, upstream default styles)
+table/default_styles_focused.plain.golden	CMP-TBL-001,CMP-TBL-004,CMP-TBL-009,CMP-TBL-014,CMP-TBL-015	20 rows, height 7 (6 body rows), width 31, default styles, cursor on row 1 (ANSI stripped)
+table/empty_rows.json	CMP-TBL-011	SetRows(nil): cursor becomes -1, SelectedRow nil
+table/explicit_styles.golden	CMP-TBL-005,CMP-TBL-015,CMP-TBL-018	explicit header/cell/selected styles, cursor on row 3
+table/from_values.golden	CMP-TBL-013	FromValues with ',' separator (raw, upstream default styles)
+table/from_values.plain.golden	CMP-TBL-013	FromValues with ',' separator (ANSI stripped)
+table/height_no_columns.json	CMP-TBL-006	WithHeight(10) with no columns gives viewport height 9
+table/help_full.golden	CMP-TBL-003	table HelpView() full (raw, upstream default styles)
+table/help_full.plain.golden	CMP-TBL-003	table HelpView() full (ANSI stripped)
+table/help_short.golden	CMP-TBL-003	table HelpView() short (upstream default help styles) (raw, upstream default styles)
+table/help_short.plain.golden	CMP-TBL-003	table HelpView() short (upstream default help styles) (ANSI stripped)
+table/navigation.json	CMP-TBL-002,CMP-TBL-007,CMP-TBL-008,CMP-TBL-010,CMP-TBL-011,CMP-TBL-012	default keys over 20 rows in a 6-row body: cursor and stripped view after each key
+table/truncation_wide_ansi.golden	CMP-TBL-014,CMP-TBL-015,CMP-CORE-009	titles/cells truncated with … by cell width (CJK, emoji, ANSI-styled value); zero-width column skipped (raw, upstream default styles)
+table/truncation_wide_ansi.plain.golden	CMP-TBL-014,CMP-TBL-015,CMP-CORE-009	titles/cells truncated with … by cell width (CJK, emoji, ANSI-styled value); zero-width column skipped (ANSI stripped)
+table/upstream_skipped_centered_in_a_box.golden	CMP-TBL-017	what upstream actually renders for table/testdata/TestModel_View_CenteredInABox.golden (its test is skipped upstream)
+table/upstream_skipped_comparison.json	CMP-TBL-017	upstream goldens whose tests are skipped: does current upstream output equal the checked-in golden?
+table/upstream_skipped_width_less_than_columns.golden	CMP-TBL-017	what upstream actually renders for table/testdata/TestModel_View/Width_less_than_columns.golden (its test is skipped upstream)
+table/zero_viewport_width.json	CMP-TBL-006,CMP-TBL-009	table without WithWidth: viewport width 0 renders the header and an empty body
+textarea/bordered_base.golden	CMP-TA-006,CMP-TA-050	Base style with rounded border and padding; width 30 includes the frame
+textarea/copy_shares_viewport_upstream.json	CMP-TA-063,DEVIATION	UPSTREAM behaviour: moving the cursor in a copy of a textarea Model (ctrl+end) scrolls the original's shared viewport; the port gives each copy its own viewport (Deviation) and must replace this
+textarea/default_styles_blurred.golden	CMP-TA-004	textarea.New() blurred (raw, upstream default styles)
+textarea/default_styles_blurred.plain.golden	CMP-TA-004	textarea.New() blurred (ANSI stripped)
+textarea/default_styles_focused.golden	CMP-TA-001,CMP-TA-004	textarea.New() default prompt "┃ ", line numbers, cursor line style (raw, upstream default styles)
+textarea/default_styles_focused.plain.golden	CMP-TA-001,CMP-TA-004	textarea.New() default prompt "┃ ", line numbers, cursor line style (ANSI stripped)
+textarea/dynamic_height.json	CMP-TA-053,CMP-TA-054	DynamicHeight grows on newline/soft wrap/paste up to MaxHeight and shrinks on deletion; stripped view each step
+textarea/dynamic_height_final.golden	CMP-TA-053	dynamic height after shrinking (raw, default styles)
+textarea/edit_char_wrap_across_lines.json	CMP-TA-025,CMP-TA-041	key sequence over a 30-wide textarea: value/line/column/stripped view after each press
+textarea/edit_delete_before_cursor.json	CMP-TA-032,CMP-TA-041	key sequence over a 30-wide textarea: value/line/column/stripped view after each press
+textarea/edit_delete_merge_lines.json	CMP-TA-031,CMP-TA-033,CMP-TA-034,CMP-TA-041	key sequence over a 30-wide textarea: value/line/column/stripped view after each press
+textarea/edit_transpose.json	CMP-TA-038,CMP-TA-041	key sequence over a 30-wide textarea: value/line/column/stripped view after each press
+textarea/edit_vertical_memory.json	CMP-TA-023,CMP-TA-024,CMP-TA-041	key sequence over a 30-wide textarea: value/line/column/stripped view after each press
+textarea/edit_word_case.json	CMP-TA-038,CMP-TA-041	key sequence over a 30-wide textarea: value/line/column/stripped view after each press
+textarea/edit_word_delete.json	CMP-TA-035,CMP-TA-041	key sequence over a 30-wide textarea: value/line/column/stripped view after each press
+textarea/edit_word_motion.json	CMP-TA-026,CMP-TA-027,CMP-TA-028,CMP-TA-041	key sequence over a 30-wide textarea: value/line/column/stripped view after each press
+textarea/explicit_styles_blurred.golden	CMP-TA-003,CMP-TA-046	explicit styles, blurred
+textarea/explicit_styles_focused.golden	CMP-TA-003,CMP-TA-005,CMP-TA-046,CMP-CORE-015	explicit styles, 30x4, three lines with soft wrap, cursor at end
+textarea/insert_sanitize_limit.json	CMP-TA-010,CMP-TA-011,CMP-TA-012,CMP-CORE-013	InsertString sanitising (tab -> 4 spaces, CR/LF newlines, controls dropped) and CharLimit by cell length
+textarea/line_info_word.json	CMP-TA-018,CMP-TA-020,CMP-TA-039	LineInfo and Word() at several columns of a soft-wrapped line (text width 16 minus gutter)
+textarea/max_content_height.json	CMP-TA-014,CMP-TA-036,CMP-TA-037	MaxContentHeight blocks Enter and paste at the visual-line budget; viewport scrolls beyond MaxHeight
+textarea/placeholder_wrapped_blurred.golden	CMP-TA-045	multi-row wrapped placeholder, blurred (raw, upstream default styles)
+textarea/placeholder_wrapped_blurred.plain.golden	CMP-TA-045	multi-row wrapped placeholder, blurred (ANSI stripped)
+textarea/placeholder_wrapped_focused.golden	CMP-TA-045	multi-row wrapped placeholder, focused (raw, upstream default styles)
+textarea/placeholder_wrapped_focused.plain.golden	CMP-TA-045	multi-row wrapped placeholder, focused (ANSI stripped)
+textarea/prompt_func.golden	CMP-TA-009	SetPromptFunc(4, ...) left-pads narrower prompts (raw, upstream default styles)
+textarea/prompt_func.plain.golden	CMP-TA-009	SetPromptFunc(4, ...) left-pads narrower prompts (ANSI stripped)
+textarea/real_cursor.json	CMP-TA-052	Cursor() with the virtual cursor disabled, cursor at end of line 2 (prompt + line numbers offset)
+textarea/selection_all_explicit.golden	CMP-TA-048,CMP-TA-057	SelectAll rendered with explicit Selection style
+textarea/selection_default_style.golden	CMP-TA-004,CMP-TA-048	TestSelectionRendering scenario raw (default selection bg) (raw, upstream default styles)
+textarea/selection_default_style.plain.golden	CMP-TA-004,CMP-TA-048	TestSelectionRendering scenario raw (default selection bg) (ANSI stripped)
+textarea/selection_keys.json	CMP-TA-055,CMP-TA-056,CMP-TA-057,CMP-TA-058,CMP-TA-059	keyboard selection: value, cursor, SelectedText and stripped view after each key
+textarea/selection_multiline_explicit.golden	CMP-TA-048,CMP-TA-056	multi-line keyboard selection rendered with explicit Selection style
+textarea/testview/index.json	CMP-TA-029,CMP-TA-051	index of upstream TestView cases exported raw; flags whether the stripped view equals upstream's expectation
+textarea/testview/multiple_lines.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "multiple lines" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/multiple_lines.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "multiple lines" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/multiple_lines_and_custom_end_of_buffer_character.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "multiple lines and custom end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/multiple_lines_and_custom_end_of_buffer_character.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "multiple lines and custom end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/multiple_lines_and_custom_prompt.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "multiple lines and custom prompt" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/multiple_lines_and_custom_prompt.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "multiple lines and custom prompt" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/multiple_lines_character_limit.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "multiple lines character limit" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/multiple_lines_character_limit.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "multiple lines character limit" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/multiple_lines_without_line_numbers_and_custom_end_of_buffer_character.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "multiple lines without line numbers and custom end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/multiple_lines_without_line_numbers_and_custom_end_of_buffer_character.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "multiple lines without line numbers and custom end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/multipline_lines_without_line_numbers.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "multipline lines without line numbers" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/multipline_lines_without_line_numbers.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "multipline lines without line numbers" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_chinese_character.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder chinese character" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_chinese_character.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder chinese character" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_min_width.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder min width" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_min_width.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder min width" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_multiple_lines.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_multiple_lines.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines that are longer than max width" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines that are longer than max width" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_at_limit.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines that are longer than max width at limit" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_at_limit.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines that are longer than max width at limit" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_at_limit_plus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines that are longer than max width at limit plus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_at_limit_plus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines that are longer than max width at limit plus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_with_line_numbers.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines that are longer than max width with line numbers" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_with_line_numbers.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines that are longer than max width with line numbers" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_with_line_numbers_at_limit.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines that are longer than max width with line numbers at limit" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_with_line_numbers_at_limit.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines that are longer than max width with line numbers at limit" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_with_line_numbers_at_limit_plus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines that are longer than max width with line numbers at limit plus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_with_line_numbers_at_limit_plus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines that are longer than max width with line numbers at limit plus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_multiple_lines_with_line_numbers.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines with line numbers" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_multiple_lines_with_line_numbers.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines with line numbers" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_multiple_lines_with_line_numbers_and_end_of_buffer_character.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines with line numbers and end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_multiple_lines_with_line_numbers_and_end_of_buffer_character.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines with line numbers and end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_multiple_lines_with_with_end_of_buffer_character.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines with with end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_multiple_lines_with_with_end_of_buffer_character.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder multiple lines with with end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_single_line.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_single_line.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_single_line_that_is_longer_than_max_width.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line that is longer than max width" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_single_line_that_is_longer_than_max_width.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line that is longer than max width" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_single_line_that_is_longer_than_max_width_at_limit.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line that is longer than max width at limit" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_single_line_that_is_longer_than_max_width_at_limit.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line that is longer than max width at limit" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_single_line_that_is_longer_than_max_width_at_limit_plus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line that is longer than max width at limit plus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_single_line_that_is_longer_than_max_width_at_limit_plus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line that is longer than max width at limit plus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_single_line_that_is_longer_than_max_width_with_line_numbers.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line that is longer than max width with line numbers" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_single_line_that_is_longer_than_max_width_with_line_numbers.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line that is longer than max width with line numbers" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_single_line_that_is_longer_than_max_width_with_line_numbers_at_limit.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line that is longer than max width with line numbers at limit" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_single_line_that_is_longer_than_max_width_with_line_numbers_at_limit.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line that is longer than max width with line numbers at limit" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_single_line_that_is_longer_than_max_width_with_line_numbers_at_limit_plus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line that is longer than max width with line numbers at limit plus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_single_line_that_is_longer_than_max_width_with_line_numbers_at_limit_plus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line that is longer than max width with line numbers at limit plus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_single_line_with_end_of_buffer_character.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line with end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_single_line_with_end_of_buffer_character.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line with end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_single_line_with_line_numbers.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line with line numbers" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_single_line_with_line_numbers.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line with line numbers" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/placeholder_single_line_with_line_numbers_and_end_of_buffer_character.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line with line numbers and end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/placeholder_single_line_with_line_numbers_and_end_of_buffer_character.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "placeholder single line with line numbers and end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_max_length_text.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width max length text" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_max_length_text.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width max length text" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_max_length_text_minus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width max length text minus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_max_length_text_minus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width max length text minus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_max_length_text_plus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width max length text plus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_max_length_text_plus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width max length text plus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_min_width.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width min width" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_min_width.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width min width" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_min_width_minus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width min width minus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_min_width_minus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width min width minus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_min_width_no_line_numbers.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width min width no line numbers" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_min_width_no_line_numbers.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width min width no line numbers" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_min_width_no_line_numbers_no_prompt.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width min width no line numbers no prompt" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_min_width_no_line_numbers_no_prompt.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width min width no line numbers no prompt" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_min_width_plus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width min width plus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_min_width_plus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width min width plus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_set_max_width.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width set max width" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_set_max_width.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width set max width" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_set_max_width_minus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width set max width minus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_set_max_width_minus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width set max width minus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_set_max_width_plus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width set max width plus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_set_max_width_plus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width set max width plus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_with_style.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width with style" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_with_style.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width with style" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_with_style_max_width.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width with style max width" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_with_style_max_width.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width with style max width" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_with_style_max_width_minus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width with style max width minus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_with_style_max_width_minus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width with style max width minus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_with_style_max_width_plus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width with style max width plus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_with_style_max_width_plus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width with style max width plus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_without_line_numbers_max_length_text.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers max length text" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_without_line_numbers_max_length_text.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers max length text" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_without_line_numbers_max_length_text_minus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers max length text minus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_without_line_numbers_max_length_text_minus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers max length text minus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_without_line_numbers_max_length_text_plus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers max length text plus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_without_line_numbers_max_length_text_plus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers max length text plus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_without_line_numbers_with_style.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers with style" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_without_line_numbers_with_style.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers with style" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_without_line_numbers_with_style_max_width.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers with style max width" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_without_line_numbers_with_style_max_width.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers with style max width" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_without_line_numbers_with_style_max_width_minus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers with style max width minus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_without_line_numbers_with_style_max_width_minus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers with style max width minus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/set_width_without_line_numbers_with_style_max_width_plus_one.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers with style max width plus one" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/set_width_without_line_numbers_with_style_max_width_plus_one.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "set width without line numbers with style max width plus one" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/single_line.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "single line" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/single_line.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "single line" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/single_line_and_custom_end_of_buffer_character.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "single line and custom end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/single_line_and_custom_end_of_buffer_character.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "single line and custom end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/single_line_and_custom_prompt.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "single line and custom prompt" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/single_line_and_custom_prompt.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "single line and custom prompt" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/single_line_character_limit.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "single line character limit" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/single_line_character_limit.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "single line character limit" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/single_line_without_line_numbers.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "single line without line numbers" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/single_line_without_line_numbers.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "single line without line numbers" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/single_line_without_line_numbers_and_custom_end_of_buffer_character.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "single line without line numbers and custom end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/single_line_without_line_numbers_and_custom_end_of_buffer_character.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "single line without line numbers and custom end of buffer character" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/softwrap.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "softwrap" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/softwrap.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "softwrap" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/type_multiple_lines.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "type multiple lines" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/type_multiple_lines.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "type multiple lines" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textarea/testview/type_single_line.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "type single line" (newTextArea: prompt "> ", placeholder, focused) (raw, upstream default styles)
+textarea/testview/type_single_line.plain.golden	CMP-TA-008,CMP-TA-045,CMP-TA-046,CMP-TA-047,CMP-TA-049,CMP-TA-050,CMP-TA-051	upstream TestView case "type single line" (newTextArea: prompt "> ", placeholder, focused) (ANSI stripped)
+textinput/char_limit.json	CMP-TI-005,CMP-TI-011	CharLimit 5: typed, pasted and SetValue input truncated to the remaining room
+textinput/char_limit_view.golden	CMP-TI-005,CMP-TI-035	CharLimit 5 value in a width-8 input (raw, upstream default styles)
+textinput/char_limit_view.plain.golden	CMP-TI-005,CMP-TI-035	CharLimit 5 value in a width-8 input (ANSI stripped)
+textinput/custom_prompt.golden	CMP-TI-034	custom prompt "$ " (raw, upstream default styles)
+textinput/custom_prompt.plain.golden	CMP-TI-034	custom prompt "$ " (ANSI stripped)
+textinput/echo_none_end.golden	CMP-TI-028	echo none with a wide rune (2 mask chars), cursor at end (raw, upstream default styles)
+textinput/echo_none_end.plain.golden	CMP-TI-028	echo none with a wide rune (2 mask chars), cursor at end (ANSI stripped)
+textinput/echo_none_mid.golden	CMP-TI-028	echo none, cursor on the wide rune (raw, upstream default styles)
+textinput/echo_none_mid.plain.golden	CMP-TI-028	echo none, cursor on the wide rune (ANSI stripped)
+textinput/echo_password_custom_char.golden	CMP-TI-028	EchoCharacter '•' (raw, upstream default styles)
+textinput/echo_password_custom_char.plain.golden	CMP-TI-028	EchoCharacter '•' (ANSI stripped)
+textinput/echo_password_end.golden	CMP-TI-028	echo password with a wide rune (2 mask chars), cursor at end (raw, upstream default styles)
+textinput/echo_password_end.plain.golden	CMP-TI-028	echo password with a wide rune (2 mask chars), cursor at end (ANSI stripped)
+textinput/echo_password_mid.golden	CMP-TI-028	echo password, cursor on the wide rune (raw, upstream default styles)
+textinput/echo_password_mid.plain.golden	CMP-TI-028	echo password, cursor on the wide rune (ANSI stripped)
+textinput/edit_delete_before_after.json	CMP-TI-016,CMP-TI-022	key sequence: value/position/stripped view after each press
+textinput/edit_delete_before_mid.json	CMP-TI-016,CMP-TI-022	key sequence: value/position/stripped view after each press
+textinput/edit_delete_char.json	CMP-TI-014,CMP-TI-015,CMP-TI-022	key sequence: value/position/stripped view after each press
+textinput/edit_delete_word_backward.json	CMP-TI-017,CMP-TI-022	key sequence: value/position/stripped view after each press
+textinput/edit_delete_word_forward.json	CMP-TI-018,CMP-TI-022	key sequence: value/position/stripped view after each press
+textinput/edit_line_start_end.json	CMP-TI-007,CMP-TI-022,CMP-TI-022	key sequence: value/position/stripped view after each press
+textinput/edit_password_delete_word_forward.json	CMP-TI-018,CMP-TI-022	key sequence: value/position/stripped view after each press
+textinput/edit_password_word_ops.json	CMP-TI-017,CMP-TI-019,CMP-TI-022	key sequence: value/position/stripped view after each press
+textinput/edit_tab_without_suggestion.json	CMP-TI-027,CMP-TI-022	key sequence: value/position/stripped view after each press
+textinput/edit_word_motion.json	CMP-TI-019,CMP-TI-022	key sequence: value/position/stripped view after each press
+textinput/empty_focused.golden	CMP-TI-034	empty value, no placeholder, focused (raw, upstream default styles)
+textinput/empty_focused.plain.golden	CMP-TI-034	empty value, no placeholder, focused (ANSI stripped)
+textinput/overflow_cursor_15.golden	CMP-TI-013	overflow window raw view with cursor at rune 15 (raw, upstream default styles)
+textinput/overflow_cursor_15.plain.golden	CMP-TI-013	overflow window raw view with cursor at rune 15 (ANSI stripped)
+textinput/overflow_window.json	CMP-TI-012,CMP-TI-013,CMP-TI-035	width 10, 34-rune value with CJK: visible window (stripped view) while moving left then right through it
+textinput/placeholder_ascii_w00_blurred.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 0 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_ascii_w00_blurred.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 0 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_ascii_w00_focused.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 0 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_ascii_w00_focused.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 0 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_ascii_w10_blurred.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 10 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_ascii_w10_blurred.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 10 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_ascii_w10_focused.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 10 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_ascii_w10_focused.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 10 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_ascii_w20_blurred.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 20 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_ascii_w20_blurred.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 20 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_ascii_w20_focused.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 20 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_ascii_w20_focused.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 20 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_ascii_w32_blurred.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 32 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_ascii_w32_blurred.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 32 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_ascii_w32_focused.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 32 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_ascii_w32_focused.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "Type something here..." width 32 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_long_w00_blurred.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 0 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_long_w00_blurred.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 0 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_long_w00_focused.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 0 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_long_w00_focused.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 0 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_long_w10_blurred.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 10 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_long_w10_blurred.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 10 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_long_w10_focused.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 10 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_long_w10_focused.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 10 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_long_w20_blurred.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 20 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_long_w20_blurred.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 20 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_long_w20_focused.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 20 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_long_w20_focused.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 20 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_long_w32_blurred.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 32 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_long_w32_blurred.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 32 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_long_w32_focused.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 32 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_long_w32_focused.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "作業ディレクトリを指定してください" width 32 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_w00_blurred.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 0 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_w00_blurred.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 0 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_w00_focused.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 0 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_w00_focused.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 0 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_w10_blurred.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 10 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_w10_blurred.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 10 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_w10_focused.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 10 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_w10_focused.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 10 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_w20_blurred.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 20 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_w20_blurred.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 20 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_w20_focused.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 20 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_w20_focused.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 20 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_w32_blurred.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 32 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_w32_blurred.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 32 blurred (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_cjk_w32_focused.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 32 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (raw, upstream default styles)
+textinput/placeholder_cjk_w32_focused.plain.golden	CMP-TI-033,CMP-TI-034,CMP-TI-035,CMP-TI-036,CMP-TI-041,CMP-TI-037,CMP-TI-038	placeholder "输入消息..." width 32 focused (upstream output, incl. known-wrong CJK/truncation per CMP-TI-038) (ANSI stripped)
+textinput/placeholder_skipped_upstream_tests.json	CMP-TI-038	the two skipped upstream placeholder tests: their expectation vs actual upstream View() (raw); port matches actual for v0
+textinput/real_cursor.json	CMP-TI-020,CMP-TI-039,CMP-TI-040	Update while unfocused ignores input; Cursor() position with the virtual cursor disabled (x uses rune index, CMP-TI-039 / Q13)
+textinput/suggestion_blurred.golden	CMP-TI-032,CMP-TI-034	blurred input does not render the completion (raw, upstream default styles)
+textinput/suggestion_blurred.plain.golden	CMP-TI-032,CMP-TI-034	blurred input does not render the completion (ANSI stripped)
+textinput/suggestion_focused.golden	CMP-TI-034	suggestion completion rendered after the cursor, focused (raw, upstream default styles)
+textinput/suggestion_focused.plain.golden	CMP-TI-034	suggestion completion rendered after the cursor, focused (ANSI stripped)
+textinput/suggestion_focused_width20.golden	CMP-TI-034,CMP-TI-035	suggestion completion, width 20 (raw, upstream default styles)
+textinput/suggestion_focused_width20.plain.golden	CMP-TI-034,CMP-TI-035	suggestion completion, width 20 (ANSI stripped)
+textinput/suggestions.json	CMP-TI-021,CMP-TI-024,CMP-TI-030,CMP-TI-031,CMP-TI-032,CMP-TI-034	suggestions: prefix matches (case-insensitive), next/prev wrap, accept with tab, blurred input hides completion; raw View()
+textinput/typing_and_paste.json	CMP-TI-004,CMP-TI-006,CMP-TI-009,CMP-TI-011,CMP-TI-025,CMP-CORE-012,CMP-CORE-013	typing runes, bracketed paste with tab/CRLF/ESC/invalid UTF-8 (sanitised: tab/newline -> space, controls and invalid bytes dropped)
+textinput/validate.json	CMP-TI-004,CMP-TI-014,CMP-TI-029	Validate error stored in Err but never blocks the edit
+textinput/value_blurred_explicit_styles.golden	CMP-TI-041,CMP-CORE-015	blurred, explicit styles
+textinput/value_blurred_width20.golden	CMP-TI-002,CMP-TI-041	blurred value, width 20 (blurred text style) (raw, upstream default styles)
+textinput/value_blurred_width20.plain.golden	CMP-TI-002,CMP-TI-041	blurred value, width 20 (blurred text style) (ANSI stripped)
+textinput/value_focused_cursor_end.golden	CMP-TI-001,CMP-TI-002,CMP-TI-034	focused, value "hello world", cursor at end (cursor over a space) (raw, upstream default styles)
+textinput/value_focused_cursor_end.plain.golden	CMP-TI-001,CMP-TI-002,CMP-TI-034	focused, value "hello world", cursor at end (cursor over a space) (ANSI stripped)
+textinput/value_focused_cursor_mid.golden	CMP-TI-007,CMP-TI-034	focused, cursor at rune 6 (over 'w') (raw, upstream default styles)
+textinput/value_focused_cursor_mid.plain.golden	CMP-TI-007,CMP-TI-034	focused, cursor at rune 6 (over 'w') (ANSI stripped)
+textinput/value_focused_explicit_styles.golden	CMP-TI-040,CMP-TI-041,CMP-CORE-015	focused, explicit styles (cursor colour #948ae3)
+textinput/value_focused_width20.golden	CMP-TI-035	width 20: value padded with spaces (one extra when cursor inside text) (raw, upstream default styles)
+textinput/value_focused_width20.plain.golden	CMP-TI-035	width 20: value padded with spaces (one extra when cursor inside text) (ANSI stripped)
+textinput/value_focused_width20_end.golden	CMP-TI-035	width 20, cursor at end (raw, upstream default styles)
+textinput/value_focused_width20_end.plain.golden	CMP-TI-035	width 20, cursor at end (ANSI stripped)
+textinput/virtual_cursor_off.golden	CMP-TI-040	virtual cursor off: no reverse-video cell (cursor mode hidden) (raw, upstream default styles)
+textinput/virtual_cursor_off.plain.golden	CMP-TI-040	virtual cursor off: no reverse-video cell (cursor mode hidden) (ANSI stripped)
+timer/countdown_1s_by_100ms.json	CMP-TMR-001,CMP-TMR-002,CMP-TMR-005,CMP-TMR-008,CMP-TMR-009	timer 1s interval 100ms: View/Running/Timedout after 12 ticks (ticks after timeout ignored)
+timer/countdown_3s_by_1s.json	CMP-TMR-001,CMP-TMR-002,CMP-TMR-005,CMP-TMR-008,CMP-TMR-009	timer 3s interval 1s: View/Running/Timedout after 5 ticks (ticks after timeout ignored)
+timer/duration_strings.json	CMP-TMR-008,CMP-SW-006	timer.New(d).View() = Go time.Duration.String() for representative durations (ns, µs, ms, s, m, h, negative, max)
+timer/overshoot_2500ms_by_1s.json	CMP-TMR-001,CMP-TMR-002,CMP-TMR-005,CMP-TMR-008,CMP-TMR-009	timer 2.5s interval 1s: View/Running/Timedout after 4 ticks (ticks after timeout ignored)
+timer/routing_start_stop.json	CMP-TMR-004,CMP-TMR-005,CMP-TMR-007	timer: foreign-id tick ignored, ID 0 accepted, Stop/Start messages gate ticks (returned_cmd not tracked)
+tree/additional_help_full.golden	CMP-TREE-020	additional full help group (raw, upstream default styles)
+tree/additional_help_full.plain.golden	CMP-TREE-020	additional full help group (ANSI stripped)
+tree/additional_help_short.golden	CMP-TREE-020,CMP-TREE-021	additional short help keys (raw, upstream default styles)
+tree/additional_help_short.plain.golden	CMP-TREE-020,CMP-TREE-021	additional short help keys (ANSI stripped)
+tree/after_toggles.golden	CMP-TREE-004,CMP-TREE-017	final state of the toggle sequence (root closed) (raw, upstream default styles)
+tree/after_toggles.plain.golden	CMP-TREE-004,CMP-TREE-017	final state of the toggle sequence (root closed) (ANSI stripped)
+tree/charm_70x13.golden	CMP-TREE-001,CMP-TREE-008,CMP-TREE-010,CMP-TREE-017,CMP-TREE-018,CMP-TREE-022	upstream TestTree data, 70x13, default styles (raw, upstream default styles)
+tree/charm_70x13.plain.golden	CMP-TREE-001,CMP-TREE-008,CMP-TREE-010,CMP-TREE-017,CMP-TREE-018,CMP-TREE-022	upstream TestTree data, 70x13, default styles (ANSI stripped)
+tree/charm_explicit_styles.golden	CMP-TREE-005,CMP-TREE-011	TestTree data with explicit styles via SetStyles
+tree/charm_explicit_styles_selected_parent.golden	CMP-TREE-005	explicit styles, a parent node (bash) selected
+tree/charm_full_help.golden	CMP-TREE-016,CMP-TREE-020	'?' shows full help (raw, upstream default styles)
+tree/charm_full_help.plain.golden	CMP-TREE-016,CMP-TREE-020	'?' shows full help (ANSI stripped)
+tree/charm_no_help.golden	CMP-TREE-019	SetShowHelp(false) (raw, upstream default styles)
+tree/charm_no_help.plain.golden	CMP-TREE-019	SetShowHelp(false) (ANSI stripped)
+tree/custom_characters.golden	CMP-TREE-021	SetOpen/Closed/CursorCharacter take effect on the next render (raw, upstream default styles)
+tree/custom_characters.plain.golden	CMP-TREE-021	SetOpen/Closed/CursorCharacter take effect on the next render (ANSI stripped)
+tree/initially_closed.golden	CMP-TREE-002,CMP-TREE-003,CMP-TREE-004	a node created closed keeps later children hidden; ▶ indicator (raw, upstream default styles)
+tree/initially_closed.plain.golden	CMP-TREE-002,CMP-TREE-003,CMP-TREE-004	a node created closed keeps later children hidden; ▶ indicator (ANSI stripped)
+tree/multiline_nodes.json	CMP-TREE-006,CMP-TREE-012,CMP-TREE-017	multi-line nodes: cursor stays on each node's first line (line offsets)
+tree/navigation_scrolloff.json	CMP-TREE-009,CMP-TREE-013,CMP-TREE-014,CMP-TREE-016,CMP-TREE-019	23-node tree, 40x12 (help takes rows): selection, viewport offset and stripped view per key; PageDown's literal " " key never matches a space press
+tree/nil_root.golden	CMP-TREE-008,CMP-CORE-011	New(nil, 20, 5): empty NewNode root (raw, upstream default styles)
+tree/nil_root.plain.golden	CMP-TREE-008,CMP-CORE-011	New(nil, 20, 5): empty NewNode root (ANSI stripped)
+tree/no_cursor_character.golden	CMP-TREE-017,CMP-TREE-021	empty cursor character: no cursor column (raw, upstream default styles)
+tree/no_cursor_character.plain.golden	CMP-TREE-017,CMP-TREE-021	empty cursor character: no cursor column (ANSI stripped)
+tree/rounded_enumerator_custom_indenter.golden	CMP-TREE-007,CMP-TREE-021	model Enumerator(RoundedEnumerator) and a two-space Indenter (raw, upstream default styles)
+tree/rounded_enumerator_custom_indenter.plain.golden	CMP-TREE-007,CMP-TREE-021	model Enumerator(RoundedEnumerator) and a two-space Indenter (ANSI stripped)
+tree/toggle_open_close.json	CMP-TREE-003,CMP-TREE-012,CMP-TREE-015,CMP-TREE-016	enter toggles, h/left close, l/right open the selected node (any kind, including leaves and the root)
+tree/zero_size.golden	CMP-CORE-011	New(tree, 0, 0) does not crash (raw, upstream default styles)
+tree/zero_size.plain.golden	CMP-CORE-011	New(tree, 0, 0) does not crash (ANSI stripped)
+upstream/LICENSE	-	upstream bubbles MIT licence (credit for copied goldens and transcribed test cases)
+upstream/help/testdata/TestFullHelp/full_help_20_width.golden	CMP-HLP-006,CMP-HLP-007,CMP-HLP-008	copied verbatim from upstream bubbles@1deada9 help/testdata/TestFullHelp/full_help_20_width.golden
+upstream/help/testdata/TestFullHelp/full_help_30_width.golden	CMP-HLP-006,CMP-HLP-007,CMP-HLP-008	copied verbatim from upstream bubbles@1deada9 help/testdata/TestFullHelp/full_help_30_width.golden
+upstream/help/testdata/TestFullHelp/full_help_40_width.golden	CMP-HLP-006,CMP-HLP-007,CMP-HLP-008	copied verbatim from upstream bubbles@1deada9 help/testdata/TestFullHelp/full_help_40_width.golden
+upstream/progress/testdata/TestBlend/10w-red-to-green-50perc-full-block.golden	CMP-PRG-013,CMP-PRG-014,CMP-PRG-015,CMP-PRG-017	copied verbatim from upstream bubbles@1deada9 progress/testdata/TestBlend/10w-red-to-green-50perc-full-block.golden
+upstream/progress/testdata/TestBlend/10w-red-to-green-50perc.golden	CMP-PRG-013,CMP-PRG-014,CMP-PRG-015,CMP-PRG-017	copied verbatim from upstream bubbles@1deada9 progress/testdata/TestBlend/10w-red-to-green-50perc.golden
+upstream/progress/testdata/TestBlend/10w-red-to-green-scaled-50perc.golden	CMP-PRG-013,CMP-PRG-014,CMP-PRG-015,CMP-PRG-017	copied verbatim from upstream bubbles@1deada9 progress/testdata/TestBlend/10w-red-to-green-scaled-50perc.golden
+upstream/progress/testdata/TestBlend/30w-colorfunc-rgb-100perc.golden	CMP-PRG-013,CMP-PRG-014,CMP-PRG-015,CMP-PRG-017	copied verbatim from upstream bubbles@1deada9 progress/testdata/TestBlend/30w-colorfunc-rgb-100perc.golden
+upstream/progress/testdata/TestBlend/30w-red-to-green-100perc.golden	CMP-PRG-013,CMP-PRG-014,CMP-PRG-015,CMP-PRG-017	copied verbatim from upstream bubbles@1deada9 progress/testdata/TestBlend/30w-red-to-green-100perc.golden
+upstream/progress/testdata/TestBlend/30w-red-to-green-scaled-100perc.golden	CMP-PRG-013,CMP-PRG-014,CMP-PRG-015,CMP-PRG-017	copied verbatim from upstream bubbles@1deada9 progress/testdata/TestBlend/30w-red-to-green-scaled-100perc.golden
+upstream/table/testdata/TestModel_View/Bordered_cells.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View/Bordered_cells.golden
+upstream/table/testdata/TestModel_View/Bordered_headers.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View/Bordered_headers.golden
+upstream/table/testdata/TestModel_View/Empty.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View/Empty.golden
+upstream/table/testdata/TestModel_View/Extra_padding.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View/Extra_padding.golden
+upstream/table/testdata/TestModel_View/Height_greater_than_rows.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View/Height_greater_than_rows.golden
+upstream/table/testdata/TestModel_View/Height_less_than_rows.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View/Height_less_than_rows.golden
+upstream/table/testdata/TestModel_View/Modified_viewport_height.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View/Modified_viewport_height.golden
+upstream/table/testdata/TestModel_View/Multiple_rows_and_columns.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View/Multiple_rows_and_columns.golden
+upstream/table/testdata/TestModel_View/No_padding.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View/No_padding.golden
+upstream/table/testdata/TestModel_View/Single_row_and_column.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View/Single_row_and_column.golden
+upstream/table/testdata/TestModel_View/Width_greater_than_columns.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View/Width_greater_than_columns.golden
+upstream/table/testdata/TestModel_View/Width_less_than_columns.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View/Width_less_than_columns.golden
+upstream/table/testdata/TestModel_View_CenteredInABox.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestModel_View_CenteredInABox.golden
+upstream/table/testdata/TestTableAlignment/No_border.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestTableAlignment/No_border.golden
+upstream/table/testdata/TestTableAlignment/With_border.golden	CMP-TBL-014,CMP-TBL-015,CMP-TBL-017	copied verbatim from upstream bubbles@1deada9 table/testdata/TestTableAlignment/With_border.golden
+upstream/tree/testdata/TestTree/default_tree.golden	CMP-TREE-017,CMP-TREE-018,CMP-TREE-022	copied verbatim from upstream bubbles@1deada9 tree/testdata/TestTree/default_tree.golden
+upstream/tree/testdata/TestTreeAdditionalHelp/additional_help.golden	CMP-TREE-017,CMP-TREE-018,CMP-TREE-022	copied verbatim from upstream bubbles@1deada9 tree/testdata/TestTreeAdditionalHelp/additional_help.golden
+upstream/viewport/testdata/TestSizing/view-40x1-softwrap-at-bottom.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-40x1-softwrap-at-bottom.golden
+upstream/viewport/testdata/TestSizing/view-40x1-softwrap-scrolled-plus-1.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-40x1-softwrap-scrolled-plus-1.golden
+upstream/viewport/testdata/TestSizing/view-40x1-softwrap-scrolled-plus-2.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-40x1-softwrap-scrolled-plus-2.golden
+upstream/viewport/testdata/TestSizing/view-40x1-softwrap.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-40x1-softwrap.golden
+upstream/viewport/testdata/TestSizing/view-40x1.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-40x1.golden
+upstream/viewport/testdata/TestSizing/view-40x100percent.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-40x100percent.golden
+upstream/viewport/testdata/TestSizing/view-50x15-content-lines.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-50x15-content-lines.golden
+upstream/viewport/testdata/TestSizing/view-50x15-softwrap-at-bottom.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-50x15-softwrap-at-bottom.golden
+upstream/viewport/testdata/TestSizing/view-50x15-softwrap-at-top.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-50x15-softwrap-at-top.golden
+upstream/viewport/testdata/TestSizing/view-50x15-softwrap-gutter-at-bottom.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-50x15-softwrap-gutter-at-bottom.golden
+upstream/viewport/testdata/TestSizing/view-50x15-softwrap-gutter-at-top.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-50x15-softwrap-gutter-at-top.golden
+upstream/viewport/testdata/TestSizing/view-50x15-softwrap-gutter-scrolled-plus-1.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-50x15-softwrap-gutter-scrolled-plus-1.golden
+upstream/viewport/testdata/TestSizing/view-50x15-softwrap-gutter-scrolled-plus-2.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-50x15-softwrap-gutter-scrolled-plus-2.golden
+upstream/viewport/testdata/TestSizing/view-50x15-softwrap-scrolled-plus-1.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-50x15-softwrap-scrolled-plus-1.golden
+upstream/viewport/testdata/TestSizing/view-50x15-softwrap-scrolled-plus-2.golden	CMP-VP-018,CMP-VP-020,CMP-VP-030,CMP-VP-031	copied verbatim from upstream bubbles@1deada9 viewport/testdata/TestSizing/view-50x15-softwrap-scrolled-plus-2.golden
+viewport/bordered_padded.golden	CMP-VP-005,CMP-VP-030	14x6 viewport with normal border (explicit colour) and horizontal padding 1
+viewport/ensure_visible.json	CMP-VP-027	EnsureVisible line/column cases on a 10x3 viewport
+viewport/fill_height.golden	CMP-VP-016,CMP-VP-030	FillHeight=true pads 2 lines of content to 6 rows of width 14
+viewport/highlight_spanning_lines.golden	CMP-VP-033,CMP-VP-035	one match spanning a newline, plus an empty range that is dropped
+viewport/highlights_cleared.golden	CMP-VP-036	ClearHighlights
+viewport/highlights_initial.golden	CMP-VP-032,CMP-VP-033,CMP-VP-035	all "foo" byte ranges highlighted, first one selected, 16x3
+viewport/highlights_next_1.golden	CMP-VP-035,CMP-VP-036	after 1 HighlightNext (wraps; scrolls match into view)
+viewport/highlights_next_2.golden	CMP-VP-035,CMP-VP-036	after 2 HighlightNext (wraps; scrolls match into view)
+viewport/highlights_next_3.golden	CMP-VP-035,CMP-VP-036	after 3 HighlightNext (wraps; scrolls match into view)
+viewport/highlights_next_4.golden	CMP-VP-035,CMP-VP-036	after 4 HighlightNext (wraps; scrolls match into view)
+viewport/highlights_next_5.golden	CMP-VP-035,CMP-VP-036	after 5 HighlightNext (wraps; scrolls match into view)
+viewport/highlights_previous.golden	CMP-VP-036	HighlightPrevious after wrapping
+viewport/horizontal_wide_chars.json	CMP-VP-019,CMP-VP-025,CMP-VP-026,CMP-VP-029,CMP-CORE-009	7x4 viewport, CJK and emoji content scrolled horizontally: ansi.Cut keeps double-width cells whole
+viewport/no_fill_height.golden	CMP-VP-030	FillHeight=false: View still pads to the model height
+viewport/scroll_keys_mouse.json	CMP-VP-001,CMP-VP-003,CMP-VP-008,CMP-VP-013,CMP-VP-021,CMP-VP-022,CMP-VP-023,CMP-VP-024,CMP-VP-026,CMP-VP-028,CMP-VP-029	20x6 viewport over 30 lines: default keys, mouse wheel (delta 3), Goto/SetYOffset clamping; state and View() after each step
+viewport/set_content_lines_crlf.json	CMP-VP-006,CMP-VP-007,CMP-VP-009	SetContentLines splits embedded \r\n and \r lines in place
+viewport/set_content_single_empty.json	CMP-VP-007	a single empty line becomes no lines
+viewport/softwrap_gutter.json	CMP-VP-005,CMP-VP-011,CMP-VP-014,CMP-VP-018,CMP-VP-020,CMP-VP-025	16x6 soft-wrapped viewport with a line-number gutter (Soft continuation marker), scrolling by wrapped rows
+viewport/softwrap_zero_content_width_upstream.json	CMP-VP-012,DEVIATION	UPSTREAM behaviour: soft wrap with maxWidth 0 (width 2 minus border) computes line heights by float division by zero; the port treats each line as height 1 (Deviation) and must replace this
+viewport/style_line_func.golden	CMP-VP-016	StyleLineFunc alternating styles by absolute line index, scrolled down 1
+viewport/style_width_height_override.golden	CMP-VP-030	Style.Width(12)/Height(3) shrink a 20x5 viewport
+viewport/zero_sizes.json	CMP-VP-015,CMP-VP-030,CMP-CORE-011	View() and VisibleLineCount at tiny/zero sizes, with and without soft wrap

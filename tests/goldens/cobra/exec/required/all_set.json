@@ -1,0 +1,42 @@
+{
+  "fixture": "required",
+  "argv": [
+    "--foo1",
+    "x",
+    "--foo2",
+    "x",
+    "--bar1",
+    "x",
+    "--bar2",
+    "x"
+  ],
+  "writers": "set",
+  "out": "run: root args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root",
+  "changed_flags": [
+    {
+      "name": "bar1",
+      "type": "string",
+      "value": "x"
+    },
+    {
+      "name": "bar2",
+      "type": "string",
+      "value": "x"
+    },
+    {
+      "name": "foo1",
+      "type": "string",
+      "value": "x"
+    },
+    {
+      "name": "foo2",
+      "type": "string",
+      "value": "x"
+    }
+  ]
+}

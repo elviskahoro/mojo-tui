@@ -1,0 +1,41 @@
+{
+  "final_flags": [
+    {
+      "name": "num",
+      "shorthand": "n",
+      "type": "int",
+      "value": "0",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": "0"
+      }
+    }
+  ],
+  "ops": [
+    {
+      "op": "define",
+      "args": [
+        "int",
+        "num",
+        "n"
+      ],
+      "output": ""
+    },
+    {
+      "op": "define",
+      "args": [
+        "string",
+        "num",
+        ""
+      ],
+      "panic": "defs flag redefined: num",
+      "output": "defs flag redefined: num\n"
+    }
+  ],
+  "set_name": "defs"
+}

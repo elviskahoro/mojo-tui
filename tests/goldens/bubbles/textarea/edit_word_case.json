@@ -1,0 +1,62 @@
+[
+  {
+    "step": "SetValue(\"hello big world\")",
+    "value": "hello big world",
+    "line": 0,
+    "column": 15,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 hello big world         \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "home",
+    "value": "hello big world",
+    "line": 0,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 hello big world         \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+u",
+    "value": "HELLO big world",
+    "line": 0,
+    "column": 5,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 HELLO big world         \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+l",
+    "value": "HELLO big world",
+    "line": 0,
+    "column": 9,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 HELLO big world         \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+c",
+    "value": "HELLO big World",
+    "line": 0,
+    "column": 15,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 HELLO big World         \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+c",
+    "value": "HELLO big World",
+    "line": 0,
+    "column": 15,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 HELLO big World         \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  }
+]

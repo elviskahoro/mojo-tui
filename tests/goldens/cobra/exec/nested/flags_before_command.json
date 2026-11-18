@@ -1,0 +1,23 @@
+{
+  "fixture": "nested",
+  "argv": [
+    "--config",
+    "x.yaml",
+    "parent",
+    "child"
+  ],
+  "writers": "set",
+  "out": "run: root parent child args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root parent child",
+  "changed_flags": [
+    {
+      "name": "config",
+      "type": "string",
+      "value": "x.yaml"
+    }
+  ]
+}

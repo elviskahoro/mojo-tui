@@ -1,0 +1,101 @@
+[
+  {
+    "step": "initial",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 0,
+    "page": 0,
+    "visible_items": 25,
+    "view_plain": "   Fruits                                         \n                                                  \n  25 items                                        \n                                                  \n│ Apple                                           \n│ Fruit number 1, a apple                         \n                                                  \n  Apricot                                         \n  Fruit number 2, a apricot                       \n                                                  \n  Avocado                                         \n  Fruit number 3, a avocado                       \n                                                  \n  Banana                                          \n  Fruit number 4, a banana                        \n                                                  \n                                                  \n  •••••••                                         \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "/ (start filtering, empty filter)",
+    "filter_state": "filtering",
+    "filter_value": "",
+    "index": 0,
+    "page": 0,
+    "visible_items": 25,
+    "view_plain": "  Filter:                               \n                                        \n  25 items                              \n                                        \n  Apple                                 \n  Fruit number 1, a apple               \n                                        \n  Apricot                               \n  Fruit number 2, a apricot             \n                                        \n  Avocado                               \n  Fruit number 3, a avocado             \n                                        \n  Banana                                \n  Fruit number 4, a banana              \n                                        \n                                        \n  •••••••                               \n                                        \n  esc cancel                            "
+  },
+  {
+    "step": "type a",
+    "filter_state": "filtering",
+    "filter_value": "a",
+    "index": 0,
+    "page": 0,
+    "visible_items": 14,
+    "view_plain": "  Filter: a                             \n                                        \n  14 items • 11 filtered                \n                                        \n  Apple                                 \n  Fruit number 1, a apple               \n                                        \n  Apricot                               \n  Fruit number 2, a apricot             \n                                        \n  Avocado                               \n  Fruit number 3, a avocado             \n                                        \n  Date                                  \n  Fruit number 11, a date               \n                                        \n                                        \n  •••••••                               \n                                        \n  enter apply filter • esc cancel       "
+  },
+  {
+    "step": "type p",
+    "filter_state": "filtering",
+    "filter_value": "ap",
+    "index": 0,
+    "page": 0,
+    "visible_items": 5,
+    "view_plain": "  Filter: ap                            \n                                        \n  5 items • 20 filtered                 \n                                        \n  Apple                                 \n  Fruit number 1, a apple               \n                                        \n  Apricot                               \n  Fruit number 2, a apricot             \n                                        \n  Papaya                                \n  Fruit number 25, a papaya             \n                                        \n  Grape                                 \n  Fruit number 15, a grape              \n                                        \n                                        \n  ••••                                  \n                                        \n  enter apply filter • esc cancel       "
+  },
+  {
+    "step": "down while filtering (AcceptWhileFiltering key)",
+    "filter_state": "filter applied",
+    "filter_value": "ap",
+    "index": 0,
+    "page": 0,
+    "visible_items": 5,
+    "view_plain": "   Fruits                       \n                                \n  “ap” 5 items • 20 filtered    \n                                \n│ Apple                         \n│ Fruit number 1, a apple       \n                                \n  Apricot                       \n  Fruit number 2, a apricot     \n                                \n  Papaya                        \n  Fruit number 25, a papaya     \n                                \n  Grape                         \n  Fruit number 15, a grape      \n                                \n                                \n  ••                            \n                                \n  ↑/k up • ↓/j down • / filter …"
+  },
+  {
+    "step": "enter (accept)",
+    "filter_state": "filter applied",
+    "filter_value": "ap",
+    "index": 0,
+    "page": 0,
+    "visible_items": 5,
+    "view_plain": "   Fruits                       \n                                \n  “ap” 5 items • 20 filtered    \n                                \n│ Apple                         \n│ Fruit number 1, a apple       \n                                \n  Apricot                       \n  Fruit number 2, a apricot     \n                                \n  Papaya                        \n  Fruit number 25, a papaya     \n                                \n  Grape                         \n  Fruit number 15, a grape      \n                                \n                                \n  ••                            \n                                \n  ↑/k up • ↓/j down • / filter …"
+  },
+  {
+    "step": "down",
+    "filter_state": "filter applied",
+    "filter_value": "ap",
+    "index": 1,
+    "page": 0,
+    "visible_items": 5,
+    "view_plain": "   Fruits                       \n                                \n  “ap” 5 items • 20 filtered    \n                                \n  Apple                         \n  Fruit number 1, a apple       \n                                \n│ Apricot                       \n│ Fruit number 2, a apricot     \n                                \n  Papaya                        \n  Fruit number 25, a papaya     \n                                \n  Grape                         \n  Fruit number 15, a grape      \n                                \n                                \n  ••                            \n                                \n  ↑/k up • ↓/j down • / filter …"
+  },
+  {
+    "step": "esc (clear filter)",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 1,
+    "page": 0,
+    "visible_items": 25,
+    "view_plain": "   Fruits                                         \n                                                  \n  25 items                                        \n                                                  \n  Apple                                           \n  Fruit number 1, a apple                         \n                                                  \n│ Apricot                                         \n│ Fruit number 2, a apricot                       \n                                                  \n  Avocado                                         \n  Fruit number 3, a avocado                       \n                                                  \n  Banana                                          \n  Fruit number 4, a banana                        \n                                                  \n                                                  \n  •••••••                                         \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "/ zzq",
+    "filter_state": "filtering",
+    "filter_value": "zzq",
+    "index": 0,
+    "page": 0,
+    "visible_items": 0,
+    "view_plain": "  Filter: zzq                           \n                                        \n  Nothing matched • 25 filtered         \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n                                        \n  enter apply filter • esc cancel       "
+  },
+  {
+    "step": "enter with no matches (resets)",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 0,
+    "page": 0,
+    "visible_items": 25,
+    "view_plain": "   Fruits                                         \n                                                  \n  25 items                                        \n                                                  \n│ Apple                                           \n│ Fruit number 1, a apple                         \n                                                  \n  Apricot                                         \n  Fruit number 2, a apricot                       \n                                                  \n  Avocado                                         \n  Fruit number 3, a avocado                       \n                                                  \n  Banana                                          \n  Fruit number 4, a banana                        \n                                                  \n                                                  \n  •••••••                                         \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  },
+  {
+    "step": "/ esc (cancel)",
+    "filter_state": "unfiltered",
+    "filter_value": "",
+    "index": 0,
+    "page": 0,
+    "visible_items": 25,
+    "view_plain": "   Fruits                                         \n                                                  \n  25 items                                        \n                                                  \n│ Apple                                           \n│ Fruit number 1, a apple                         \n                                                  \n  Apricot                                         \n  Fruit number 2, a apricot                       \n                                                  \n  Avocado                                         \n  Fruit number 3, a avocado                       \n                                                  \n  Banana                                          \n  Fruit number 4, a banana                        \n                                                  \n                                                  \n  •••••••                                         \n                                                  \n  ↑/k up • ↓/j down • / filter • v select • ? more"
+  }
+]

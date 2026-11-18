@@ -1,0 +1,15 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "noargs",
+    "illegal"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root noargs [flags]\n\nFlags:\n  -h, --help[=true|false]   help for noargs\n\n",
+  "err": "Error: unknown command \"illegal\" for \"root noargs\"\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"illegal\" for \"root noargs\"",
+  "command_path": "root noargs",
+  "changed_flags": []
+}

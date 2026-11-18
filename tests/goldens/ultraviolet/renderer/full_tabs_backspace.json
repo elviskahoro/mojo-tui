@@ -1,0 +1,58 @@
+{
+  "setup": {
+    "backspace": true,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      30,
+      2
+    ],
+    "grapheme_width": false,
+    "hard_tabs": true,
+    "map_newline": false,
+    "mode": "fullscreen (absolute cursor; SaveCursor+Erase before first frame)",
+    "profile": "TrueColor",
+    "scroll_optim": true,
+    "term": "xterm-256color",
+    "terminal_size": [
+      30,
+      2
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        1,
+        1
+      ],
+      "frame": "0123456789012345678901234567\nx",
+      "op": "draw+render",
+      "out": "\u001b[H\u001b[2J0123456789012345678901234567\r\nx"
+    },
+    {
+      "cursor_after": [
+        17,
+        1
+      ],
+      "frame": "0123456789012345678901234567\n                x",
+      "op": "draw+render",
+      "out": "\u001b[2;16H\u001b[1K x"
+    },
+    {
+      "cursor_after": [
+        17,
+        1
+      ],
+      "frame": "0123456789012345678901234567\n               yx",
+      "op": "draw+render",
+      "out": "\b\byx"
+    }
+  ]
+}

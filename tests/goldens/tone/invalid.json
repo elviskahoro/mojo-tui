@@ -1,0 +1,82 @@
+[
+  {
+    "value": -1,
+    "string": "",
+    "hex_panic": "invalid color key -1",
+    "rgba_panic": "invalid color key -1",
+    "predicates": {
+      "IsAddition": false,
+      "IsCharple": false,
+      "IsDeletion": false,
+      "IsNeutral": false,
+      "IsPrimary": false,
+      "IsSecondary": false,
+      "IsSpectrum": false,
+      "IsTertiary": false
+    }
+  },
+  {
+    "value": 79,
+    "string": "",
+    "hex_panic": "invalid color key 79",
+    "rgba_panic": "invalid color key 79",
+    "predicates": {
+      "IsAddition": false,
+      "IsCharple": false,
+      "IsDeletion": false,
+      "IsNeutral": false,
+      "IsPrimary": false,
+      "IsSecondary": false,
+      "IsSpectrum": false,
+      "IsTertiary": false
+    }
+  },
+  {
+    "value": 80,
+    "string": "",
+    "hex_panic": "invalid color key 80",
+    "rgba_panic": "invalid color key 80",
+    "predicates": {
+      "IsAddition": false,
+      "IsCharple": false,
+      "IsDeletion": false,
+      "IsNeutral": false,
+      "IsPrimary": false,
+      "IsSecondary": false,
+      "IsSpectrum": false,
+      "IsTertiary": false
+    }
+  },
+  {
+    "value": 255,
+    "string": "",
+    "hex_panic": "invalid color key 255",
+    "rgba_panic": "invalid color key 255",
+    "predicates": {
+      "IsAddition": false,
+      "IsCharple": false,
+      "IsDeletion": false,
+      "IsNeutral": false,
+      "IsPrimary": false,
+      "IsSecondary": false,
+      "IsSpectrum": false,
+      "IsTertiary": false
+    }
+  },
+  {
+    "value": 1000,
+    "string": "",
+    "hex_panic": "invalid color key 1000",
+    "rgba_panic": "invalid color key 1000",
+    "predicates": {
+      "IsAddition": false,
+      "IsCharple": false,
+      "IsDeletion": false,
+      "IsNeutral": false,
+      "IsPrimary": false,
+      "IsSecondary": false,
+      "IsSpectrum": false,
+      "IsTertiary": false
+    }
+  }
+]

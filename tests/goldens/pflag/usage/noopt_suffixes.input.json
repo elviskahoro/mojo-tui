@@ -1,0 +1,96 @@
+{
+  "input": {
+    "name": "noopt_suffixes",
+    "set": {
+      "name": "test",
+      "sort_flags": false,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "str",
+        "usage": "str usage",
+        "no_opt_def_val": "x \"q\""
+      },
+      {
+        "kind": "bool",
+        "name": "b-false",
+        "usage": "b-false usage",
+        "no_opt_def_val": "false"
+      },
+      {
+        "kind": "bool",
+        "name": "b-true",
+        "usage": "b-true usage"
+      },
+      {
+        "kind": "bool",
+        "name": "b-empty",
+        "usage": "b-empty usage",
+        "no_opt_def_val": ""
+      },
+      {
+        "kind": "count",
+        "name": "cnt",
+        "usage": "cnt usage"
+      },
+      {
+        "kind": "count",
+        "name": "cnt3",
+        "usage": "cnt3 usage",
+        "no_opt_def_val": "3"
+      },
+      {
+        "kind": "int",
+        "name": "num",
+        "usage": "num usage",
+        "no_opt_def_val": "9"
+      },
+      {
+        "kind": "boolfunc",
+        "name": "bf",
+        "usage": "bf usage"
+      },
+      {
+        "kind": "boolfunc",
+        "name": "bf2",
+        "usage": "bf2 usage",
+        "no_opt_def_val": "no"
+      },
+      {
+        "kind": "custom_bool",
+        "name": "cb",
+        "usage": "cb usage"
+      },
+      {
+        "kind": "tristate",
+        "name": "ts",
+        "usage": "ts usage"
+      },
+      {
+        "kind": "func",
+        "name": "fn",
+        "usage": "fn usage"
+      },
+      {
+        "kind": "func",
+        "name": "fn2",
+        "usage": "fn2 usage",
+        "no_opt_def_val": "v"
+      },
+      {
+        "kind": "stringSlice",
+        "name": "ss",
+        "usage": "ss usage",
+        "no_opt_def_val": "a,b"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0
+  ]
+}

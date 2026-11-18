@@ -1,0 +1,85 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      20,
+      1
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "fullscreen (absolute cursor; SaveCursor+Erase before first frame)",
+    "profile": "TrueColor",
+    "scroll_optim": true,
+    "term": "xterm-256color",
+    "terminal_size": [
+      20,
+      1
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        16,
+        0
+      ],
+      "frame": "abcdefghijklmnop",
+      "op": "draw+render",
+      "out": "\u001b[H\u001b[2Jabcdefghijklmnop"
+    },
+    {
+      "cursor_after": [
+        17,
+        0
+      ],
+      "frame": "abXcdefghijklmnop",
+      "op": "draw+render",
+      "out": "\rabXcdefghijklmnop"
+    },
+    {
+      "cursor_after": [
+        19,
+        0
+      ],
+      "frame": "abXYZcdefghijklmnop",
+      "op": "draw+render",
+      "out": "\u001b[4GYZcdefghijklmnop"
+    },
+    {
+      "cursor_after": [
+        19,
+        0
+      ],
+      "frame": "abXYZcdefghijklmnoQp",
+      "op": "draw+render",
+      "out": "\u001b[DQ\u001b[?7lp\u001b[?7h"
+    },
+    {
+      "cursor_after": [
+        19,
+        0
+      ],
+      "frame": "abXYZcdefghijklmnoQp   ",
+      "op": "draw+render",
+      "out": ""
+    },
+    {
+      "cursor_after": [
+        19,
+        0
+      ],
+      "frame": "WabXYZcdefghijklmnoQp",
+      "op": "draw+render",
+      "out": "\rWabXYZcdefghijklmno\u001b[?7lQ\u001b[?7h"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+level=debug msg="slog debug"
+level=info msg="slog info"
+level=warn msg="slog warn" foo=bar
+level=error msg="slog error" foo=bar

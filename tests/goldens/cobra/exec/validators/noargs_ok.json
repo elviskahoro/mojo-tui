@@ -1,0 +1,14 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "noargs"
+  ],
+  "writers": "set",
+  "out": "run: root noargs args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root noargs",
+  "changed_flags": []
+}

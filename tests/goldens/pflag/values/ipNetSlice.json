@@ -1,0 +1,413 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "ipNetSlice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag ipNetSlice   usage text (default [])\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "1.0.0.0/8,::/0",
+      "type": "ipNetSlice",
+      "def_value": "[1.0.0.0/8,::/0]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag ipNetSlice   usage text (default [1.0.0.0/8,::/0])\n",
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "::/0"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "",
+      "type": "ipNetSlice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag ipNetSlice   usage text (default [])\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "1.2.3.4/8,::1/64",
+      "error": null,
+      "value": "[1.0.0.0/8,::/64]",
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "::/64"
+        ]
+      }
+    },
+    {
+      "input": " 1.2.3.4/24 , 5.6.7.8/16",
+      "error": null,
+      "value": "[1.2.3.0/24,5.6.0.0/16]",
+      "getter": {
+        "value": [
+          "1.2.3.0/24",
+          "5.6.0.0/16"
+        ]
+      }
+    },
+    {
+      "input": "1.2.3.4",
+      "error": "invalid string being converted to CIDR: 1.2.3.4",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "x/8",
+      "error": "invalid string being converted to CIDR: x/8",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "1.2.3.4/8, x ",
+      "error": "invalid string being converted to CIDR:  x ",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": " 1.2.3.4/8 ",
+      "error": null,
+      "value": "[1.0.0.0/8]",
+      "getter": {
+        "value": [
+          "1.0.0.0/8"
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    }
+  ],
+  "kind": "ipNetSlice",
+  "sequential_value_set": [
+    {
+      "input": "1.2.3.4/8,::1/64",
+      "error": null,
+      "value": "[1.0.0.0/8,::/64]",
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "::/64"
+        ]
+      }
+    },
+    {
+      "input": " 1.2.3.4/24 , 5.6.7.8/16",
+      "error": null,
+      "value": "[1.0.0.0/8,::/64,1.2.3.0/24,5.6.0.0/16]",
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "::/64",
+          "1.2.3.0/24",
+          "5.6.0.0/16"
+        ]
+      }
+    },
+    {
+      "input": "1.2.3.4",
+      "error": "invalid string being converted to CIDR: 1.2.3.4",
+      "value": "[1.0.0.0/8,::/64,1.2.3.0/24,5.6.0.0/16]",
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "::/64",
+          "1.2.3.0/24",
+          "5.6.0.0/16"
+        ]
+      }
+    },
+    {
+      "input": "x/8",
+      "error": "invalid string being converted to CIDR: x/8",
+      "value": "[1.0.0.0/8,::/64,1.2.3.0/24,5.6.0.0/16]",
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "::/64",
+          "1.2.3.0/24",
+          "5.6.0.0/16"
+        ]
+      }
+    },
+    {
+      "input": "1.2.3.4/8, x ",
+      "error": "invalid string being converted to CIDR:  x ",
+      "value": "[1.0.0.0/8,::/64,1.2.3.0/24,5.6.0.0/16]",
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "::/64",
+          "1.2.3.0/24",
+          "5.6.0.0/16"
+        ]
+      }
+    },
+    {
+      "input": " 1.2.3.4/8 ",
+      "error": null,
+      "value": "[1.0.0.0/8,::/64,1.2.3.0/24,5.6.0.0/16,1.0.0.0/8]",
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "::/64",
+          "1.2.3.0/24",
+          "5.6.0.0/16",
+          "1.0.0.0/8"
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "[1.0.0.0/8,::/64,1.2.3.0/24,5.6.0.0/16,1.0.0.0/8]",
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "::/64",
+          "1.2.3.0/24",
+          "5.6.0.0/16",
+          "1.0.0.0/8"
+        ]
+      }
+    }
+  ],
+  "slice_ops": [
+    {
+      "op": "initial",
+      "arg": null,
+      "error": null,
+      "value": "[10.0.0.0/8]",
+      "get_slice": [
+        "10.0.0.0/8"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.0/8"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1.2.3.4/8",
+      "error": null,
+      "value": "[10.0.0.0/8,1.0.0.0/8]",
+      "get_slice": [
+        "10.0.0.0/8",
+        "1.0.0.0/8"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.0/8",
+          "1.0.0.0/8"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": " 1.2.3.4/24 ",
+      "error": null,
+      "value": "[10.0.0.0/8,1.0.0.0/8,1.2.3.0/24]",
+      "get_slice": [
+        "10.0.0.0/8",
+        "1.0.0.0/8",
+        "1.2.3.0/24"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.0/8",
+          "1.0.0.0/8",
+          "1.2.3.0/24"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1.2.3.4",
+      "error": "invalid string being converted to CIDR: 1.2.3.4",
+      "value": "[10.0.0.0/8,1.0.0.0/8,1.2.3.0/24]",
+      "get_slice": [
+        "10.0.0.0/8",
+        "1.0.0.0/8",
+        "1.2.3.0/24"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.0/8",
+          "1.0.0.0/8",
+          "1.2.3.0/24"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "x/8",
+      "error": "invalid string being converted to CIDR: x/8",
+      "value": "[10.0.0.0/8,1.0.0.0/8,1.2.3.0/24]",
+      "get_slice": [
+        "10.0.0.0/8",
+        "1.0.0.0/8",
+        "1.2.3.0/24"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.0/8",
+          "1.0.0.0/8",
+          "1.2.3.0/24"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1.2.3.4/8",
+      "error": null,
+      "value": "[10.0.0.0/8,1.0.0.0/8,1.2.3.0/24,1.0.0.0/8]",
+      "get_slice": [
+        "10.0.0.0/8",
+        "1.0.0.0/8",
+        "1.2.3.0/24",
+        "1.0.0.0/8"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.0/8",
+          "1.0.0.0/8",
+          "1.2.3.0/24",
+          "1.0.0.0/8"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": " 1.2.3.4/8 ",
+      "error": null,
+      "value": "[10.0.0.0/8,1.0.0.0/8,1.2.3.0/24,1.0.0.0/8,1.0.0.0/8]",
+      "get_slice": [
+        "10.0.0.0/8",
+        "1.0.0.0/8",
+        "1.2.3.0/24",
+        "1.0.0.0/8",
+        "1.0.0.0/8"
+      ],
+      "getter": {
+        "value": [
+          "10.0.0.0/8",
+          "1.0.0.0/8",
+          "1.2.3.0/24",
+          "1.0.0.0/8",
+          "1.0.0.0/8"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "1.2.3.4/8",
+        " 1.2.3.4/24 "
+      ],
+      "error": null,
+      "value": "[1.0.0.0/8,1.2.3.0/24]",
+      "get_slice": [
+        "1.0.0.0/8",
+        "1.2.3.0/24"
+      ],
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "1.2.3.0/24"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "1.2.3.4/8",
+        " 1.2.3.4/24 ",
+        "1.2.3.4"
+      ],
+      "error": "invalid string being converted to CIDR: 1.2.3.4",
+      "value": "[1.0.0.0/8,1.2.3.0/24]",
+      "get_slice": [
+        "1.0.0.0/8",
+        "1.2.3.0/24"
+      ],
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "1.2.3.0/24"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [],
+      "error": null,
+      "value": "[]",
+      "get_slice": [],
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "op": "set",
+      "arg": "1.2.3.4/8,::1/64",
+      "error": null,
+      "value": "[1.0.0.0/8,::/64]",
+      "get_slice": [
+        "1.0.0.0/8",
+        "::/64"
+      ],
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "::/64"
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "arg": "1.2.3.4/8,::1/64",
+      "error": null,
+      "value": "[1.0.0.0/8,::/64,1.0.0.0/8,::/64]",
+      "get_slice": [
+        "1.0.0.0/8",
+        "::/64",
+        "1.0.0.0/8",
+        "::/64"
+      ],
+      "getter": {
+        "value": [
+          "1.0.0.0/8",
+          "::/64",
+          "1.0.0.0/8",
+          "::/64"
+        ]
+      }
+    }
+  ]
+}

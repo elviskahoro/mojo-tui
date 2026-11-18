@@ -1,0 +1,23 @@
+{
+  "fixture": "unknownflag",
+  "argv": [
+    "--namespace=foo",
+    "--unknown",
+    "child",
+    "--bar"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n      --namespace string    a string flag\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+  "err": "Error: unknown flag: --unknown\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown flag: --unknown",
+  "command_path": "root",
+  "changed_flags": [
+    {
+      "name": "namespace",
+      "type": "string",
+      "value": "foo"
+    }
+  ]
+}

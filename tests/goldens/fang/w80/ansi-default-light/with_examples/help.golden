@@ -1,0 +1,67 @@
+
+  [30mShort help[m                                                                    
+         
+  [1;94mUSAGE[m  
+         
+  [107m                                                                            [m
+  [107m  [m[30;107m[94;107mexample[m[90;107m [command][m[90;107m [--flags][m[m[107m  [m[107m                                             [m
+  [107m                                                                            [m
+            
+  [1;94mEXAMPLES[m  
+            
+  [107m                                                                            [m
+  [107m  [m[30;107m[90;107m# Run it:[m[m[107m  [m[107m                                                               [m
+  [107m  [m[30;107m[94;107mexample[m[m[107m  [m[107m                                                                 [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m  [m[30;107m[90;107m# Run it with some arguments:[m[m[107m  [m[107m                                           [m
+  [107m  [m[30;107m[32;107mFOO=[m[30;107mbar[m[90;107m [m[32;107mZAZ=[m[91;107m"quoted[m[90;107m [m[91;107mvalue"[m[90;107m [m[94;107mexample[m[90;107m [m[32;107m--name=[m[30;107mCarlos[m[90;107m [m[32;107m-a[m[90;107m [m[32;107m-s[m[90;107m [m[30;107mBecker[m[90;107m [m[32;107m-a[m[m[107m  [m[107m        [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m  [m[30;107m[90;107m# Run a subcommand with an argument:[m[m[107m  [m[107m                                    [m
+  [107m  [m[30;107m[94;107mexample[m[90;107m [m[91;107msub[m[90;107m [m[32;107m--async[m[90;107m [m[32;107m--name=[m[30;107mxyz[m[90;107m [m[32;107m--async[m[90;107m [m[30;107marguments[m[m[107m  [m[107m                        [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m  [m[30;107m[90;107m# Run with a quoted string:[m[m[107m  [m[107m                                             [m
+  [107m  [m[30;107m[94;107mexample[m[90;107m [m[91;107msub[m[90;107m [m[91;107m"quoted[m[90;107m [m[91;107mstring"[m[m[107m  [m[107m                                             [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m  [m[30;107m[90;107m# Mix and match:[m[m[107m  [m[107m                                                        [m
+  [107m  [m[30;107m[94;107mexample[m[90;107m [m[91;107msub[m[90;107m [m[91;107m"multi-word[m[90;107m [m[91;107mquoted[m[90;107m [m[91;107mstring"[m[90;107m [m[32;107m--name[m[90;107m [m[91;107m"another[m[90;107m [m[91;107mquoted[m[90;107m [m[91;107mstring"[m[90;107m [m[32;107m-a[m[m[107m  [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m  [m[30;107m[90;107m# Multi-line:[m[m[107m  [m[107m                                                           [m
+  [107m  [m[30;107m[32;107mENV_A=[m[30;107m0[m[90;107m [m[32;107mENV_B=[m[30;107m0[m[90;107m [m[32;107mENV_C=[m[30;107m0[m[90;107m [m[90;107m\[m[m[107m  [m[107m                                               [m
+  [107m  [m[30;107m[90;107m  [m[32;107mCERT_FILE=[m[30;107m/path/to/chain.pem[m[90;107m [m[32;107mKEY_FILE=[m[30;107m/path/to/key.pem[m[90;107m [m[90;107m\[m[m[107m  [m[107m              [m
+  [107m  [m[30;107m[90;107m  [m[94;107mexample[m[90;107m [m[91;107msub[m[90;107m [m[91;107m"quoted[m[90;107m [m[91;107margument"[m[m[107m  [m[107m                                         [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m  [m[30;107m[90;107m# Run a subcommand's subcommand with an argument:[m[m[107m  [m[107m                       [m
+  [107m  [m[30;107m[94;107mexample[m[90;107m [m[91;107msub[m[90;107m [m[91;107manother[m[90;107m [m[30;107margs[m[90;107m [m[32;107m--async[m[m[107m  [m[107m                                        [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m  [m[30;107m[90;107m# Pipe example:[m[m[107m  [m[107m                                                         [m
+  [107m  [m[30;107m[30;107mecho[m[90;107m [m[91;107m"foo"[m[90;107m [m[90;107m|[m[90;107m [m[94;107mexample[m[90;107m [m[90;107m>[m[90;107m [m[90;107mbar.txt[m[m[107m  [m[107m                                          [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m  [m[30;107m[90;107m# Redirects:[m[m[107m  [m[107m                                                            [m
+  [107m  [m[30;107m[94;107mexample[m[90;107m [m[90;107m<[m[90;107m [m[90;107min.txt[m[90;107m [m[90;107m>[m[90;107m [m[90;107mout.txt[m[m[107m  [m[107m                                              [m
+  [107m  [m[30;107m[94;107mexample[m[90;107m [m[90;107m2>&1[m[90;107m [m[90;107m1>/dev/null[m[m[107m  [m[107m                                                [m
+  [107m  [m[30;107m[94;107mexample[m[90;107m [m[90;107m1>&2[m[90;107m [m[90;107m2>/dev/null[m[m[107m  [m[107m                                                [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m  [m[30;107m[90;107m# And / Or:[m[m[107m  [m[107m                                                             [m
+  [107m  [m[30;107m[30;107mfoo[m[90;107m [m[90;107m||[m[90;107m [m[94;107mexample[m[m[107m  [m[107m                                                          [m
+  [107m  [m[30;107m[94;107mexample[m[90;107m [m[90;107m&&[m[90;107m [m[30;107mfoo[m[m[107m  [m[107m                                                          [m
+  [107m  [m[30;107m[m[107m  [m[107m                                                                        [m
+  [107m  [m[30;107m[90;107m# Another pipe example:[m[m[107m  [m[107m                                                 [m
+  [107m  [m[30;107m[30;107mecho[m[90;107m [m[91;107m'foo'[m[90;107m [m[90;107m|[m[m[107m  [m[107m                                                            [m
+  [107m  [m[30;107m[90;107m  [m[94;107mexample[m[90;107m [m[91;107msub[m[90;107m [m[90;107m|[m[m[107m  [m[107m                                                         [m
+  [107m  [m[30;107m[90;107m  [m[30;107mcat[m[90;107m [m[90;107m-[m[m[107m  [m[107m                                                                 [m
+  [107m                                                                            [m
+            
+  [1;94mCOMMANDS[m  
+            
+    [91mcompletion[m[90m [command][m  [30mGenerate the autocompletion script for the specified shell[m
+    [91mhelp[m[90m [command][m        [30mHelp about any command[m
+    [91msub[m                   [30mA sub command[m
+         
+  [1;94mFLAGS[m  
+         
+    [32m-a --async[m            [30mAsync?[m
+    [32m-h --help[m             [30mHelp for example[m
+    [32m--name[m                [30mThe name[m
+    [32m-s --surname[m          [30mThe surname[m
+    [32m-v --version[m          [30mVersion for example[m
+

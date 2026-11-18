@@ -1,0 +1,262 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "string",
+      "def_value": "",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag string   usage text\n",
+      "getter": {
+        "value": ""
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "",
+      "type": "string",
+      "def_value": "",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag string   usage text\n",
+      "getter": {
+        "value": ""
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "foo",
+      "type": "string",
+      "def_value": "foo",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag string   usage text (default \"foo\")\n",
+      "getter": {
+        "value": "foo"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "a\"b",
+      "type": "string",
+      "def_value": "a\"b",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag string   usage text (default \"a\\\"b\")\n",
+      "getter": {
+        "value": "a\"b"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "é",
+      "type": "string",
+      "def_value": "é",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag string   usage text (default \"é\")\n",
+      "getter": {
+        "value": "é"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "\u0000",
+      "type": "string",
+      "def_value": "\u0000",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag string   usage text (default \"\\x00\")\n",
+      "getter": {
+        "value": "\u0000"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "line\nbreak",
+      "type": "string",
+      "def_value": "line\nbreak",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag string   usage text (default \"line\\nbreak\")\n",
+      "getter": {
+        "value": "line\nbreak"
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "hello",
+      "error": null,
+      "value": "hello",
+      "getter": {
+        "value": "hello"
+      }
+    },
+    {
+      "input": "a b",
+      "error": null,
+      "value": "a b",
+      "getter": {
+        "value": "a b"
+      }
+    },
+    {
+      "input": "--x",
+      "error": null,
+      "value": "--x",
+      "getter": {
+        "value": "--x"
+      }
+    },
+    {
+      "input": "=",
+      "error": null,
+      "value": "=",
+      "getter": {
+        "value": "="
+      }
+    },
+    {
+      "input": "é",
+      "error": null,
+      "value": "é",
+      "getter": {
+        "value": "é"
+      }
+    },
+    {
+      "input": "tab\there",
+      "error": null,
+      "value": "tab\there",
+      "getter": {
+        "value": "tab\there"
+      }
+    },
+    {
+      "input": "quote\"d",
+      "error": null,
+      "value": "quote\"d",
+      "getter": {
+        "value": "quote\"d"
+      }
+    },
+    {
+      "input": "back\\slash",
+      "error": null,
+      "value": "back\\slash",
+      "getter": {
+        "value": "back\\slash"
+      }
+    },
+    {
+      "input": "nl\nx",
+      "error": null,
+      "value": "nl\nx",
+      "getter": {
+        "value": "nl\nx"
+      }
+    },
+    {
+      "input": "\u0001ctl",
+      "error": null,
+      "value": "\u0001ctl",
+      "getter": {
+        "value": "\u0001ctl"
+      }
+    },
+    {
+      "input": "  padded  ",
+      "error": null,
+      "value": "  padded  ",
+      "getter": {
+        "value": "  padded  "
+      }
+    }
+  ],
+  "kind": "string",
+  "sequential_value_set": [
+    {
+      "input": "hello",
+      "error": null,
+      "value": "hello",
+      "getter": {
+        "value": "hello"
+      }
+    },
+    {
+      "input": "a b",
+      "error": null,
+      "value": "a b",
+      "getter": {
+        "value": "a b"
+      }
+    },
+    {
+      "input": "--x",
+      "error": null,
+      "value": "--x",
+      "getter": {
+        "value": "--x"
+      }
+    },
+    {
+      "input": "=",
+      "error": null,
+      "value": "=",
+      "getter": {
+        "value": "="
+      }
+    },
+    {
+      "input": "é",
+      "error": null,
+      "value": "é",
+      "getter": {
+        "value": "é"
+      }
+    },
+    {
+      "input": "tab\there",
+      "error": null,
+      "value": "tab\there",
+      "getter": {
+        "value": "tab\there"
+      }
+    },
+    {
+      "input": "quote\"d",
+      "error": null,
+      "value": "quote\"d",
+      "getter": {
+        "value": "quote\"d"
+      }
+    },
+    {
+      "input": "back\\slash",
+      "error": null,
+      "value": "back\\slash",
+      "getter": {
+        "value": "back\\slash"
+      }
+    },
+    {
+      "input": "nl\nx",
+      "error": null,
+      "value": "nl\nx",
+      "getter": {
+        "value": "nl\nx"
+      }
+    },
+    {
+      "input": "\u0001ctl",
+      "error": null,
+      "value": "\u0001ctl",
+      "getter": {
+        "value": "\u0001ctl"
+      }
+    },
+    {
+      "input": "  padded  ",
+      "error": null,
+      "value": "  padded  ",
+      "getter": {
+        "value": "  padded  "
+      }
+    }
+  ]
+}

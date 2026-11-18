@@ -1,0 +1,15 @@
+Usage:
+  root [flags]
+  root [command]
+
+Available Commands:
+  child       
+  raw         
+
+Flags:
+      --bar1 string   
+      --bar2 string   
+      --foo1 string   
+      --foo2 string
+
+Use "root [command] --help" for more information about a command.

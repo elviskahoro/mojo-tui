@@ -1,0 +1,16 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "d64",
+    ""
+  ],
+  "writers": "set",
+  "out": "x\tdesc x\n:64\n",
+  "err": "Completion ended with directive: ERROR: unexpected ShellCompDirective value: 64\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

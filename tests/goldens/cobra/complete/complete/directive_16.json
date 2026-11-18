@@ -1,0 +1,16 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "d16",
+    ""
+  ],
+  "writers": "set",
+  "out": "x\tdesc x\n:16\n",
+  "err": "Completion ended with directive: ShellCompDirectiveFilterDirs\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

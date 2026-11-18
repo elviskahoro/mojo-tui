@@ -1,0 +1,14 @@
+{
+  "fixture": "silence",
+  "argv": [
+    "nope"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"nope\" for \"root\"",
+  "command_path": "root",
+  "changed_flags": []
+}

@@ -1,0 +1,49 @@
+{
+  "observations": [
+    {
+      "step": "parse error",
+      "value": null
+    },
+    {
+      "step": "set",
+      "value": {
+        "args": [],
+        "flags": [
+          {
+            "name": "s",
+            "shorthand": "",
+            "type": "string",
+            "value": "x",
+            "def_value": "",
+            "no_opt_def_val": "x",
+            "changed": true,
+            "hidden": false,
+            "deprecated": "",
+            "shorthand_deprecated": "",
+            "annotations": {
+              "cobra_annotation_bash_completion_filename_extensions": [
+                "yaml",
+                "yml"
+              ]
+            },
+            "getter": {
+              "value": "x"
+            }
+          }
+        ],
+        "visit_all_order": [
+          "s"
+        ],
+        "visit_order": [
+          "s"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    "String s",
+    "SetAnnotation(s, cobra_annotation..., [yaml yml])",
+    "Lookup(s).NoOptDefVal = x",
+    "Parse(--s)"
+  ]
+}

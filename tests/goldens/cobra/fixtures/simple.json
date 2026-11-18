@@ -1,0 +1,143 @@
+{
+  "name": "simple",
+  "config": {},
+  "root": {
+    "use": "simple",
+    "short": "A simple command",
+    "long": "A simple command.\n\nIt has a long description.",
+    "example": "  simple --string1 x\n  simple -b=false",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "string1",
+        "type": "string",
+        "default": "default-value",
+        "usage": "a string flag"
+      },
+      {
+        "name": "string2",
+        "type": "string",
+        "usage": "a string flag"
+      },
+      {
+        "name": "string3",
+        "shorthand": "s",
+        "type": "string",
+        "usage": "a string flag"
+      },
+      {
+        "name": "int1",
+        "type": "int",
+        "default": "0",
+        "usage": "an int flag"
+      },
+      {
+        "name": "int2",
+        "type": "int",
+        "default": "10",
+        "usage": "an int flag"
+      },
+      {
+        "name": "int3",
+        "shorthand": "i",
+        "type": "int",
+        "default": "10",
+        "usage": "an int flag"
+      },
+      {
+        "name": "float1",
+        "type": "float64",
+        "default": "0",
+        "usage": "a float flag"
+      },
+      {
+        "name": "float3",
+        "shorthand": "f",
+        "type": "float64",
+        "default": "10",
+        "usage": "a float flag"
+      },
+      {
+        "name": "bool1",
+        "type": "bool",
+        "default": "false",
+        "usage": "a bool flag"
+      },
+      {
+        "name": "bool2",
+        "type": "bool",
+        "default": "true",
+        "usage": "a bool flag"
+      },
+      {
+        "name": "bool3",
+        "shorthand": "b",
+        "type": "bool",
+        "default": "true",
+        "usage": "a bool flag"
+      },
+      {
+        "name": "hidden",
+        "shorthand": "z",
+        "type": "bool",
+        "default": "true",
+        "usage": "a bool flag",
+        "hidden": true
+      },
+      {
+        "name": "dur",
+        "shorthand": "d",
+        "type": "duration",
+        "default": "1m30s",
+        "usage": "a duration flag"
+      },
+      {
+        "name": "tags",
+        "shorthand": "t",
+        "type": "stringSlice",
+        "default": "a,b",
+        "usage": "a string slice flag"
+      },
+      {
+        "name": "arr",
+        "type": "stringArray",
+        "usage": "a string array flag"
+      },
+      {
+        "name": "ints",
+        "type": "intSlice",
+        "default": "1,2",
+        "usage": "an int slice flag"
+      },
+      {
+        "name": "labels",
+        "type": "stringToString",
+        "usage": "a map flag"
+      },
+      {
+        "name": "verbose",
+        "shorthand": "v",
+        "type": "count",
+        "usage": "a count flag"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "default": "auto",
+        "usage": "when to use `color`",
+        "no_opt_def_val": "always"
+      }
+    ],
+    "commands": [
+      {
+        "use": "man",
+        "short": "Generates manpages",
+        "hidden": true,
+        "runnable": true,
+        "args": {
+          "kind": "no_args"
+        }
+      }
+    ]
+  }
+}

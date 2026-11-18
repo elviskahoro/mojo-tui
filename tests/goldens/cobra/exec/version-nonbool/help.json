@@ -1,0 +1,21 @@
+{
+  "fixture": "version-nonbool",
+  "argv": [
+    "--help",
+    "x"
+  ],
+  "writers": "set",
+  "out": "\"help\" flag declared as non-bool. Please correct your code\nUsage:\n  root [flags]\n\nFlags:\n      --help string      string help flag\n      --version string   string version flag\n\n",
+  "err": "Error: trying to get bool value of flag of type string\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "trying to get bool value of flag of type string",
+  "command_path": "root",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "string",
+      "value": "x"
+    }
+  ]
+}

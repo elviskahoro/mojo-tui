@@ -1,0 +1,16 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "d63",
+    ""
+  ],
+  "writers": "set",
+  "out": "x\tdesc x\n:63\n",
+  "err": "Completion ended with directive: ShellCompDirectiveError, ShellCompDirectiveNoSpace, ShellCompDirectiveNoFileComp, ShellCompDirectiveFilterFileExt, ShellCompDirectiveFilterDirs, ShellCompDirectiveKeepOrder\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

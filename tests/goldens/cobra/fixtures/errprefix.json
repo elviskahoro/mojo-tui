@@ -1,0 +1,20 @@
+{
+  "name": "errprefix",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "err_prefix": "root error prefix:",
+    "commands": [
+      {
+        "use": "sub",
+        "runnable": true,
+        "err_prefix": "sub error prefix:"
+      },
+      {
+        "use": "plain",
+        "runnable": true
+      }
+    ]
+  }
+}

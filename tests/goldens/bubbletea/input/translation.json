@@ -1,0 +1,454 @@
+[
+  {
+    "case": "printable a",
+    "input": "a",
+    "update_msgs": [
+      "tea.KeyPressMsg \"a\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "printable A",
+    "input": "A",
+    "update_msgs": [
+      "tea.KeyPressMsg \"A\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "utf-8 e-acute",
+    "input": "é",
+    "update_msgs": [
+      "tea.KeyPressMsg \"é\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "two cjk runes",
+    "input": "日本",
+    "update_msgs": [
+      "tea.KeyPressMsg \"日\"",
+      "tea.KeyPressMsg \"本\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "ctrl+c byte",
+    "input": "\u0003",
+    "update_msgs": [
+      "tea.KeyPressMsg \"ctrl+c\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "ctrl+a byte",
+    "input": "\u0001",
+    "update_msgs": [
+      "tea.KeyPressMsg \"ctrl+a\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "enter CR",
+    "input": "\r",
+    "update_msgs": [
+      "tea.KeyPressMsg \"enter\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "LF",
+    "input": "\n",
+    "update_msgs": [
+      "tea.KeyPressMsg \"ctrl+j\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "tab",
+    "input": "\t",
+    "update_msgs": [
+      "tea.KeyPressMsg \"tab\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "backspace DEL",
+    "input": "",
+    "update_msgs": [
+      "tea.KeyPressMsg \"backspace\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "ctrl+h BS",
+    "input": "\b",
+    "update_msgs": [
+      "tea.KeyPressMsg \"ctrl+h\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "lone escape (timeout)",
+    "input": "\u001b",
+    "update_msgs": [
+      "tea.KeyPressMsg \"esc\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "alt+a",
+    "input": "\u001ba",
+    "update_msgs": [
+      "tea.KeyPressMsg \"alt+a\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "nul ctrl+space",
+    "input": "\u0000",
+    "update_msgs": [
+      "tea.KeyPressMsg \"ctrl+space\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "up CSI A",
+    "input": "\u001b[A",
+    "update_msgs": [
+      "tea.KeyPressMsg \"up\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "up SS3 A",
+    "input": "\u001bOA",
+    "update_msgs": [
+      "tea.KeyPressMsg \"up\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "ctrl+right",
+    "input": "\u001b[1;5C",
+    "update_msgs": [
+      "tea.KeyPressMsg \"ctrl+right\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "shift+tab",
+    "input": "\u001b[Z",
+    "update_msgs": [
+      "tea.KeyPressMsg \"shift+tab\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "home CSI H",
+    "input": "\u001b[H",
+    "update_msgs": [
+      "tea.KeyPressMsg \"home\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "delete",
+    "input": "\u001b[3~",
+    "update_msgs": [
+      "tea.KeyPressMsg \"delete\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "pgdown",
+    "input": "\u001b[6~",
+    "update_msgs": [
+      "tea.KeyPressMsg \"pgdown\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "f1 SS3 P",
+    "input": "\u001bOP",
+    "update_msgs": [
+      "tea.KeyPressMsg \"f1\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "f5",
+    "input": "\u001b[15~",
+    "update_msgs": [
+      "tea.KeyPressMsg \"f5\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "f12 shift",
+    "input": "\u001b[24;2~",
+    "update_msgs": [
+      "tea.KeyPressMsg \"shift+f12\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "kitty ctrl+a",
+    "input": "\u001b[97;5u",
+    "update_msgs": [
+      "tea.KeyPressMsg \"ctrl+a\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "kitty a release",
+    "input": "\u001b[97;1:3u",
+    "update_msgs": [
+      "tea.KeyReleaseMsg \"a\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "kitty a repeat",
+    "input": "\u001b[97;1:2u",
+    "update_msgs": [
+      "tea.KeyPressMsg \"a\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "kitty shifted alternate",
+    "input": "\u001b[97:65;2u",
+    "update_msgs": [
+      "tea.KeyPressMsg \"A\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "kitty enter",
+    "input": "\u001b[13u",
+    "update_msgs": [
+      "tea.KeyPressMsg \"enter\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "modifyOtherKeys ctrl+shift+a",
+    "input": "\u001b[27;6;65~",
+    "update_msgs": [
+      "tea.KeyPressMsg \"ctrl+shift+A\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "bracketed paste",
+    "input": "\u001b[200~hello\nworld\u001b[201~",
+    "update_msgs": [
+      "tea.PasteStartMsg {}",
+      "tea.PasteMsg \"hello\\nworld\"",
+      "tea.PasteEndMsg {}"
+    ],
+    "run_error": null
+  },
+  {
+    "case": "focus in",
+    "input": "\u001b[I",
+    "update_msgs": [
+      "tea.FocusMsg {}"
+    ],
+    "run_error": null
+  },
+  {
+    "case": "focus out",
+    "input": "\u001b[O",
+    "update_msgs": [
+      "tea.BlurMsg {}"
+    ],
+    "run_error": null
+  },
+  {
+    "case": "sgr left press",
+    "input": "\u001b[\u003c0;10;5M",
+    "update_msgs": [
+      "tea.MouseClickMsg \"left\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "sgr left release",
+    "input": "\u001b[\u003c0;10;5m",
+    "update_msgs": [
+      "tea.MouseReleaseMsg \"left\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "sgr right press ctrl",
+    "input": "\u001b[\u003c18;1;1M",
+    "update_msgs": [
+      "tea.MouseClickMsg \"ctrl+right\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "sgr wheel up",
+    "input": "\u001b[\u003c64;3;4M",
+    "update_msgs": [
+      "tea.MouseWheelMsg \"wheelup\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "sgr wheel down",
+    "input": "\u001b[\u003c65;3;4M",
+    "update_msgs": [
+      "tea.MouseWheelMsg \"wheeldown\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "sgr motion no button",
+    "input": "\u001b[\u003c35;2;2M",
+    "update_msgs": [
+      "tea.MouseMotionMsg \"motion\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "sgr drag left",
+    "input": "\u001b[\u003c32;2;2M",
+    "update_msgs": [
+      "tea.MouseMotionMsg \"left+motion\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "x10 left press",
+    "input": "\u001b[M !!",
+    "update_msgs": [
+      "tea.MouseClickMsg \"left\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "kitty flags reply",
+    "input": "\u001b[?3u",
+    "update_msgs": [
+      "tea.KeyboardEnhancementsMsg {Flags:3}"
+    ],
+    "run_error": null
+  },
+  {
+    "case": "background color reply",
+    "input": "\u001b]11;rgb:2222/2222/2222\u0007",
+    "update_msgs": [
+      "tea.BackgroundColorMsg \"#222222\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "foreground color reply",
+    "input": "\u001b]10;rgb:f7f7/f1f1/ffff\u001b\\",
+    "update_msgs": [
+      "tea.ForegroundColorMsg \"#f7f1ff\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "cursor color reply",
+    "input": "\u001b]12;#948ae3\u0007",
+    "update_msgs": [
+      "tea.CursorColorMsg \"#948ae3\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "cursor position report",
+    "input": "\u001b[5;10R",
+    "update_msgs": [
+      "tea.CursorPositionMsg {X:9 Y:4}"
+    ],
+    "run_error": null
+  },
+  {
+    "case": "xtversion reply",
+    "input": "\u001bP\u003e|kitty(0.40.0)\u001b\\",
+    "update_msgs": [
+      "tea.TerminalVersionMsg \"kitty(0.40.0)\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "xtgettcap RGB reply",
+    "input": "\u001bP1+r524742\u001b\\",
+    "update_msgs": [
+      "tea.CapabilityMsg \"RGB\"",
+      "tea.ColorProfileMsg \"TrueColor\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "xtgettcap value reply",
+    "input": "\u001bP1+r436F=323536\u001b\\",
+    "update_msgs": [
+      "tea.CapabilityMsg \"Co=256\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "osc 52 clipboard reply",
+    "input": "\u001b]52;c;aGVsbG8=\u0007",
+    "update_msgs": [
+      "tea.ClipboardMsg \"hello\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "osc 52 primary reply",
+    "input": "\u001b]52;p;cHJp\u0007",
+    "update_msgs": [
+      "tea.ClipboardMsg \"pri\""
+    ],
+    "run_error": null
+  },
+  {
+    "case": "decrpm 2026 reset",
+    "input": "\u001b[?2026;2$y",
+    "update_msgs": [
+      "tea.ModeReportMsg {Mode:2026 Value:2}"
+    ],
+    "run_error": null
+  },
+  {
+    "case": "decrpm 2027 permanently set",
+    "input": "\u001b[?2027;3$y",
+    "update_msgs": [
+      "tea.ModeReportMsg {Mode:2027 Value:3}"
+    ],
+    "run_error": null
+  },
+  {
+    "case": "decrpm 1004 not recognized",
+    "input": "\u001b[?1004;0$y",
+    "update_msgs": [
+      "tea.ModeReportMsg {Mode:1004 Value:0}"
+    ],
+    "run_error": null
+  },
+  {
+    "case": "primary device attributes",
+    "input": "\u001b[?62;22c",
+    "update_msgs": [
+      "uv.PrimaryDeviceAttributesEvent [62 22]"
+    ],
+    "run_error": null
+  },
+  {
+    "case": "unknown csi",
+    "input": "\u001b[9999z",
+    "update_msgs": [
+      "uv.UnknownCsiEvent \"\\\"\\\\x1b[9999z\\\"\""
+    ],
+    "run_error": null
+  }
+]

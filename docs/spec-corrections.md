@@ -1,0 +1,66 @@
+# Spec corrections
+
+Registry of places where a committed golden file contradicts tui-landscape
+spec prose. Per the spec, **the golden is what upstream Go actually does**,
+so each item below is either a spec error (the port follows the golden and
+the spec should be fixed) or an upstream bug (the port fixes it as a D6
+deviation and replaces the golden with the fixed expectation). The
+implementing task that owns the requirement IDs makes the call, records it
+here with the decision and evidence, and the owner upstreams the spec
+corrections to SanhedrinTech/bristol-ventures (no PRs from `tui`; this file
+is the record).
+
+Source of the initial list: SanhedrinTech/bristol-ventures issue #20 §2
+(goldens at `dbb1e62`). Every item is **pending**: no decision has been made
+yet. Find the golden file behind an item with
+`grep <REQ-ID> tests/goldens/<lib>/MANIFEST.tsv`.
+
+| Requirement IDs | Area | Contradiction | Decision |
+| --- | --- | --- | --- |
+| COB-177, COB-112 | cobra/pflag | Current pflag adds `[=true|false]` to every bool flag in cobra's default help (`-h, --help` included); the requirements pin help text without it, so every cobra help golden differs. 09-cobra §1.3's claim that fang is unaffected is probably wrong too. | pending |
+| COB-283 | cobra | Contradicts D12 for `-o value`. | pending |
+| COB-069 | cobra | In `-v parent`, the root's persistent bool `-v` takes `parent` as its value. | pending |
+| FLG-201 | pflag | The CSV error reads `bare " in non-quoted-field`. | pending |
+| FLG-231, FLG-234 | pflag | Getters fail on an empty-default ipMask or ipNet. | pending |
+| FLG-075, FLG-047 | pflag | A shared parent flag shows `Changed`, but `NFlag()` is 0. | pending |
+| CLI-233 | fang | A subcommand that can't run prints help and returns no error. | pending |
+| CLI-045, CLI-046 | fang | The man page renders shorthands as `--b`, lists hidden flags and drops defaults. | pending |
+| CLI-154 | fang | `FOO= example` makes upstream panic. | pending |
+| CLI-124 | fang | Title-casing uses full Unicode case mapping. | pending |
+| LOG-080 | log | Invalid UTF-8 handling. | pending |
+| LOG-122, LOG-126 | log | Logfmt quoting and key stripping. | pending |
+| LOG-060, LOG-069, LOG-090 | log | Empty level style and badge wrapping. | pending |
+| LOG-068, LOG-087 | log | Tabs become spaces. | pending |
+| LOG-102 | log | JSON writes `\b` and `\f`. | pending |
+| LOG-112 | log | Duration and Time encoding; an empty slog group produces invalid JSON. | pending |
+| STY-191 | lipgloss | The z-order sort is not stable. | pending |
+| STY-TREE-001 | lipgloss | Tree `Child` drops arguments. | pending |
+| STY-TBL-020 | lipgloss | Table `At` panics on negative indices. | pending |
+| STY-050 | lipgloss | The profile writer rewrites SGR. | pending |
+| STY-194, STY-195 | lipgloss | Layers are clipped at any offset away from (0,0). | pending |
+| FORM-168 | huh | The error is cleared by FORM-169 before it shows. | pending |
+| FORM-072 | huh | The spinner appears only after 25 ms. | pending |
+| FORM-188 | huh | The default theme is Charm upstream but Monokai under D8. | pending |
+| TERM-053, TERM-057 | ultraviolet | A lone cursor-position reply decodes as a modified F3 key. | pending |
+| — | ultraviolet | Scanner panics: a CSI with more than 32 parameters; nil colour events. | pending |
+| TERM-065 | ultraviolet | `CSI ? u` reports flags 0. | pending |
+| TERM-058 | ultraviolet | `CSI 25~` decodes as F13 without terminfo. | pending |
+| TERM-187 | ultraviolet | Setters re-send their sequence every call. | pending |
+| TERM-181, TERM-185 | ultraviolet | Flush/reset cursor moves are deferred to the next render. | pending |
+| TERM-139 | ultraviolet | ICH vs IRM. | pending |
+| TERM-155 | ultraviolet | `MoveTo` always sends an absolute sequence. | pending |
+| TERM-099 | ultraviolet | Win32 surrogate pairs. | pending |
+| RT-049 | bubbletea | `Println` in alt screen. | pending |
+| RT-025 | bubbletea | Cancel cause. | pending |
+| RT-123, RT-125, RT-127 | bubbletea | Cite upstream goldens that merge frames; use the new `program/*` goldens. | pending |
+| CMP-TBL-017 | bubbles | Relies on upstream tests that are skipped. | pending |
+| CMP-VP-019, CMP-VP-030 | bubbles | Wide-character horizontal scroll renders an extra row. | pending |
+
+Legend: *pending* = contradiction recorded, decision deferred to the task
+that implements the requirement IDs. When a task decides, replace the
+decision cell with `spec error — follow golden` or `D6 deviation — fixed`,
+with a short evidence note (golden path, upstream source) appended below.
+
+## Decisions
+
+(none yet)

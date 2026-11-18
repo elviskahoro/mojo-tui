@@ -1,0 +1,14 @@
+{
+  "fixture": "deprecated",
+  "argv": [
+    "olds"
+  ],
+  "writers": "default",
+  "out": "",
+  "err": "",
+  "process_stdout": "run: root olds args=[]\n",
+  "process_stderr": "Command \"olds\" is deprecated, use news instead\n",
+  "error": null,
+  "command_path": "root olds",
+  "changed_flags": []
+}

@@ -1,0 +1,16 @@
+--config	config file path
+--log-level	log level: debug, info, warn, error
+--verbose	increase verbosity (repeatable)
+--addr	listen address
+--grace	shutdown grace period
+--header	extra response headers
+--help	help for serve
+--hosts	allowed hosts
+--mode	server mode
+--ports	extra ports
+--ratio	sampling ratio
+--retries	number of retries
+--tags	tags to attach
+--timeout	request timeout
+--tls	enable TLS
+:4

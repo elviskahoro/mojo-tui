@@ -1,0 +1,5 @@
+{"level":"info","msg":"m","a b":"v"}
+{"level":"info","msg":"m","a=b":"v"}
+{"level":"info","msg":"m","q\"":"v"}
+{"level":"info","msg":"m","t\tab":"v"}
+{"level":"info","msg":"m","ключ":"v"}

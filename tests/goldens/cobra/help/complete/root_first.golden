@@ -1,0 +1,14 @@
+First command
+
+Usage:
+  prog first [flags]
+
+Aliases:
+  first, one
+
+Flags:
+  -h, --help[=true|false]   help for first
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

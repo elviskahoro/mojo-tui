@@ -1,0 +1,739 @@
+{
+  "add_nil_layer_panic": "layer at index 1 is nil",
+  "bounds": [
+    0,
+    0,
+    5,
+    4
+  ],
+  "comp_get_layer_b": "b",
+  "comp_get_layer_empty": "<nil>",
+  "equal_z_many_hit_0_0": "L29",
+  "equal_z_many_render": "D",
+  "hits": [
+    {
+      "X": -1,
+      "Y": -1,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 0,
+      "Y": -1,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 1,
+      "Y": -1,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 2,
+      "Y": -1,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 3,
+      "Y": -1,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 4,
+      "Y": -1,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 5,
+      "Y": -1,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 6,
+      "Y": -1,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": -1,
+      "Y": 0,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 0,
+      "Y": 0,
+      "ID": "root",
+      "Empty": false,
+      "Bounds": [
+        0,
+        0,
+        4,
+        1
+      ]
+    },
+    {
+      "X": 1,
+      "Y": 0,
+      "ID": "root",
+      "Empty": false,
+      "Bounds": [
+        0,
+        0,
+        4,
+        1
+      ]
+    },
+    {
+      "X": 2,
+      "Y": 0,
+      "ID": "root",
+      "Empty": false,
+      "Bounds": [
+        0,
+        0,
+        4,
+        1
+      ]
+    },
+    {
+      "X": 3,
+      "Y": 0,
+      "ID": "root",
+      "Empty": false,
+      "Bounds": [
+        0,
+        0,
+        4,
+        1
+      ]
+    },
+    {
+      "X": 4,
+      "Y": 0,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 5,
+      "Y": 0,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 6,
+      "Y": 0,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": -1,
+      "Y": 1,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 0,
+      "Y": 1,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 1,
+      "Y": 1,
+      "ID": "a",
+      "Empty": false,
+      "Bounds": [
+        1,
+        1,
+        5,
+        3
+      ]
+    },
+    {
+      "X": 2,
+      "Y": 1,
+      "ID": "a",
+      "Empty": false,
+      "Bounds": [
+        1,
+        1,
+        5,
+        3
+      ]
+    },
+    {
+      "X": 3,
+      "Y": 1,
+      "ID": "a",
+      "Empty": false,
+      "Bounds": [
+        1,
+        1,
+        5,
+        3
+      ]
+    },
+    {
+      "X": 4,
+      "Y": 1,
+      "ID": "a",
+      "Empty": false,
+      "Bounds": [
+        1,
+        1,
+        5,
+        3
+      ]
+    },
+    {
+      "X": 5,
+      "Y": 1,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 6,
+      "Y": 1,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": -1,
+      "Y": 2,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 0,
+      "Y": 2,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 1,
+      "Y": 2,
+      "ID": "a",
+      "Empty": false,
+      "Bounds": [
+        1,
+        1,
+        5,
+        3
+      ]
+    },
+    {
+      "X": 2,
+      "Y": 2,
+      "ID": "b",
+      "Empty": false,
+      "Bounds": [
+        2,
+        2,
+        4,
+        4
+      ]
+    },
+    {
+      "X": 3,
+      "Y": 2,
+      "ID": "b",
+      "Empty": false,
+      "Bounds": [
+        2,
+        2,
+        4,
+        4
+      ]
+    },
+    {
+      "X": 4,
+      "Y": 2,
+      "ID": "a",
+      "Empty": false,
+      "Bounds": [
+        1,
+        1,
+        5,
+        3
+      ]
+    },
+    {
+      "X": 5,
+      "Y": 2,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 6,
+      "Y": 2,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": -1,
+      "Y": 3,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 0,
+      "Y": 3,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 1,
+      "Y": 3,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 2,
+      "Y": 3,
+      "ID": "b",
+      "Empty": false,
+      "Bounds": [
+        2,
+        2,
+        4,
+        4
+      ]
+    },
+    {
+      "X": 3,
+      "Y": 3,
+      "ID": "b",
+      "Empty": false,
+      "Bounds": [
+        2,
+        2,
+        4,
+        4
+      ]
+    },
+    {
+      "X": 4,
+      "Y": 3,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 5,
+      "Y": 3,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 6,
+      "Y": 3,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": -1,
+      "Y": 4,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 0,
+      "Y": 4,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 1,
+      "Y": 4,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 2,
+      "Y": 4,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 3,
+      "Y": 4,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 4,
+      "Y": 4,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 5,
+      "Y": 4,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 6,
+      "Y": 4,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": -1,
+      "Y": 5,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 0,
+      "Y": 5,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 1,
+      "Y": 5,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 2,
+      "Y": 5,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 3,
+      "Y": 5,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 4,
+      "Y": 5,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 5,
+      "Y": 5,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "X": 6,
+      "Y": 5,
+      "ID": "",
+      "Empty": true,
+      "Bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "ID": "root",
+      "Width": 5,
+      "Height": 4,
+      "X": 0,
+      "Y": 0,
+      "Z": 0,
+      "MaxZ": 2
+    },
+    {
+      "ID": "a",
+      "Width": 4,
+      "Height": 2,
+      "X": 1,
+      "Y": 1,
+      "Z": 1,
+      "MaxZ": 1
+    },
+    {
+      "ID": "b",
+      "Width": 2,
+      "Height": 2,
+      "X": 2,
+      "Y": 2,
+      "Z": 2,
+      "MaxZ": 2
+    },
+    {
+      "ID": "child",
+      "Width": 1,
+      "Height": 1,
+      "X": 1,
+      "Y": 1,
+      "Z": 0,
+      "MaxZ": 0
+    },
+    {
+      "ID": "",
+      "Width": 4,
+      "Height": 1,
+      "X": 0,
+      "Y": 0,
+      "Z": 10,
+      "MaxZ": 10
+    }
+  ],
+  "mixed_z_many_hit_0_0": "M17",
+  "mixed_z_many_stable_expectation": "M38",
+  "root_get_layer_child": "child",
+  "root_get_layer_empty": "<nil>",
+  "root_get_layer_none": "<nil>"
+}

@@ -1,0 +1,58 @@
+{
+  "input": {
+    "name": "valid_04",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "ipMask",
+        "name": "flag",
+        "short": "f",
+        "default": "255.255.0.0",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=255.0.255.0"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "ipMask",
+        "value": "ff00ff00",
+        "def_value": "ffff0000",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "ff00ff00"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag ipMask   the flag (default ffff0000)\n"
+  }
+}

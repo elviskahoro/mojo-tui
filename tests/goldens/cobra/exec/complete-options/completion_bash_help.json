@@ -1,0 +1,22 @@
+{
+  "fixture": "complete-options",
+  "argv": [
+    "completion",
+    "bash",
+    "--help"
+  ],
+  "writers": "set",
+  "out": "Generate the autocompletion script for the bash shell.\n\nThis script depends on the 'bash-completion' package.\nIf it is not installed already, you can install it via your OS's package manager.\n\nTo load completions in your current shell session:\n\n\tsource <(prog completion bash)\n\nTo load completions for every new session, execute once:\n\n#### Linux:\n\n\tprog completion bash > /etc/bash_completion.d/prog\n\n#### macOS:\n\n\tprog completion bash > $(brew --prefix)/etc/bash_completion.d/prog\n\nYou will need to start a new shell for this setup to take effect.\n\nUsage:\n  prog completion bash\n\nFlags:\n  -h, --help[=true|false]   help for bash\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog completion bash",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

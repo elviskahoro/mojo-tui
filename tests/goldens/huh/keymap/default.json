@@ -1,0 +1,634 @@
+[
+  {
+    "section": "Form",
+    "bindings": [
+      {
+        "name": "Quit",
+        "keys": [
+          "ctrl+c"
+        ],
+        "help_key": "",
+        "help_desc": "",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "section": "Confirm",
+    "bindings": [
+      {
+        "name": "Next",
+        "keys": [
+          "enter",
+          "tab"
+        ],
+        "help_key": "enter",
+        "help_desc": "next",
+        "enabled": true
+      },
+      {
+        "name": "Prev",
+        "keys": [
+          "shift+tab"
+        ],
+        "help_key": "shift+tab",
+        "help_desc": "back",
+        "enabled": true
+      },
+      {
+        "name": "Toggle",
+        "keys": [
+          "h",
+          "l",
+          "right",
+          "left"
+        ],
+        "help_key": "←/→",
+        "help_desc": "toggle",
+        "enabled": true
+      },
+      {
+        "name": "Submit",
+        "keys": [
+          "enter"
+        ],
+        "help_key": "enter",
+        "help_desc": "submit",
+        "enabled": true
+      },
+      {
+        "name": "Accept",
+        "keys": [
+          "y",
+          "Y"
+        ],
+        "help_key": "y",
+        "help_desc": "Yes",
+        "enabled": true
+      },
+      {
+        "name": "Reject",
+        "keys": [
+          "n",
+          "N"
+        ],
+        "help_key": "n",
+        "help_desc": "No",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "section": "FilePicker",
+    "bindings": [
+      {
+        "name": "Open",
+        "keys": [
+          "l",
+          "right",
+          "enter"
+        ],
+        "help_key": "enter",
+        "help_desc": "open",
+        "enabled": true
+      },
+      {
+        "name": "Close",
+        "keys": [
+          "esc"
+        ],
+        "help_key": "esc",
+        "help_desc": "close",
+        "enabled": false
+      },
+      {
+        "name": "GotoTop",
+        "keys": [
+          "g"
+        ],
+        "help_key": "g",
+        "help_desc": "first",
+        "enabled": false
+      },
+      {
+        "name": "GotoBottom",
+        "keys": [
+          "G"
+        ],
+        "help_key": "G",
+        "help_desc": "last",
+        "enabled": false
+      },
+      {
+        "name": "PageUp",
+        "keys": [
+          "K",
+          "pgup"
+        ],
+        "help_key": "pgup",
+        "help_desc": "page up",
+        "enabled": false
+      },
+      {
+        "name": "PageDown",
+        "keys": [
+          "J",
+          "pgdown"
+        ],
+        "help_key": "pgdown",
+        "help_desc": "page down",
+        "enabled": false
+      },
+      {
+        "name": "Back",
+        "keys": [
+          "h",
+          "backspace",
+          "left",
+          "esc"
+        ],
+        "help_key": "h",
+        "help_desc": "back",
+        "enabled": false
+      },
+      {
+        "name": "Select",
+        "keys": [
+          "enter"
+        ],
+        "help_key": "enter",
+        "help_desc": "select",
+        "enabled": false
+      },
+      {
+        "name": "Up",
+        "keys": [
+          "up",
+          "k",
+          "ctrl+k",
+          "ctrl+p"
+        ],
+        "help_key": "↑",
+        "help_desc": "up",
+        "enabled": false
+      },
+      {
+        "name": "Down",
+        "keys": [
+          "down",
+          "j",
+          "ctrl+j",
+          "ctrl+n"
+        ],
+        "help_key": "↓",
+        "help_desc": "down",
+        "enabled": false
+      },
+      {
+        "name": "Prev",
+        "keys": [
+          "shift+tab"
+        ],
+        "help_key": "shift+tab",
+        "help_desc": "back",
+        "enabled": true
+      },
+      {
+        "name": "Next",
+        "keys": [
+          "tab"
+        ],
+        "help_key": "tab",
+        "help_desc": "next",
+        "enabled": true
+      },
+      {
+        "name": "Submit",
+        "keys": [
+          "enter"
+        ],
+        "help_key": "enter",
+        "help_desc": "submit",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "section": "Input",
+    "bindings": [
+      {
+        "name": "AcceptSuggestion",
+        "keys": [
+          "ctrl+e"
+        ],
+        "help_key": "ctrl+e",
+        "help_desc": "complete",
+        "enabled": true
+      },
+      {
+        "name": "Next",
+        "keys": [
+          "enter",
+          "tab"
+        ],
+        "help_key": "enter",
+        "help_desc": "next",
+        "enabled": true
+      },
+      {
+        "name": "Prev",
+        "keys": [
+          "shift+tab"
+        ],
+        "help_key": "shift+tab",
+        "help_desc": "back",
+        "enabled": true
+      },
+      {
+        "name": "Submit",
+        "keys": [
+          "enter"
+        ],
+        "help_key": "enter",
+        "help_desc": "submit",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "section": "MultiSelect",
+    "bindings": [
+      {
+        "name": "Next",
+        "keys": [
+          "enter",
+          "tab"
+        ],
+        "help_key": "enter",
+        "help_desc": "confirm",
+        "enabled": true
+      },
+      {
+        "name": "Prev",
+        "keys": [
+          "shift+tab"
+        ],
+        "help_key": "shift+tab",
+        "help_desc": "back",
+        "enabled": true
+      },
+      {
+        "name": "Up",
+        "keys": [
+          "up",
+          "k",
+          "ctrl+p"
+        ],
+        "help_key": "↑",
+        "help_desc": "up",
+        "enabled": true
+      },
+      {
+        "name": "Down",
+        "keys": [
+          "down",
+          "j",
+          "ctrl+n"
+        ],
+        "help_key": "↓",
+        "help_desc": "down",
+        "enabled": true
+      },
+      {
+        "name": "HalfPageUp",
+        "keys": [
+          "ctrl+u"
+        ],
+        "help_key": "ctrl+u",
+        "help_desc": "½ page up",
+        "enabled": true
+      },
+      {
+        "name": "HalfPageDown",
+        "keys": [
+          "ctrl+d"
+        ],
+        "help_key": "ctrl+d",
+        "help_desc": "½ page down",
+        "enabled": true
+      },
+      {
+        "name": "GotoTop",
+        "keys": [
+          "home",
+          "g"
+        ],
+        "help_key": "g/home",
+        "help_desc": "go to start",
+        "enabled": true
+      },
+      {
+        "name": "GotoBottom",
+        "keys": [
+          "end",
+          "G"
+        ],
+        "help_key": "G/end",
+        "help_desc": "go to end",
+        "enabled": true
+      },
+      {
+        "name": "Toggle",
+        "keys": [
+          "space",
+          "x"
+        ],
+        "help_key": "x",
+        "help_desc": "toggle",
+        "enabled": true
+      },
+      {
+        "name": "Filter",
+        "keys": [
+          "/"
+        ],
+        "help_key": "/",
+        "help_desc": "filter",
+        "enabled": true
+      },
+      {
+        "name": "SetFilter",
+        "keys": [
+          "enter",
+          "esc"
+        ],
+        "help_key": "esc",
+        "help_desc": "set filter",
+        "enabled": false
+      },
+      {
+        "name": "ClearFilter",
+        "keys": [
+          "esc"
+        ],
+        "help_key": "esc",
+        "help_desc": "clear filter",
+        "enabled": false
+      },
+      {
+        "name": "Submit",
+        "keys": [
+          "enter"
+        ],
+        "help_key": "enter",
+        "help_desc": "submit",
+        "enabled": true
+      },
+      {
+        "name": "SelectAll",
+        "keys": [
+          "ctrl+a"
+        ],
+        "help_key": "ctrl+a",
+        "help_desc": "select all",
+        "enabled": true
+      },
+      {
+        "name": "SelectNone",
+        "keys": [
+          "ctrl+a"
+        ],
+        "help_key": "ctrl+a",
+        "help_desc": "select none",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "section": "Note",
+    "bindings": [
+      {
+        "name": "Next",
+        "keys": [
+          "enter",
+          "tab"
+        ],
+        "help_key": "enter",
+        "help_desc": "next",
+        "enabled": true
+      },
+      {
+        "name": "Prev",
+        "keys": [
+          "shift+tab"
+        ],
+        "help_key": "shift+tab",
+        "help_desc": "back",
+        "enabled": true
+      },
+      {
+        "name": "Submit",
+        "keys": [
+          "enter"
+        ],
+        "help_key": "enter",
+        "help_desc": "submit",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "section": "Select",
+    "bindings": [
+      {
+        "name": "Next",
+        "keys": [
+          "enter",
+          "tab"
+        ],
+        "help_key": "enter",
+        "help_desc": "select",
+        "enabled": true
+      },
+      {
+        "name": "Prev",
+        "keys": [
+          "shift+tab"
+        ],
+        "help_key": "shift+tab",
+        "help_desc": "back",
+        "enabled": true
+      },
+      {
+        "name": "Up",
+        "keys": [
+          "up",
+          "k",
+          "ctrl+k",
+          "ctrl+p"
+        ],
+        "help_key": "↑",
+        "help_desc": "up",
+        "enabled": true
+      },
+      {
+        "name": "Down",
+        "keys": [
+          "down",
+          "j",
+          "ctrl+j",
+          "ctrl+n"
+        ],
+        "help_key": "↓",
+        "help_desc": "down",
+        "enabled": true
+      },
+      {
+        "name": "HalfPageUp",
+        "keys": [
+          "ctrl+u"
+        ],
+        "help_key": "ctrl+u",
+        "help_desc": "½ page up",
+        "enabled": true
+      },
+      {
+        "name": "HalfPageDown",
+        "keys": [
+          "ctrl+d"
+        ],
+        "help_key": "ctrl+d",
+        "help_desc": "½ page down",
+        "enabled": true
+      },
+      {
+        "name": "GotoTop",
+        "keys": [
+          "home",
+          "g"
+        ],
+        "help_key": "g/home",
+        "help_desc": "go to start",
+        "enabled": true
+      },
+      {
+        "name": "GotoBottom",
+        "keys": [
+          "end",
+          "G"
+        ],
+        "help_key": "G/end",
+        "help_desc": "go to end",
+        "enabled": true
+      },
+      {
+        "name": "Left",
+        "keys": [
+          "h",
+          "left"
+        ],
+        "help_key": "←",
+        "help_desc": "left",
+        "enabled": false
+      },
+      {
+        "name": "Right",
+        "keys": [
+          "l",
+          "right"
+        ],
+        "help_key": "→",
+        "help_desc": "right",
+        "enabled": false
+      },
+      {
+        "name": "Filter",
+        "keys": [
+          "/"
+        ],
+        "help_key": "/",
+        "help_desc": "filter",
+        "enabled": true
+      },
+      {
+        "name": "SetFilter",
+        "keys": [
+          "esc"
+        ],
+        "help_key": "esc",
+        "help_desc": "set filter",
+        "enabled": false
+      },
+      {
+        "name": "ClearFilter",
+        "keys": [
+          "esc"
+        ],
+        "help_key": "esc",
+        "help_desc": "clear filter",
+        "enabled": false
+      },
+      {
+        "name": "Submit",
+        "keys": [
+          "enter"
+        ],
+        "help_key": "enter",
+        "help_desc": "submit",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "section": "Text",
+    "bindings": [
+      {
+        "name": "Next",
+        "keys": [
+          "tab",
+          "enter"
+        ],
+        "help_key": "enter",
+        "help_desc": "next",
+        "enabled": true
+      },
+      {
+        "name": "Prev",
+        "keys": [
+          "shift+tab"
+        ],
+        "help_key": "shift+tab",
+        "help_desc": "back",
+        "enabled": true
+      },
+      {
+        "name": "NewLine",
+        "keys": [
+          "alt+enter",
+          "ctrl+j"
+        ],
+        "help_key": "alt+enter / ctrl+j",
+        "help_desc": "new line",
+        "enabled": true
+      },
+      {
+        "name": "Editor",
+        "keys": [
+          "ctrl+e"
+        ],
+        "help_key": "ctrl+e",
+        "help_desc": "open editor",
+        "enabled": true
+      },
+      {
+        "name": "Submit",
+        "keys": [
+          "enter"
+        ],
+        "help_key": "enter",
+        "help_desc": "submit",
+        "enabled": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "fixture": "version-user-flag",
+  "argv": [
+    "--help"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help for root\n      --version[=true|false]   user version flag\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

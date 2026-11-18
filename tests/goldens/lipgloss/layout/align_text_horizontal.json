@@ -1,0 +1,1052 @@
+[
+  {
+    "input": "a",
+    "pos": 0,
+    "size": 0,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": 0,
+    "size": 1,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": 0,
+    "size": 3,
+    "output": "a  "
+  },
+  {
+    "input": "a",
+    "pos": 0,
+    "size": 4,
+    "output": "a   "
+  },
+  {
+    "input": "a",
+    "pos": 0,
+    "size": 7,
+    "output": "a      "
+  },
+  {
+    "input": "a",
+    "pos": 0.5,
+    "size": 0,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": 0.5,
+    "size": 1,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": 0.5,
+    "size": 3,
+    "output": " a "
+  },
+  {
+    "input": "a",
+    "pos": 0.5,
+    "size": 4,
+    "output": " a  "
+  },
+  {
+    "input": "a",
+    "pos": 0.5,
+    "size": 7,
+    "output": "   a   "
+  },
+  {
+    "input": "a",
+    "pos": 1,
+    "size": 0,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": 1,
+    "size": 1,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": 1,
+    "size": 3,
+    "output": "  a"
+  },
+  {
+    "input": "a",
+    "pos": 1,
+    "size": 4,
+    "output": "   a"
+  },
+  {
+    "input": "a",
+    "pos": 1,
+    "size": 7,
+    "output": "      a"
+  },
+  {
+    "input": "a",
+    "pos": 0.25,
+    "size": 0,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": 0.25,
+    "size": 1,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": 0.25,
+    "size": 3,
+    "output": "a  "
+  },
+  {
+    "input": "a",
+    "pos": 0.25,
+    "size": 4,
+    "output": "a   "
+  },
+  {
+    "input": "a",
+    "pos": 0.25,
+    "size": 7,
+    "output": "a      "
+  },
+  {
+    "input": "a",
+    "pos": 0.75,
+    "size": 0,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": 0.75,
+    "size": 1,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": 0.75,
+    "size": 3,
+    "output": "a  "
+  },
+  {
+    "input": "a",
+    "pos": 0.75,
+    "size": 4,
+    "output": "a   "
+  },
+  {
+    "input": "a",
+    "pos": 0.75,
+    "size": 7,
+    "output": "a      "
+  },
+  {
+    "input": "a",
+    "pos": -1,
+    "size": 0,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": -1,
+    "size": 1,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": -1,
+    "size": 3,
+    "output": "a  "
+  },
+  {
+    "input": "a",
+    "pos": -1,
+    "size": 4,
+    "output": "a   "
+  },
+  {
+    "input": "a",
+    "pos": -1,
+    "size": 7,
+    "output": "a      "
+  },
+  {
+    "input": "a",
+    "pos": 2,
+    "size": 0,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": 2,
+    "size": 1,
+    "output": "a"
+  },
+  {
+    "input": "a",
+    "pos": 2,
+    "size": 3,
+    "output": "a  "
+  },
+  {
+    "input": "a",
+    "pos": 2,
+    "size": 4,
+    "output": "a   "
+  },
+  {
+    "input": "a",
+    "pos": 2,
+    "size": 7,
+    "output": "a      "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0,
+    "size": 0,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0,
+    "size": 1,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0,
+    "size": 3,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0,
+    "size": 4,
+    "output": "a   \nbbb \ncc  "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0,
+    "size": 7,
+    "output": "a      \nbbb    \ncc     "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.5,
+    "size": 0,
+    "output": " a \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.5,
+    "size": 1,
+    "output": " a \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.5,
+    "size": 3,
+    "output": " a \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.5,
+    "size": 4,
+    "output": " a  \nbbb \n cc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.5,
+    "size": 7,
+    "output": "   a   \n  bbb  \n  cc   "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 1,
+    "size": 0,
+    "output": "  a\nbbb\n cc"
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 1,
+    "size": 1,
+    "output": "  a\nbbb\n cc"
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 1,
+    "size": 3,
+    "output": "  a\nbbb\n cc"
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 1,
+    "size": 4,
+    "output": "   a\n bbb\n  cc"
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 1,
+    "size": 7,
+    "output": "      a\n    bbb\n     cc"
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.25,
+    "size": 0,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.25,
+    "size": 1,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.25,
+    "size": 3,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.25,
+    "size": 4,
+    "output": "a   \nbbb \ncc  "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.25,
+    "size": 7,
+    "output": "a      \nbbb    \ncc     "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.75,
+    "size": 0,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.75,
+    "size": 1,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.75,
+    "size": 3,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.75,
+    "size": 4,
+    "output": "a   \nbbb \ncc  "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 0.75,
+    "size": 7,
+    "output": "a      \nbbb    \ncc     "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": -1,
+    "size": 0,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": -1,
+    "size": 1,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": -1,
+    "size": 3,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": -1,
+    "size": 4,
+    "output": "a   \nbbb \ncc  "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": -1,
+    "size": 7,
+    "output": "a      \nbbb    \ncc     "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 2,
+    "size": 0,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 2,
+    "size": 1,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 2,
+    "size": 3,
+    "output": "a  \nbbb\ncc "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 2,
+    "size": 4,
+    "output": "a   \nbbb \ncc  "
+  },
+  {
+    "input": "a\nbbb\ncc",
+    "pos": 2,
+    "size": 7,
+    "output": "a      \nbbb    \ncc     "
+  },
+  {
+    "input": "你\nab",
+    "pos": 0,
+    "size": 0,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 0,
+    "size": 1,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 0,
+    "size": 3,
+    "output": "你 \nab "
+  },
+  {
+    "input": "你\nab",
+    "pos": 0,
+    "size": 4,
+    "output": "你  \nab  "
+  },
+  {
+    "input": "你\nab",
+    "pos": 0,
+    "size": 7,
+    "output": "你     \nab     "
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.5,
+    "size": 0,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.5,
+    "size": 1,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.5,
+    "size": 3,
+    "output": "你 \nab "
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.5,
+    "size": 4,
+    "output": " 你 \n ab "
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.5,
+    "size": 7,
+    "output": "  你   \n  ab   "
+  },
+  {
+    "input": "你\nab",
+    "pos": 1,
+    "size": 0,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 1,
+    "size": 1,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 1,
+    "size": 3,
+    "output": " 你\n ab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 1,
+    "size": 4,
+    "output": "  你\n  ab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 1,
+    "size": 7,
+    "output": "     你\n     ab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.25,
+    "size": 0,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.25,
+    "size": 1,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.25,
+    "size": 3,
+    "output": "你 \nab "
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.25,
+    "size": 4,
+    "output": "你  \nab  "
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.25,
+    "size": 7,
+    "output": "你     \nab     "
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.75,
+    "size": 0,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.75,
+    "size": 1,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.75,
+    "size": 3,
+    "output": "你 \nab "
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.75,
+    "size": 4,
+    "output": "你  \nab  "
+  },
+  {
+    "input": "你\nab",
+    "pos": 0.75,
+    "size": 7,
+    "output": "你     \nab     "
+  },
+  {
+    "input": "你\nab",
+    "pos": -1,
+    "size": 0,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": -1,
+    "size": 1,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": -1,
+    "size": 3,
+    "output": "你 \nab "
+  },
+  {
+    "input": "你\nab",
+    "pos": -1,
+    "size": 4,
+    "output": "你  \nab  "
+  },
+  {
+    "input": "你\nab",
+    "pos": -1,
+    "size": 7,
+    "output": "你     \nab     "
+  },
+  {
+    "input": "你\nab",
+    "pos": 2,
+    "size": 0,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 2,
+    "size": 1,
+    "output": "你\nab"
+  },
+  {
+    "input": "你\nab",
+    "pos": 2,
+    "size": 3,
+    "output": "你 \nab "
+  },
+  {
+    "input": "你\nab",
+    "pos": 2,
+    "size": 4,
+    "output": "你  \nab  "
+  },
+  {
+    "input": "你\nab",
+    "pos": 2,
+    "size": 7,
+    "output": "你     \nab     "
+  },
+  {
+    "input": "",
+    "pos": 0,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0,
+    "size": 1,
+    "output": " "
+  },
+  {
+    "input": "",
+    "pos": 0,
+    "size": 3,
+    "output": "   "
+  },
+  {
+    "input": "",
+    "pos": 0,
+    "size": 4,
+    "output": "    "
+  },
+  {
+    "input": "",
+    "pos": 0,
+    "size": 7,
+    "output": "       "
+  },
+  {
+    "input": "",
+    "pos": 0.5,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.5,
+    "size": 1,
+    "output": " "
+  },
+  {
+    "input": "",
+    "pos": 0.5,
+    "size": 3,
+    "output": "   "
+  },
+  {
+    "input": "",
+    "pos": 0.5,
+    "size": 4,
+    "output": "    "
+  },
+  {
+    "input": "",
+    "pos": 0.5,
+    "size": 7,
+    "output": "       "
+  },
+  {
+    "input": "",
+    "pos": 1,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 1,
+    "size": 1,
+    "output": " "
+  },
+  {
+    "input": "",
+    "pos": 1,
+    "size": 3,
+    "output": "   "
+  },
+  {
+    "input": "",
+    "pos": 1,
+    "size": 4,
+    "output": "    "
+  },
+  {
+    "input": "",
+    "pos": 1,
+    "size": 7,
+    "output": "       "
+  },
+  {
+    "input": "",
+    "pos": 0.25,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.25,
+    "size": 1,
+    "output": " "
+  },
+  {
+    "input": "",
+    "pos": 0.25,
+    "size": 3,
+    "output": "   "
+  },
+  {
+    "input": "",
+    "pos": 0.25,
+    "size": 4,
+    "output": "    "
+  },
+  {
+    "input": "",
+    "pos": 0.25,
+    "size": 7,
+    "output": "       "
+  },
+  {
+    "input": "",
+    "pos": 0.75,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 0.75,
+    "size": 1,
+    "output": " "
+  },
+  {
+    "input": "",
+    "pos": 0.75,
+    "size": 3,
+    "output": "   "
+  },
+  {
+    "input": "",
+    "pos": 0.75,
+    "size": 4,
+    "output": "    "
+  },
+  {
+    "input": "",
+    "pos": 0.75,
+    "size": 7,
+    "output": "       "
+  },
+  {
+    "input": "",
+    "pos": -1,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": -1,
+    "size": 1,
+    "output": " "
+  },
+  {
+    "input": "",
+    "pos": -1,
+    "size": 3,
+    "output": "   "
+  },
+  {
+    "input": "",
+    "pos": -1,
+    "size": 4,
+    "output": "    "
+  },
+  {
+    "input": "",
+    "pos": -1,
+    "size": 7,
+    "output": "       "
+  },
+  {
+    "input": "",
+    "pos": 2,
+    "size": 0,
+    "output": ""
+  },
+  {
+    "input": "",
+    "pos": 2,
+    "size": 1,
+    "output": " "
+  },
+  {
+    "input": "",
+    "pos": 2,
+    "size": 3,
+    "output": "   "
+  },
+  {
+    "input": "",
+    "pos": 2,
+    "size": 4,
+    "output": "    "
+  },
+  {
+    "input": "",
+    "pos": 2,
+    "size": 7,
+    "output": "       "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0,
+    "size": 0,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0,
+    "size": 1,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0,
+    "size": 3,
+    "output": "x\u001b[1my\u001b[m "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0,
+    "size": 4,
+    "output": "x\u001b[1my\u001b[m  "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0,
+    "size": 7,
+    "output": "x\u001b[1my\u001b[m     "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.5,
+    "size": 0,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.5,
+    "size": 1,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.5,
+    "size": 3,
+    "output": "x\u001b[1my\u001b[m "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.5,
+    "size": 4,
+    "output": " x\u001b[1my\u001b[m "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.5,
+    "size": 7,
+    "output": "  x\u001b[1my\u001b[m   "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 1,
+    "size": 0,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 1,
+    "size": 1,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 1,
+    "size": 3,
+    "output": " x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 1,
+    "size": 4,
+    "output": "  x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 1,
+    "size": 7,
+    "output": "     x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.25,
+    "size": 0,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.25,
+    "size": 1,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.25,
+    "size": 3,
+    "output": "x\u001b[1my\u001b[m "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.25,
+    "size": 4,
+    "output": "x\u001b[1my\u001b[m  "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.25,
+    "size": 7,
+    "output": "x\u001b[1my\u001b[m     "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.75,
+    "size": 0,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.75,
+    "size": 1,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.75,
+    "size": 3,
+    "output": "x\u001b[1my\u001b[m "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.75,
+    "size": 4,
+    "output": "x\u001b[1my\u001b[m  "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 0.75,
+    "size": 7,
+    "output": "x\u001b[1my\u001b[m     "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": -1,
+    "size": 0,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": -1,
+    "size": 1,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": -1,
+    "size": 3,
+    "output": "x\u001b[1my\u001b[m "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": -1,
+    "size": 4,
+    "output": "x\u001b[1my\u001b[m  "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": -1,
+    "size": 7,
+    "output": "x\u001b[1my\u001b[m     "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 2,
+    "size": 0,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 2,
+    "size": 1,
+    "output": "x\u001b[1my\u001b[m"
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 2,
+    "size": 3,
+    "output": "x\u001b[1my\u001b[m "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 2,
+    "size": 4,
+    "output": "x\u001b[1my\u001b[m  "
+  },
+  {
+    "input": "x\u001b[1my\u001b[m",
+    "pos": 2,
+    "size": 7,
+    "output": "x\u001b[1my\u001b[m     "
+  }
+]

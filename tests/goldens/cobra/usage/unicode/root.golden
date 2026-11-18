@@ -1,0 +1,13 @@
+Usage:
+  héllo
+  héllo [command]
+
+Available Commands:
+  ab          ascii
+  ñandú       bird
+  日本          日本語の説明
+
+Additional help topics:
+  héllo über     topic
+
+Use "héllo [command] --help" for more information about a command.

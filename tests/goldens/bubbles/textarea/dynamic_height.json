@@ -1,0 +1,172 @@
+[
+  {
+    "step": "DynamicHeight MinHeight=2 MaxHeight=5",
+    "value": "",
+    "line": 0,
+    "column": 0,
+    "height": 2,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1                \n┃                   "
+  },
+  {
+    "step": "a",
+    "value": "a",
+    "line": 0,
+    "column": 1,
+    "height": 2,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃                   "
+  },
+  {
+    "step": "enter",
+    "value": "a\n",
+    "line": 1,
+    "column": 0,
+    "height": 2,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2                "
+  },
+  {
+    "step": "b",
+    "value": "a\nb",
+    "line": 1,
+    "column": 1,
+    "height": 2,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2 b              "
+  },
+  {
+    "step": "enter",
+    "value": "a\nb\n",
+    "line": 2,
+    "column": 0,
+    "height": 3,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2 b              \n┃  3                "
+  },
+  {
+    "step": "c",
+    "value": "a\nb\nc",
+    "line": 2,
+    "column": 1,
+    "height": 3,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2 b              \n┃  3 c              "
+  },
+  {
+    "step": "enter",
+    "value": "a\nb\nc\n",
+    "line": 3,
+    "column": 0,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2 b              \n┃  3 c              \n┃  4                "
+  },
+  {
+    "step": "d",
+    "value": "a\nb\nc\nd",
+    "line": 3,
+    "column": 1,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2 b              \n┃  3 c              \n┃  4 d              "
+  },
+  {
+    "step": "enter",
+    "value": "a\nb\nc\nd\n",
+    "line": 4,
+    "column": 0,
+    "height": 5,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2 b              \n┃  3 c              \n┃  4 d              \n┃  5                "
+  },
+  {
+    "step": "e",
+    "value": "a\nb\nc\nd\ne",
+    "line": 4,
+    "column": 1,
+    "height": 5,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2 b              \n┃  3 c              \n┃  4 d              \n┃  5 e              "
+  },
+  {
+    "step": "enter",
+    "value": "a\nb\nc\nd\ne",
+    "line": 4,
+    "column": 1,
+    "height": 5,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2 b              \n┃  3 c              \n┃  4 d              \n┃  5 e              "
+  },
+  {
+    "step": "f",
+    "value": "a\nb\nc\nd\nef",
+    "line": 4,
+    "column": 2,
+    "height": 5,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2 b              \n┃  3 c              \n┃  4 d              \n┃  5 ef             "
+  },
+  {
+    "step": "paste long tail",
+    "value": "a\nb\nc\nd\nef a long pasted tail that soft wraps",
+    "line": 4,
+    "column": 37,
+    "height": 5,
+    "scroll_y_offset": 3,
+    "selected_text": "",
+    "view_plain": "┃  4 d              \n┃  5 ef a long      \n┃    pasted tail    \n┃    that soft      \n┃    wraps          "
+  },
+  {
+    "step": "ctrl+u backspace",
+    "value": "a\nb\nc\nd",
+    "line": 3,
+    "column": 1,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2 b              \n┃  3 c              \n┃  4 d              "
+  },
+  {
+    "step": "ctrl+u backspace",
+    "value": "a\nb\nc",
+    "line": 2,
+    "column": 1,
+    "height": 3,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2 b              \n┃  3 c              "
+  },
+  {
+    "step": "ctrl+u backspace",
+    "value": "a\nb",
+    "line": 1,
+    "column": 1,
+    "height": 2,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃  2 b              "
+  },
+  {
+    "step": "ctrl+u backspace",
+    "value": "a",
+    "line": 0,
+    "column": 1,
+    "height": 2,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃  1 a              \n┃                   "
+  }
+]

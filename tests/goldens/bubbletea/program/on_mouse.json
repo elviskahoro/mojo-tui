@@ -1,0 +1,9 @@
+{
+  "run_error": null,
+  "update_msgs": [
+    "tea.MouseClickMsg \"left\"",
+    "main.mouseHandled {s:OnMouse left}",
+    "tea.MouseReleaseMsg \"left\"",
+    "main.mouseHandled {s:OnMouse left}"
+  ]
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "step": "initial",
+    "a_view": "|",
+    "b_view": "|",
+    "a_returned_cmd": false,
+    "b_returned_cmd": false
+  },
+  {
+    "step": "a.Tick() (a's id, tag 0)",
+    "a_view": "/",
+    "b_view": "|",
+    "a_returned_cmd": true,
+    "b_returned_cmd": false
+  },
+  {
+    "step": "a.Tick() (a's id, tag 1)",
+    "a_view": "-",
+    "b_view": "|",
+    "a_returned_cmd": true,
+    "b_returned_cmd": false
+  },
+  {
+    "step": "replay stale a tick (tag 1, a now at tag 2)",
+    "a_view": "-",
+    "b_view": "|",
+    "a_returned_cmd": false,
+    "b_returned_cmd": false
+  },
+  {
+    "step": "TickMsg{ID: 0} global tick",
+    "a_view": "\\",
+    "b_view": "/",
+    "a_returned_cmd": true,
+    "b_returned_cmd": true
+  },
+  {
+    "step": "b.Tick()",
+    "a_view": "\\",
+    "b_view": "-",
+    "a_returned_cmd": false,
+    "b_returned_cmd": true
+  },
+  {
+    "step": "TickMsg{ID: 9999} foreign id",
+    "a_view": "\\",
+    "b_view": "-",
+    "a_returned_cmd": false,
+    "b_returned_cmd": false
+  }
+]

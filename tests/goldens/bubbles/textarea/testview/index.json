@@ -1,0 +1,622 @@
+{
+  "cases": [
+    {
+      "name": "placeholder",
+      "file": "textarea/testview/placeholder.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "single line",
+      "file": "textarea/testview/single_line.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 14,
+      "upstream_expected_cursor_col": 14,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "multiple lines",
+      "file": "textarea/testview/multiple_lines.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 14,
+      "upstream_expected_cursor_col": 14,
+      "upstream_expected_cursor_row": 2,
+      "line": 2,
+      "height": 6
+    },
+    {
+      "name": "single line without line numbers",
+      "file": "textarea/testview/single_line_without_line_numbers.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 14,
+      "upstream_expected_cursor_col": 14,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "multipline lines without line numbers",
+      "file": "textarea/testview/multipline_lines_without_line_numbers.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 14,
+      "upstream_expected_cursor_col": 14,
+      "upstream_expected_cursor_row": 2,
+      "line": 2,
+      "height": 6
+    },
+    {
+      "name": "single line and custom end of buffer character",
+      "file": "textarea/testview/single_line_and_custom_end_of_buffer_character.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 14,
+      "upstream_expected_cursor_col": 14,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "multiple lines and custom end of buffer character",
+      "file": "textarea/testview/multiple_lines_and_custom_end_of_buffer_character.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 14,
+      "upstream_expected_cursor_col": 14,
+      "upstream_expected_cursor_row": 2,
+      "line": 2,
+      "height": 6
+    },
+    {
+      "name": "single line without line numbers and custom end of buffer character",
+      "file": "textarea/testview/single_line_without_line_numbers_and_custom_end_of_buffer_character.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 14,
+      "upstream_expected_cursor_col": 14,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "multiple lines without line numbers and custom end of buffer character",
+      "file": "textarea/testview/multiple_lines_without_line_numbers_and_custom_end_of_buffer_character.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 14,
+      "upstream_expected_cursor_col": 14,
+      "upstream_expected_cursor_row": 2,
+      "line": 2,
+      "height": 6
+    },
+    {
+      "name": "single line and custom prompt",
+      "file": "textarea/testview/single_line_and_custom_prompt.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 14,
+      "upstream_expected_cursor_col": 14,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "multiple lines and custom prompt",
+      "file": "textarea/testview/multiple_lines_and_custom_prompt.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 14,
+      "upstream_expected_cursor_col": 14,
+      "upstream_expected_cursor_row": 2,
+      "line": 2,
+      "height": 6
+    },
+    {
+      "name": "type single line",
+      "file": "textarea/testview/type_single_line.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 3,
+      "upstream_expected_cursor_col": 3,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "type multiple lines",
+      "file": "textarea/testview/type_multiple_lines.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 3,
+      "upstream_expected_cursor_col": 3,
+      "upstream_expected_cursor_row": 2,
+      "line": 2,
+      "height": 6
+    },
+    {
+      "name": "softwrap",
+      "file": "textarea/testview/softwrap.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 3,
+      "upstream_expected_cursor_col": 3,
+      "upstream_expected_cursor_row": 2,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "single line character limit",
+      "file": "textarea/testview/single_line_character_limit.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 7,
+      "upstream_expected_cursor_col": 7,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "multiple lines character limit",
+      "file": "textarea/testview/multiple_lines_character_limit.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 7,
+      "upstream_expected_cursor_col": 7,
+      "upstream_expected_cursor_row": 1,
+      "line": 1,
+      "height": 6
+    },
+    {
+      "name": "set width",
+      "file": "textarea/testview/set_width.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 2,
+      "upstream_expected_cursor_col": 2,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width max length text minus one",
+      "file": "textarea/testview/set_width_max_length_text_minus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 3,
+      "upstream_expected_cursor_col": 3,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width max length text",
+      "file": "textarea/testview/set_width_max_length_text.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 1,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width max length text plus one",
+      "file": "textarea/testview/set_width_max_length_text_plus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 1,
+      "upstream_expected_cursor_col": 1,
+      "upstream_expected_cursor_row": 1,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width set max width minus one",
+      "file": "textarea/testview/set_width_set_max_width_minus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 3,
+      "upstream_expected_cursor_col": 3,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width set max width",
+      "file": "textarea/testview/set_width_set_max_width.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 1,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width set max width plus one",
+      "file": "textarea/testview/set_width_set_max_width_plus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 1,
+      "upstream_expected_cursor_col": 1,
+      "upstream_expected_cursor_row": 1,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width min width minus one",
+      "file": "textarea/testview/set_width_min_width_minus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 3,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width min width",
+      "file": "textarea/testview/set_width_min_width.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 3,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width min width no line numbers",
+      "file": "textarea/testview/set_width_min_width_no_line_numbers.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 3,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width min width no line numbers no prompt",
+      "file": "textarea/testview/set_width_min_width_no_line_numbers_no_prompt.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 3,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width min width plus one",
+      "file": "textarea/testview/set_width_min_width_plus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 1,
+      "upstream_expected_cursor_col": 1,
+      "upstream_expected_cursor_row": 1,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width without line numbers max length text minus one",
+      "file": "textarea/testview/set_width_without_line_numbers_max_length_text_minus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 3,
+      "upstream_expected_cursor_col": 3,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width without line numbers max length text",
+      "file": "textarea/testview/set_width_without_line_numbers_max_length_text.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 1,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width without line numbers max length text plus one",
+      "file": "textarea/testview/set_width_without_line_numbers_max_length_text_plus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 1,
+      "upstream_expected_cursor_col": 1,
+      "upstream_expected_cursor_row": 1,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width with style",
+      "file": "textarea/testview/set_width_with_style.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 1,
+      "upstream_expected_cursor_col": 1,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width with style max width minus one",
+      "file": "textarea/testview/set_width_with_style_max_width_minus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 3,
+      "upstream_expected_cursor_col": 3,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width with style max width",
+      "file": "textarea/testview/set_width_with_style_max_width.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 1,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width with style max width plus one",
+      "file": "textarea/testview/set_width_with_style_max_width_plus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 1,
+      "upstream_expected_cursor_col": 1,
+      "upstream_expected_cursor_row": 1,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width without line numbers with style",
+      "file": "textarea/testview/set_width_without_line_numbers_with_style.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 6,
+      "upstream_expected_cursor_col": 6,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width without line numbers with style max width minus one",
+      "file": "textarea/testview/set_width_without_line_numbers_with_style_max_width_minus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 7,
+      "upstream_expected_cursor_col": 7,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width without line numbers with style max width",
+      "file": "textarea/testview/set_width_without_line_numbers_with_style_max_width.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 1,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "set width without line numbers with style max width plus one",
+      "file": "textarea/testview/set_width_without_line_numbers_with_style_max_width_plus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 1,
+      "upstream_expected_cursor_col": 1,
+      "upstream_expected_cursor_row": 1,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder min width",
+      "file": "textarea/testview/placeholder_min_width.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder single line",
+      "file": "textarea/testview/placeholder_single_line.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder multiple lines",
+      "file": "textarea/testview/placeholder_multiple_lines.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder single line with line numbers",
+      "file": "textarea/testview/placeholder_single_line_with_line_numbers.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder multiple lines with line numbers",
+      "file": "textarea/testview/placeholder_multiple_lines_with_line_numbers.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder single line with end of buffer character",
+      "file": "textarea/testview/placeholder_single_line_with_end_of_buffer_character.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder multiple lines with with end of buffer character",
+      "file": "textarea/testview/placeholder_multiple_lines_with_with_end_of_buffer_character.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder single line with line numbers and end of buffer character",
+      "file": "textarea/testview/placeholder_single_line_with_line_numbers_and_end_of_buffer_character.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder multiple lines with line numbers and end of buffer character",
+      "file": "textarea/testview/placeholder_multiple_lines_with_line_numbers_and_end_of_buffer_character.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder single line that is longer than max width",
+      "file": "textarea/testview/placeholder_single_line_that_is_longer_than_max_width.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder multiple lines that are longer than max width",
+      "file": "textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder single line that is longer than max width with line numbers",
+      "file": "textarea/testview/placeholder_single_line_that_is_longer_than_max_width_with_line_numbers.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder multiple lines that are longer than max width with line numbers",
+      "file": "textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_with_line_numbers.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder single line that is longer than max width at limit",
+      "file": "textarea/testview/placeholder_single_line_that_is_longer_than_max_width_at_limit.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder single line that is longer than max width at limit plus one",
+      "file": "textarea/testview/placeholder_single_line_that_is_longer_than_max_width_at_limit_plus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder single line that is longer than max width with line numbers at limit",
+      "file": "textarea/testview/placeholder_single_line_that_is_longer_than_max_width_with_line_numbers_at_limit.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder single line that is longer than max width with line numbers at limit plus one",
+      "file": "textarea/testview/placeholder_single_line_that_is_longer_than_max_width_with_line_numbers_at_limit_plus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder multiple lines that are longer than max width at limit",
+      "file": "textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_at_limit.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder multiple lines that are longer than max width at limit plus one",
+      "file": "textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_at_limit_plus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder multiple lines that are longer than max width with line numbers at limit",
+      "file": "textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_with_line_numbers_at_limit.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder multiple lines that are longer than max width with line numbers at limit plus one",
+      "file": "textarea/testview/placeholder_multiple_lines_that_are_longer_than_max_width_with_line_numbers_at_limit_plus_one.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    },
+    {
+      "name": "placeholder chinese character",
+      "file": "textarea/testview/placeholder_chinese_character.golden",
+      "stripped_view_matches_upstream_expectation": true,
+      "line_info_column_offset": 0,
+      "upstream_expected_cursor_col": 0,
+      "upstream_expected_cursor_row": 0,
+      "line": 0,
+      "height": 6
+    }
+  ],
+  "dropped_need_unexported_fields": [
+    "page up moves to beginning when near top",
+    "page up snaps to first visible line when not on it",
+    "page up moves up by full page when on first visible line",
+    "page down moves to end when near bottom",
+    "page down snaps to last visible line when not on it",
+    "page down moves down by full page when on last visible line"
+  ]
+}

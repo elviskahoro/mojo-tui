@@ -1,0 +1,88 @@
+[
+  {
+    "profile": "truecolor",
+    "result": {
+      "type": "RGBA",
+      "fields": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "hex": "#ff0000",
+      "rgba16": [
+        65535,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "profile": "ansi256",
+    "result": {
+      "type": "IndexedColor",
+      "index": 124,
+      "hex": "#af0000",
+      "rgba16": [
+        44975,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "profile": "ansi",
+    "result": {
+      "type": "BasicColor",
+      "index": 1,
+      "hex": "#800000",
+      "rgba16": [
+        32896,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "profile": "ascii",
+    "result": {
+      "type": "NoColor",
+      "hex": "#000000",
+      "rgba16": [
+        0,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "profile": "notty",
+    "result": {
+      "type": "NoColor",
+      "hex": "#000000",
+      "rgba16": [
+        0,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "profile": "unknown",
+    "result": {
+      "type": "NoColor",
+      "hex": "#000000",
+      "rgba16": [
+        0,
+        0,
+        0,
+        65535
+      ]
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "second",
+    "--nope="
+  ],
+  "writers": "set",
+  "out": ":0\n",
+  "err": "Completion ended with directive: ShellCompDirectiveDefault\n",
+  "process_stdout": "",
+  "process_stderr": "[Debug] [Error] Subcommand 'second' does not support flag 'nope'\n",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

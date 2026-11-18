@@ -1,0 +1,442 @@
+{
+  "parse": [
+    {
+      "error": null,
+      "input": "0",
+      "input_hex": "30",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": null,
+      "input": "0s",
+      "input_hex": "3073",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": null,
+      "input": "1s",
+      "input_hex": "3173",
+      "ns": "1000000000",
+      "string": "1s"
+    },
+    {
+      "error": null,
+      "input": "-1s",
+      "input_hex": "2d3173",
+      "ns": "-1000000000",
+      "string": "-1s"
+    },
+    {
+      "error": null,
+      "input": "+1s",
+      "input_hex": "2b3173",
+      "ns": "1000000000",
+      "string": "1s"
+    },
+    {
+      "error": null,
+      "input": "1.5s",
+      "input_hex": "312e3573",
+      "ns": "1500000000",
+      "string": "1.5s"
+    },
+    {
+      "error": null,
+      "input": ".5s",
+      "input_hex": "2e3573",
+      "ns": "500000000",
+      "string": "500ms"
+    },
+    {
+      "error": null,
+      "input": "1.s",
+      "input_hex": "312e73",
+      "ns": "1000000000",
+      "string": "1s"
+    },
+    {
+      "error": null,
+      "input": "1h2m3.5s",
+      "input_hex": "3168326d332e3573",
+      "ns": "3723500000000",
+      "string": "1h2m3.5s"
+    },
+    {
+      "error": null,
+      "input": "1us",
+      "input_hex": "317573",
+      "ns": "1000",
+      "string": "1µs"
+    },
+    {
+      "error": null,
+      "input": "1µs",
+      "input_hex": "31c2b573",
+      "ns": "1000",
+      "string": "1µs"
+    },
+    {
+      "error": null,
+      "input": "1μs",
+      "input_hex": "31cebc73",
+      "ns": "1000",
+      "string": "1µs"
+    },
+    {
+      "error": null,
+      "input": "1ns",
+      "input_hex": "316e73",
+      "ns": "1",
+      "string": "1ns"
+    },
+    {
+      "error": null,
+      "input": "1ms",
+      "input_hex": "316d73",
+      "ns": "1000000",
+      "string": "1ms"
+    },
+    {
+      "error": null,
+      "input": "1m",
+      "input_hex": "316d",
+      "ns": "60000000000",
+      "string": "1m0s"
+    },
+    {
+      "error": null,
+      "input": "1h",
+      "input_hex": "3168",
+      "ns": "3600000000000",
+      "string": "1h0m0s"
+    },
+    {
+      "error": null,
+      "input": "1h1h",
+      "input_hex": "31683168",
+      "ns": "7200000000000",
+      "string": "2h0m0s"
+    },
+    {
+      "error": null,
+      "input": "90m",
+      "input_hex": "39306d",
+      "ns": "5400000000000",
+      "string": "1h30m0s"
+    },
+    {
+      "error": null,
+      "input": "2562047h47m16.854775807s",
+      "input_hex": "323536323034376834376d31362e38353437373538303773",
+      "ns": "9223372036854775807",
+      "string": "2562047h47m16.854775807s"
+    },
+    {
+      "error": "time: invalid duration \"2562047h47m16.854775808s\"",
+      "input": "2562047h47m16.854775808s",
+      "input_hex": "323536323034376834376d31362e38353437373538303873",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": null,
+      "input": "9223372036854775807ns",
+      "input_hex": "393232333337323033363835343737353830376e73",
+      "ns": "9223372036854775807",
+      "string": "2562047h47m16.854775807s"
+    },
+    {
+      "error": "time: invalid duration \"9223372036854775808ns\"",
+      "input": "9223372036854775808ns",
+      "input_hex": "393232333337323033363835343737353830386e73",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": null,
+      "input": "-9223372036854775808ns",
+      "input_hex": "2d393232333337323033363835343737353830386e73",
+      "ns": "-9223372036854775808",
+      "string": "-2562047h47m16.854775808s"
+    },
+    {
+      "error": "time: invalid duration \"-9223372036854775809ns\"",
+      "input": "-9223372036854775809ns",
+      "input_hex": "2d393232333337323033363835343737353830396e73",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: missing unit in duration \"1\"",
+      "input": "1",
+      "input_hex": "31",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: invalid duration \"x\"",
+      "input": "x",
+      "input_hex": "78",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: unknown unit \"x\" in duration \"1x\"",
+      "input": "1x",
+      "input_hex": "3178",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: unknown unit \"d\" in duration \"1d\"",
+      "input": "1d",
+      "input_hex": "3164",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: invalid duration \"\"",
+      "input": "",
+      "input_hex": "",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: invalid duration \"-\"",
+      "input": "-",
+      "input_hex": "2d",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: invalid duration \"+\"",
+      "input": "+",
+      "input_hex": "2b",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: invalid duration \"s\"",
+      "input": "s",
+      "input_hex": "73",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: invalid duration \".s\"",
+      "input": ".s",
+      "input_hex": "2e73",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: missing unit in duration \"1.2.3s\"",
+      "input": "1.2.3s",
+      "input_hex": "312e322e3373",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: missing unit in duration \"1s1\"",
+      "input": "1s1",
+      "input_hex": "317331",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: unknown unit \"e\" in duration \"1e3s\"",
+      "input": "1e3s",
+      "input_hex": "31653373",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: invalid duration \" 1s\"",
+      "input": " 1s",
+      "input_hex": "203173",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: unknown unit \"s \" in duration \"1s \"",
+      "input": "1s ",
+      "input_hex": "317320",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: unknown unit \"S\" in duration \"1S\"",
+      "input": "1S",
+      "input_hex": "3153",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: unknown unit \"H\" in duration \"1H\"",
+      "input": "1H",
+      "input_hex": "3148",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": null,
+      "input": "0.000000001s",
+      "input_hex": "302e30303030303030303173",
+      "ns": "1",
+      "string": "1ns"
+    },
+    {
+      "error": null,
+      "input": "0.0000000001s",
+      "input_hex": "302e3030303030303030303173",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": null,
+      "input": "1.0000000005s",
+      "input_hex": "312e3030303030303030303573",
+      "ns": "1000000000",
+      "string": "1s"
+    },
+    {
+      "error": null,
+      "input": "1.9999999999s",
+      "input_hex": "312e3939393939393939393973",
+      "ns": "1999999999",
+      "string": "1.999999999s"
+    },
+    {
+      "error": null,
+      "input": "-0",
+      "input_hex": "2d30",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: missing unit in duration \"5\"",
+      "input": "5",
+      "input_hex": "35",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: invalid duration \"soon\"",
+      "input": "soon",
+      "input_hex": "736f6f6e",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: unknown unit \"\\xffs\" in duration \"1\\xffs\"",
+      "input": "1�s",
+      "input_hex": "31ff73",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: unknown unit \"\\xc3\\xa9\" in duration \"1\\xc3\\xa9\"",
+      "input": "1é",
+      "input_hex": "31c3a9",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": "time: invalid duration \"\\x00\"",
+      "input": "\u0000",
+      "input_hex": "00",
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "error": null,
+      "input": "1.5us2ns",
+      "input_hex": "312e357573326e73",
+      "ns": "1502",
+      "string": "1.502µs"
+    },
+    {
+      "error": "time: invalid duration \"10000000000000000000s\"",
+      "input": "10000000000000000000s",
+      "input_hex": "313030303030303030303030303030303030303073",
+      "ns": "0",
+      "string": "0s"
+    }
+  ],
+  "string": [
+    {
+      "ns": "0",
+      "string": "0s"
+    },
+    {
+      "ns": "1",
+      "string": "1ns"
+    },
+    {
+      "ns": "-1",
+      "string": "-1ns"
+    },
+    {
+      "ns": "999",
+      "string": "999ns"
+    },
+    {
+      "ns": "1000",
+      "string": "1µs"
+    },
+    {
+      "ns": "1500",
+      "string": "1.5µs"
+    },
+    {
+      "ns": "999999",
+      "string": "999.999µs"
+    },
+    {
+      "ns": "1000000",
+      "string": "1ms"
+    },
+    {
+      "ns": "1500000",
+      "string": "1.5ms"
+    },
+    {
+      "ns": "1000000000",
+      "string": "1s"
+    },
+    {
+      "ns": "1500000000",
+      "string": "1.5s"
+    },
+    {
+      "ns": "60000000000",
+      "string": "1m0s"
+    },
+    {
+      "ns": "3723500000000",
+      "string": "1h2m3.5s"
+    },
+    {
+      "ns": "3600000000000",
+      "string": "1h0m0s"
+    },
+    {
+      "ns": "9223372036854775807",
+      "string": "2562047h47m16.854775807s"
+    },
+    {
+      "ns": "-9223372036854775808",
+      "string": "-2562047h47m16.854775808s"
+    },
+    {
+      "ns": "59999999999",
+      "string": "59.999999999s"
+    },
+    {
+      "ns": "86400000000000",
+      "string": "24h0m0s"
+    }
+  ]
+}

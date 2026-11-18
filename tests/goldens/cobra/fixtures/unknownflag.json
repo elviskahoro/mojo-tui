@@ -1,0 +1,30 @@
+{
+  "name": "unknownflag",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "namespace",
+        "type": "string",
+        "usage": "a string flag",
+        "persistent": true
+      }
+    ],
+    "commands": [
+      {
+        "use": "child",
+        "runnable": true,
+        "flags": [
+          {
+            "name": "bar",
+            "type": "bool",
+            "default": "false",
+            "usage": "a boolean flag"
+          }
+        ]
+      }
+    ]
+  }
+}

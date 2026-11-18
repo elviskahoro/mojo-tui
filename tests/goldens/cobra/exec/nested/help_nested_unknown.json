@@ -1,0 +1,16 @@
+{
+  "fixture": "nested",
+  "argv": [
+    "help",
+    "parent",
+    "nope"
+  ],
+  "writers": "set",
+  "out": "Parent command\n\nUsage:\n  root parent [flags]\n  root parent [command]\n\nAvailable Commands:\n  child       Child command\n\nFlags:\n      --foo[=true|false]    parent foo usage\n  -h, --help[=true|false]   help for parent\n  -p, --pflag int           parent persistent (default 1)\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -c, --config file            config file\n  -v, --verbose[=true|false]   verbose output\n\nUse \"root parent [command] --help\" for more information about a command.\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root help",
+  "changed_flags": []
+}

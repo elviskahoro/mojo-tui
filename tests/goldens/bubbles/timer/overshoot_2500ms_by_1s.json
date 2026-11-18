@@ -1,0 +1,37 @@
+[
+  {
+    "step": "New",
+    "view": "2.5s",
+    "running": true,
+    "timedout": false,
+    "returned_cmd": false
+  },
+  {
+    "step": "tick 1",
+    "view": "1.5s",
+    "running": true,
+    "timedout": false,
+    "returned_cmd": true
+  },
+  {
+    "step": "tick 2",
+    "view": "500ms",
+    "running": true,
+    "timedout": false,
+    "returned_cmd": true
+  },
+  {
+    "step": "tick 3",
+    "view": "-500ms",
+    "running": false,
+    "timedout": true,
+    "returned_cmd": true
+  },
+  {
+    "step": "tick 4",
+    "view": "-500ms",
+    "running": false,
+    "timedout": true,
+    "returned_cmd": false
+  }
+]

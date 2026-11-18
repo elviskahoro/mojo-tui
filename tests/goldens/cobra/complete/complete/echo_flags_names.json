@@ -1,0 +1,16 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "echo",
+    "-"
+  ],
+  "writers": "set",
+  "out": "--pbool\tpersistent bool\n--pflag\tpersistent flag\n-p\tpersistent flag\n--bool\ta bool\n-b\ta bool\n--help\thelp for echo\n-h\thelp for echo\n--str\ta string\n-s\ta string\n:4\n",
+  "err": "Completion ended with directive: ShellCompDirectiveNoFileComp\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

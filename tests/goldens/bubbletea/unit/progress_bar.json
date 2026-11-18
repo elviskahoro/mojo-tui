@@ -1,0 +1,83 @@
+{
+  "new_progress_bar_clamp": [
+    {
+      "in": -100,
+      "state": "Default",
+      "value": 0
+    },
+    {
+      "in": -1,
+      "state": "Default",
+      "value": 0
+    },
+    {
+      "in": 0,
+      "state": "Default",
+      "value": 0
+    },
+    {
+      "in": 1,
+      "state": "Default",
+      "value": 1
+    },
+    {
+      "in": 50,
+      "state": "Default",
+      "value": 50
+    },
+    {
+      "in": 99,
+      "state": "Default",
+      "value": 99
+    },
+    {
+      "in": 100,
+      "state": "Default",
+      "value": 100
+    },
+    {
+      "in": 101,
+      "state": "Default",
+      "value": 100
+    },
+    {
+      "in": 1000,
+      "state": "Default",
+      "value": 100
+    }
+  ],
+  "state_strings": [
+    {
+      "String": "Unknown",
+      "state": -1
+    },
+    {
+      "String": "None",
+      "state": 0
+    },
+    {
+      "String": "Default",
+      "state": 1
+    },
+    {
+      "String": "Error",
+      "state": 2
+    },
+    {
+      "String": "Indeterminate",
+      "state": 3
+    },
+    {
+      "String": "Warning",
+      "state": 4
+    },
+    {
+      "String": "Unknown",
+      "state": 5
+    },
+    {
+      "String": "Unknown",
+      "state": 6
+    }
+  ]
+}

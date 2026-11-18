@@ -1,0 +1,5 @@
+Usage:
+  root matchall [flags]
+
+Flags:
+  -h, --help[=true|false]   help for matchall

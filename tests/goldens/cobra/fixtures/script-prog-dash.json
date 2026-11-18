@@ -1,0 +1,16 @@
+{
+  "name": "script-prog-dash",
+  "config": {},
+  "root": {
+    "use": "prog-dash",
+    "short": "Program",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "sub",
+        "short": "Sub command",
+        "runnable": true
+      }
+    ]
+  }
+}

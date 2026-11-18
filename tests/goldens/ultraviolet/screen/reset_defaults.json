@@ -1,0 +1,23 @@
+{
+  "setup": {
+    "height": 3,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 20,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "Display(\"x\")",
+      "out": "\r\u001b[Jx"
+    },
+    {
+      "op": "Reset; Flush",
+      "out": "\u001b[?25h"
+    },
+    {
+      "op": "Restore; Flush",
+      "out": "\u001b[?25l\r\n\n"
+    }
+  ]
+}

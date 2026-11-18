@@ -1,0 +1,58 @@
+{
+  "input": {
+    "name": "valid_03",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "time",
+        "name": "flag",
+        "short": "f",
+        "default": "2020-02-02T02:02:02Z",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=2022-01-01T00:00:00.123456789Z"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "time",
+        "value": "2022-01-01T00:00:00.123456789Z",
+        "def_value": "2020-02-02T02:02:02Z",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "2022-01-01T00:00:00.123456789Z"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag time   the flag (default 2020-02-02T02:02:02Z)\n"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "input": {
+    "name": "shorthand",
+    "set": {
+      "name": "shorthand",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "boola",
+        "short": "a",
+        "usage": "bool value"
+      },
+      {
+        "kind": "bool",
+        "name": "boolb",
+        "short": "b",
+        "usage": "bool2 value"
+      },
+      {
+        "kind": "bool",
+        "name": "boolc",
+        "short": "c",
+        "usage": "bool3 value"
+      },
+      {
+        "kind": "bool",
+        "name": "boold",
+        "short": "d",
+        "usage": "bool4 value"
+      },
+      {
+        "kind": "string",
+        "name": "stringa",
+        "short": "s",
+        "default": "0",
+        "usage": "string value"
+      },
+      {
+        "kind": "string",
+        "name": "stringz",
+        "short": "z",
+        "default": "0",
+        "usage": "string value"
+      }
+    ],
+    "args": [
+      "-ab",
+      "interspersed-argument",
+      "-cs",
+      "hello",
+      "-z=something",
+      "-d=true",
+      "--",
+      "--i-look-like-a-flag"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [
+      "interspersed-argument",
+      "--i-look-like-a-flag"
+    ],
+    "n_arg": 2,
+    "args_len_at_dash": 1,
+    "n_flag": 6,
+    "visit_all_order": [
+      "boola",
+      "boolb",
+      "boolc",
+      "boold",
+      "stringa",
+      "stringz"
+    ],
+    "visit_order": [
+      "boola",
+      "boolb",
+      "boolc",
+      "boold",
+      "stringa",
+      "stringz"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "boola",
+        "shorthand": "a",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "boolb",
+        "shorthand": "b",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "boolc",
+        "shorthand": "c",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "boold",
+        "shorthand": "d",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "stringa",
+        "shorthand": "s",
+        "type": "string",
+        "value": "hello",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "hello"
+        }
+      },
+      {
+        "name": "stringz",
+        "shorthand": "z",
+        "type": "string",
+        "value": "something",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "something"
+        }
+      }
+    ],
+    "flag_usages": "  -a, --boola[=true|false]   bool value\n  -b, --boolb[=true|false]   bool2 value\n  -c, --boolc[=true|false]   bool3 value\n  -d, --boold[=true|false]   bool4 value\n  -s, --stringa string       string value (default \"0\")\n  -z, --stringz string       string value (default \"0\")\n"
+  }
+}

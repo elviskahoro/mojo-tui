@@ -1,0 +1,37 @@
+
+  [38;2;223;219;221mSections[m                                                                      
+         
+  [1;38;2;107;80;255mUSAGE[m  
+         
+  [48;2;47;46;54m                            [m
+  [48;2;47;46;54m  [m[38;2;223;219;221;48;2;47;46;54m[38;2;114;114;255;48;2;47;46;54msect[m[38;2;96;95;107;48;2;47;46;54m [command][m[38;2;96;95;107;48;2;47;46;54m [--flags][m[m[48;2;47;46;54m  [m
+  [48;2;47;46;54m                            [m
+            
+  [1;38;2;107;80;255mCOMMANDS[m  
+            
+    [38;2;255;121;208mcompletion[m[38;2;96;95;107m [command][m                        [38;2;223;219;221mGenerate the autocompletion script for the specified shell[m
+    [38;2;255;121;208mhelp[m[38;2;96;95;107m [command][m                              [38;2;223;219;221mHelp about any command[m
+    [38;2;255;121;208msub[m                                         [38;2;223;219;221mSub command[m
+         
+  [1;38;2;107;80;255mFLAGS[m  
+         
+    [38;2;18;199;143m-h --help[m                                   [38;2;223;219;221mHelp for sect[m
+    [38;2;18;199;143m--out[m                                       [38;2;223;219;221mOutput file[m[38;2;133;131;146m (-)[m
+    [38;2;18;199;143m-v --version[m                                [38;2;223;219;221mVersion for sect[m
+                         
+  [1;38;2;107;80;255mENVIRONMENT VARIABLES[m  
+                         
+    [38;2;18;199;143mSECT_A_VERY_LONG_ENVIRONMENT_VARIABLE_NAME[m  [38;2;223;219;221mWidens every table[m
+    [38;2;18;199;143mSECT_B[m                                      [38;2;223;219;221mLowercase first word[m
+              
+  [1;38;2;107;80;255mLEARN MORE[m  
+              
+    [38;2;223;219;221mRead the docs at https://example.com/docs for details about this command,[m   
+    [38;2;223;219;221mwhich wraps at the width.[m                                                   
+              
+  [1;38;2;107;80;255mEXIT CODES[m  
+              
+    [38;2;18;199;143m0[m                                           [38;2;223;219;221mSuccess[m
+    [38;2;18;199;143m1[m                                           [38;2;223;219;221m[m
+    [38;2;223;219;221mOther codes are reserved.[m                                                   
+

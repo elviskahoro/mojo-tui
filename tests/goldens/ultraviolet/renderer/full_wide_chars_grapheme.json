@@ -1,0 +1,49 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      10,
+      3
+    ],
+    "grapheme_width": true,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "fullscreen (absolute cursor; SaveCursor+Erase before first frame)",
+    "profile": "TrueColor",
+    "scroll_optim": true,
+    "term": "xterm-256color",
+    "terminal_size": [
+      10,
+      3
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        3,
+        2
+      ],
+      "frame": "日本語\nab👍🏽cd\n❤️x",
+      "op": "draw+render",
+      "out": "\u001b[H\u001b[2J\u001b[K日本語\r\n\u001b[Kab👍🏽cd\r\n\u001b[K❤️x"
+    },
+    {
+      "cursor_after": [
+        3,
+        2
+      ],
+      "frame": "日本語\nab👍🏽ce\n❤️y",
+      "op": "draw+render",
+      "out": "\u001b[H\u001b[K日本語\r\n\u001b[Kab👍🏽ce\r\n\u001b[K❤️y"
+    }
+  ]
+}

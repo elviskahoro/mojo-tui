@@ -1,0 +1,23 @@
+      --long-form[=true|false]       
+                Some description
+      --long-form2[=true|false]      
+                Some description
+                  with multiline
+  -s, --long-name[=true|false]       
+                Some description
+  -t, --long-name2[=true|false]      
+                Some description with
+                  multiline
+  -o, --other-very-long-arg string   
+                Some very long description
+                having break the limit
+                (default "long-default-value")
+  -l, --some-very-long-arg string    
+                Some very long description
+                having break the limit
+                (default "test")
+      --some-very-long-arg2 string   
+                Some very long description
+                with line break
+                multiple (default "very long
+                default value")

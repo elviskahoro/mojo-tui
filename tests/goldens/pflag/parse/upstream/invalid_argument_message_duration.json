@@ -1,0 +1,62 @@
+{
+  "input": {
+    "name": "invalid_argument_message_duration",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "duration",
+        "name": "duration",
+        "usage": ""
+      }
+    ],
+    "args": [
+      "--duration=soon"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"soon\" for \"--duration\" flag: must be a duration like \"30s\" or \"5m\"",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "duration",
+      "value": "soon",
+      "cause": "must be a duration like \"30s\" or \"5m\""
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "duration"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "duration",
+        "shorthand": "",
+        "type": "duration",
+        "value": "0s",
+        "def_value": "0s",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      }
+    ],
+    "flag_usages": "      --duration duration   \n"
+  }
+}

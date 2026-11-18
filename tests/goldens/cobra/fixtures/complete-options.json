@@ -1,0 +1,39 @@
+{
+  "name": "complete-options",
+  "config": {},
+  "root": {
+    "use": "prog",
+    "runnable": true,
+    "completion_options": {
+      "disable_descriptions": true,
+      "default_shell_comp_directive": 4
+    },
+    "commands": [
+      {
+        "use": "sub",
+        "short": "Sub cmd",
+        "runnable": true
+      },
+      {
+        "use": "own",
+        "short": "Own directive",
+        "runnable": true,
+        "completion_options": {
+          "default_shell_comp_directive": 2
+        }
+      },
+      {
+        "use": "fn",
+        "short": "Has fn",
+        "runnable": true,
+        "valid_args_function": {
+          "kind": "fixed",
+          "values": [
+            "yaml"
+          ],
+          "directive": 8
+        }
+      }
+    ]
+  }
+}

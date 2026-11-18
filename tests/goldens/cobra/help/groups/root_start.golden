@@ -1,0 +1,7 @@
+Start it
+
+Usage:
+  root start [flags]
+
+Flags:
+  -h, --help[=true|false]   help for start

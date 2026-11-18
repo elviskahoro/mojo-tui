@@ -1,0 +1,5 @@
+{"level":"debug","msg":"debug"}
+{"level":"info","msg":"info"}
+{"level":"warn","msg":"warn"}
+{"level":"error","msg":"error"}
+{"msg":"print"}

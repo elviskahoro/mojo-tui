@@ -1,0 +1,18 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "nodup",
+    "a",
+    "b",
+    "a",
+    "b"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root nodup [flags]\n\nFlags:\n  -h, --help[=true|false]   help for nodup\n\n",
+  "err": "Error: duplicate argument \"a\" for \"root nodup\"\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "duplicate argument \"a\" for \"root nodup\"",
+  "command_path": "root nodup",
+  "changed_flags": []
+}

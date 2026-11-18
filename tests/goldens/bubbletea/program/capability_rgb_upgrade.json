@@ -1,0 +1,7 @@
+{
+  "run_error": null,
+  "update_msgs": [
+    "tea.CapabilityMsg \"RGB\"",
+    "tea.ColorProfileMsg \"TrueColor\""
+  ]
+}

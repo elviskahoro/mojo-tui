@@ -1,0 +1,11 @@
+directive 64
+
+Usage:
+  prog d64 [flags]
+
+Flags:
+  -h, --help[=true|false]   help for d64
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

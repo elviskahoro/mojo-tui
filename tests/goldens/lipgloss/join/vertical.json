@@ -1,0 +1,429 @@
+[
+  {
+    "pos": 0,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "A",
+      "BBBB"
+    ],
+    "output": "A   \nBBBB"
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "A",
+      "BBB",
+      "CCCCCC"
+    ],
+    "output": "A     \nBBB   \nCCCCCC"
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "ab\nc",
+      "defgh"
+    ],
+    "output": "ab   \nc    \ndefgh"
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x"
+    ],
+    "output": "┌───┐\n│box│\n└───┘\nx    "
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "你",
+      "abcde"
+    ],
+    "output": "你   \nabcde"
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    b\nc     "
+  },
+  {
+    "pos": 0.25,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "A",
+      "BBBB"
+    ],
+    "output": " A  \nBBBB"
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "A",
+      "BBB",
+      "CCCCCC"
+    ],
+    "output": " A    \n BBB  \nCCCCCC"
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "ab\nc",
+      "defgh"
+    ],
+    "output": " ab  \n c   \ndefgh"
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x"
+    ],
+    "output": "┌───┐\n│box│\n└───┘\n x   "
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "你",
+      "abcde"
+    ],
+    "output": " 你  \nabcde"
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    b\n c    "
+  },
+  {
+    "pos": 0.5,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "A",
+      "BBBB"
+    ],
+    "output": "  A \nBBBB"
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "A",
+      "BBB",
+      "CCCCCC"
+    ],
+    "output": "   A  \n  BBB \nCCCCCC"
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "ab\nc",
+      "defgh"
+    ],
+    "output": "  ab \n  c  \ndefgh"
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x"
+    ],
+    "output": "┌───┐\n│box│\n└───┘\n  x  "
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "你",
+      "abcde"
+    ],
+    "output": "  你 \nabcde"
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    b\n   c  "
+  },
+  {
+    "pos": 0.75,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "A",
+      "BBBB"
+    ],
+    "output": "  A \nBBBB"
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "A",
+      "BBB",
+      "CCCCCC"
+    ],
+    "output": "    A \n  BBB \nCCCCCC"
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "ab\nc",
+      "defgh"
+    ],
+    "output": "  ab \n   c \ndefgh"
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x"
+    ],
+    "output": "┌───┐\n│box│\n└───┘\n   x "
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "你",
+      "abcde"
+    ],
+    "output": "  你 \nabcde"
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    b\n    c "
+  },
+  {
+    "pos": 1,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "A",
+      "BBBB"
+    ],
+    "output": "   A\nBBBB"
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "A",
+      "BBB",
+      "CCCCCC"
+    ],
+    "output": "     A\n   BBB\nCCCCCC"
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "ab\nc",
+      "defgh"
+    ],
+    "output": "   ab\n    c\ndefgh"
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x"
+    ],
+    "output": "┌───┐\n│box│\n└───┘\n    x"
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "你",
+      "abcde"
+    ],
+    "output": "   你\nabcde"
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    b\n     c"
+  },
+  {
+    "pos": -0.5,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "A",
+      "BBBB"
+    ],
+    "output": "A   \nBBBB"
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "A",
+      "BBB",
+      "CCCCCC"
+    ],
+    "output": "A     \nBBB   \nCCCCCC"
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "ab\nc",
+      "defgh"
+    ],
+    "output": "ab   \nc    \ndefgh"
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x"
+    ],
+    "output": "┌───┐\n│box│\n└───┘\nx    "
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "你",
+      "abcde"
+    ],
+    "output": "你   \nabcde"
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    b\nc     "
+  },
+  {
+    "pos": 1.5,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "A",
+      "BBBB"
+    ],
+    "output": "   A\nBBBB"
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "A",
+      "BBB",
+      "CCCCCC"
+    ],
+    "output": "     A\n   BBB\nCCCCCC"
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "ab\nc",
+      "defgh"
+    ],
+    "output": "   ab\n    c\ndefgh"
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x"
+    ],
+    "output": "┌───┐\n│box│\n└───┘\n    x"
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "你",
+      "abcde"
+    ],
+    "output": "   你\nabcde"
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    b\n     c"
+  }
+]

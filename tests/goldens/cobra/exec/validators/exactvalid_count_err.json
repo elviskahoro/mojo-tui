@@ -1,0 +1,15 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "exactvalid",
+    "one"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root exactvalid [flags]\n\nFlags:\n  -h, --help[=true|false]   help for exactvalid\n\n",
+  "err": "Error: accepts 2 arg(s), received 1\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "accepts 2 arg(s), received 1",
+  "command_path": "root exactvalid",
+  "changed_flags": []
+}

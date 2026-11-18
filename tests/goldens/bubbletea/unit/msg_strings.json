@@ -1,0 +1,191 @@
+[
+  {
+    "Clipboard": "c",
+    "String": "hello",
+    "msg": "ClipboardMsg system",
+    "type": "tea.ClipboardMsg"
+  },
+  {
+    "Clipboard": "p",
+    "String": "p",
+    "msg": "ClipboardMsg primary",
+    "type": "tea.ClipboardMsg"
+  },
+  {
+    "String": "pasted\ntext",
+    "msg": "PasteMsg",
+    "type": "tea.PasteMsg"
+  },
+  {
+    "String": "kitty(0.40.0)",
+    "msg": "TerminalVersionMsg",
+    "type": "tea.TerminalVersionMsg"
+  },
+  {
+    "String": "RGB",
+    "msg": "CapabilityMsg",
+    "type": "tea.CapabilityMsg"
+  },
+  {
+    "IsDark": true,
+    "String": "#000000",
+    "msg": "BackgroundColorMsg black",
+    "type": "tea.BackgroundColorMsg"
+  },
+  {
+    "IsDark": true,
+    "String": "#000000",
+    "msg": "ForegroundColorMsg black",
+    "type": "tea.ForegroundColorMsg"
+  },
+  {
+    "IsDark": true,
+    "String": "#000000",
+    "msg": "CursorColorMsg black",
+    "type": "tea.CursorColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#ffffff",
+    "msg": "BackgroundColorMsg white",
+    "type": "tea.BackgroundColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#ffffff",
+    "msg": "ForegroundColorMsg white",
+    "type": "tea.ForegroundColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#ffffff",
+    "msg": "CursorColorMsg white",
+    "type": "tea.CursorColorMsg"
+  },
+  {
+    "IsDark": true,
+    "String": "#222222",
+    "msg": "BackgroundColorMsg #222222",
+    "type": "tea.BackgroundColorMsg"
+  },
+  {
+    "IsDark": true,
+    "String": "#222222",
+    "msg": "ForegroundColorMsg #222222",
+    "type": "tea.ForegroundColorMsg"
+  },
+  {
+    "IsDark": true,
+    "String": "#222222",
+    "msg": "CursorColorMsg #222222",
+    "type": "tea.CursorColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#f7f1ff",
+    "msg": "BackgroundColorMsg #f7f1ff",
+    "type": "tea.BackgroundColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#f7f1ff",
+    "msg": "ForegroundColorMsg #f7f1ff",
+    "type": "tea.ForegroundColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#f7f1ff",
+    "msg": "CursorColorMsg #f7f1ff",
+    "type": "tea.CursorColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#808080",
+    "msg": "BackgroundColorMsg #808080",
+    "type": "tea.BackgroundColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#808080",
+    "msg": "ForegroundColorMsg #808080",
+    "type": "tea.ForegroundColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#808080",
+    "msg": "CursorColorMsg #808080",
+    "type": "tea.CursorColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#fc618d",
+    "msg": "BackgroundColorMsg #fc618d",
+    "type": "tea.BackgroundColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#fc618d",
+    "msg": "ForegroundColorMsg #fc618d",
+    "type": "tea.ForegroundColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#fc618d",
+    "msg": "CursorColorMsg #fc618d",
+    "type": "tea.CursorColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#5ad4e6",
+    "msg": "BackgroundColorMsg #5ad4e6",
+    "type": "tea.BackgroundColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#5ad4e6",
+    "msg": "ForegroundColorMsg #5ad4e6",
+    "type": "tea.ForegroundColorMsg"
+  },
+  {
+    "IsDark": false,
+    "String": "#5ad4e6",
+    "msg": "CursorColorMsg #5ad4e6",
+    "type": "tea.CursorColorMsg"
+  },
+  {
+    "msg": "ColorProfileMsg",
+    "profile": 0,
+    "profile_String": "Unknown",
+    "type": "tea.ColorProfileMsg"
+  },
+  {
+    "msg": "ColorProfileMsg",
+    "profile": 1,
+    "profile_String": "NoTTY",
+    "type": "tea.ColorProfileMsg"
+  },
+  {
+    "msg": "ColorProfileMsg",
+    "profile": 2,
+    "profile_String": "Ascii",
+    "type": "tea.ColorProfileMsg"
+  },
+  {
+    "msg": "ColorProfileMsg",
+    "profile": 3,
+    "profile_String": "ANSI",
+    "type": "tea.ColorProfileMsg"
+  },
+  {
+    "msg": "ColorProfileMsg",
+    "profile": 4,
+    "profile_String": "ANSI256",
+    "type": "tea.ColorProfileMsg"
+  },
+  {
+    "msg": "ColorProfileMsg",
+    "profile": 5,
+    "profile_String": "TrueColor",
+    "type": "tea.ColorProfileMsg"
+  }
+]

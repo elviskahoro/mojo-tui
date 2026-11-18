@@ -1,0 +1,14 @@
+{
+  "fixture": "suggest-distance",
+  "argv": [
+    "hepl"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "Error: unknown command \"hepl\" for \"root\"\nRun 'root --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"hepl\" for \"root\"",
+  "command_path": "root",
+  "changed_flags": []
+}

@@ -1,0 +1,18 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "fgroups",
+    "--ra",
+    "x",
+    "-"
+  ],
+  "writers": "set",
+  "out": "--oa\toa\n--ob\tob\n--rb\trb\n:4\n",
+  "err": "Completion ended with directive: ShellCompDirectiveNoFileComp\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

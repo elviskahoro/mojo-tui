@@ -1,0 +1,30 @@
+{
+  "name": "sorting",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "middle",
+        "short": "m",
+        "runnable": true
+      },
+      {
+        "use": "Zeta",
+        "short": "Z",
+        "runnable": true
+      },
+      {
+        "use": "alpha",
+        "short": "a",
+        "runnable": true
+      },
+      {
+        "use": "beta",
+        "short": "b",
+        "runnable": true
+      }
+    ]
+  }
+}

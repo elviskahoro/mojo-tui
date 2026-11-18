@@ -1,0 +1,11 @@
+directive 32
+
+Usage:
+  prog d32 [flags]
+
+Flags:
+  -h, --help[=true|false]   help for d32
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

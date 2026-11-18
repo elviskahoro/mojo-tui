@@ -1,0 +1,82 @@
+[
+  {
+    "step": "SetValue(\"alpha beta  gamma\\ndelta\")",
+    "value": "alpha beta  gamma\ndelta",
+    "line": 1,
+    "column": 5,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 alpha beta  gamma       \n┃   2 delta                   \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+backspace",
+    "value": "alpha beta  gamma\n",
+    "line": 1,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 alpha beta  gamma       \n┃   2                         \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+w",
+    "value": "alpha beta  gamma",
+    "line": 0,
+    "column": 17,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 alpha beta  gamma       \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+w",
+    "value": "alpha beta  ",
+    "line": 0,
+    "column": 12,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 alpha beta              \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+w",
+    "value": "alpha ",
+    "line": 0,
+    "column": 6,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 alpha                   \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+<",
+    "value": "alpha ",
+    "line": 0,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 alpha                   \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+d",
+    "value": " ",
+    "line": 0,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1                         \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+delete",
+    "value": "",
+    "line": 0,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1                         \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  }
+]

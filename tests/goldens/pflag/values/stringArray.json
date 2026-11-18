@@ -1,0 +1,332 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "stringArray",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringArray   usage text\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "a",
+      "type": "stringArray",
+      "def_value": "[a]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringArray   usage text (default [a])\n",
+      "getter": {
+        "value": [
+          "a"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "",
+      "type": "stringArray",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringArray   usage text\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "comma,in",
+      "type": "stringArray",
+      "def_value": "[\"comma,in\"]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringArray   usage text (default [\"comma,in\"])\n",
+      "getter": {
+        "value": [
+          "comma,in"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "q\"t",
+      "type": "stringArray",
+      "def_value": "[\"q\"\"t\"]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringArray   usage text (default [\"q\"\"t\"])\n",
+      "getter": {
+        "value": [
+          "q\"t"
+        ]
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "one,two",
+      "error": null,
+      "value": "[\"one,two\"]",
+      "getter": {
+        "value": [
+          "one,two"
+        ]
+      }
+    },
+    {
+      "input": "x",
+      "error": null,
+      "value": "[x]",
+      "getter": {
+        "value": [
+          "x"
+        ]
+      }
+    },
+    {
+      "input": "\"q\"",
+      "error": null,
+      "value": "[\"\"\"q\"\"\"]",
+      "getter": {
+        "value": [
+          "\"q\""
+        ]
+      }
+    },
+    {
+      "input": " padded ",
+      "error": null,
+      "value": "[\" padded \"]",
+      "getter": {
+        "value": [
+          " padded "
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    }
+  ],
+  "kind": "stringArray",
+  "sequential_value_set": [
+    {
+      "input": "one,two",
+      "error": null,
+      "value": "[\"one,two\"]",
+      "getter": {
+        "value": [
+          "one,two"
+        ]
+      }
+    },
+    {
+      "input": "x",
+      "error": null,
+      "value": "[\"one,two\",x]",
+      "getter": {
+        "value": [
+          "one,two",
+          "x"
+        ]
+      }
+    },
+    {
+      "input": "\"q\"",
+      "error": null,
+      "value": "[\"one,two\",x,\"\"\"q\"\"\"]",
+      "getter": {
+        "value": [
+          "one,two",
+          "x",
+          "\"q\""
+        ]
+      }
+    },
+    {
+      "input": " padded ",
+      "error": null,
+      "value": "[\"one,two\",x,\"\"\"q\"\"\",\" padded \"]",
+      "getter": {
+        "value": [
+          "one,two",
+          "x",
+          "\"q\"",
+          " padded "
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "[\"one,two\",x,\"\"\"q\"\"\",\" padded \",]",
+      "getter": {
+        "value": [
+          "one,two",
+          "x",
+          "\"q\"",
+          " padded ",
+          ""
+        ]
+      }
+    }
+  ],
+  "slice_ops": [
+    {
+      "op": "initial",
+      "arg": null,
+      "error": null,
+      "value": "[a]",
+      "get_slice": [
+        "a"
+      ],
+      "getter": {
+        "value": [
+          "a"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "one",
+      "error": null,
+      "value": "[a,one]",
+      "get_slice": [
+        "a",
+        "one"
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "one"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "x",
+      "error": null,
+      "value": "[a,one,x]",
+      "get_slice": [
+        "a",
+        "one",
+        "x"
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "one",
+          "x"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "\"q\"",
+      "error": null,
+      "value": "[a,one,x,\"\"\"q\"\"\"]",
+      "get_slice": [
+        "a",
+        "one",
+        "x",
+        "\"q\""
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "one",
+          "x",
+          "\"q\""
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": " padded ",
+      "error": null,
+      "value": "[a,one,x,\"\"\"q\"\"\",\" padded \"]",
+      "get_slice": [
+        "a",
+        "one",
+        "x",
+        "\"q\"",
+        " padded "
+      ],
+      "getter": {
+        "value": [
+          "a",
+          "one",
+          "x",
+          "\"q\"",
+          " padded "
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "one",
+        "x",
+        "\"q\""
+      ],
+      "error": null,
+      "value": "[one,x,\"\"\"q\"\"\"]",
+      "get_slice": [
+        "one",
+        "x",
+        "\"q\""
+      ],
+      "getter": {
+        "value": [
+          "one",
+          "x",
+          "\"q\""
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [],
+      "error": null,
+      "value": "[]",
+      "get_slice": [],
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "op": "set",
+      "arg": "one,two",
+      "error": null,
+      "value": "[\"one,two\"]",
+      "get_slice": [
+        "one,two"
+      ],
+      "getter": {
+        "value": [
+          "one,two"
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "arg": "one,two",
+      "error": null,
+      "value": "[\"one,two\",\"one,two\"]",
+      "get_slice": [
+        "one,two",
+        "one,two"
+      ],
+      "getter": {
+        "value": [
+          "one,two",
+          "one,two"
+        ]
+      }
+    }
+  ]
+}

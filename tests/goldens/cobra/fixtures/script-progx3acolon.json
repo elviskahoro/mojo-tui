@@ -1,0 +1,16 @@
+{
+  "name": "script-progx3acolon",
+  "config": {},
+  "root": {
+    "use": "prog:colon",
+    "short": "Program",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "sub",
+        "short": "Sub command",
+        "runnable": true
+      }
+    ]
+  }
+}

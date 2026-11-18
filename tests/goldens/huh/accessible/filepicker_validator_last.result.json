@@ -1,0 +1,5 @@
+{
+  "error": null,
+  "stdin": "README.md\nmain.go\n",
+  "value": "main.go"
+}

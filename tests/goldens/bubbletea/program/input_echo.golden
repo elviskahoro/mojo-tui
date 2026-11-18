@@ -1,0 +1,19 @@
+[?2026$p[?2027$p[?25l[?2004h[?1004h[>4;2m[>1u[?u[Jlog[Jlog
+tea.KeyPressMsg "a"[A[Jlog
+tea.KeyPressMsg "a"
+tea.KeyPressMsg "up"[2A[Jlog
+tea.KeyPressMsg "a"
+tea.KeyPressMsg "up"
+tea.PasteStartMsg {}
+tea.PasteMsg "pasted
+tea.PasteEndMsg {}[5A[Jtea.KeyPressMsg "a"
+tea.KeyPressMsg "up"
+tea.PasteStartMsg {}
+tea.PasteMsg "pasted
+tea.PasteEndMsg {}
+tea.FocusMsg {}[5A[Jtea.KeyPressMsg "a"
+tea.KeyPressMsg "up"
+tea.PasteStartMsg {}
+tea.PasteMsg "pasted
+tea.PasteEndMsg {}
+tea.FocusMsg {}[>4m[<1u[J[?25h[?2004l[?1004l

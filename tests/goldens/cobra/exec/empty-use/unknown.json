@@ -1,0 +1,14 @@
+{
+  "fixture": "empty-use",
+  "argv": [
+    "x"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "Error: unknown command \"x\" for \"\"\nRun ' --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"x\" for \"\"",
+  "command_path": "",
+  "changed_flags": []
+}

@@ -1,0 +1,655 @@
+{
+  "cases": [
+    {
+      "term": "a",
+      "default_filter": [
+        {
+          "Index": 0,
+          "MatchedIndexes": [
+            0
+          ]
+        },
+        {
+          "Index": 1,
+          "MatchedIndexes": [
+            0
+          ]
+        },
+        {
+          "Index": 2,
+          "MatchedIndexes": [
+            0
+          ]
+        },
+        {
+          "Index": 10,
+          "MatchedIndexes": [
+            1
+          ]
+        },
+        {
+          "Index": 21,
+          "MatchedIndexes": [
+            1
+          ]
+        },
+        {
+          "Index": 3,
+          "MatchedIndexes": [
+            1
+          ]
+        },
+        {
+          "Index": 24,
+          "MatchedIndexes": [
+            1
+          ]
+        },
+        {
+          "Index": 14,
+          "MatchedIndexes": [
+            2
+          ]
+        },
+        {
+          "Index": 16,
+          "MatchedIndexes": [
+            2
+          ]
+        },
+        {
+          "Index": 9,
+          "MatchedIndexes": [
+            2
+          ]
+        },
+        {
+          "Index": 4,
+          "MatchedIndexes": [
+            2
+          ]
+        },
+        {
+          "Index": 15,
+          "MatchedIndexes": [
+            2
+          ]
+        },
+        {
+          "Index": 11,
+          "MatchedIndexes": [
+            2
+          ]
+        },
+        {
+          "Index": 23,
+          "MatchedIndexes": [
+            4
+          ]
+        }
+      ],
+      "unsorted_filter": [
+        {
+          "Index": 0,
+          "MatchedIndexes": [
+            0
+          ]
+        },
+        {
+          "Index": 1,
+          "MatchedIndexes": [
+            0
+          ]
+        },
+        {
+          "Index": 2,
+          "MatchedIndexes": [
+            0
+          ]
+        },
+        {
+          "Index": 3,
+          "MatchedIndexes": [
+            1
+          ]
+        },
+        {
+          "Index": 4,
+          "MatchedIndexes": [
+            2
+          ]
+        },
+        {
+          "Index": 9,
+          "MatchedIndexes": [
+            2
+          ]
+        },
+        {
+          "Index": 10,
+          "MatchedIndexes": [
+            1
+          ]
+        },
+        {
+          "Index": 11,
+          "MatchedIndexes": [
+            2
+          ]
+        },
+        {
+          "Index": 14,
+          "MatchedIndexes": [
+            2
+          ]
+        },
+        {
+          "Index": 15,
+          "MatchedIndexes": [
+            2
+          ]
+        },
+        {
+          "Index": 16,
+          "MatchedIndexes": [
+            2
+          ]
+        },
+        {
+          "Index": 21,
+          "MatchedIndexes": [
+            1
+          ]
+        },
+        {
+          "Index": 23,
+          "MatchedIndexes": [
+            4
+          ]
+        },
+        {
+          "Index": 24,
+          "MatchedIndexes": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "ap",
+      "default_filter": [
+        {
+          "Index": 0,
+          "MatchedIndexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "Index": 1,
+          "MatchedIndexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "Index": 24,
+          "MatchedIndexes": [
+            1,
+            2
+          ]
+        },
+        {
+          "Index": 14,
+          "MatchedIndexes": [
+            2,
+            3
+          ]
+        },
+        {
+          "Index": 15,
+          "MatchedIndexes": [
+            2,
+            3
+          ]
+        }
+      ],
+      "unsorted_filter": [
+        {
+          "Index": 0,
+          "MatchedIndexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "Index": 1,
+          "MatchedIndexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "Index": 14,
+          "MatchedIndexes": [
+            2,
+            3
+          ]
+        },
+        {
+          "Index": 15,
+          "MatchedIndexes": [
+            2,
+            3
+          ]
+        },
+        {
+          "Index": 24,
+          "MatchedIndexes": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "an",
+      "default_filter": [
+        {
+          "Index": 21,
+          "MatchedIndexes": [
+            1,
+            2
+          ]
+        },
+        {
+          "Index": 3,
+          "MatchedIndexes": [
+            1,
+            2
+          ]
+        },
+        {
+          "Index": 9,
+          "MatchedIndexes": [
+            2,
+            3
+          ]
+        },
+        {
+          "Index": 11,
+          "MatchedIndexes": [
+            2,
+            5
+          ]
+        },
+        {
+          "Index": 23,
+          "MatchedIndexes": [
+            4,
+            7
+          ]
+        }
+      ],
+      "unsorted_filter": [
+        {
+          "Index": 3,
+          "MatchedIndexes": [
+            1,
+            2
+          ]
+        },
+        {
+          "Index": 9,
+          "MatchedIndexes": [
+            2,
+            3
+          ]
+        },
+        {
+          "Index": 11,
+          "MatchedIndexes": [
+            2,
+            5
+          ]
+        },
+        {
+          "Index": 21,
+          "MatchedIndexes": [
+            1,
+            2
+          ]
+        },
+        {
+          "Index": 23,
+          "MatchedIndexes": [
+            4,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "term": "berry",
+      "default_filter": [
+        {
+          "Index": 9,
+          "MatchedIndexes": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "Index": 12,
+          "MatchedIndexes": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "Index": 4,
+          "MatchedIndexes": [
+            0,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "Index": 5,
+          "MatchedIndexes": [
+            0,
+            3,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "unsorted_filter": [
+        {
+          "Index": 4,
+          "MatchedIndexes": [
+            0,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "Index": 5,
+          "MatchedIndexes": [
+            0,
+            3,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "Index": 9,
+          "MatchedIndexes": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "Index": 12,
+          "MatchedIndexes": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "term": "ry",
+      "default_filter": [
+        {
+          "Index": 9,
+          "MatchedIndexes": [
+            1,
+            8
+          ]
+        },
+        {
+          "Index": 6,
+          "MatchedIndexes": [
+            3,
+            5
+          ]
+        },
+        {
+          "Index": 5,
+          "MatchedIndexes": [
+            6,
+            8
+          ]
+        },
+        {
+          "Index": 4,
+          "MatchedIndexes": [
+            7,
+            9
+          ]
+        },
+        {
+          "Index": 12,
+          "MatchedIndexes": [
+            4,
+            9
+          ]
+        }
+      ],
+      "unsorted_filter": [
+        {
+          "Index": 4,
+          "MatchedIndexes": [
+            7,
+            9
+          ]
+        },
+        {
+          "Index": 5,
+          "MatchedIndexes": [
+            6,
+            8
+          ]
+        },
+        {
+          "Index": 6,
+          "MatchedIndexes": [
+            3,
+            5
+          ]
+        },
+        {
+          "Index": 9,
+          "MatchedIndexes": [
+            1,
+            8
+          ]
+        },
+        {
+          "Index": 12,
+          "MatchedIndexes": [
+            4,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "term": "xyz",
+      "default_filter": [],
+      "unsorted_filter": []
+    },
+    {
+      "term": "Gr",
+      "default_filter": [
+        {
+          "Index": 14,
+          "MatchedIndexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "Index": 15,
+          "MatchedIndexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "Index": 11,
+          "MatchedIndexes": [
+            3,
+            7
+          ]
+        }
+      ],
+      "unsorted_filter": [
+        {
+          "Index": 11,
+          "MatchedIndexes": [
+            3,
+            7
+          ]
+        },
+        {
+          "Index": 14,
+          "MatchedIndexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "Index": 15,
+          "MatchedIndexes": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "ee",
+      "default_filter": [
+        {
+          "Index": 12,
+          "MatchedIndexes": [
+            0,
+            3
+          ]
+        },
+        {
+          "Index": 23,
+          "MatchedIndexes": [
+            1,
+            8
+          ]
+        },
+        {
+          "Index": 20,
+          "MatchedIndexes": [
+            4,
+            5
+          ]
+        },
+        {
+          "Index": 7,
+          "MatchedIndexes": [
+            2,
+            4
+          ]
+        },
+        {
+          "Index": 5,
+          "MatchedIndexes": [
+            3,
+            5
+          ]
+        }
+      ],
+      "unsorted_filter": [
+        {
+          "Index": 5,
+          "MatchedIndexes": [
+            3,
+            5
+          ]
+        },
+        {
+          "Index": 7,
+          "MatchedIndexes": [
+            2,
+            4
+          ]
+        },
+        {
+          "Index": 12,
+          "MatchedIndexes": [
+            0,
+            3
+          ]
+        },
+        {
+          "Index": 20,
+          "MatchedIndexes": [
+            4,
+            5
+          ]
+        },
+        {
+          "Index": 23,
+          "MatchedIndexes": [
+            1,
+            8
+          ]
+        }
+      ]
+    }
+  ],
+  "targets": [
+    "Apple",
+    "Apricot",
+    "Avocado",
+    "Banana",
+    "Blackberry",
+    "Blueberry",
+    "Cherry",
+    "Clementine",
+    "Coconut",
+    "Cranberry",
+    "Date",
+    "Dragonfruit",
+    "Elderberry",
+    "Fig",
+    "Grape",
+    "Grapefruit",
+    "Guava",
+    "Kiwi",
+    "Lemon",
+    "Lime",
+    "Lychee",
+    "Mango",
+    "Melon",
+    "Nectarine",
+    "Papaya"
+  ]
+}

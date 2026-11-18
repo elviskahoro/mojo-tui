@@ -1,0 +1,12 @@
+{
+  "method": "find",
+  "argv": [
+    "--persist",
+    "bar"
+  ],
+  "command_path": "c bar",
+  "args": [
+    "--persist"
+  ],
+  "error": null
+}

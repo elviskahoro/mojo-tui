@@ -1,0 +1,64 @@
+{
+  "input": {
+    "name": "invalid_00",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "time",
+        "name": "flag",
+        "short": "f",
+        "default": "2020-02-02T02:02:02Z",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=2022-01-01 01:01:01"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"2022-01-01 01:01:01\" for \"-f, --flag\" flag: invalid time format `2022-01-01 01:01:01` must be one of: `2006-01-02T15:04:05.999999999Z07:00`, `Mon, 02 Jan 2006 15:04:05 -0700`",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "2022-01-01 01:01:01",
+      "cause": "invalid time format `2022-01-01 01:01:01` must be one of: `2006-01-02T15:04:05.999999999Z07:00`, `Mon, 02 Jan 2006 15:04:05 -0700`"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "time",
+        "value": "2020-02-02T02:02:02Z",
+        "def_value": "2020-02-02T02:02:02Z",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "2020-02-02T02:02:02Z"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag time   the flag (default 2020-02-02T02:02:02Z)\n"
+  }
+}

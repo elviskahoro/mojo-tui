@@ -1,0 +1,346 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "bool",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "usage_line": "      --flag[=true|false]   usage text\n",
+      "getter": {
+        "value": false
+      },
+      "is_bool_flag": true
+    },
+    {
+      "default": "true",
+      "type": "bool",
+      "def_value": "true",
+      "no_opt_def_val": "true",
+      "usage_line": "      --flag[=true|false]   usage text (default true)\n",
+      "getter": {
+        "value": true
+      },
+      "is_bool_flag": true
+    },
+    {
+      "default": "false",
+      "type": "bool",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "usage_line": "      --flag[=true|false]   usage text\n",
+      "getter": {
+        "value": false
+      },
+      "is_bool_flag": true
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "true",
+      "error": null,
+      "value": "true",
+      "getter": {
+        "value": true
+      }
+    },
+    {
+      "input": "1",
+      "error": null,
+      "value": "true",
+      "getter": {
+        "value": true
+      }
+    },
+    {
+      "input": "t",
+      "error": null,
+      "value": "true",
+      "getter": {
+        "value": true
+      }
+    },
+    {
+      "input": "T",
+      "error": null,
+      "value": "true",
+      "getter": {
+        "value": true
+      }
+    },
+    {
+      "input": "TRUE",
+      "error": null,
+      "value": "true",
+      "getter": {
+        "value": true
+      }
+    },
+    {
+      "input": "True",
+      "error": null,
+      "value": "true",
+      "getter": {
+        "value": true
+      }
+    },
+    {
+      "input": "0",
+      "error": null,
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "f",
+      "error": null,
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "F",
+      "error": null,
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "FALSE",
+      "error": null,
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "False",
+      "error": null,
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "false",
+      "error": null,
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "yes",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "tRUE",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "2",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "on",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": " true",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "true ",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    }
+  ],
+  "kind": "bool",
+  "sequential_value_set": [
+    {
+      "input": "true",
+      "error": null,
+      "value": "true",
+      "getter": {
+        "value": true
+      }
+    },
+    {
+      "input": "1",
+      "error": null,
+      "value": "true",
+      "getter": {
+        "value": true
+      }
+    },
+    {
+      "input": "t",
+      "error": null,
+      "value": "true",
+      "getter": {
+        "value": true
+      }
+    },
+    {
+      "input": "T",
+      "error": null,
+      "value": "true",
+      "getter": {
+        "value": true
+      }
+    },
+    {
+      "input": "TRUE",
+      "error": null,
+      "value": "true",
+      "getter": {
+        "value": true
+      }
+    },
+    {
+      "input": "True",
+      "error": null,
+      "value": "true",
+      "getter": {
+        "value": true
+      }
+    },
+    {
+      "input": "0",
+      "error": null,
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "f",
+      "error": null,
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "F",
+      "error": null,
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "FALSE",
+      "error": null,
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "False",
+      "error": null,
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "false",
+      "error": null,
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "yes",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "tRUE",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "2",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "on",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": " true",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    },
+    {
+      "input": "true ",
+      "error": "must be true or false",
+      "value": "false",
+      "getter": {
+        "value": false
+      }
+    }
+  ]
+}

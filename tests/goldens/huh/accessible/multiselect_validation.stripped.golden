@@ -1,0 +1,15 @@
+At least one 
+Select up to 2 options.
+1.   x
+2.   y
+0.   Confirm selection
+Enter a number between 0 and 2: select something
+1.   x
+2.   y
+0.   Confirm selection
+Enter a number between 0 and 2: 
+1.   x
+2. ✓ y
+0.   Confirm selection
+Enter a number between 0 and 2: Invalid: must be a number between 0 and 2
+Enter a number between 0 and 2: 

@@ -1,0 +1,5 @@
+Usage:
+  root arbitrary [flags]
+
+Flags:
+  -h, --help[=true|false]   help for arbitrary

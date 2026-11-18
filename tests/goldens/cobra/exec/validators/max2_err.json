@@ -1,0 +1,17 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "max2",
+    "a",
+    "b",
+    "c"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root max2 [flags]\n\nFlags:\n  -h, --help[=true|false]   help for max2\n\n",
+  "err": "Error: accepts at most 2 arg(s), received 3\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "accepts at most 2 arg(s), received 3",
+  "command_path": "root max2",
+  "changed_flags": []
+}

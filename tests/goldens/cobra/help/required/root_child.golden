@@ -1,0 +1,9 @@
+Usage:
+  root child [flags]
+
+Flags:
+  -h, --help[=true|false]   help for child
+
+Global Flags:
+      --foo1 string   
+      --foo2 string

@@ -1,0 +1,36 @@
+{
+  "observations": [
+    {
+      "step": "NewFlagSet usage output",
+      "value": "Usage of test:\n      --testflag[=true|false]   a test flag\n"
+    },
+    {
+      "step": "Init usage output",
+      "value": "Usage of test-init:\n      --testflag[=true|false]   a test flag\n"
+    },
+    {
+      "step": "zero-value set parse error",
+      "value": {
+        "message": "unknown flag: --nope",
+        "go_type": "*pflag.NotExistError",
+        "kind": "UNKNOWN_FLAG",
+        "is_usage_error": true,
+        "specified_name": "nope",
+        "specified_shorthands": ""
+      }
+    },
+    {
+      "step": "zero-value set output",
+      "value": ""
+    },
+    {
+      "step": "zero-value set name",
+      "value": ""
+    }
+  ],
+  "steps": [
+    "NewFlagSet(test) + Bool testflag; Usage()",
+    "var FlagSet; Init(test-init); Bool testflag; Usage()",
+    "zero FlagSet; Bool x; Parse(--nope)"
+  ]
+}

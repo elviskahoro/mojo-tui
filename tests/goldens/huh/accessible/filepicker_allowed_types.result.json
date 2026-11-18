@@ -1,0 +1,5 @@
+{
+  "error": null,
+  "stdin": "notes.txt\nmain.go\n",
+  "value": "main.go"
+}

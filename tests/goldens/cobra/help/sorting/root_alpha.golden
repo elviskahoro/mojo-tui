@@ -1,0 +1,7 @@
+a
+
+Usage:
+  root alpha [flags]
+
+Flags:
+  -h, --help[=true|false]   help for alpha

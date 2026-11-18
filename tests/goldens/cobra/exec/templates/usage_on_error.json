@@ -1,0 +1,14 @@
+{
+  "fixture": "templates",
+  "argv": [
+    "u"
+  ],
+  "writers": "set",
+  "out": "run: root u args=[]\nUSAGE root u [flags]\n\n",
+  "err": "Error: fail\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "fail",
+  "command_path": "root u",
+  "changed_flags": []
+}

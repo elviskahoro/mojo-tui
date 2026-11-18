@@ -1,0 +1,23 @@
+{
+  "input": {
+    "name": "custom_bool_omits_default",
+    "set": {
+      "name": "print defaults custom bool",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "custom_bool",
+        "name": "custom-bool",
+        "usage": "custom bool value implementation"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0
+  ]
+}

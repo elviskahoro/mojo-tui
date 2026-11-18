@@ -1,0 +1,168 @@
+{
+  "name": "validators",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "noargs",
+        "runnable": true,
+        "args": {
+          "kind": "no_args"
+        }
+      },
+      {
+        "use": "noargs-valid",
+        "runnable": true,
+        "args": {
+          "kind": "no_args"
+        },
+        "valid_args": [
+          "one",
+          "two",
+          "three"
+        ]
+      },
+      {
+        "use": "arbitrary",
+        "runnable": true,
+        "args": {
+          "kind": "arbitrary"
+        },
+        "valid_args": [
+          "one",
+          "two",
+          "three"
+        ]
+      },
+      {
+        "use": "onlyvalid",
+        "runnable": true,
+        "args": {
+          "kind": "only_valid"
+        },
+        "valid_args": [
+          "one\tthe first",
+          "two",
+          "three"
+        ]
+      },
+      {
+        "use": "onlyvalid-empty",
+        "runnable": true,
+        "args": {
+          "kind": "only_valid"
+        }
+      },
+      {
+        "use": "nodup",
+        "runnable": true,
+        "args": {
+          "kind": "no_duplicates"
+        }
+      },
+      {
+        "use": "min2",
+        "runnable": true,
+        "args": {
+          "kind": "minimum_n",
+          "n": 2
+        }
+      },
+      {
+        "use": "min1",
+        "runnable": true,
+        "args": {
+          "kind": "minimum_n",
+          "n": 1
+        }
+      },
+      {
+        "use": "max2",
+        "runnable": true,
+        "args": {
+          "kind": "maximum_n",
+          "n": 2
+        }
+      },
+      {
+        "use": "exact2",
+        "runnable": true,
+        "args": {
+          "kind": "exact",
+          "n": 2
+        }
+      },
+      {
+        "use": "exact1",
+        "runnable": true,
+        "args": {
+          "kind": "exact",
+          "n": 1
+        }
+      },
+      {
+        "use": "range",
+        "runnable": true,
+        "args": {
+          "kind": "range",
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "use": "exactvalid",
+        "runnable": true,
+        "args": {
+          "kind": "exact_valid",
+          "n": 2
+        },
+        "valid_args": [
+          "one",
+          "two",
+          "three"
+        ]
+      },
+      {
+        "use": "matchall",
+        "runnable": true,
+        "args": {
+          "kind": "match_all",
+          "all": [
+            {
+              "kind": "range",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "kind": "only_valid"
+            },
+            {
+              "kind": "no_duplicates"
+            }
+          ]
+        },
+        "valid_args": [
+          "one",
+          "two",
+          "three"
+        ]
+      },
+      {
+        "use": "legacy",
+        "runnable": true
+      },
+      {
+        "use": "legacy-parent",
+        "runnable": true,
+        "commands": [
+          {
+            "use": "kid",
+            "runnable": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "input": {
+    "name": "args_len_at_dash_middle",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "b",
+        "usage": "b usage"
+      }
+    ],
+    "args": [
+      "x",
+      "--b",
+      "y",
+      "--",
+      "z",
+      "--b"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [
+      "x",
+      "y",
+      "z",
+      "--b"
+    ],
+    "n_arg": 4,
+    "args_len_at_dash": 2,
+    "n_flag": 1,
+    "visit_all_order": [
+      "b"
+    ],
+    "visit_order": [
+      "b"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "b",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      }
+    ],
+    "flag_usages": "      --b[=true|false]   b usage\n"
+  }
+}

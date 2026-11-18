@@ -1,0 +1,103 @@
+[
+  {
+    "field": "GoToTop",
+    "keys": [
+      "g"
+    ],
+    "keys_nil": false,
+    "help_key": "g",
+    "help_desc": "first",
+    "enabled": true
+  },
+  {
+    "field": "GoToLast",
+    "keys": [
+      "G"
+    ],
+    "keys_nil": false,
+    "help_key": "G",
+    "help_desc": "last",
+    "enabled": true
+  },
+  {
+    "field": "Down",
+    "keys": [
+      "j",
+      "down",
+      "ctrl+n"
+    ],
+    "keys_nil": false,
+    "help_key": "j",
+    "help_desc": "down",
+    "enabled": true
+  },
+  {
+    "field": "Up",
+    "keys": [
+      "k",
+      "up",
+      "ctrl+p"
+    ],
+    "keys_nil": false,
+    "help_key": "k",
+    "help_desc": "up",
+    "enabled": true
+  },
+  {
+    "field": "PageUp",
+    "keys": [
+      "K",
+      "pgup"
+    ],
+    "keys_nil": false,
+    "help_key": "pgup",
+    "help_desc": "page up",
+    "enabled": true
+  },
+  {
+    "field": "PageDown",
+    "keys": [
+      "J",
+      "pgdown"
+    ],
+    "keys_nil": false,
+    "help_key": "pgdown",
+    "help_desc": "page down",
+    "enabled": true
+  },
+  {
+    "field": "Back",
+    "keys": [
+      "h",
+      "backspace",
+      "left",
+      "esc"
+    ],
+    "keys_nil": false,
+    "help_key": "h",
+    "help_desc": "back",
+    "enabled": true
+  },
+  {
+    "field": "Open",
+    "keys": [
+      "l",
+      "right",
+      "enter"
+    ],
+    "keys_nil": false,
+    "help_key": "l",
+    "help_desc": "open",
+    "enabled": true
+  },
+  {
+    "field": "Select",
+    "keys": [
+      "enter"
+    ],
+    "keys_nil": false,
+    "help_key": "enter",
+    "help_desc": "select",
+    "enabled": true
+  }
+]

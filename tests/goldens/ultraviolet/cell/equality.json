@@ -1,0 +1,17 @@
+{
+  "title": "cell equality",
+  "cases": [
+    {"a":["a",1],"a_is_zero":false,"b":["a",1],"b_is_zero":false,"equal":true,"name":"equal plain"},
+    {"a":["a",1],"a_is_zero":false,"b":["b",1],"b_is_zero":false,"equal":false,"name":"different content"},
+    {"a":["a",1],"a_is_zero":false,"b":["a",2],"b_is_zero":false,"equal":false,"name":"different width"},
+    {"a":{"c":"a","style":{"fg":{"go_type":"ansi.BasicColor","rgba":"#800000ff"},"sgr":"\u001b[31m"},"w":1},"a_is_zero":false,"b":{"c":"a","style":{"fg":{"go_type":"color.RGBA","rgba":"#800000ff"},"sgr":"\u001b[38;2;128;0;0m"},"w":1},"b_is_zero":false,"equal":true,"name":"same color different types"},
+    {"a":{"c":"a","style":{"fg":{"go_type":"ansi.RGBColor","rgba":"#010203ff"},"sgr":"\u001b[38;2;1;2;3m"},"w":1},"a_is_zero":false,"b":{"c":"a","style":{"fg":{"go_type":"color.RGBA","rgba":"#010203ff"},"sgr":"\u001b[38;2;1;2;3m"},"w":1},"b_is_zero":false,"equal":true,"name":"rgb vs rgba same value"},
+    {"a":["a",1],"a_is_zero":false,"b":{"c":"a","style":{"fg":{"go_type":"color.RGBA","rgba":"#000000ff"},"sgr":"\u001b[38;2;0;0;0m"},"w":1},"b_is_zero":false,"equal":false,"name":"nil vs black"},
+    {"a":{"c":"a","link":{"params":"","url":"a"},"w":1},"a_is_zero":false,"b":{"c":"a","link":{"params":"","url":"b"},"w":1},"b_is_zero":false,"equal":false,"name":"different link"},
+    {"a":{"c":"a","link":{"params":"id=1","url":"a"},"w":1},"a_is_zero":false,"b":{"c":"a","link":{"params":"","url":"a"},"w":1},"b_is_zero":false,"equal":false,"name":"link params"},
+    {"a":["",0],"a_is_zero":true,"b":[" ",1],"b_is_zero":false,"equal":false,"name":"zero vs empty"},
+    {"a":["",0],"a_is_zero":true,"b":["",0],"b_is_zero":true,"equal":true,"name":"zero vs zero"},
+    {"a":{"c":"a","style":{"attrs":1,"sgr":"\u001b[1m"},"w":1},"a_is_zero":false,"b":["a",1],"b_is_zero":false,"equal":false,"name":"attrs differ"},
+    {"a":{"c":"a","style":{"sgr":"\u001b[4:3m","underline":3},"w":1},"a_is_zero":false,"b":{"c":"a","style":{"sgr":"\u001b[4m","underline":1},"w":1},"b_is_zero":false,"equal":false,"name":"underline differs"}
+  ]
+}

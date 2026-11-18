@@ -1,0 +1,107 @@
+.TH SIMPLE 1 "1970-01-01" "simple" "Short help"
+.SH NAME
+simple - Short help
+.SH SYNOPSIS
+\fBsimple\fP [\fIoptions\&.\&.\&.\fP] [\fIargument\&.\&.\&.\fP]
+.SH DESCRIPTION
+Long help
+.SH OPTIONS
+.TP
+\fB--bool1\fP
+a bool flag
+.TP
+\fB--bool2\fP
+a bool flag
+.TP
+\fB--b --bool3\fP
+a bool flag
+.TP
+\fB--float1\fP
+a float flag
+.TP
+\fB--float2\fP
+a float flag
+.TP
+\fB--f --float3\fP
+a float flag
+.TP
+\fB--z --hidden\fP
+a bool flag
+.TP
+\fB--int1\fP
+an int flag
+.TP
+\fB--int2\fP
+an int flag
+.TP
+\fB--i --int3\fP
+an int flag
+.TP
+\fB--no-help\fP
+.TP
+\fB--string1\fP
+a string flag
+.TP
+\fB--string2\fP
+a string flag
+.TP
+\fB--s --string3\fP
+a string flag
+.SH COMMANDS
+.TP
+\fBcompletion\fP
+.RS 4
+Generate the autocompletion script for the specified shell
+.RE
+.TP
+\fBCOMMANDS\fP
+.RS 4
+\fBbash\fP
+.RS 4
+Generate the autocompletion script for bash
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--no-descriptions\fP
+disable completion descriptions
+.RE
+.TP
+\fBfish\fP
+.RS 4
+Generate the autocompletion script for fish
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--no-descriptions\fP
+disable completion descriptions
+.RE
+.TP
+\fBpowershell\fP
+.RS 4
+Generate the autocompletion script for powershell
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--no-descriptions\fP
+disable completion descriptions
+.RE
+.TP
+\fBzsh\fP
+.RS 4
+Generate the autocompletion script for zsh
+.RE
+.TP
+\fBOPTIONS\fP
+.RS 4
+\fB--no-descriptions\fP
+disable completion descriptions
+.RE
+.RE
+.TP
+\fBhelp\fP [command]
+.RS 4
+Help about any command
+.RE

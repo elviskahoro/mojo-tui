@@ -1,0 +1,85 @@
+{
+  "final_flags": [
+    {
+      "name": "shared",
+      "shorthand": "",
+      "type": "string",
+      "value": "child",
+      "def_value": "child",
+      "no_opt_def_val": "",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": "child"
+      }
+    },
+    {
+      "name": "vee",
+      "shorthand": "x",
+      "type": "int",
+      "value": "0",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "name": "xray",
+      "shorthand": "x",
+      "type": "bool",
+      "value": "false",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": false
+      }
+    }
+  ],
+  "ops": [
+    {
+      "op": "define",
+      "args": [
+        "string",
+        "shared",
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "xray",
+        "x"
+      ],
+      "output": ""
+    },
+    {
+      "op": "add_flag_set",
+      "args": [
+        "parent"
+      ],
+      "panic": "unable to redefine 'x' shorthand in \"child\" flagset: it's already used for \"xray\" flag",
+      "output": "unable to redefine 'x' shorthand in \"child\" flagset: it's already used for \"xray\" flag"
+    },
+    {
+      "op": "add_flag_set",
+      "args": [
+        "nil"
+      ],
+      "output": ""
+    }
+  ],
+  "set_name": "child"
+}

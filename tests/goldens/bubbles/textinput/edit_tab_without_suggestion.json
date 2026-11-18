@@ -1,0 +1,16 @@
+[
+  {
+    "step": "SetValue(\"abc\") SetCursor(3)",
+    "value": "abc",
+    "position": 3,
+    "err": "",
+    "view_plain": "> abc "
+  },
+  {
+    "step": "tab",
+    "value": "abc",
+    "position": 3,
+    "err": "",
+    "view_plain": "> abc "
+  }
+]

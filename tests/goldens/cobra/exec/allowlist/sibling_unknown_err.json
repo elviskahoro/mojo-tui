@@ -1,0 +1,15 @@
+{
+  "fixture": "allowlist",
+  "argv": [
+    "sibling",
+    "--unknown"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root sibling [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sibling\n\n",
+  "err": "Error: unknown flag: --unknown\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown flag: --unknown",
+  "command_path": "root sibling",
+  "changed_flags": []
+}

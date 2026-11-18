@@ -1,0 +1,28 @@
+
+  [38;2;223;219;221mShort help[m                                                                    
+         
+  [1;38;2;107;80;255mUSAGE[m  
+         
+  [48;2;47;46;54m                              [m
+  [48;2;47;46;54m  [m[38;2;223;219;221;48;2;47;46;54m[38;2;114;114;255;48;2;47;46;54msimple[m[38;2;96;95;107;48;2;47;46;54m [command][m[38;2;96;95;107;48;2;47;46;54m [--flags][m[m[48;2;47;46;54m  [m
+  [48;2;47;46;54m                              [m
+            
+  [1;38;2;107;80;255mCOMMANDS[m  
+            
+    [38;2;255;121;208mcompletion[m[38;2;96;95;107m [command][m  [38;2;223;219;221mGenerate the autocompletion script for the specified shell[m
+    [38;2;255;121;208mhelp[m[38;2;96;95;107m [command][m        [38;2;223;219;221mHelp about any command[m
+    [38;2;255;121;208msub-cmd[m               [38;2;223;219;221mA sub command[m
+               
+  [1;38;2;107;80;255mFIRST GROUP[m  
+               
+    [38;2;255;121;208msub-cmd-2[m             [38;2;223;219;221mA sub command[m
+                
+  [1;38;2;107;80;255mSECOND GROUP[m  
+                
+    [38;2;255;121;208msub-cmd-3[m             [38;2;223;219;221mA sub command[m
+         
+  [1;38;2;107;80;255mFLAGS[m  
+         
+    [38;2;18;199;143m-h --help[m             [38;2;223;219;221mHelp for simple[m
+    [38;2;18;199;143m-v --version[m          [38;2;223;219;221mVersion for simple[m
+

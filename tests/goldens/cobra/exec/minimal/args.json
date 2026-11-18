@@ -1,0 +1,15 @@
+{
+  "fixture": "minimal",
+  "argv": [
+    "a",
+    "b"
+  ],
+  "writers": "set",
+  "out": "run: min args=[\"a\",\"b\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "min",
+  "changed_flags": []
+}

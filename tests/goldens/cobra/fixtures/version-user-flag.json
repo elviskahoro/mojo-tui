@@ -1,0 +1,17 @@
+{
+  "name": "version-user-flag",
+  "config": {},
+  "root": {
+    "use": "root",
+    "version": "1.0.0",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "version",
+        "type": "bool",
+        "default": "false",
+        "usage": "user version flag"
+      }
+    ]
+  }
+}

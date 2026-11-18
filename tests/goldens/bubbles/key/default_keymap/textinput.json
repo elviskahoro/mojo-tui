@@ -1,0 +1,178 @@
+[
+  {
+    "field": "CharacterForward",
+    "keys": [
+      "right",
+      "ctrl+f"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "CharacterBackward",
+    "keys": [
+      "left",
+      "ctrl+b"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "WordForward",
+    "keys": [
+      "alt+right",
+      "ctrl+right",
+      "alt+f"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "WordBackward",
+    "keys": [
+      "alt+left",
+      "ctrl+left",
+      "alt+b"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "DeleteWordBackward",
+    "keys": [
+      "alt+backspace",
+      "ctrl+w",
+      "ctrl+backspace"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "DeleteWordForward",
+    "keys": [
+      "alt+delete",
+      "alt+d",
+      "ctrl+delete"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "DeleteAfterCursor",
+    "keys": [
+      "ctrl+k"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "DeleteBeforeCursor",
+    "keys": [
+      "ctrl+u"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "DeleteCharacterBackward",
+    "keys": [
+      "backspace",
+      "ctrl+h"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "DeleteCharacterForward",
+    "keys": [
+      "delete",
+      "ctrl+d"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "LineStart",
+    "keys": [
+      "home",
+      "ctrl+a"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "LineEnd",
+    "keys": [
+      "end",
+      "ctrl+e"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "Paste",
+    "keys": [
+      "ctrl+v"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "AcceptSuggestion",
+    "keys": [
+      "tab"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "NextSuggestion",
+    "keys": [
+      "down",
+      "ctrl+n"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  },
+  {
+    "field": "PrevSuggestion",
+    "keys": [
+      "up",
+      "ctrl+p"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  }
+]

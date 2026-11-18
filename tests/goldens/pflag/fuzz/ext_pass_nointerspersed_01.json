@@ -1,0 +1,850 @@
+{
+  "rows": [
+    {
+      "argv": [
+        "--unknown=1",
+        "--name=v"
+      ],
+      "error": null,
+      "args": [
+        "--unknown=1",
+        "--name=v"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-vab"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "verbose": "1"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-r",
+        "1e3",
+        "-t",
+        "-s"
+      ],
+      "error": "flag needs an argument: 's' in -s",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "ratio": "1000",
+        "tri": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "value",
+        "-t",
+        "value",
+        "--name",
+        "value",
+        "--name"
+      ],
+      "error": null,
+      "args": [
+        "value",
+        "-t",
+        "value",
+        "--name",
+        "value",
+        "--name"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-s"
+      ],
+      "error": "flag needs an argument: 's' in -s",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-t",
+        "-a"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "tri": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-vab",
+        "-s",
+        "1s",
+        "-ox",
+        "--",
+        "-h"
+      ],
+      "error": null,
+      "args": [
+        "-h"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "level": "9",
+        "list": "[1s]",
+        "opt": "dflt",
+        "verbose": "1"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "1e3",
+        "-x3",
+        "-d",
+        "-q"
+      ],
+      "error": null,
+      "args": [
+        "1e3",
+        "-x3",
+        "-d",
+        "-q"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-vab",
+        "-q",
+        "-s"
+      ],
+      "error": "flag needs an argument: 's' in -s",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "old": "true",
+        "verbose": "1"
+      },
+      "output": "Flag shorthand -q has been deprecated, use -a\nFlag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "-s",
+        "-vab",
+        "-r",
+        "-h",
+        "-n="
+      ],
+      "error": "invalid argument \"-h\" for \"-r, --ratio\" flag: must be a number",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "list": "[-vab]"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-q"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "old": "true"
+      },
+      "output": "Flag shorthand -q has been deprecated, use -a\nFlag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "-u",
+        "a,b",
+        "-ox",
+        "-1"
+      ],
+      "error": null,
+      "args": [
+        "-u",
+        "a,b",
+        "-ox",
+        "-1"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-ox",
+        "--name",
+        "1e3",
+        "-u",
+        "-n5",
+        "-t"
+      ],
+      "error": null,
+      "args": [
+        "-u",
+        "-n5",
+        "-t"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "level": "9",
+        "name": "1e3",
+        "opt": "dflt"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--old",
+        "--unknown=1",
+        "-u",
+        "1s",
+        "--tri=maybe",
+        "--"
+      ],
+      "error": null,
+      "args": [
+        "--unknown=1",
+        "-u",
+        "1s",
+        "--tri=maybe",
+        "--"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "old": "true"
+      },
+      "output": "Flag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "-n5",
+        "-ox",
+        "-o"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "level": "9",
+        "num": "5",
+        "opt": "dflt"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "1e3",
+        "-vv",
+        "--tri=maybe",
+        "-ab"
+      ],
+      "error": null,
+      "args": [
+        "1e3",
+        "-vv",
+        "--tri=maybe",
+        "-ab"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--old",
+        "--tri=maybe",
+        "-n5",
+        "-n",
+        "x",
+        "a,b"
+      ],
+      "error": "invalid argument \"x\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5",
+        "old": "true",
+        "tri": "maybe"
+      },
+      "output": "Flag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "--unknown=1",
+        "--tri=maybe",
+        "-r"
+      ],
+      "error": null,
+      "args": [
+        "--unknown=1",
+        "--tri=maybe",
+        "-r"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--unknown",
+        "-n",
+        "-n5"
+      ],
+      "error": null,
+      "args": [
+        "--unknown",
+        "-n",
+        "-n5"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-ox",
+        "-vv",
+        "--tri=maybe"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "level": "9",
+        "opt": "dflt",
+        "tri": "maybe",
+        "verbose": "2"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-s",
+        "-v"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "list": "[-v]"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "1s",
+        "-n"
+      ],
+      "error": null,
+      "args": [
+        "1s",
+        "-n"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-s",
+        "-n=",
+        "-1",
+        "-n",
+        "-vab",
+        "-ox"
+      ],
+      "error": null,
+      "args": [
+        "-1",
+        "-n",
+        "-vab",
+        "-ox"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "list": "[-n=]"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "a,b",
+        "--old",
+        "-v",
+        "--tri=maybe"
+      ],
+      "error": null,
+      "args": [
+        "a,b",
+        "--old",
+        "-v",
+        "--tri=maybe"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-o",
+        "-u",
+        "-vab",
+        "-n5",
+        "--name=v",
+        "1e3"
+      ],
+      "error": null,
+      "args": [
+        "-u",
+        "-vab",
+        "-n5",
+        "--name=v",
+        "1e3"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "opt": "dflt"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5",
+        "value",
+        "-q",
+        "-a"
+      ],
+      "error": null,
+      "args": [
+        "value",
+        "-q",
+        "-a"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "-v",
+        "-t",
+        "value"
+      ],
+      "error": null,
+      "args": [
+        "-1",
+        "-v",
+        "-t",
+        "value"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-x3",
+        "--name=v",
+        "--name"
+      ],
+      "error": null,
+      "args": [
+        "-3",
+        "--name=v",
+        "--name"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "level": "9"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "a,b",
+        "value",
+        "--"
+      ],
+      "error": null,
+      "args": [
+        "a,b",
+        "value",
+        "--"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-n5",
+        "-1"
+      ],
+      "error": null,
+      "args": [
+        "-1"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "num": "5"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-q",
+        "--unknown=1",
+        "-q",
+        "-a"
+      ],
+      "error": null,
+      "args": [
+        "--unknown=1",
+        "-q",
+        "-a"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "old": "true"
+      },
+      "output": "Flag shorthand -q has been deprecated, use -a\nFlag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "-a",
+        "-q",
+        "-ab"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true",
+        "beta": "true",
+        "old": "true"
+      },
+      "output": "Flag shorthand -q has been deprecated, use -a\nFlag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "-x3",
+        "-n",
+        "--old",
+        "--unknown"
+      ],
+      "error": null,
+      "args": [
+        "-3",
+        "-n",
+        "--old",
+        "--unknown"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "level": "9"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-uk",
+        "-uk",
+        "--old"
+      ],
+      "error": null,
+      "args": [
+        "-uk",
+        "-uk",
+        "--old"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name"
+      ],
+      "error": "flag needs an argument: --name",
+      "error_kind": "VALUE_REQUIRED",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--",
+        "--unknown",
+        "--name",
+        "-h",
+        "-a",
+        "-h"
+      ],
+      "error": null,
+      "args": [
+        "--unknown",
+        "--name",
+        "-h",
+        "-a",
+        "-h"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-q"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "old": "true"
+      },
+      "output": "Flag shorthand -q has been deprecated, use -a\nFlag --old has been deprecated, use --alpha\n"
+    },
+    {
+      "argv": [
+        "--name=v"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "name": "v"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--name=v",
+        "-t",
+        "--",
+        "-vab",
+        "--unknown=1",
+        "-1"
+      ],
+      "error": null,
+      "args": [
+        "-vab",
+        "--unknown=1",
+        "-1"
+      ],
+      "args_len_at_dash": 0,
+      "changed": {
+        "name": "v",
+        "tri": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u",
+        "-ox",
+        "-t",
+        "--"
+      ],
+      "error": null,
+      "args": [
+        "-u",
+        "-ox",
+        "-t",
+        "--"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1"
+      ],
+      "error": null,
+      "args": [
+        "-1"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "-uk"
+      ],
+      "error": null,
+      "args": [
+        "-1",
+        "-uk"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "--tri=maybe"
+      ],
+      "error": null,
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "tri": "maybe"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "-v",
+        "-n",
+        "--old"
+      ],
+      "error": "invalid argument \"--old\" for \"-n, --num\" flag: must be an integer",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "verbose": "1"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "x"
+      ],
+      "error": null,
+      "args": [
+        "x"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-a",
+        "a,b"
+      ],
+      "error": null,
+      "args": [
+        "a,b"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {
+        "alpha": "true"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "--tri=maybe",
+        "-r",
+        "-n5"
+      ],
+      "error": "invalid argument \"-n5\" for \"-r, --ratio\" flag: must be a number",
+      "error_kind": "INVALID_VALUE",
+      "args": [],
+      "args_len_at_dash": -1,
+      "changed": {
+        "tri": "maybe"
+      },
+      "output": ""
+    },
+    {
+      "argv": [
+        "value",
+        "-ab",
+        "-u",
+        "--unknown"
+      ],
+      "error": null,
+      "args": [
+        "value",
+        "-ab",
+        "-u",
+        "--unknown"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-u",
+        "--"
+      ],
+      "error": null,
+      "args": [
+        "-u",
+        "--"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    },
+    {
+      "argv": [
+        "-1",
+        "-vab",
+        "-s",
+        "-uk",
+        "--tri=maybe"
+      ],
+      "error": null,
+      "args": [
+        "-1",
+        "-vab",
+        "-s",
+        "-uk",
+        "--tri=maybe"
+      ],
+      "args_len_at_dash": -1,
+      "changed": {},
+      "output": ""
+    }
+  ],
+  "seed": 6,
+  "set": {
+    "name": "test",
+    "sort_flags": true,
+    "interspersed": false,
+    "unknown_flags": "pass",
+    "normalizer": "identity"
+  }
+}

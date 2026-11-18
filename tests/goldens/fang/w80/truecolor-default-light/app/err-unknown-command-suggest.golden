@@ -1,0 +1,11 @@
+          
+  [48;2;255;56;139m [m[1;38;2;255;250;241;48;2;255;56;139mERROR[m[48;2;255;56;139m [m 
+          
+  Unknown command "sevre" for "app"                                           
+                                                                              
+  Did you mean this?                                                          
+      serve                                                                   
+  .                                                                           
+
+  Try[38;2;12;179;127m --help [mfor usage.
+

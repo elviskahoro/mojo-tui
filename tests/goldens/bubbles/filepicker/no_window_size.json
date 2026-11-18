@@ -1,0 +1,35 @@
+[
+  {
+    "step": "no WindowSizeMsg",
+    "current_directory": "tree",
+    "highlighted_path": "tree/alpha",
+    "path": "",
+    "did_select_file": false,
+    "did_select_path": "",
+    "did_select_disabled_file": false,
+    "height": 0,
+    "view_plain": "> drwxr-xr-x alpha\n"
+  },
+  {
+    "step": "l into alpha",
+    "current_directory": "tree/alpha",
+    "highlighted_path": "tree/alpha/inner.go",
+    "path": "",
+    "did_select_file": false,
+    "did_select_path": "",
+    "did_select_disabled_file": false,
+    "height": 0,
+    "view_plain": "> -rw-r--r-- inner.go\n"
+  },
+  {
+    "step": "h, enter on alpha with DirAllowed (selects and descends)",
+    "current_directory": "tree/alpha",
+    "highlighted_path": "tree/alpha/inner.go",
+    "path": "tree/alpha",
+    "did_select_file": true,
+    "did_select_path": "tree/alpha",
+    "did_select_disabled_file": false,
+    "height": 0,
+    "view_plain": "> -rw-r--r-- inner.go\n"
+  }
+]

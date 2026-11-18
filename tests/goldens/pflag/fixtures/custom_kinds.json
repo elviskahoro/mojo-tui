@@ -1,0 +1,6 @@
+{
+  "custom": "flag_test.go customValue: int64; Set = strconv.ParseInt(s, 0, 64) (stores the parsed value even on error, returns the raw Go error); String = decimal; Type = custom",
+  "custom_bool": "flag_test.go customBoolFlagValue: Set = strconv.ParseBool (raw error); String = true/false; Type = custom-bool; IsBoolFlag = true",
+  "flagvar": "flag_test.go flagVar: list of strings; Set appends and never fails; String = Go fmt.Sprint of []string ([a b c]); Type = flagVar",
+  "tristate": "bool_test.go triStateValue: Set(\"maybe\") = maybe, else ParseBool (true->true, otherwise false, raw error returned after storing); String = maybe/true/false; Type = version; IsBoolFlag = true"
+}

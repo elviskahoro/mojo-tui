@@ -1,0 +1,22 @@
+{
+  "name": "groups-ungrouped-help",
+  "config": {},
+  "root": {
+    "use": "root",
+    "groups": [
+      {
+        "id": "g1",
+        "title": "Group 1:"
+      }
+    ],
+    "runnable": true,
+    "commands": [
+      {
+        "use": "a",
+        "short": "A",
+        "group_id": "g1",
+        "runnable": true
+      }
+    ]
+  }
+}

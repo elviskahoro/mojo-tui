@@ -1,0 +1,17 @@
+{
+  "name": "silence",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "silence_errors": true,
+    "silence_usage": true,
+    "commands": [
+      {
+        "use": "sub",
+        "runnable": true,
+        "run_error": "boom"
+      }
+    ]
+  }
+}

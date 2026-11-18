@@ -1,0 +1,60 @@
+{
+  "name": "stripflags",
+  "config": {},
+  "root": {
+    "use": "c",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "persist",
+        "shorthand": "p",
+        "type": "bool",
+        "default": "false",
+        "usage": "",
+        "persistent": true
+      },
+      {
+        "name": "int",
+        "shorthand": "i",
+        "type": "int",
+        "default": "-1",
+        "usage": ""
+      },
+      {
+        "name": "str",
+        "shorthand": "s",
+        "type": "string",
+        "usage": ""
+      },
+      {
+        "name": "bool",
+        "shorthand": "b",
+        "type": "bool",
+        "default": "false",
+        "usage": ""
+      }
+    ],
+    "commands": [
+      {
+        "use": "echo",
+        "runnable": true
+      },
+      {
+        "use": "bar",
+        "runnable": true
+      },
+      {
+        "use": "baz",
+        "runnable": true
+      },
+      {
+        "use": "blah",
+        "runnable": true
+      },
+      {
+        "use": "foo",
+        "runnable": true
+      }
+    ]
+  }
+}

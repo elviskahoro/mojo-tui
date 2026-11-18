@@ -1,0 +1,8 @@
+      --q1 string   q1 usage (default "a\"b")
+      --q2 string   q2 usage (default "tab\t")
+      --q3 string   q3 usage (default "é")
+      --q4 string   q4 usage (default "\x01")
+      --q6 string   q6 usage (default "line\nbreak")
+      --q7 string   q7 usage (default "\u2028")
+      --q8 string   q8 usage (default "😀")
+      --q9 string   q9 usage (default "\u00a0")

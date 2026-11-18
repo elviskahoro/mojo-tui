@@ -1,0 +1,65 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      10,
+      2
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "inline (relative cursor)",
+    "profile": "TrueColor",
+    "scroll_optim": false,
+    "term": "xterm-256color",
+    "terminal_size": [
+      10,
+      10
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        6,
+        1
+      ],
+      "frame": "frame1\nframe2",
+      "op": "draw+render",
+      "out": "\rframe1\r\nframe2"
+    },
+    {
+      "cursor_after": [
+        0,
+        0
+      ],
+      "op": "PrependString(3 lines, one 25 wide); Render",
+      "out": "\r\n\n\n\n\n\u001b[6A\u001b[5Lfirst\r\n0123456789012345678901234\r\nthird\r\n"
+    },
+    {
+      "cursor_after": [
+        0,
+        0
+      ],
+      "op": "PrependString(\"\") no-op; Render",
+      "out": ""
+    },
+    {
+      "cursor_after": [
+        5,
+        1
+      ],
+      "frame": "frame1\nFRAME2",
+      "op": "draw+render",
+      "out": "\nFRAME"
+    }
+  ]
+}

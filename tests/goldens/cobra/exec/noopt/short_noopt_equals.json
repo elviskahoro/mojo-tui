@@ -1,0 +1,21 @@
+{
+  "fixture": "noopt",
+  "argv": [
+    "-c=never",
+    "sub"
+  ],
+  "writers": "set",
+  "out": "run: root sub args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root sub",
+  "changed_flags": [
+    {
+      "name": "color",
+      "type": "string",
+      "value": "never"
+    }
+  ]
+}

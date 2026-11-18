@@ -1,0 +1,14 @@
+{
+  "fixture": "silence-usage",
+  "argv": [
+    "quiet"
+  ],
+  "writers": "set",
+  "out": "run: root quiet args=[]\nUsage:\n  root quiet [flags]\n\nFlags:\n  -h, --help[=true|false]   help for quiet\n\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "boom",
+  "command_path": "root quiet",
+  "changed_flags": []
+}

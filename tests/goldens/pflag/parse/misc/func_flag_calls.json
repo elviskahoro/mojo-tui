@@ -1,0 +1,103 @@
+{
+  "input": {
+    "name": "func_flag_calls",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "func",
+        "name": "flag1",
+        "usage": "usage message"
+      },
+      {
+        "kind": "boolfunc",
+        "name": "bf",
+        "short": "b",
+        "usage": "bool func"
+      }
+    ],
+    "args": [
+      "--flag1",
+      "a",
+      "--flag1=b",
+      "-b",
+      "--bf=x",
+      "-bb"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 2,
+    "visit_all_order": [
+      "bf",
+      "flag1"
+    ],
+    "visit_order": [
+      "bf",
+      "flag1"
+    ],
+    "callbacks": [
+      [
+        "flag1",
+        "a"
+      ],
+      [
+        "flag1",
+        "b"
+      ],
+      [
+        "bf",
+        "true"
+      ],
+      [
+        "bf",
+        "x"
+      ],
+      [
+        "bf",
+        "true"
+      ],
+      [
+        "bf",
+        "true"
+      ]
+    ],
+    "flags": [
+      {
+        "name": "bf",
+        "shorthand": "b",
+        "type": "boolfunc",
+        "value": "",
+        "def_value": "",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": ""
+      },
+      {
+        "name": "flag1",
+        "shorthand": "",
+        "type": "func",
+        "value": "",
+        "def_value": "",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": ""
+      }
+    ],
+    "flag_usages": "  -b, --bf            bool func\n      --flag1 value   usage message\n"
+  }
+}

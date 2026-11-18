@@ -1,0 +1,5 @@
+Usage:
+  root range [flags]
+
+Flags:
+  -h, --help[=true|false]   help for range

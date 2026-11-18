@@ -1,0 +1,145 @@
+{
+  "base64_std_decode": [
+    {
+      "decoded_hex": "",
+      "error": null,
+      "input": "",
+      "reencoded": ""
+    },
+    {
+      "decoded_hex": "010203",
+      "error": null,
+      "input": "AQID",
+      "reencoded": "AQID"
+    },
+    {
+      "decoded_hex": "68656c6c6f",
+      "error": null,
+      "input": "aGVsbG8=",
+      "reencoded": "aGVsbG8="
+    },
+    {
+      "decoded_hex": "68656c",
+      "error": "illegal base64 data at input byte 4",
+      "input": "aGVsbG8",
+      "reencoded": "aGVs"
+    },
+    {
+      "decoded_hex": "",
+      "error": "illegal base64 data at input byte 1",
+      "input": "A===",
+      "reencoded": ""
+    },
+    {
+      "decoded_hex": "01",
+      "error": "illegal base64 data at input byte 4",
+      "input": "AQ==AQ==",
+      "reencoded": "AQ=="
+    },
+    {
+      "decoded_hex": "",
+      "error": "illegal base64 data at input byte 0",
+      "input": "!!!!",
+      "reencoded": ""
+    },
+    {
+      "decoded_hex": "ffef",
+      "error": null,
+      "input": "/+8=",
+      "reencoded": "/+8="
+    },
+    {
+      "decoded_hex": "",
+      "error": "illegal base64 data at input byte 3",
+      "input": "AQ=",
+      "reencoded": ""
+    },
+    {
+      "decoded_hex": "",
+      "error": "illegal base64 data at input byte 0",
+      "input": "A",
+      "reencoded": ""
+    },
+    {
+      "decoded_hex": "",
+      "error": "illegal base64 data at input byte 0",
+      "input": "AB",
+      "reencoded": ""
+    },
+    {
+      "decoded_hex": "",
+      "error": "illegal base64 data at input byte 0",
+      "input": "ABC",
+      "reencoded": ""
+    },
+    {
+      "decoded_hex": "010203",
+      "error": null,
+      "input": "AQID\n",
+      "reencoded": "AQID"
+    },
+    {
+      "decoded_hex": "",
+      "error": "illegal base64 data at input byte 0",
+      "input": "-_8=",
+      "reencoded": ""
+    }
+  ],
+  "hex_decode": [
+    {
+      "bytes_hex_upper": "",
+      "error": null,
+      "input": ""
+    },
+    {
+      "bytes_hex_upper": "01",
+      "error": null,
+      "input": "01"
+    },
+    {
+      "bytes_hex_upper": "0AFF",
+      "error": null,
+      "input": "0aFF"
+    },
+    {
+      "bytes_hex_upper": "",
+      "error": "encoding/hex: odd length hex string",
+      "input": "1"
+    },
+    {
+      "bytes_hex_upper": "",
+      "error": "encoding/hex: invalid byte: U+0071 'q'",
+      "input": "0q"
+    },
+    {
+      "bytes_hex_upper": "",
+      "error": "encoding/hex: invalid byte: U+007A 'z'",
+      "input": "zz"
+    },
+    {
+      "bytes_hex_upper": "",
+      "error": "encoding/hex: invalid byte: U+0020 ' '",
+      "input": "0 1"
+    },
+    {
+      "bytes_hex_upper": "",
+      "error": "encoding/hex: invalid byte: U+0071 'q'",
+      "input": "q0"
+    },
+    {
+      "bytes_hex_upper": "AB",
+      "error": "encoding/hex: odd length hex string",
+      "input": "abc"
+    },
+    {
+      "bytes_hex_upper": "ABCDEF",
+      "error": null,
+      "input": "ABCDEF"
+    },
+    {
+      "bytes_hex_upper": "",
+      "error": "encoding/hex: invalid byte: U+00C3 'Ã'",
+      "input": "é0"
+    }
+  ]
+}

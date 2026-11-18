@@ -1,0 +1,18 @@
+{
+  "fixture": "disable-flag-parsing",
+  "argv": [
+    "raw",
+    "-v",
+    "-race",
+    "-file",
+    "foo.go"
+  ],
+  "writers": "set",
+  "out": "run: root raw args=[\"-v\",\"-race\",\"-file\",\"foo.go\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root raw",
+  "changed_flags": []
+}

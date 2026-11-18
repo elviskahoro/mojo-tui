@@ -1,0 +1,15 @@
+{
+  "fixture": "complete-lone-root",
+  "argv": [
+    "__complete",
+    ""
+  ],
+  "writers": "set",
+  "out": "args=[] to_complete=\"\"\n:4\n",
+  "err": "Completion ended with directive: ShellCompDirectiveNoFileComp\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "__complete",
+  "changed_flags": []
+}

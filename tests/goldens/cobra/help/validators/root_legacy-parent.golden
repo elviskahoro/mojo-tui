@@ -1,0 +1,11 @@
+Usage:
+  root legacy-parent [flags]
+  root legacy-parent [command]
+
+Available Commands:
+  kid         
+
+Flags:
+  -h, --help[=true|false]   help for legacy-parent
+
+Use "root legacy-parent [command] --help" for more information about a command.

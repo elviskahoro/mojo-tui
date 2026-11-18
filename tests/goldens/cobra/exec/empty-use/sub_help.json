@@ -1,0 +1,21 @@
+{
+  "fixture": "empty-use",
+  "argv": [
+    "sub",
+    "--help"
+  ],
+  "writers": "set",
+  "out": "Sub\n\nUsage:\n   sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": " sub",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

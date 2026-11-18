@@ -1,0 +1,56 @@
+[
+  {
+    "per_page": 1,
+    "items": 0,
+    "returns": 4,
+    "total_pages": 4
+  },
+  {
+    "per_page": 1,
+    "items": -3,
+    "returns": 4,
+    "total_pages": 4
+  },
+  {
+    "per_page": 1,
+    "items": 1,
+    "returns": 1,
+    "total_pages": 1
+  },
+  {
+    "per_page": 1,
+    "items": 7,
+    "returns": 7,
+    "total_pages": 7
+  },
+  {
+    "per_page": 3,
+    "items": 7,
+    "returns": 3,
+    "total_pages": 3
+  },
+  {
+    "per_page": 3,
+    "items": 9,
+    "returns": 3,
+    "total_pages": 3
+  },
+  {
+    "per_page": 10,
+    "items": 1,
+    "returns": 1,
+    "total_pages": 1
+  },
+  {
+    "per_page": 10,
+    "items": 100,
+    "returns": 10,
+    "total_pages": 10
+  },
+  {
+    "per_page": 10,
+    "items": 101,
+    "returns": 11,
+    "total_pages": 11
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "input": {
+    "name": "string_default_quoting",
+    "set": {
+      "name": "test",
+      "sort_flags": false,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "q1",
+        "default": "a\"b",
+        "usage": "q1 usage"
+      },
+      {
+        "kind": "string",
+        "name": "q2",
+        "default": "tab\t",
+        "usage": "q2 usage"
+      },
+      {
+        "kind": "string",
+        "name": "q3",
+        "default": "é",
+        "usage": "q3 usage"
+      },
+      {
+        "kind": "string",
+        "name": "q4",
+        "default": "\u0001",
+        "usage": "q4 usage"
+      },
+      {
+        "kind": "string",
+        "name": "q6",
+        "default": "line\nbreak",
+        "usage": "q6 usage"
+      },
+      {
+        "kind": "string",
+        "name": "q7",
+        "default": "\u2028",
+        "usage": "q7 usage"
+      },
+      {
+        "kind": "string",
+        "name": "q8",
+        "default": "😀",
+        "usage": "q8 usage"
+      },
+      {
+        "kind": "string",
+        "name": "q9",
+        "default": " ",
+        "usage": "q9 usage"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "fixture": "help-topics",
+  "argv": [
+    "topic"
+  ],
+  "writers": "set",
+  "out": "Topic long text.\n\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root topic",
+  "changed_flags": []
+}

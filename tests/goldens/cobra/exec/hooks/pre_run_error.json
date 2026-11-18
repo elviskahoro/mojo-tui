@@ -1,0 +1,14 @@
+{
+  "fixture": "hooks",
+  "argv": [
+    "fail"
+  ],
+  "writers": "set",
+  "out": "persistent_pre_run: root fail args=[]\npre_run: root fail args=[]\nUsage:\n  root fail [flags]\n\nFlags:\n  -h, --help[=true|false]   help for fail\n\n",
+  "err": "Error: pre-run failed\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "pre-run failed",
+  "command_path": "root fail",
+  "changed_flags": []
+}

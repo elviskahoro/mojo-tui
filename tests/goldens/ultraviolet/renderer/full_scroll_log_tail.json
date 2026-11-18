@@ -1,0 +1,58 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      16,
+      8
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "fullscreen (absolute cursor; SaveCursor+Erase before first frame)",
+    "profile": "TrueColor",
+    "scroll_optim": true,
+    "term": "xterm-256color",
+    "terminal_size": [
+      16,
+      8
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        15,
+        7
+      ],
+      "frame": "line 00 content\nline 01 content\nline 02 content\nline 03 content\nline 04 content\nline 05 content\nline 06 content\nline 07 content",
+      "op": "draw+render",
+      "out": "\u001b[H\u001b[2Jline 00 content\r\nline 01 content\r\nline 02 content\r\nline 03 content\r\nline 04 content\r\nline 05 content\r\nline 06 content\r\nline 07 content"
+    },
+    {
+      "cursor_after": [
+        15,
+        7
+      ],
+      "frame": "line 03 content\nline 04 content\nline 05 content\nline 06 content\nline 07 content\nline 08 content\nline 09 content\nline 10 content",
+      "op": "draw+render",
+      "out": "\r\u001b[3S\u001b[6dline 08 content\r\nline 09 content\r\nline 10 content"
+    },
+    {
+      "cursor_after": [
+        15,
+        7
+      ],
+      "frame": "line 06 content\nline 07 content\nline 08 content\nline 09 content\nline 10 content\nline 11 content\nline 12 content\nline 13 content",
+      "op": "draw+render",
+      "out": "\r\u001b[3S\u001b[6dline 11 content\r\nline 12 content\r\nline 13 content"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+[
+  {
+    "Index": 0,
+    "Alphabet": "A.",
+    "Arabic": "1.",
+    "Roman": "I.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 1,
+    "Alphabet": "B.",
+    "Arabic": "2.",
+    "Roman": "II.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 2,
+    "Alphabet": "C.",
+    "Arabic": "3.",
+    "Roman": "III.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 3,
+    "Alphabet": "D.",
+    "Arabic": "4.",
+    "Roman": "IV.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 8,
+    "Alphabet": "I.",
+    "Arabic": "9.",
+    "Roman": "IX.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 9,
+    "Alphabet": "J.",
+    "Arabic": "10.",
+    "Roman": "X.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 25,
+    "Alphabet": "Z.",
+    "Arabic": "26.",
+    "Roman": "XXVI.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 26,
+    "Alphabet": "AA.",
+    "Arabic": "27.",
+    "Roman": "XXVII.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 27,
+    "Alphabet": "AB.",
+    "Arabic": "28.",
+    "Roman": "XXVIII.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 51,
+    "Alphabet": "AZ.",
+    "Arabic": "52.",
+    "Roman": "LII.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 52,
+    "Alphabet": "BA.",
+    "Arabic": "53.",
+    "Roman": "LIII.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 99,
+    "Alphabet": "CV.",
+    "Arabic": "100.",
+    "Roman": "C.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 701,
+    "Alphabet": "ZZ.",
+    "Arabic": "702.",
+    "Roman": "DCCII.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 702,
+    "Alphabet": "AAA.",
+    "Arabic": "703.",
+    "Roman": "DCCIII.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 999,
+    "Alphabet": "ALL.",
+    "Arabic": "1000.",
+    "Roman": "M.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 1000,
+    "Alphabet": "ALM.",
+    "Arabic": "1001.",
+    "Roman": "MI.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 3999,
+    "Alphabet": "EWV.",
+    "Arabic": "4000.",
+    "Roman": "MMMM.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 18277,
+    "Alphabet": "ZZZ.",
+    "Arabic": "18278.",
+    "Roman": "MMMMMMMMMMMMMMMMMMCCLXXVIII.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  },
+  {
+    "Index": 18278,
+    "Alphabet": "AAAA.",
+    "Arabic": "18279.",
+    "Roman": "MMMMMMMMMMMMMMMMMMCCLXXIX.",
+    "Bullet": "•",
+    "Asterisk": "*",
+    "Dash": "-"
+  }
+]

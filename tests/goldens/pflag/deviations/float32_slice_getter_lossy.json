@@ -1,0 +1,59 @@
+{
+  "input": {
+    "name": "float32_slice_getter_lossy",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "float32Slice",
+        "name": "fs",
+        "usage": "fs usage"
+      }
+    ],
+    "args": [
+      "--fs=1e-7,3.14159265"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "fs"
+    ],
+    "visit_order": [
+      "fs"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "fs",
+        "shorthand": "",
+        "type": "float32Slice",
+        "value": "[0.000000,3.141593]",
+        "def_value": "[]",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": [
+            "0",
+            "3.141593"
+          ]
+        }
+      }
+    ],
+    "flag_usages": "      --fs float32Slice   fs usage (default [])\n"
+  }
+}

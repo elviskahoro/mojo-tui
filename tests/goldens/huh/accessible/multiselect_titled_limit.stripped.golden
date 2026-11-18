@@ -1,0 +1,28 @@
+Toppings 
+Select up to 1 options.
+1.   Cheese
+2.   Olives
+3.   Peppers
+0.   Confirm selection
+Enter a number between 0 and 3: 
+1. ✓ Cheese
+2.   Olives
+3.   Peppers
+0.   Confirm selection
+Enter a number between 0 and 3: You can't select more than 1 options.
+
+1. ✓ Cheese
+2.   Olives
+3.   Peppers
+0.   Confirm selection
+Enter a number between 0 and 3: 
+1.   Cheese
+2.   Olives
+3.   Peppers
+0.   Confirm selection
+Enter a number between 0 and 3: 
+1.   Cheese
+2. ✓ Olives
+3.   Peppers
+0.   Confirm selection
+Enter a number between 0 and 3: 

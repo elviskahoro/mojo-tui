@@ -1,0 +1,11 @@
+{
+  "method": "traverse",
+  "argv": [
+    "parent",
+    "--foo",
+    "child"
+  ],
+  "command_path": "root parent child",
+  "args": [],
+  "error": null
+}

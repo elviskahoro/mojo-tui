@@ -1,0 +1,3586 @@
+[
+  {
+    "name": "0",
+    "color": {
+      "type": "BasicColor",
+      "index": 0,
+      "hex": "#000000",
+      "rgba16": [
+        0,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "1",
+    "color": {
+      "type": "BasicColor",
+      "index": 1,
+      "hex": "#800000",
+      "rgba16": [
+        32896,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "2",
+    "color": {
+      "type": "BasicColor",
+      "index": 2,
+      "hex": "#008000",
+      "rgba16": [
+        0,
+        32896,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "3",
+    "color": {
+      "type": "BasicColor",
+      "index": 3,
+      "hex": "#808000",
+      "rgba16": [
+        32896,
+        32896,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "4",
+    "color": {
+      "type": "BasicColor",
+      "index": 4,
+      "hex": "#000080",
+      "rgba16": [
+        0,
+        0,
+        32896,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "5",
+    "color": {
+      "type": "BasicColor",
+      "index": 5,
+      "hex": "#800080",
+      "rgba16": [
+        32896,
+        0,
+        32896,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "6",
+    "color": {
+      "type": "BasicColor",
+      "index": 6,
+      "hex": "#008080",
+      "rgba16": [
+        0,
+        32896,
+        32896,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "7",
+    "color": {
+      "type": "BasicColor",
+      "index": 7,
+      "hex": "#c0c0c0",
+      "rgba16": [
+        49344,
+        49344,
+        49344,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "8",
+    "color": {
+      "type": "BasicColor",
+      "index": 8,
+      "hex": "#808080",
+      "rgba16": [
+        32896,
+        32896,
+        32896,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "9",
+    "color": {
+      "type": "BasicColor",
+      "index": 9,
+      "hex": "#ff0000",
+      "rgba16": [
+        65535,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "10",
+    "color": {
+      "type": "BasicColor",
+      "index": 10,
+      "hex": "#00ff00",
+      "rgba16": [
+        0,
+        65535,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "11",
+    "color": {
+      "type": "BasicColor",
+      "index": 11,
+      "hex": "#ffff00",
+      "rgba16": [
+        65535,
+        65535,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "12",
+    "color": {
+      "type": "BasicColor",
+      "index": 12,
+      "hex": "#0000ff",
+      "rgba16": [
+        0,
+        0,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "13",
+    "color": {
+      "type": "BasicColor",
+      "index": 13,
+      "hex": "#ff00ff",
+      "rgba16": [
+        65535,
+        0,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "14",
+    "color": {
+      "type": "BasicColor",
+      "index": 14,
+      "hex": "#00ffff",
+      "rgba16": [
+        0,
+        65535,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "15",
+    "color": {
+      "type": "BasicColor",
+      "index": 15,
+      "hex": "#ffffff",
+      "rgba16": [
+        65535,
+        65535,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "16",
+    "color": {
+      "type": "IndexedColor",
+      "index": 16,
+      "hex": "#000000",
+      "rgba16": [
+        0,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "17",
+    "color": {
+      "type": "IndexedColor",
+      "index": 17,
+      "hex": "#00005f",
+      "rgba16": [
+        0,
+        0,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "18",
+    "color": {
+      "type": "IndexedColor",
+      "index": 18,
+      "hex": "#000087",
+      "rgba16": [
+        0,
+        0,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "19",
+    "color": {
+      "type": "IndexedColor",
+      "index": 19,
+      "hex": "#0000af",
+      "rgba16": [
+        0,
+        0,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "20",
+    "color": {
+      "type": "IndexedColor",
+      "index": 20,
+      "hex": "#0000d7",
+      "rgba16": [
+        0,
+        0,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "21",
+    "color": {
+      "type": "IndexedColor",
+      "index": 21,
+      "hex": "#0000ff",
+      "rgba16": [
+        0,
+        0,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "22",
+    "color": {
+      "type": "IndexedColor",
+      "index": 22,
+      "hex": "#005f00",
+      "rgba16": [
+        0,
+        24415,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "23",
+    "color": {
+      "type": "IndexedColor",
+      "index": 23,
+      "hex": "#005f5f",
+      "rgba16": [
+        0,
+        24415,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "24",
+    "color": {
+      "type": "IndexedColor",
+      "index": 24,
+      "hex": "#005f87",
+      "rgba16": [
+        0,
+        24415,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "25",
+    "color": {
+      "type": "IndexedColor",
+      "index": 25,
+      "hex": "#005faf",
+      "rgba16": [
+        0,
+        24415,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "26",
+    "color": {
+      "type": "IndexedColor",
+      "index": 26,
+      "hex": "#005fd7",
+      "rgba16": [
+        0,
+        24415,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "27",
+    "color": {
+      "type": "IndexedColor",
+      "index": 27,
+      "hex": "#005fff",
+      "rgba16": [
+        0,
+        24415,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "28",
+    "color": {
+      "type": "IndexedColor",
+      "index": 28,
+      "hex": "#008700",
+      "rgba16": [
+        0,
+        34695,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "29",
+    "color": {
+      "type": "IndexedColor",
+      "index": 29,
+      "hex": "#00875f",
+      "rgba16": [
+        0,
+        34695,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "30",
+    "color": {
+      "type": "IndexedColor",
+      "index": 30,
+      "hex": "#008787",
+      "rgba16": [
+        0,
+        34695,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "31",
+    "color": {
+      "type": "IndexedColor",
+      "index": 31,
+      "hex": "#0087af",
+      "rgba16": [
+        0,
+        34695,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "32",
+    "color": {
+      "type": "IndexedColor",
+      "index": 32,
+      "hex": "#0087d7",
+      "rgba16": [
+        0,
+        34695,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "33",
+    "color": {
+      "type": "IndexedColor",
+      "index": 33,
+      "hex": "#0087ff",
+      "rgba16": [
+        0,
+        34695,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "34",
+    "color": {
+      "type": "IndexedColor",
+      "index": 34,
+      "hex": "#00af00",
+      "rgba16": [
+        0,
+        44975,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "35",
+    "color": {
+      "type": "IndexedColor",
+      "index": 35,
+      "hex": "#00af5f",
+      "rgba16": [
+        0,
+        44975,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "36",
+    "color": {
+      "type": "IndexedColor",
+      "index": 36,
+      "hex": "#00af87",
+      "rgba16": [
+        0,
+        44975,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "37",
+    "color": {
+      "type": "IndexedColor",
+      "index": 37,
+      "hex": "#00afaf",
+      "rgba16": [
+        0,
+        44975,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "38",
+    "color": {
+      "type": "IndexedColor",
+      "index": 38,
+      "hex": "#00afd7",
+      "rgba16": [
+        0,
+        44975,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "39",
+    "color": {
+      "type": "IndexedColor",
+      "index": 39,
+      "hex": "#00afff",
+      "rgba16": [
+        0,
+        44975,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "40",
+    "color": {
+      "type": "IndexedColor",
+      "index": 40,
+      "hex": "#00d700",
+      "rgba16": [
+        0,
+        55255,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "41",
+    "color": {
+      "type": "IndexedColor",
+      "index": 41,
+      "hex": "#00d75f",
+      "rgba16": [
+        0,
+        55255,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "42",
+    "color": {
+      "type": "IndexedColor",
+      "index": 42,
+      "hex": "#00d787",
+      "rgba16": [
+        0,
+        55255,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "43",
+    "color": {
+      "type": "IndexedColor",
+      "index": 43,
+      "hex": "#00d7af",
+      "rgba16": [
+        0,
+        55255,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "44",
+    "color": {
+      "type": "IndexedColor",
+      "index": 44,
+      "hex": "#00d7d7",
+      "rgba16": [
+        0,
+        55255,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "45",
+    "color": {
+      "type": "IndexedColor",
+      "index": 45,
+      "hex": "#00d7ff",
+      "rgba16": [
+        0,
+        55255,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "46",
+    "color": {
+      "type": "IndexedColor",
+      "index": 46,
+      "hex": "#00ff00",
+      "rgba16": [
+        0,
+        65535,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "47",
+    "color": {
+      "type": "IndexedColor",
+      "index": 47,
+      "hex": "#00ff5f",
+      "rgba16": [
+        0,
+        65535,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "48",
+    "color": {
+      "type": "IndexedColor",
+      "index": 48,
+      "hex": "#00ff87",
+      "rgba16": [
+        0,
+        65535,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "49",
+    "color": {
+      "type": "IndexedColor",
+      "index": 49,
+      "hex": "#00ffaf",
+      "rgba16": [
+        0,
+        65535,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "50",
+    "color": {
+      "type": "IndexedColor",
+      "index": 50,
+      "hex": "#00ffd7",
+      "rgba16": [
+        0,
+        65535,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "51",
+    "color": {
+      "type": "IndexedColor",
+      "index": 51,
+      "hex": "#00ffff",
+      "rgba16": [
+        0,
+        65535,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "52",
+    "color": {
+      "type": "IndexedColor",
+      "index": 52,
+      "hex": "#5f0000",
+      "rgba16": [
+        24415,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "53",
+    "color": {
+      "type": "IndexedColor",
+      "index": 53,
+      "hex": "#5f005f",
+      "rgba16": [
+        24415,
+        0,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "54",
+    "color": {
+      "type": "IndexedColor",
+      "index": 54,
+      "hex": "#5f0087",
+      "rgba16": [
+        24415,
+        0,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "55",
+    "color": {
+      "type": "IndexedColor",
+      "index": 55,
+      "hex": "#5f00af",
+      "rgba16": [
+        24415,
+        0,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "56",
+    "color": {
+      "type": "IndexedColor",
+      "index": 56,
+      "hex": "#5f00d7",
+      "rgba16": [
+        24415,
+        0,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "57",
+    "color": {
+      "type": "IndexedColor",
+      "index": 57,
+      "hex": "#5f00ff",
+      "rgba16": [
+        24415,
+        0,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "58",
+    "color": {
+      "type": "IndexedColor",
+      "index": 58,
+      "hex": "#5f5f00",
+      "rgba16": [
+        24415,
+        24415,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "59",
+    "color": {
+      "type": "IndexedColor",
+      "index": 59,
+      "hex": "#5f5f5f",
+      "rgba16": [
+        24415,
+        24415,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "60",
+    "color": {
+      "type": "IndexedColor",
+      "index": 60,
+      "hex": "#5f5f87",
+      "rgba16": [
+        24415,
+        24415,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "61",
+    "color": {
+      "type": "IndexedColor",
+      "index": 61,
+      "hex": "#5f5faf",
+      "rgba16": [
+        24415,
+        24415,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "62",
+    "color": {
+      "type": "IndexedColor",
+      "index": 62,
+      "hex": "#5f5fd7",
+      "rgba16": [
+        24415,
+        24415,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "63",
+    "color": {
+      "type": "IndexedColor",
+      "index": 63,
+      "hex": "#5f5fff",
+      "rgba16": [
+        24415,
+        24415,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "64",
+    "color": {
+      "type": "IndexedColor",
+      "index": 64,
+      "hex": "#5f8700",
+      "rgba16": [
+        24415,
+        34695,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "65",
+    "color": {
+      "type": "IndexedColor",
+      "index": 65,
+      "hex": "#5f875f",
+      "rgba16": [
+        24415,
+        34695,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "66",
+    "color": {
+      "type": "IndexedColor",
+      "index": 66,
+      "hex": "#5f8787",
+      "rgba16": [
+        24415,
+        34695,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "67",
+    "color": {
+      "type": "IndexedColor",
+      "index": 67,
+      "hex": "#5f87af",
+      "rgba16": [
+        24415,
+        34695,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "68",
+    "color": {
+      "type": "IndexedColor",
+      "index": 68,
+      "hex": "#5f87d7",
+      "rgba16": [
+        24415,
+        34695,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "69",
+    "color": {
+      "type": "IndexedColor",
+      "index": 69,
+      "hex": "#5f87ff",
+      "rgba16": [
+        24415,
+        34695,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "70",
+    "color": {
+      "type": "IndexedColor",
+      "index": 70,
+      "hex": "#5faf00",
+      "rgba16": [
+        24415,
+        44975,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "71",
+    "color": {
+      "type": "IndexedColor",
+      "index": 71,
+      "hex": "#5faf5f",
+      "rgba16": [
+        24415,
+        44975,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "72",
+    "color": {
+      "type": "IndexedColor",
+      "index": 72,
+      "hex": "#5faf87",
+      "rgba16": [
+        24415,
+        44975,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "73",
+    "color": {
+      "type": "IndexedColor",
+      "index": 73,
+      "hex": "#5fafaf",
+      "rgba16": [
+        24415,
+        44975,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "74",
+    "color": {
+      "type": "IndexedColor",
+      "index": 74,
+      "hex": "#5fafd7",
+      "rgba16": [
+        24415,
+        44975,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "75",
+    "color": {
+      "type": "IndexedColor",
+      "index": 75,
+      "hex": "#5fafff",
+      "rgba16": [
+        24415,
+        44975,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "76",
+    "color": {
+      "type": "IndexedColor",
+      "index": 76,
+      "hex": "#5fd700",
+      "rgba16": [
+        24415,
+        55255,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "77",
+    "color": {
+      "type": "IndexedColor",
+      "index": 77,
+      "hex": "#5fd75f",
+      "rgba16": [
+        24415,
+        55255,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "78",
+    "color": {
+      "type": "IndexedColor",
+      "index": 78,
+      "hex": "#5fd787",
+      "rgba16": [
+        24415,
+        55255,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "79",
+    "color": {
+      "type": "IndexedColor",
+      "index": 79,
+      "hex": "#5fd7af",
+      "rgba16": [
+        24415,
+        55255,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "80",
+    "color": {
+      "type": "IndexedColor",
+      "index": 80,
+      "hex": "#5fd7d7",
+      "rgba16": [
+        24415,
+        55255,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "81",
+    "color": {
+      "type": "IndexedColor",
+      "index": 81,
+      "hex": "#5fd7ff",
+      "rgba16": [
+        24415,
+        55255,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "82",
+    "color": {
+      "type": "IndexedColor",
+      "index": 82,
+      "hex": "#5fff00",
+      "rgba16": [
+        24415,
+        65535,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "83",
+    "color": {
+      "type": "IndexedColor",
+      "index": 83,
+      "hex": "#5fff5f",
+      "rgba16": [
+        24415,
+        65535,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "84",
+    "color": {
+      "type": "IndexedColor",
+      "index": 84,
+      "hex": "#5fff87",
+      "rgba16": [
+        24415,
+        65535,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "85",
+    "color": {
+      "type": "IndexedColor",
+      "index": 85,
+      "hex": "#5fffaf",
+      "rgba16": [
+        24415,
+        65535,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "86",
+    "color": {
+      "type": "IndexedColor",
+      "index": 86,
+      "hex": "#5fffd7",
+      "rgba16": [
+        24415,
+        65535,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "87",
+    "color": {
+      "type": "IndexedColor",
+      "index": 87,
+      "hex": "#5fffff",
+      "rgba16": [
+        24415,
+        65535,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "88",
+    "color": {
+      "type": "IndexedColor",
+      "index": 88,
+      "hex": "#870000",
+      "rgba16": [
+        34695,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "89",
+    "color": {
+      "type": "IndexedColor",
+      "index": 89,
+      "hex": "#87005f",
+      "rgba16": [
+        34695,
+        0,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "90",
+    "color": {
+      "type": "IndexedColor",
+      "index": 90,
+      "hex": "#870087",
+      "rgba16": [
+        34695,
+        0,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "91",
+    "color": {
+      "type": "IndexedColor",
+      "index": 91,
+      "hex": "#8700af",
+      "rgba16": [
+        34695,
+        0,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "92",
+    "color": {
+      "type": "IndexedColor",
+      "index": 92,
+      "hex": "#8700d7",
+      "rgba16": [
+        34695,
+        0,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "93",
+    "color": {
+      "type": "IndexedColor",
+      "index": 93,
+      "hex": "#8700ff",
+      "rgba16": [
+        34695,
+        0,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "94",
+    "color": {
+      "type": "IndexedColor",
+      "index": 94,
+      "hex": "#875f00",
+      "rgba16": [
+        34695,
+        24415,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "95",
+    "color": {
+      "type": "IndexedColor",
+      "index": 95,
+      "hex": "#875f5f",
+      "rgba16": [
+        34695,
+        24415,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "96",
+    "color": {
+      "type": "IndexedColor",
+      "index": 96,
+      "hex": "#875f87",
+      "rgba16": [
+        34695,
+        24415,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "97",
+    "color": {
+      "type": "IndexedColor",
+      "index": 97,
+      "hex": "#875faf",
+      "rgba16": [
+        34695,
+        24415,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "98",
+    "color": {
+      "type": "IndexedColor",
+      "index": 98,
+      "hex": "#875fd7",
+      "rgba16": [
+        34695,
+        24415,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "99",
+    "color": {
+      "type": "IndexedColor",
+      "index": 99,
+      "hex": "#875fff",
+      "rgba16": [
+        34695,
+        24415,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "100",
+    "color": {
+      "type": "IndexedColor",
+      "index": 100,
+      "hex": "#878700",
+      "rgba16": [
+        34695,
+        34695,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "101",
+    "color": {
+      "type": "IndexedColor",
+      "index": 101,
+      "hex": "#87875f",
+      "rgba16": [
+        34695,
+        34695,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "102",
+    "color": {
+      "type": "IndexedColor",
+      "index": 102,
+      "hex": "#878787",
+      "rgba16": [
+        34695,
+        34695,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "103",
+    "color": {
+      "type": "IndexedColor",
+      "index": 103,
+      "hex": "#8787af",
+      "rgba16": [
+        34695,
+        34695,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "104",
+    "color": {
+      "type": "IndexedColor",
+      "index": 104,
+      "hex": "#8787d7",
+      "rgba16": [
+        34695,
+        34695,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "105",
+    "color": {
+      "type": "IndexedColor",
+      "index": 105,
+      "hex": "#8787ff",
+      "rgba16": [
+        34695,
+        34695,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "106",
+    "color": {
+      "type": "IndexedColor",
+      "index": 106,
+      "hex": "#87af00",
+      "rgba16": [
+        34695,
+        44975,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "107",
+    "color": {
+      "type": "IndexedColor",
+      "index": 107,
+      "hex": "#87af5f",
+      "rgba16": [
+        34695,
+        44975,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "108",
+    "color": {
+      "type": "IndexedColor",
+      "index": 108,
+      "hex": "#87af87",
+      "rgba16": [
+        34695,
+        44975,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "109",
+    "color": {
+      "type": "IndexedColor",
+      "index": 109,
+      "hex": "#87afaf",
+      "rgba16": [
+        34695,
+        44975,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "110",
+    "color": {
+      "type": "IndexedColor",
+      "index": 110,
+      "hex": "#87afd7",
+      "rgba16": [
+        34695,
+        44975,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "111",
+    "color": {
+      "type": "IndexedColor",
+      "index": 111,
+      "hex": "#87afff",
+      "rgba16": [
+        34695,
+        44975,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "112",
+    "color": {
+      "type": "IndexedColor",
+      "index": 112,
+      "hex": "#87d700",
+      "rgba16": [
+        34695,
+        55255,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "113",
+    "color": {
+      "type": "IndexedColor",
+      "index": 113,
+      "hex": "#87d75f",
+      "rgba16": [
+        34695,
+        55255,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "114",
+    "color": {
+      "type": "IndexedColor",
+      "index": 114,
+      "hex": "#87d787",
+      "rgba16": [
+        34695,
+        55255,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "115",
+    "color": {
+      "type": "IndexedColor",
+      "index": 115,
+      "hex": "#87d7af",
+      "rgba16": [
+        34695,
+        55255,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "116",
+    "color": {
+      "type": "IndexedColor",
+      "index": 116,
+      "hex": "#87d7d7",
+      "rgba16": [
+        34695,
+        55255,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "117",
+    "color": {
+      "type": "IndexedColor",
+      "index": 117,
+      "hex": "#87d7ff",
+      "rgba16": [
+        34695,
+        55255,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "118",
+    "color": {
+      "type": "IndexedColor",
+      "index": 118,
+      "hex": "#87ff00",
+      "rgba16": [
+        34695,
+        65535,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "119",
+    "color": {
+      "type": "IndexedColor",
+      "index": 119,
+      "hex": "#87ff5f",
+      "rgba16": [
+        34695,
+        65535,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "120",
+    "color": {
+      "type": "IndexedColor",
+      "index": 120,
+      "hex": "#87ff87",
+      "rgba16": [
+        34695,
+        65535,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "121",
+    "color": {
+      "type": "IndexedColor",
+      "index": 121,
+      "hex": "#87ffaf",
+      "rgba16": [
+        34695,
+        65535,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "122",
+    "color": {
+      "type": "IndexedColor",
+      "index": 122,
+      "hex": "#87ffd7",
+      "rgba16": [
+        34695,
+        65535,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "123",
+    "color": {
+      "type": "IndexedColor",
+      "index": 123,
+      "hex": "#87ffff",
+      "rgba16": [
+        34695,
+        65535,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "124",
+    "color": {
+      "type": "IndexedColor",
+      "index": 124,
+      "hex": "#af0000",
+      "rgba16": [
+        44975,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "125",
+    "color": {
+      "type": "IndexedColor",
+      "index": 125,
+      "hex": "#af005f",
+      "rgba16": [
+        44975,
+        0,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "126",
+    "color": {
+      "type": "IndexedColor",
+      "index": 126,
+      "hex": "#af0087",
+      "rgba16": [
+        44975,
+        0,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "127",
+    "color": {
+      "type": "IndexedColor",
+      "index": 127,
+      "hex": "#af00af",
+      "rgba16": [
+        44975,
+        0,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "128",
+    "color": {
+      "type": "IndexedColor",
+      "index": 128,
+      "hex": "#af00d7",
+      "rgba16": [
+        44975,
+        0,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "129",
+    "color": {
+      "type": "IndexedColor",
+      "index": 129,
+      "hex": "#af00ff",
+      "rgba16": [
+        44975,
+        0,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "130",
+    "color": {
+      "type": "IndexedColor",
+      "index": 130,
+      "hex": "#af5f00",
+      "rgba16": [
+        44975,
+        24415,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "131",
+    "color": {
+      "type": "IndexedColor",
+      "index": 131,
+      "hex": "#af5f5f",
+      "rgba16": [
+        44975,
+        24415,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "132",
+    "color": {
+      "type": "IndexedColor",
+      "index": 132,
+      "hex": "#af5f87",
+      "rgba16": [
+        44975,
+        24415,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "133",
+    "color": {
+      "type": "IndexedColor",
+      "index": 133,
+      "hex": "#af5faf",
+      "rgba16": [
+        44975,
+        24415,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "134",
+    "color": {
+      "type": "IndexedColor",
+      "index": 134,
+      "hex": "#af5fd7",
+      "rgba16": [
+        44975,
+        24415,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "135",
+    "color": {
+      "type": "IndexedColor",
+      "index": 135,
+      "hex": "#af5fff",
+      "rgba16": [
+        44975,
+        24415,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "136",
+    "color": {
+      "type": "IndexedColor",
+      "index": 136,
+      "hex": "#af8700",
+      "rgba16": [
+        44975,
+        34695,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "137",
+    "color": {
+      "type": "IndexedColor",
+      "index": 137,
+      "hex": "#af875f",
+      "rgba16": [
+        44975,
+        34695,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "138",
+    "color": {
+      "type": "IndexedColor",
+      "index": 138,
+      "hex": "#af8787",
+      "rgba16": [
+        44975,
+        34695,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "139",
+    "color": {
+      "type": "IndexedColor",
+      "index": 139,
+      "hex": "#af87af",
+      "rgba16": [
+        44975,
+        34695,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "140",
+    "color": {
+      "type": "IndexedColor",
+      "index": 140,
+      "hex": "#af87d7",
+      "rgba16": [
+        44975,
+        34695,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "141",
+    "color": {
+      "type": "IndexedColor",
+      "index": 141,
+      "hex": "#af87ff",
+      "rgba16": [
+        44975,
+        34695,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "142",
+    "color": {
+      "type": "IndexedColor",
+      "index": 142,
+      "hex": "#afaf00",
+      "rgba16": [
+        44975,
+        44975,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "143",
+    "color": {
+      "type": "IndexedColor",
+      "index": 143,
+      "hex": "#afaf5f",
+      "rgba16": [
+        44975,
+        44975,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "144",
+    "color": {
+      "type": "IndexedColor",
+      "index": 144,
+      "hex": "#afaf87",
+      "rgba16": [
+        44975,
+        44975,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "145",
+    "color": {
+      "type": "IndexedColor",
+      "index": 145,
+      "hex": "#afafaf",
+      "rgba16": [
+        44975,
+        44975,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "146",
+    "color": {
+      "type": "IndexedColor",
+      "index": 146,
+      "hex": "#afafd7",
+      "rgba16": [
+        44975,
+        44975,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "147",
+    "color": {
+      "type": "IndexedColor",
+      "index": 147,
+      "hex": "#afafff",
+      "rgba16": [
+        44975,
+        44975,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "148",
+    "color": {
+      "type": "IndexedColor",
+      "index": 148,
+      "hex": "#afd700",
+      "rgba16": [
+        44975,
+        55255,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "149",
+    "color": {
+      "type": "IndexedColor",
+      "index": 149,
+      "hex": "#afd75f",
+      "rgba16": [
+        44975,
+        55255,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "150",
+    "color": {
+      "type": "IndexedColor",
+      "index": 150,
+      "hex": "#afd787",
+      "rgba16": [
+        44975,
+        55255,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "151",
+    "color": {
+      "type": "IndexedColor",
+      "index": 151,
+      "hex": "#afd7af",
+      "rgba16": [
+        44975,
+        55255,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "152",
+    "color": {
+      "type": "IndexedColor",
+      "index": 152,
+      "hex": "#afd7d7",
+      "rgba16": [
+        44975,
+        55255,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "153",
+    "color": {
+      "type": "IndexedColor",
+      "index": 153,
+      "hex": "#afd7ff",
+      "rgba16": [
+        44975,
+        55255,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "154",
+    "color": {
+      "type": "IndexedColor",
+      "index": 154,
+      "hex": "#afff00",
+      "rgba16": [
+        44975,
+        65535,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "155",
+    "color": {
+      "type": "IndexedColor",
+      "index": 155,
+      "hex": "#afff5f",
+      "rgba16": [
+        44975,
+        65535,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "156",
+    "color": {
+      "type": "IndexedColor",
+      "index": 156,
+      "hex": "#afff87",
+      "rgba16": [
+        44975,
+        65535,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "157",
+    "color": {
+      "type": "IndexedColor",
+      "index": 157,
+      "hex": "#afffaf",
+      "rgba16": [
+        44975,
+        65535,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "158",
+    "color": {
+      "type": "IndexedColor",
+      "index": 158,
+      "hex": "#afffd7",
+      "rgba16": [
+        44975,
+        65535,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "159",
+    "color": {
+      "type": "IndexedColor",
+      "index": 159,
+      "hex": "#afffff",
+      "rgba16": [
+        44975,
+        65535,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "160",
+    "color": {
+      "type": "IndexedColor",
+      "index": 160,
+      "hex": "#d70000",
+      "rgba16": [
+        55255,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "161",
+    "color": {
+      "type": "IndexedColor",
+      "index": 161,
+      "hex": "#d7005f",
+      "rgba16": [
+        55255,
+        0,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "162",
+    "color": {
+      "type": "IndexedColor",
+      "index": 162,
+      "hex": "#d70087",
+      "rgba16": [
+        55255,
+        0,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "163",
+    "color": {
+      "type": "IndexedColor",
+      "index": 163,
+      "hex": "#d700af",
+      "rgba16": [
+        55255,
+        0,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "164",
+    "color": {
+      "type": "IndexedColor",
+      "index": 164,
+      "hex": "#d700d7",
+      "rgba16": [
+        55255,
+        0,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "165",
+    "color": {
+      "type": "IndexedColor",
+      "index": 165,
+      "hex": "#d700ff",
+      "rgba16": [
+        55255,
+        0,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "166",
+    "color": {
+      "type": "IndexedColor",
+      "index": 166,
+      "hex": "#d75f00",
+      "rgba16": [
+        55255,
+        24415,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "167",
+    "color": {
+      "type": "IndexedColor",
+      "index": 167,
+      "hex": "#d75f5f",
+      "rgba16": [
+        55255,
+        24415,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "168",
+    "color": {
+      "type": "IndexedColor",
+      "index": 168,
+      "hex": "#d75f87",
+      "rgba16": [
+        55255,
+        24415,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "169",
+    "color": {
+      "type": "IndexedColor",
+      "index": 169,
+      "hex": "#d75faf",
+      "rgba16": [
+        55255,
+        24415,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "170",
+    "color": {
+      "type": "IndexedColor",
+      "index": 170,
+      "hex": "#d75fd7",
+      "rgba16": [
+        55255,
+        24415,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "171",
+    "color": {
+      "type": "IndexedColor",
+      "index": 171,
+      "hex": "#d75fff",
+      "rgba16": [
+        55255,
+        24415,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "172",
+    "color": {
+      "type": "IndexedColor",
+      "index": 172,
+      "hex": "#d78700",
+      "rgba16": [
+        55255,
+        34695,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "173",
+    "color": {
+      "type": "IndexedColor",
+      "index": 173,
+      "hex": "#d7875f",
+      "rgba16": [
+        55255,
+        34695,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "174",
+    "color": {
+      "type": "IndexedColor",
+      "index": 174,
+      "hex": "#d78787",
+      "rgba16": [
+        55255,
+        34695,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "175",
+    "color": {
+      "type": "IndexedColor",
+      "index": 175,
+      "hex": "#d787af",
+      "rgba16": [
+        55255,
+        34695,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "176",
+    "color": {
+      "type": "IndexedColor",
+      "index": 176,
+      "hex": "#d787d7",
+      "rgba16": [
+        55255,
+        34695,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "177",
+    "color": {
+      "type": "IndexedColor",
+      "index": 177,
+      "hex": "#d787ff",
+      "rgba16": [
+        55255,
+        34695,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "178",
+    "color": {
+      "type": "IndexedColor",
+      "index": 178,
+      "hex": "#d7af00",
+      "rgba16": [
+        55255,
+        44975,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "179",
+    "color": {
+      "type": "IndexedColor",
+      "index": 179,
+      "hex": "#d7af5f",
+      "rgba16": [
+        55255,
+        44975,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "180",
+    "color": {
+      "type": "IndexedColor",
+      "index": 180,
+      "hex": "#d7af87",
+      "rgba16": [
+        55255,
+        44975,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "181",
+    "color": {
+      "type": "IndexedColor",
+      "index": 181,
+      "hex": "#d7afaf",
+      "rgba16": [
+        55255,
+        44975,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "182",
+    "color": {
+      "type": "IndexedColor",
+      "index": 182,
+      "hex": "#d7afd7",
+      "rgba16": [
+        55255,
+        44975,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "183",
+    "color": {
+      "type": "IndexedColor",
+      "index": 183,
+      "hex": "#d7afff",
+      "rgba16": [
+        55255,
+        44975,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "184",
+    "color": {
+      "type": "IndexedColor",
+      "index": 184,
+      "hex": "#d7d700",
+      "rgba16": [
+        55255,
+        55255,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "185",
+    "color": {
+      "type": "IndexedColor",
+      "index": 185,
+      "hex": "#d7d75f",
+      "rgba16": [
+        55255,
+        55255,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "186",
+    "color": {
+      "type": "IndexedColor",
+      "index": 186,
+      "hex": "#d7d787",
+      "rgba16": [
+        55255,
+        55255,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "187",
+    "color": {
+      "type": "IndexedColor",
+      "index": 187,
+      "hex": "#d7d7af",
+      "rgba16": [
+        55255,
+        55255,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "188",
+    "color": {
+      "type": "IndexedColor",
+      "index": 188,
+      "hex": "#d7d7d7",
+      "rgba16": [
+        55255,
+        55255,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "189",
+    "color": {
+      "type": "IndexedColor",
+      "index": 189,
+      "hex": "#d7d7ff",
+      "rgba16": [
+        55255,
+        55255,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "190",
+    "color": {
+      "type": "IndexedColor",
+      "index": 190,
+      "hex": "#d7ff00",
+      "rgba16": [
+        55255,
+        65535,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "191",
+    "color": {
+      "type": "IndexedColor",
+      "index": 191,
+      "hex": "#d7ff5f",
+      "rgba16": [
+        55255,
+        65535,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "192",
+    "color": {
+      "type": "IndexedColor",
+      "index": 192,
+      "hex": "#d7ff87",
+      "rgba16": [
+        55255,
+        65535,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "193",
+    "color": {
+      "type": "IndexedColor",
+      "index": 193,
+      "hex": "#d7ffaf",
+      "rgba16": [
+        55255,
+        65535,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "194",
+    "color": {
+      "type": "IndexedColor",
+      "index": 194,
+      "hex": "#d7ffd7",
+      "rgba16": [
+        55255,
+        65535,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "195",
+    "color": {
+      "type": "IndexedColor",
+      "index": 195,
+      "hex": "#d7ffff",
+      "rgba16": [
+        55255,
+        65535,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "196",
+    "color": {
+      "type": "IndexedColor",
+      "index": 196,
+      "hex": "#ff0000",
+      "rgba16": [
+        65535,
+        0,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "197",
+    "color": {
+      "type": "IndexedColor",
+      "index": 197,
+      "hex": "#ff005f",
+      "rgba16": [
+        65535,
+        0,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "198",
+    "color": {
+      "type": "IndexedColor",
+      "index": 198,
+      "hex": "#ff0087",
+      "rgba16": [
+        65535,
+        0,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "199",
+    "color": {
+      "type": "IndexedColor",
+      "index": 199,
+      "hex": "#ff00af",
+      "rgba16": [
+        65535,
+        0,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "200",
+    "color": {
+      "type": "IndexedColor",
+      "index": 200,
+      "hex": "#ff00d7",
+      "rgba16": [
+        65535,
+        0,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "201",
+    "color": {
+      "type": "IndexedColor",
+      "index": 201,
+      "hex": "#ff00ff",
+      "rgba16": [
+        65535,
+        0,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "202",
+    "color": {
+      "type": "IndexedColor",
+      "index": 202,
+      "hex": "#ff5f00",
+      "rgba16": [
+        65535,
+        24415,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "203",
+    "color": {
+      "type": "IndexedColor",
+      "index": 203,
+      "hex": "#ff5f5f",
+      "rgba16": [
+        65535,
+        24415,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "204",
+    "color": {
+      "type": "IndexedColor",
+      "index": 204,
+      "hex": "#ff5f87",
+      "rgba16": [
+        65535,
+        24415,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "205",
+    "color": {
+      "type": "IndexedColor",
+      "index": 205,
+      "hex": "#ff5faf",
+      "rgba16": [
+        65535,
+        24415,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "206",
+    "color": {
+      "type": "IndexedColor",
+      "index": 206,
+      "hex": "#ff5fd7",
+      "rgba16": [
+        65535,
+        24415,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "207",
+    "color": {
+      "type": "IndexedColor",
+      "index": 207,
+      "hex": "#ff5fff",
+      "rgba16": [
+        65535,
+        24415,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "208",
+    "color": {
+      "type": "IndexedColor",
+      "index": 208,
+      "hex": "#ff8700",
+      "rgba16": [
+        65535,
+        34695,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "209",
+    "color": {
+      "type": "IndexedColor",
+      "index": 209,
+      "hex": "#ff875f",
+      "rgba16": [
+        65535,
+        34695,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "210",
+    "color": {
+      "type": "IndexedColor",
+      "index": 210,
+      "hex": "#ff8787",
+      "rgba16": [
+        65535,
+        34695,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "211",
+    "color": {
+      "type": "IndexedColor",
+      "index": 211,
+      "hex": "#ff87af",
+      "rgba16": [
+        65535,
+        34695,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "212",
+    "color": {
+      "type": "IndexedColor",
+      "index": 212,
+      "hex": "#ff87d7",
+      "rgba16": [
+        65535,
+        34695,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "213",
+    "color": {
+      "type": "IndexedColor",
+      "index": 213,
+      "hex": "#ff87ff",
+      "rgba16": [
+        65535,
+        34695,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "214",
+    "color": {
+      "type": "IndexedColor",
+      "index": 214,
+      "hex": "#ffaf00",
+      "rgba16": [
+        65535,
+        44975,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "215",
+    "color": {
+      "type": "IndexedColor",
+      "index": 215,
+      "hex": "#ffaf5f",
+      "rgba16": [
+        65535,
+        44975,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "216",
+    "color": {
+      "type": "IndexedColor",
+      "index": 216,
+      "hex": "#ffaf87",
+      "rgba16": [
+        65535,
+        44975,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "217",
+    "color": {
+      "type": "IndexedColor",
+      "index": 217,
+      "hex": "#ffafaf",
+      "rgba16": [
+        65535,
+        44975,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "218",
+    "color": {
+      "type": "IndexedColor",
+      "index": 218,
+      "hex": "#ffafd7",
+      "rgba16": [
+        65535,
+        44975,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "219",
+    "color": {
+      "type": "IndexedColor",
+      "index": 219,
+      "hex": "#ffafff",
+      "rgba16": [
+        65535,
+        44975,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "220",
+    "color": {
+      "type": "IndexedColor",
+      "index": 220,
+      "hex": "#ffd700",
+      "rgba16": [
+        65535,
+        55255,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "221",
+    "color": {
+      "type": "IndexedColor",
+      "index": 221,
+      "hex": "#ffd75f",
+      "rgba16": [
+        65535,
+        55255,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "222",
+    "color": {
+      "type": "IndexedColor",
+      "index": 222,
+      "hex": "#ffd787",
+      "rgba16": [
+        65535,
+        55255,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "223",
+    "color": {
+      "type": "IndexedColor",
+      "index": 223,
+      "hex": "#ffd7af",
+      "rgba16": [
+        65535,
+        55255,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "224",
+    "color": {
+      "type": "IndexedColor",
+      "index": 224,
+      "hex": "#ffd7d7",
+      "rgba16": [
+        65535,
+        55255,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "225",
+    "color": {
+      "type": "IndexedColor",
+      "index": 225,
+      "hex": "#ffd7ff",
+      "rgba16": [
+        65535,
+        55255,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "226",
+    "color": {
+      "type": "IndexedColor",
+      "index": 226,
+      "hex": "#ffff00",
+      "rgba16": [
+        65535,
+        65535,
+        0,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "227",
+    "color": {
+      "type": "IndexedColor",
+      "index": 227,
+      "hex": "#ffff5f",
+      "rgba16": [
+        65535,
+        65535,
+        24415,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "228",
+    "color": {
+      "type": "IndexedColor",
+      "index": 228,
+      "hex": "#ffff87",
+      "rgba16": [
+        65535,
+        65535,
+        34695,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "229",
+    "color": {
+      "type": "IndexedColor",
+      "index": 229,
+      "hex": "#ffffaf",
+      "rgba16": [
+        65535,
+        65535,
+        44975,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "230",
+    "color": {
+      "type": "IndexedColor",
+      "index": 230,
+      "hex": "#ffffd7",
+      "rgba16": [
+        65535,
+        65535,
+        55255,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "231",
+    "color": {
+      "type": "IndexedColor",
+      "index": 231,
+      "hex": "#ffffff",
+      "rgba16": [
+        65535,
+        65535,
+        65535,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "232",
+    "color": {
+      "type": "IndexedColor",
+      "index": 232,
+      "hex": "#080808",
+      "rgba16": [
+        2056,
+        2056,
+        2056,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "233",
+    "color": {
+      "type": "IndexedColor",
+      "index": 233,
+      "hex": "#121212",
+      "rgba16": [
+        4626,
+        4626,
+        4626,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "234",
+    "color": {
+      "type": "IndexedColor",
+      "index": 234,
+      "hex": "#1c1c1c",
+      "rgba16": [
+        7196,
+        7196,
+        7196,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "235",
+    "color": {
+      "type": "IndexedColor",
+      "index": 235,
+      "hex": "#262626",
+      "rgba16": [
+        9766,
+        9766,
+        9766,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "236",
+    "color": {
+      "type": "IndexedColor",
+      "index": 236,
+      "hex": "#303030",
+      "rgba16": [
+        12336,
+        12336,
+        12336,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "237",
+    "color": {
+      "type": "IndexedColor",
+      "index": 237,
+      "hex": "#3a3a3a",
+      "rgba16": [
+        14906,
+        14906,
+        14906,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "238",
+    "color": {
+      "type": "IndexedColor",
+      "index": 238,
+      "hex": "#444444",
+      "rgba16": [
+        17476,
+        17476,
+        17476,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "239",
+    "color": {
+      "type": "IndexedColor",
+      "index": 239,
+      "hex": "#4e4e4e",
+      "rgba16": [
+        20046,
+        20046,
+        20046,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "240",
+    "color": {
+      "type": "IndexedColor",
+      "index": 240,
+      "hex": "#585858",
+      "rgba16": [
+        22616,
+        22616,
+        22616,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "241",
+    "color": {
+      "type": "IndexedColor",
+      "index": 241,
+      "hex": "#626262",
+      "rgba16": [
+        25186,
+        25186,
+        25186,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "242",
+    "color": {
+      "type": "IndexedColor",
+      "index": 242,
+      "hex": "#6c6c6c",
+      "rgba16": [
+        27756,
+        27756,
+        27756,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "243",
+    "color": {
+      "type": "IndexedColor",
+      "index": 243,
+      "hex": "#767676",
+      "rgba16": [
+        30326,
+        30326,
+        30326,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "244",
+    "color": {
+      "type": "IndexedColor",
+      "index": 244,
+      "hex": "#808080",
+      "rgba16": [
+        32896,
+        32896,
+        32896,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "245",
+    "color": {
+      "type": "IndexedColor",
+      "index": 245,
+      "hex": "#8a8a8a",
+      "rgba16": [
+        35466,
+        35466,
+        35466,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "246",
+    "color": {
+      "type": "IndexedColor",
+      "index": 246,
+      "hex": "#949494",
+      "rgba16": [
+        38036,
+        38036,
+        38036,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "247",
+    "color": {
+      "type": "IndexedColor",
+      "index": 247,
+      "hex": "#9e9e9e",
+      "rgba16": [
+        40606,
+        40606,
+        40606,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "248",
+    "color": {
+      "type": "IndexedColor",
+      "index": 248,
+      "hex": "#a8a8a8",
+      "rgba16": [
+        43176,
+        43176,
+        43176,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "249",
+    "color": {
+      "type": "IndexedColor",
+      "index": 249,
+      "hex": "#b2b2b2",
+      "rgba16": [
+        45746,
+        45746,
+        45746,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "250",
+    "color": {
+      "type": "IndexedColor",
+      "index": 250,
+      "hex": "#bcbcbc",
+      "rgba16": [
+        48316,
+        48316,
+        48316,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "251",
+    "color": {
+      "type": "IndexedColor",
+      "index": 251,
+      "hex": "#c6c6c6",
+      "rgba16": [
+        50886,
+        50886,
+        50886,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "252",
+    "color": {
+      "type": "IndexedColor",
+      "index": 252,
+      "hex": "#d0d0d0",
+      "rgba16": [
+        53456,
+        53456,
+        53456,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "253",
+    "color": {
+      "type": "IndexedColor",
+      "index": 253,
+      "hex": "#dadada",
+      "rgba16": [
+        56026,
+        56026,
+        56026,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "254",
+    "color": {
+      "type": "IndexedColor",
+      "index": 254,
+      "hex": "#e4e4e4",
+      "rgba16": [
+        58596,
+        58596,
+        58596,
+        65535
+      ]
+    }
+  },
+  {
+    "name": "255",
+    "color": {
+      "type": "IndexedColor",
+      "index": 255,
+      "hex": "#eeeeee",
+      "rgba16": [
+        61166,
+        61166,
+        61166,
+        65535
+      ]
+    }
+  }
+]

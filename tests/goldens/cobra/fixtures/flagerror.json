@@ -1,0 +1,17 @@
+{
+  "name": "flagerror",
+  "config": {},
+  "root": {
+    "use": "c",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "help",
+        "type": "bool",
+        "default": "false",
+        "usage": "help for c"
+      }
+    ],
+    "flag_error_format": "This is expected: %w"
+  }
+}

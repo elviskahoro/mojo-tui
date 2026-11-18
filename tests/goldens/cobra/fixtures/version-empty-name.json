@@ -1,0 +1,9 @@
+{
+  "name": "version-empty-name",
+  "config": {},
+  "root": {
+    "use": "",
+    "version": "1.0.0",
+    "runnable": true
+  }
+}

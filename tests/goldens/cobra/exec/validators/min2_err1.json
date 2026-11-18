@@ -1,0 +1,15 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "min2",
+    "a"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root min2 [flags]\n\nFlags:\n  -h, --help[=true|false]   help for min2\n\n",
+  "err": "Error: requires at least 2 arg(s), only received 1\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "requires at least 2 arg(s), only received 1",
+  "command_path": "root min2",
+  "changed_flags": []
+}

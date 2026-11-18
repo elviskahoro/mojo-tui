@@ -1,0 +1,35 @@
+
+  Sections                                                                      
+         
+  USAGE  
+         
+    sect [command] [--flags]  
+            
+  COMMANDS  
+            
+    completion [command]                        Generate the autocompletion script for the specified shell
+    help [command]                              Help about any command
+    sub                                         Sub command
+         
+  FLAGS  
+         
+    -h --help                                   Help for sect
+    --out                                       Output file (-)
+    -v --version                                Version for sect
+                         
+  ENVIRONMENT VARIABLES  
+                         
+    SECT_A_VERY_LONG_ENVIRONMENT_VARIABLE_NAME  Widens every table
+    SECT_B                                      Lowercase first word
+              
+  LEARN MORE  
+              
+    Read the docs at https://example.com/docs for details about this command,   
+    which wraps at the width.                                                   
+              
+  EXIT CODES  
+              
+    0                                           Success
+    1                                           
+    Other codes are reserved.                                                   
+

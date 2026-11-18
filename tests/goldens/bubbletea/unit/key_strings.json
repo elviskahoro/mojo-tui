@@ -1,0 +1,647 @@
+[
+  {
+    "KeyPressMsg.String": "a",
+    "KeyReleaseMsg.String": "a",
+    "Keystroke": "a",
+    "String": "a",
+    "case": "letter a",
+    "key": {
+      "base_code": 0,
+      "code": 97,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": "a"
+    }
+  },
+  {
+    "KeyPressMsg.String": "A",
+    "KeyReleaseMsg.String": "A",
+    "Keystroke": "shift+a",
+    "String": "A",
+    "case": "shift+a with text A",
+    "key": {
+      "base_code": 0,
+      "code": 97,
+      "is_repeat": false,
+      "mod": 1,
+      "shifted_code": 65,
+      "text": "A"
+    }
+  },
+  {
+    "KeyPressMsg.String": "shift+a",
+    "KeyReleaseMsg.String": "shift+a",
+    "Keystroke": "shift+a",
+    "String": "shift+a",
+    "case": "shift+a no text",
+    "key": {
+      "base_code": 0,
+      "code": 97,
+      "is_repeat": false,
+      "mod": 1,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "ctrl+a",
+    "KeyReleaseMsg.String": "ctrl+a",
+    "Keystroke": "ctrl+a",
+    "String": "ctrl+a",
+    "case": "ctrl+a",
+    "key": {
+      "base_code": 0,
+      "code": 97,
+      "is_repeat": false,
+      "mod": 4,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "ctrl+c",
+    "KeyReleaseMsg.String": "ctrl+c",
+    "Keystroke": "ctrl+c",
+    "String": "ctrl+c",
+    "case": "ctrl+c",
+    "key": {
+      "base_code": 0,
+      "code": 99,
+      "is_repeat": false,
+      "mod": 4,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "alt+a",
+    "KeyReleaseMsg.String": "alt+a",
+    "Keystroke": "alt+a",
+    "String": "alt+a",
+    "case": "alt+a",
+    "key": {
+      "base_code": 0,
+      "code": 97,
+      "is_repeat": false,
+      "mod": 2,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "ctrl+alt+shift+a",
+    "KeyReleaseMsg.String": "ctrl+alt+shift+a",
+    "Keystroke": "ctrl+alt+shift+a",
+    "String": "ctrl+alt+shift+a",
+    "case": "ctrl+alt+shift+a",
+    "key": {
+      "base_code": 0,
+      "code": 97,
+      "is_repeat": false,
+      "mod": 7,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "ctrl+alt+shift+meta+hyper+super+x",
+    "KeyReleaseMsg.String": "ctrl+alt+shift+meta+hyper+super+x",
+    "Keystroke": "ctrl+alt+shift+meta+hyper+super+x",
+    "String": "ctrl+alt+shift+meta+hyper+super+x",
+    "case": "all mods",
+    "key": {
+      "base_code": 0,
+      "code": 120,
+      "is_repeat": false,
+      "mod": 63,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "A",
+    "KeyReleaseMsg.String": "A",
+    "Keystroke": "a",
+    "String": "A",
+    "case": "capslock+a",
+    "key": {
+      "base_code": 0,
+      "code": 97,
+      "is_repeat": false,
+      "mod": 64,
+      "shifted_code": 0,
+      "text": "A"
+    }
+  },
+  {
+    "KeyPressMsg.String": "?",
+    "KeyReleaseMsg.String": "?",
+    "Keystroke": "shift+/",
+    "String": "?",
+    "case": "question mark",
+    "key": {
+      "base_code": 0,
+      "code": 47,
+      "is_repeat": false,
+      "mod": 1,
+      "shifted_code": 63,
+      "text": "?"
+    }
+  },
+  {
+    "KeyPressMsg.String": "space",
+    "KeyReleaseMsg.String": "space",
+    "Keystroke": "space",
+    "String": "space",
+    "case": "space",
+    "key": {
+      "base_code": 0,
+      "code": 32,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": " "
+    }
+  },
+  {
+    "KeyPressMsg.String": "ctrl+space",
+    "KeyReleaseMsg.String": "ctrl+space",
+    "Keystroke": "ctrl+space",
+    "String": "ctrl+space",
+    "case": "ctrl+space",
+    "key": {
+      "base_code": 0,
+      "code": 32,
+      "is_repeat": false,
+      "mod": 4,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "enter",
+    "KeyReleaseMsg.String": "enter",
+    "Keystroke": "enter",
+    "String": "enter",
+    "case": "enter",
+    "key": {
+      "base_code": 0,
+      "code": 13,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "shift+enter",
+    "KeyReleaseMsg.String": "shift+enter",
+    "Keystroke": "shift+enter",
+    "String": "shift+enter",
+    "case": "shift+enter",
+    "key": {
+      "base_code": 0,
+      "code": 13,
+      "is_repeat": false,
+      "mod": 1,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "tab",
+    "KeyReleaseMsg.String": "tab",
+    "Keystroke": "tab",
+    "String": "tab",
+    "case": "tab",
+    "key": {
+      "base_code": 0,
+      "code": 9,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "shift+tab",
+    "KeyReleaseMsg.String": "shift+tab",
+    "Keystroke": "shift+tab",
+    "String": "shift+tab",
+    "case": "shift+tab",
+    "key": {
+      "base_code": 0,
+      "code": 9,
+      "is_repeat": false,
+      "mod": 1,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "backspace",
+    "KeyReleaseMsg.String": "backspace",
+    "Keystroke": "backspace",
+    "String": "backspace",
+    "case": "backspace",
+    "key": {
+      "base_code": 0,
+      "code": 127,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "alt+backspace",
+    "KeyReleaseMsg.String": "alt+backspace",
+    "Keystroke": "alt+backspace",
+    "String": "alt+backspace",
+    "case": "alt+backspace",
+    "key": {
+      "base_code": 0,
+      "code": 127,
+      "is_repeat": false,
+      "mod": 2,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "esc",
+    "KeyReleaseMsg.String": "esc",
+    "Keystroke": "esc",
+    "String": "esc",
+    "case": "escape",
+    "key": {
+      "base_code": 0,
+      "code": 27,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "up",
+    "KeyReleaseMsg.String": "up",
+    "Keystroke": "up",
+    "String": "up",
+    "case": "up",
+    "key": {
+      "base_code": 0,
+      "code": 1114113,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "ctrl+shift+up",
+    "KeyReleaseMsg.String": "ctrl+shift+up",
+    "Keystroke": "ctrl+shift+up",
+    "String": "ctrl+shift+up",
+    "case": "ctrl+shift+up",
+    "key": {
+      "base_code": 0,
+      "code": 1114113,
+      "is_repeat": false,
+      "mod": 5,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "down",
+    "KeyReleaseMsg.String": "down",
+    "Keystroke": "down",
+    "String": "down",
+    "case": "down",
+    "key": {
+      "base_code": 0,
+      "code": 1114114,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "left",
+    "KeyReleaseMsg.String": "left",
+    "Keystroke": "left",
+    "String": "left",
+    "case": "left",
+    "key": {
+      "base_code": 0,
+      "code": 1114116,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "right",
+    "KeyReleaseMsg.String": "right",
+    "Keystroke": "right",
+    "String": "right",
+    "case": "right",
+    "key": {
+      "base_code": 0,
+      "code": 1114115,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "home",
+    "KeyReleaseMsg.String": "home",
+    "Keystroke": "home",
+    "String": "home",
+    "case": "home",
+    "key": {
+      "base_code": 0,
+      "code": 1114124,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "end",
+    "KeyReleaseMsg.String": "end",
+    "Keystroke": "end",
+    "String": "end",
+    "case": "end",
+    "key": {
+      "base_code": 0,
+      "code": 1114125,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "pgup",
+    "KeyReleaseMsg.String": "pgup",
+    "Keystroke": "pgup",
+    "String": "pgup",
+    "case": "pgup",
+    "key": {
+      "base_code": 0,
+      "code": 1114122,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "pgdown",
+    "KeyReleaseMsg.String": "pgdown",
+    "Keystroke": "pgdown",
+    "String": "pgdown",
+    "case": "pgdown",
+    "key": {
+      "base_code": 0,
+      "code": 1114123,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "insert",
+    "KeyReleaseMsg.String": "insert",
+    "Keystroke": "insert",
+    "String": "insert",
+    "case": "insert",
+    "key": {
+      "base_code": 0,
+      "code": 1114119,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "delete",
+    "KeyReleaseMsg.String": "delete",
+    "Keystroke": "delete",
+    "String": "delete",
+    "case": "delete",
+    "key": {
+      "base_code": 0,
+      "code": 1114120,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "f1",
+    "KeyReleaseMsg.String": "f1",
+    "Keystroke": "f1",
+    "String": "f1",
+    "case": "f1",
+    "key": {
+      "base_code": 0,
+      "code": 1114156,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "f12",
+    "KeyReleaseMsg.String": "f12",
+    "Keystroke": "f12",
+    "String": "f12",
+    "case": "f12",
+    "key": {
+      "base_code": 0,
+      "code": 1114167,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "f63",
+    "KeyReleaseMsg.String": "f63",
+    "Keystroke": "f63",
+    "String": "f63",
+    "case": "f63",
+    "key": {
+      "base_code": 0,
+      "code": 1114218,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "enter",
+    "KeyReleaseMsg.String": "enter",
+    "Keystroke": "enter",
+    "String": "enter",
+    "case": "kp enter",
+    "key": {
+      "base_code": 0,
+      "code": 1114126,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "5",
+    "KeyReleaseMsg.String": "5",
+    "Keystroke": "5",
+    "String": "5",
+    "case": "kp 5",
+    "key": {
+      "base_code": 0,
+      "code": 1114139,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "leftshift",
+    "KeyReleaseMsg.String": "leftshift",
+    "Keystroke": "leftshift",
+    "String": "leftshift",
+    "case": "left shift",
+    "key": {
+      "base_code": 0,
+      "code": 1114238,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "mediaplay",
+    "KeyReleaseMsg.String": "mediaplay",
+    "Keystroke": "mediaplay",
+    "String": "mediaplay",
+    "case": "media play",
+    "key": {
+      "base_code": 0,
+      "code": 1114225,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  },
+  {
+    "KeyPressMsg.String": "üñ",
+    "KeyReleaseMsg.String": "üñ",
+    "Keystroke": "üñ",
+    "String": "üñ",
+    "case": "extended multi-rune text",
+    "key": {
+      "base_code": 0,
+      "code": 1114112,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": "üñ"
+    }
+  },
+  {
+    "KeyPressMsg.String": "é",
+    "KeyReleaseMsg.String": "é",
+    "Keystroke": "é",
+    "String": "é",
+    "case": "unicode rune",
+    "key": {
+      "base_code": 0,
+      "code": 233,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": "é"
+    }
+  },
+  {
+    "KeyPressMsg.String": "日",
+    "KeyReleaseMsg.String": "日",
+    "Keystroke": "日",
+    "String": "日",
+    "case": "cjk rune",
+    "key": {
+      "base_code": 0,
+      "code": 26085,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": "日"
+    }
+  },
+  {
+    "KeyPressMsg.String": "a",
+    "KeyReleaseMsg.String": "a",
+    "Keystroke": "a",
+    "String": "a",
+    "case": "repeat a",
+    "key": {
+      "base_code": 0,
+      "code": 97,
+      "is_repeat": true,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": "a"
+    }
+  },
+  {
+    "KeyPressMsg.String": "a",
+    "KeyReleaseMsg.String": "a",
+    "Keystroke": "q",
+    "String": "a",
+    "case": "base code differs",
+    "key": {
+      "base_code": 113,
+      "code": 97,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": "a"
+    }
+  },
+  {
+    "KeyPressMsg.String": "\u0000",
+    "KeyReleaseMsg.String": "\u0000",
+    "Keystroke": "\u0000",
+    "String": "\u0000",
+    "case": "zero key",
+    "key": {
+      "base_code": 0,
+      "code": 0,
+      "is_repeat": false,
+      "mod": 0,
+      "shifted_code": 0,
+      "text": ""
+    }
+  }
+]

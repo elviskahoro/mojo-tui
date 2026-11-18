@@ -1,0 +1,170 @@
+[
+  {
+    "input": "hello world",
+    "output": "Hello world"
+  },
+  {
+    "input": "  hello world",
+    "output": "  Hello world"
+  },
+  {
+    "input": "hello\nworld",
+    "output": "Hello\nworld"
+  },
+  {
+    "input": "hello\tworld",
+    "output": "Hello\tworld"
+  },
+  {
+    "input": "",
+    "output": ""
+  },
+  {
+    "input": "   ",
+    "output": "   "
+  },
+  {
+    "input": "hello",
+    "output": "Hello"
+  },
+  {
+    "input": "Hello world",
+    "output": "Hello world"
+  },
+  {
+    "input": "error: something happened",
+    "output": "Error: something happened"
+  },
+  {
+    "input": "Error: something happened",
+    "output": "Error: something happened"
+  },
+  {
+    "input": "error:\ndetails here\nmore info",
+    "output": "Error:\ndetails here\nmore info"
+  },
+  {
+    "input": "Error:\ndetails here\nmore info",
+    "output": "Error:\ndetails here\nmore info"
+  },
+  {
+    "input": "\t\n  hello\tworld",
+    "output": "\t\n  Hello\tworld"
+  },
+  {
+    "input": "1234 world",
+    "output": "1234 world"
+  },
+  {
+    "input": "a cat",
+    "output": "A cat"
+  },
+  {
+    "input": "été chaud",
+    "output": "Été chaud"
+  },
+  {
+    "input": "- item",
+    "output": "- item"
+  },
+  {
+    "input": "ABC",
+    "output": "Abc"
+  },
+  {
+    "input": "ABC def",
+    "output": "Abc def"
+  },
+  {
+    "input": "你好 世界",
+    "output": "你好 世界"
+  },
+  {
+    "input": "你好\n世界",
+    "output": "你好\n世界"
+  },
+  {
+    "input": "pretty-print the output",
+    "output": "Pretty-Print the output"
+  },
+  {
+    "input": "don't stop",
+    "output": "Don't stop"
+  },
+  {
+    "input": "o'neil and co",
+    "output": "O'neil and co"
+  },
+  {
+    "input": "iPhone app",
+    "output": "Iphone app"
+  },
+  {
+    "input": "ÉTÉ CHAUD",
+    "output": "Été CHAUD"
+  },
+  {
+    "input": "x-ray-VISION now",
+    "output": "X-Ray-Vision now"
+  },
+  {
+    "input": "123abc def",
+    "output": "123Abc def"
+  },
+  {
+    "input": "'quoted' word",
+    "output": "'Quoted' word"
+  },
+  {
+    "input": "(paren) word",
+    "output": "(Paren) word"
+  },
+  {
+    "input": "αβγ δ",
+    "output": "Αβγ δ"
+  },
+  {
+    "input": "ΣΊΣΥΦΟΣ x",
+    "output": "Σίσυφος x"
+  },
+  {
+    "input": "ǆemal x",
+    "output": "ǅemal x"
+  },
+  {
+    "input": "ﬁle name",
+    "output": "File name"
+  },
+  {
+    "input": "straße x",
+    "output": "Straße x"
+  },
+  {
+    "input": " nbsp lead",
+    "output": " Nbsp lead"
+  },
+  {
+    "input": "　全角 space",
+    "output": "　全角 space"
+  },
+  {
+    "input": "日本 x",
+    "output": "日本 x"
+  },
+  {
+    "input": "été decomposed",
+    "output": "Été decomposed"
+  },
+  {
+    "input": "unknown flag: --nope-nope-nope.",
+    "output": "Unknown flag: --nope-nope-nope."
+  },
+  {
+    "input": "a.b.c d",
+    "output": "A.b.c d"
+  },
+  {
+    "input": "snake_case_word x",
+    "output": "Snake_case_word x"
+  }
+]

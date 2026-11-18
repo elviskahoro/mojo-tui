@@ -1,0 +1,123 @@
+[
+  {
+    "case": "zero Binding{}",
+    "binding": {
+      "field": "",
+      "keys": [],
+      "keys_nil": true,
+      "help_key": "",
+      "help_desc": "",
+      "enabled": false
+    }
+  },
+  {
+    "case": "NewBinding()",
+    "binding": {
+      "field": "",
+      "keys": [],
+      "keys_nil": true,
+      "help_key": "",
+      "help_desc": "",
+      "enabled": false
+    }
+  },
+  {
+    "case": "NewBinding(WithKeys())",
+    "binding": {
+      "field": "",
+      "keys": [],
+      "keys_nil": true,
+      "help_key": "",
+      "help_desc": "",
+      "enabled": false
+    }
+  },
+  {
+    "case": "NewBinding(WithKeys(\"k\",\"up\"), WithHelp(\"↑/k\",\"up\"))",
+    "binding": {
+      "field": "",
+      "keys": [
+        "k",
+        "up"
+      ],
+      "keys_nil": false,
+      "help_key": "↑/k",
+      "help_desc": "up",
+      "enabled": true
+    }
+  },
+  {
+    "case": "WithKeys(\"a\") then WithKeys(\"b\") (replaces)",
+    "binding": {
+      "field": "",
+      "keys": [
+        "b"
+      ],
+      "keys_nil": false,
+      "help_key": "",
+      "help_desc": "",
+      "enabled": true
+    }
+  },
+  {
+    "case": "WithKeys(\"x\"), WithDisabled()",
+    "binding": {
+      "field": "",
+      "keys": [
+        "x"
+      ],
+      "keys_nil": false,
+      "help_key": "",
+      "help_desc": "",
+      "enabled": false
+    }
+  },
+  {
+    "case": "disabled then SetEnabled(true)",
+    "binding": {
+      "field": "",
+      "keys": [
+        "x"
+      ],
+      "keys_nil": false,
+      "help_key": "",
+      "help_desc": "",
+      "enabled": true
+    }
+  },
+  {
+    "case": "Unbind()",
+    "binding": {
+      "field": "",
+      "keys": [],
+      "keys_nil": true,
+      "help_key": "",
+      "help_desc": "",
+      "enabled": false
+    }
+  },
+  {
+    "case": "Unbind() then SetEnabled(true)",
+    "binding": {
+      "field": "",
+      "keys": [],
+      "keys_nil": true,
+      "help_key": "",
+      "help_desc": "",
+      "enabled": false
+    }
+  },
+  {
+    "case": "SetKeys(\"q\") + SetHelp(\"q\",\"quit\")",
+    "binding": {
+      "field": "",
+      "keys": [
+        "q"
+      ],
+      "keys_nil": false,
+      "help_key": "q",
+      "help_desc": "quit",
+      "enabled": true
+    }
+  }
+]

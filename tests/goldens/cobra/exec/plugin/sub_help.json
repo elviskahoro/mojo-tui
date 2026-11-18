@@ -1,0 +1,21 @@
+{
+  "fixture": "plugin",
+  "argv": [
+    "sub",
+    "--help"
+  ],
+  "writers": "set",
+  "out": "Sub command\n\nUsage:\n  kubectl plugin sub [arg] [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "kubectl plugin sub",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

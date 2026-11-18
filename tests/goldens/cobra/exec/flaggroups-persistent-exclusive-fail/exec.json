@@ -1,0 +1,38 @@
+{
+  "fixture": "flaggroups-persistent-exclusive-fail",
+  "argv": [
+    "--a=foo",
+    "--e=foo",
+    "--f=foo",
+    "--g=foo"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  subcmd      \n\nFlags:\n      --a string            \n      --b string            \n      --c string            \n      --d string            \n      --e string            \n      --f string            \n      --g string            \n  -h, --help[=true|false]   help for testcmd\n\nUse \"testcmd [command] --help\" for more information about a command.\n\n",
+  "err": "Error: if any flags in the group [f g] are set none of the others can be; [f g] were all set\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "if any flags in the group [f g] are set none of the others can be; [f g] were all set",
+  "command_path": "testcmd",
+  "changed_flags": [
+    {
+      "name": "a",
+      "type": "string",
+      "value": "foo"
+    },
+    {
+      "name": "e",
+      "type": "string",
+      "value": "foo"
+    },
+    {
+      "name": "f",
+      "type": "string",
+      "value": "foo"
+    },
+    {
+      "name": "g",
+      "type": "string",
+      "value": "foo"
+    }
+  ]
+}

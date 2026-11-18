@@ -1,0 +1,115 @@
+{
+  "input": {
+    "name": "set_before_parse",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "s",
+        "usage": "s usage"
+      },
+      {
+        "kind": "int",
+        "name": "n",
+        "usage": "n usage"
+      }
+    ],
+    "args": [],
+    "set_calls": [
+      [
+        "s",
+        "early"
+      ],
+      [
+        "missing",
+        "x"
+      ],
+      [
+        "n",
+        "abc"
+      ],
+      [
+        "n",
+        "0x10"
+      ]
+    ]
+  },
+  "result": {
+    "set_call_errors": [
+      null,
+      {
+        "message": "no such flag -missing",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NO_SUCH_FLAG",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      {
+        "message": "invalid argument \"abc\" for \"--n\" flag: must be an integer",
+        "go_type": "*pflag.InvalidValueError",
+        "kind": "INVALID_VALUE",
+        "is_usage_error": true,
+        "flag": "n",
+        "value": "abc",
+        "cause": "must be an integer"
+      },
+      null
+    ],
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 2,
+    "visit_all_order": [
+      "n",
+      "s"
+    ],
+    "visit_order": [
+      "n",
+      "s"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "n",
+        "shorthand": "",
+        "type": "int",
+        "value": "16",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "16"
+        }
+      },
+      {
+        "name": "s",
+        "shorthand": "",
+        "type": "string",
+        "value": "early",
+        "def_value": "",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "early"
+        }
+      }
+    ],
+    "flag_usages": "      --n int      n usage\n      --s string   s usage\n"
+  }
+}

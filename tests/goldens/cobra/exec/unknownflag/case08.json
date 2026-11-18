@@ -1,0 +1,17 @@
+{
+  "fixture": "unknownflag",
+  "argv": [
+    "--unknown",
+    "--namespace=foo",
+    "child",
+    "--bar=true"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+  "err": "Error: unknown flag: --unknown\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown flag: --unknown",
+  "command_path": "root child",
+  "changed_flags": []
+}

@@ -1,0 +1,83 @@
+{
+  "input": {
+    "name": "deprecated_shorthand_cluster",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "aa",
+        "short": "a",
+        "usage": "aa usage",
+        "shorthand_deprecated": "no -a"
+      },
+      {
+        "kind": "bool",
+        "name": "bb",
+        "short": "b",
+        "usage": "bb usage",
+        "shorthand_deprecated": "no -b"
+      }
+    ],
+    "args": [
+      "-ab",
+      "-a"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "Flag shorthand -a has been deprecated, no -a\nFlag shorthand -b has been deprecated, no -b\nFlag shorthand -a has been deprecated, no -a\n",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 2,
+    "visit_all_order": [
+      "aa",
+      "bb"
+    ],
+    "visit_order": [
+      "aa",
+      "bb"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "aa",
+        "shorthand": "a",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "no -a",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "bb",
+        "shorthand": "b",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "no -b",
+        "getter": {
+          "value": true
+        }
+      }
+    ],
+    "flag_usages": "      --aa[=true|false]   aa usage\n      --bb[=true|false]   bb usage\n"
+  }
+}

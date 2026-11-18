@@ -1,0 +1,16 @@
+{
+  "name": "script-prog",
+  "config": {},
+  "root": {
+    "use": "prog",
+    "short": "Program",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "sub",
+        "short": "Sub command",
+        "runnable": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "step": "SetValue(\"abc\") SetCursor(1)",
+    "value": "abc",
+    "position": 1,
+    "err": "",
+    "view_plain": "> abc"
+  },
+  {
+    "step": "ctrl+a",
+    "value": "abc",
+    "position": 0,
+    "err": "",
+    "view_plain": "> abc"
+  },
+  {
+    "step": "ctrl+e",
+    "value": "abc",
+    "position": 3,
+    "err": "",
+    "view_plain": "> abc "
+  },
+  {
+    "step": "home",
+    "value": "abc",
+    "position": 0,
+    "err": "",
+    "view_plain": "> abc"
+  },
+  {
+    "step": "end",
+    "value": "abc",
+    "position": 3,
+    "err": "",
+    "view_plain": "> abc "
+  },
+  {
+    "step": "ctrl+b",
+    "value": "abc",
+    "position": 2,
+    "err": "",
+    "view_plain": "> abc"
+  },
+  {
+    "step": "ctrl+f",
+    "value": "abc",
+    "position": 3,
+    "err": "",
+    "view_plain": "> abc "
+  },
+  {
+    "step": "right",
+    "value": "abc",
+    "position": 3,
+    "err": "",
+    "view_plain": "> abc "
+  }
+]

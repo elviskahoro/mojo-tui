@@ -1,0 +1,101 @@
+{
+  "input": {
+    "name": "normalize_unsorted_order",
+    "set": {
+      "name": "test",
+      "sort_flags": false,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "word_sep_dot",
+      "normalizer_after": 1
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "z-z",
+        "usage": "z-z usage"
+      },
+      {
+        "kind": "bool",
+        "name": "a_a",
+        "usage": "a_a usage"
+      },
+      {
+        "kind": "bool",
+        "name": "m-m",
+        "usage": "m-m usage"
+      }
+    ],
+    "args": [
+      "--m_m",
+      "--z.z"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 2,
+    "visit_all_order": [
+      "z.z",
+      "a.a",
+      "m.m"
+    ],
+    "visit_order": [
+      "m.m",
+      "z.z"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "z.z",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "a.a",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "m.m",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      }
+    ],
+    "flag_usages": "      --z.z[=true|false]   z-z usage\n      --a.a[=true|false]   a_a usage\n      --m.m[=true|false]   m-m usage\n"
+  }
+}

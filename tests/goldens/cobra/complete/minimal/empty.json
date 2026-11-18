@@ -1,0 +1,15 @@
+{
+  "fixture": "minimal",
+  "argv": [
+    "__complete",
+    ""
+  ],
+  "writers": "set",
+  "out": ":0\n",
+  "err": "Completion ended with directive: ShellCompDirectiveDefault\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "__complete",
+  "changed_flags": []
+}

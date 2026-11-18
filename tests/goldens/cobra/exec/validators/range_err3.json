@@ -1,0 +1,17 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "range",
+    "a",
+    "b",
+    "c"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root range [flags]\n\nFlags:\n  -h, --help[=true|false]   help for range\n\n",
+  "err": "Error: accepts between 1 and 2 arg(s), received 3\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "accepts between 1 and 2 arg(s), received 3",
+  "command_path": "root range",
+  "changed_flags": []
+}

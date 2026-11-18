@@ -1,0 +1,127 @@
+{
+  "input": {
+    "name": "abcs_hello",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "a",
+        "short": "a",
+        "usage": "a usage"
+      },
+      {
+        "kind": "bool",
+        "name": "b",
+        "short": "b",
+        "usage": "b usage"
+      },
+      {
+        "kind": "bool",
+        "name": "c",
+        "short": "c",
+        "usage": "c usage"
+      },
+      {
+        "kind": "string",
+        "name": "s",
+        "short": "s",
+        "usage": "s usage"
+      }
+    ],
+    "args": [
+      "-abcs",
+      "hello"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 4,
+    "visit_all_order": [
+      "a",
+      "b",
+      "c",
+      "s"
+    ],
+    "visit_order": [
+      "a",
+      "b",
+      "c",
+      "s"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "a",
+        "shorthand": "a",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "b",
+        "shorthand": "b",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "c",
+        "shorthand": "c",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "s",
+        "shorthand": "s",
+        "type": "string",
+        "value": "hello",
+        "def_value": "",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "hello"
+        }
+      }
+    ],
+    "flag_usages": "  -a, --a[=true|false]   a usage\n  -b, --b[=true|false]   b usage\n  -c, --c[=true|false]   c usage\n  -s, --s string         s usage\n"
+  }
+}

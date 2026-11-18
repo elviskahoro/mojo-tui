@@ -1,0 +1,27 @@
+{
+  "fixture": "flaggroups-subcmd-own-exclusive",
+  "argv": [
+    "subcmd",
+    "--e=foo",
+    "--subonly=bar"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  testcmd subcmd [flags]\n\nFlags:\n  -h, --help[=true|false]   help for subcmd\n      --subonly string\n\nGlobal Flags:\n      --e string   \n      --f string   \n      --g string\n\n",
+  "err": "Error: if any flags in the group [e subonly] are set none of the others can be; [e subonly] were all set\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "if any flags in the group [e subonly] are set none of the others can be; [e subonly] were all set",
+  "command_path": "testcmd subcmd",
+  "changed_flags": [
+    {
+      "name": "e",
+      "type": "string",
+      "value": "foo"
+    },
+    {
+      "name": "subonly",
+      "type": "string",
+      "value": "bar"
+    }
+  ]
+}

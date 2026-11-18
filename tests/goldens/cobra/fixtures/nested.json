@@ -1,0 +1,98 @@
+{
+  "name": "nested",
+  "config": {},
+  "root": {
+    "use": "root",
+    "short": "Root command",
+    "runnable": true,
+    "flags": [
+      {
+        "name": "verbose",
+        "shorthand": "v",
+        "type": "bool",
+        "default": "false",
+        "usage": "verbose output",
+        "persistent": true
+      },
+      {
+        "name": "config",
+        "shorthand": "c",
+        "type": "string",
+        "usage": "config `file`",
+        "persistent": true
+      },
+      {
+        "name": "bar",
+        "type": "bool",
+        "default": "false",
+        "usage": "parent bar usage",
+        "persistent": true
+      },
+      {
+        "name": "local",
+        "shorthand": "l",
+        "type": "string",
+        "usage": "root-only local flag"
+      }
+    ],
+    "commands": [
+      {
+        "use": "parent",
+        "short": "Parent command",
+        "runnable": true,
+        "flags": [
+          {
+            "name": "pflag",
+            "shorthand": "p",
+            "type": "int",
+            "default": "1",
+            "usage": "parent persistent",
+            "persistent": true
+          },
+          {
+            "name": "foo",
+            "type": "bool",
+            "default": "false",
+            "usage": "parent foo usage"
+          }
+        ],
+        "commands": [
+          {
+            "use": "child [file]",
+            "short": "Child command",
+            "runnable": true,
+            "flags": [
+              {
+                "name": "baz",
+                "type": "bool",
+                "default": "false",
+                "usage": "child baz usage"
+              },
+              {
+                "name": "foo",
+                "type": "bool",
+                "default": "false",
+                "usage": "child foo usage"
+              },
+              {
+                "name": "config",
+                "type": "string",
+                "default": "child.yaml",
+                "usage": "shadows root config"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "use": "other",
+        "aliases": [
+          "oth",
+          "o"
+        ],
+        "short": "Other command",
+        "runnable": true
+      }
+    ]
+  }
+}

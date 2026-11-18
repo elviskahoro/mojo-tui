@@ -1,0 +1,15 @@
+         
+  [1;34mUSAGE[m  
+         
+    [30msimple [command] [--flags][m  
+            
+  [1;34mCOMMANDS[m  
+            
+    [36mcompletion[m [command]  [30mGenerate the autocompletion script for the specified shell[m
+    [36mhelp[m [command]        [30mHelp about any command[m
+         
+  [1;34mFLAGS[m  
+         
+    [35m-h --help[m             [30mHelp for simple[m
+    [35m-v --version[m          [30mVersion for simple[m
+

@@ -1,0 +1,2 @@
+level=info msg=m caller=c.go:9 prefix=p
+level=info msg=m caller=7 prefix=8

@@ -1,0 +1,14 @@
+{
+  "fixture": "simple",
+  "argv": [
+    "man"
+  ],
+  "writers": "set",
+  "out": "run: simple man args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "simple man",
+  "changed_flags": []
+}

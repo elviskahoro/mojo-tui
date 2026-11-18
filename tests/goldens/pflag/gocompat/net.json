@@ -1,0 +1,362 @@
+{
+  "parse_cidr": [
+    {
+      "bits": 32,
+      "error": null,
+      "input": "1.2.3.4/8",
+      "ip": "1.2.3.4",
+      "net": "1.0.0.0/8",
+      "ones": 8
+    },
+    {
+      "bits": 32,
+      "error": null,
+      "input": "0.0.0.0/0",
+      "ip": "0.0.0.0",
+      "net": "0.0.0.0/0",
+      "ones": 0
+    },
+    {
+      "bits": 32,
+      "error": null,
+      "input": "0.0.0.0/32",
+      "ip": "0.0.0.0",
+      "net": "0.0.0.0/32",
+      "ones": 32
+    },
+    {
+      "error": "invalid CIDR address: 0.0.0.0/33",
+      "input": "0.0.0.0/33"
+    },
+    {
+      "bits": 128,
+      "error": null,
+      "input": "::/0",
+      "ip": "::",
+      "net": "::/0",
+      "ones": 0
+    },
+    {
+      "bits": 128,
+      "error": null,
+      "input": "::/128",
+      "ip": "::",
+      "net": "::/128",
+      "ones": 128
+    },
+    {
+      "error": "invalid CIDR address: ::/129",
+      "input": "::/129"
+    },
+    {
+      "bits": 128,
+      "error": null,
+      "input": "2001:db8::1/64",
+      "ip": "2001:db8::1",
+      "net": "2001:db8::/64",
+      "ones": 64
+    },
+    {
+      "bits": 128,
+      "error": null,
+      "input": "::ffff:1.2.3.4/120",
+      "ip": "1.2.3.4",
+      "net": "1.2.3.0/24",
+      "ones": 120
+    },
+    {
+      "bits": 128,
+      "error": null,
+      "input": "::ffff:1.2.3.4/96",
+      "ip": "1.2.3.4",
+      "net": "0.0.0.0/0",
+      "ones": 96
+    },
+    {
+      "error": "invalid CIDR address: 1.2.3.4/-1",
+      "input": "1.2.3.4/-1"
+    },
+    {
+      "bits": 32,
+      "error": null,
+      "input": "1.2.3.4/08",
+      "ip": "1.2.3.4",
+      "net": "1.0.0.0/8",
+      "ones": 8
+    },
+    {
+      "error": "invalid CIDR address: 1.2.3.4/",
+      "input": "1.2.3.4/"
+    },
+    {
+      "error": "invalid CIDR address: /8",
+      "input": "/8"
+    },
+    {
+      "error": "invalid CIDR address: 1.2.3.4",
+      "input": "1.2.3.4"
+    },
+    {
+      "error": "invalid CIDR address: 1.2.3.4 /8",
+      "input": "1.2.3.4 /8"
+    },
+    {
+      "error": "invalid CIDR address: 1.2.3.4/ 8",
+      "input": "1.2.3.4/ 8"
+    },
+    {
+      "error": "invalid CIDR address: ",
+      "input": ""
+    },
+    {
+      "error": "invalid CIDR address: x/8",
+      "input": "x/8"
+    },
+    {
+      "bits": 32,
+      "error": null,
+      "input": "10.0.0.0/8",
+      "ip": "10.0.0.0",
+      "net": "10.0.0.0/8",
+      "ones": 8
+    }
+  ],
+  "parse_ip": [
+    {
+      "input": "0.0.0.0",
+      "is_v4": true,
+      "ok": true,
+      "string": "0.0.0.0"
+    },
+    {
+      "input": "255.255.255.255",
+      "is_v4": true,
+      "ok": true,
+      "string": "255.255.255.255"
+    },
+    {
+      "input": "1.2.3.4",
+      "is_v4": true,
+      "ok": true,
+      "string": "1.2.3.4"
+    },
+    {
+      "input": "01.2.3.4",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "1.2.3",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "1.2.3.4.",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "256.1.1.1",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "::",
+      "is_v4": false,
+      "ok": true,
+      "string": "::"
+    },
+    {
+      "input": "::1",
+      "is_v4": false,
+      "ok": true,
+      "string": "::1"
+    },
+    {
+      "input": "1::",
+      "is_v4": false,
+      "ok": true,
+      "string": "1::"
+    },
+    {
+      "input": "2001:db8::1",
+      "is_v4": false,
+      "ok": true,
+      "string": "2001:db8::1"
+    },
+    {
+      "input": "2001:0db8:0000:0000:0000:0000:0000:0001",
+      "is_v4": false,
+      "ok": true,
+      "string": "2001:db8::1"
+    },
+    {
+      "input": "2001:db8:0:0:1:0:0:1",
+      "is_v4": false,
+      "ok": true,
+      "string": "2001:db8::1:0:0:1"
+    },
+    {
+      "input": "2001:db8::1:0:0:1",
+      "is_v4": false,
+      "ok": true,
+      "string": "2001:db8::1:0:0:1"
+    },
+    {
+      "input": "::ffff:1.2.3.4",
+      "is_v4": true,
+      "ok": true,
+      "string": "1.2.3.4"
+    },
+    {
+      "input": "::ffff:0102:0304",
+      "is_v4": true,
+      "ok": true,
+      "string": "1.2.3.4"
+    },
+    {
+      "input": "::1.2.3.4",
+      "is_v4": false,
+      "ok": true,
+      "string": "::102:304"
+    },
+    {
+      "input": "fe80::1%eth0",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "FE80::ABCD",
+      "is_v4": false,
+      "ok": true,
+      "string": "fe80::abcd"
+    },
+    {
+      "input": "1:2:3:4:5:6:7:8",
+      "is_v4": false,
+      "ok": true,
+      "string": "1:2:3:4:5:6:7:8"
+    },
+    {
+      "input": "1:2:3:4:5:6:7:8:9",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "1:2:3:4:5:6:1.2.3.4",
+      "is_v4": false,
+      "ok": true,
+      "string": "1:2:3:4:5:6:102:304"
+    },
+    {
+      "input": ":::",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": " 1.2.3.4",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "localhost",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "0",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "x::y",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "::ffff:255.255.255.0",
+      "is_v4": true,
+      "ok": true,
+      "string": "255.255.255.0"
+    },
+    {
+      "input": "64:ff9b::1.2.3.4",
+      "is_v4": false,
+      "ok": true,
+      "string": "64:ff9b::102:304"
+    },
+    {
+      "input": "0:0:0:0:0:ffff:7f00:1",
+      "is_v4": true,
+      "ok": true,
+      "string": "127.0.0.1"
+    }
+  ],
+  "parse_ipv4_mask": [
+    {
+      "input": "255.255.255.0",
+      "ok": true,
+      "string": "ffffff00"
+    },
+    {
+      "input": "ffffff00",
+      "ok": true,
+      "string": "ffffff00"
+    },
+    {
+      "input": "FFFF0000",
+      "ok": true,
+      "string": "ffff0000"
+    },
+    {
+      "input": "0.0.0.0",
+      "ok": true,
+      "string": "00000000"
+    },
+    {
+      "input": "255.0.255.0",
+      "ok": true,
+      "string": "ff00ff00"
+    },
+    {
+      "input": "::ffff:255.255.0.0",
+      "ok": true,
+      "string": "ffff0000"
+    },
+    {
+      "input": "::",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "ffffff",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "fffffg00",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "256.0.0.0",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": "",
+      "ok": false,
+      "string": "<nil>"
+    },
+    {
+      "input": " 255.0.0.0",
+      "ok": false,
+      "string": "<nil>"
+    }
+  ]
+}

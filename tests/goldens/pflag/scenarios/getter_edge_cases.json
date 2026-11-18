@@ -1,0 +1,27 @@
+{
+  "observations": [
+    {
+      "step": "GetStringToString(m)",
+      "value": {}
+    },
+    {
+      "step": "sa String()",
+      "value": "[]"
+    },
+    {
+      "step": "GetStringArray(sa)",
+      "value": []
+    },
+    {
+      "step": "GetStringSlice(ss)",
+      "value": [
+        "x"
+      ]
+    }
+  ],
+  "steps": [
+    "StringToString m nil default; GetStringToString before parse",
+    "StringArray sa; Parse(--sa=); GetStringArray",
+    "StringSlice ss default [x]; GetStringSlice without parse"
+  ]
+}

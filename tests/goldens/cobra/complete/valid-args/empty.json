@@ -1,0 +1,15 @@
+{
+  "fixture": "valid-args",
+  "argv": [
+    "__complete",
+    ""
+  ],
+  "writers": "set",
+  "out": "pod\tA pod\nservice\tA service\nnode\n:4\n",
+  "err": "Completion ended with directive: ShellCompDirectiveNoFileComp\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "__complete",
+  "changed_flags": []
+}

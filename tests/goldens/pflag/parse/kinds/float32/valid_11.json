@@ -1,0 +1,58 @@
+{
+  "input": {
+    "name": "valid_11",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "float32",
+        "name": "flag",
+        "short": "f",
+        "default": "2.5",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=+infinity"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "float32",
+        "value": "+Inf",
+        "def_value": "2.5",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "+Inf"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag float32   the flag (default 2.5)\n"
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "stringToString",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringToString   usage text (default [])\n",
+      "getter": {
+        "value": {}
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "k=v",
+      "type": "stringToString",
+      "def_value": "[k=v]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringToString   usage text (default [k=v])\n",
+      "getter": {
+        "value": {
+          "k": "v"
+        }
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "",
+      "type": "stringToString",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringToString   usage text (default [])\n",
+      "getter": {
+        "value": {}
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "b=2,a=1",
+      "type": "stringToString",
+      "def_value": "[a=1,b=2]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringToString   usage text (default [a=1,b=2])\n",
+      "getter": {
+        "value": {
+          "a": "1",
+          "b": "2"
+        }
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "x=a b ",
+      "type": "stringToString",
+      "def_value": "[x=a b ]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringToString   usage text (default [x=a b ])\n",
+      "getter": {
+        "value": {
+          "x": "a b "
+        }
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "q=\"",
+      "type": "stringToString",
+      "def_value": "[q=]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringToString   usage text (default [q=])\n",
+      "getter": {
+        "value": {
+          "q": ""
+        }
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "c=1,2",
+      "type": "stringToString",
+      "def_value": "[\"c=1,2\"]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringToString   usage text (default [\"c=1,2\"])\n",
+      "getter": {
+        "value": {
+          "c": "1,2"
+        }
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "a=1",
+      "error": null,
+      "value": "[a=1]",
+      "getter": {
+        "value": {
+          "a": "1"
+        }
+      }
+    },
+    {
+      "input": "a=1,2",
+      "error": null,
+      "value": "[\"a=1,2\"]",
+      "getter": {
+        "value": {
+          "a": "1,2"
+        }
+      }
+    },
+    {
+      "input": "a=1,b=2",
+      "error": null,
+      "value": "[a=1,b=2]",
+      "getter": {
+        "value": {
+          "a": "1",
+          "b": "2"
+        }
+      }
+    },
+    {
+      "input": "\"a=1\"",
+      "error": null,
+      "value": "[a=1]",
+      "getter": {
+        "value": {
+          "a": "1"
+        }
+      }
+    },
+    {
+      "input": "=,=,=",
+      "error": null,
+      "value": "[=]",
+      "getter": {
+        "value": {
+          "": ""
+        }
+      }
+    },
+    {
+      "input": "\"a=1,2\",b=3",
+      "error": null,
+      "value": "[\"a=1,2\",b=3]",
+      "getter": {
+        "value": {
+          "a": "1,2",
+          "b": "3"
+        }
+      }
+    },
+    {
+      "input": "k=a b ",
+      "error": null,
+      "value": "[k=a b ]",
+      "getter": {
+        "value": {
+          "k": "a b "
+        }
+      }
+    },
+    {
+      "input": "\"key=a,b \"",
+      "error": null,
+      "value": "[\"key=a,b \"]",
+      "getter": {
+        "value": {
+          "key": "a,b "
+        }
+      }
+    },
+    {
+      "input": "a==b",
+      "error": null,
+      "value": "[a==b]",
+      "getter": {
+        "value": {
+          "a": "=b"
+        }
+      }
+    },
+    {
+      "input": "a=1,a=2",
+      "error": null,
+      "value": "[a=2]",
+      "getter": {
+        "value": {
+          "a": "2"
+        }
+      }
+    },
+    {
+      "input": "a",
+      "error": "a must be formatted as key=value",
+      "value": "[]",
+      "getter": {
+        "value": {}
+      }
+    },
+    {
+      "input": "a=1,b",
+      "error": null,
+      "value": "[\"a=1,b\"]",
+      "getter": {
+        "value": {
+          "a": "1,b"
+        }
+      }
+    },
+    {
+      "input": "a=1,b=2\nc=3",
+      "error": "must be a single CSV record; quote fields containing newlines",
+      "value": "[]",
+      "getter": {
+        "value": {}
+      }
+    },
+    {
+      "input": "a=1,\"b=2",
+      "error": "parse error on line 1, column 9: extraneous or missing \" in quoted-field",
+      "value": "[]",
+      "getter": {
+        "value": {}
+      }
+    },
+    {
+      "input": " a=1 ",
+      "error": null,
+      "value": "[\" a=1 \"]",
+      "getter": {
+        "value": {
+          " a": "1 "
+        }
+      }
+    },
+    {
+      "input": "",
+      "error": " must be formatted as key=value",
+      "value": "[]",
+      "getter": {
+        "value": {}
+      }
+    }
+  ],
+  "kind": "stringToString",
+  "sequential_value_set": [
+    {
+      "input": "a=1",
+      "error": null,
+      "value": "[a=1]",
+      "getter": {
+        "value": {
+          "a": "1"
+        }
+      }
+    },
+    {
+      "input": "a=1,2",
+      "error": null,
+      "value": "[\"a=1,2\"]",
+      "getter": {
+        "value": {
+          "a": "1,2"
+        }
+      }
+    },
+    {
+      "input": "a=1,b=2",
+      "error": null,
+      "value": "[a=1,b=2]",
+      "getter": {
+        "value": {
+          "a": "1",
+          "b": "2"
+        }
+      }
+    },
+    {
+      "input": "\"a=1\"",
+      "error": null,
+      "value": "[a=1,b=2]",
+      "getter": {
+        "value": {
+          "a": "1",
+          "b": "2"
+        }
+      }
+    },
+    {
+      "input": "=,=,=",
+      "error": null,
+      "value": "[=,a=1,b=2]",
+      "getter": {
+        "value": {
+          "": "",
+          "a": "1",
+          "b": "2"
+        }
+      }
+    },
+    {
+      "input": "\"a=1,2\",b=3",
+      "error": null,
+      "value": "[=,\"a=1,2\",b=3]",
+      "getter": {
+        "value": {
+          "": "",
+          "a": "1,2",
+          "b": "3"
+        }
+      }
+    },
+    {
+      "input": "k=a b ",
+      "error": null,
+      "value": "[=,\"a=1,2\",b=3,k=a b ]",
+      "getter": {
+        "value": {
+          "": "",
+          "a": "1,2",
+          "b": "3",
+          "k": "a b "
+        }
+      }
+    },
+    {
+      "input": "\"key=a,b \"",
+      "error": null,
+      "value": "[=,\"a=1,2\",b=3,k=a b ,\"key=a,b \"]",
+      "getter": {
+        "value": {
+          "": "",
+          "a": "1,2",
+          "b": "3",
+          "k": "a b ",
+          "key": "a,b "
+        }
+      }
+    },
+    {
+      "input": "a==b",
+      "error": null,
+      "value": "[=,a==b,b=3,k=a b ,\"key=a,b \"]",
+      "getter": {
+        "value": {
+          "": "",
+          "a": "=b",
+          "b": "3",
+          "k": "a b ",
+          "key": "a,b "
+        }
+      }
+    },
+    {
+      "input": "a=1,a=2",
+      "error": null,
+      "value": "[=,a=2,b=3,k=a b ,\"key=a,b \"]",
+      "getter": {
+        "value": {
+          "": "",
+          "a": "2",
+          "b": "3",
+          "k": "a b ",
+          "key": "a,b "
+        }
+      }
+    },
+    {
+      "input": "a",
+      "error": "a must be formatted as key=value",
+      "value": "[=,a=2,b=3,k=a b ,\"key=a,b \"]",
+      "getter": {
+        "value": {
+          "": "",
+          "a": "2",
+          "b": "3",
+          "k": "a b ",
+          "key": "a,b "
+        }
+      }
+    },
+    {
+      "input": "a=1,b",
+      "error": null,
+      "value": "[=,\"a=1,b\",b=3,k=a b ,\"key=a,b \"]",
+      "getter": {
+        "value": {
+          "": "",
+          "a": "1,b",
+          "b": "3",
+          "k": "a b ",
+          "key": "a,b "
+        }
+      }
+    },
+    {
+      "input": "a=1,b=2\nc=3",
+      "error": "must be a single CSV record; quote fields containing newlines",
+      "value": "[=,\"a=1,b\",b=3,k=a b ,\"key=a,b \"]",
+      "getter": {
+        "value": {
+          "": "",
+          "a": "1,b",
+          "b": "3",
+          "k": "a b ",
+          "key": "a,b "
+        }
+      }
+    },
+    {
+      "input": "a=1,\"b=2",
+      "error": "parse error on line 1, column 9: extraneous or missing \" in quoted-field",
+      "value": "[=,\"a=1,b\",b=3,k=a b ,\"key=a,b \"]",
+      "getter": {
+        "value": {
+          "": "",
+          "a": "1,b",
+          "b": "3",
+          "k": "a b ",
+          "key": "a,b "
+        }
+      }
+    },
+    {
+      "input": " a=1 ",
+      "error": null,
+      "value": "[=,\" a=1 \",\"a=1,b\",b=3,k=a b ,\"key=a,b \"]",
+      "getter": {
+        "value": {
+          "": "",
+          " a": "1 ",
+          "a": "1,b",
+          "b": "3",
+          "k": "a b ",
+          "key": "a,b "
+        }
+      }
+    },
+    {
+      "input": "",
+      "error": " must be formatted as key=value",
+      "value": "[=,\" a=1 \",\"a=1,b\",b=3,k=a b ,\"key=a,b \"]",
+      "getter": {
+        "value": {
+          "": "",
+          " a": "1 ",
+          "a": "1,b",
+          "b": "3",
+          "k": "a b ",
+          "key": "a,b "
+        }
+      }
+    }
+  ]
+}

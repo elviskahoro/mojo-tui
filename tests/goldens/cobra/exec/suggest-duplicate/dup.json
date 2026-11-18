@@ -1,0 +1,14 @@
+{
+  "fixture": "suggest-duplicate",
+  "argv": [
+    "tiems"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "Error: unknown command \"tiems\" for \"root\"\n\nDid you mean this?\n\ttimes\n\ttimes\n\ttimes\n\nRun 'root --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"tiems\" for \"root\"\n\nDid you mean this?\n\ttimes\n\ttimes\n\ttimes\n",
+  "command_path": "root",
+  "changed_flags": []
+}

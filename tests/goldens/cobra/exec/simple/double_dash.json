@@ -1,0 +1,16 @@
+{
+  "fixture": "simple",
+  "argv": [
+    "--",
+    "--bool1",
+    "x"
+  ],
+  "writers": "set",
+  "out": "run: simple args=[\"--bool1\",\"x\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "simple",
+  "changed_flags": []
+}

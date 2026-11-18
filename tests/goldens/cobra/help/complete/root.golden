@@ -1,0 +1,35 @@
+Program
+
+Usage:
+  prog [flags]
+  prog [command]
+
+Available Commands:
+  completion  Generate the autocompletion script for the specified shell
+  d0          directive 0
+  d1          directive 1
+  d16         directive 16
+  d2          directive 2
+  d32         directive 32
+  d4          directive 4
+  d6          directive 6
+  d63         directive 63
+  d64         directive 64
+  d8          directive 8
+  echo        Echo args
+  fgroups     Flag groups
+  first       First command
+  help        Help about any command
+  multi       Shorthand clusters
+  nested      Nested parent
+  noparse     No flag parsing
+  positional  No subcommands after args
+  second      Second command
+
+Flags:
+  -h, --help[=true|false]    help for prog
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag
+      --rlocal string        root local
+
+Use "prog [command] --help" for more information about a command.

@@ -1,0 +1,4082 @@
+{
+  "quote": [
+    {
+      "input_hex": "00",
+      "input": "\u0000",
+      "quote": "\"\\x00\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "01",
+      "input": "\u0001",
+      "quote": "\"\\x01\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "02",
+      "input": "\u0002",
+      "quote": "\"\\x02\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "03",
+      "input": "\u0003",
+      "quote": "\"\\x03\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "04",
+      "input": "\u0004",
+      "quote": "\"\\x04\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "05",
+      "input": "\u0005",
+      "quote": "\"\\x05\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "06",
+      "input": "\u0006",
+      "quote": "\"\\x06\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "07",
+      "input": "\u0007",
+      "quote": "\"\\a\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "08",
+      "input": "\b",
+      "quote": "\"\\b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "09",
+      "input": "\t",
+      "quote": "\"\\t\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "0a",
+      "input": "\n",
+      "quote": "\"\\n\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "0b",
+      "input": "\u000b",
+      "quote": "\"\\v\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "0c",
+      "input": "\f",
+      "quote": "\"\\f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "0d",
+      "input": "\r",
+      "quote": "\"\\r\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "0e",
+      "input": "\u000e",
+      "quote": "\"\\x0e\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "0f",
+      "input": "\u000f",
+      "quote": "\"\\x0f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "10",
+      "input": "\u0010",
+      "quote": "\"\\x10\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "11",
+      "input": "\u0011",
+      "quote": "\"\\x11\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "12",
+      "input": "\u0012",
+      "quote": "\"\\x12\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "13",
+      "input": "\u0013",
+      "quote": "\"\\x13\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "14",
+      "input": "\u0014",
+      "quote": "\"\\x14\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "15",
+      "input": "\u0015",
+      "quote": "\"\\x15\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "16",
+      "input": "\u0016",
+      "quote": "\"\\x16\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "17",
+      "input": "\u0017",
+      "quote": "\"\\x17\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "18",
+      "input": "\u0018",
+      "quote": "\"\\x18\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "19",
+      "input": "\u0019",
+      "quote": "\"\\x19\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "1a",
+      "input": "\u001a",
+      "quote": "\"\\x1a\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "1b",
+      "input": "\u001b",
+      "quote": "\"\\x1b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "1c",
+      "input": "\u001c",
+      "quote": "\"\\x1c\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "1d",
+      "input": "\u001d",
+      "quote": "\"\\x1d\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "1e",
+      "input": "\u001e",
+      "quote": "\"\\x1e\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "1f",
+      "input": "\u001f",
+      "quote": "\"\\x1f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "20",
+      "input": " ",
+      "quote": "\" \"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "21",
+      "input": "!",
+      "quote": "\"!\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "22",
+      "input": "\"",
+      "quote": "\"\\\"\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "23",
+      "input": "#",
+      "quote": "\"#\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "24",
+      "input": "$",
+      "quote": "\"$\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "25",
+      "input": "%",
+      "quote": "\"%\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "26",
+      "input": "&",
+      "quote": "\"&\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "27",
+      "input": "'",
+      "quote": "\"'\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "28",
+      "input": "(",
+      "quote": "\"(\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "29",
+      "input": ")",
+      "quote": "\")\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "2a",
+      "input": "*",
+      "quote": "\"*\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "2b",
+      "input": "+",
+      "quote": "\"+\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "2c",
+      "input": ",",
+      "quote": "\",\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "2d",
+      "input": "-",
+      "quote": "\"-\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "2e",
+      "input": ".",
+      "quote": "\".\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "2f",
+      "input": "/",
+      "quote": "\"/\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "30",
+      "input": "0",
+      "quote": "\"0\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "31",
+      "input": "1",
+      "quote": "\"1\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "32",
+      "input": "2",
+      "quote": "\"2\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "33",
+      "input": "3",
+      "quote": "\"3\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "34",
+      "input": "4",
+      "quote": "\"4\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "35",
+      "input": "5",
+      "quote": "\"5\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "36",
+      "input": "6",
+      "quote": "\"6\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "37",
+      "input": "7",
+      "quote": "\"7\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "38",
+      "input": "8",
+      "quote": "\"8\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "39",
+      "input": "9",
+      "quote": "\"9\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "3a",
+      "input": ":",
+      "quote": "\":\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "3b",
+      "input": ";",
+      "quote": "\";\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "3c",
+      "input": "<",
+      "quote": "\"<\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "3d",
+      "input": "=",
+      "quote": "\"=\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "3e",
+      "input": ">",
+      "quote": "\">\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "3f",
+      "input": "?",
+      "quote": "\"?\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "40",
+      "input": "@",
+      "quote": "\"@\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "41",
+      "input": "A",
+      "quote": "\"A\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "42",
+      "input": "B",
+      "quote": "\"B\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "43",
+      "input": "C",
+      "quote": "\"C\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "44",
+      "input": "D",
+      "quote": "\"D\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "45",
+      "input": "E",
+      "quote": "\"E\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "46",
+      "input": "F",
+      "quote": "\"F\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "47",
+      "input": "G",
+      "quote": "\"G\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "48",
+      "input": "H",
+      "quote": "\"H\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "49",
+      "input": "I",
+      "quote": "\"I\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "4a",
+      "input": "J",
+      "quote": "\"J\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "4b",
+      "input": "K",
+      "quote": "\"K\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "4c",
+      "input": "L",
+      "quote": "\"L\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "4d",
+      "input": "M",
+      "quote": "\"M\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "4e",
+      "input": "N",
+      "quote": "\"N\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "4f",
+      "input": "O",
+      "quote": "\"O\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "50",
+      "input": "P",
+      "quote": "\"P\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "51",
+      "input": "Q",
+      "quote": "\"Q\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "52",
+      "input": "R",
+      "quote": "\"R\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "53",
+      "input": "S",
+      "quote": "\"S\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "54",
+      "input": "T",
+      "quote": "\"T\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "55",
+      "input": "U",
+      "quote": "\"U\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "56",
+      "input": "V",
+      "quote": "\"V\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "57",
+      "input": "W",
+      "quote": "\"W\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "58",
+      "input": "X",
+      "quote": "\"X\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "59",
+      "input": "Y",
+      "quote": "\"Y\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5a",
+      "input": "Z",
+      "quote": "\"Z\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5b",
+      "input": "[",
+      "quote": "\"[\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5c",
+      "input": "\\",
+      "quote": "\"\\\\\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5d",
+      "input": "]",
+      "quote": "\"]\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5e",
+      "input": "^",
+      "quote": "\"^\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5f",
+      "input": "_",
+      "quote": "\"_\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "60",
+      "input": "`",
+      "quote": "\"`\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "61",
+      "input": "a",
+      "quote": "\"a\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "62",
+      "input": "b",
+      "quote": "\"b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "63",
+      "input": "c",
+      "quote": "\"c\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "64",
+      "input": "d",
+      "quote": "\"d\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "65",
+      "input": "e",
+      "quote": "\"e\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "66",
+      "input": "f",
+      "quote": "\"f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "67",
+      "input": "g",
+      "quote": "\"g\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "68",
+      "input": "h",
+      "quote": "\"h\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "69",
+      "input": "i",
+      "quote": "\"i\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "6a",
+      "input": "j",
+      "quote": "\"j\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "6b",
+      "input": "k",
+      "quote": "\"k\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "6c",
+      "input": "l",
+      "quote": "\"l\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "6d",
+      "input": "m",
+      "quote": "\"m\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "6e",
+      "input": "n",
+      "quote": "\"n\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "6f",
+      "input": "o",
+      "quote": "\"o\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "70",
+      "input": "p",
+      "quote": "\"p\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "71",
+      "input": "q",
+      "quote": "\"q\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "72",
+      "input": "r",
+      "quote": "\"r\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "73",
+      "input": "s",
+      "quote": "\"s\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "74",
+      "input": "t",
+      "quote": "\"t\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "75",
+      "input": "u",
+      "quote": "\"u\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "76",
+      "input": "v",
+      "quote": "\"v\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "77",
+      "input": "w",
+      "quote": "\"w\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "78",
+      "input": "x",
+      "quote": "\"x\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "79",
+      "input": "y",
+      "quote": "\"y\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "7a",
+      "input": "z",
+      "quote": "\"z\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "7b",
+      "input": "{",
+      "quote": "\"{\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "7c",
+      "input": "|",
+      "quote": "\"|\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "7d",
+      "input": "}",
+      "quote": "\"}\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "7e",
+      "input": "~",
+      "quote": "\"~\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "7f",
+      "input": "",
+      "quote": "\"\\x7f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "80",
+      "input": "�",
+      "quote": "\"\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "81",
+      "input": "�",
+      "quote": "\"\\x81\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "82",
+      "input": "�",
+      "quote": "\"\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "83",
+      "input": "�",
+      "quote": "\"\\x83\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "84",
+      "input": "�",
+      "quote": "\"\\x84\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "85",
+      "input": "�",
+      "quote": "\"\\x85\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "86",
+      "input": "�",
+      "quote": "\"\\x86\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "87",
+      "input": "�",
+      "quote": "\"\\x87\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "88",
+      "input": "�",
+      "quote": "\"\\x88\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "89",
+      "input": "�",
+      "quote": "\"\\x89\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "8a",
+      "input": "�",
+      "quote": "\"\\x8a\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "8b",
+      "input": "�",
+      "quote": "\"\\x8b\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "8c",
+      "input": "�",
+      "quote": "\"\\x8c\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "8d",
+      "input": "�",
+      "quote": "\"\\x8d\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "8e",
+      "input": "�",
+      "quote": "\"\\x8e\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "8f",
+      "input": "�",
+      "quote": "\"\\x8f\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "90",
+      "input": "�",
+      "quote": "\"\\x90\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "91",
+      "input": "�",
+      "quote": "\"\\x91\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "92",
+      "input": "�",
+      "quote": "\"\\x92\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "93",
+      "input": "�",
+      "quote": "\"\\x93\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "94",
+      "input": "�",
+      "quote": "\"\\x94\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "95",
+      "input": "�",
+      "quote": "\"\\x95\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "96",
+      "input": "�",
+      "quote": "\"\\x96\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "97",
+      "input": "�",
+      "quote": "\"\\x97\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "98",
+      "input": "�",
+      "quote": "\"\\x98\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "99",
+      "input": "�",
+      "quote": "\"\\x99\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "9a",
+      "input": "�",
+      "quote": "\"\\x9a\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "9b",
+      "input": "�",
+      "quote": "\"\\x9b\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "9c",
+      "input": "�",
+      "quote": "\"\\x9c\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "9d",
+      "input": "�",
+      "quote": "\"\\x9d\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "9e",
+      "input": "�",
+      "quote": "\"\\x9e\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "9f",
+      "input": "�",
+      "quote": "\"\\x9f\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "a0",
+      "input": "�",
+      "quote": "\"\\xa0\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "a1",
+      "input": "�",
+      "quote": "\"\\xa1\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "a2",
+      "input": "�",
+      "quote": "\"\\xa2\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "a3",
+      "input": "�",
+      "quote": "\"\\xa3\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "a4",
+      "input": "�",
+      "quote": "\"\\xa4\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "a5",
+      "input": "�",
+      "quote": "\"\\xa5\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "a6",
+      "input": "�",
+      "quote": "\"\\xa6\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "a7",
+      "input": "�",
+      "quote": "\"\\xa7\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "a8",
+      "input": "�",
+      "quote": "\"\\xa8\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "a9",
+      "input": "�",
+      "quote": "\"\\xa9\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "aa",
+      "input": "�",
+      "quote": "\"\\xaa\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ab",
+      "input": "�",
+      "quote": "\"\\xab\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ac",
+      "input": "�",
+      "quote": "\"\\xac\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ad",
+      "input": "�",
+      "quote": "\"\\xad\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ae",
+      "input": "�",
+      "quote": "\"\\xae\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "af",
+      "input": "�",
+      "quote": "\"\\xaf\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "b0",
+      "input": "�",
+      "quote": "\"\\xb0\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "b1",
+      "input": "�",
+      "quote": "\"\\xb1\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "b2",
+      "input": "�",
+      "quote": "\"\\xb2\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "b3",
+      "input": "�",
+      "quote": "\"\\xb3\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "b4",
+      "input": "�",
+      "quote": "\"\\xb4\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "b5",
+      "input": "�",
+      "quote": "\"\\xb5\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "b6",
+      "input": "�",
+      "quote": "\"\\xb6\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "b7",
+      "input": "�",
+      "quote": "\"\\xb7\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "b8",
+      "input": "�",
+      "quote": "\"\\xb8\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "b9",
+      "input": "�",
+      "quote": "\"\\xb9\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ba",
+      "input": "�",
+      "quote": "\"\\xba\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "bb",
+      "input": "�",
+      "quote": "\"\\xbb\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "bc",
+      "input": "�",
+      "quote": "\"\\xbc\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "bd",
+      "input": "�",
+      "quote": "\"\\xbd\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "be",
+      "input": "�",
+      "quote": "\"\\xbe\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "bf",
+      "input": "�",
+      "quote": "\"\\xbf\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c0",
+      "input": "�",
+      "quote": "\"\\xc0\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c1",
+      "input": "�",
+      "quote": "\"\\xc1\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c2",
+      "input": "�",
+      "quote": "\"\\xc2\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c3",
+      "input": "�",
+      "quote": "\"\\xc3\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c4",
+      "input": "�",
+      "quote": "\"\\xc4\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c5",
+      "input": "�",
+      "quote": "\"\\xc5\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c6",
+      "input": "�",
+      "quote": "\"\\xc6\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c7",
+      "input": "�",
+      "quote": "\"\\xc7\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c8",
+      "input": "�",
+      "quote": "\"\\xc8\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c9",
+      "input": "�",
+      "quote": "\"\\xc9\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ca",
+      "input": "�",
+      "quote": "\"\\xca\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "cb",
+      "input": "�",
+      "quote": "\"\\xcb\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "cc",
+      "input": "�",
+      "quote": "\"\\xcc\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "cd",
+      "input": "�",
+      "quote": "\"\\xcd\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ce",
+      "input": "�",
+      "quote": "\"\\xce\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "cf",
+      "input": "�",
+      "quote": "\"\\xcf\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "d0",
+      "input": "�",
+      "quote": "\"\\xd0\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "d1",
+      "input": "�",
+      "quote": "\"\\xd1\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "d2",
+      "input": "�",
+      "quote": "\"\\xd2\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "d3",
+      "input": "�",
+      "quote": "\"\\xd3\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "d4",
+      "input": "�",
+      "quote": "\"\\xd4\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "d5",
+      "input": "�",
+      "quote": "\"\\xd5\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "d6",
+      "input": "�",
+      "quote": "\"\\xd6\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "d7",
+      "input": "�",
+      "quote": "\"\\xd7\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "d8",
+      "input": "�",
+      "quote": "\"\\xd8\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "d9",
+      "input": "�",
+      "quote": "\"\\xd9\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "da",
+      "input": "�",
+      "quote": "\"\\xda\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "db",
+      "input": "�",
+      "quote": "\"\\xdb\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "dc",
+      "input": "�",
+      "quote": "\"\\xdc\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "dd",
+      "input": "�",
+      "quote": "\"\\xdd\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "de",
+      "input": "�",
+      "quote": "\"\\xde\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "df",
+      "input": "�",
+      "quote": "\"\\xdf\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e0",
+      "input": "�",
+      "quote": "\"\\xe0\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e1",
+      "input": "�",
+      "quote": "\"\\xe1\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e2",
+      "input": "�",
+      "quote": "\"\\xe2\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e3",
+      "input": "�",
+      "quote": "\"\\xe3\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e4",
+      "input": "�",
+      "quote": "\"\\xe4\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e5",
+      "input": "�",
+      "quote": "\"\\xe5\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e6",
+      "input": "�",
+      "quote": "\"\\xe6\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e7",
+      "input": "�",
+      "quote": "\"\\xe7\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e8",
+      "input": "�",
+      "quote": "\"\\xe8\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e9",
+      "input": "�",
+      "quote": "\"\\xe9\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ea",
+      "input": "�",
+      "quote": "\"\\xea\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "eb",
+      "input": "�",
+      "quote": "\"\\xeb\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ec",
+      "input": "�",
+      "quote": "\"\\xec\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ed",
+      "input": "�",
+      "quote": "\"\\xed\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ee",
+      "input": "�",
+      "quote": "\"\\xee\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ef",
+      "input": "�",
+      "quote": "\"\\xef\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f0",
+      "input": "�",
+      "quote": "\"\\xf0\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f1",
+      "input": "�",
+      "quote": "\"\\xf1\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f2",
+      "input": "�",
+      "quote": "\"\\xf2\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f3",
+      "input": "�",
+      "quote": "\"\\xf3\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f4",
+      "input": "�",
+      "quote": "\"\\xf4\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f5",
+      "input": "�",
+      "quote": "\"\\xf5\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f6",
+      "input": "�",
+      "quote": "\"\\xf6\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f7",
+      "input": "�",
+      "quote": "\"\\xf7\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f8",
+      "input": "�",
+      "quote": "\"\\xf8\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f9",
+      "input": "�",
+      "quote": "\"\\xf9\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "fa",
+      "input": "�",
+      "quote": "\"\\xfa\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "fb",
+      "input": "�",
+      "quote": "\"\\xfb\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "fc",
+      "input": "�",
+      "quote": "\"\\xfc\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "fd",
+      "input": "�",
+      "quote": "\"\\xfd\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "fe",
+      "input": "�",
+      "quote": "\"\\xfe\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ff",
+      "input": "�",
+      "quote": "\"\\xff\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "",
+      "input": "",
+      "quote": "\"\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "68656c6c6f",
+      "input": "hello",
+      "quote": "\"hello\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "612262",
+      "input": "a\"b",
+      "quote": "\"a\\\"b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "615c62",
+      "input": "a\\b",
+      "quote": "\"a\\\\b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "612762",
+      "input": "a'b",
+      "quote": "\"a'b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "746162096e6c0a63720d",
+      "input": "tab\tnl\ncr\r",
+      "quote": "\"tab\\tnl\\ncr\\r\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "07080c0b",
+      "input": "\u0007\b\f\u000b",
+      "quote": "\"\\a\\b\\f\\v\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c3a9",
+      "input": "é",
+      "quote": "\"é\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e697a5e69cace8aa9e",
+      "input": "日本語",
+      "quote": "\"日本語\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f09f9880",
+      "input": "😀",
+      "quote": "\"😀\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "65cc81",
+      "input": "é",
+      "quote": "\"é\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "cc81",
+      "input": "́",
+      "quote": "\"́\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c2a0",
+      "input": " ",
+      "quote": "\"\\u00a0\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c2ad",
+      "input": "­",
+      "quote": "\"\\u00ad\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e280a8",
+      "input": "\u2028",
+      "quote": "\"\\u2028\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e280a9",
+      "input": "\u2029",
+      "quote": "\"\\u2029\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "efbbbf",
+      "input": "﻿",
+      "quote": "\"\\ufeff\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e2808b",
+      "input": "​",
+      "quote": "\"\\u200b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e2808d",
+      "input": "‍",
+      "quote": "\"\\u200d\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f09f87baf09f87b8",
+      "input": "🇺🇸",
+      "quote": "\"🇺🇸\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f3a08081",
+      "input": "󠀁",
+      "quote": "\"\\U000e0001\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f48fbfbf",
+      "input": "􏿿",
+      "quote": "\"\\U0010ffff\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "efbfbd",
+      "input": "�",
+      "quote": "\"�\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c3",
+      "input": "�",
+      "quote": "\"\\xc3\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c328",
+      "input": "�(",
+      "quote": "\"\\xc3(\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e282",
+      "input": "�",
+      "quote": "\"\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "eda080",
+      "input": "�",
+      "quote": "\"\\xed\\xa0\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f4908080",
+      "input": "�",
+      "quote": "\"\\xf4\\x90\\x80\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "610062",
+      "input": "a\u0000b",
+      "quote": "\"a\\x00b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "7f",
+      "input": "",
+      "quote": "\"\\x7f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c280",
+      "input": "",
+      "quote": "\"\\u0080\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c29f",
+      "input": "",
+      "quote": "\"\\u009f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "d89c",
+      "input": "؜",
+      "quote": "\"\\u061c\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e281a6",
+      "input": "⁦",
+      "quote": "\"\\u2066\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f09d849e",
+      "input": "𝄞",
+      "quote": "\"𝄞\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "2d2d666c6167",
+      "input": "--flag",
+      "quote": "\"--flag\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "2dc3a9",
+      "input": "-é",
+      "quote": "\"-é\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c383",
+      "input": "Ã",
+      "quote": "\"Ã\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e38080",
+      "input": "　",
+      "quote": "\"\\u3000\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e19a80",
+      "input": " ",
+      "quote": "\"\\u1680\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f3b08080",
+      "input": "󰀀",
+      "quote": "\"\\U000f0000\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "ee8080",
+      "input": "",
+      "quote": "\"\\ue000\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "1b",
+      "input": "\u001b",
+      "quote": "\"\\x1b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f09f988080c3a9e282",
+      "input": "😀�é�",
+      "quote": "\"😀\\x80é\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f09f9880c3a9",
+      "input": "😀é",
+      "quote": "\"😀é\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c3a9e697a50ac39f27",
+      "input": "é日\nß'",
+      "quote": "\"é日\\nß'\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e697a5c3a9f09f9880",
+      "input": "日é😀",
+      "quote": "\"日é😀\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c2a0efbbbfe282",
+      "input": " ﻿�",
+      "quote": "\"\\u00a0\\ufeff\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c3a920e280a8275a",
+      "input": "é \u2028'Z",
+      "quote": "\"é \\u2028'Z\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f09f9880090a",
+      "input": "😀\t\n",
+      "quote": "\"😀\\t\\n\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "00efbbbf5ac2a0e282",
+      "input": "\u0000﻿Z �",
+      "quote": "\"\\x00\\ufeffZ\\u00a0\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "cc81",
+      "input": "́",
+      "quote": "\"́\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c2a061efbbbf2061",
+      "input": " a﻿ a",
+      "quote": "\"\\u00a0a\\ufeff a\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e282c2a020e697a5c3a9",
+      "input": "�  日é",
+      "quote": "\"\\xe2\\x82\\u00a0 日é\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "00ff5a",
+      "input": "\u0000�Z",
+      "quote": "\"\\x00\\xffZ\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "22f09f9880",
+      "input": "\"😀",
+      "quote": "\"\\\"😀\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "1b7f801b",
+      "input": "\u001b�\u001b",
+      "quote": "\"\\x1b\\x7f\\x80\\x1b\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "5c7f",
+      "input": "\\",
+      "quote": "\"\\\\\\x7f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c2a0",
+      "input": " ",
+      "quote": "\"\\u00a0\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "20220a",
+      "input": " \"\n",
+      "quote": "\" \\\"\\n\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c3a97f1b611b",
+      "input": "é\u001ba\u001b",
+      "quote": "\"é\\x7f\\x1ba\\x1b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e28209c39fc39f",
+      "input": "�\tßß",
+      "quote": "\"\\xe2\\x82\\tßß\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ff",
+      "input": "�",
+      "quote": "\"\\xff\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c39f00ffe282",
+      "input": "ß\u0000�",
+      "quote": "\"ß\\x00\\xff\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "091b7f",
+      "input": "\t\u001b",
+      "quote": "\"\\t\\x1b\\x7f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f09f9880",
+      "input": "😀",
+      "quote": "\"😀\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "efbbbf61efbbbf",
+      "input": "﻿a﻿",
+      "quote": "\"\\ufeffa\\ufeff\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "20",
+      "input": " ",
+      "quote": "\" \"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c39f1befbbbfcc81",
+      "input": "ß\u001b﻿́",
+      "quote": "\"ß\\x1b\\ufeff́\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "cc81e2825ae282",
+      "input": "́�Z�",
+      "quote": "\"́\\xe2\\x82Z\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "5a27cc81c39f",
+      "input": "Z'́ß",
+      "quote": "\"Z'́ß\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5c7f615a",
+      "input": "\\aZ",
+      "quote": "\"\\\\\\x7faZ\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "22c2a0",
+      "input": "\" ",
+      "quote": "\"\\\"\\u00a0\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "617fc3a9efbbbf",
+      "input": "aé﻿",
+      "quote": "\"a\\x7fé\\ufeff\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f09f98805a",
+      "input": "😀Z",
+      "quote": "\"😀Z\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5ce280a8cc815a1b",
+      "input": "\\\u2028́Z\u001b",
+      "quote": "\"\\\\\\u2028́Z\\x1b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e697a522c2a00ae697a5",
+      "input": "日\" \n日",
+      "quote": "\"日\\\"\\u00a0\\n日\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e280a81b00",
+      "input": "\u2028\u001b\u0000",
+      "quote": "\"\\u2028\\x1b\\x00\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c3a95a2020",
+      "input": "éZ  ",
+      "quote": "\"éZ  \"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "80",
+      "input": "�",
+      "quote": "\"\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "20cc8120c39f",
+      "input": " ́ ß",
+      "quote": "\" ́ ß\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c2a0e697a5",
+      "input": " 日",
+      "quote": "\"\\u00a0日\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c3a980f09f988009e282",
+      "input": "é�😀\t�",
+      "quote": "\"é\\x80😀\\t\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e28200e282005c",
+      "input": "�\u0000�\u0000\\",
+      "quote": "\"\\xe2\\x82\\x00\\xe2\\x82\\x00\\\\\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e697a5",
+      "input": "日",
+      "quote": "\"日\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "20c39fc2a0efbbbf",
+      "input": " ß ﻿",
+      "quote": "\" ß\\u00a0\\ufeff\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c3a95cc2a01bff",
+      "input": "é\\ \u001b�",
+      "quote": "\"é\\\\\\u00a0\\x1b\\xff\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "0a",
+      "input": "\n",
+      "quote": "\"\\n\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "228080",
+      "input": "\"�",
+      "quote": "\"\\\"\\x80\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e697a509",
+      "input": "日\t",
+      "quote": "\"日\\t\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "ff",
+      "input": "�",
+      "quote": "\"\\xff\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "7fe697a5",
+      "input": "日",
+      "quote": "\"\\x7f日\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f09f988080",
+      "input": "😀�",
+      "quote": "\"😀\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e282",
+      "input": "�",
+      "quote": "\"\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e28209225a",
+      "input": "�\t\"Z",
+      "quote": "\"\\xe2\\x82\\t\\\"Z\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "cc817f",
+      "input": "́",
+      "quote": "\"́\\x7f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e697a50ac2a0f09f9880cc81",
+      "input": "日\n 😀́",
+      "quote": "\"日\\n\\u00a0😀́\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "ff",
+      "input": "�",
+      "quote": "\"\\xff\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c3a9f09f9880e282",
+      "input": "é😀�",
+      "quote": "\"é😀\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f09f9880",
+      "input": "😀",
+      "quote": "\"😀\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "097f",
+      "input": "\t",
+      "quote": "\"\\t\\x7f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e280a8f09f9880efbbbf",
+      "input": "\u2028😀﻿",
+      "quote": "\"\\u2028😀\\ufeff\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e697a5",
+      "input": "日",
+      "quote": "\"日\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c3a95ac3a920e280a8",
+      "input": "éZé \u2028",
+      "quote": "\"éZé \\u2028\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "61cc81c2a0c2a020",
+      "input": "á   ",
+      "quote": "\"á\\u00a0\\u00a0 \"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "27e282e697a50a",
+      "input": "'�日\n",
+      "quote": "\"'\\xe2\\x82日\\n\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f09f988061cc81efbbbf80",
+      "input": "😀á﻿�",
+      "quote": "\"😀á\\ufeff\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "612700efbbbff09f9880",
+      "input": "a'\u0000﻿😀",
+      "quote": "\"a'\\x00\\ufeff😀\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "205cc39f27",
+      "input": " \\ß'",
+      "quote": "\" \\\\ß'\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "00",
+      "input": "\u0000",
+      "quote": "\"\\x00\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e697a5c3a9c3a9e282",
+      "input": "日éé�",
+      "quote": "\"日éé\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "5c5a20",
+      "input": "\\Z ",
+      "quote": "\"\\\\Z \"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c39f6127225c",
+      "input": "ßa'\"\\",
+      "quote": "\"ßa'\\\"\\\\\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e282efbbbf",
+      "input": "�﻿",
+      "quote": "\"\\xe2\\x82\\ufeff\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "0a61",
+      "input": "\na",
+      "quote": "\"\\na\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "efbbbfc3a9",
+      "input": "﻿é",
+      "quote": "\"\\ufeffé\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "097fc2a0efbbbfc39f",
+      "input": "\t ﻿ß",
+      "quote": "\"\\t\\x7f\\u00a0\\ufeffß\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "2709090a1b",
+      "input": "'\t\t\n\u001b",
+      "quote": "\"'\\t\\t\\n\\x1b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "61e697a5f09f98802761",
+      "input": "a日😀'a",
+      "quote": "\"a日😀'a\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e280a8",
+      "input": "\u2028",
+      "quote": "\"\\u2028\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "00",
+      "input": "\u0000",
+      "quote": "\"\\x00\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c3a9",
+      "input": "é",
+      "quote": "\"é\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c2a0ffc3a9ff27",
+      "input": " �é�'",
+      "quote": "\"\\u00a0\\xffé\\xff'\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e280a82080",
+      "input": "\u2028 �",
+      "quote": "\"\\u2028 \\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "09",
+      "input": "\t",
+      "quote": "\"\\t\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "22",
+      "input": "\"",
+      "quote": "\"\\\"\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "7fc39f22",
+      "input": "ß\"",
+      "quote": "\"\\x7fß\\\"\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "efbbbf80",
+      "input": "﻿�",
+      "quote": "\"\\ufeff\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "5c22",
+      "input": "\\\"",
+      "quote": "\"\\\\\\\"\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f09f9880271b61",
+      "input": "😀'\u001ba",
+      "quote": "\"😀'\\x1ba\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c39fc2a0",
+      "input": "ß ",
+      "quote": "\"ß\\u00a0\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e697a5cc810a",
+      "input": "日́\n",
+      "quote": "\"日́\\n\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "0a275a271b",
+      "input": "\n'Z'\u001b",
+      "quote": "\"\\n'Z'\\x1b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "00",
+      "input": "\u0000",
+      "quote": "\"\\x00\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5a27",
+      "input": "Z'",
+      "quote": "\"Z'\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "27",
+      "input": "'",
+      "quote": "\"'\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "80",
+      "input": "�",
+      "quote": "\"\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "007fcc811b",
+      "input": "\u0000́\u001b",
+      "quote": "\"\\x00\\x7f́\\x1b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "20e282",
+      "input": " �",
+      "quote": "\" \\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "efbbbf80",
+      "input": "﻿�",
+      "quote": "\"\\ufeff\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c3a9efbbbf",
+      "input": "é﻿",
+      "quote": "\"é\\ufeff\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5a",
+      "input": "Z",
+      "quote": "\"Z\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "80091b5c5c",
+      "input": "�\t\u001b\\\\",
+      "quote": "\"\\x80\\t\\x1b\\\\\\\\\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c2a0ffcc817f",
+      "input": " �́",
+      "quote": "\"\\u00a0\\xff́\\x7f\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "cc810a",
+      "input": "́\n",
+      "quote": "\"́\\n\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c39f7f807f",
+      "input": "ß�",
+      "quote": "\"ß\\x7f\\x80\\x7f\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "efbbbf7f0ac3a97f",
+      "input": "﻿\né",
+      "quote": "\"\\ufeff\\x7f\\né\\x7f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "00ffc39f",
+      "input": "\u0000�ß",
+      "quote": "\"\\x00\\xffß\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "cc81",
+      "input": "́",
+      "quote": "\"́\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5c61",
+      "input": "\\a",
+      "quote": "\"\\\\a\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5a",
+      "input": "Z",
+      "quote": "\"Z\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "1b80efbbbf27",
+      "input": "\u001b�﻿'",
+      "quote": "\"\\x1b\\x80\\ufeff'\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "27",
+      "input": "'",
+      "quote": "\"'\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "7f",
+      "input": "",
+      "quote": "\"\\x7f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "0061cc81e280a8",
+      "input": "\u0000á\u2028",
+      "quote": "\"\\x00á\\u2028\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5c",
+      "input": "\\",
+      "quote": "\"\\\\\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "09",
+      "input": "\t",
+      "quote": "\"\\t\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e697a522e697a5c39f80",
+      "input": "日\"日ß�",
+      "quote": "\"日\\\"日ß\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "efbbbf",
+      "input": "﻿",
+      "quote": "\"\\ufeff\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "0a61",
+      "input": "\na",
+      "quote": "\"\\na\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "ff",
+      "input": "�",
+      "quote": "\"\\xff\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f09f9880c2a0",
+      "input": "😀 ",
+      "quote": "\"😀\\u00a0\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "80",
+      "input": "�",
+      "quote": "\"\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "2027221bcc81",
+      "input": " '\"\u001b́",
+      "quote": "\" '\\\"\\x1b́\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "27615a",
+      "input": "'aZ",
+      "quote": "\"'aZ\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5affc3a9c39f",
+      "input": "Z�éß",
+      "quote": "\"Z\\xfféß\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "801b",
+      "input": "�\u001b",
+      "quote": "\"\\x80\\x1b\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "ff225c",
+      "input": "�\"\\",
+      "quote": "\"\\xff\\\"\\\\\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "8080ff61",
+      "input": "�a",
+      "quote": "\"\\x80\\x80\\xffa\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c2a000e697a5e282",
+      "input": " \u0000日�",
+      "quote": "\"\\u00a0\\x00日\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c39fff09",
+      "input": "ß�\t",
+      "quote": "\"ß\\xff\\t\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "200961c3a927",
+      "input": " \taé'",
+      "quote": "\" \\taé'\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "22806109",
+      "input": "\"�a\t",
+      "quote": "\"\\\"\\x80a\\t\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "efbbbfcc811b22",
+      "input": "﻿́\u001b\"",
+      "quote": "\"\\ufeff́\\x1b\\\"\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e697a5",
+      "input": "日",
+      "quote": "\"日\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5c",
+      "input": "\\",
+      "quote": "\"\\\\\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c39f7fe697a5e280a8efbbbf",
+      "input": "ß日\u2028﻿",
+      "quote": "\"ß\\x7f日\\u2028\\ufeff\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "efbbbf",
+      "input": "﻿",
+      "quote": "\"\\ufeff\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "ffc39f5c27e282",
+      "input": "�ß\\'�",
+      "quote": "\"\\xffß\\\\'\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "0022",
+      "input": "\u0000\"",
+      "quote": "\"\\x00\\\"\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e282",
+      "input": "�",
+      "quote": "\"\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c2a00a",
+      "input": " \n",
+      "quote": "\"\\u00a0\\n\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c2a022",
+      "input": " \"",
+      "quote": "\"\\u00a0\\\"\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "61",
+      "input": "a",
+      "quote": "\"a\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "22",
+      "input": "\"",
+      "quote": "\"\\\"\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5cff22f09f9880e280a8",
+      "input": "\\�\"😀\u2028",
+      "quote": "\"\\\\\\xff\\\"😀\\u2028\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "7f",
+      "input": "",
+      "quote": "\"\\x7f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f09f9880221b207f",
+      "input": "😀\"\u001b ",
+      "quote": "\"😀\\\"\\x1b \\x7f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "61c2a027cc81",
+      "input": "a '́",
+      "quote": "\"a\\u00a0'́\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "0ae697a5",
+      "input": "\n日",
+      "quote": "\"\\n日\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "ffc39fff09",
+      "input": "�ß�\t",
+      "quote": "\"\\xffß\\xff\\t\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "5ce282e282",
+      "input": "\\�",
+      "quote": "\"\\\\\\xe2\\x82\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "0a",
+      "input": "\n",
+      "quote": "\"\\n\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "22",
+      "input": "\"",
+      "quote": "\"\\\"\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "cc81c3a9",
+      "input": "́é",
+      "quote": "\"́é\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c3a9005ce282",
+      "input": "é\u0000\\�",
+      "quote": "\"é\\x00\\\\\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "27f09f9880",
+      "input": "'😀",
+      "quote": "\"'😀\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "efbbbf",
+      "input": "﻿",
+      "quote": "\"\\ufeff\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c2a080",
+      "input": " �",
+      "quote": "\"\\u00a0\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "20",
+      "input": " ",
+      "quote": "\" \"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f09f988020",
+      "input": "😀 ",
+      "quote": "\"😀 \"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "80e282",
+      "input": "�",
+      "quote": "\"\\x80\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "5a",
+      "input": "Z",
+      "quote": "\"Z\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c39fe280a82000",
+      "input": "ß\u2028 \u0000",
+      "quote": "\"ß\\u2028 \\x00\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "efbbbf8022",
+      "input": "﻿�\"",
+      "quote": "\"\\ufeff\\x80\\\"\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "f09f9880",
+      "input": "😀",
+      "quote": "\"😀\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e280a81b",
+      "input": "\u2028\u001b",
+      "quote": "\"\\u2028\\x1b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5ae282",
+      "input": "Z�",
+      "quote": "\"Z\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c3a9e697a5efbbbf",
+      "input": "é日﻿",
+      "quote": "\"é日\\ufeff\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "cc81",
+      "input": "́",
+      "quote": "\"́\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "1b00e697a5e697a580",
+      "input": "\u001b\u0000日日�",
+      "quote": "\"\\x1b\\x00日日\\x80\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c39fe697a5205a",
+      "input": "ß日 Z",
+      "quote": "\"ß日 Z\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e697a52061",
+      "input": "日 a",
+      "quote": "\"日 a\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e28200",
+      "input": "�\u0000",
+      "quote": "\"\\xe2\\x82\\x00\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c2a0",
+      "input": " ",
+      "quote": "\"\\u00a0\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e2825af09f988061",
+      "input": "�Z😀a",
+      "quote": "\"\\xe2\\x82Z😀a\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "2061610061",
+      "input": " aa\u0000a",
+      "quote": "\" aa\\x00a\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "6122",
+      "input": "a\"",
+      "quote": "\"a\\\"\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e280a8fff09f9880",
+      "input": "\u2028�😀",
+      "quote": "\"\\u2028\\xff😀\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "c2a0c39f22c2a0",
+      "input": " ß\" ",
+      "quote": "\"\\u00a0ß\\\"\\u00a0\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "f09f988000e697a5",
+      "input": "😀\u0000日",
+      "quote": "\"😀\\x00日\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "1b",
+      "input": "\u001b",
+      "quote": "\"\\x1b\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "efbbbf00e280a8c2a0e280a8",
+      "input": "﻿\u0000\u2028 \u2028",
+      "quote": "\"\\ufeff\\x00\\u2028\\u00a0\\u2028\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e697a5",
+      "input": "日",
+      "quote": "\"日\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e282",
+      "input": "�",
+      "quote": "\"\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "22e697a509",
+      "input": "\"日\t",
+      "quote": "\"\\\"日\\t\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e697a5e280a8cc810027",
+      "input": "日\u2028́\u0000'",
+      "quote": "\"日\\u2028́\\x00'\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "0a",
+      "input": "\n",
+      "quote": "\"\\n\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "e28209",
+      "input": "�\t",
+      "quote": "\"\\xe2\\x82\\t\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "001b1befbbbfc3a9",
+      "input": "\u0000\u001b\u001b﻿é",
+      "quote": "\"\\x00\\x1b\\x1b\\ufeffé\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c2a0c2a0",
+      "input": "  ",
+      "quote": "\"\\u00a0\\u00a0\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "000a27",
+      "input": "\u0000\n'",
+      "quote": "\"\\x00\\n'\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "efbbbfcc81efbbbf275c",
+      "input": "﻿́﻿'\\",
+      "quote": "\"\\ufeff́\\ufeff'\\\\\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "efbbbfc39fe282",
+      "input": "﻿ß�",
+      "quote": "\"\\ufeffß\\xe2\\x82\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "e697a5",
+      "input": "日",
+      "quote": "\"日\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c3a97f",
+      "input": "é",
+      "quote": "\"é\\x7f\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "61615a",
+      "input": "aaZ",
+      "quote": "\"aaZ\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "cc817f61",
+      "input": "́a",
+      "quote": "\"́\\x7fa\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "61",
+      "input": "a",
+      "quote": "\"a\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "61007f0af09f9880",
+      "input": "a\u0000\n😀",
+      "quote": "\"a\\x00\\x7f\\n😀\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "c39f22f09f98805ae280a8",
+      "input": "ß\"😀Z\u2028",
+      "quote": "\"ß\\\"😀Z\\u2028\"",
+      "valid_utf8": true
+    },
+    {
+      "input_hex": "5cff",
+      "input": "\\�",
+      "quote": "\"\\\\\\xff\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "80e697a5",
+      "input": "�日",
+      "quote": "\"\\x80日\"",
+      "valid_utf8": false
+    },
+    {
+      "input_hex": "5a",
+      "input": "Z",
+      "quote": "\"Z\"",
+      "valid_utf8": true
+    }
+  ],
+  "quote_rune": [
+    {
+      "rune": 1114112,
+      "quote_rune": "'�'"
+    },
+    {
+      "rune": -1,
+      "quote_rune": "'�'"
+    },
+    {
+      "rune": 55296,
+      "quote_rune": "'�'"
+    },
+    {
+      "rune": 57343,
+      "quote_rune": "'�'"
+    },
+    {
+      "rune": 65533,
+      "quote_rune": "'�'"
+    },
+    {
+      "rune": 128512,
+      "quote_rune": "'😀'"
+    },
+    {
+      "rune": 769,
+      "quote_rune": "'́'"
+    },
+    {
+      "rune": 160,
+      "quote_rune": "'\\u00a0'"
+    },
+    {
+      "rune": 8232,
+      "quote_rune": "'\\u2028'"
+    },
+    {
+      "rune": 65279,
+      "quote_rune": "'\\ufeff'"
+    },
+    {
+      "rune": 1114111,
+      "quote_rune": "'\\U0010ffff'"
+    },
+    {
+      "rune": 233,
+      "quote_rune": "'é'"
+    },
+    {
+      "rune": 26085,
+      "quote_rune": "'日'"
+    },
+    {
+      "rune": 0,
+      "quote_rune": "'\\x00'"
+    },
+    {
+      "rune": 1,
+      "quote_rune": "'\\x01'"
+    },
+    {
+      "rune": 2,
+      "quote_rune": "'\\x02'"
+    },
+    {
+      "rune": 3,
+      "quote_rune": "'\\x03'"
+    },
+    {
+      "rune": 4,
+      "quote_rune": "'\\x04'"
+    },
+    {
+      "rune": 5,
+      "quote_rune": "'\\x05'"
+    },
+    {
+      "rune": 6,
+      "quote_rune": "'\\x06'"
+    },
+    {
+      "rune": 7,
+      "quote_rune": "'\\a'"
+    },
+    {
+      "rune": 8,
+      "quote_rune": "'\\b'"
+    },
+    {
+      "rune": 9,
+      "quote_rune": "'\\t'"
+    },
+    {
+      "rune": 10,
+      "quote_rune": "'\\n'"
+    },
+    {
+      "rune": 11,
+      "quote_rune": "'\\v'"
+    },
+    {
+      "rune": 12,
+      "quote_rune": "'\\f'"
+    },
+    {
+      "rune": 13,
+      "quote_rune": "'\\r'"
+    },
+    {
+      "rune": 14,
+      "quote_rune": "'\\x0e'"
+    },
+    {
+      "rune": 15,
+      "quote_rune": "'\\x0f'"
+    },
+    {
+      "rune": 16,
+      "quote_rune": "'\\x10'"
+    },
+    {
+      "rune": 17,
+      "quote_rune": "'\\x11'"
+    },
+    {
+      "rune": 18,
+      "quote_rune": "'\\x12'"
+    },
+    {
+      "rune": 19,
+      "quote_rune": "'\\x13'"
+    },
+    {
+      "rune": 20,
+      "quote_rune": "'\\x14'"
+    },
+    {
+      "rune": 21,
+      "quote_rune": "'\\x15'"
+    },
+    {
+      "rune": 22,
+      "quote_rune": "'\\x16'"
+    },
+    {
+      "rune": 23,
+      "quote_rune": "'\\x17'"
+    },
+    {
+      "rune": 24,
+      "quote_rune": "'\\x18'"
+    },
+    {
+      "rune": 25,
+      "quote_rune": "'\\x19'"
+    },
+    {
+      "rune": 26,
+      "quote_rune": "'\\x1a'"
+    },
+    {
+      "rune": 27,
+      "quote_rune": "'\\x1b'"
+    },
+    {
+      "rune": 28,
+      "quote_rune": "'\\x1c'"
+    },
+    {
+      "rune": 29,
+      "quote_rune": "'\\x1d'"
+    },
+    {
+      "rune": 30,
+      "quote_rune": "'\\x1e'"
+    },
+    {
+      "rune": 31,
+      "quote_rune": "'\\x1f'"
+    },
+    {
+      "rune": 32,
+      "quote_rune": "' '"
+    },
+    {
+      "rune": 33,
+      "quote_rune": "'!'"
+    },
+    {
+      "rune": 34,
+      "quote_rune": "'\"'"
+    },
+    {
+      "rune": 35,
+      "quote_rune": "'#'"
+    },
+    {
+      "rune": 36,
+      "quote_rune": "'$'"
+    },
+    {
+      "rune": 37,
+      "quote_rune": "'%'"
+    },
+    {
+      "rune": 38,
+      "quote_rune": "'&'"
+    },
+    {
+      "rune": 39,
+      "quote_rune": "'\\''"
+    },
+    {
+      "rune": 40,
+      "quote_rune": "'('"
+    },
+    {
+      "rune": 41,
+      "quote_rune": "')'"
+    },
+    {
+      "rune": 42,
+      "quote_rune": "'*'"
+    },
+    {
+      "rune": 43,
+      "quote_rune": "'+'"
+    },
+    {
+      "rune": 44,
+      "quote_rune": "','"
+    },
+    {
+      "rune": 45,
+      "quote_rune": "'-'"
+    },
+    {
+      "rune": 46,
+      "quote_rune": "'.'"
+    },
+    {
+      "rune": 47,
+      "quote_rune": "'/'"
+    },
+    {
+      "rune": 48,
+      "quote_rune": "'0'"
+    },
+    {
+      "rune": 49,
+      "quote_rune": "'1'"
+    },
+    {
+      "rune": 50,
+      "quote_rune": "'2'"
+    },
+    {
+      "rune": 51,
+      "quote_rune": "'3'"
+    },
+    {
+      "rune": 52,
+      "quote_rune": "'4'"
+    },
+    {
+      "rune": 53,
+      "quote_rune": "'5'"
+    },
+    {
+      "rune": 54,
+      "quote_rune": "'6'"
+    },
+    {
+      "rune": 55,
+      "quote_rune": "'7'"
+    },
+    {
+      "rune": 56,
+      "quote_rune": "'8'"
+    },
+    {
+      "rune": 57,
+      "quote_rune": "'9'"
+    },
+    {
+      "rune": 58,
+      "quote_rune": "':'"
+    },
+    {
+      "rune": 59,
+      "quote_rune": "';'"
+    },
+    {
+      "rune": 60,
+      "quote_rune": "'<'"
+    },
+    {
+      "rune": 61,
+      "quote_rune": "'='"
+    },
+    {
+      "rune": 62,
+      "quote_rune": "'>'"
+    },
+    {
+      "rune": 63,
+      "quote_rune": "'?'"
+    },
+    {
+      "rune": 64,
+      "quote_rune": "'@'"
+    },
+    {
+      "rune": 65,
+      "quote_rune": "'A'"
+    },
+    {
+      "rune": 66,
+      "quote_rune": "'B'"
+    },
+    {
+      "rune": 67,
+      "quote_rune": "'C'"
+    },
+    {
+      "rune": 68,
+      "quote_rune": "'D'"
+    },
+    {
+      "rune": 69,
+      "quote_rune": "'E'"
+    },
+    {
+      "rune": 70,
+      "quote_rune": "'F'"
+    },
+    {
+      "rune": 71,
+      "quote_rune": "'G'"
+    },
+    {
+      "rune": 72,
+      "quote_rune": "'H'"
+    },
+    {
+      "rune": 73,
+      "quote_rune": "'I'"
+    },
+    {
+      "rune": 74,
+      "quote_rune": "'J'"
+    },
+    {
+      "rune": 75,
+      "quote_rune": "'K'"
+    },
+    {
+      "rune": 76,
+      "quote_rune": "'L'"
+    },
+    {
+      "rune": 77,
+      "quote_rune": "'M'"
+    },
+    {
+      "rune": 78,
+      "quote_rune": "'N'"
+    },
+    {
+      "rune": 79,
+      "quote_rune": "'O'"
+    },
+    {
+      "rune": 80,
+      "quote_rune": "'P'"
+    },
+    {
+      "rune": 81,
+      "quote_rune": "'Q'"
+    },
+    {
+      "rune": 82,
+      "quote_rune": "'R'"
+    },
+    {
+      "rune": 83,
+      "quote_rune": "'S'"
+    },
+    {
+      "rune": 84,
+      "quote_rune": "'T'"
+    },
+    {
+      "rune": 85,
+      "quote_rune": "'U'"
+    },
+    {
+      "rune": 86,
+      "quote_rune": "'V'"
+    },
+    {
+      "rune": 87,
+      "quote_rune": "'W'"
+    },
+    {
+      "rune": 88,
+      "quote_rune": "'X'"
+    },
+    {
+      "rune": 89,
+      "quote_rune": "'Y'"
+    },
+    {
+      "rune": 90,
+      "quote_rune": "'Z'"
+    },
+    {
+      "rune": 91,
+      "quote_rune": "'['"
+    },
+    {
+      "rune": 92,
+      "quote_rune": "'\\\\'"
+    },
+    {
+      "rune": 93,
+      "quote_rune": "']'"
+    },
+    {
+      "rune": 94,
+      "quote_rune": "'^'"
+    },
+    {
+      "rune": 95,
+      "quote_rune": "'_'"
+    },
+    {
+      "rune": 96,
+      "quote_rune": "'`'"
+    },
+    {
+      "rune": 97,
+      "quote_rune": "'a'"
+    },
+    {
+      "rune": 98,
+      "quote_rune": "'b'"
+    },
+    {
+      "rune": 99,
+      "quote_rune": "'c'"
+    },
+    {
+      "rune": 100,
+      "quote_rune": "'d'"
+    },
+    {
+      "rune": 101,
+      "quote_rune": "'e'"
+    },
+    {
+      "rune": 102,
+      "quote_rune": "'f'"
+    },
+    {
+      "rune": 103,
+      "quote_rune": "'g'"
+    },
+    {
+      "rune": 104,
+      "quote_rune": "'h'"
+    },
+    {
+      "rune": 105,
+      "quote_rune": "'i'"
+    },
+    {
+      "rune": 106,
+      "quote_rune": "'j'"
+    },
+    {
+      "rune": 107,
+      "quote_rune": "'k'"
+    },
+    {
+      "rune": 108,
+      "quote_rune": "'l'"
+    },
+    {
+      "rune": 109,
+      "quote_rune": "'m'"
+    },
+    {
+      "rune": 110,
+      "quote_rune": "'n'"
+    },
+    {
+      "rune": 111,
+      "quote_rune": "'o'"
+    },
+    {
+      "rune": 112,
+      "quote_rune": "'p'"
+    },
+    {
+      "rune": 113,
+      "quote_rune": "'q'"
+    },
+    {
+      "rune": 114,
+      "quote_rune": "'r'"
+    },
+    {
+      "rune": 115,
+      "quote_rune": "'s'"
+    },
+    {
+      "rune": 116,
+      "quote_rune": "'t'"
+    },
+    {
+      "rune": 117,
+      "quote_rune": "'u'"
+    },
+    {
+      "rune": 118,
+      "quote_rune": "'v'"
+    },
+    {
+      "rune": 119,
+      "quote_rune": "'w'"
+    },
+    {
+      "rune": 120,
+      "quote_rune": "'x'"
+    },
+    {
+      "rune": 121,
+      "quote_rune": "'y'"
+    },
+    {
+      "rune": 122,
+      "quote_rune": "'z'"
+    },
+    {
+      "rune": 123,
+      "quote_rune": "'{'"
+    },
+    {
+      "rune": 124,
+      "quote_rune": "'|'"
+    },
+    {
+      "rune": 125,
+      "quote_rune": "'}'"
+    },
+    {
+      "rune": 126,
+      "quote_rune": "'~'"
+    },
+    {
+      "rune": 127,
+      "quote_rune": "'\\x7f'"
+    },
+    {
+      "rune": 128,
+      "quote_rune": "'\\u0080'"
+    },
+    {
+      "rune": 129,
+      "quote_rune": "'\\u0081'"
+    },
+    {
+      "rune": 130,
+      "quote_rune": "'\\u0082'"
+    },
+    {
+      "rune": 131,
+      "quote_rune": "'\\u0083'"
+    },
+    {
+      "rune": 132,
+      "quote_rune": "'\\u0084'"
+    },
+    {
+      "rune": 133,
+      "quote_rune": "'\\u0085'"
+    },
+    {
+      "rune": 134,
+      "quote_rune": "'\\u0086'"
+    },
+    {
+      "rune": 135,
+      "quote_rune": "'\\u0087'"
+    },
+    {
+      "rune": 136,
+      "quote_rune": "'\\u0088'"
+    },
+    {
+      "rune": 137,
+      "quote_rune": "'\\u0089'"
+    },
+    {
+      "rune": 138,
+      "quote_rune": "'\\u008a'"
+    },
+    {
+      "rune": 139,
+      "quote_rune": "'\\u008b'"
+    },
+    {
+      "rune": 140,
+      "quote_rune": "'\\u008c'"
+    },
+    {
+      "rune": 141,
+      "quote_rune": "'\\u008d'"
+    },
+    {
+      "rune": 142,
+      "quote_rune": "'\\u008e'"
+    },
+    {
+      "rune": 143,
+      "quote_rune": "'\\u008f'"
+    },
+    {
+      "rune": 144,
+      "quote_rune": "'\\u0090'"
+    },
+    {
+      "rune": 145,
+      "quote_rune": "'\\u0091'"
+    },
+    {
+      "rune": 146,
+      "quote_rune": "'\\u0092'"
+    },
+    {
+      "rune": 147,
+      "quote_rune": "'\\u0093'"
+    },
+    {
+      "rune": 148,
+      "quote_rune": "'\\u0094'"
+    },
+    {
+      "rune": 149,
+      "quote_rune": "'\\u0095'"
+    },
+    {
+      "rune": 150,
+      "quote_rune": "'\\u0096'"
+    },
+    {
+      "rune": 151,
+      "quote_rune": "'\\u0097'"
+    },
+    {
+      "rune": 152,
+      "quote_rune": "'\\u0098'"
+    },
+    {
+      "rune": 153,
+      "quote_rune": "'\\u0099'"
+    },
+    {
+      "rune": 154,
+      "quote_rune": "'\\u009a'"
+    },
+    {
+      "rune": 155,
+      "quote_rune": "'\\u009b'"
+    },
+    {
+      "rune": 156,
+      "quote_rune": "'\\u009c'"
+    },
+    {
+      "rune": 157,
+      "quote_rune": "'\\u009d'"
+    },
+    {
+      "rune": 158,
+      "quote_rune": "'\\u009e'"
+    },
+    {
+      "rune": 159,
+      "quote_rune": "'\\u009f'"
+    },
+    {
+      "rune": 160,
+      "quote_rune": "'\\u00a0'"
+    },
+    {
+      "rune": 161,
+      "quote_rune": "'¡'"
+    },
+    {
+      "rune": 162,
+      "quote_rune": "'¢'"
+    },
+    {
+      "rune": 163,
+      "quote_rune": "'£'"
+    },
+    {
+      "rune": 164,
+      "quote_rune": "'¤'"
+    },
+    {
+      "rune": 165,
+      "quote_rune": "'¥'"
+    },
+    {
+      "rune": 166,
+      "quote_rune": "'¦'"
+    },
+    {
+      "rune": 167,
+      "quote_rune": "'§'"
+    },
+    {
+      "rune": 168,
+      "quote_rune": "'¨'"
+    },
+    {
+      "rune": 169,
+      "quote_rune": "'©'"
+    },
+    {
+      "rune": 170,
+      "quote_rune": "'ª'"
+    },
+    {
+      "rune": 171,
+      "quote_rune": "'«'"
+    },
+    {
+      "rune": 172,
+      "quote_rune": "'¬'"
+    },
+    {
+      "rune": 173,
+      "quote_rune": "'\\u00ad'"
+    },
+    {
+      "rune": 174,
+      "quote_rune": "'®'"
+    },
+    {
+      "rune": 175,
+      "quote_rune": "'¯'"
+    },
+    {
+      "rune": 176,
+      "quote_rune": "'°'"
+    },
+    {
+      "rune": 177,
+      "quote_rune": "'±'"
+    },
+    {
+      "rune": 178,
+      "quote_rune": "'²'"
+    },
+    {
+      "rune": 179,
+      "quote_rune": "'³'"
+    },
+    {
+      "rune": 180,
+      "quote_rune": "'´'"
+    },
+    {
+      "rune": 181,
+      "quote_rune": "'µ'"
+    },
+    {
+      "rune": 182,
+      "quote_rune": "'¶'"
+    },
+    {
+      "rune": 183,
+      "quote_rune": "'·'"
+    },
+    {
+      "rune": 184,
+      "quote_rune": "'¸'"
+    },
+    {
+      "rune": 185,
+      "quote_rune": "'¹'"
+    },
+    {
+      "rune": 186,
+      "quote_rune": "'º'"
+    },
+    {
+      "rune": 187,
+      "quote_rune": "'»'"
+    },
+    {
+      "rune": 188,
+      "quote_rune": "'¼'"
+    },
+    {
+      "rune": 189,
+      "quote_rune": "'½'"
+    },
+    {
+      "rune": 190,
+      "quote_rune": "'¾'"
+    },
+    {
+      "rune": 191,
+      "quote_rune": "'¿'"
+    },
+    {
+      "rune": 192,
+      "quote_rune": "'À'"
+    },
+    {
+      "rune": 193,
+      "quote_rune": "'Á'"
+    },
+    {
+      "rune": 194,
+      "quote_rune": "'Â'"
+    },
+    {
+      "rune": 195,
+      "quote_rune": "'Ã'"
+    },
+    {
+      "rune": 196,
+      "quote_rune": "'Ä'"
+    },
+    {
+      "rune": 197,
+      "quote_rune": "'Å'"
+    },
+    {
+      "rune": 198,
+      "quote_rune": "'Æ'"
+    },
+    {
+      "rune": 199,
+      "quote_rune": "'Ç'"
+    },
+    {
+      "rune": 200,
+      "quote_rune": "'È'"
+    },
+    {
+      "rune": 201,
+      "quote_rune": "'É'"
+    },
+    {
+      "rune": 202,
+      "quote_rune": "'Ê'"
+    },
+    {
+      "rune": 203,
+      "quote_rune": "'Ë'"
+    },
+    {
+      "rune": 204,
+      "quote_rune": "'Ì'"
+    },
+    {
+      "rune": 205,
+      "quote_rune": "'Í'"
+    },
+    {
+      "rune": 206,
+      "quote_rune": "'Î'"
+    },
+    {
+      "rune": 207,
+      "quote_rune": "'Ï'"
+    },
+    {
+      "rune": 208,
+      "quote_rune": "'Ð'"
+    },
+    {
+      "rune": 209,
+      "quote_rune": "'Ñ'"
+    },
+    {
+      "rune": 210,
+      "quote_rune": "'Ò'"
+    },
+    {
+      "rune": 211,
+      "quote_rune": "'Ó'"
+    },
+    {
+      "rune": 212,
+      "quote_rune": "'Ô'"
+    },
+    {
+      "rune": 213,
+      "quote_rune": "'Õ'"
+    },
+    {
+      "rune": 214,
+      "quote_rune": "'Ö'"
+    },
+    {
+      "rune": 215,
+      "quote_rune": "'×'"
+    },
+    {
+      "rune": 216,
+      "quote_rune": "'Ø'"
+    },
+    {
+      "rune": 217,
+      "quote_rune": "'Ù'"
+    },
+    {
+      "rune": 218,
+      "quote_rune": "'Ú'"
+    },
+    {
+      "rune": 219,
+      "quote_rune": "'Û'"
+    },
+    {
+      "rune": 220,
+      "quote_rune": "'Ü'"
+    },
+    {
+      "rune": 221,
+      "quote_rune": "'Ý'"
+    },
+    {
+      "rune": 222,
+      "quote_rune": "'Þ'"
+    },
+    {
+      "rune": 223,
+      "quote_rune": "'ß'"
+    },
+    {
+      "rune": 224,
+      "quote_rune": "'à'"
+    },
+    {
+      "rune": 225,
+      "quote_rune": "'á'"
+    },
+    {
+      "rune": 226,
+      "quote_rune": "'â'"
+    },
+    {
+      "rune": 227,
+      "quote_rune": "'ã'"
+    },
+    {
+      "rune": 228,
+      "quote_rune": "'ä'"
+    },
+    {
+      "rune": 229,
+      "quote_rune": "'å'"
+    },
+    {
+      "rune": 230,
+      "quote_rune": "'æ'"
+    },
+    {
+      "rune": 231,
+      "quote_rune": "'ç'"
+    },
+    {
+      "rune": 232,
+      "quote_rune": "'è'"
+    },
+    {
+      "rune": 233,
+      "quote_rune": "'é'"
+    },
+    {
+      "rune": 234,
+      "quote_rune": "'ê'"
+    },
+    {
+      "rune": 235,
+      "quote_rune": "'ë'"
+    },
+    {
+      "rune": 236,
+      "quote_rune": "'ì'"
+    },
+    {
+      "rune": 237,
+      "quote_rune": "'í'"
+    },
+    {
+      "rune": 238,
+      "quote_rune": "'î'"
+    },
+    {
+      "rune": 239,
+      "quote_rune": "'ï'"
+    },
+    {
+      "rune": 240,
+      "quote_rune": "'ð'"
+    },
+    {
+      "rune": 241,
+      "quote_rune": "'ñ'"
+    },
+    {
+      "rune": 242,
+      "quote_rune": "'ò'"
+    },
+    {
+      "rune": 243,
+      "quote_rune": "'ó'"
+    },
+    {
+      "rune": 244,
+      "quote_rune": "'ô'"
+    },
+    {
+      "rune": 245,
+      "quote_rune": "'õ'"
+    },
+    {
+      "rune": 246,
+      "quote_rune": "'ö'"
+    },
+    {
+      "rune": 247,
+      "quote_rune": "'÷'"
+    },
+    {
+      "rune": 248,
+      "quote_rune": "'ø'"
+    },
+    {
+      "rune": 249,
+      "quote_rune": "'ù'"
+    },
+    {
+      "rune": 250,
+      "quote_rune": "'ú'"
+    },
+    {
+      "rune": 251,
+      "quote_rune": "'û'"
+    },
+    {
+      "rune": 252,
+      "quote_rune": "'ü'"
+    },
+    {
+      "rune": 253,
+      "quote_rune": "'ý'"
+    },
+    {
+      "rune": 254,
+      "quote_rune": "'þ'"
+    },
+    {
+      "rune": 255,
+      "quote_rune": "'ÿ'"
+    }
+  ]
+}

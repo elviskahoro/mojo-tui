@@ -1,0 +1,10 @@
+{
+  "name": "version-template",
+  "config": {},
+  "root": {
+    "use": "root",
+    "version": "1.0.0",
+    "runnable": true,
+    "version_template": "customized version: {{.Version}}"
+  }
+}

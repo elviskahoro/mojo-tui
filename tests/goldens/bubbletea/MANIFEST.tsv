@@ -1,0 +1,184 @@
+file	requirement_ids	description
+exec/exec_altscreen.golden	RT-053,RT-056,RT-063	Exec while in alt screen: last view does not leak
+exec/exec_altscreen.json	RT-053,RT-056,RT-063	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for exec/exec_altscreen.golden
+exec/exec_error.golden	RT-055	Exec whose Run fails: terminal restored and callback receives the error
+exec/exec_error.json	RT-055	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for exec/exec_error.golden
+exec/exec_inline.golden	RT-053,RT-056,RT-058,RT-059,RT-063	Exec of a fake command writing 'child output\r\n': view blanked, terminal released, child output, restore re-emits modes
+exec/exec_inline.json	RT-053,RT-056,RT-058,RT-059,RT-063	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for exec/exec_inline.golden
+exec/exec_no_input.golden	RT-057	Exec with WithInput(nil)
+exec/exec_no_input.json	RT-057	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for exec/exec_no_input.golden
+input/translation.json	RT-067,RT-100,RT-101,RT-103,RT-104,RT-105,RT-108,RT-110,RT-111,RT-112,RT-113,RT-114	input bytes written to a running Program (TERM=xterm-256color) and the resulting messages delivered to update as '<Go type> <String()>'
+lifecycle/lifecycle.json	RT-001,RT-007,RT-012,RT-013,RT-016,RT-017,RT-018,RT-019,RT-021,RT-022,RT-023,RT-024,RT-025,RT-026,RT-027,RT-033,RT-038,RT-039,RT-040,RT-041,RT-046,RT-050,RT-069,RT-072,RT-073,RT-088,RT-090,RT-091,RT-094,RT-095,RT-097,RT-098,RT-099,RT-106	headless Program lifecycle outcomes keyed by requirement: Run() errors (with errors.Is flags), message delivery order, filter veto, startup messages, plausible sizes, sync-output query env table
+lifecycle/panic.json	RT-076,RT-077,RT-079	caught panics in Update, a Cmd goroutine, Init: Run() error flags and the stderr report up to the stack trace
+lifecycle/panic_cmd_output.golden	RT-010,RT-076,RT-081	terminal output when a panic in cmd is caught: no final render, terminal restored
+lifecycle/panic_init_output.golden	RT-010,RT-076,RT-081	terminal output when a panic in init is caught: no final render, terminal restored
+lifecycle/panic_multiline_output.golden	RT-010,RT-076,RT-081	terminal output when a panic in multiline is caught: no final render, terminal restored
+lifecycle/panic_update_output.golden	RT-010,RT-076,RT-081	terminal output when a panic in update is caught: no final render, terminal restored
+print/println_altscreen.golden	RT-049,DEVIATION	Println while in alt screen: upstream still writes the insert-above sequence (RT-049 says no-op; the port should emit nothing)
+print/println_altscreen.json	RT-049,DEVIATION	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for print/println_altscreen.golden
+print/println_basic.golden	RT-048,RT-146	Println and Printf above a 1-line inline view
+print/println_basic.json	RT-048,RT-146	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for print/println_basic.golden
+print/println_before_first_flush.golden	RT-147	Println sent before the first frame is flushed uses the pending view height
+print/println_before_first_flush.json	RT-147	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for print/println_before_first_flush.golden
+print/println_empty_noop.golden	RT-145	Println("") writes nothing
+print/println_empty_noop.json	RT-145	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for print/println_empty_noop.golden
+print/println_multiline_view.golden	RT-048,RT-146	Println above a 3-line inline view
+print/println_multiline_view.json	RT-048,RT-146	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for print/println_multiline_view.golden
+print/println_width_grapheme.golden	RT-105,RT-148	same as println_width_wcwidth after a 2027 reply switches to grapheme width
+print/println_width_grapheme.json	RT-105,RT-148	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for print/println_width_grapheme.golden
+print/println_width_wcwidth.golden	RT-148	4-column terminal, family emoji ZWJ sequence measured with the default wcwidth method
+print/println_width_wcwidth.json	RT-148	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for print/println_width_wcwidth.golden
+print/println_wrap_boundaries.golden	RT-146,RT-149	10-column terminal: 10-column line (no wrap), 11 columns (1 extra row), 25 columns (2 extra rows)
+print/println_wrap_boundaries.json	RT-146,RT-149	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for print/println_wrap_boundaries.golden
+print/program_println.golden	RT-048	Program.Println / Program.Printf from outside the loop
+print/program_println.json	RT-048	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for print/program_println.golden
+profile/ansi.golden	RT-090,RT-131	styled content and bg colour rendered with WithColorProfile(ANSI)
+profile/ansi.json	RT-090,RT-131	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for profile/ansi.golden
+profile/ansi256.golden	RT-090,RT-131	styled content and bg colour rendered with WithColorProfile(ANSI256)
+profile/ansi256.json	RT-090,RT-131	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for profile/ansi256.golden
+profile/ascii.golden	RT-090,RT-131	styled content and bg colour rendered with WithColorProfile(Ascii)
+profile/ascii.json	RT-090,RT-131	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for profile/ascii.golden
+profile/notty.golden	RT-090,RT-131	styled content and bg colour rendered with WithColorProfile(NoTTY)
+profile/notty.json	RT-090,RT-131	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for profile/notty.golden
+profile/truecolor.golden	RT-090,RT-131	styled content and bg colour rendered with WithColorProfile(TrueColor)
+profile/truecolor.json	RT-090,RT-131	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for profile/truecolor.golden
+program/altscreen_kill.golden	RT-021,RT-124	Kill while in alt screen
+program/altscreen_kill.json	RT-021,RT-124	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/altscreen_kill.golden
+program/altscreen_start_autoexit.golden	RT-120,RT-123,RT-124	alt screen from the first frame, content edit, quit exits alt screen
+program/altscreen_start_autoexit.json	RT-120,RT-123,RT-124	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/altscreen_start_autoexit.golden
+program/altscreen_toggle.golden	RT-123,RT-129,RT-130,RT-144	inline -> alt screen -> inline -> alt screen across separate frames
+program/altscreen_toggle.json	RT-123,RT-129,RT-130,RT-144	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/altscreen_toggle.golden
+program/bracketed_paste_toggle.golden	RT-125,RT-140	DisableBracketedPasteMode true -> false -> true across frames, disabled at quit
+program/bracketed_paste_toggle.json	RT-125,RT-140	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/bracketed_paste_toggle.golden
+program/capability_rgb_upgrade.golden	RT-103,RT-107	ANSI256 profile; XTGETTCAP reply for RGB upgrades to TrueColor; styled content re-rendered
+program/capability_rgb_upgrade.json	RT-103,RT-107	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/capability_rgb_upgrade.golden
+program/cursor_altscreen.golden	RT-123,RT-133	visible cursor at (2,1) in alt screen (absolute positioning)
+program/cursor_altscreen.json	RT-123,RT-133	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/cursor_altscreen.golden
+program/cursor_color.golden	RT-131,RT-140	cursor colour set -> changed -> unset (OSC 12 / OSC 112), set again at quit
+program/cursor_color.json	RT-131,RT-140	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/cursor_color.golden
+program/cursor_shapes.golden	RT-132,RT-134	DECSCUSR for block/underline/bar x blink/steady, non-default at quit is reset to 0
+program/cursor_shapes.json	RT-132,RT-134	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/cursor_shapes.golden
+program/cursor_show_move_hide.golden	RT-133,RT-134,RT-136	hidden -> shown at (0,0) -> moved to (3,1) -> hidden; 2-line content
+program/cursor_show_move_hide.json	RT-133,RT-134,RT-136	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/cursor_show_move_hide.golden
+program/env_apple_terminal.golden	RT-106	TERM_PROGRAM=Apple_Terminal: DECRQM 2026/2027 queries are not sent
+program/env_apple_terminal.json	RT-106	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/env_apple_terminal.golden
+program/fg_bg_colors.golden	RT-131,RT-140	terminal fg/bg colours set, changed, unset (OSC 10/11, 110/111), set at quit
+program/fg_bg_colors.json	RT-131,RT-140	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/fg_bg_colors.golden
+program/focus_toggle.golden	RT-126,RT-140	ReportFocus on -> off -> on, active at quit
+program/focus_toggle.json	RT-126,RT-140	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/focus_toggle.golden
+program/inline_content_change.golden	RT-004,RT-005,RT-118,RT-119	single-line content edits across frames: hello -> help! -> hello world -> identical (skipped)
+program/inline_content_change.json	RT-004,RT-005,RT-118,RT-119	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/inline_content_change.golden
+program/inline_ctrl_c_key.golden	RT-067,RT-100	input byte 0x03 arrives as KeyPressMsg 'ctrl+c'; model returns Quit
+program/inline_ctrl_c_key.json	RT-067,RT-100	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/inline_ctrl_c_key.golden
+program/inline_empty_view.golden	RT-120,RT-140	empty content (frame height 0) then quit
+program/inline_empty_view.json	RT-120,RT-140	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/inline_empty_view.golden
+program/inline_grow_shrink.golden	RT-120,RT-122	inline frame height follows line count: 1 -> 3 -> 5 -> 2 -> 0 lines
+program/inline_grow_shrink.json	RT-120,RT-122	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/inline_grow_shrink.golden
+program/inline_interrupt.golden	RT-010,RT-024	InterruptMsg after first frame: no final render
+program/inline_interrupt.json	RT-010,RT-024	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/inline_interrupt.golden
+program/inline_kill.golden	RT-010,RT-021,RT-030	Program.Kill after first frame: no final render, terminal restored
+program/inline_kill.json	RT-010,RT-021,RT-030	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/inline_kill.golden
+program/inline_last_column.golden	RT-135	content exactly 20 columns wide, no cursor: cursor moved off the last column
+program/inline_last_column.json	RT-135	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/inline_last_column.golden
+program/inline_line_wider_than_terminal.golden	RT-118	30-column line in a 20-column terminal
+program/inline_line_wider_than_terminal.json	RT-118	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/inline_line_wider_than_terminal.golden
+program/inline_quit_renders_final.golden	RT-009,RT-118	view changed in the same tick as QuitMsg is still rendered by the final flush
+program/inline_quit_renders_final.json	RT-009,RT-118	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/inline_quit_renders_final.golden
+program/inline_startup_quit.golden	RT-002,RT-003,RT-009,RT-023,RT-106,RT-125,RT-129,RT-130,RT-140,RT-142,RT-160,RT-161	inline view 'hello', first tick flushes DECRQM 2026/2027 queries then the frame; QuitMsg; final render and close sequence
+program/inline_startup_quit.json	RT-002,RT-003,RT-009,RT-023,RT-106,RT-125,RT-129,RT-130,RT-140,RT-142,RT-160,RT-161	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/inline_startup_quit.golden
+program/inline_taller_than_terminal.golden	RT-121	7-line content in a 20x4 terminal keeps only the bottom 4 lines
+program/inline_taller_than_terminal.json	RT-121	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/inline_taller_than_terminal.golden
+program/inline_wide_chars.golden	RT-105,RT-148	CJK and emoji content with the default (wcwidth) width method
+program/inline_wide_chars.json	RT-105,RT-148	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/inline_wide_chars.golden
+program/input_echo.golden	RT-004,RT-100,RT-125	typed keys, bracketed paste and focus events appended to the view
+program/input_echo.json	RT-004,RT-100,RT-125	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/input_echo.golden
+program/kitty_flags_altscreen.golden	RT-129,RT-130	kitty flags with alt-screen switches: pop and re-push per switch
+program/kitty_flags_altscreen.json	RT-129,RT-130	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/kitty_flags_altscreen.golden
+program/kitty_flags_in_place.golden	RT-129	KeyboardEnhancements changed frame by frame: set-in-place CSI =flags;1u then CSI ?u
+program/kitty_flags_in_place.json	RT-129	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/kitty_flags_in_place.golden
+program/kitty_flags_initial.golden	RT-129,RT-130	all KeyboardEnhancements on from the first frame (push) and popped on close
+program/kitty_flags_initial.json	RT-129,RT-130	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/kitty_flags_initial.golden
+program/mouse_allmotion_quit.golden	RT-127,RT-140	all-motion mouse mode active at quit is reset by close
+program/mouse_allmotion_quit.json	RT-127,RT-140	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/mouse_allmotion_quit.golden
+program/mouse_modes.golden	RT-127	MouseMode none -> cell motion -> all motion -> cell motion -> none
+program/mouse_modes.json	RT-127	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/mouse_modes.golden
+program/no_input_kitty_flags.golden	RT-087	WithInput(nil) with KeyboardEnhancements requested: still no kitty/modifyOtherKeys sequences
+program/no_input_kitty_flags.json	RT-087	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/no_input_kitty_flags.golden
+program/no_input_startup_quit.golden	RT-085,RT-086,RT-087	WithInput(nil): no DECRQM queries, no modifyOtherKeys/kitty push or pop
+program/no_input_startup_quit.json	RT-085,RT-086,RT-087	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/no_input_startup_quit.golden
+program/on_mouse.golden	RT-101	SGR mouse click/release with View.OnMouse: handler Cmd result and the mouse msg both reach update
+program/on_mouse.json	RT-101	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/on_mouse.golden
+program/program_status.golden	RT-139	OSC 7501 program status set/changed/ID change/unset; status left set at quit
+program/program_status.json	RT-139	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/program_status.golden
+program/progress_bar.golden	RT-137,RT-138,RT-140	OSC 9;4 for each ProgressBar state and value, unchanged state skipped, active at quit
+program/progress_bar.json	RT-137,RT-138,RT-140	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/progress_bar.golden
+program/resize_altscreen.golden	RT-074,RT-075,RT-122	WindowSizeMsg 20x6 -> 12x3 in alt screen
+program/resize_altscreen.json	RT-074,RT-075,RT-122	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/resize_altscreen.golden
+program/resize_implausible_dropped.golden	RT-072,RT-099	WindowSizeMsg 5000x1 and -1x5 are dropped (no update, no redraw); 15x5 accepted
+program/resize_implausible_dropped.json	RT-072,RT-099	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/resize_implausible_dropped.golden
+program/resize_inline.golden	RT-004,RT-074,RT-075,RT-122	WindowSizeMsg 20x6 -> 30x6 -> 10x4 in inline mode
+program/resize_inline.json	RT-004,RT-074,RT-075,RT-122	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/resize_inline.golden
+program/styled_content.golden	RT-090,RT-161	SGR + OSC 8 styled multi-line content, TrueColor profile
+program/styled_content.json	RT-090,RT-161	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/styled_content.golden
+program/sync_output_enabled.golden	RT-104,RT-136	DECRPM reply 2026 reset (\x1b[?2026;2$y) enables synchronized output: later frames wrapped in ?2026h/l
+program/sync_output_enabled.json	RT-104,RT-136	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/sync_output_enabled.golden
+program/unicode_core_enabled.golden	RT-105,RT-140	DECRPM reply 2027 set (\x1b[?2027;1$y) switches to grapheme width and emits ?2027h; close resets ?2027l
+program/unicode_core_enabled.json	RT-105,RT-140	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/unicode_core_enabled.golden
+program/window_title.golden	RT-128,RT-140	title '' -> one -> two -> '' -> three; close clears the set title
+program/window_title.json	RT-128,RT-140	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/window_title.golden
+program/window_title_initial_empty.golden	RT-128	no title ever set: no OSC 2 at start or close
+program/window_title_initial_empty.json	RT-128	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for program/window_title_initial_empty.golden
+query/clear_screen.golden	RT-052	ClearScreen between frames forces a full redraw
+query/clear_screen.json	RT-052	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/clear_screen.golden
+query/no_input_queries_suppressed.golden	RT-086	WithInput(nil): every reply-expecting query is skipped; SetClipboard and Raw still written
+query/no_input_queries_suppressed.json	RT-086	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/no_input_queries_suppressed.golden
+query/raw.golden	RT-051,RT-116	Raw("\x1b]0;raw\x07") written verbatim on the next frame
+query/raw.json	RT-051,RT-116	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/raw.golden
+query/read_clipboard.golden	RT-110	ReadClipboard emits OSC 52 c query
+query/read_clipboard.json	RT-110	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/read_clipboard.golden
+query/read_primary_clipboard.golden	RT-110	ReadPrimaryClipboard emits OSC 52 p query
+query/read_primary_clipboard.json	RT-110	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/read_primary_clipboard.golden
+query/request_background_color.golden	RT-111	OSC 11 query
+query/request_background_color.json	RT-111	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/request_background_color.golden
+query/request_capability.golden	RT-114	XTGETTCAP query for RGB
+query/request_capability.json	RT-114	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/request_capability.golden
+query/request_cursor_color.golden	RT-111	OSC 12 query
+query/request_cursor_color.json	RT-111	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/request_cursor_color.golden
+query/request_cursor_position.golden	RT-112	DSR 6 cursor position report request
+query/request_cursor_position.json	RT-112	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/request_cursor_position.golden
+query/request_foreground_color.golden	RT-111	OSC 10 query
+query/request_foreground_color.json	RT-111	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/request_foreground_color.golden
+query/request_program_status_support.golden	RT-115	OSC 7501 support query
+query/request_program_status_support.json	RT-115	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/request_program_status_support.golden
+query/request_terminal_version.golden	RT-113	XTVERSION query
+query/request_terminal_version.json	RT-113	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/request_terminal_version.golden
+query/request_window_size_non_tty.golden	RT-047	RequestWindowSize is a no-op when output is not a tty
+query/request_window_size_non_tty.json	RT-047	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/request_window_size_non_tty.golden
+query/set_clipboard.golden	RT-109	SetClipboard("hi there") emits OSC 52 c
+query/set_clipboard.json	RT-109	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/set_clipboard.golden
+query/set_primary_clipboard.golden	RT-109	SetPrimaryClipboard("hi") emits OSC 52 p
+query/set_primary_clipboard.json	RT-109	Run() error and messages delivered to update (startup ColorProfile/WindowSize/Env and driver control msgs omitted) for query/set_primary_clipboard.golden
+unit/batch_sequence_compaction.json	RT-034,RT-036,RT-037	Batch/Sequence drop nil cmds: 0 valid -> nil, 1 -> that cmd (its msg shown), else BatchMsg/sequenceMsg of the remaining cmds
+unit/env_msg.json	RT-015	EnvMsg.Getenv/LookupEnv over a fixed environ (duplicates, empty values, '=' in values, missing keys)
+unit/key_strings.json	RT-067,RT-100	Key.String/Keystroke and KeyPress/KeyReleaseMsg.String for representative keys (mod order ctrl,alt,shift,meta,hyper,super)
+unit/keyboard_enhancements_msg.json	RT-108	KeyboardEnhancementsMsg accessors for kitty flag values 0..31
+unit/log_to_file.json	RT-156,RT-157,RT-158	LogToFileWith with log.New(_, "", 0): prefix gets a trailing space unless it ends in whitespace; file opened append/create 0600
+unit/mouse_strings.json	RT-100	String() of the four mouse message types for every button x modifier combination (motion appends 'motion' / '+motion')
+unit/msg_strings.json	RT-100,RT-110,RT-111,RT-113,RT-114	String()/IsDark()/Clipboard() of terminal reply messages
+unit/new_cursor.json	RT-134	NewCursor(3,4) defaults: block shape, blinking, no colour
+unit/progress_bar.json	RT-138	ProgressBarState.String (Unknown outside 0..4) and NewProgressBar value clamping to [0,100]
+upstream/LICENSE	-	bubbletea MIT license (credit for copied goldens)
+upstream/examples/simple/testdata/TestApp.golden	-	upstream examples/simple teatest golden (stale: written by an older bubbletea, test is disabled upstream)
+upstream/testdata/TestClearMsg/bg_fg_cur_color.golden	RT-111,RT-116,RT-117	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))
+upstream/testdata/TestClearMsg/clear_screen.golden	RT-052	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))
+upstream/testdata/TestClearMsg/read_set_clipboard.golden	RT-109,RT-110,RT-117	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))
+upstream/testdata/TestViewModel/altscreen.golden	RT-123,RT-161	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))
+upstream/testdata/TestViewModel/altscreen_autoexit.golden	RT-123,RT-124	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))
+upstream/testdata/TestViewModel/bg_set_color.golden	RT-131	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))
+upstream/testdata/TestViewModel/bp_stop_start.golden	RT-125	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))
+upstream/testdata/TestViewModel/cursor_hide.golden	RT-133	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))
+upstream/testdata/TestViewModel/cursor_hideshow.golden	RT-133,RT-132	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))
+upstream/testdata/TestViewModel/kitty_stop_startreleases.golden	RT-129,RT-130	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))
+upstream/testdata/TestViewModel/mouse_allmotion.golden	RT-127,RT-140	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))
+upstream/testdata/TestViewModel/mouse_cellmotion.golden	RT-127,RT-140	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))
+upstream/testdata/TestViewModel/mouse_disable.golden	RT-127	upstream bubbletea golden copied verbatim (screen_test.go; views coalesced into the final frame, WithFPS(1))

@@ -1,0 +1,252 @@
+# Golden reproducibility CI for elviskahoro/tui (task W0.4, spec decision D16).
+# Regenerates every library's committed goldens (tests/goldens/<lib>/) from the
+# upstream Go code pinned in tests/goldens/gen/go.mod and fails on any byte
+# difference, so the committed goldens are proven reproducible on RWX.
+# Adapted from SanhedrinTech/bristol-ventures `.rwx/tui-goldens.yml` at commit
+# dbb1e62 (paths rebased onto this repo; private-repo clone auth follows
+# `.rwx/tui-landscape.yml`).
+#   rwx run .rwx/tui-goldens.yml --wait --fail-fast
+#   rwx run .rwx/tui-goldens.yml --target lipgloss --wait
+# Regenerated trees are uploaded as artifacts, for refreshing after a pin change:
+# untar over tests/goldens/<lib>/ and commit.
+
+on:
+  github:
+    push:
+      init:
+        commit-sha: ${{ event.git.sha }}
+        branch: ${{ event.git.branch }}
+        repository: https://github.com/elviskahoro/tui.git
+        event-type: push
+        before-sha: ${{ event.github.push.before }}
+      if: ${{ event.git.branch == 'main' }}
+      status-checks:
+        name: goldens
+    pull_request:
+      init:
+        commit-sha: ${{ event.git.sha }}
+        repository: https://github.com/elviskahoro/tui.git
+        event-type: pull_request
+        base-sha: ${{ event.github.pull_request.pull_request.base.sha }}
+      if: ${{ event.github.pull_request.pull_request.base.ref == 'main' }}
+      status-checks:
+        name: goldens
+  cli:
+    init:
+      commit-sha: ${{ event.git.sha }}
+      branch: ${{ event.git.branch }}
+      repository: https://github.com/elviskahoro/tui.git
+      event-type: push
+      before-sha: ""
+
+base:
+  image: ubuntu:26.04
+  config: rwx/base 1.2.1
+
+tool-cache:
+  vault: default
+
+aliases:
+  gen: &gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
+        head -200 "$OUT/$LIB.diff"; exit 1; }
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
+
+tasks:
+  - key: code
+    call: git/clone 2.4.1
+    with:
+      repository: ${{ init.repository }}
+      ref: ${{ init.commit-sha }}
+      github-token: ${{ vaults.default.secrets.GITHUB_TOKEN }}
+
+  - key: go
+    call: golang/install 1.3.1
+    with:
+      go-version: 1.27.4
+
+  - key: go-modules
+    call: golang/mod-download 1.1.0
+    use: [code, go]
+    filter:
+      - tests/goldens/gen/go.mod
+      - tests/goldens/gen/go.sum
+    with:
+      path: tests/goldens/gen
+      tool-cache: tui-goldens-go-modules
+
+  # Module downloads omit nested modules and some testdata, so the generators that copy
+  # upstream's own goldens read them from clones at the pinned commits.
+  - key: src-bubbletea
+    call: git/clone 2.4.1
+    with:
+      repository: https://github.com/charmbracelet/bubbletea.git
+      ref: 6b30ecf3280d88d949dcc916bb91fc5e9d56f667
+      path: upstream/bubbletea
+
+  - key: src-ultraviolet
+    call: git/clone 2.4.1
+    with:
+      repository: https://github.com/charmbracelet/ultraviolet.git
+      ref: a45b7c86333f9dfedb95f81064e80259b02937f0
+      path: upstream/ultraviolet
+
+  - key: src-fang
+    call: git/clone 2.4.1
+    with:
+      repository: https://github.com/charmbracelet/fang.git
+      ref: e4b230db8d1536e25c644d19431e777d1e209b69
+      path: upstream/fang
+
+  - key: ultraviolet
+    <<: *gen
+    use: [go-modules, src-ultraviolet]
+    filter:
+      - tests/goldens/gen/go.mod
+      - tests/goldens/gen/go.sum
+      - tests/goldens/gen/cmd/ultraviolet
+      - tests/goldens/ultraviolet
+      - upstream/ultraviolet
+    env:
+      LIB: ultraviolet
+    outputs:
+      artifacts:
+        - key: goldens
+          path: regenerated/ultraviolet-goldens.tgz
+
+  - key: bubbletea
+    <<: *gen
+    use: [go-modules, src-bubbletea]
+    filter:
+      - tests/goldens/gen/go.mod
+      - tests/goldens/gen/go.sum
+      - tests/goldens/gen/cmd/bubbletea
+      - tests/goldens/bubbletea
+      - upstream/bubbletea
+    env:
+      LIB: bubbletea
+    outputs:
+      artifacts:
+        - key: goldens
+          path: regenerated/bubbletea-goldens.tgz
+
+  - key: bubbles
+    <<: *gen
+    filter:
+      - tests/goldens/gen/go.mod
+      - tests/goldens/gen/go.sum
+      - tests/goldens/gen/cmd/bubbles
+      - tests/goldens/bubbles
+    env:
+      LIB: bubbles
+    outputs:
+      artifacts:
+        - key: goldens
+          path: regenerated/bubbles-goldens.tgz
+
+  - key: lipgloss
+    <<: *gen
+    filter:
+      - tests/goldens/gen/go.mod
+      - tests/goldens/gen/go.sum
+      - tests/goldens/gen/cmd/lipgloss
+      - tests/goldens/lipgloss
+    env:
+      LIB: lipgloss
+    outputs:
+      artifacts:
+        - key: goldens
+          path: regenerated/lipgloss-goldens.tgz
+
+  - key: tone
+    <<: *gen
+    filter:
+      - tests/goldens/gen/go.mod
+      - tests/goldens/gen/go.sum
+      - tests/goldens/gen/cmd/tone
+      - tests/goldens/tone
+    env:
+      LIB: tone
+    outputs:
+      artifacts:
+        - key: goldens
+          path: regenerated/tone-goldens.tgz
+
+  - key: log
+    <<: *gen
+    filter:
+      - tests/goldens/gen/go.mod
+      - tests/goldens/gen/go.sum
+      - tests/goldens/gen/cmd/log
+      - tests/goldens/log
+    env:
+      LIB: log
+    outputs:
+      artifacts:
+        - key: goldens
+          path: regenerated/log-goldens.tgz
+
+  - key: huh
+    <<: *gen
+    filter:
+      - tests/goldens/gen/go.mod
+      - tests/goldens/gen/go.sum
+      - tests/goldens/gen/cmd/huh
+      - tests/goldens/huh
+    env:
+      LIB: huh
+    outputs:
+      artifacts:
+        - key: goldens
+          path: regenerated/huh-goldens.tgz
+
+  - key: fang
+    <<: *gen
+    use: [go-modules, src-fang]
+    filter:
+      - tests/goldens/gen/go.mod
+      - tests/goldens/gen/go.sum
+      - tests/goldens/gen/cmd/fang
+      - tests/goldens/fang
+      - upstream/fang
+    env:
+      LIB: fang
+    outputs:
+      artifacts:
+        - key: goldens
+          path: regenerated/fang-goldens.tgz
+
+  - key: cobra
+    <<: *gen
+    filter:
+      - tests/goldens/gen/go.mod
+      - tests/goldens/gen/go.sum
+      - tests/goldens/gen/cmd/cobra
+      - tests/goldens/cobra
+    env:
+      LIB: cobra
+    outputs:
+      artifacts:
+        - key: goldens
+          path: regenerated/cobra-goldens.tgz
+
+  - key: pflag
+    <<: *gen
+    filter:
+      - tests/goldens/gen/go.mod
+      - tests/goldens/gen/go.sum
+      - tests/goldens/gen/cmd/pflag
+      - tests/goldens/pflag
+    env:
+      LIB: pflag
+    outputs:
+      artifacts:
+        - key: goldens
+          path: regenerated/pflag-goldens.tgz

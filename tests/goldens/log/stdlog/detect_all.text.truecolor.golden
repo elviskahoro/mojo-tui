@@ -1,0 +1,15 @@
+[1;38;5;63mDEBUG[m debug message
+[1;38;5;86mINFO[m  info message
+[1;38;5;192mWARN[m  warn   message
+[1;38;5;204mERROR[m error message
+[1;38;5;204mERROR[m err message
+[1;38;5;204mERROR[m S plural
+[1;38;5;86mINFO[m  RMATION word
+[1;38;5;86mINFO[m  no prefix here
+[1;38;5;86mINFO[m  info lowercase
+[1;38;5;192mWARN[m  ING long
+[1;38;5;86mINFO[m  trailing
+
+[1;38;5;86mINFO[m 
+[1;38;5;63mDEBUG[m
+[1;38;5;86mINFO[m    INFO leading space

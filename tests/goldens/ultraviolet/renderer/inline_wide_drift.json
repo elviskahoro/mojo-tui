@@ -1,0 +1,49 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      10,
+      3
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "inline (relative cursor)",
+    "profile": "TrueColor",
+    "scroll_optim": false,
+    "term": "xterm-256color",
+    "terminal_size": [
+      10,
+      10
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        3,
+        2
+      ],
+      "frame": "a日b\nc❤️d\nefg",
+      "op": "draw+render",
+      "out": "\u001b[?7l\r\u001b[Ka日b\u001b[?7h\u001b[5G\u001b[?7l\r\n\u001b[Kc❤️d\u001b[?7h\u001b[4G\r\nefg"
+    },
+    {
+      "cursor_after": [
+        3,
+        2
+      ],
+      "frame": "a日B\nc❤️D\nefG",
+      "op": "draw+render",
+      "out": "\u001b[?7l\r\u001b[2A\u001b[Ka日B\u001b[?7h\u001b[5G\u001b[?7l\r\n\u001b[Kc❤️D\u001b[?7h\u001b[4G\n\u001b[DG"
+    }
+  ]
+}

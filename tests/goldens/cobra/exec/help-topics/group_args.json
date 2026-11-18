@@ -1,0 +1,15 @@
+{
+  "fixture": "help-topics",
+  "argv": [
+    "group",
+    "x"
+  ],
+  "writers": "set",
+  "out": "Non-runnable parent\n\nUsage:\n  root group [command]\n\nAvailable Commands:\n  leaf        Leaf\n\nFlags:\n  -h, --help[=true|false]   help for group\n\nUse \"root group [command] --help\" for more information about a command.\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root group",
+  "changed_flags": []
+}

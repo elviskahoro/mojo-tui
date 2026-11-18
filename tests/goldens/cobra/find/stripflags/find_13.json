@@ -1,0 +1,12 @@
+{
+  "method": "find",
+  "argv": [
+    "-p",
+    "bar"
+  ],
+  "command_path": "c bar",
+  "args": [
+    "-p"
+  ],
+  "error": null
+}

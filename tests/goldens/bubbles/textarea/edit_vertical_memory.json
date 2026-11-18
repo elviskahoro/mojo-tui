@@ -1,0 +1,72 @@
+[
+  {
+    "step": "SetValue(\"a long first line\\nab\\nanother long line\")",
+    "value": "a long first line\nab\nanother long line",
+    "line": 2,
+    "column": 17,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 a long first line       \n┃   2 ab                      \n┃   3 another long line       \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+<",
+    "value": "a long first line\nab\nanother long line",
+    "line": 0,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 a long first line       \n┃   2 ab                      \n┃   3 another long line       \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+e",
+    "value": "a long first line\nab\nanother long line",
+    "line": 0,
+    "column": 17,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 a long first line       \n┃   2 ab                      \n┃   3 another long line       \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "down",
+    "value": "a long first line\nab\nanother long line",
+    "line": 1,
+    "column": 2,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 a long first line       \n┃   2 ab                      \n┃   3 another long line       \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "down",
+    "value": "a long first line\nab\nanother long line",
+    "line": 2,
+    "column": 17,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 a long first line       \n┃   2 ab                      \n┃   3 another long line       \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "up",
+    "value": "a long first line\nab\nanother long line",
+    "line": 1,
+    "column": 2,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 a long first line       \n┃   2 ab                      \n┃   3 another long line       \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "up",
+    "value": "a long first line\nab\nanother long line",
+    "line": 0,
+    "column": 17,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 a long first line       \n┃   2 ab                      \n┃   3 another long line       \n┃                             \n┃                             \n┃                             "
+  }
+]

@@ -1,0 +1,487 @@
+{
+  "input": {
+    "name": "test_parse_required_missing",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "bool",
+        "usage": "bool value"
+      },
+      {
+        "kind": "bool",
+        "name": "bool2",
+        "usage": "bool2 value"
+      },
+      {
+        "kind": "bool",
+        "name": "bool3",
+        "usage": "bool3 value"
+      },
+      {
+        "kind": "int",
+        "name": "int",
+        "usage": "int value"
+      },
+      {
+        "kind": "int8",
+        "name": "int8",
+        "usage": "int value"
+      },
+      {
+        "kind": "int16",
+        "name": "int16",
+        "usage": "int value"
+      },
+      {
+        "kind": "int32",
+        "name": "int32",
+        "usage": "int value"
+      },
+      {
+        "kind": "int64",
+        "name": "int64",
+        "usage": "int64 value"
+      },
+      {
+        "kind": "uint",
+        "name": "uint",
+        "usage": "uint value"
+      },
+      {
+        "kind": "uint8",
+        "name": "uint8",
+        "usage": "uint value"
+      },
+      {
+        "kind": "uint16",
+        "name": "uint16",
+        "usage": "uint value"
+      },
+      {
+        "kind": "uint32",
+        "name": "uint32",
+        "usage": "uint value"
+      },
+      {
+        "kind": "uint64",
+        "name": "uint64",
+        "usage": "uint64 value"
+      },
+      {
+        "kind": "string",
+        "name": "string",
+        "default": "0",
+        "usage": "string value"
+      },
+      {
+        "kind": "float32",
+        "name": "float32",
+        "usage": "float32 value"
+      },
+      {
+        "kind": "float64",
+        "name": "float64",
+        "usage": "float64 value"
+      },
+      {
+        "kind": "ip",
+        "name": "ip",
+        "default": "127.0.0.1",
+        "usage": "ip value"
+      },
+      {
+        "kind": "ipMask",
+        "name": "mask",
+        "default": "0.0.0.0",
+        "usage": "mask value"
+      },
+      {
+        "kind": "duration",
+        "name": "duration",
+        "default": "5s",
+        "usage": "time.Duration value"
+      },
+      {
+        "kind": "int",
+        "name": "optional-int-no-value",
+        "usage": "int value",
+        "no_opt_def_val": "9"
+      },
+      {
+        "kind": "int",
+        "name": "optional-int-with-value",
+        "usage": "int value"
+      }
+    ],
+    "args": [
+      "--int"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "flag needs an argument: --int",
+      "go_type": "*pflag.ValueRequiredError",
+      "kind": "VALUE_REQUIRED",
+      "is_usage_error": true,
+      "specified_name": "int",
+      "specified_shorthands": "",
+      "flag": "int"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "bool",
+      "bool2",
+      "bool3",
+      "duration",
+      "float32",
+      "float64",
+      "int",
+      "int16",
+      "int32",
+      "int64",
+      "int8",
+      "ip",
+      "mask",
+      "optional-int-no-value",
+      "optional-int-with-value",
+      "string",
+      "uint",
+      "uint16",
+      "uint32",
+      "uint64",
+      "uint8"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "bool",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "bool2",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "bool3",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      },
+      {
+        "name": "duration",
+        "shorthand": "",
+        "type": "duration",
+        "value": "5s",
+        "def_value": "5s",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "5000000000"
+        }
+      },
+      {
+        "name": "float32",
+        "shorthand": "",
+        "type": "float32",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "float64",
+        "shorthand": "",
+        "type": "float64",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "int",
+        "shorthand": "",
+        "type": "int",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "int16",
+        "shorthand": "",
+        "type": "int16",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "int32",
+        "shorthand": "",
+        "type": "int32",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "int64",
+        "shorthand": "",
+        "type": "int64",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "int8",
+        "shorthand": "",
+        "type": "int8",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "ip",
+        "shorthand": "",
+        "type": "ip",
+        "value": "127.0.0.1",
+        "def_value": "127.0.0.1",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "127.0.0.1"
+        }
+      },
+      {
+        "name": "mask",
+        "shorthand": "",
+        "type": "ipMask",
+        "value": "00000000",
+        "def_value": "00000000",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "00000000"
+        }
+      },
+      {
+        "name": "optional-int-no-value",
+        "shorthand": "",
+        "type": "int",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "9",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "optional-int-with-value",
+        "shorthand": "",
+        "type": "int",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "string",
+        "shorthand": "",
+        "type": "string",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "uint",
+        "shorthand": "",
+        "type": "uint",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "uint16",
+        "shorthand": "",
+        "type": "uint16",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "uint32",
+        "shorthand": "",
+        "type": "uint32",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "uint64",
+        "shorthand": "",
+        "type": "uint64",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      },
+      {
+        "name": "uint8",
+        "shorthand": "",
+        "type": "uint8",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      }
+    ],
+    "flag_usages": "      --bool[=true|false]               bool value\n      --bool2[=true|false]              bool2 value\n      --bool3[=true|false]              bool3 value\n      --duration duration               time.Duration value (default 5s)\n      --float32 float32                 float32 value\n      --float64 float                   float64 value\n      --int int                         int value\n      --int16 int16                     int value\n      --int32 int32                     int value\n      --int64 int                       int64 value\n      --int8 int8                       int value\n      --ip ip                           ip value (default 127.0.0.1)\n      --mask ipMask                     mask value (default 00000000)\n      --optional-int-no-value int[=9]   int value\n      --optional-int-with-value int     int value\n      --string string                   string value (default \"0\")\n      --uint uint                       uint value\n      --uint16 uint16                   uint value\n      --uint32 uint32                   uint value\n      --uint64 uint                     uint64 value\n      --uint8 uint8                     uint value\n"
+  }
+}

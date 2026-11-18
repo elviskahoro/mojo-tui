@@ -1,0 +1,16 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "matchall",
+    "one",
+    "two"
+  ],
+  "writers": "set",
+  "out": "run: root matchall args=[\"one\",\"two\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root matchall",
+  "changed_flags": []
+}

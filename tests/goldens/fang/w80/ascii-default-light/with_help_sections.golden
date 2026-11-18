@@ -1,0 +1,24 @@
+
+  [mShort help[m                                                                    
+         
+  [1mUSAGE[m  
+         
+  [m  [m[m[msimple[m[m [command][m[m [--flags][m[m[m  [m
+            
+  [1mCOMMANDS[m  
+            
+    [mcompletion[m[m [command][m  [mGenerate the autocompletion script for the specified shell[m
+    [mhelp[m[m [command][m        [mHelp about any command[m
+         
+  [1mFLAGS[m  
+         
+    [m-h --help[m             [mHelp for simple[m
+    [m--verbose-output[m      [mPrint more output[m
+    [m-v --version[m          [mVersion for simple[m
+               
+  [1mENVIRONMENT[m  
+               
+    [mAPP_DEBUG[m             [mEnable debug mode[m
+    [mAPP_LOG_LEVEL[m         [mSet the log level[m
+    [mVariables override flags.[m                                                   
+

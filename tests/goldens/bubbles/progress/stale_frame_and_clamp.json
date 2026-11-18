@@ -1,0 +1,8 @@
+{
+  "percent_target": 0.6,
+  "view_before": "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0%",
+  "view_after_stale_frame": "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0%",
+  "returned_cmd": false,
+  "incr_0p7_then_percent": 1,
+  "decr_5_then_percent": 0
+}

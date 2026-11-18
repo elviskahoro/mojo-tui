@@ -1,0 +1,84 @@
+{
+  "final_flags": [
+    {
+      "name": "boola",
+      "shorthand": "a",
+      "type": "bool",
+      "value": "false",
+      "def_value": "false",
+      "no_opt_def_val": "true",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": false
+      }
+    }
+  ],
+  "ops": [
+    {
+      "op": "define",
+      "args": [
+        "bool",
+        "boola",
+        "a"
+      ],
+      "output": ""
+    },
+    {
+      "op": "shorthand_lookup",
+      "args": [
+        "a"
+      ],
+      "result": "boola",
+      "output": ""
+    },
+    {
+      "op": "shorthand_lookup",
+      "args": [
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "op": "shorthand_lookup",
+      "args": [
+        "z"
+      ],
+      "output": ""
+    },
+    {
+      "op": "shorthand_lookup",
+      "args": [
+        "ab"
+      ],
+      "panic": "can not look up shorthand which is more than one ASCII character: \"ab\"",
+      "output": "can not look up shorthand which is more than one ASCII character: \"ab\""
+    },
+    {
+      "op": "shorthand_lookup",
+      "args": [
+        "é"
+      ],
+      "panic": "can not look up shorthand which is more than one ASCII character: \"é\"",
+      "output": "can not look up shorthand which is more than one ASCII character: \"é\""
+    },
+    {
+      "op": "lookup",
+      "args": [
+        "boola"
+      ],
+      "result": "boola",
+      "output": ""
+    },
+    {
+      "op": "lookup",
+      "args": [
+        "nope"
+      ],
+      "output": ""
+    }
+  ],
+  "set_name": "lk"
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "name": "normal",
+    "glyphs": {
+      "Bottom": "─",
+      "BottomLeft": "└",
+      "BottomRight": "┘",
+      "Left": "│",
+      "Middle": "┼",
+      "MiddleBottom": "┴",
+      "MiddleLeft": "├",
+      "MiddleRight": "┤",
+      "MiddleTop": "┬",
+      "Right": "│",
+      "Top": "─",
+      "TopLeft": "┌",
+      "TopRight": "┐"
+    },
+    "sizes_trbl": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "name": "rounded",
+    "glyphs": {
+      "Bottom": "─",
+      "BottomLeft": "╰",
+      "BottomRight": "╯",
+      "Left": "│",
+      "Middle": "┼",
+      "MiddleBottom": "┴",
+      "MiddleLeft": "├",
+      "MiddleRight": "┤",
+      "MiddleTop": "┬",
+      "Right": "│",
+      "Top": "─",
+      "TopLeft": "╭",
+      "TopRight": "╮"
+    },
+    "sizes_trbl": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "name": "block",
+    "glyphs": {
+      "Bottom": "█",
+      "BottomLeft": "█",
+      "BottomRight": "█",
+      "Left": "█",
+      "Middle": "█",
+      "MiddleBottom": "█",
+      "MiddleLeft": "█",
+      "MiddleRight": "█",
+      "MiddleTop": "█",
+      "Right": "█",
+      "Top": "█",
+      "TopLeft": "█",
+      "TopRight": "█"
+    },
+    "sizes_trbl": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "name": "outer_half_block",
+    "glyphs": {
+      "Bottom": "▄",
+      "BottomLeft": "▙",
+      "BottomRight": "▟",
+      "Left": "▌",
+      "Middle": "",
+      "MiddleBottom": "",
+      "MiddleLeft": "",
+      "MiddleRight": "",
+      "MiddleTop": "",
+      "Right": "▐",
+      "Top": "▀",
+      "TopLeft": "▛",
+      "TopRight": "▜"
+    },
+    "sizes_trbl": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "name": "inner_half_block",
+    "glyphs": {
+      "Bottom": "▀",
+      "BottomLeft": "▝",
+      "BottomRight": "▘",
+      "Left": "▐",
+      "Middle": "",
+      "MiddleBottom": "",
+      "MiddleLeft": "",
+      "MiddleRight": "",
+      "MiddleTop": "",
+      "Right": "▌",
+      "Top": "▄",
+      "TopLeft": "▗",
+      "TopRight": "▖"
+    },
+    "sizes_trbl": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "name": "thick",
+    "glyphs": {
+      "Bottom": "━",
+      "BottomLeft": "┗",
+      "BottomRight": "┛",
+      "Left": "┃",
+      "Middle": "╋",
+      "MiddleBottom": "┻",
+      "MiddleLeft": "┣",
+      "MiddleRight": "┫",
+      "MiddleTop": "┳",
+      "Right": "┃",
+      "Top": "━",
+      "TopLeft": "┏",
+      "TopRight": "┓"
+    },
+    "sizes_trbl": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "name": "double",
+    "glyphs": {
+      "Bottom": "═",
+      "BottomLeft": "╚",
+      "BottomRight": "╝",
+      "Left": "║",
+      "Middle": "╬",
+      "MiddleBottom": "╩",
+      "MiddleLeft": "╠",
+      "MiddleRight": "╣",
+      "MiddleTop": "╦",
+      "Right": "║",
+      "Top": "═",
+      "TopLeft": "╔",
+      "TopRight": "╗"
+    },
+    "sizes_trbl": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "name": "hidden",
+    "glyphs": {
+      "Bottom": " ",
+      "BottomLeft": " ",
+      "BottomRight": " ",
+      "Left": " ",
+      "Middle": " ",
+      "MiddleBottom": " ",
+      "MiddleLeft": " ",
+      "MiddleRight": " ",
+      "MiddleTop": " ",
+      "Right": " ",
+      "Top": " ",
+      "TopLeft": " ",
+      "TopRight": " "
+    },
+    "sizes_trbl": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "name": "markdown",
+    "glyphs": {
+      "Bottom": "-",
+      "BottomLeft": "|",
+      "BottomRight": "|",
+      "Left": "|",
+      "Middle": "|",
+      "MiddleBottom": "|",
+      "MiddleLeft": "|",
+      "MiddleRight": "|",
+      "MiddleTop": "|",
+      "Right": "|",
+      "Top": "-",
+      "TopLeft": "|",
+      "TopRight": "|"
+    },
+    "sizes_trbl": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "name": "ascii",
+    "glyphs": {
+      "Bottom": "-",
+      "BottomLeft": "+",
+      "BottomRight": "+",
+      "Left": "|",
+      "Middle": "+",
+      "MiddleBottom": "+",
+      "MiddleLeft": "+",
+      "MiddleRight": "+",
+      "MiddleTop": "+",
+      "Right": "|",
+      "Top": "-",
+      "TopLeft": "+",
+      "TopRight": "+"
+    },
+    "sizes_trbl": [
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+]

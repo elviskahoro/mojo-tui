@@ -1,0 +1,17 @@
+         
+  [1;38;5;63mUSAGE[m  
+         
+  [48;5;17m                              [m
+  [48;5;17m  [m[38;5;253;48;5;17m[38;5;63;48;5;17msimple[m[38;5;59;48;5;17m [command][m[38;5;59;48;5;17m [--flags][m[m[48;5;17m  [m
+  [48;5;17m                              [m
+            
+  [1;38;5;63mCOMMANDS[m  
+            
+    [38;5;212mcompletion[m[38;5;59m [command][m  [38;5;253mGenerate the autocompletion script for the specified shell[m
+    [38;5;212mhelp[m[38;5;59m [command][m        [38;5;253mHelp about any command[m
+         
+  [1;38;5;63mFLAGS[m  
+         
+    [38;5;42m-h --help[m             [38;5;253mHelp for simple[m
+    [38;5;42m-v --version[m          [38;5;253mVersion for simple[m
+

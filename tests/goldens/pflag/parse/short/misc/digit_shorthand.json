@@ -1,0 +1,81 @@
+{
+  "input": {
+    "name": "digit_shorthand",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "one",
+        "short": "1",
+        "usage": "one usage"
+      },
+      {
+        "kind": "int",
+        "name": "n",
+        "short": "n",
+        "usage": "n usage"
+      }
+    ],
+    "args": [
+      "-1n",
+      "5"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 2,
+    "visit_all_order": [
+      "n",
+      "one"
+    ],
+    "visit_order": [
+      "n",
+      "one"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "n",
+        "shorthand": "n",
+        "type": "int",
+        "value": "5",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "5"
+        }
+      },
+      {
+        "name": "one",
+        "shorthand": "1",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      }
+    ],
+    "flag_usages": "  -n, --n int              n usage\n  -1, --one[=true|false]   one usage\n"
+  }
+}

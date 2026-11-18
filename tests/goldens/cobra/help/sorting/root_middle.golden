@@ -1,0 +1,7 @@
+m
+
+Usage:
+  root middle [flags]
+
+Flags:
+  -h, --help[=true|false]   help for middle

@@ -1,0 +1,59 @@
+{
+  "input": {
+    "name": "pass_nointer_short",
+    "set": {
+      "name": "wrapper-short",
+      "sort_flags": true,
+      "interspersed": false,
+      "unknown_flags": "pass",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "known",
+        "short": "k",
+        "usage": ""
+      }
+    ],
+    "args": [
+      "-u",
+      "-k"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [
+      "-u",
+      "-k"
+    ],
+    "n_arg": 2,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "known"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "known",
+        "shorthand": "k",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      }
+    ],
+    "flag_usages": "  -k, --known[=true|false]   \n"
+  }
+}

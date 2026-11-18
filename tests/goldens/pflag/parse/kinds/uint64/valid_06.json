@@ -1,0 +1,58 @@
+{
+  "input": {
+    "name": "valid_06",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "uint64",
+        "name": "flag",
+        "short": "f",
+        "default": "7",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=0"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "uint64",
+        "value": "0",
+        "def_value": "7",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag uint   the flag (default 7)\n"
+  }
+}

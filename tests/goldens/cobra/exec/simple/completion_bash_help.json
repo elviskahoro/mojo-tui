@@ -1,0 +1,22 @@
+{
+  "fixture": "simple",
+  "argv": [
+    "completion",
+    "bash",
+    "--help"
+  ],
+  "writers": "set",
+  "out": "Generate the autocompletion script for the bash shell.\n\nThis script depends on the 'bash-completion' package.\nIf it is not installed already, you can install it via your OS's package manager.\n\nTo load completions in your current shell session:\n\n\tsource <(simple completion bash)\n\nTo load completions for every new session, execute once:\n\n#### Linux:\n\n\tsimple completion bash > /etc/bash_completion.d/simple\n\n#### macOS:\n\n\tsimple completion bash > $(brew --prefix)/etc/bash_completion.d/simple\n\nYou will need to start a new shell for this setup to take effect.\n\nUsage:\n  simple completion bash\n\nFlags:\n  -h, --help[=true|false]              help for bash\n      --no-descriptions[=true|false]   disable completion descriptions\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "simple completion bash",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

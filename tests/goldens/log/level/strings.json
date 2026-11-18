@@ -1,0 +1,54 @@
+[
+  {
+    "value": -4,
+    "string": "debug"
+  },
+  {
+    "value": 0,
+    "string": "info"
+  },
+  {
+    "value": 4,
+    "string": "warn"
+  },
+  {
+    "value": 8,
+    "string": "error"
+  },
+  {
+    "value": 12,
+    "string": "fatal"
+  },
+  {
+    "value": -5,
+    "string": ""
+  },
+  {
+    "value": -1,
+    "string": ""
+  },
+  {
+    "value": 1,
+    "string": ""
+  },
+  {
+    "value": 2,
+    "string": ""
+  },
+  {
+    "value": 500,
+    "string": ""
+  },
+  {
+    "value": 1234,
+    "string": ""
+  },
+  {
+    "value": 2147483647,
+    "string": ""
+  },
+  {
+    "value": 9223372036854775807,
+    "string": ""
+  }
+]

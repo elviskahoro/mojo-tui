@@ -1,0 +1,160 @@
+[
+  {
+    "field": "CursorUp",
+    "keys": [
+      "up",
+      "k"
+    ],
+    "keys_nil": false,
+    "help_key": "↑/k",
+    "help_desc": "up",
+    "enabled": true
+  },
+  {
+    "field": "CursorDown",
+    "keys": [
+      "down",
+      "j"
+    ],
+    "keys_nil": false,
+    "help_key": "↓/j",
+    "help_desc": "down",
+    "enabled": true
+  },
+  {
+    "field": "NextPage",
+    "keys": [
+      "right",
+      "l",
+      "pgdown",
+      "f",
+      "d"
+    ],
+    "keys_nil": false,
+    "help_key": "→/l/pgdn",
+    "help_desc": "next page",
+    "enabled": true
+  },
+  {
+    "field": "PrevPage",
+    "keys": [
+      "left",
+      "h",
+      "pgup",
+      "b",
+      "u"
+    ],
+    "keys_nil": false,
+    "help_key": "←/h/pgup",
+    "help_desc": "prev page",
+    "enabled": true
+  },
+  {
+    "field": "GoToStart",
+    "keys": [
+      "home",
+      "g"
+    ],
+    "keys_nil": false,
+    "help_key": "g/home",
+    "help_desc": "go to start",
+    "enabled": true
+  },
+  {
+    "field": "GoToEnd",
+    "keys": [
+      "end",
+      "G"
+    ],
+    "keys_nil": false,
+    "help_key": "G/end",
+    "help_desc": "go to end",
+    "enabled": true
+  },
+  {
+    "field": "Filter",
+    "keys": [
+      "/"
+    ],
+    "keys_nil": false,
+    "help_key": "/",
+    "help_desc": "filter",
+    "enabled": true
+  },
+  {
+    "field": "ClearFilter",
+    "keys": [
+      "esc"
+    ],
+    "keys_nil": false,
+    "help_key": "esc",
+    "help_desc": "clear filter",
+    "enabled": true
+  },
+  {
+    "field": "CancelWhileFiltering",
+    "keys": [
+      "esc"
+    ],
+    "keys_nil": false,
+    "help_key": "esc",
+    "help_desc": "cancel",
+    "enabled": true
+  },
+  {
+    "field": "AcceptWhileFiltering",
+    "keys": [
+      "enter",
+      "tab",
+      "shift+tab",
+      "ctrl+k",
+      "up",
+      "ctrl+j",
+      "down"
+    ],
+    "keys_nil": false,
+    "help_key": "enter",
+    "help_desc": "apply filter",
+    "enabled": true
+  },
+  {
+    "field": "ShowFullHelp",
+    "keys": [
+      "?"
+    ],
+    "keys_nil": false,
+    "help_key": "?",
+    "help_desc": "more",
+    "enabled": true
+  },
+  {
+    "field": "CloseFullHelp",
+    "keys": [
+      "?"
+    ],
+    "keys_nil": false,
+    "help_key": "?",
+    "help_desc": "close help",
+    "enabled": true
+  },
+  {
+    "field": "Quit",
+    "keys": [
+      "v"
+    ],
+    "keys_nil": false,
+    "help_key": "v",
+    "help_desc": "select",
+    "enabled": true
+  },
+  {
+    "field": "ForceQuit",
+    "keys": [
+      "ctrl+c"
+    ],
+    "keys_nil": false,
+    "help_key": "",
+    "help_desc": "",
+    "enabled": true
+  }
+]

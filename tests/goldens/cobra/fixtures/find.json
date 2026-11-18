@@ -1,0 +1,29 @@
+{
+  "name": "find",
+  "config": {},
+  "root": {
+    "use": "root",
+    "flags": [
+      {
+        "name": "foo",
+        "shorthand": "f",
+        "type": "string",
+        "usage": "",
+        "persistent": true
+      },
+      {
+        "name": "bar",
+        "shorthand": "b",
+        "type": "string",
+        "default": "something",
+        "usage": "",
+        "persistent": true
+      }
+    ],
+    "commands": [
+      {
+        "use": "child"
+      }
+    ]
+  }
+}

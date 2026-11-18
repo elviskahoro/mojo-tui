@@ -1,0 +1,249 @@
+{
+  "input": {
+    "name": "all_kinds_with_default",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "d-bool",
+        "usage": "default bool"
+      },
+      {
+        "kind": "int",
+        "name": "d-int",
+        "default": "7",
+        "usage": "default int"
+      },
+      {
+        "kind": "int8",
+        "name": "d-int8",
+        "default": "7",
+        "usage": "default int8"
+      },
+      {
+        "kind": "int16",
+        "name": "d-int16",
+        "default": "7",
+        "usage": "default int16"
+      },
+      {
+        "kind": "int32",
+        "name": "d-int32",
+        "default": "7",
+        "usage": "default int32"
+      },
+      {
+        "kind": "int64",
+        "name": "d-int64",
+        "default": "7",
+        "usage": "default int64"
+      },
+      {
+        "kind": "uint",
+        "name": "d-uint",
+        "default": "7",
+        "usage": "default uint"
+      },
+      {
+        "kind": "uint8",
+        "name": "d-uint8",
+        "default": "7",
+        "usage": "default uint8"
+      },
+      {
+        "kind": "uint16",
+        "name": "d-uint16",
+        "default": "7",
+        "usage": "default uint16"
+      },
+      {
+        "kind": "uint32",
+        "name": "d-uint32",
+        "default": "7",
+        "usage": "default uint32"
+      },
+      {
+        "kind": "uint64",
+        "name": "d-uint64",
+        "default": "7",
+        "usage": "default uint64"
+      },
+      {
+        "kind": "float32",
+        "name": "d-float32",
+        "default": "2.5",
+        "usage": "default float32"
+      },
+      {
+        "kind": "float64",
+        "name": "d-float64",
+        "default": "2.5",
+        "usage": "default float64"
+      },
+      {
+        "kind": "string",
+        "name": "d-string",
+        "default": "init",
+        "usage": "default string"
+      },
+      {
+        "kind": "count",
+        "name": "d-count",
+        "usage": "default count"
+      },
+      {
+        "kind": "duration",
+        "name": "d-duration",
+        "default": "5s",
+        "usage": "default duration"
+      },
+      {
+        "kind": "ip",
+        "name": "d-ip",
+        "default": "127.0.0.1",
+        "usage": "default ip"
+      },
+      {
+        "kind": "ipMask",
+        "name": "d-ipMask",
+        "default": "255.255.0.0",
+        "usage": "default ipMask"
+      },
+      {
+        "kind": "ipNet",
+        "name": "d-ipNet",
+        "default": "10.0.0.0/8",
+        "usage": "default ipNet"
+      },
+      {
+        "kind": "bytesHex",
+        "name": "d-bytesHex",
+        "default": "ff",
+        "usage": "default bytesHex"
+      },
+      {
+        "kind": "bytesBase64",
+        "name": "d-bytesBase64",
+        "default": "AQ==",
+        "usage": "default bytesBase64"
+      },
+      {
+        "kind": "time",
+        "name": "d-time",
+        "default": "2020-02-02T02:02:02Z",
+        "usage": "default time"
+      },
+      {
+        "kind": "func",
+        "name": "d-func",
+        "usage": "default func"
+      },
+      {
+        "kind": "boolfunc",
+        "name": "d-boolfunc",
+        "usage": "default boolfunc"
+      },
+      {
+        "kind": "boolSlice",
+        "name": "d-boolSlice",
+        "default": "true",
+        "usage": "default boolSlice"
+      },
+      {
+        "kind": "intSlice",
+        "name": "d-intSlice",
+        "default": "1,2",
+        "usage": "default intSlice"
+      },
+      {
+        "kind": "int32Slice",
+        "name": "d-int32Slice",
+        "default": "1",
+        "usage": "default int32Slice"
+      },
+      {
+        "kind": "int64Slice",
+        "name": "d-int64Slice",
+        "default": "1",
+        "usage": "default int64Slice"
+      },
+      {
+        "kind": "uintSlice",
+        "name": "d-uintSlice",
+        "default": "1",
+        "usage": "default uintSlice"
+      },
+      {
+        "kind": "float32Slice",
+        "name": "d-float32Slice",
+        "default": "1.5",
+        "usage": "default float32Slice"
+      },
+      {
+        "kind": "float64Slice",
+        "name": "d-float64Slice",
+        "default": "1.5",
+        "usage": "default float64Slice"
+      },
+      {
+        "kind": "durationSlice",
+        "name": "d-durationSlice",
+        "default": "1s",
+        "usage": "default durationSlice"
+      },
+      {
+        "kind": "ipSlice",
+        "name": "d-ipSlice",
+        "default": "10.0.0.1",
+        "usage": "default ipSlice"
+      },
+      {
+        "kind": "ipNetSlice",
+        "name": "d-ipNetSlice",
+        "default": "10.0.0.0/8",
+        "usage": "default ipNetSlice"
+      },
+      {
+        "kind": "stringSlice",
+        "name": "d-stringSlice",
+        "default": "a,b",
+        "usage": "default stringSlice"
+      },
+      {
+        "kind": "stringArray",
+        "name": "d-stringArray",
+        "default": "a",
+        "usage": "default stringArray"
+      },
+      {
+        "kind": "stringToString",
+        "name": "d-stringToString",
+        "default": "k=v",
+        "usage": "default stringToString"
+      },
+      {
+        "kind": "stringToInt",
+        "name": "d-stringToInt",
+        "default": "a=1",
+        "usage": "default stringToInt"
+      },
+      {
+        "kind": "stringToInt64",
+        "name": "d-stringToInt64",
+        "default": "a=1",
+        "usage": "default stringToInt64"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0,
+    80
+  ]
+}

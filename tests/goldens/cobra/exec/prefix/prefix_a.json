@@ -1,0 +1,14 @@
+{
+  "fixture": "prefix",
+  "argv": [
+    "a"
+  ],
+  "writers": "set",
+  "out": "run: root aCmd args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root aCmd",
+  "changed_flags": []
+}

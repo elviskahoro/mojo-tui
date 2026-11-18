@@ -1,0 +1,14 @@
+{
+  "fixture": "errprefix",
+  "argv": [
+    "nope"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "root error prefix: unknown command \"nope\" for \"root\"\nRun 'root --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"nope\" for \"root\"",
+  "command_path": "root",
+  "changed_flags": []
+}

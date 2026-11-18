@@ -1,0 +1,52 @@
+[
+  {
+    "step": "New",
+    "value": "",
+    "line": 0,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1                         \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "InsertString with tab, CRLF, ESC, invalid UTF-8",
+    "value": "tab    here\n\nescok",
+    "line": 2,
+    "column": 5,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 tab    here             \n┃   2                         \n┃   3 escok                   \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "CharLimit=20 InsertString 16 runes",
+    "value": "tab    here\n\nescok01",
+    "line": 2,
+    "column": 7,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 tab    here             \n┃   2                         \n┃   3 escok01                 \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "InsertRune at limit",
+    "value": "tab    here\n\nescok01",
+    "line": 2,
+    "column": 7,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 tab    here             \n┃   2                         \n┃   3 escok01                 \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "SetValue emoji (Length counts cells)",
+    "value": "😀👍🏽 emoji",
+    "line": 0,
+    "column": 9,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 😀👍🏽 emoji              \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  }
+]

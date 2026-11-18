@@ -1,0 +1,21 @@
+{
+  "fixture": "version",
+  "argv": [
+    "vsub",
+    "--version"
+  ],
+  "writers": "set",
+  "out": "vsub version 2.0\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root vsub",
+  "changed_flags": [
+    {
+      "name": "version",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "method": "find",
+  "argv": [
+    "-ib",
+    "echo",
+    "-sfoo",
+    "baz"
+  ],
+  "command_path": "c echo",
+  "args": [
+    "-ib",
+    "-sfoo",
+    "baz"
+  ],
+  "error": null
+}

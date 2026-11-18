@@ -1,0 +1,58 @@
+[
+  {
+    "step": "New()+SetChar(a)",
+    "mode": "blink",
+    "is_blinked": true,
+    "view": "\u001b[38;2;247;241;255ma\u001b[m",
+    "returns_cmd": false
+  },
+  {
+    "step": "Focus()",
+    "mode": "blink",
+    "is_blinked": false,
+    "view": "\u001b[7;38;2;148;138;227ma\u001b[m",
+    "returns_cmd": true
+  },
+  {
+    "step": "SetMode(static)",
+    "mode": "static",
+    "is_blinked": false,
+    "view": "\u001b[7;38;2;148;138;227ma\u001b[m",
+    "returns_cmd": false
+  },
+  {
+    "step": "SetMode(hidden)",
+    "mode": "hidden",
+    "is_blinked": true,
+    "view": "\u001b[38;2;247;241;255ma\u001b[m",
+    "returns_cmd": false
+  },
+  {
+    "step": "SetMode(7) out of range",
+    "mode": "hidden",
+    "is_blinked": true,
+    "view": "\u001b[38;2;247;241;255ma\u001b[m",
+    "returns_cmd": false
+  },
+  {
+    "step": "SetMode(blink)",
+    "mode": "blink",
+    "is_blinked": false,
+    "view": "\u001b[7;38;2;148;138;227ma\u001b[m",
+    "returns_cmd": true
+  },
+  {
+    "step": "Blur()",
+    "mode": "blink",
+    "is_blinked": true,
+    "view": "\u001b[38;2;247;241;255ma\u001b[m",
+    "returns_cmd": false
+  },
+  {
+    "step": "SetMode(static) while blurred",
+    "mode": "static",
+    "is_blinked": true,
+    "view": "\u001b[38;2;247;241;255ma\u001b[m",
+    "returns_cmd": false
+  }
+]

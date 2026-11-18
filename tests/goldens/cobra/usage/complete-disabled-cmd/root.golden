@@ -1,0 +1,8 @@
+Usage:
+  prog
+  prog [command]
+
+Available Commands:
+  sub         Sub
+
+Use "prog [command] --help" for more information about a command.

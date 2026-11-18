@@ -1,0 +1,16 @@
+{
+  "fixture": "nested",
+  "argv": [
+    "help",
+    "parent",
+    "child"
+  ],
+  "writers": "set",
+  "out": "Child command\n\nUsage:\n  root parent child [file] [flags]\n\nFlags:\n      --baz[=true|false]    child baz usage\n      --config string       shadows root config (default \"child.yaml\")\n      --foo[=true|false]    child foo usage\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -p, --pflag int              parent persistent (default 1)\n  -v, --verbose[=true|false]   verbose output\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root help",
+  "changed_flags": []
+}

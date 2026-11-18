@@ -1,0 +1,15 @@
+{
+  "fixture": "nested",
+  "argv": [
+    "oth",
+    "x"
+  ],
+  "writers": "set",
+  "out": "run: root other args=[\"x\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root other",
+  "changed_flags": []
+}

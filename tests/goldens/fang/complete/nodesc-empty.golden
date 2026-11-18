@@ -1,0 +1,14 @@
+check
+completion
+db
+fail
+fail-empty
+fail-multiline
+fail-usage
+help
+login
+none
+one
+pick
+serve
+:4

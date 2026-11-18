@@ -1,0 +1,12 @@
+DEBUG d k=1
+INFO  i
+WARN  w
+ERROR e
+p
+DEBUG df 1
+INFO  if 2
+WARN  wf 3
+ERROR ef 4
+pf 5
+INFO  l
+WARN  lf x

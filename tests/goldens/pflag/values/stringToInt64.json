@@ -1,0 +1,221 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "stringToInt64",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringToInt64   usage text (default [])\n",
+      "getter": {
+        "value": {}
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "a=1",
+      "type": "stringToInt64",
+      "def_value": "[a=1]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringToInt64   usage text (default [a=1])\n",
+      "getter": {
+        "value": {
+          "a": "1"
+        }
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "",
+      "type": "stringToInt64",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag stringToInt64   usage text (default [])\n",
+      "getter": {
+        "value": {}
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "b=2",
+      "error": null,
+      "value": "[b=2]",
+      "getter": {
+        "value": {
+          "b": "2"
+        }
+      }
+    },
+    {
+      "input": "b=-3",
+      "error": null,
+      "value": "[b=-3]",
+      "getter": {
+        "value": {
+          "b": "-3"
+        }
+      }
+    },
+    {
+      "input": "a",
+      "error": "a must be formatted as key=value",
+      "value": "[]",
+      "getter": {
+        "value": {}
+      }
+    },
+    {
+      "input": "a=x",
+      "error": "strconv.ParseInt: parsing \"x\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": {}
+      }
+    },
+    {
+      "input": "a=1,b",
+      "error": "b must be formatted as key=value",
+      "value": "[]",
+      "getter": {
+        "value": {}
+      }
+    },
+    {
+      "input": " a=1",
+      "error": null,
+      "value": "[ a=1]",
+      "getter": {
+        "value": {
+          " a": "1"
+        }
+      }
+    },
+    {
+      "input": "a=9223372036854775807",
+      "error": null,
+      "value": "[a=9223372036854775807]",
+      "getter": {
+        "value": {
+          "a": "9223372036854775807"
+        }
+      }
+    },
+    {
+      "input": "a=9223372036854775808",
+      "error": "strconv.ParseInt: parsing \"9223372036854775808\": value out of range",
+      "value": "[]",
+      "getter": {
+        "value": {}
+      }
+    },
+    {
+      "input": "",
+      "error": " must be formatted as key=value",
+      "value": "[]",
+      "getter": {
+        "value": {}
+      }
+    }
+  ],
+  "kind": "stringToInt64",
+  "sequential_value_set": [
+    {
+      "input": "b=2",
+      "error": null,
+      "value": "[b=2]",
+      "getter": {
+        "value": {
+          "b": "2"
+        }
+      }
+    },
+    {
+      "input": "b=-3",
+      "error": null,
+      "value": "[b=-3]",
+      "getter": {
+        "value": {
+          "b": "-3"
+        }
+      }
+    },
+    {
+      "input": "a",
+      "error": "a must be formatted as key=value",
+      "value": "[b=-3]",
+      "getter": {
+        "value": {
+          "b": "-3"
+        }
+      }
+    },
+    {
+      "input": "a=x",
+      "error": "strconv.ParseInt: parsing \"x\": invalid syntax",
+      "value": "[b=-3]",
+      "getter": {
+        "value": {
+          "b": "-3"
+        }
+      }
+    },
+    {
+      "input": "a=1,b",
+      "error": "b must be formatted as key=value",
+      "value": "[b=-3]",
+      "getter": {
+        "value": {
+          "b": "-3"
+        }
+      }
+    },
+    {
+      "input": " a=1",
+      "error": null,
+      "value": "[ a=1,b=-3]",
+      "getter": {
+        "value": {
+          " a": "1",
+          "b": "-3"
+        }
+      }
+    },
+    {
+      "input": "a=9223372036854775807",
+      "error": null,
+      "value": "[ a=1,a=9223372036854775807,b=-3]",
+      "getter": {
+        "value": {
+          " a": "1",
+          "a": "9223372036854775807",
+          "b": "-3"
+        }
+      }
+    },
+    {
+      "input": "a=9223372036854775808",
+      "error": "strconv.ParseInt: parsing \"9223372036854775808\": value out of range",
+      "value": "[ a=1,a=9223372036854775807,b=-3]",
+      "getter": {
+        "value": {
+          " a": "1",
+          "a": "9223372036854775807",
+          "b": "-3"
+        }
+      }
+    },
+    {
+      "input": "",
+      "error": " must be formatted as key=value",
+      "value": "[ a=1,a=9223372036854775807,b=-3]",
+      "getter": {
+        "value": {
+          " a": "1",
+          "a": "9223372036854775807",
+          "b": "-3"
+        }
+      }
+    }
+  ]
+}

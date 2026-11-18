@@ -1,0 +1,112 @@
+[
+  {
+    "step": "MaxHeight=3 MaxContentHeight=4",
+    "value": "",
+    "line": 0,
+    "column": 0,
+    "height": 1,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃           "
+  },
+  {
+    "step": "\"1\"",
+    "value": "1",
+    "line": 0,
+    "column": 1,
+    "height": 1,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃ 1         "
+  },
+  {
+    "step": "\"enter\"",
+    "value": "1\n",
+    "line": 1,
+    "column": 0,
+    "height": 2,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃ 1         \n┃           "
+  },
+  {
+    "step": "\"2\"",
+    "value": "1\n2",
+    "line": 1,
+    "column": 1,
+    "height": 2,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃ 1         \n┃ 2         "
+  },
+  {
+    "step": "\"enter\"",
+    "value": "1\n2\n",
+    "line": 2,
+    "column": 0,
+    "height": 3,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃ 1         \n┃ 2         \n┃           "
+  },
+  {
+    "step": "\"3\"",
+    "value": "1\n2\n3",
+    "line": 2,
+    "column": 1,
+    "height": 3,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃ 1         \n┃ 2         \n┃ 3         "
+  },
+  {
+    "step": "\"enter\"",
+    "value": "1\n2\n3\n",
+    "line": 3,
+    "column": 0,
+    "height": 3,
+    "scroll_y_offset": 1,
+    "selected_text": "",
+    "view_plain": "┃ 2         \n┃ 3         \n┃           "
+  },
+  {
+    "step": "\"4\"",
+    "value": "1\n2\n3\n",
+    "line": 3,
+    "column": 0,
+    "height": 3,
+    "scroll_y_offset": 1,
+    "selected_text": "",
+    "view_plain": "┃ 2         \n┃ 3         \n┃           "
+  },
+  {
+    "step": "\"enter\"",
+    "value": "1\n2\n3\n",
+    "line": 3,
+    "column": 0,
+    "height": 3,
+    "scroll_y_offset": 1,
+    "selected_text": "",
+    "view_plain": "┃ 2         \n┃ 3         \n┃           "
+  },
+  {
+    "step": "\"5\"",
+    "value": "1\n2\n3\n",
+    "line": 3,
+    "column": 0,
+    "height": 3,
+    "scroll_y_offset": 1,
+    "selected_text": "",
+    "view_plain": "┃ 2         \n┃ 3         \n┃           "
+  },
+  {
+    "step": "\"x\\ny\\nz\"",
+    "value": "1\n2\n3\n",
+    "line": 3,
+    "column": 0,
+    "height": 3,
+    "scroll_y_offset": 1,
+    "selected_text": "",
+    "view_plain": "┃ 2         \n┃ 3         \n┃           "
+  }
+]

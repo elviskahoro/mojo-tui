@@ -1,0 +1,41 @@
+[
+  {
+    "step": "EnsureVisible(6,0,4)",
+    "y_offset": 6,
+    "x_offset": 0,
+    "at_top": false,
+    "at_bottom": false,
+    "past_bottom": false,
+    "scroll_percent": 0.8571428571428571,
+    "horizontal_scroll_percent": 0,
+    "total_line_count": 10,
+    "visible_line_count": 3,
+    "view": "item 7 is \nitem 8 is \nitem 9 is "
+  },
+  {
+    "step": "EnsureVisible(6,20,26)",
+    "y_offset": 6,
+    "x_offset": 14,
+    "at_top": false,
+    "at_bottom": false,
+    "past_bottom": false,
+    "scroll_percent": 0.8571428571428571,
+    "horizontal_scroll_percent": 0.7,
+    "total_line_count": 10,
+    "visible_line_count": 3,
+    "view": "ng line of\nng line of\nng line of"
+  },
+  {
+    "step": "EnsureVisible(1,0,3)",
+    "y_offset": 1,
+    "x_offset": 0,
+    "at_top": false,
+    "at_bottom": false,
+    "past_bottom": false,
+    "scroll_percent": 0.14285714285714285,
+    "horizontal_scroll_percent": 0,
+    "total_line_count": 10,
+    "visible_line_count": 3,
+    "view": "item 2 is \nitem 3 is \nitem 4 is "
+  }
+]

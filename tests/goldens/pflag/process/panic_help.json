@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "--help"
+  ],
+  "exit_code": 2,
+  "mode": "panic",
+  "set": "NewFlagSet(prog, <mode>) or the global CommandLine with argv0=prog; flags: BoolP verbose/v false 'verbose output', String name world 'who to greet', Int n 1 'repeat `count`'",
+  "stderr": "Usage of prog:\n      --n count                repeat count (default 1)\n      --name string            who to greet (default \"world\")\n  -v, --verbose[=true|false]   verbose output\npanic: pflag: help requested\n",
+  "stdout": ""
+}

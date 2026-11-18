@@ -1,0 +1,62 @@
+[
+  {
+    "step": "SetValue(\"abcd\")",
+    "value": "abcd",
+    "line": 0,
+    "column": 4,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 abcd                    \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+t",
+    "value": "abdc",
+    "line": 0,
+    "column": 4,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 abdc                    \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+t",
+    "value": "abcd",
+    "line": 0,
+    "column": 4,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 abcd                    \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "home",
+    "value": "abcd",
+    "line": 0,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 abcd                    \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "right",
+    "value": "abcd",
+    "line": 0,
+    "column": 1,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 abcd                    \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+t",
+    "value": "bacd",
+    "line": 0,
+    "column": 2,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 bacd                    \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  }
+]

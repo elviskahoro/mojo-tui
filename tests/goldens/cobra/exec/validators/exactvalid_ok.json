@@ -1,0 +1,16 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "exactvalid",
+    "one",
+    "two"
+  ],
+  "writers": "set",
+  "out": "run: root exactvalid args=[\"one\",\"two\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root exactvalid",
+  "changed_flags": []
+}

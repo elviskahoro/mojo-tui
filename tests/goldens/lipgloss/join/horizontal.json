@@ -1,0 +1,429 @@
+[
+  {
+    "pos": 0,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "A",
+      "B\nB\nB\nB"
+    ],
+    "output": "AB\n B\n B\n B"
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "AAA\nA",
+      "B\nBB\nB\nB\nB",
+      "C"
+    ],
+    "output": "AAAB C\nA  BB \n   B  \n   B  \n   B  "
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x\ny"
+    ],
+    "output": "┌───┐x\n│box│y\n└───┘ "
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "你好\nab",
+      "c"
+    ],
+    "output": "你好c\nab   "
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    bc"
+  },
+  {
+    "pos": 0,
+    "inputs": [
+      "a\r\nb",
+      "c"
+    ],
+    "output": "ac\nb "
+  },
+  {
+    "pos": 0.25,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "A",
+      "B\nB\nB\nB"
+    ],
+    "output": " B\nAB\n B\n B"
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "AAA\nA",
+      "B\nBB\nB\nB\nB",
+      "C"
+    ],
+    "output": "   B  \nAAABBC\nA  B  \n   B  \n   B  "
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x\ny"
+    ],
+    "output": "┌───┐x\n│box│y\n└───┘ "
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "你好\nab",
+      "c"
+    ],
+    "output": "你好c\nab   "
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    bc"
+  },
+  {
+    "pos": 0.25,
+    "inputs": [
+      "a\r\nb",
+      "c"
+    ],
+    "output": "ac\nb "
+  },
+  {
+    "pos": 0.5,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "A",
+      "B\nB\nB\nB"
+    ],
+    "output": " B\n B\nAB\n B"
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "AAA\nA",
+      "B\nBB\nB\nB\nB",
+      "C"
+    ],
+    "output": "   B  \n   BB \nAAAB C\nA  B  \n   B  "
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x\ny"
+    ],
+    "output": "┌───┐ \n│box│x\n└───┘y"
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "你好\nab",
+      "c"
+    ],
+    "output": "你好 \nab  c"
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    bc"
+  },
+  {
+    "pos": 0.5,
+    "inputs": [
+      "a\r\nb",
+      "c"
+    ],
+    "output": "a \nbc"
+  },
+  {
+    "pos": 0.75,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "A",
+      "B\nB\nB\nB"
+    ],
+    "output": " B\n B\nAB\n B"
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "AAA\nA",
+      "B\nBB\nB\nB\nB",
+      "C"
+    ],
+    "output": "   B  \n   BB \nAAAB  \nA  B C\n   B  "
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x\ny"
+    ],
+    "output": "┌───┐ \n│box│x\n└───┘y"
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "你好\nab",
+      "c"
+    ],
+    "output": "你好 \nab  c"
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    bc"
+  },
+  {
+    "pos": 0.75,
+    "inputs": [
+      "a\r\nb",
+      "c"
+    ],
+    "output": "a \nbc"
+  },
+  {
+    "pos": 1,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "A",
+      "B\nB\nB\nB"
+    ],
+    "output": " B\n B\n B\nAB"
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "AAA\nA",
+      "B\nBB\nB\nB\nB",
+      "C"
+    ],
+    "output": "   B  \n   BB \n   B  \nAAAB  \nA  B C"
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x\ny"
+    ],
+    "output": "┌───┐ \n│box│x\n└───┘y"
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "你好\nab",
+      "c"
+    ],
+    "output": "你好 \nab  c"
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    bc"
+  },
+  {
+    "pos": 1,
+    "inputs": [
+      "a\r\nb",
+      "c"
+    ],
+    "output": "a \nbc"
+  },
+  {
+    "pos": -0.5,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "A",
+      "B\nB\nB\nB"
+    ],
+    "output": "AB\n B\n B\n B"
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "AAA\nA",
+      "B\nBB\nB\nB\nB",
+      "C"
+    ],
+    "output": "AAAB C\nA  BB \n   B  \n   B  \n   B  "
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x\ny"
+    ],
+    "output": "┌───┐x\n│box│y\n└───┘ "
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "你好\nab",
+      "c"
+    ],
+    "output": "你好c\nab   "
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    bc"
+  },
+  {
+    "pos": -0.5,
+    "inputs": [
+      "a\r\nb",
+      "c"
+    ],
+    "output": "ac\nb "
+  },
+  {
+    "pos": 1.5,
+    "inputs": [],
+    "output": ""
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "A"
+    ],
+    "output": "A"
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "A",
+      "B\nB\nB\nB"
+    ],
+    "output": " B\n B\n B\nAB"
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "AAA\nA",
+      "B\nBB\nB\nB\nB",
+      "C"
+    ],
+    "output": "   B  \n   BB \n   B  \nAAAB  \nA  B C"
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "┌───┐\n│box│\n└───┘",
+      "x\ny"
+    ],
+    "output": "┌───┐ \n│box│x\n└───┘y"
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "你好\nab",
+      "c"
+    ],
+    "output": "你好 \nab  c"
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "a\tb",
+      "c"
+    ],
+    "output": "a    bc"
+  },
+  {
+    "pos": 1.5,
+    "inputs": [
+      "a\r\nb",
+      "c"
+    ],
+    "output": "a \nbc"
+  }
+]

@@ -1,0 +1,30 @@
+name: root print
+synopsis: Print anything to the screen
+description: an absolutely utterly useless command for testing.
+options:
+    - name: boolthree
+      shorthand: b
+      default_value: "true"
+      usage: help message for flag boolthree
+    - name: help
+      shorthand: h
+      default_value: "false"
+      usage: help for print
+    - name: intthree
+      shorthand: i
+      default_value: "345"
+      usage: help message for flag intthree
+    - name: strthree
+      shorthand: s
+      default_value: three
+      usage: help message for flag strthree
+inherited_options:
+    - name: rootflag
+      shorthand: r
+      default_value: two
+    - name: strtwo
+      shorthand: t
+      default_value: two
+      usage: help message for parent flag strtwo
+see_also:
+    - root - Root short description

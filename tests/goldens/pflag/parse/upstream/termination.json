@@ -1,0 +1,60 @@
+{
+  "input": {
+    "name": "termination",
+    "set": {
+      "name": "termination",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "bool",
+        "short": "l",
+        "usage": "bool value"
+      }
+    ],
+    "args": [
+      "--",
+      "ls",
+      "-l"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [
+      "ls",
+      "-l"
+    ],
+    "n_arg": 2,
+    "args_len_at_dash": 0,
+    "n_flag": 0,
+    "visit_all_order": [
+      "bool"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "bool",
+        "shorthand": "l",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      }
+    ],
+    "flag_usages": "  -l, --bool[=true|false]   bool value\n"
+  }
+}

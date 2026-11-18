@@ -1,0 +1,36 @@
+{
+  "event_count": 8001,
+  "first": {
+    "code": 97,
+    "code_name": "a",
+    "keystroke": "a",
+    "mod": 0,
+    "mods": [],
+    "string": "a",
+    "text": "a",
+    "type": "KeyPress"
+  },
+  "input": "5000 x 'a', then ESC [ A, then 3000 x U+00E9",
+  "input_length": 11003,
+  "last": {
+    "code": 233,
+    "code_name": "é",
+    "keystroke": "é",
+    "mod": 0,
+    "mods": [],
+    "string": "é",
+    "text": "é",
+    "type": "KeyPress"
+  },
+  "middle": {
+    "code": 1114113,
+    "code_name": "up",
+    "keystroke": "up",
+    "mod": 0,
+    "mods": [],
+    "string": "up",
+    "text": "",
+    "type": "KeyPress"
+  },
+  "n": 11003
+}

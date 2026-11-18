@@ -1,0 +1,65 @@
+{
+  "input": {
+    "name": "repeated",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "func",
+        "name": "flag",
+        "short": "f",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=x",
+      "-f",
+      "a b"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [
+      [
+        "flag",
+        "x"
+      ],
+      [
+        "flag",
+        "a b"
+      ]
+    ],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "func",
+        "value": "",
+        "def_value": "",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": ""
+      }
+    ],
+    "flag_usages": "  -f, --flag value   the flag\n"
+  }
+}

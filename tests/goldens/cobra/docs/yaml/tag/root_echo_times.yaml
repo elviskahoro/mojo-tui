@@ -1,0 +1,35 @@
+name: root echo times
+synopsis: Echo anything to the screen more times
+description: a slightly useless command for testing.
+usage: root echo times [# times] [string to echo] [flags]
+options:
+    - name: booltwo
+      shorthand: c
+      default_value: "false"
+      usage: help message for flag booltwo
+    - name: help
+      shorthand: h
+      default_value: "false"
+      usage: help for times
+    - name: inttwo
+      shorthand: j
+      default_value: "234"
+      usage: help message for flag inttwo
+    - name: strtwo
+      shorthand: t
+      default_value: "2"
+      usage: help message for child flag strtwo
+inherited_options:
+    - name: persistentbool
+      shorthand: p
+      default_value: "false"
+      usage: help message for flag persistentbool
+    - name: rootflag
+      shorthand: r
+      default_value: two
+    - name: strone
+      shorthand: s
+      default_value: one
+      usage: help message for flag strone
+see_also:
+    - root echo - Echo anything to the screen

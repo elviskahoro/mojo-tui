@@ -1,0 +1,12 @@
+Command "deprecated" is deprecated, no
+Deprecated
+
+Usage:
+  prog deprecated [flags]
+
+Flags:
+  -h, --help[=true|false]   help for deprecated
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

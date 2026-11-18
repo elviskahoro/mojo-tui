@@ -1,0 +1,82 @@
+[
+  {
+    "step": "SetValue(\"ab\\ncd\")",
+    "value": "ab\ncd",
+    "line": 1,
+    "column": 2,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 ab                      \n┃   2 cd                      \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "alt+<",
+    "value": "ab\ncd",
+    "line": 0,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 ab                      \n┃   2 cd                      \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "right",
+    "value": "ab\ncd",
+    "line": 0,
+    "column": 1,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 ab                      \n┃   2 cd                      \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "right",
+    "value": "ab\ncd",
+    "line": 0,
+    "column": 2,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 ab                      \n┃   2 cd                      \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "right",
+    "value": "ab\ncd",
+    "line": 1,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 ab                      \n┃   2 cd                      \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "left",
+    "value": "ab\ncd",
+    "line": 0,
+    "column": 2,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 ab                      \n┃   2 cd                      \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "left",
+    "value": "ab\ncd",
+    "line": 0,
+    "column": 1,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 ab                      \n┃   2 cd                      \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "left",
+    "value": "ab\ncd",
+    "line": 0,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 ab                      \n┃   2 cd                      \n┃                             \n┃                             \n┃                             \n┃                             "
+  }
+]

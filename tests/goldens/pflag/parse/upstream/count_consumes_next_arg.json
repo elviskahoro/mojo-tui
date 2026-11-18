@@ -1,0 +1,64 @@
+{
+  "input": {
+    "name": "count_consumes_next_arg",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "count",
+        "name": "verbose",
+        "short": "v",
+        "usage": "a counter"
+      }
+    ],
+    "args": [
+      "-v",
+      "file.txt"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"file.txt\" for \"-v, --verbose\" flag: strconv.ParseInt: parsing \"file.txt\": invalid syntax",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "verbose",
+      "value": "file.txt",
+      "cause": "strconv.ParseInt: parsing \"file.txt\": invalid syntax"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "verbose"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "verbose",
+        "shorthand": "v",
+        "type": "count",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "+1",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      }
+    ],
+    "flag_usages": "  -v, --verbose count   a counter\n"
+  }
+}

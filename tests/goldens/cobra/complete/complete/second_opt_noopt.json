@@ -1,0 +1,17 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "second",
+    "--opt",
+    ""
+  ],
+  "writers": "set",
+  "out": "--count\thow many\napple\tfruit\nbanana\n_activeHelp_ pick a fruit\n:4\n",
+  "err": "Completion ended with directive: ShellCompDirectiveNoFileComp\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

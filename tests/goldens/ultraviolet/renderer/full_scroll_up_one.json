@@ -1,0 +1,49 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      10,
+      5
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "fullscreen (absolute cursor; SaveCursor+Erase before first frame)",
+    "profile": "TrueColor",
+    "scroll_optim": true,
+    "term": "xterm-256color",
+    "terminal_size": [
+      10,
+      5
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        9,
+        4
+      ],
+      "frame": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus at ornare risus, quis lobortis magna.",
+      "op": "draw+render",
+      "out": "\u001b[H\u001b[2JLorem ipsu\r\nm dolor si\r\nt amet, co\r\nnsectetur\r\nadipiscin\u001b[?7lg\u001b[?7h"
+    },
+    {
+      "cursor_after": [
+        9,
+        4
+      ],
+      "frame": "m dolor sit amet, consectetur adipiscing elit. Vivamus at ornare risus, quis lobortis magna.",
+      "op": "draw+render",
+      "out": "\r\n elit. Vi\u001b[?7lv\u001b[?7h"
+    }
+  ]
+}

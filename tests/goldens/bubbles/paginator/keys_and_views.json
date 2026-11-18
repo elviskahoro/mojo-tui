@@ -1,0 +1,80 @@
+[
+  {
+    "key": "(initial)",
+    "page": 0,
+    "arabic_view": "1/5",
+    "dots_view": "•○○○○"
+  },
+  {
+    "key": "left",
+    "page": 0,
+    "arabic_view": "1/5",
+    "dots_view": "•○○○○"
+  },
+  {
+    "key": "right",
+    "page": 1,
+    "arabic_view": "2/5",
+    "dots_view": "○•○○○"
+  },
+  {
+    "key": "l",
+    "page": 2,
+    "arabic_view": "3/5",
+    "dots_view": "○○•○○"
+  },
+  {
+    "key": "pgdown",
+    "page": 3,
+    "arabic_view": "4/5",
+    "dots_view": "○○○•○"
+  },
+  {
+    "key": "right",
+    "page": 4,
+    "arabic_view": "5/5",
+    "dots_view": "○○○○•"
+  },
+  {
+    "key": "right",
+    "page": 4,
+    "arabic_view": "5/5",
+    "dots_view": "○○○○•"
+  },
+  {
+    "key": "right",
+    "page": 4,
+    "arabic_view": "5/5",
+    "dots_view": "○○○○•"
+  },
+  {
+    "key": "h",
+    "page": 3,
+    "arabic_view": "4/5",
+    "dots_view": "○○○•○"
+  },
+  {
+    "key": "pgup",
+    "page": 2,
+    "arabic_view": "3/5",
+    "dots_view": "○○•○○"
+  },
+  {
+    "key": "left",
+    "page": 1,
+    "arabic_view": "2/5",
+    "dots_view": "○•○○○"
+  },
+  {
+    "key": "left",
+    "page": 0,
+    "arabic_view": "1/5",
+    "dots_view": "•○○○○"
+  },
+  {
+    "key": "a",
+    "page": 0,
+    "arabic_view": "1/5",
+    "dots_view": "•○○○○"
+  }
+]

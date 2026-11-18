@@ -1,0 +1,110 @@
+[
+  {
+    "input": "debug",
+    "level": -4,
+    "error": "",
+    "is_invalid_level": false
+  },
+  {
+    "input": "info",
+    "level": 0,
+    "error": "",
+    "is_invalid_level": false
+  },
+  {
+    "input": "warn",
+    "level": 4,
+    "error": "",
+    "is_invalid_level": false
+  },
+  {
+    "input": "error",
+    "level": 8,
+    "error": "",
+    "is_invalid_level": false
+  },
+  {
+    "input": "fatal",
+    "level": 12,
+    "error": "",
+    "is_invalid_level": false
+  },
+  {
+    "input": "Info",
+    "level": 0,
+    "error": "",
+    "is_invalid_level": false
+  },
+  {
+    "input": "WARN",
+    "level": 4,
+    "error": "",
+    "is_invalid_level": false
+  },
+  {
+    "input": "FATAL",
+    "level": 12,
+    "error": "",
+    "is_invalid_level": false
+  },
+  {
+    "input": "DeBuG",
+    "level": -4,
+    "error": "",
+    "is_invalid_level": false
+  },
+  {
+    "input": "",
+    "level": 0,
+    "error": "invalid level: \"\"",
+    "is_invalid_level": true
+  },
+  {
+    "input": "foo",
+    "level": 0,
+    "error": "invalid level: \"foo\"",
+    "is_invalid_level": true
+  },
+  {
+    "input": "warning",
+    "level": 0,
+    "error": "invalid level: \"warning\"",
+    "is_invalid_level": true
+  },
+  {
+    "input": "err",
+    "level": 0,
+    "error": "invalid level: \"err\"",
+    "is_invalid_level": true
+  },
+  {
+    "input": " info",
+    "level": 0,
+    "error": "invalid level: \" info\"",
+    "is_invalid_level": true
+  },
+  {
+    "input": "info ",
+    "level": 0,
+    "error": "invalid level: \"info \"",
+    "is_invalid_level": true
+  },
+  {
+    "input": "INFO\n",
+    "level": 0,
+    "error": "invalid level: \"INFO\\n\"",
+    "is_invalid_level": true
+  },
+  {
+    "input": "ünïcode",
+    "level": 0,
+    "error": "invalid level: \"ünïcode\"",
+    "is_invalid_level": true
+  },
+  {
+    "input": "qu\"ote",
+    "level": 0,
+    "error": "invalid level: \"qu\\\"ote\"",
+    "is_invalid_level": true
+  }
+]

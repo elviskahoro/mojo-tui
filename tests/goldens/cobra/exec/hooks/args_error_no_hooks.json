@@ -1,0 +1,14 @@
+{
+  "fixture": "hooks",
+  "argv": [
+    "args"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root args [flags]\n\nFlags:\n  -h, --help[=true|false]   help for args\n\n",
+  "err": "Error: accepts 1 arg(s), received 0\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "accepts 1 arg(s), received 0",
+  "command_path": "root args",
+  "changed_flags": []
+}

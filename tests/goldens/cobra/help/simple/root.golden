@@ -1,0 +1,38 @@
+A simple command.
+
+It has a long description.
+
+Usage:
+  simple [flags]
+  simple [command]
+
+Examples:
+  simple --string1 x
+  simple -b=false
+
+Available Commands:
+  completion  Generate the autocompletion script for the specified shell
+  help        Help about any command
+
+Flags:
+      --arr stringArray          a string array flag
+      --bool1[=true|false]       a bool flag
+      --bool2[=true|false]       a bool flag (default true)
+  -b, --bool3[=true|false]       a bool flag (default true)
+      --color color[="always"]   when to use color (default "auto")
+  -d, --dur duration             a duration flag (default 1m30s)
+      --float1 float             a float flag
+  -f, --float3 float             a float flag (default 10)
+  -h, --help[=true|false]        help for simple
+      --int1 int                 an int flag
+      --int2 int                 an int flag (default 10)
+  -i, --int3 int                 an int flag (default 10)
+      --ints ints                an int slice flag (default [1,2])
+      --labels stringToString    a map flag (default [])
+      --string1 string           a string flag (default "default-value")
+      --string2 string           a string flag
+  -s, --string3 string           a string flag
+  -t, --tags strings             a string slice flag (default [a,b])
+  -v, --verbose count            a count flag
+
+Use "simple [command] --help" for more information about a command.

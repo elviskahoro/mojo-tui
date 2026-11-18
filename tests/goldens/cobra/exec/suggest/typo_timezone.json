@@ -1,0 +1,14 @@
+{
+  "fixture": "suggest",
+  "argv": [
+    "timezone"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "Error: unknown command \"timezone\" for \"root\"\nRun 'root --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"timezone\" for \"root\"",
+  "command_path": "root",
+  "changed_flags": []
+}

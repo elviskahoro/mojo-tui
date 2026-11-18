@@ -1,0 +1,12 @@
+> drwxr-xr-x alpha
+  drwxr-xr-x beta
+  -rw-r--r-- README.md
+  -r--r--r-- Zeta.txt
+  -rw-r--r-- image.png
+  Lrwxrwxrwx link-to-dir → tree/alpha
+  Lrwxrwxrwx link-to-file → tree/main.go
+  -rw-r--r-- main.go
+  -rwxr-xr-x script.sh
+
+
+

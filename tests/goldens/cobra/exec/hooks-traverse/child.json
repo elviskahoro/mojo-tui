@@ -1,0 +1,16 @@
+{
+  "fixture": "hooks-traverse",
+  "argv": [
+    "child",
+    "one",
+    "two"
+  ],
+  "writers": "set",
+  "out": "persistent_pre_run: root child args=[\"one\",\"two\"]\npersistent_pre_run: root child args=[\"one\",\"two\"]\npre_run: root child args=[\"one\",\"two\"]\nrun: root child args=[\"one\",\"two\"]\npost_run: root child args=[\"one\",\"two\"]\npersistent_post_run: root child args=[\"one\",\"two\"]\npersistent_post_run: root child args=[\"one\",\"two\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root child",
+  "changed_flags": []
+}

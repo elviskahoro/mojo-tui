@@ -1,0 +1,15 @@
+{
+  "fixture": "traverse",
+  "argv": [
+    "child",
+    "--nope"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root child [flags]\n  root child [command]\n\nAvailable Commands:\n  grand       \n\nFlags:\n  -h, --help[=true|false]   help for child\n  -i, --int int\n\nUse \"root child [command] --help\" for more information about a command.\n\n",
+  "err": "Error: unknown flag: --nope\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown flag: --nope",
+  "command_path": "root child",
+  "changed_flags": []
+}

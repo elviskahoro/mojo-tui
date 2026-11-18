@@ -1,0 +1,15 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "max2",
+    "a"
+  ],
+  "writers": "set",
+  "out": "run: root max2 args=[\"a\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root max2",
+  "changed_flags": []
+}

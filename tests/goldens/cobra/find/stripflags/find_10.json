@@ -1,0 +1,18 @@
+{
+  "method": "find",
+  "argv": [
+    "--bool",
+    "bar",
+    "-i",
+    "foo",
+    "blah"
+  ],
+  "command_path": "c bar",
+  "args": [
+    "--bool",
+    "-i",
+    "foo",
+    "blah"
+  ],
+  "error": null
+}

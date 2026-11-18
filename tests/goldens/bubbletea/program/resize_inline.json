@@ -1,0 +1,7 @@
+{
+  "run_error": null,
+  "update_msgs": [
+    "tea.WindowSizeMsg {Width:30 Height:6}",
+    "tea.WindowSizeMsg {Width:10 Height:4}"
+  ]
+}

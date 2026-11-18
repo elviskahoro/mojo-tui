@@ -1,0 +1,6 @@
+Usage:
+  root child [flags]
+
+Global Flags:
+      --foo1 string   
+      --foo2 string

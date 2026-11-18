@@ -1,0 +1,14 @@
+{
+  "fixture": "simple",
+  "argv": [
+    "completion"
+  ],
+  "writers": "set",
+  "out": "Generate the autocompletion script for simple for the specified shell.\nSee each sub-command's help for details on how to use the generated script.\n\nUsage:\n  simple completion [command]\n\nAvailable Commands:\n  bash        Generate the autocompletion script for bash\n  fish        Generate the autocompletion script for fish\n  powershell  Generate the autocompletion script for powershell\n  zsh         Generate the autocompletion script for zsh\n\nFlags:\n  -h, --help[=true|false]   help for completion\n\nUse \"simple completion [command] --help\" for more information about a command.\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "simple completion",
+  "changed_flags": []
+}

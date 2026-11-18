@@ -1,0 +1,19 @@
+[1;38;2;90;86;224mWelcome[m
+Accessible mode asks every field.
+
+[1;38;2;90;86;224mName[m 
+[1;38;2;90;86;224mColor[m 
+1. Red
+2. Blue
+Enter a number between 1 and 2: 
+[1;38;2;90;86;224mToppings[m 
+Select up to 2 options.
+1.   Cheese
+2.   Olives
+0.   Confirm selection
+Enter a number between 0 and 2: 
+[38;2;2;186;132m1. ✓ Cheese[m
+2.   Olives
+0.   Confirm selection
+Enter a number between 0 and 2: 
+[1;38;2;90;86;224mDone? [y/N][m 

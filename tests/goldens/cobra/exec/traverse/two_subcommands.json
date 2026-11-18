@@ -1,0 +1,16 @@
+{
+  "fixture": "traverse",
+  "argv": [
+    "-f",
+    "child",
+    "grand"
+  ],
+  "writers": "set",
+  "out": "run: root child grand args=[]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root child grand",
+  "changed_flags": []
+}

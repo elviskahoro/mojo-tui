@@ -1,0 +1,6 @@
+ran "app serve" args=[]
+  --header=[k=v] (stringToString)
+  --mode=fast (string)
+  --tags=[a,b,c] (stringSlice)
+  --timeout=1m30s (duration)
+  --verbose=8080 (count)

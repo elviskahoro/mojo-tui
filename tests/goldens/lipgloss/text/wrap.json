@@ -1,0 +1,626 @@
+[
+  {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "width": 1,
+    "breakpoints": "",
+    "output": "T\nh\ne\nq\nu\ni\nc\nk\nb\nr\no\nw\nn\nf\no\nx\nj\nu\nm\np\ns\no\nv\ne\nr\nt\nh\ne\nl\na\nz\ny\nd\no\ng"
+  },
+  {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "T\nh\ne\nq\nu\ni\nc\nk\nb\nr\no\nw\nn\nf\no\nx\nj\nu\nm\np\ns\no\nv\ne\nr\nt\nh\ne\nl\na\nz\ny\nd\no\ng"
+  },
+  {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "width": 5,
+    "breakpoints": "",
+    "output": "The\nquick\nbrown\nfox\njumps\nover\nthe\nlazy\ndog"
+  },
+  {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "The\nquick\nbrown\nfox\njumps\nover\nthe\nlazy\ndog"
+  },
+  {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "width": 10,
+    "breakpoints": "",
+    "output": "The quick\nbrown fox\njumps over\nthe lazy\ndog"
+  },
+  {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "The quick\nbrown fox\njumps over\nthe lazy\ndog"
+  },
+  {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "width": 20,
+    "breakpoints": "",
+    "output": "The quick brown fox\njumps over the lazy\ndog"
+  },
+  {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "The quick brown fox\njumps over the lazy\ndog"
+  },
+  {
+    "input": "supercalifragilisticexpialidocious",
+    "width": 1,
+    "breakpoints": "",
+    "output": "s\nu\np\ne\nr\nc\na\nl\ni\nf\nr\na\ng\ni\nl\ni\ns\nt\ni\nc\ne\nx\np\ni\na\nl\ni\nd\no\nc\ni\no\nu\ns"
+  },
+  {
+    "input": "supercalifragilisticexpialidocious",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "s\nu\np\ne\nr\nc\na\nl\ni\nf\nr\na\ng\ni\nl\ni\ns\nt\ni\nc\ne\nx\np\ni\na\nl\ni\nd\no\nc\ni\no\nu\ns"
+  },
+  {
+    "input": "supercalifragilisticexpialidocious",
+    "width": 5,
+    "breakpoints": "",
+    "output": "super\ncalif\nragil\nistic\nexpia\nlidoc\nious"
+  },
+  {
+    "input": "supercalifragilisticexpialidocious",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "super\ncalif\nragil\nistic\nexpia\nlidoc\nious"
+  },
+  {
+    "input": "supercalifragilisticexpialidocious",
+    "width": 10,
+    "breakpoints": "",
+    "output": "supercalif\nragilistic\nexpialidoc\nious"
+  },
+  {
+    "input": "supercalifragilisticexpialidocious",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "supercalif\nragilistic\nexpialidoc\nious"
+  },
+  {
+    "input": "supercalifragilisticexpialidocious",
+    "width": 20,
+    "breakpoints": "",
+    "output": "supercalifragilistic\nexpialidocious"
+  },
+  {
+    "input": "supercalifragilisticexpialidocious",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "supercalifragilistic\nexpialidocious"
+  },
+  {
+    "input": "well-known hyphen-separated words",
+    "width": 1,
+    "breakpoints": "",
+    "output": "w\ne\nl\nl\n\n\n\n\n\n-known h\ny\np\nh\ne\nn\n\n\n\n\n\n\n\n\n\n-separated w\no\nr\nd\ns"
+  },
+  {
+    "input": "well-known hyphen-separated words",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "w\ne\nl\nl\n\n\n\n\n\n-known h\ny\np\nh\ne\nn\n\n\n\n\n\n\n\n\n\n-separated w\no\nr\nd\ns"
+  },
+  {
+    "input": "well-known hyphen-separated words",
+    "width": 5,
+    "breakpoints": "",
+    "output": "well-\nknown\nhyphe\nn-\nsepar\nated\nwords"
+  },
+  {
+    "input": "well-known hyphen-separated words",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "well-\nknown\nhyphe\nn-\nsepar\nated\nwords"
+  },
+  {
+    "input": "well-known hyphen-separated words",
+    "width": 10,
+    "breakpoints": "",
+    "output": "well-known\nhyphen-\nseparated\nwords"
+  },
+  {
+    "input": "well-known hyphen-separated words",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "well-known\nhyphen-\nseparated\nwords"
+  },
+  {
+    "input": "well-known hyphen-separated words",
+    "width": 20,
+    "breakpoints": "",
+    "output": "well-known hyphen-\nseparated words"
+  },
+  {
+    "input": "well-known hyphen-separated words",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "well-known hyphen-\nseparated words"
+  },
+  {
+    "input": "こんにちは世界、元気ですか",
+    "width": 1,
+    "breakpoints": "",
+    "output": "\nこ\nん\nに\nち\nは\n世\n界\n、\n元\n気\nで\nす\nか"
+  },
+  {
+    "input": "こんにちは世界、元気ですか",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "\nこ\nん\nに\nち\nは\n世\n界\n、\n元\n気\nで\nす\nか"
+  },
+  {
+    "input": "こんにちは世界、元気ですか",
+    "width": 5,
+    "breakpoints": "",
+    "output": "こん\nにち\nは世\n界、\n元気\nです\nか"
+  },
+  {
+    "input": "こんにちは世界、元気ですか",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "こん\nにち\nは世\n界、\n元気\nです\nか"
+  },
+  {
+    "input": "こんにちは世界、元気ですか",
+    "width": 10,
+    "breakpoints": "",
+    "output": "こんにちは\n世界、元気\nですか"
+  },
+  {
+    "input": "こんにちは世界、元気ですか",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "こんにちは\n世界、元気\nですか"
+  },
+  {
+    "input": "こんにちは世界、元気ですか",
+    "width": 20,
+    "breakpoints": "",
+    "output": "こんにちは世界、元気\nですか"
+  },
+  {
+    "input": "こんにちは世界、元気ですか",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "こんにちは世界、元気\nですか"
+  },
+  {
+    "input": "👩‍💻 coder 👨‍👩‍👧‍👦 family ééé",
+    "width": 1,
+    "breakpoints": "",
+    "output": "\n👩‍💻 c\no\nd\ne\nr\n👨‍👩‍👧‍👦 f\na\nm\ni\nl\ny\ne\ńe\ńé"
+  },
+  {
+    "input": "👩‍💻 coder 👨‍👩‍👧‍👦 family ééé",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "\n👩‍💻 c\no\nd\ne\nr\n👨‍👩‍👧‍👦 f\na\nm\ni\nl\ny\ne\ńe\ńé"
+  },
+  {
+    "input": "👩‍💻 coder 👨‍👩‍👧‍👦 family ééé",
+    "width": 5,
+    "breakpoints": "",
+    "output": "👩‍💻\ncoder\n👨‍👩‍👧‍👦\nfamil\ny ééé"
+  },
+  {
+    "input": "👩‍💻 coder 👨‍👩‍👧‍👦 family ééé",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "👩‍💻\ncoder\n👨‍👩‍👧‍👦\nfamil\ny ééé"
+  },
+  {
+    "input": "👩‍💻 coder 👨‍👩‍👧‍👦 family ééé",
+    "width": 10,
+    "breakpoints": "",
+    "output": "👩‍💻 coder\n👨‍👩‍👧‍👦 family\nééé"
+  },
+  {
+    "input": "👩‍💻 coder 👨‍👩‍👧‍👦 family ééé",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "👩‍💻 coder\n👨‍👩‍👧‍👦 family\nééé"
+  },
+  {
+    "input": "👩‍💻 coder 👨‍👩‍👧‍👦 family ééé",
+    "width": 20,
+    "breakpoints": "",
+    "output": "👩‍💻 coder 👨‍👩‍👧‍👦 family\nééé"
+  },
+  {
+    "input": "👩‍💻 coder 👨‍👩‍👧‍👦 family ééé",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "👩‍💻 coder 👨‍👩‍👧‍👦 family\nééé"
+  },
+  {
+    "input": "  leading and trailing spaces  ",
+    "width": 1,
+    "breakpoints": "",
+    "output": "  l\ne\na\nd\ni\nn\ng\na\nn\nd\nt\nr\na\ni\nl\ni\nn\ng\ns\np\na\nc\ne\ns"
+  },
+  {
+    "input": "  leading and trailing spaces  ",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "  l\ne\na\nd\ni\nn\ng\na\nn\nd\nt\nr\na\ni\nl\ni\nn\ng\ns\np\na\nc\ne\ns"
+  },
+  {
+    "input": "  leading and trailing spaces  ",
+    "width": 5,
+    "breakpoints": "",
+    "output": "\nleadi\nng\nand\ntrail\ning\nspace\ns  "
+  },
+  {
+    "input": "  leading and trailing spaces  ",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "\nleadi\nng\nand\ntrail\ning\nspace\ns  "
+  },
+  {
+    "input": "  leading and trailing spaces  ",
+    "width": 10,
+    "breakpoints": "",
+    "output": "  leading\nand\ntrailing\nspaces  "
+  },
+  {
+    "input": "  leading and trailing spaces  ",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "  leading\nand\ntrailing\nspaces  "
+  },
+  {
+    "input": "  leading and trailing spaces  ",
+    "width": 20,
+    "breakpoints": "",
+    "output": "  leading and\ntrailing spaces  "
+  },
+  {
+    "input": "  leading and trailing spaces  ",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "  leading and\ntrailing spaces  "
+  },
+  {
+    "input": "line one\nline two is longer\n\nfour",
+    "width": 1,
+    "breakpoints": "",
+    "output": "l\ni\nn\ne\no\nn\ne\nl\ni\nn\ne\nt\nw\no\ni\ns\nl\no\nn\ng\ne\nr\n\nf\no\nu\nr"
+  },
+  {
+    "input": "line one\nline two is longer\n\nfour",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "l\ni\nn\ne\no\nn\ne\nl\ni\nn\ne\nt\nw\no\ni\ns\nl\no\nn\ng\ne\nr\n\nf\no\nu\nr"
+  },
+  {
+    "input": "line one\nline two is longer\n\nfour",
+    "width": 5,
+    "breakpoints": "",
+    "output": "line\none\nline\ntwo\nis\nlonge\nr\n\nfour"
+  },
+  {
+    "input": "line one\nline two is longer\n\nfour",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "line\none\nline\ntwo\nis\nlonge\nr\n\nfour"
+  },
+  {
+    "input": "line one\nline two is longer\n\nfour",
+    "width": 10,
+    "breakpoints": "",
+    "output": "line one\nline two\nis longer\n\nfour"
+  },
+  {
+    "input": "line one\nline two is longer\n\nfour",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "line one\nline two\nis longer\n\nfour"
+  },
+  {
+    "input": "line one\nline two is longer\n\nfour",
+    "width": 20,
+    "breakpoints": "",
+    "output": "line one\nline two is longer\n\nfour"
+  },
+  {
+    "input": "line one\nline two is longer\n\nfour",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "line one\nline two is longer\n\nfour"
+  },
+  {
+    "input": "tab\tseparated\twords",
+    "width": 1,
+    "breakpoints": "",
+    "output": "t\na\nb\ns\ne\np\na\nr\na\nt\ne\nd\nw\no\nr\nd\ns"
+  },
+  {
+    "input": "tab\tseparated\twords",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "t\na\nb\ns\ne\np\na\nr\na\nt\ne\nd\nw\no\nr\nd\ns"
+  },
+  {
+    "input": "tab\tseparated\twords",
+    "width": 5,
+    "breakpoints": "",
+    "output": "tab\nsepar\nated\nwords"
+  },
+  {
+    "input": "tab\tseparated\twords",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "tab\nsepar\nated\nwords"
+  },
+  {
+    "input": "tab\tseparated\twords",
+    "width": 10,
+    "breakpoints": "",
+    "output": "tab\nseparated\nwords"
+  },
+  {
+    "input": "tab\tseparated\twords",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "tab\nseparated\nwords"
+  },
+  {
+    "input": "tab\tseparated\twords",
+    "width": 20,
+    "breakpoints": "",
+    "output": "tab\tseparated\twords"
+  },
+  {
+    "input": "tab\tseparated\twords",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "tab\tseparated\twords"
+  },
+  {
+    "input": "\u001b[38;2;255;0;0mred text that wraps across lines\u001b[m plain",
+    "width": 1,
+    "breakpoints": "",
+    "output": "\u001b[38;2;255;0;0mr\u001b[m\n\u001b[38;2;255;0;0me\u001b[m\n\u001b[38;2;255;0;0md\u001b[m\n\u001b[38;2;255;0;0mt\u001b[m\n\u001b[38;2;255;0;0me\u001b[m\n\u001b[38;2;255;0;0mx\u001b[m\n\u001b[38;2;255;0;0mt\u001b[m\n\u001b[38;2;255;0;0mt\u001b[m\n\u001b[38;2;255;0;0mh\u001b[m\n\u001b[38;2;255;0;0ma\u001b[m\n\u001b[38;2;255;0;0mt\u001b[m\n\u001b[38;2;255;0;0mw\u001b[m\n\u001b[38;2;255;0;0mr\u001b[m\n\u001b[38;2;255;0;0ma\u001b[m\n\u001b[38;2;255;0;0mp\u001b[m\n\u001b[38;2;255;0;0ms\u001b[m\n\u001b[38;2;255;0;0ma\u001b[m\n\u001b[38;2;255;0;0mc\u001b[m\n\u001b[38;2;255;0;0mr\u001b[m\n\u001b[38;2;255;0;0mo\u001b[m\n\u001b[38;2;255;0;0ms\u001b[m\n\u001b[38;2;255;0;0ms\u001b[m\n\u001b[38;2;255;0;0ml\u001b[m\n\u001b[38;2;255;0;0mi\u001b[m\n\u001b[38;2;255;0;0mn\u001b[m\n\u001b[38;2;255;0;0me\u001b[m\n\u001b[38;2;255;0;0ms\u001b[m\np\nl\na\ni\nn"
+  },
+  {
+    "input": "\u001b[38;2;255;0;0mred text that wraps across lines\u001b[m plain",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "\u001b[38;2;255;0;0mr\u001b[m\n\u001b[38;2;255;0;0me\u001b[m\n\u001b[38;2;255;0;0md\u001b[m\n\u001b[38;2;255;0;0mt\u001b[m\n\u001b[38;2;255;0;0me\u001b[m\n\u001b[38;2;255;0;0mx\u001b[m\n\u001b[38;2;255;0;0mt\u001b[m\n\u001b[38;2;255;0;0mt\u001b[m\n\u001b[38;2;255;0;0mh\u001b[m\n\u001b[38;2;255;0;0ma\u001b[m\n\u001b[38;2;255;0;0mt\u001b[m\n\u001b[38;2;255;0;0mw\u001b[m\n\u001b[38;2;255;0;0mr\u001b[m\n\u001b[38;2;255;0;0ma\u001b[m\n\u001b[38;2;255;0;0mp\u001b[m\n\u001b[38;2;255;0;0ms\u001b[m\n\u001b[38;2;255;0;0ma\u001b[m\n\u001b[38;2;255;0;0mc\u001b[m\n\u001b[38;2;255;0;0mr\u001b[m\n\u001b[38;2;255;0;0mo\u001b[m\n\u001b[38;2;255;0;0ms\u001b[m\n\u001b[38;2;255;0;0ms\u001b[m\n\u001b[38;2;255;0;0ml\u001b[m\n\u001b[38;2;255;0;0mi\u001b[m\n\u001b[38;2;255;0;0mn\u001b[m\n\u001b[38;2;255;0;0me\u001b[m\n\u001b[38;2;255;0;0ms\u001b[m\np\nl\na\ni\nn"
+  },
+  {
+    "input": "\u001b[38;2;255;0;0mred text that wraps across lines\u001b[m plain",
+    "width": 5,
+    "breakpoints": "",
+    "output": "\u001b[38;2;255;0;0mred\u001b[m\n\u001b[38;2;255;0;0mtext\u001b[m\n\u001b[38;2;255;0;0mthat\u001b[m\n\u001b[38;2;255;0;0mwraps\u001b[m\n\u001b[38;2;255;0;0macros\u001b[m\n\u001b[38;2;255;0;0ms\u001b[m\n\u001b[38;2;255;0;0mlines\u001b[m\nplain"
+  },
+  {
+    "input": "\u001b[38;2;255;0;0mred text that wraps across lines\u001b[m plain",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "\u001b[38;2;255;0;0mred\u001b[m\n\u001b[38;2;255;0;0mtext\u001b[m\n\u001b[38;2;255;0;0mthat\u001b[m\n\u001b[38;2;255;0;0mwraps\u001b[m\n\u001b[38;2;255;0;0macros\u001b[m\n\u001b[38;2;255;0;0ms\u001b[m\n\u001b[38;2;255;0;0mlines\u001b[m\nplain"
+  },
+  {
+    "input": "\u001b[38;2;255;0;0mred text that wraps across lines\u001b[m plain",
+    "width": 10,
+    "breakpoints": "",
+    "output": "\u001b[38;2;255;0;0mred text\u001b[m\n\u001b[38;2;255;0;0mthat wraps\u001b[m\n\u001b[38;2;255;0;0macross\u001b[m\n\u001b[38;2;255;0;0mlines\u001b[m\nplain"
+  },
+  {
+    "input": "\u001b[38;2;255;0;0mred text that wraps across lines\u001b[m plain",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "\u001b[38;2;255;0;0mred text\u001b[m\n\u001b[38;2;255;0;0mthat wraps\u001b[m\n\u001b[38;2;255;0;0macross\u001b[m\n\u001b[38;2;255;0;0mlines\u001b[m\nplain"
+  },
+  {
+    "input": "\u001b[38;2;255;0;0mred text that wraps across lines\u001b[m plain",
+    "width": 20,
+    "breakpoints": "",
+    "output": "\u001b[38;2;255;0;0mred text that wraps\u001b[m\n\u001b[38;2;255;0;0macross lines\u001b[m plain"
+  },
+  {
+    "input": "\u001b[38;2;255;0;0mred text that wraps across lines\u001b[m plain",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "\u001b[38;2;255;0;0mred text that wraps\u001b[m\n\u001b[38;2;255;0;0macross lines\u001b[m plain"
+  },
+  {
+    "input": "\u001b[1;4mbold underline across many words\u001b[m tail",
+    "width": 1,
+    "breakpoints": "",
+    "output": "\u001b[1;4mb\u001b[m\n\u001b[1;4mo\u001b[m\n\u001b[1;4ml\u001b[m\n\u001b[1;4md\u001b[m\n\u001b[1;4mu\u001b[m\n\u001b[1;4mn\u001b[m\n\u001b[1;4md\u001b[m\n\u001b[1;4me\u001b[m\n\u001b[1;4mr\u001b[m\n\u001b[1;4ml\u001b[m\n\u001b[1;4mi\u001b[m\n\u001b[1;4mn\u001b[m\n\u001b[1;4me\u001b[m\n\u001b[1;4ma\u001b[m\n\u001b[1;4mc\u001b[m\n\u001b[1;4mr\u001b[m\n\u001b[1;4mo\u001b[m\n\u001b[1;4ms\u001b[m\n\u001b[1;4ms\u001b[m\n\u001b[1;4mm\u001b[m\n\u001b[1;4ma\u001b[m\n\u001b[1;4mn\u001b[m\n\u001b[1;4my\u001b[m\n\u001b[1;4mw\u001b[m\n\u001b[1;4mo\u001b[m\n\u001b[1;4mr\u001b[m\n\u001b[1;4md\u001b[m\n\u001b[1;4ms\u001b[m\nt\na\ni\nl"
+  },
+  {
+    "input": "\u001b[1;4mbold underline across many words\u001b[m tail",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "\u001b[1;4mb\u001b[m\n\u001b[1;4mo\u001b[m\n\u001b[1;4ml\u001b[m\n\u001b[1;4md\u001b[m\n\u001b[1;4mu\u001b[m\n\u001b[1;4mn\u001b[m\n\u001b[1;4md\u001b[m\n\u001b[1;4me\u001b[m\n\u001b[1;4mr\u001b[m\n\u001b[1;4ml\u001b[m\n\u001b[1;4mi\u001b[m\n\u001b[1;4mn\u001b[m\n\u001b[1;4me\u001b[m\n\u001b[1;4ma\u001b[m\n\u001b[1;4mc\u001b[m\n\u001b[1;4mr\u001b[m\n\u001b[1;4mo\u001b[m\n\u001b[1;4ms\u001b[m\n\u001b[1;4ms\u001b[m\n\u001b[1;4mm\u001b[m\n\u001b[1;4ma\u001b[m\n\u001b[1;4mn\u001b[m\n\u001b[1;4my\u001b[m\n\u001b[1;4mw\u001b[m\n\u001b[1;4mo\u001b[m\n\u001b[1;4mr\u001b[m\n\u001b[1;4md\u001b[m\n\u001b[1;4ms\u001b[m\nt\na\ni\nl"
+  },
+  {
+    "input": "\u001b[1;4mbold underline across many words\u001b[m tail",
+    "width": 5,
+    "breakpoints": "",
+    "output": "\u001b[1;4mbold\u001b[m\n\u001b[1;4munder\u001b[m\n\u001b[1;4mline\u001b[m\n\u001b[1;4macros\u001b[m\n\u001b[1;4ms\u001b[m\n\u001b[1;4mmany\u001b[m\n\u001b[1;4mwords\u001b[m\ntail"
+  },
+  {
+    "input": "\u001b[1;4mbold underline across many words\u001b[m tail",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "\u001b[1;4mbold\u001b[m\n\u001b[1;4munder\u001b[m\n\u001b[1;4mline\u001b[m\n\u001b[1;4macros\u001b[m\n\u001b[1;4ms\u001b[m\n\u001b[1;4mmany\u001b[m\n\u001b[1;4mwords\u001b[m\ntail"
+  },
+  {
+    "input": "\u001b[1;4mbold underline across many words\u001b[m tail",
+    "width": 10,
+    "breakpoints": "",
+    "output": "\u001b[1;4mbold\u001b[m\n\u001b[1;4munderline\u001b[m\n\u001b[1;4macross\u001b[m\n\u001b[1;4mmany words\u001b[m\ntail"
+  },
+  {
+    "input": "\u001b[1;4mbold underline across many words\u001b[m tail",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "\u001b[1;4mbold\u001b[m\n\u001b[1;4munderline\u001b[m\n\u001b[1;4macross\u001b[m\n\u001b[1;4mmany words\u001b[m\ntail"
+  },
+  {
+    "input": "\u001b[1;4mbold underline across many words\u001b[m tail",
+    "width": 20,
+    "breakpoints": "",
+    "output": "\u001b[1;4mbold underline\u001b[m\n\u001b[1;4macross many words\u001b[m\ntail"
+  },
+  {
+    "input": "\u001b[1;4mbold underline across many words\u001b[m tail",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "\u001b[1;4mbold underline\u001b[m\n\u001b[1;4macross many words\u001b[m\ntail"
+  },
+  {
+    "input": "\u001b]8;;https://example.com\u0007a long hyperlink label that wraps\u001b]8;;\u0007",
+    "width": 1,
+    "breakpoints": "",
+    "output": "\u001b]8;;https://example.com\u0007a\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007l\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007o\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007n\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007g\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007h\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007y\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007p\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007e\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007r\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007l\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007i\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007n\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007k\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007l\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007a\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007b\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007e\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007l\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007t\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007h\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007a\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007t\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007w\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007r\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007a\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007p\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007s\u001b]8;;\u0007"
+  },
+  {
+    "input": "\u001b]8;;https://example.com\u0007a long hyperlink label that wraps\u001b]8;;\u0007",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "\u001b]8;;https://example.com\u0007a\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007l\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007o\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007n\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007g\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007h\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007y\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007p\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007e\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007r\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007l\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007i\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007n\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007k\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007l\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007a\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007b\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007e\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007l\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007t\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007h\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007a\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007t\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007w\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007r\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007a\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007p\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007s\u001b]8;;\u0007"
+  },
+  {
+    "input": "\u001b]8;;https://example.com\u0007a long hyperlink label that wraps\u001b]8;;\u0007",
+    "width": 5,
+    "breakpoints": "",
+    "output": "\u001b]8;;https://example.com\u0007a\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007long\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007hyper\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007link\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007label\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007that\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007wraps\u001b]8;;\u0007"
+  },
+  {
+    "input": "\u001b]8;;https://example.com\u0007a long hyperlink label that wraps\u001b]8;;\u0007",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "\u001b]8;;https://example.com\u0007a\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007long\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007hyper\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007link\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007label\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007that\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007wraps\u001b]8;;\u0007"
+  },
+  {
+    "input": "\u001b]8;;https://example.com\u0007a long hyperlink label that wraps\u001b]8;;\u0007",
+    "width": 10,
+    "breakpoints": "",
+    "output": "\u001b]8;;https://example.com\u0007a long\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007hyperlink\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007label that\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007wraps\u001b]8;;\u0007"
+  },
+  {
+    "input": "\u001b]8;;https://example.com\u0007a long hyperlink label that wraps\u001b]8;;\u0007",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "\u001b]8;;https://example.com\u0007a long\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007hyperlink\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007label that\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007wraps\u001b]8;;\u0007"
+  },
+  {
+    "input": "\u001b]8;;https://example.com\u0007a long hyperlink label that wraps\u001b]8;;\u0007",
+    "width": 20,
+    "breakpoints": "",
+    "output": "\u001b]8;;https://example.com\u0007a long hyperlink\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007label that wraps\u001b]8;;\u0007"
+  },
+  {
+    "input": "\u001b]8;;https://example.com\u0007a long hyperlink label that wraps\u001b]8;;\u0007",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "\u001b]8;;https://example.com\u0007a long hyperlink\u001b]8;;\u0007\n\u001b]8;;https://example.com\u0007label that wraps\u001b]8;;\u0007"
+  },
+  {
+    "input": "pre \u001b]8;id=7;https://example.com\u0007\u001b[1mbold link text here\u001b[m\u001b]8;;\u0007 post",
+    "width": 1,
+    "breakpoints": "",
+    "output": "p\nr\ne\n\u001b]8;id=7;https://example.com\u0007\u001b[1mb\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mo\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1ml\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1md\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1ml\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mi\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mn\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mk\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mt\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1me\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mx\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mt\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mh\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1me\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mr\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1me\u001b[m\u001b]8;;\u0007\np\no\ns\nt"
+  },
+  {
+    "input": "pre \u001b]8;id=7;https://example.com\u0007\u001b[1mbold link text here\u001b[m\u001b]8;;\u0007 post",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "p\nr\ne\n\u001b]8;id=7;https://example.com\u0007\u001b[1mb\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mo\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1ml\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1md\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1ml\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mi\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mn\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mk\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mt\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1me\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mx\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mt\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mh\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1me\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mr\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1me\u001b[m\u001b]8;;\u0007\np\no\ns\nt"
+  },
+  {
+    "input": "pre \u001b]8;id=7;https://example.com\u0007\u001b[1mbold link text here\u001b[m\u001b]8;;\u0007 post",
+    "width": 5,
+    "breakpoints": "",
+    "output": "pre\n\u001b]8;id=7;https://example.com\u0007\u001b[1mbold\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mlink\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mtext\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mhere\u001b[m\u001b]8;;\u0007\npost"
+  },
+  {
+    "input": "pre \u001b]8;id=7;https://example.com\u0007\u001b[1mbold link text here\u001b[m\u001b]8;;\u0007 post",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "pre\n\u001b]8;id=7;https://example.com\u0007\u001b[1mbold\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mlink\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mtext\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mhere\u001b[m\u001b]8;;\u0007\npost"
+  },
+  {
+    "input": "pre \u001b]8;id=7;https://example.com\u0007\u001b[1mbold link text here\u001b[m\u001b]8;;\u0007 post",
+    "width": 10,
+    "breakpoints": "",
+    "output": "pre \u001b]8;id=7;https://example.com\u0007\u001b[1mbold\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mlink text\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mhere\u001b[m\u001b]8;;\u0007 post"
+  },
+  {
+    "input": "pre \u001b]8;id=7;https://example.com\u0007\u001b[1mbold link text here\u001b[m\u001b]8;;\u0007 post",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "pre \u001b]8;id=7;https://example.com\u0007\u001b[1mbold\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mlink text\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mhere\u001b[m\u001b]8;;\u0007 post"
+  },
+  {
+    "input": "pre \u001b]8;id=7;https://example.com\u0007\u001b[1mbold link text here\u001b[m\u001b]8;;\u0007 post",
+    "width": 20,
+    "breakpoints": "",
+    "output": "pre \u001b]8;id=7;https://example.com\u0007\u001b[1mbold link text\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mhere\u001b[m\u001b]8;;\u0007 post"
+  },
+  {
+    "input": "pre \u001b]8;id=7;https://example.com\u0007\u001b[1mbold link text here\u001b[m\u001b]8;;\u0007 post",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "pre \u001b]8;id=7;https://example.com\u0007\u001b[1mbold link text\u001b[m\u001b]8;;\u0007\n\u001b]8;id=7;https://example.com\u0007\u001b[1mhere\u001b[m\u001b]8;;\u0007 post"
+  },
+  {
+    "input": "\u001b[31mopen style never closed and wrapped",
+    "width": 1,
+    "breakpoints": "",
+    "output": "\u001b[31mo\u001b[m\n\u001b[31mp\u001b[m\n\u001b[31me\u001b[m\n\u001b[31mn\u001b[m\n\u001b[31ms\u001b[m\n\u001b[31mt\u001b[m\n\u001b[31my\u001b[m\n\u001b[31ml\u001b[m\n\u001b[31me\u001b[m\n\u001b[31mn\u001b[m\n\u001b[31me\u001b[m\n\u001b[31mv\u001b[m\n\u001b[31me\u001b[m\n\u001b[31mr\u001b[m\n\u001b[31mc\u001b[m\n\u001b[31ml\u001b[m\n\u001b[31mo\u001b[m\n\u001b[31ms\u001b[m\n\u001b[31me\u001b[m\n\u001b[31md\u001b[m\n\u001b[31ma\u001b[m\n\u001b[31mn\u001b[m\n\u001b[31md\u001b[m\n\u001b[31mw\u001b[m\n\u001b[31mr\u001b[m\n\u001b[31ma\u001b[m\n\u001b[31mp\u001b[m\n\u001b[31mp\u001b[m\n\u001b[31me\u001b[m\n\u001b[31md\u001b[m"
+  },
+  {
+    "input": "\u001b[31mopen style never closed and wrapped",
+    "width": 1,
+    "breakpoints": "-",
+    "output": "\u001b[31mo\u001b[m\n\u001b[31mp\u001b[m\n\u001b[31me\u001b[m\n\u001b[31mn\u001b[m\n\u001b[31ms\u001b[m\n\u001b[31mt\u001b[m\n\u001b[31my\u001b[m\n\u001b[31ml\u001b[m\n\u001b[31me\u001b[m\n\u001b[31mn\u001b[m\n\u001b[31me\u001b[m\n\u001b[31mv\u001b[m\n\u001b[31me\u001b[m\n\u001b[31mr\u001b[m\n\u001b[31mc\u001b[m\n\u001b[31ml\u001b[m\n\u001b[31mo\u001b[m\n\u001b[31ms\u001b[m\n\u001b[31me\u001b[m\n\u001b[31md\u001b[m\n\u001b[31ma\u001b[m\n\u001b[31mn\u001b[m\n\u001b[31md\u001b[m\n\u001b[31mw\u001b[m\n\u001b[31mr\u001b[m\n\u001b[31ma\u001b[m\n\u001b[31mp\u001b[m\n\u001b[31mp\u001b[m\n\u001b[31me\u001b[m\n\u001b[31md\u001b[m"
+  },
+  {
+    "input": "\u001b[31mopen style never closed and wrapped",
+    "width": 5,
+    "breakpoints": "",
+    "output": "\u001b[31mopen\u001b[m\n\u001b[31mstyle\u001b[m\n\u001b[31mnever\u001b[m\n\u001b[31mclose\u001b[m\n\u001b[31md and\u001b[m\n\u001b[31mwrapp\u001b[m\n\u001b[31med\u001b[m"
+  },
+  {
+    "input": "\u001b[31mopen style never closed and wrapped",
+    "width": 5,
+    "breakpoints": "-",
+    "output": "\u001b[31mopen\u001b[m\n\u001b[31mstyle\u001b[m\n\u001b[31mnever\u001b[m\n\u001b[31mclose\u001b[m\n\u001b[31md and\u001b[m\n\u001b[31mwrapp\u001b[m\n\u001b[31med\u001b[m"
+  },
+  {
+    "input": "\u001b[31mopen style never closed and wrapped",
+    "width": 10,
+    "breakpoints": "",
+    "output": "\u001b[31mopen style\u001b[m\n\u001b[31mnever\u001b[m\n\u001b[31mclosed and\u001b[m\n\u001b[31mwrapped\u001b[m"
+  },
+  {
+    "input": "\u001b[31mopen style never closed and wrapped",
+    "width": 10,
+    "breakpoints": "-",
+    "output": "\u001b[31mopen style\u001b[m\n\u001b[31mnever\u001b[m\n\u001b[31mclosed and\u001b[m\n\u001b[31mwrapped\u001b[m"
+  },
+  {
+    "input": "\u001b[31mopen style never closed and wrapped",
+    "width": 20,
+    "breakpoints": "",
+    "output": "\u001b[31mopen style never\u001b[m\n\u001b[31mclosed and wrapped\u001b[m"
+  },
+  {
+    "input": "\u001b[31mopen style never closed and wrapped",
+    "width": 20,
+    "breakpoints": "-",
+    "output": "\u001b[31mopen style never\u001b[m\n\u001b[31mclosed and wrapped\u001b[m"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "fixture": "version",
+  "argv": [
+    "vsub",
+    "--help"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root vsub [flags]\n\nFlags:\n  -h, --help[=true|false]      help for vsub\n  -v, --version[=true|false]   version for vsub\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root vsub",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

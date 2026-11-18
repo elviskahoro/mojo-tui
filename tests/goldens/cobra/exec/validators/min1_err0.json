@@ -1,0 +1,14 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "min1"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root min1 [flags]\n\nFlags:\n  -h, --help[=true|false]   help for min1\n\n",
+  "err": "Error: requires at least 1 arg(s), only received 0\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "requires at least 1 arg(s), only received 0",
+  "command_path": "root min1",
+  "changed_flags": []
+}

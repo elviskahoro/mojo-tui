@@ -1,0 +1,386 @@
+[
+  {
+    "MouseClickMsg": "",
+    "MouseMotionMsg": "motion",
+    "MouseReleaseMsg": "",
+    "MouseWheelMsg": "",
+    "button": 0,
+    "mod": 0
+  },
+  {
+    "MouseClickMsg": "shift+",
+    "MouseMotionMsg": "shift+motion",
+    "MouseReleaseMsg": "shift+",
+    "MouseWheelMsg": "shift+",
+    "button": 0,
+    "mod": 1
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+",
+    "MouseMotionMsg": "ctrl+alt+motion",
+    "MouseReleaseMsg": "ctrl+alt+",
+    "MouseWheelMsg": "ctrl+alt+",
+    "button": 0,
+    "mod": 6
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+shift+",
+    "MouseMotionMsg": "ctrl+alt+shift+motion",
+    "MouseReleaseMsg": "ctrl+alt+shift+",
+    "MouseWheelMsg": "ctrl+alt+shift+",
+    "button": 0,
+    "mod": 7
+  },
+  {
+    "MouseClickMsg": "left",
+    "MouseMotionMsg": "left+motion",
+    "MouseReleaseMsg": "left",
+    "MouseWheelMsg": "left",
+    "button": 1,
+    "mod": 0
+  },
+  {
+    "MouseClickMsg": "shift+left",
+    "MouseMotionMsg": "shift+left+motion",
+    "MouseReleaseMsg": "shift+left",
+    "MouseWheelMsg": "shift+left",
+    "button": 1,
+    "mod": 1
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+left",
+    "MouseMotionMsg": "ctrl+alt+left+motion",
+    "MouseReleaseMsg": "ctrl+alt+left",
+    "MouseWheelMsg": "ctrl+alt+left",
+    "button": 1,
+    "mod": 6
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+shift+left",
+    "MouseMotionMsg": "ctrl+alt+shift+left+motion",
+    "MouseReleaseMsg": "ctrl+alt+shift+left",
+    "MouseWheelMsg": "ctrl+alt+shift+left",
+    "button": 1,
+    "mod": 7
+  },
+  {
+    "MouseClickMsg": "middle",
+    "MouseMotionMsg": "middle+motion",
+    "MouseReleaseMsg": "middle",
+    "MouseWheelMsg": "middle",
+    "button": 2,
+    "mod": 0
+  },
+  {
+    "MouseClickMsg": "shift+middle",
+    "MouseMotionMsg": "shift+middle+motion",
+    "MouseReleaseMsg": "shift+middle",
+    "MouseWheelMsg": "shift+middle",
+    "button": 2,
+    "mod": 1
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+middle",
+    "MouseMotionMsg": "ctrl+alt+middle+motion",
+    "MouseReleaseMsg": "ctrl+alt+middle",
+    "MouseWheelMsg": "ctrl+alt+middle",
+    "button": 2,
+    "mod": 6
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+shift+middle",
+    "MouseMotionMsg": "ctrl+alt+shift+middle+motion",
+    "MouseReleaseMsg": "ctrl+alt+shift+middle",
+    "MouseWheelMsg": "ctrl+alt+shift+middle",
+    "button": 2,
+    "mod": 7
+  },
+  {
+    "MouseClickMsg": "right",
+    "MouseMotionMsg": "right+motion",
+    "MouseReleaseMsg": "right",
+    "MouseWheelMsg": "right",
+    "button": 3,
+    "mod": 0
+  },
+  {
+    "MouseClickMsg": "shift+right",
+    "MouseMotionMsg": "shift+right+motion",
+    "MouseReleaseMsg": "shift+right",
+    "MouseWheelMsg": "shift+right",
+    "button": 3,
+    "mod": 1
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+right",
+    "MouseMotionMsg": "ctrl+alt+right+motion",
+    "MouseReleaseMsg": "ctrl+alt+right",
+    "MouseWheelMsg": "ctrl+alt+right",
+    "button": 3,
+    "mod": 6
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+shift+right",
+    "MouseMotionMsg": "ctrl+alt+shift+right+motion",
+    "MouseReleaseMsg": "ctrl+alt+shift+right",
+    "MouseWheelMsg": "ctrl+alt+shift+right",
+    "button": 3,
+    "mod": 7
+  },
+  {
+    "MouseClickMsg": "wheelup",
+    "MouseMotionMsg": "wheelup+motion",
+    "MouseReleaseMsg": "wheelup",
+    "MouseWheelMsg": "wheelup",
+    "button": 4,
+    "mod": 0
+  },
+  {
+    "MouseClickMsg": "shift+wheelup",
+    "MouseMotionMsg": "shift+wheelup+motion",
+    "MouseReleaseMsg": "shift+wheelup",
+    "MouseWheelMsg": "shift+wheelup",
+    "button": 4,
+    "mod": 1
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+wheelup",
+    "MouseMotionMsg": "ctrl+alt+wheelup+motion",
+    "MouseReleaseMsg": "ctrl+alt+wheelup",
+    "MouseWheelMsg": "ctrl+alt+wheelup",
+    "button": 4,
+    "mod": 6
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+shift+wheelup",
+    "MouseMotionMsg": "ctrl+alt+shift+wheelup+motion",
+    "MouseReleaseMsg": "ctrl+alt+shift+wheelup",
+    "MouseWheelMsg": "ctrl+alt+shift+wheelup",
+    "button": 4,
+    "mod": 7
+  },
+  {
+    "MouseClickMsg": "wheeldown",
+    "MouseMotionMsg": "wheeldown+motion",
+    "MouseReleaseMsg": "wheeldown",
+    "MouseWheelMsg": "wheeldown",
+    "button": 5,
+    "mod": 0
+  },
+  {
+    "MouseClickMsg": "shift+wheeldown",
+    "MouseMotionMsg": "shift+wheeldown+motion",
+    "MouseReleaseMsg": "shift+wheeldown",
+    "MouseWheelMsg": "shift+wheeldown",
+    "button": 5,
+    "mod": 1
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+wheeldown",
+    "MouseMotionMsg": "ctrl+alt+wheeldown+motion",
+    "MouseReleaseMsg": "ctrl+alt+wheeldown",
+    "MouseWheelMsg": "ctrl+alt+wheeldown",
+    "button": 5,
+    "mod": 6
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+shift+wheeldown",
+    "MouseMotionMsg": "ctrl+alt+shift+wheeldown+motion",
+    "MouseReleaseMsg": "ctrl+alt+shift+wheeldown",
+    "MouseWheelMsg": "ctrl+alt+shift+wheeldown",
+    "button": 5,
+    "mod": 7
+  },
+  {
+    "MouseClickMsg": "wheelleft",
+    "MouseMotionMsg": "wheelleft+motion",
+    "MouseReleaseMsg": "wheelleft",
+    "MouseWheelMsg": "wheelleft",
+    "button": 6,
+    "mod": 0
+  },
+  {
+    "MouseClickMsg": "shift+wheelleft",
+    "MouseMotionMsg": "shift+wheelleft+motion",
+    "MouseReleaseMsg": "shift+wheelleft",
+    "MouseWheelMsg": "shift+wheelleft",
+    "button": 6,
+    "mod": 1
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+wheelleft",
+    "MouseMotionMsg": "ctrl+alt+wheelleft+motion",
+    "MouseReleaseMsg": "ctrl+alt+wheelleft",
+    "MouseWheelMsg": "ctrl+alt+wheelleft",
+    "button": 6,
+    "mod": 6
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+shift+wheelleft",
+    "MouseMotionMsg": "ctrl+alt+shift+wheelleft+motion",
+    "MouseReleaseMsg": "ctrl+alt+shift+wheelleft",
+    "MouseWheelMsg": "ctrl+alt+shift+wheelleft",
+    "button": 6,
+    "mod": 7
+  },
+  {
+    "MouseClickMsg": "wheelright",
+    "MouseMotionMsg": "wheelright+motion",
+    "MouseReleaseMsg": "wheelright",
+    "MouseWheelMsg": "wheelright",
+    "button": 7,
+    "mod": 0
+  },
+  {
+    "MouseClickMsg": "shift+wheelright",
+    "MouseMotionMsg": "shift+wheelright+motion",
+    "MouseReleaseMsg": "shift+wheelright",
+    "MouseWheelMsg": "shift+wheelright",
+    "button": 7,
+    "mod": 1
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+wheelright",
+    "MouseMotionMsg": "ctrl+alt+wheelright+motion",
+    "MouseReleaseMsg": "ctrl+alt+wheelright",
+    "MouseWheelMsg": "ctrl+alt+wheelright",
+    "button": 7,
+    "mod": 6
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+shift+wheelright",
+    "MouseMotionMsg": "ctrl+alt+shift+wheelright+motion",
+    "MouseReleaseMsg": "ctrl+alt+shift+wheelright",
+    "MouseWheelMsg": "ctrl+alt+shift+wheelright",
+    "button": 7,
+    "mod": 7
+  },
+  {
+    "MouseClickMsg": "backward",
+    "MouseMotionMsg": "backward+motion",
+    "MouseReleaseMsg": "backward",
+    "MouseWheelMsg": "backward",
+    "button": 8,
+    "mod": 0
+  },
+  {
+    "MouseClickMsg": "shift+backward",
+    "MouseMotionMsg": "shift+backward+motion",
+    "MouseReleaseMsg": "shift+backward",
+    "MouseWheelMsg": "shift+backward",
+    "button": 8,
+    "mod": 1
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+backward",
+    "MouseMotionMsg": "ctrl+alt+backward+motion",
+    "MouseReleaseMsg": "ctrl+alt+backward",
+    "MouseWheelMsg": "ctrl+alt+backward",
+    "button": 8,
+    "mod": 6
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+shift+backward",
+    "MouseMotionMsg": "ctrl+alt+shift+backward+motion",
+    "MouseReleaseMsg": "ctrl+alt+shift+backward",
+    "MouseWheelMsg": "ctrl+alt+shift+backward",
+    "button": 8,
+    "mod": 7
+  },
+  {
+    "MouseClickMsg": "forward",
+    "MouseMotionMsg": "forward+motion",
+    "MouseReleaseMsg": "forward",
+    "MouseWheelMsg": "forward",
+    "button": 9,
+    "mod": 0
+  },
+  {
+    "MouseClickMsg": "shift+forward",
+    "MouseMotionMsg": "shift+forward+motion",
+    "MouseReleaseMsg": "shift+forward",
+    "MouseWheelMsg": "shift+forward",
+    "button": 9,
+    "mod": 1
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+forward",
+    "MouseMotionMsg": "ctrl+alt+forward+motion",
+    "MouseReleaseMsg": "ctrl+alt+forward",
+    "MouseWheelMsg": "ctrl+alt+forward",
+    "button": 9,
+    "mod": 6
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+shift+forward",
+    "MouseMotionMsg": "ctrl+alt+shift+forward+motion",
+    "MouseReleaseMsg": "ctrl+alt+shift+forward",
+    "MouseWheelMsg": "ctrl+alt+shift+forward",
+    "button": 9,
+    "mod": 7
+  },
+  {
+    "MouseClickMsg": "button10",
+    "MouseMotionMsg": "button10+motion",
+    "MouseReleaseMsg": "button10",
+    "MouseWheelMsg": "button10",
+    "button": 10,
+    "mod": 0
+  },
+  {
+    "MouseClickMsg": "shift+button10",
+    "MouseMotionMsg": "shift+button10+motion",
+    "MouseReleaseMsg": "shift+button10",
+    "MouseWheelMsg": "shift+button10",
+    "button": 10,
+    "mod": 1
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+button10",
+    "MouseMotionMsg": "ctrl+alt+button10+motion",
+    "MouseReleaseMsg": "ctrl+alt+button10",
+    "MouseWheelMsg": "ctrl+alt+button10",
+    "button": 10,
+    "mod": 6
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+shift+button10",
+    "MouseMotionMsg": "ctrl+alt+shift+button10+motion",
+    "MouseReleaseMsg": "ctrl+alt+shift+button10",
+    "MouseWheelMsg": "ctrl+alt+shift+button10",
+    "button": 10,
+    "mod": 7
+  },
+  {
+    "MouseClickMsg": "button11",
+    "MouseMotionMsg": "button11+motion",
+    "MouseReleaseMsg": "button11",
+    "MouseWheelMsg": "button11",
+    "button": 11,
+    "mod": 0
+  },
+  {
+    "MouseClickMsg": "shift+button11",
+    "MouseMotionMsg": "shift+button11+motion",
+    "MouseReleaseMsg": "shift+button11",
+    "MouseWheelMsg": "shift+button11",
+    "button": 11,
+    "mod": 1
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+button11",
+    "MouseMotionMsg": "ctrl+alt+button11+motion",
+    "MouseReleaseMsg": "ctrl+alt+button11",
+    "MouseWheelMsg": "ctrl+alt+button11",
+    "button": 11,
+    "mod": 6
+  },
+  {
+    "MouseClickMsg": "ctrl+alt+shift+button11",
+    "MouseMotionMsg": "ctrl+alt+shift+button11+motion",
+    "MouseReleaseMsg": "ctrl+alt+shift+button11",
+    "MouseWheelMsg": "ctrl+alt+shift+button11",
+    "button": 11,
+    "mod": 7
+  }
+]

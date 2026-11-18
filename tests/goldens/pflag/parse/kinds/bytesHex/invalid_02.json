@@ -1,0 +1,64 @@
+{
+  "input": {
+    "name": "invalid_02",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bytesHex",
+        "name": "flag",
+        "short": "f",
+        "default": "ff",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=zz"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"zz\" for \"-f, --flag\" flag: encoding/hex: invalid byte: U+007A 'z'",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "zz",
+      "cause": "encoding/hex: invalid byte: U+007A 'z'"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "bytesHex",
+        "value": "FF",
+        "def_value": "FF",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "ff"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag bytesHex   the flag (default FF)\n"
+  }
+}

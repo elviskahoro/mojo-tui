@@ -1,0 +1,42 @@
+file	requirement_ids	description
+aliases.json	TONE-005,TONE-045	deprecated aliases Charcoal/Ash: value, String(), Hex(), NameFromHex(Hex())
+blend/bars.ansi256.golden	TONE-052,TONE-053	blend1d.json cases rendered as background-coloured spaces, ansi256
+blend/bars.truecolor.golden	TONE-053	blend1d.json cases rendered as background-coloured spaces, truecolor
+blend/blend1d.json	TONE-053	lipgloss.Blend1D(steps, keys...) results as #RRGGBB (includes spec 5 item 7: 4 steps Hazy->Blush)
+cli/css.golden	TONE-060	charmtone css stdout (renderCSS ported verbatim from cmd/charmtone/main.go)
+cli/guide.dark.ansi.golden	TONE-062,TONE-053	charmtone default command palette guide, HasDarkBackground=true, ansi profile (guide.go ported; rendered with this module's lipgloss v2.1.1, the CLI module pins v2.0.6)
+cli/guide.dark.ansi256.golden	TONE-062,TONE-053	charmtone default command palette guide, HasDarkBackground=true, ansi256 profile (guide.go ported; rendered with this module's lipgloss v2.1.1, the CLI module pins v2.0.6)
+cli/guide.dark.ascii.golden	TONE-062,TONE-053	charmtone default command palette guide, HasDarkBackground=true, ascii profile (guide.go ported; rendered with this module's lipgloss v2.1.1, the CLI module pins v2.0.6)
+cli/guide.dark.notty.golden	TONE-062,TONE-053	charmtone default command palette guide, HasDarkBackground=true, notty profile (guide.go ported; rendered with this module's lipgloss v2.1.1, the CLI module pins v2.0.6)
+cli/guide.dark.truecolor.golden	TONE-062,TONE-053	charmtone default command palette guide, HasDarkBackground=true, truecolor profile (guide.go ported; rendered with this module's lipgloss v2.1.1, the CLI module pins v2.0.6)
+cli/guide.light.ansi.golden	TONE-062,TONE-053	charmtone default command palette guide, HasDarkBackground=false, ansi profile (guide.go ported; rendered with this module's lipgloss v2.1.1, the CLI module pins v2.0.6)
+cli/guide.light.ansi256.golden	TONE-062,TONE-053	charmtone default command palette guide, HasDarkBackground=false, ansi256 profile (guide.go ported; rendered with this module's lipgloss v2.1.1, the CLI module pins v2.0.6)
+cli/guide.light.ascii.golden	TONE-062,TONE-053	charmtone default command palette guide, HasDarkBackground=false, ascii profile (guide.go ported; rendered with this module's lipgloss v2.1.1, the CLI module pins v2.0.6)
+cli/guide.light.notty.golden	TONE-062,TONE-053	charmtone default command palette guide, HasDarkBackground=false, notty profile (guide.go ported; rendered with this module's lipgloss v2.1.1, the CLI module pins v2.0.6)
+cli/guide.light.truecolor.golden	TONE-062,TONE-053	charmtone default command palette guide, HasDarkBackground=false, truecolor profile (guide.go ported; rendered with this module's lipgloss v2.1.1, the CLI module pins v2.0.6)
+cli/scss.golden	TONE-061	charmtone scss stdout (renderSCSS ported verbatim)
+cli/vim.golden	TONE-061	charmtone vim stdout (renderVim ported verbatim)
+groups.json	TONE-020,TONE-021,TONE-022,TONE-023,TONE-024,TONE-025	exact sequences of Keys/Spectrum/Neutrals/Charples/Additions/Deletions
+invalid.json	TONE-010,TONE-011,TONE-012,TONE-036	out-of-range keys: String(), Go panic text of Hex()/RGBA(), all predicates
+name_from_hex.json	TONE-040,TONE-041,TONE-042,TONE-043,TONE-044,TONE-045	NameFromHex(input) for upstream test inputs, edge cases, and every key's hex in upper/lower case
+palette.json	TONE-001,TONE-002,TONE-003,TONE-011,TONE-012,TONE-043	per key: numeric value, name, Hex(), RGBA() 16-bit channels
+palette.tsv	TONE-001,TONE-002,TONE-003,TONE-011,TONE-013,TONE-020	value<TAB>name<TAB>hex for every key in Keys() order (spec 5 item 2)
+predicates.tsv	TONE-030,TONE-031,TONE-032,TONE-033,TONE-034,TONE-035	79 keys x 8 predicates matrix with header row (spec 5 item 4)
+style/all_keys.ansi.golden	TONE-050,TONE-051,TONE-052	each key rendered as foreground (name) and background (hex), one line per key, ansi profile
+style/all_keys.ansi256.golden	TONE-050,TONE-051,TONE-052	each key rendered as foreground (name) and background (hex), one line per key, ansi256 profile
+style/all_keys.ascii.golden	TONE-050,TONE-051,TONE-052	each key rendered as foreground (name) and background (hex), one line per key, ascii profile
+style/all_keys.notty.golden	TONE-050,TONE-051,TONE-052	each key rendered as foreground (name) and background (hex), one line per key, notty profile
+style/all_keys.truecolor.golden	TONE-050,TONE-051,TONE-052	each key rendered as foreground (name) and background (hex), one line per key, truecolor profile
+style/all_slots.ansi.golden	TONE-050,TONE-052	key as fg, bg, underline colour, border fg/bg and margin background, ansi profile
+style/all_slots.ansi256.golden	TONE-050,TONE-052	key as fg, bg, underline colour, border fg/bg and margin background, ansi256 profile
+style/all_slots.truecolor.golden	TONE-050,TONE-052	key as fg, bg, underline colour, border fg/bg and margin background, truecolor profile
+style/fg_charple.ansi.golden	TONE-051,TONE-052	Style.Foreground(Charple).Render("x") through a ansi profile writer
+style/fg_charple.ansi256.golden	TONE-051,TONE-052	Style.Foreground(Charple).Render("x") through a ansi256 profile writer
+style/fg_charple.ascii.golden	TONE-051,TONE-052	Style.Foreground(Charple).Render("x") through a ascii profile writer
+style/fg_charple.notty.golden	TONE-051,TONE-052	Style.Foreground(Charple).Render("x") through a notty profile writer
+style/fg_charple.truecolor.golden	TONE-051,TONE-052	Style.Foreground(Charple).Render("x") through a truecolor profile writer
+style/fg_charple_bg_sash.ansi.golden	TONE-050,TONE-051,TONE-052	Style.Foreground(Charple).Background(Sash).Render("x") through a ansi profile writer
+style/fg_charple_bg_sash.ansi256.golden	TONE-050,TONE-051,TONE-052	Style.Foreground(Charple).Background(Sash).Render("x") through a ansi256 profile writer
+style/fg_charple_bg_sash.ascii.golden	TONE-050,TONE-051,TONE-052	Style.Foreground(Charple).Background(Sash).Render("x") through a ascii profile writer
+style/fg_charple_bg_sash.notty.golden	TONE-050,TONE-051,TONE-052	Style.Foreground(Charple).Background(Sash).Render("x") through a notty profile writer
+style/fg_charple_bg_sash.truecolor.golden	TONE-050,TONE-051,TONE-052	Style.Foreground(Charple).Background(Sash).Render("x") through a truecolor profile writer

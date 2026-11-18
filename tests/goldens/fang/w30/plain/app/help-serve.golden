@@ -1,0 +1,30 @@
+
+  start the HTTP server       
+         
+  USAGE  
+         
+    app serve [port] [--    
+    flags]                  
+            
+  EXAMPLES  
+            
+    app serve 8080 --tags…  
+         
+  FLAGS  
+         
+    --addr        Listen address (:8080)
+    -c --config   Config file path
+    --grace       Shutdown grace period (0s)
+    --header      Extra response headers
+    -h --help     Help for serve
+    --hosts       Allowed hosts ([a.example,b.example])
+    --log-level   Log level: debug, info, warn, error (info)
+    --mode        Server mode (auto)
+    --ports       Extra ports ([80,443])
+    --ratio       Sampling ratio (1.5)
+    --retries     Number of retries (3)
+    --tags        Tags to attach
+    --timeout     Request timeout (30s)
+    --tls         Enable TLS
+    -V --verbose  Increase verbosity (repeatable)
+

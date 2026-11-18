@@ -1,0 +1,18 @@
+{
+  "method": "find",
+  "argv": [
+    "--foo",
+    "child",
+    "--bar",
+    "something",
+    "child"
+  ],
+  "command_path": "root child",
+  "args": [
+    "--foo",
+    "child",
+    "--bar",
+    "something"
+  ],
+  "error": null
+}

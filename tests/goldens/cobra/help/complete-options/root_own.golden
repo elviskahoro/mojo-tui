@@ -1,0 +1,7 @@
+Own directive
+
+Usage:
+  prog own [flags]
+
+Flags:
+  -h, --help[=true|false]   help for own

@@ -1,0 +1,16 @@
+{
+  "fixture": "hooks-traverse",
+  "argv": [
+    "child",
+    "grandchild",
+    "x"
+  ],
+  "writers": "set",
+  "out": "persistent_pre_run: root child grandchild args=[\"x\"]\npersistent_pre_run: root child grandchild args=[\"x\"]\nrun: root child grandchild args=[\"x\"]\npersistent_post_run: root child grandchild args=[\"x\"]\npersistent_post_run: root child grandchild args=[\"x\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root child grandchild",
+  "changed_flags": []
+}

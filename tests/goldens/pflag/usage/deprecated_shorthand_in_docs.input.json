@@ -1,0 +1,26 @@
+{
+  "input": {
+    "name": "deprecated_shorthand_in_docs",
+    "set": {
+      "name": "bob",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "noshorthandflag",
+        "short": "n",
+        "default": "true",
+        "usage": "always true",
+        "shorthand_deprecated": "use --noshorthandflag instead"
+      }
+    ],
+    "args": []
+  },
+  "widths": [
+    0
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "second",
+    "-m",
+    ""
+  ],
+  "writers": "set",
+  "out": "fast\tquick mode\nslow\tslow mode\n_activeHelp_ choose a mode\n:36\n",
+  "err": "Completion ended with directive: ShellCompDirectiveNoFileComp, ShellCompDirectiveKeepOrder\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

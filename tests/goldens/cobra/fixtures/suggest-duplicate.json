@@ -1,0 +1,18 @@
+{
+  "name": "suggest-duplicate",
+  "config": {},
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "commands": [
+      {
+        "use": "times",
+        "suggest_for": [
+          "tiems",
+          "TIEMS"
+        ],
+        "runnable": true
+      }
+    ]
+  }
+}

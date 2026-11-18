@@ -1,0 +1,100 @@
+[
+  {
+    "input": "DEBUG debug message",
+    "n": 19,
+    "err": "",
+    "output": "level=warn msg=\"DEBUG debug message\"\n",
+    "via_print_output": "level=warn msg=\"DEBUG debug message\"\n"
+  },
+  {
+    "input": "INFO info message",
+    "n": 17,
+    "err": "",
+    "output": "level=warn msg=\"INFO info message\"\n",
+    "via_print_output": "level=warn msg=\"INFO info message\"\n"
+  },
+  {
+    "input": "WARN  warn   message  ",
+    "n": 22,
+    "err": "",
+    "output": "level=warn msg=\"WARN  warn   message  \"\n",
+    "via_print_output": "level=warn msg=\"WARN  warn   message  \"\n"
+  },
+  {
+    "input": "ERROR error message",
+    "n": 19,
+    "err": "",
+    "output": "level=warn msg=\"ERROR error message\"\n",
+    "via_print_output": "level=warn msg=\"ERROR error message\"\n"
+  },
+  {
+    "input": "ERR err message",
+    "n": 15,
+    "err": "",
+    "output": "level=warn msg=\"ERR err message\"\n",
+    "via_print_output": "level=warn msg=\"ERR err message\"\n"
+  },
+  {
+    "input": "ERRORS plural",
+    "n": 13,
+    "err": "",
+    "output": "level=warn msg=\"ERRORS plural\"\n",
+    "via_print_output": "level=warn msg=\"ERRORS plural\"\n"
+  },
+  {
+    "input": "INFORMATION word",
+    "n": 16,
+    "err": "",
+    "output": "level=warn msg=\"INFORMATION word\"\n",
+    "via_print_output": "level=warn msg=\"INFORMATION word\"\n"
+  },
+  {
+    "input": "no prefix here",
+    "n": 14,
+    "err": "",
+    "output": "level=warn msg=\"no prefix here\"\n",
+    "via_print_output": "level=warn msg=\"no prefix here\"\n"
+  },
+  {
+    "input": "info lowercase",
+    "n": 14,
+    "err": "",
+    "output": "level=warn msg=\"info lowercase\"\n",
+    "via_print_output": "level=warn msg=\"info lowercase\"\n"
+  },
+  {
+    "input": "WARNING long",
+    "n": 12,
+    "err": "",
+    "output": "level=warn msg=\"WARNING long\"\n",
+    "via_print_output": "level=warn msg=\"WARNING long\"\n"
+  },
+  {
+    "input": "trailing\n\n",
+    "n": 10,
+    "err": "",
+    "output": "level=warn msg=\"trailing\\n\"\n",
+    "via_print_output": "level=warn msg=\"trailing\\n\"\n"
+  },
+  {
+    "input": "",
+    "n": 0,
+    "err": "",
+    "output": "level=warn\n",
+    "via_print_output": "level=warn\n"
+  },
+  {
+    "input": "DEBUG",
+    "n": 5,
+    "err": "",
+    "output": "level=warn msg=DEBUG\n",
+    "via_print_output": "level=warn msg=DEBUG\n"
+  },
+  {
+    "input": "  INFO leading space",
+    "n": 20,
+    "err": "",
+    "output": "level=warn msg=\"  INFO leading space\"\n",
+    "via_print_output": "level=warn msg=\"  INFO leading space\"\n"
+  }
+]

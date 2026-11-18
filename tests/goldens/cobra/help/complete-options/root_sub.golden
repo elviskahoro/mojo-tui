@@ -1,0 +1,7 @@
+Sub cmd
+
+Usage:
+  prog sub [flags]
+
+Flags:
+  -h, --help[=true|false]   help for sub

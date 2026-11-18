@@ -1,0 +1,75 @@
+[
+  {
+    "state": "no items",
+    "enabled": [
+      "ShowFullHelp",
+      "CloseFullHelp",
+      "Quit",
+      "ForceQuit"
+    ]
+  },
+  {
+    "state": "5 items, one page",
+    "enabled": [
+      "CursorUp",
+      "CursorDown",
+      "NextPage",
+      "PrevPage",
+      "GoToStart",
+      "GoToEnd",
+      "Filter",
+      "ShowFullHelp",
+      "CloseFullHelp",
+      "Quit",
+      "ForceQuit"
+    ]
+  },
+  {
+    "state": "25 items, several pages",
+    "enabled": [
+      "CursorUp",
+      "CursorDown",
+      "NextPage",
+      "PrevPage",
+      "GoToStart",
+      "GoToEnd",
+      "Filter",
+      "ShowFullHelp",
+      "CloseFullHelp",
+      "Quit",
+      "ForceQuit"
+    ]
+  },
+  {
+    "state": "filtering, empty text",
+    "enabled": [
+      "CancelWhileFiltering",
+      "ForceQuit"
+    ]
+  },
+  {
+    "state": "filtering, text \"a\"",
+    "enabled": [
+      "CancelWhileFiltering",
+      "AcceptWhileFiltering",
+      "ForceQuit"
+    ]
+  },
+  {
+    "state": "filter applied",
+    "enabled": [
+      "CursorUp",
+      "CursorDown",
+      "NextPage",
+      "PrevPage",
+      "GoToStart",
+      "GoToEnd",
+      "Filter",
+      "ClearFilter",
+      "ShowFullHelp",
+      "CloseFullHelp",
+      "Quit",
+      "ForceQuit"
+    ]
+  }
+]

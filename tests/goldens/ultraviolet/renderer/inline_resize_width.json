@@ -1,0 +1,57 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      12,
+      3
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "inline (relative cursor)",
+    "profile": "TrueColor",
+    "scroll_optim": false,
+    "term": "xterm-256color",
+    "terminal_size": [
+      12,
+      10
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        5,
+        2
+      ],
+      "frame": "ab日本\n❤️ok\nplain",
+      "op": "draw+render",
+      "out": "\u001b[?7l\r\u001b[Kab日本\u001b[?7h\u001b[7G\u001b[?7l\r\n\u001b[K❤️ok\u001b[?7h\u001b[4G\r\nplain"
+    },
+    {
+      "cursor_after": [
+        5,
+        2
+      ],
+      "op": "Resize(10,10) frame 10x3 (no render)",
+      "out": ""
+    },
+    {
+      "cursor_after": [
+        0,
+        2
+      ],
+      "frame": "ab日本\n❤️ok\nplain",
+      "op": "draw+render",
+      "out": "\u001b[?7l\r\u001b[2A\u001b[Kab日本\u001b[?7h\u001b[7G\u001b[?7l\r\n\u001b[K❤️ok\u001b[?7h\u001b[4G\r\n\u001b[Kplain\r"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "input": {
+    "name": "boundary_01",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "stringToInt",
+        "name": "flag",
+        "short": "f",
+        "default": "a=1",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=a=9223372036854775808"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"a=9223372036854775808\" for \"-f, --flag\" flag: strconv.Atoi: parsing \"9223372036854775808\": value out of range",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "a=9223372036854775808",
+      "cause": "strconv.Atoi: parsing \"9223372036854775808\": value out of range"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "stringToInt",
+        "value": "[a=1]",
+        "def_value": "[a=1]",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": {
+            "a": "1"
+          }
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag stringToInt   the flag (default [a=1])\n"
+  }
+}

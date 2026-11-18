@@ -1,0 +1,477 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "int32Slice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag int32Slice   usage text (default [])\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "1,2",
+      "type": "int32Slice",
+      "def_value": "[1,2]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag int32Slice   usage text (default [1,2])\n",
+      "getter": {
+        "value": [
+          "1",
+          "2"
+        ]
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "",
+      "type": "int32Slice",
+      "def_value": "[]",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag int32Slice   usage text (default [])\n",
+      "getter": {
+        "value": []
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "1,0x10",
+      "error": null,
+      "value": "[1,16]",
+      "getter": {
+        "value": [
+          "1",
+          "16"
+        ]
+      }
+    },
+    {
+      "input": "-5,0o7",
+      "error": null,
+      "value": "[-5,7]",
+      "getter": {
+        "value": [
+          "-5",
+          "7"
+        ]
+      }
+    },
+    {
+      "input": "0b11",
+      "error": null,
+      "value": "[3]",
+      "getter": {
+        "value": [
+          "3"
+        ]
+      }
+    },
+    {
+      "input": "a",
+      "error": "strconv.ParseInt: parsing \"a\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "1,,2",
+      "error": "strconv.ParseInt: parsing \"\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": " 1",
+      "error": "strconv.ParseInt: parsing \" 1\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "-2147483648",
+      "error": null,
+      "value": "[-2147483648]",
+      "getter": {
+        "value": [
+          "-2147483648"
+        ]
+      }
+    },
+    {
+      "input": "2147483648",
+      "error": "strconv.ParseInt: parsing \"2147483648\": value out of range",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "input": "",
+      "error": "strconv.ParseInt: parsing \"\": invalid syntax",
+      "value": "[]",
+      "getter": {
+        "value": []
+      }
+    }
+  ],
+  "kind": "int32Slice",
+  "sequential_value_set": [
+    {
+      "input": "1,0x10",
+      "error": null,
+      "value": "[1,16]",
+      "getter": {
+        "value": [
+          "1",
+          "16"
+        ]
+      }
+    },
+    {
+      "input": "-5,0o7",
+      "error": null,
+      "value": "[1,16,-5,7]",
+      "getter": {
+        "value": [
+          "1",
+          "16",
+          "-5",
+          "7"
+        ]
+      }
+    },
+    {
+      "input": "0b11",
+      "error": null,
+      "value": "[1,16,-5,7,3]",
+      "getter": {
+        "value": [
+          "1",
+          "16",
+          "-5",
+          "7",
+          "3"
+        ]
+      }
+    },
+    {
+      "input": "a",
+      "error": "strconv.ParseInt: parsing \"a\": invalid syntax",
+      "value": "[1,16,-5,7,3]",
+      "getter": {
+        "value": [
+          "1",
+          "16",
+          "-5",
+          "7",
+          "3"
+        ]
+      }
+    },
+    {
+      "input": "1,,2",
+      "error": "strconv.ParseInt: parsing \"\": invalid syntax",
+      "value": "[1,16,-5,7,3]",
+      "getter": {
+        "value": [
+          "1",
+          "16",
+          "-5",
+          "7",
+          "3"
+        ]
+      }
+    },
+    {
+      "input": " 1",
+      "error": "strconv.ParseInt: parsing \" 1\": invalid syntax",
+      "value": "[1,16,-5,7,3]",
+      "getter": {
+        "value": [
+          "1",
+          "16",
+          "-5",
+          "7",
+          "3"
+        ]
+      }
+    },
+    {
+      "input": "-2147483648",
+      "error": null,
+      "value": "[1,16,-5,7,3,-2147483648]",
+      "getter": {
+        "value": [
+          "1",
+          "16",
+          "-5",
+          "7",
+          "3",
+          "-2147483648"
+        ]
+      }
+    },
+    {
+      "input": "2147483648",
+      "error": "strconv.ParseInt: parsing \"2147483648\": value out of range",
+      "value": "[1,16,-5,7,3,-2147483648]",
+      "getter": {
+        "value": [
+          "1",
+          "16",
+          "-5",
+          "7",
+          "3",
+          "-2147483648"
+        ]
+      }
+    },
+    {
+      "input": "",
+      "error": "strconv.ParseInt: parsing \"\": invalid syntax",
+      "value": "[1,16,-5,7,3,-2147483648]",
+      "getter": {
+        "value": [
+          "1",
+          "16",
+          "-5",
+          "7",
+          "3",
+          "-2147483648"
+        ]
+      }
+    }
+  ],
+  "slice_ops": [
+    {
+      "op": "initial",
+      "arg": null,
+      "error": null,
+      "value": "[1]",
+      "get_slice": [
+        "1"
+      ],
+      "getter": {
+        "value": [
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1",
+      "error": null,
+      "value": "[1,1]",
+      "get_slice": [
+        "1",
+        "1"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "-5",
+      "error": null,
+      "value": "[1,1,-5]",
+      "get_slice": [
+        "1",
+        "1",
+        "-5"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "1",
+          "-5"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "0b11",
+      "error": null,
+      "value": "[1,1,-5,3]",
+      "get_slice": [
+        "1",
+        "1",
+        "-5",
+        "3"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "1",
+          "-5",
+          "3"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "a",
+      "error": "strconv.ParseInt: parsing \"a\": invalid syntax",
+      "value": "[1,1,-5,3]",
+      "get_slice": [
+        "1",
+        "1",
+        "-5",
+        "3"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "1",
+          "-5",
+          "3"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": "1",
+      "error": null,
+      "value": "[1,1,-5,3,1]",
+      "get_slice": [
+        "1",
+        "1",
+        "-5",
+        "3",
+        "1"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "1",
+          "-5",
+          "3",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "append",
+      "arg": " 1",
+      "error": "strconv.ParseInt: parsing \" 1\": invalid syntax",
+      "value": "[1,1,-5,3,1]",
+      "get_slice": [
+        "1",
+        "1",
+        "-5",
+        "3",
+        "1"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "1",
+          "-5",
+          "3",
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "1",
+        "-5",
+        "0b11"
+      ],
+      "error": null,
+      "value": "[1,-5,3]",
+      "get_slice": [
+        "1",
+        "-5",
+        "3"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "-5",
+          "3"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [
+        "1",
+        "-5",
+        "0b11",
+        "a"
+      ],
+      "error": "strconv.ParseInt: parsing \"a\": invalid syntax",
+      "value": "[1,-5,3]",
+      "get_slice": [
+        "1",
+        "-5",
+        "3"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "-5",
+          "3"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "arg": [],
+      "error": null,
+      "value": "[]",
+      "get_slice": [],
+      "getter": {
+        "value": []
+      }
+    },
+    {
+      "op": "set",
+      "arg": "1,0x10",
+      "error": null,
+      "value": "[1,16]",
+      "get_slice": [
+        "1",
+        "16"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "16"
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "arg": "1,0x10",
+      "error": null,
+      "value": "[1,16,1,16]",
+      "get_slice": [
+        "1",
+        "16",
+        "1",
+        "16"
+      ],
+      "getter": {
+        "value": [
+          "1",
+          "16",
+          "1",
+          "16"
+        ]
+      }
+    }
+  ]
+}

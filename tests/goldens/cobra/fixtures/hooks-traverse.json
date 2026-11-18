@@ -1,0 +1,47 @@
+{
+  "name": "hooks-traverse",
+  "config": {
+    "enable_traverse_run_hooks": true
+  },
+  "root": {
+    "use": "root",
+    "runnable": true,
+    "hooks": true,
+    "commands": [
+      {
+        "use": "child",
+        "runnable": true,
+        "hooks": true,
+        "commands": [
+          {
+            "use": "grandchild",
+            "runnable": true
+          }
+        ]
+      },
+      {
+        "use": "fail",
+        "runnable": true,
+        "hooks": true,
+        "hook_errors": {
+          "pre_run": "pre-run failed"
+        }
+      },
+      {
+        "use": "runfail",
+        "runnable": true,
+        "run_error": "run failed",
+        "hooks": true
+      },
+      {
+        "use": "args",
+        "runnable": true,
+        "hooks": true,
+        "args": {
+          "kind": "exact",
+          "n": 1
+        }
+      }
+    ]
+  }
+}

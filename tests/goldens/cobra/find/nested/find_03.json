@@ -1,0 +1,15 @@
+{
+  "method": "find",
+  "argv": [
+    "--config",
+    "parent",
+    "child"
+  ],
+  "command_path": "root",
+  "args": [
+    "--config",
+    "parent",
+    "child"
+  ],
+  "error": "unknown command \"child\" for \"root\""
+}

@@ -1,0 +1,13 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "boolfunc",
+      "def_value": "",
+      "no_opt_def_val": "true",
+      "usage_line": "      --flag   usage text\n",
+      "is_bool_flag": true
+    }
+  ],
+  "kind": "boolfunc"
+}

@@ -1,0 +1,14 @@
+{
+  "fixture": "suggest",
+  "argv": [
+    "timeS"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "Error: unknown command \"timeS\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"timeS\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+  "command_path": "root",
+  "changed_flags": []
+}

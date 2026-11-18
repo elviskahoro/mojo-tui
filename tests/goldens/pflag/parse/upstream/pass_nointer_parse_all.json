@@ -1,0 +1,59 @@
+{
+  "input": {
+    "name": "pass_nointer_parse_all",
+    "set": {
+      "name": "wrapper-parseall",
+      "sort_flags": true,
+      "interspersed": false,
+      "unknown_flags": "pass",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "known",
+        "usage": ""
+      }
+    ],
+    "args": [
+      "--unknown",
+      "--known"
+    ],
+    "mode": "parse_all"
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [
+      "--unknown",
+      "--known"
+    ],
+    "n_arg": 2,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "known"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "known",
+        "shorthand": "",
+        "type": "bool",
+        "value": "false",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": false
+        }
+      }
+    ],
+    "flag_usages": "      --known[=true|false]   \n"
+  }
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "step": "MoveToBegin",
+    "value": "hello world\nsecond line\nthird",
+    "line": 0,
+    "column": 0,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "hello world         \nsecond line         \nthird               \n                    "
+  },
+  {
+    "step": "shift+right",
+    "value": "hello world\nsecond line\nthird",
+    "line": 0,
+    "column": 1,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "h",
+    "view_plain": "hello world         \nsecond line         \nthird               \n                    "
+  },
+  {
+    "step": "shift+right",
+    "value": "hello world\nsecond line\nthird",
+    "line": 0,
+    "column": 2,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "he",
+    "view_plain": "hello world         \nsecond line         \nthird               \n                    "
+  },
+  {
+    "step": "shift+right",
+    "value": "hello world\nsecond line\nthird",
+    "line": 0,
+    "column": 3,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "hel",
+    "view_plain": "hello world         \nsecond line         \nthird               \n                    "
+  },
+  {
+    "step": "ctrl+shift+right",
+    "value": "hello world\nsecond line\nthird",
+    "line": 0,
+    "column": 5,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "hello",
+    "view_plain": "hello world         \nsecond line         \nthird               \n                    "
+  },
+  {
+    "step": "shift+down",
+    "value": "hello world\nsecond line\nthird",
+    "line": 1,
+    "column": 5,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "hello world\nsecon",
+    "view_plain": "hello world         \nsecond line         \nthird               \n                    "
+  },
+  {
+    "step": "shift+down",
+    "value": "hello world\nsecond line\nthird",
+    "line": 2,
+    "column": 5,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "hello world\nsecond line\nthird",
+    "view_plain": "hello world         \nsecond line         \nthird               \n                    "
+  },
+  {
+    "step": "shift+left",
+    "value": "hello world\nsecond line\nthird",
+    "line": 2,
+    "column": 4,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "hello world\nsecond line\nthir",
+    "view_plain": "hello world         \nsecond line         \nthird               \n                    "
+  },
+  {
+    "step": "type X replaces selection",
+    "value": "Xd",
+    "line": 0,
+    "column": 1,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "Xd                  \n                    \n                    \n                    "
+  },
+  {
+    "step": "ctrl+g select all",
+    "value": "Xd",
+    "line": 0,
+    "column": 1,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "Xd",
+    "view_plain": "Xd                  \n                    \n                    \n                    "
+  },
+  {
+    "step": "backspace deletes selection",
+    "value": "",
+    "line": 0,
+    "column": 0,
+    "height": 4,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "                    \n                    \n                    \n                    "
+  }
+]

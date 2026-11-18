@@ -1,0 +1,11 @@
+{
+  "run_error": null,
+  "update_msgs": [
+    "tea.KeyPressMsg \"a\"",
+    "tea.KeyPressMsg \"up\"",
+    "tea.PasteStartMsg {}",
+    "tea.PasteMsg \"pasted\"",
+    "tea.PasteEndMsg {}",
+    "tea.FocusMsg {}"
+  ]
+}

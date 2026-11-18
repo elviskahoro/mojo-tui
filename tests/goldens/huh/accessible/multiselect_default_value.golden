@@ -1,0 +1,9 @@
+[1;38;2;90;86;224mSelect:[m 
+Select up to 4 options.
+1.   a
+[38;2;2;186;132m2. ✓ b[m
+[38;2;2;186;132m3. ✓ c[m
+4.   d
+0.   Confirm selection
+Enter a number between 0 and 4: Invalid: must be a number between 0 and 4
+Enter a number between 0 and 4: 

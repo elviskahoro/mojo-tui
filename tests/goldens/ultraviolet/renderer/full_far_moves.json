@@ -1,0 +1,75 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      40,
+      12
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "fullscreen (absolute cursor; SaveCursor+Erase before first frame)",
+    "profile": "TrueColor",
+    "scroll_optim": true,
+    "term": "xterm-256color",
+    "terminal_size": [
+      40,
+      12
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        0,
+        0
+      ],
+      "op": "draw+render",
+      "out": "\u001b[H\u001b[2J"
+    },
+    {
+      "cursor_after": [
+        31,
+        10
+      ],
+      "frame": "\n\n\n\n\n\n\n\n\n\n                              z",
+      "op": "draw+render",
+      "out": "\u001b[11;31Hz"
+    },
+    {
+      "cursor_after": [
+        1,
+        0
+      ],
+      "frame": "a\n\n\n\n\n\n\n\n\n\n                              z",
+      "op": "draw+render",
+      "out": "\u001b[Ha"
+    },
+    {
+      "cursor_after": [
+        21,
+        1
+      ],
+      "frame": "a\n                    m\n\n\n\n\n\n\n\n\n                              z",
+      "op": "draw+render",
+      "out": "\u001b[2;21Hm"
+    },
+    {
+      "cursor_after": [
+        20,
+        2
+      ],
+      "frame": "a\n                    m\n                   n\n\n\n\n\n\n\n\n                              z",
+      "op": "draw+render",
+      "out": "\n\u001b[2Dn"
+    }
+  ]
+}

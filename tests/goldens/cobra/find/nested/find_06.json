@@ -1,0 +1,11 @@
+{
+  "method": "find",
+  "argv": [
+    "nope"
+  ],
+  "command_path": "root",
+  "args": [
+    "nope"
+  ],
+  "error": "unknown command \"nope\" for \"root\""
+}

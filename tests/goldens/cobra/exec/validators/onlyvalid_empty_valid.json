@@ -1,0 +1,15 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "onlyvalid-empty",
+    "anything"
+  ],
+  "writers": "set",
+  "out": "run: root onlyvalid-empty args=[\"anything\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root onlyvalid-empty",
+  "changed_flags": []
+}

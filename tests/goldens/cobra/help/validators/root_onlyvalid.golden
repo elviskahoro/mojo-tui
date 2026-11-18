@@ -1,0 +1,5 @@
+Usage:
+  root onlyvalid [flags]
+
+Flags:
+  -h, --help[=true|false]   help for onlyvalid

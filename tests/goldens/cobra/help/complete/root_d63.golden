@@ -1,0 +1,11 @@
+directive 63
+
+Usage:
+  prog d63 [flags]
+
+Flags:
+  -h, --help[=true|false]   help for d63
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

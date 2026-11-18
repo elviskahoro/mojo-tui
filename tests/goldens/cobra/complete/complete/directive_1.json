@@ -1,0 +1,16 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "d1",
+    ""
+  ],
+  "writers": "set",
+  "out": "x\tdesc x\n:1\n",
+  "err": "Completion ended with directive: ShellCompDirectiveError\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

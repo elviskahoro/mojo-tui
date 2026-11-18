@@ -1,0 +1,30 @@
+→ ▼ project                             
+  ├──▶ dir1                             
+  ├──▼ dir2                             
+  │  ├──file2_1.go                      
+  │  ├──file2_2.go                      
+  │  ├──file2_3.go                      
+  │  └──file2_4.go                      
+  ├──▼ dir3                             
+  │  ├──file3_1.go                      
+  │  ├──file3_2.go                      
+  │  ├──file3_3.go                      
+  │  └──file3_4.go                      
+  ├──▼ dir4                             
+  │  ├──file4_1.go                      
+  │  ├──file4_2.go                      
+  │  ├──file4_3.go                      
+  │  └──file4_4.go                      
+  ├──LICENSE                            
+  └──README.md                          
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+↓/j down • ↑/k up • ⏎ toggle • ? more   

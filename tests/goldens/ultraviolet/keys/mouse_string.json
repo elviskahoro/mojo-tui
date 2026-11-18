@@ -1,0 +1,19 @@
+{
+  "mods": [0,1,2,4,8,16,32,64,128,256,6,5,63,255],
+  "title": "Mouse.String",
+  "cases": [
+    {"button":0,"button_string":"none","strings":["","shift+","alt+","ctrl+","","","","","","","ctrl+alt+","ctrl+shift+","ctrl+alt+shift+","ctrl+alt+shift+"]},
+    {"button":1,"button_string":"left","strings":["left","shift+left","alt+left","ctrl+left","left","left","left","left","left","left","ctrl+alt+left","ctrl+shift+left","ctrl+alt+shift+left","ctrl+alt+shift+left"]},
+    {"button":2,"button_string":"middle","strings":["middle","shift+middle","alt+middle","ctrl+middle","middle","middle","middle","middle","middle","middle","ctrl+alt+middle","ctrl+shift+middle","ctrl+alt+shift+middle","ctrl+alt+shift+middle"]},
+    {"button":3,"button_string":"right","strings":["right","shift+right","alt+right","ctrl+right","right","right","right","right","right","right","ctrl+alt+right","ctrl+shift+right","ctrl+alt+shift+right","ctrl+alt+shift+right"]},
+    {"button":4,"button_string":"wheelup","strings":["wheelup","shift+wheelup","alt+wheelup","ctrl+wheelup","wheelup","wheelup","wheelup","wheelup","wheelup","wheelup","ctrl+alt+wheelup","ctrl+shift+wheelup","ctrl+alt+shift+wheelup","ctrl+alt+shift+wheelup"]},
+    {"button":5,"button_string":"wheeldown","strings":["wheeldown","shift+wheeldown","alt+wheeldown","ctrl+wheeldown","wheeldown","wheeldown","wheeldown","wheeldown","wheeldown","wheeldown","ctrl+alt+wheeldown","ctrl+shift+wheeldown","ctrl+alt+shift+wheeldown","ctrl+alt+shift+wheeldown"]},
+    {"button":6,"button_string":"wheelleft","strings":["wheelleft","shift+wheelleft","alt+wheelleft","ctrl+wheelleft","wheelleft","wheelleft","wheelleft","wheelleft","wheelleft","wheelleft","ctrl+alt+wheelleft","ctrl+shift+wheelleft","ctrl+alt+shift+wheelleft","ctrl+alt+shift+wheelleft"]},
+    {"button":7,"button_string":"wheelright","strings":["wheelright","shift+wheelright","alt+wheelright","ctrl+wheelright","wheelright","wheelright","wheelright","wheelright","wheelright","wheelright","ctrl+alt+wheelright","ctrl+shift+wheelright","ctrl+alt+shift+wheelright","ctrl+alt+shift+wheelright"]},
+    {"button":8,"button_string":"backward","strings":["backward","shift+backward","alt+backward","ctrl+backward","backward","backward","backward","backward","backward","backward","ctrl+alt+backward","ctrl+shift+backward","ctrl+alt+shift+backward","ctrl+alt+shift+backward"]},
+    {"button":9,"button_string":"forward","strings":["forward","shift+forward","alt+forward","ctrl+forward","forward","forward","forward","forward","forward","forward","ctrl+alt+forward","ctrl+shift+forward","ctrl+alt+shift+forward","ctrl+alt+shift+forward"]},
+    {"button":10,"button_string":"button10","strings":["button10","shift+button10","alt+button10","ctrl+button10","button10","button10","button10","button10","button10","button10","ctrl+alt+button10","ctrl+shift+button10","ctrl+alt+shift+button10","ctrl+alt+shift+button10"]},
+    {"button":11,"button_string":"button11","strings":["button11","shift+button11","alt+button11","ctrl+button11","button11","button11","button11","button11","button11","button11","ctrl+alt+button11","ctrl+shift+button11","ctrl+alt+shift+button11","ctrl+alt+shift+button11"]},
+    {"button":12,"button_string":"","strings":["unknown","shift+unknown","alt+unknown","ctrl+unknown","unknown","unknown","unknown","unknown","unknown","unknown","ctrl+alt+unknown","ctrl+shift+unknown","ctrl+alt+shift+unknown","ctrl+alt+shift+unknown"]}
+  ]
+}

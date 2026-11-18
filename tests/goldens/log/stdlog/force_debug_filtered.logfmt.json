@@ -1,0 +1,100 @@
+[
+  {
+    "input": "DEBUG debug message",
+    "n": 19,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "INFO info message",
+    "n": 17,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "WARN  warn   message  ",
+    "n": 22,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "ERROR error message",
+    "n": 19,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "ERR err message",
+    "n": 15,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "ERRORS plural",
+    "n": 13,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "INFORMATION word",
+    "n": 16,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "no prefix here",
+    "n": 14,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "info lowercase",
+    "n": 14,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "WARNING long",
+    "n": 12,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "trailing\n\n",
+    "n": 10,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "",
+    "n": 0,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "DEBUG",
+    "n": 5,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  },
+  {
+    "input": "  INFO leading space",
+    "n": 20,
+    "err": "",
+    "output": "",
+    "via_print_output": ""
+  }
+]

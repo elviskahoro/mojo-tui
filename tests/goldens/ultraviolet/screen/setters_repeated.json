@@ -1,0 +1,31 @@
+{
+  "setup": {
+    "height": 3,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 20,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "SetMouseMode(drag) x2; Flush",
+      "out": "\u001b[?1002h\u001b[?1002h"
+    },
+    {
+      "op": "EnableBracketedPaste x2; Flush",
+      "out": "\u001b[?2004h\u001b[?2004h"
+    },
+    {
+      "op": "SetWindowTitle(\"t\") x2; Flush",
+      "out": "\u001b]2;t\u0007\u001b]2;t\u0007"
+    },
+    {
+      "op": "SetCursorStyle(bar,true) x2; Flush",
+      "out": "\u001b[?25l\u001b[5 q\u001b[5 q\u001b[?25h"
+    },
+    {
+      "op": "HideCursor x2; Flush",
+      "out": "\u001b[?25l\u001b[?25l"
+    }
+  ]
+}

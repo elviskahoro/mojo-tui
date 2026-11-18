@@ -1,0 +1,234 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "uint8",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag uint8   usage text\n",
+      "getter": {
+        "value": "0"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "0",
+      "type": "uint8",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag uint8   usage text\n",
+      "getter": {
+        "value": "0"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "8",
+      "type": "uint8",
+      "def_value": "8",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag uint8   usage text (default 8)\n",
+      "getter": {
+        "value": "8"
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "42",
+      "error": null,
+      "value": "42",
+      "getter": {
+        "value": "42"
+      }
+    },
+    {
+      "input": "0x1F",
+      "error": null,
+      "value": "31",
+      "getter": {
+        "value": "31"
+      }
+    },
+    {
+      "input": "0o17",
+      "error": null,
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "017",
+      "error": null,
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "-1",
+      "error": "must be a non-negative integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "+1",
+      "error": "must be a non-negative integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "abc",
+      "error": "must be a non-negative integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": " 1",
+      "error": "must be a non-negative integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "255",
+      "error": null,
+      "value": "255",
+      "getter": {
+        "value": "255"
+      }
+    },
+    {
+      "input": "256",
+      "error": "must be a non-negative integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "0xff",
+      "error": null,
+      "value": "255",
+      "getter": {
+        "value": "255"
+      }
+    },
+    {
+      "input": "0x100",
+      "error": "must be a non-negative integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    }
+  ],
+  "kind": "uint8",
+  "sequential_value_set": [
+    {
+      "input": "42",
+      "error": null,
+      "value": "42",
+      "getter": {
+        "value": "42"
+      }
+    },
+    {
+      "input": "0x1F",
+      "error": null,
+      "value": "31",
+      "getter": {
+        "value": "31"
+      }
+    },
+    {
+      "input": "0o17",
+      "error": null,
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "017",
+      "error": null,
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "-1",
+      "error": "must be a non-negative integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "+1",
+      "error": "must be a non-negative integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "abc",
+      "error": "must be a non-negative integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": " 1",
+      "error": "must be a non-negative integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "255",
+      "error": null,
+      "value": "255",
+      "getter": {
+        "value": "255"
+      }
+    },
+    {
+      "input": "256",
+      "error": "must be a non-negative integer",
+      "value": "255",
+      "getter": {
+        "value": "255"
+      }
+    },
+    {
+      "input": "0xff",
+      "error": null,
+      "value": "255",
+      "getter": {
+        "value": "255"
+      }
+    },
+    {
+      "input": "0x100",
+      "error": "must be a non-negative integer",
+      "value": "255",
+      "getter": {
+        "value": "255"
+      }
+    }
+  ]
+}

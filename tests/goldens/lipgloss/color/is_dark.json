@@ -1,0 +1,74 @@
+[
+  {
+    "input": "#000000",
+    "dark": true
+  },
+  {
+    "input": "#FFFFFF",
+    "dark": false
+  },
+  {
+    "input": "#0000FF",
+    "dark": true
+  },
+  {
+    "input": "#00FF00",
+    "dark": false
+  },
+  {
+    "input": "#FF0000",
+    "dark": false
+  },
+  {
+    "input": "#808080",
+    "dark": false
+  },
+  {
+    "input": "#767676",
+    "dark": true
+  },
+  {
+    "input": "#777777",
+    "dark": false
+  },
+  {
+    "input": "#002B36",
+    "dark": true
+  },
+  {
+    "input": "#FDF6E3",
+    "dark": false
+  },
+  {
+    "input": "#282A36",
+    "dark": true
+  },
+  {
+    "input": "#222222",
+    "dark": true
+  },
+  {
+    "input": "#f7f1ff",
+    "dark": false
+  },
+  {
+    "input": "0",
+    "dark": true
+  },
+  {
+    "input": "15",
+    "dark": false
+  },
+  {
+    "input": "21",
+    "dark": true
+  },
+  {
+    "input": "234",
+    "dark": true
+  },
+  {
+    "input": "255",
+    "dark": false
+  }
+]

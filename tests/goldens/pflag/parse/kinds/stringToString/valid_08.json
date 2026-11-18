@@ -1,0 +1,60 @@
+{
+  "input": {
+    "name": "valid_08",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "stringToString",
+        "name": "flag",
+        "short": "f",
+        "default": "k=v",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=a==b"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "stringToString",
+        "value": "[a==b]",
+        "def_value": "[k=v]",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": {
+            "a": "=b"
+          }
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag stringToString   the flag (default [k=v])\n"
+  }
+}

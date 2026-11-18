@@ -1,0 +1,81 @@
+{
+  "input": {
+    "name": "vb_noopt",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "v",
+        "short": "v",
+        "usage": "v usage",
+        "no_opt_def_val": "x"
+      },
+      {
+        "kind": "bool",
+        "name": "b",
+        "short": "b",
+        "usage": "b usage"
+      }
+    ],
+    "args": [
+      "-vb"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 2,
+    "visit_all_order": [
+      "b",
+      "v"
+    ],
+    "visit_order": [
+      "b",
+      "v"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "b",
+        "shorthand": "b",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "v",
+        "shorthand": "v",
+        "type": "string",
+        "value": "x",
+        "def_value": "",
+        "no_opt_def_val": "x",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "x"
+        }
+      }
+    ],
+    "flag_usages": "  -b, --b[=true|false]   b usage\n  -v, --v string[=\"x\"]   v usage\n"
+  }
+}

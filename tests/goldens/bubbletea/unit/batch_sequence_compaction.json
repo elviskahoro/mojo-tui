@@ -1,0 +1,203 @@
+[
+  {
+    "Batch": "nil",
+    "Sequence": "nil",
+    "case": "no cmds"
+  },
+  {
+    "Batch": "nil",
+    "Sequence": "nil",
+    "case": "single nil"
+  },
+  {
+    "Batch": "nil",
+    "Sequence": "nil",
+    "case": "all nil"
+  },
+  {
+    "Batch": {
+      "msg": "a",
+      "type": "main.namedMsg"
+    },
+    "Sequence": {
+      "msg": "a",
+      "type": "main.namedMsg"
+    },
+    "case": "single cmd"
+  },
+  {
+    "Batch": {
+      "msg": "a",
+      "type": "main.namedMsg"
+    },
+    "Sequence": {
+      "msg": "a",
+      "type": "main.namedMsg"
+    },
+    "case": "single cmd among nils"
+  },
+  {
+    "Batch": {
+      "children": [
+        {
+          "msg": "a",
+          "type": "main.namedMsg"
+        },
+        {
+          "msg": "b",
+          "type": "main.namedMsg"
+        }
+      ],
+      "len": 2,
+      "type": "tea.BatchMsg"
+    },
+    "Sequence": {
+      "children": [
+        {
+          "msg": "a",
+          "type": "main.namedMsg"
+        },
+        {
+          "msg": "b",
+          "type": "main.namedMsg"
+        }
+      ],
+      "len": 2,
+      "type": "tea.sequenceMsg"
+    },
+    "case": "two cmds"
+  },
+  {
+    "Batch": {
+      "children": [
+        {
+          "msg": "{}",
+          "type": "tea.QuitMsg"
+        },
+        {
+          "msg": "{}",
+          "type": "tea.QuitMsg"
+        }
+      ],
+      "len": 2,
+      "type": "tea.BatchMsg"
+    },
+    "Sequence": {
+      "children": [
+        {
+          "msg": "{}",
+          "type": "tea.QuitMsg"
+        },
+        {
+          "msg": "{}",
+          "type": "tea.QuitMsg"
+        }
+      ],
+      "len": 2,
+      "type": "tea.sequenceMsg"
+    },
+    "case": "mixed nil cmds"
+  },
+  {
+    "Batch": {
+      "children": [
+        {
+          "msg": "a",
+          "type": "main.namedMsg"
+        },
+        {
+          "children": [
+            {
+              "msg": "a",
+              "type": "main.namedMsg"
+            },
+            {
+              "msg": "b",
+              "type": "main.namedMsg"
+            }
+          ],
+          "len": 2,
+          "type": "tea.BatchMsg"
+        }
+      ],
+      "len": 2,
+      "type": "tea.BatchMsg"
+    },
+    "Sequence": {
+      "children": [
+        {
+          "msg": "a",
+          "type": "main.namedMsg"
+        },
+        {
+          "children": [
+            {
+              "msg": "a",
+              "type": "main.namedMsg"
+            },
+            {
+              "msg": "b",
+              "type": "main.namedMsg"
+            }
+          ],
+          "len": 2,
+          "type": "tea.BatchMsg"
+        }
+      ],
+      "len": 2,
+      "type": "tea.sequenceMsg"
+    },
+    "case": "nested batch"
+  },
+  {
+    "Batch": {
+      "children": [
+        {
+          "msg": "a",
+          "type": "main.namedMsg"
+        },
+        {
+          "children": [
+            {
+              "msg": "a",
+              "type": "main.namedMsg"
+            },
+            {
+              "msg": "b",
+              "type": "main.namedMsg"
+            }
+          ],
+          "len": 2,
+          "type": "tea.sequenceMsg"
+        }
+      ],
+      "len": 2,
+      "type": "tea.BatchMsg"
+    },
+    "Sequence": {
+      "children": [
+        {
+          "msg": "a",
+          "type": "main.namedMsg"
+        },
+        {
+          "children": [
+            {
+              "msg": "a",
+              "type": "main.namedMsg"
+            },
+            {
+              "msg": "b",
+              "type": "main.namedMsg"
+            }
+          ],
+          "len": 2,
+          "type": "tea.sequenceMsg"
+        }
+      ],
+      "len": 2,
+      "type": "tea.sequenceMsg"
+    },
+    "case": "nested sequence"
+  }
+]

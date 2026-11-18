@@ -1,0 +1,18 @@
+{
+  "name": "complete-hidden-cmd",
+  "config": {},
+  "root": {
+    "use": "prog",
+    "runnable": true,
+    "completion_options": {
+      "hidden_default_cmd": true
+    },
+    "commands": [
+      {
+        "use": "sub",
+        "short": "Sub",
+        "runnable": true
+      }
+    ]
+  }
+}

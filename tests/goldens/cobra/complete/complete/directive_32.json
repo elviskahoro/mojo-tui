@@ -1,0 +1,16 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    "d32",
+    ""
+  ],
+  "writers": "set",
+  "out": "x\tdesc x\n:32\n",
+  "err": "Completion ended with directive: ShellCompDirectiveKeepOrder\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

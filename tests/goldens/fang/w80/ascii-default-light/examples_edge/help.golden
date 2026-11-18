@@ -1,0 +1,35 @@
+
+  [mExamples edge cases[m                                                           
+         
+  [1mUSAGE[m  
+         
+  [m  [m[m[mex[m[m [command][m[m [--flags][m[m[m  [m[m                                                  [m
+            
+  [1mEXAMPLES[m  
+            
+  [m  [m[m[m[m  [m[m                                                                        [m
+  [m  [m[m[mexx[m[m [m[mrun[m[m [m[m--flag=[m[mvalue[m[m [m[m'single[m[m [m[mquoted[m[m [m[mwords[m[m [m[mhere'[m[m [m[m-q[m[m[m  [m[m                      [m
+  [m  [m[m[mex[m[m [m[mrun[m[m [m[mnested[m[m [m[mdeep[m[m [m[m--k=[m[m"v[m[m [m[mw"[m[m [m[m>[m[m [m[mout.log[m[m [m[m2>>[m[m [m[merr.log[m[m [m[m&>[m[m [m[mall.log[m[m[m  [m[m           [m
+  [m  [m[m[mA=[m[m1[m[m [m[mB=[m[m"two[m[m [m[mwords"[m[m [m[mC=[m[m'x'[m[m [m[mex[m[m [m[mrun[m[m[m  [m[m                                          [m
+  [m  [m[m[mex[m[m [m[mrun[m[m [m[m\[m[m[m  [m[m                                                                [m
+  [m  [m[m[m  [m[m--continued[m[m[m  [m[m                                                           [m
+  [m  [m[m[mex[m[m [m[mrun[m[m [m[m|[m[m [m[mgrep[m[m [m[mx[m[m [m[m||[m[m [m[mtrue[m[m [m[m&&[m[m [m[mecho[m[m [m[mdone[m[m [m[m-[m[m [m[m&[m[m[m  [m[m                                [m
+  [m  [m[m[mex[m[m [m[mthis-is-a-very-long-line-that-will-certainly-be-truncated-at-narrow-…[m[m[m[m[m[m[m[m[m  [m
+  [m  [m[m[m[m  [m[m                                                                        [m
+  [m  [m[m[m# comment with  two  spaces[m[m[m  [m[m                                             [m
+  [m  [m[m[m#not-a-comment-without-space[m[m[m  [m[m                                            [m
+  [m  [m[m[mex[m[m [m[munknown[m[m [m[mtokens[m[m [m[mcollapsed[m[m[m  [m[m                                             [m
+  [m  [m[m[m[m  [m[m                                                                        [m
+            
+  [1mCOMMANDS[m  
+            
+    [mcompletion[m[m [command][m  [mGenerate the autocompletion script for the specified shell[m
+    [mhelp[m[m [command][m        [mHelp about any command[m
+    [mrun[m[m [command][m         [mRun things[m
+         
+  [1mFLAGS[m  
+         
+    [m-h --help[m             [mHelp for ex[m
+    [m-q --quiet[m            [mQuiet[m
+    [m-v --version[m          [mVersion for ex[m
+

@@ -1,0 +1,10 @@
+--config	config file path
+-c	config file path
+--help	help for app
+-h	help for app
+--log-level	log level: debug, info, warn, error
+--verbose	increase verbosity (repeatable)
+-V	increase verbosity (repeatable)
+--version	version for app
+-v	version for app
+:4

@@ -1,0 +1,1160 @@
+{
+  "final_flags": [
+    {
+      "name": "cnt",
+      "shorthand": "",
+      "type": "count",
+      "value": "0",
+      "def_value": "0",
+      "no_opt_def_val": "+1",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "name": "dur",
+      "shorthand": "",
+      "type": "duration",
+      "value": "0s",
+      "def_value": "0s",
+      "no_opt_def_val": "",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "name": "fn",
+      "shorthand": "",
+      "type": "func",
+      "value": "",
+      "def_value": "",
+      "no_opt_def_val": "",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": ""
+    },
+    {
+      "name": "num",
+      "shorthand": "",
+      "type": "int",
+      "value": "0",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "changed": false,
+      "hidden": false,
+      "deprecated": "",
+      "shorthand_deprecated": "",
+      "getter": {
+        "value": "0"
+      }
+    }
+  ],
+  "ops": [
+    {
+      "op": "define",
+      "args": [
+        "duration",
+        "dur",
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "op": "define",
+      "args": [
+        "count",
+        "cnt",
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "op": "define",
+      "args": [
+        "int",
+        "num",
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "op": "define",
+      "args": [
+        "func",
+        "fn",
+        ""
+      ],
+      "output": ""
+    },
+    {
+      "op": "get_bool",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_bool",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get bool value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get int value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int8",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int8",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get int8 value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int16",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int16",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get int16 value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int32",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int32",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get int32 value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int64",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int64",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get int64 value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_uint",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_uint",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get uint value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_uint8",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_uint8",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get uint8 value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_uint16",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_uint16",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get uint16 value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_uint32",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_uint32",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get uint32 value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_uint64",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_uint64",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get uint64 value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_float32",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_float32",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get float32 value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_float64",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_float64",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get float64 value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_string",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_string",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get string value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_count",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_count",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get count value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_duration",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_duration",
+      "args": [
+        "num"
+      ],
+      "error": {
+        "message": "trying to get duration value of flag of type int",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_ip",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_ip",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get ip value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_ipMask",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_ipMask",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get ipMask value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_ipNet",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_ipNet",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get ipNet value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_bytesHex",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_bytesHex",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get bytesHex value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_bytesBase64",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_bytesBase64",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get bytesBase64 value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_time",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag accessed but not defined: missing",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_time",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get time value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_boolSlice",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_boolSlice",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get boolSlice value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_intSlice",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_intSlice",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get intSlice value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int32Slice",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int32Slice",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get int32Slice value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int64Slice",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int64Slice",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get int64Slice value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_uintSlice",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_uintSlice",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get uintSlice value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_float32Slice",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_float32Slice",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get float32Slice value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_float64Slice",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_float64Slice",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get float64Slice value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_durationSlice",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_durationSlice",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get durationSlice value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_ipSlice",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_ipSlice",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get ipSlice value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_ipNetSlice",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_ipNetSlice",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get ipNetSlice value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_stringSlice",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_stringSlice",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get stringSlice value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_stringArray",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_stringArray",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get stringArray value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_stringToString",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_stringToString",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get stringToString value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_stringToInt",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_stringToInt",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get stringToInt value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_stringToInt64",
+      "args": [
+        "missing"
+      ],
+      "error": {
+        "message": "flag \"missing\" does not exist",
+        "go_type": "*pflag.NotExistError",
+        "kind": "NOT_EXIST",
+        "is_usage_error": false,
+        "specified_name": "missing",
+        "specified_shorthands": ""
+      },
+      "output": ""
+    },
+    {
+      "op": "get_stringToInt64",
+      "args": [
+        "dur"
+      ],
+      "error": {
+        "message": "trying to get stringToInt64 value of flag of type duration",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_int",
+      "args": [
+        "cnt"
+      ],
+      "error": {
+        "message": "trying to get int value of flag of type count",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    },
+    {
+      "op": "get_string",
+      "args": [
+        "fn"
+      ],
+      "error": {
+        "message": "trying to get string value of flag of type func",
+        "go_type": "*errors.errorString",
+        "kind": "OTHER",
+        "is_usage_error": false
+      },
+      "output": ""
+    }
+  ],
+  "set_name": "getters"
+}

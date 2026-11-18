@@ -1,0 +1,22 @@
+{
+  "fixture": "simple",
+  "argv": [
+    "completion",
+    "powershell",
+    "--help"
+  ],
+  "writers": "set",
+  "out": "Generate the autocompletion script for powershell.\n\nTo load completions in your current shell session:\n\n\tsimple completion powershell | Out-String | Invoke-Expression\n\nTo load completions for every new session, add the output of the above command\nto your powershell profile.\n\nUsage:\n  simple completion powershell [flags]\n\nFlags:\n  -h, --help[=true|false]              help for powershell\n      --no-descriptions[=true|false]   disable completion descriptions\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "simple completion powershell",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

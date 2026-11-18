@@ -1,0 +1,14 @@
+{
+  "fixture": "valid-args",
+  "argv": [
+    "po"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]   help for root\n\n",
+  "err": "Error: invalid argument \"po\" for \"root\"\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "invalid argument \"po\" for \"root\"",
+  "command_path": "root",
+  "changed_flags": []
+}

@@ -1,0 +1,722 @@
+[
+  {
+    "input": "#6b50ff",
+    "output": "Charple"
+  },
+  {
+    "input": "#6B50FF",
+    "output": "Charple"
+  },
+  {
+    "input": "#6B50Ff",
+    "output": "Charple"
+  },
+  {
+    "input": "#201f26",
+    "output": "Pepper"
+  },
+  {
+    "input": "#ecebf0",
+    "output": "Sash"
+  },
+  {
+    "input": "#000000",
+    "output": ""
+  },
+  {
+    "input": "#FFFFFF",
+    "output": ""
+  },
+  {
+    "input": "",
+    "output": ""
+  },
+  {
+    "input": "not-a-hex",
+    "output": ""
+  },
+  {
+    "input": "#FFF",
+    "output": ""
+  },
+  {
+    "input": "6B50FF",
+    "output": ""
+  },
+  {
+    "input": "#6B50FF ",
+    "output": ""
+  },
+  {
+    "input": " #6B50FF",
+    "output": ""
+  },
+  {
+    "input": "#6B50FF00",
+    "output": ""
+  },
+  {
+    "input": "##6B50F",
+    "output": ""
+  },
+  {
+    "input": "#6B50F",
+    "output": ""
+  },
+  {
+    "input": "#",
+    "output": ""
+  },
+  {
+    "input": "#6b50fF\n",
+    "output": ""
+  },
+  {
+    "input": "#dfb3c6",
+    "output": "Sakura"
+  },
+  {
+    "input": "#DFB3C6",
+    "output": "Sakura"
+  },
+  {
+    "input": "#fffaf1",
+    "output": "Butter"
+  },
+  {
+    "input": "#ÿ6B50F",
+    "output": ""
+  },
+  {
+    "input": "#BF976F",
+    "output": "Cumin"
+  },
+  {
+    "input": "#bf976f",
+    "output": "Cumin"
+  },
+  {
+    "input": "#FF985A",
+    "output": "Tang"
+  },
+  {
+    "input": "#ff985a",
+    "output": "Tang"
+  },
+  {
+    "input": "#FFB587",
+    "output": "Yam"
+  },
+  {
+    "input": "#ffb587",
+    "output": "Yam"
+  },
+  {
+    "input": "#D36C64",
+    "output": "Paprika"
+  },
+  {
+    "input": "#d36c64",
+    "output": "Paprika"
+  },
+  {
+    "input": "#FF6E63",
+    "output": "Bengal"
+  },
+  {
+    "input": "#ff6e63",
+    "output": "Bengal"
+  },
+  {
+    "input": "#FF937D",
+    "output": "Uni"
+  },
+  {
+    "input": "#ff937d",
+    "output": "Uni"
+  },
+  {
+    "input": "#EB4268",
+    "output": "Sriracha"
+  },
+  {
+    "input": "#eb4268",
+    "output": "Sriracha"
+  },
+  {
+    "input": "#FF577D",
+    "output": "Coral"
+  },
+  {
+    "input": "#ff577d",
+    "output": "Coral"
+  },
+  {
+    "input": "#FF7F90",
+    "output": "Salmon"
+  },
+  {
+    "input": "#ff7f90",
+    "output": "Salmon"
+  },
+  {
+    "input": "#E23080",
+    "output": "Chili"
+  },
+  {
+    "input": "#e23080",
+    "output": "Chili"
+  },
+  {
+    "input": "#FF388B",
+    "output": "Cherry"
+  },
+  {
+    "input": "#ff388b",
+    "output": "Cherry"
+  },
+  {
+    "input": "#FF6DAA",
+    "output": "Tuna"
+  },
+  {
+    "input": "#ff6daa",
+    "output": "Tuna"
+  },
+  {
+    "input": "#E940B0",
+    "output": "Macaron"
+  },
+  {
+    "input": "#e940b0",
+    "output": "Macaron"
+  },
+  {
+    "input": "#FF4FBF",
+    "output": "Pony"
+  },
+  {
+    "input": "#ff4fbf",
+    "output": "Pony"
+  },
+  {
+    "input": "#FF79D0",
+    "output": "Cheeky"
+  },
+  {
+    "input": "#ff79d0",
+    "output": "Cheeky"
+  },
+  {
+    "input": "#F947E3",
+    "output": "Flamingo"
+  },
+  {
+    "input": "#f947e3",
+    "output": "Flamingo"
+  },
+  {
+    "input": "#FF60FF",
+    "output": "Dolly"
+  },
+  {
+    "input": "#ff60ff",
+    "output": "Dolly"
+  },
+  {
+    "input": "#FF84FF",
+    "output": "Blush"
+  },
+  {
+    "input": "#ff84ff",
+    "output": "Blush"
+  },
+  {
+    "input": "#C337E0",
+    "output": "Urchin"
+  },
+  {
+    "input": "#c337e0",
+    "output": "Urchin"
+  },
+  {
+    "input": "#EB5DFF",
+    "output": "Mochi"
+  },
+  {
+    "input": "#eb5dff",
+    "output": "Mochi"
+  },
+  {
+    "input": "#F379FF",
+    "output": "Lilac"
+  },
+  {
+    "input": "#f379ff",
+    "output": "Lilac"
+  },
+  {
+    "input": "#9C35E1",
+    "output": "Prince"
+  },
+  {
+    "input": "#9c35e1",
+    "output": "Prince"
+  },
+  {
+    "input": "#C259FF",
+    "output": "Violet"
+  },
+  {
+    "input": "#c259ff",
+    "output": "Violet"
+  },
+  {
+    "input": "#D46EFF",
+    "output": "Mauve"
+  },
+  {
+    "input": "#d46eff",
+    "output": "Mauve"
+  },
+  {
+    "input": "#7134DD",
+    "output": "Grape"
+  },
+  {
+    "input": "#7134dd",
+    "output": "Grape"
+  },
+  {
+    "input": "#9953FF",
+    "output": "Plum"
+  },
+  {
+    "input": "#9953ff",
+    "output": "Plum"
+  },
+  {
+    "input": "#AD6EFF",
+    "output": "Orchid"
+  },
+  {
+    "input": "#ad6eff",
+    "output": "Orchid"
+  },
+  {
+    "input": "#4A30D9",
+    "output": "Jelly"
+  },
+  {
+    "input": "#4a30d9",
+    "output": "Jelly"
+  },
+  {
+    "input": "#6B50FF",
+    "output": "Charple"
+  },
+  {
+    "input": "#6b50ff",
+    "output": "Charple"
+  },
+  {
+    "input": "#8B75FF",
+    "output": "Hazy"
+  },
+  {
+    "input": "#8b75ff",
+    "output": "Hazy"
+  },
+  {
+    "input": "#3331B2",
+    "output": "Ox"
+  },
+  {
+    "input": "#3331b2",
+    "output": "Ox"
+  },
+  {
+    "input": "#4949FF",
+    "output": "Sapphire"
+  },
+  {
+    "input": "#4949ff",
+    "output": "Sapphire"
+  },
+  {
+    "input": "#7272FF",
+    "output": "Guppy"
+  },
+  {
+    "input": "#7272ff",
+    "output": "Guppy"
+  },
+  {
+    "input": "#2B55B3",
+    "output": "Oceania"
+  },
+  {
+    "input": "#2b55b3",
+    "output": "Oceania"
+  },
+  {
+    "input": "#4776FF",
+    "output": "Thunder"
+  },
+  {
+    "input": "#4776ff",
+    "output": "Thunder"
+  },
+  {
+    "input": "#719AFC",
+    "output": "Anchovy"
+  },
+  {
+    "input": "#719afc",
+    "output": "Anchovy"
+  },
+  {
+    "input": "#007AB8",
+    "output": "Damson"
+  },
+  {
+    "input": "#007ab8",
+    "output": "Damson"
+  },
+  {
+    "input": "#00A4FF",
+    "output": "Malibu"
+  },
+  {
+    "input": "#00a4ff",
+    "output": "Malibu"
+  },
+  {
+    "input": "#4FBEFE",
+    "output": "Sardine"
+  },
+  {
+    "input": "#4fbefe",
+    "output": "Sardine"
+  },
+  {
+    "input": "#10B1AE",
+    "output": "Zinc"
+  },
+  {
+    "input": "#10b1ae",
+    "output": "Zinc"
+  },
+  {
+    "input": "#0ADCD9",
+    "output": "Turtle"
+  },
+  {
+    "input": "#0adcd9",
+    "output": "Turtle"
+  },
+  {
+    "input": "#5CDFEA",
+    "output": "Lichen"
+  },
+  {
+    "input": "#5cdfea",
+    "output": "Lichen"
+  },
+  {
+    "input": "#12C78F",
+    "output": "Guac"
+  },
+  {
+    "input": "#12c78f",
+    "output": "Guac"
+  },
+  {
+    "input": "#00FFB2",
+    "output": "Julep"
+  },
+  {
+    "input": "#00ffb2",
+    "output": "Julep"
+  },
+  {
+    "input": "#68FFD6",
+    "output": "Bok"
+  },
+  {
+    "input": "#68ffd6",
+    "output": "Bok"
+  },
+  {
+    "input": "#F5EF34",
+    "output": "Mustard"
+  },
+  {
+    "input": "#f5ef34",
+    "output": "Mustard"
+  },
+  {
+    "input": "#E8FF27",
+    "output": "Citron"
+  },
+  {
+    "input": "#e8ff27",
+    "output": "Citron"
+  },
+  {
+    "input": "#E8FE96",
+    "output": "Zest"
+  },
+  {
+    "input": "#e8fe96",
+    "output": "Zest"
+  },
+  {
+    "input": "#FFFAF1",
+    "output": "Butter"
+  },
+  {
+    "input": "#fffaf1",
+    "output": "Butter"
+  },
+  {
+    "input": "#201F26",
+    "output": "Pepper"
+  },
+  {
+    "input": "#201f26",
+    "output": "Pepper"
+  },
+  {
+    "input": "#2D2C36",
+    "output": "BBQ"
+  },
+  {
+    "input": "#2d2c36",
+    "output": "BBQ"
+  },
+  {
+    "input": "#3A3943",
+    "output": "Char"
+  },
+  {
+    "input": "#3a3943",
+    "output": "Char"
+  },
+  {
+    "input": "#4D4C57",
+    "output": "Iron"
+  },
+  {
+    "input": "#4d4c57",
+    "output": "Iron"
+  },
+  {
+    "input": "#605F6B",
+    "output": "Oyster"
+  },
+  {
+    "input": "#605f6b",
+    "output": "Oyster"
+  },
+  {
+    "input": "#858392",
+    "output": "Squid"
+  },
+  {
+    "input": "#858392",
+    "output": "Squid"
+  },
+  {
+    "input": "#A2A0AD",
+    "output": "Steam"
+  },
+  {
+    "input": "#a2a0ad",
+    "output": "Steam"
+  },
+  {
+    "input": "#BFBCC8",
+    "output": "Smoke"
+  },
+  {
+    "input": "#bfbcc8",
+    "output": "Smoke"
+  },
+  {
+    "input": "#D6D3DC",
+    "output": "Steep"
+  },
+  {
+    "input": "#d6d3dc",
+    "output": "Steep"
+  },
+  {
+    "input": "#ECEBF0",
+    "output": "Sash"
+  },
+  {
+    "input": "#ecebf0",
+    "output": "Sash"
+  },
+  {
+    "input": "#F7F6FB",
+    "output": "Salt"
+  },
+  {
+    "input": "#f7f6fb",
+    "output": "Salt"
+  },
+  {
+    "input": "#F1F0F5",
+    "output": "Soda"
+  },
+  {
+    "input": "#f1f0f5",
+    "output": "Soda"
+  },
+  {
+    "input": "#5B40EC",
+    "output": "Darple"
+  },
+  {
+    "input": "#5b40ec",
+    "output": "Darple"
+  },
+  {
+    "input": "#7B62FF",
+    "output": "Larple"
+  },
+  {
+    "input": "#7b62ff",
+    "output": "Larple"
+  },
+  {
+    "input": "#00A475",
+    "output": "Pickle"
+  },
+  {
+    "input": "#00a475",
+    "output": "Pickle"
+  },
+  {
+    "input": "#18463D",
+    "output": "Gator"
+  },
+  {
+    "input": "#18463d",
+    "output": "Gator"
+  },
+  {
+    "input": "#1C3634",
+    "output": "Spinach"
+  },
+  {
+    "input": "#1c3634",
+    "output": "Spinach"
+  },
+  {
+    "input": "#AB2454",
+    "output": "Pom"
+  },
+  {
+    "input": "#ab2454",
+    "output": "Pom"
+  },
+  {
+    "input": "#582238",
+    "output": "Steak"
+  },
+  {
+    "input": "#582238",
+    "output": "Steak"
+  },
+  {
+    "input": "#412130",
+    "output": "Toast"
+  },
+  {
+    "input": "#412130",
+    "output": "Toast"
+  },
+  {
+    "input": "#00FFFC",
+    "output": "Ice"
+  },
+  {
+    "input": "#00fffc",
+    "output": "Ice"
+  },
+  {
+    "input": "#FF73FF",
+    "output": "Pinxy"
+  },
+  {
+    "input": "#ff73ff",
+    "output": "Pinxy"
+  },
+  {
+    "input": "#00FFD7",
+    "output": "Minty"
+  },
+  {
+    "input": "#00ffd7",
+    "output": "Minty"
+  },
+  {
+    "input": "#A67F6C",
+    "output": "Tahini"
+  },
+  {
+    "input": "#a67f6c",
+    "output": "Tahini"
+  },
+  {
+    "input": "#D9825E",
+    "output": "Tandoor"
+  },
+  {
+    "input": "#d9825e",
+    "output": "Tandoor"
+  },
+  {
+    "input": "#D99A86",
+    "output": "Bisque"
+  },
+  {
+    "input": "#d99a86",
+    "output": "Bisque"
+  },
+  {
+    "input": "#4EBEA0",
+    "output": "Mojito"
+  },
+  {
+    "input": "#4ebea0",
+    "output": "Mojito"
+  },
+  {
+    "input": "#A8DCD0",
+    "output": "Dew"
+  },
+  {
+    "input": "#a8dcd0",
+    "output": "Dew"
+  },
+  {
+    "input": "#C36789",
+    "output": "Guava"
+  },
+  {
+    "input": "#c36789",
+    "output": "Guava"
+  },
+  {
+    "input": "#DFB3C6",
+    "output": "Sakura"
+  },
+  {
+    "input": "#dfb3c6",
+    "output": "Sakura"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "fixture": "required",
+  "argv": [
+    "child"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root child [flags]\n\nFlags:\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --foo1 string   \n      --foo2 string\n\n",
+  "err": "Error: required flag(s) \"foo1\", \"foo2\" not set\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "required flag(s) \"foo1\", \"foo2\" not set",
+  "command_path": "root child",
+  "changed_flags": []
+}

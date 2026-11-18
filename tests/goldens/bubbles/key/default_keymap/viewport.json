@@ -1,0 +1,91 @@
+[
+  {
+    "field": "PageDown",
+    "keys": [
+      "pgdown",
+      "space",
+      "f"
+    ],
+    "keys_nil": false,
+    "help_key": "f/pgdn",
+    "help_desc": "page down",
+    "enabled": true
+  },
+  {
+    "field": "PageUp",
+    "keys": [
+      "pgup",
+      "b"
+    ],
+    "keys_nil": false,
+    "help_key": "b/pgup",
+    "help_desc": "page up",
+    "enabled": true
+  },
+  {
+    "field": "HalfPageUp",
+    "keys": [
+      "u",
+      "ctrl+u"
+    ],
+    "keys_nil": false,
+    "help_key": "u",
+    "help_desc": "½ page up",
+    "enabled": true
+  },
+  {
+    "field": "HalfPageDown",
+    "keys": [
+      "d",
+      "ctrl+d"
+    ],
+    "keys_nil": false,
+    "help_key": "d",
+    "help_desc": "½ page down",
+    "enabled": true
+  },
+  {
+    "field": "Down",
+    "keys": [
+      "down",
+      "j"
+    ],
+    "keys_nil": false,
+    "help_key": "↓/j",
+    "help_desc": "down",
+    "enabled": true
+  },
+  {
+    "field": "Up",
+    "keys": [
+      "up",
+      "k"
+    ],
+    "keys_nil": false,
+    "help_key": "↑/k",
+    "help_desc": "up",
+    "enabled": true
+  },
+  {
+    "field": "Left",
+    "keys": [
+      "left",
+      "h"
+    ],
+    "keys_nil": false,
+    "help_key": "←/h",
+    "help_desc": "move left",
+    "enabled": true
+  },
+  {
+    "field": "Right",
+    "keys": [
+      "right",
+      "l"
+    ],
+    "keys_nil": false,
+    "help_key": "→/l",
+    "help_desc": "move right",
+    "enabled": true
+  }
+]

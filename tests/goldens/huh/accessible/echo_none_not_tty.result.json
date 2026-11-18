@@ -1,0 +1,5 @@
+{
+  "error": "password asking needs a tty",
+  "stdin": "secret\n",
+  "value": ""
+}

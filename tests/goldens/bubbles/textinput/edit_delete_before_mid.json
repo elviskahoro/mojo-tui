@@ -1,0 +1,16 @@
+[
+  {
+    "step": "SetValue(\"hello world\") SetCursor(6)",
+    "value": "hello world",
+    "position": 6,
+    "err": "",
+    "view_plain": "> hello world"
+  },
+  {
+    "step": "ctrl+u",
+    "value": "world",
+    "position": 0,
+    "err": "",
+    "view_plain": "> world"
+  }
+]

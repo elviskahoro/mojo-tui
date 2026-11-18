@@ -1,0 +1,5 @@
+level=debug msg="d x"
+level=info msg="i 1"
+level=warn msg="w [1]"
+level=error msg="e \"q\""
+level=info msg="a=2"

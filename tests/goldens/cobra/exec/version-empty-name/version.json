@@ -1,0 +1,20 @@
+{
+  "fixture": "version-empty-name",
+  "argv": [
+    "--version"
+  ],
+  "writers": "set",
+  "out": " version 1.0.0\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "",
+  "changed_flags": [
+    {
+      "name": "version",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

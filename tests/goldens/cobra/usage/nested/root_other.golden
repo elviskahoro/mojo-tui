@@ -1,0 +1,10 @@
+Usage:
+  root other [flags]
+
+Aliases:
+  other, oth, o
+
+Global Flags:
+      --bar[=true|false]       parent bar usage
+  -c, --config file            config file
+  -v, --verbose[=true|false]   verbose output

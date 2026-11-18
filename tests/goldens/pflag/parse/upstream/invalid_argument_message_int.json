@@ -1,0 +1,62 @@
+{
+  "input": {
+    "name": "invalid_argument_message_int",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "int",
+        "name": "int",
+        "usage": ""
+      }
+    ],
+    "args": [
+      "--int=x"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"x\" for \"--int\" flag: must be an integer",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "int",
+      "value": "x",
+      "cause": "must be an integer"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "int"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "int",
+        "shorthand": "",
+        "type": "int",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      }
+    ],
+    "flag_usages": "      --int int   \n"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "fixture": "simple",
+  "argv": [
+    "man",
+    "x"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  simple man [flags]\n\nFlags:\n  -h, --help[=true|false]   help for man\n\n",
+  "err": "Error: unknown command \"x\" for \"simple man\"\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"x\" for \"simple man\"",
+  "command_path": "simple man",
+  "changed_flags": []
+}

@@ -1,0 +1,10 @@
+{
+  "title": "TrimSpace",
+  "cases": [
+    {"input":"a  \nb \n  c  ","output":"a\nb\n  c"},
+    {"input":"  \n","output":"\n"},
+    {"input":"x","output":"x"},
+    {"input":"a\t \n","output":"a\t\n"},
+    {"input":"","output":""}
+  ]
+}

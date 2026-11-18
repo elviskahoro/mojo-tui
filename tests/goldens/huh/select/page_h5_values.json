@@ -1,0 +1,34 @@
+{
+  "01_initial": {
+    "hovered": "Qux",
+    "value": "Qux"
+  },
+  "02_G_bottom": {
+    "hovered": "Ping",
+    "value": "Qux"
+  },
+  "03_g_top": {
+    "hovered": "Qux",
+    "value": "Qux"
+  },
+  "04_ctrl_d": {
+    "hovered": "Quux",
+    "value": "Quux"
+  },
+  "05_ctrl_u_x10": {
+    "hovered": "Qux",
+    "value": "Qux"
+  },
+  "06_ctrl_d_x10": {
+    "hovered": "Plugh",
+    "value": "Plugh"
+  },
+  "07_end": {
+    "hovered": "Ping",
+    "value": "Plugh"
+  },
+  "08_home": {
+    "hovered": "Qux",
+    "value": "Qux"
+  }
+}

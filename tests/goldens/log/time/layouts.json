@@ -1,0 +1,397 @@
+{
+  "cases": [
+    {
+      "layout": "2006/01/02 15:04:05",
+      "formatted": {
+        "ist_+0530": "2024/02/29 00:05:09",
+        "noon_utc": "2010/01/01 12:00:00",
+        "pst_-0800": "1999/12/31 23:59:59",
+        "unnamed_zone": "2001/07/04 12:00:00",
+        "utc_fixed": "2023/09/14 13:45:30",
+        "year2_zero": "0002/01/01 00:00:00"
+      }
+    },
+    {
+      "layout": "01/02 03:04:05PM '06 -0700",
+      "formatted": {
+        "ist_+0530": "02/29 12:05:09AM '24 +0530",
+        "noon_utc": "01/01 12:00:00PM '10 +0000",
+        "pst_-0800": "12/31 11:59:59PM '99 -0800",
+        "unnamed_zone": "07/04 12:00:00PM '01 -0330",
+        "utc_fixed": "09/14 01:45:30PM '23 +0000",
+        "year2_zero": "01/01 12:00:00AM '02 +0000"
+      }
+    },
+    {
+      "layout": "Mon Jan _2 15:04:05 2006",
+      "formatted": {
+        "ist_+0530": "Thu Feb 29 00:05:09 2024",
+        "noon_utc": "Fri Jan  1 12:00:00 2010",
+        "pst_-0800": "Fri Dec 31 23:59:59 1999",
+        "unnamed_zone": "Wed Jul  4 12:00:00 2001",
+        "utc_fixed": "Thu Sep 14 13:45:30 2023",
+        "year2_zero": "Tue Jan  1 00:00:00 0002"
+      }
+    },
+    {
+      "layout": "Mon Jan _2 15:04:05 MST 2006",
+      "formatted": {
+        "ist_+0530": "Thu Feb 29 00:05:09 IST 2024",
+        "noon_utc": "Fri Jan  1 12:00:00 UTC 2010",
+        "pst_-0800": "Fri Dec 31 23:59:59 PST 1999",
+        "unnamed_zone": "Wed Jul  4 12:00:00 -0330 2001",
+        "utc_fixed": "Thu Sep 14 13:45:30 UTC 2023",
+        "year2_zero": "Tue Jan  1 00:00:00 UTC 0002"
+      }
+    },
+    {
+      "layout": "Mon Jan 02 15:04:05 -0700 2006",
+      "formatted": {
+        "ist_+0530": "Thu Feb 29 00:05:09 +0530 2024",
+        "noon_utc": "Fri Jan 01 12:00:00 +0000 2010",
+        "pst_-0800": "Fri Dec 31 23:59:59 -0800 1999",
+        "unnamed_zone": "Wed Jul 04 12:00:00 -0330 2001",
+        "utc_fixed": "Thu Sep 14 13:45:30 +0000 2023",
+        "year2_zero": "Tue Jan 01 00:00:00 +0000 0002"
+      }
+    },
+    {
+      "layout": "02 Jan 06 15:04 MST",
+      "formatted": {
+        "ist_+0530": "29 Feb 24 00:05 IST",
+        "noon_utc": "01 Jan 10 12:00 UTC",
+        "pst_-0800": "31 Dec 99 23:59 PST",
+        "unnamed_zone": "04 Jul 01 12:00 -0330",
+        "utc_fixed": "14 Sep 23 13:45 UTC",
+        "year2_zero": "01 Jan 02 00:00 UTC"
+      }
+    },
+    {
+      "layout": "02 Jan 06 15:04 -0700",
+      "formatted": {
+        "ist_+0530": "29 Feb 24 00:05 +0530",
+        "noon_utc": "01 Jan 10 12:00 +0000",
+        "pst_-0800": "31 Dec 99 23:59 -0800",
+        "unnamed_zone": "04 Jul 01 12:00 -0330",
+        "utc_fixed": "14 Sep 23 13:45 +0000",
+        "year2_zero": "01 Jan 02 00:00 +0000"
+      }
+    },
+    {
+      "layout": "Monday, 02-Jan-06 15:04:05 MST",
+      "formatted": {
+        "ist_+0530": "Thursday, 29-Feb-24 00:05:09 IST",
+        "noon_utc": "Friday, 01-Jan-10 12:00:00 UTC",
+        "pst_-0800": "Friday, 31-Dec-99 23:59:59 PST",
+        "unnamed_zone": "Wednesday, 04-Jul-01 12:00:00 -0330",
+        "utc_fixed": "Thursday, 14-Sep-23 13:45:30 UTC",
+        "year2_zero": "Tuesday, 01-Jan-02 00:00:00 UTC"
+      }
+    },
+    {
+      "layout": "Mon, 02 Jan 2006 15:04:05 MST",
+      "formatted": {
+        "ist_+0530": "Thu, 29 Feb 2024 00:05:09 IST",
+        "noon_utc": "Fri, 01 Jan 2010 12:00:00 UTC",
+        "pst_-0800": "Fri, 31 Dec 1999 23:59:59 PST",
+        "unnamed_zone": "Wed, 04 Jul 2001 12:00:00 -0330",
+        "utc_fixed": "Thu, 14 Sep 2023 13:45:30 UTC",
+        "year2_zero": "Tue, 01 Jan 0002 00:00:00 UTC"
+      }
+    },
+    {
+      "layout": "Mon, 02 Jan 2006 15:04:05 -0700",
+      "formatted": {
+        "ist_+0530": "Thu, 29 Feb 2024 00:05:09 +0530",
+        "noon_utc": "Fri, 01 Jan 2010 12:00:00 +0000",
+        "pst_-0800": "Fri, 31 Dec 1999 23:59:59 -0800",
+        "unnamed_zone": "Wed, 04 Jul 2001 12:00:00 -0330",
+        "utc_fixed": "Thu, 14 Sep 2023 13:45:30 +0000",
+        "year2_zero": "Tue, 01 Jan 0002 00:00:00 +0000"
+      }
+    },
+    {
+      "layout": "2006-01-02T15:04:05Z07:00",
+      "formatted": {
+        "ist_+0530": "2024-02-29T00:05:09+05:30",
+        "noon_utc": "2010-01-01T12:00:00Z",
+        "pst_-0800": "1999-12-31T23:59:59-08:00",
+        "unnamed_zone": "2001-07-04T12:00:00-03:30",
+        "utc_fixed": "2023-09-14T13:45:30Z",
+        "year2_zero": "0002-01-01T00:00:00Z"
+      }
+    },
+    {
+      "layout": "2006-01-02T15:04:05.999999999Z07:00",
+      "formatted": {
+        "ist_+0530": "2024-02-29T00:05:09.000001+05:30",
+        "noon_utc": "2010-01-01T12:00:00Z",
+        "pst_-0800": "1999-12-31T23:59:59.999999999-08:00",
+        "unnamed_zone": "2001-07-04T12:00:00.5-03:30",
+        "utc_fixed": "2023-09-14T13:45:30.123456789Z",
+        "year2_zero": "0002-01-01T00:00:00Z"
+      }
+    },
+    {
+      "layout": "3:04PM",
+      "formatted": {
+        "ist_+0530": "12:05AM",
+        "noon_utc": "12:00PM",
+        "pst_-0800": "11:59PM",
+        "unnamed_zone": "12:00PM",
+        "utc_fixed": "1:45PM",
+        "year2_zero": "12:00AM"
+      }
+    },
+    {
+      "layout": "Jan _2 15:04:05",
+      "formatted": {
+        "ist_+0530": "Feb 29 00:05:09",
+        "noon_utc": "Jan  1 12:00:00",
+        "pst_-0800": "Dec 31 23:59:59",
+        "unnamed_zone": "Jul  4 12:00:00",
+        "utc_fixed": "Sep 14 13:45:30",
+        "year2_zero": "Jan  1 00:00:00"
+      }
+    },
+    {
+      "layout": "Jan _2 15:04:05.000",
+      "formatted": {
+        "ist_+0530": "Feb 29 00:05:09.000",
+        "noon_utc": "Jan  1 12:00:00.000",
+        "pst_-0800": "Dec 31 23:59:59.999",
+        "unnamed_zone": "Jul  4 12:00:00.500",
+        "utc_fixed": "Sep 14 13:45:30.123",
+        "year2_zero": "Jan  1 00:00:00.000"
+      }
+    },
+    {
+      "layout": "Jan _2 15:04:05.000000",
+      "formatted": {
+        "ist_+0530": "Feb 29 00:05:09.000001",
+        "noon_utc": "Jan  1 12:00:00.000000",
+        "pst_-0800": "Dec 31 23:59:59.999999",
+        "unnamed_zone": "Jul  4 12:00:00.500000",
+        "utc_fixed": "Sep 14 13:45:30.123456",
+        "year2_zero": "Jan  1 00:00:00.000000"
+      }
+    },
+    {
+      "layout": "Jan _2 15:04:05.000000000",
+      "formatted": {
+        "ist_+0530": "Feb 29 00:05:09.000001000",
+        "noon_utc": "Jan  1 12:00:00.000000000",
+        "pst_-0800": "Dec 31 23:59:59.999999999",
+        "unnamed_zone": "Jul  4 12:00:00.500000000",
+        "utc_fixed": "Sep 14 13:45:30.123456789",
+        "year2_zero": "Jan  1 00:00:00.000000000"
+      }
+    },
+    {
+      "layout": "2006-01-02 15:04:05",
+      "formatted": {
+        "ist_+0530": "2024-02-29 00:05:09",
+        "noon_utc": "2010-01-01 12:00:00",
+        "pst_-0800": "1999-12-31 23:59:59",
+        "unnamed_zone": "2001-07-04 12:00:00",
+        "utc_fixed": "2023-09-14 13:45:30",
+        "year2_zero": "0002-01-01 00:00:00"
+      }
+    },
+    {
+      "layout": "2006-01-02",
+      "formatted": {
+        "ist_+0530": "2024-02-29",
+        "noon_utc": "2010-01-01",
+        "pst_-0800": "1999-12-31",
+        "unnamed_zone": "2001-07-04",
+        "utc_fixed": "2023-09-14",
+        "year2_zero": "0002-01-01"
+      }
+    },
+    {
+      "layout": "15:04:05",
+      "formatted": {
+        "ist_+0530": "00:05:09",
+        "noon_utc": "12:00:00",
+        "pst_-0800": "23:59:59",
+        "unnamed_zone": "12:00:00",
+        "utc_fixed": "13:45:30",
+        "year2_zero": "00:00:00"
+      }
+    },
+    {
+      "layout": "2006 01 02 15 04 05",
+      "formatted": {
+        "ist_+0530": "2024 02 29 00 05 09",
+        "noon_utc": "2010 01 01 12 00 00",
+        "pst_-0800": "1999 12 31 23 59 59",
+        "unnamed_zone": "2001 07 04 12 00 00",
+        "utc_fixed": "2023 09 14 13 45 30",
+        "year2_zero": "0002 01 01 00 00 00"
+      }
+    },
+    {
+      "layout": "06 1 2 3 4 5",
+      "formatted": {
+        "ist_+0530": "24 2 29 12 5 9",
+        "noon_utc": "10 1 1 12 0 0",
+        "pst_-0800": "99 12 31 11 59 59",
+        "unnamed_zone": "01 7 4 12 0 0",
+        "utc_fixed": "23 9 14 1 45 30",
+        "year2_zero": "02 1 1 12 0 0"
+      }
+    },
+    {
+      "layout": "Jan January Mon Monday",
+      "formatted": {
+        "ist_+0530": "Feb February Thu Thursday",
+        "noon_utc": "Jan January Fri Friday",
+        "pst_-0800": "Dec December Fri Friday",
+        "unnamed_zone": "Jul July Wed Wednesday",
+        "utc_fixed": "Sep September Thu Thursday",
+        "year2_zero": "Jan January Tue Tuesday"
+      }
+    },
+    {
+      "layout": "_2 __2 002",
+      "formatted": {
+        "ist_+0530": "29  60 060",
+        "noon_utc": " 1   1 001",
+        "pst_-0800": "31 365 365",
+        "unnamed_zone": " 4 185 185",
+        "utc_fixed": "14 257 257",
+        "year2_zero": " 1   1 001"
+      }
+    },
+    {
+      "layout": "3:04:05PM pm",
+      "formatted": {
+        "ist_+0530": "12:05:09AM am",
+        "noon_utc": "12:00:00PM pm",
+        "pst_-0800": "11:59:59PM pm",
+        "unnamed_zone": "12:00:00PM pm",
+        "utc_fixed": "1:45:30PM pm",
+        "year2_zero": "12:00:00AM am"
+      }
+    },
+    {
+      "layout": "15:04:05.000",
+      "formatted": {
+        "ist_+0530": "00:05:09.000",
+        "noon_utc": "12:00:00.000",
+        "pst_-0800": "23:59:59.999",
+        "unnamed_zone": "12:00:00.500",
+        "utc_fixed": "13:45:30.123",
+        "year2_zero": "00:00:00.000"
+      }
+    },
+    {
+      "layout": "15:04:05.999",
+      "formatted": {
+        "ist_+0530": "00:05:09",
+        "noon_utc": "12:00:00",
+        "pst_-0800": "23:59:59.999",
+        "unnamed_zone": "12:00:00.5",
+        "utc_fixed": "13:45:30.123",
+        "year2_zero": "00:00:00"
+      }
+    },
+    {
+      "layout": "15:04:05.000000",
+      "formatted": {
+        "ist_+0530": "00:05:09.000001",
+        "noon_utc": "12:00:00.000000",
+        "pst_-0800": "23:59:59.999999",
+        "unnamed_zone": "12:00:00.500000",
+        "utc_fixed": "13:45:30.123456",
+        "year2_zero": "00:00:00.000000"
+      }
+    },
+    {
+      "layout": "15:04:05.999999999",
+      "formatted": {
+        "ist_+0530": "00:05:09.000001",
+        "noon_utc": "12:00:00",
+        "pst_-0800": "23:59:59.999999999",
+        "unnamed_zone": "12:00:00.5",
+        "utc_fixed": "13:45:30.123456789",
+        "year2_zero": "00:00:00"
+      }
+    },
+    {
+      "layout": "15:04:05,000",
+      "formatted": {
+        "ist_+0530": "00:05:09,000",
+        "noon_utc": "12:00:00,000",
+        "pst_-0800": "23:59:59,999",
+        "unnamed_zone": "12:00:00,500",
+        "utc_fixed": "13:45:30,123",
+        "year2_zero": "00:00:00,000"
+      }
+    },
+    {
+      "layout": "Z07:00 Z0700 Z07 -07:00 -0700 -07 -07:00:00 Z07:00:00",
+      "formatted": {
+        "ist_+0530": "+05:30 +0530 +05 +05:30 +0530 +05 +05:30:00 +05:30:00",
+        "noon_utc": "Z Z Z +00:00 +0000 +00 +00:00:00 Z",
+        "pst_-0800": "-08:00 -0800 -08 -08:00 -0800 -08 -08:00:00 -08:00:00",
+        "unnamed_zone": "-03:30 -0330 -03 -03:30 -0330 -03 -03:30:00 -03:30:00",
+        "utc_fixed": "Z Z Z +00:00 +0000 +00 +00:00:00 Z",
+        "year2_zero": "Z Z Z +00:00 +0000 +00 +00:00:00 Z"
+      }
+    },
+    {
+      "layout": "MST",
+      "formatted": {
+        "ist_+0530": "IST",
+        "noon_utc": "UTC",
+        "pst_-0800": "PST",
+        "unnamed_zone": "-0330",
+        "utc_fixed": "UTC",
+        "year2_zero": "UTC"
+      }
+    },
+    {
+      "layout": "literal text 2006",
+      "formatted": {
+        "ist_+0530": "literal text 2024",
+        "noon_utc": "literal text 2010",
+        "pst_-0800": "literal text 1999",
+        "unnamed_zone": "literal text 2001",
+        "utc_fixed": "literal text 2023",
+        "year2_zero": "literal text 0002"
+      }
+    },
+    {
+      "layout": "",
+      "formatted": {
+        "ist_+0530": "",
+        "noon_utc": "",
+        "pst_-0800": "",
+        "unnamed_zone": "",
+        "utc_fixed": "",
+        "year2_zero": ""
+      }
+    },
+    {
+      "layout": "2006-01-02T15:04:05Z07:00 [MST]",
+      "formatted": {
+        "ist_+0530": "2024-02-29T00:05:09+05:30 [IST]",
+        "noon_utc": "2010-01-01T12:00:00Z [UTC]",
+        "pst_-0800": "1999-12-31T23:59:59-08:00 [PST]",
+        "unnamed_zone": "2001-07-04T12:00:00-03:30 [-0330]",
+        "utc_fixed": "2023-09-14T13:45:30Z [UTC]",
+        "year2_zero": "0002-01-01T00:00:00Z [UTC]"
+      }
+    }
+  ],
+  "inputs": {
+    "ist_+0530": "2024-02-29T00:05:09.000001+05:30",
+    "noon_utc": "2010-01-01T12:00:00Z",
+    "pst_-0800": "1999-12-31T23:59:59.999999999-08:00",
+    "unnamed_zone": "2001-07-04T12:00:00.5-03:30",
+    "utc_fixed": "2023-09-14T13:45:30.123456789Z",
+    "year2_zero": "0002-01-01T00:00:00Z"
+  }
+}

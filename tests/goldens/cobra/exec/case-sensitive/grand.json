@@ -1,0 +1,15 @@
+{
+  "fixture": "case-sensitive",
+  "argv": [
+    "child",
+    "grandchild"
+  ],
+  "writers": "set",
+  "out": "run: root child args=[\"grandchild\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root child",
+  "changed_flags": []
+}

@@ -1,0 +1,68 @@
+{
+  "input": {
+    "name": "valid_then_invalid",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "ipMask",
+        "name": "flag",
+        "short": "f",
+        "default": "255.255.0.0",
+        "usage": "the flag"
+      }
+    ],
+    "args": [
+      "--flag=255.255.255.0",
+      "--flag=::",
+      "pos"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"::\" for \"-f, --flag\" flag: failed to parse IP mask: \"::\"",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "flag",
+      "value": "::",
+      "cause": "failed to parse IP mask: \"::\""
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "flag"
+    ],
+    "visit_order": [
+      "flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "flag",
+        "shorthand": "f",
+        "type": "ipMask",
+        "value": "ffffff00",
+        "def_value": "ffff0000",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "ffffff00"
+        }
+      }
+    ],
+    "flag_usages": "  -f, --flag ipMask   the flag (default ffff0000)\n"
+  }
+}

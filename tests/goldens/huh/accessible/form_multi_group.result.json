@@ -1,0 +1,15 @@
+{
+  "color": "Blue",
+  "error": null,
+  "name": "Ada",
+  "ok": true,
+  "results": {
+    "color": null,
+    "name": null,
+    "ok": null,
+    "toppings": null
+  },
+  "toppings": [
+    "Cheese"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "fixture": "prefix",
+  "argv": [
+    "ACM"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "Error: unknown command \"ACM\" for \"root\"\n\nDid you mean this?\n\taCmd\n\nRun 'root --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"ACM\" for \"root\"\n\nDid you mean this?\n\taCmd\n",
+  "command_path": "root",
+  "changed_flags": []
+}

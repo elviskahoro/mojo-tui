@@ -1,0 +1,10 @@
+{
+  "TestChinesePlaceholder": {
+    "actual": "\u001b[37m> \u001b[m\u001b[38;5;240m输\u001b[m\u001b[38;5;240m入消息...\u0000\u0000\u0000\u0000\u001b[m\u001b[38;5;240m          \u001b[m",
+    "upstream_expected": "> 输入消息...       "
+  },
+  "TestPlaceholderTruncate": {
+    "actual": "\u001b[37m> \u001b[m\u001b[38;5;240mA\u001b[m\u001b[38;5;240m very long\u001b[m\u001b[38;5;240m\u001b[m",
+    "upstream_expected": "> A very …"
+  }
+}

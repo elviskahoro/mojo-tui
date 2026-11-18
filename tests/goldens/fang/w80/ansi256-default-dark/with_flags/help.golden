@@ -1,0 +1,32 @@
+
+  [38;5;253mLong help[m                                                                     
+         
+  [1;38;5;63mUSAGE[m  
+         
+  [48;5;17m                              [m
+  [48;5;17m  [m[38;5;253;48;5;17m[38;5;63;48;5;17msimple[m[38;5;59;48;5;17m [command][m[38;5;59;48;5;17m [--flags][m[m[48;5;17m  [m
+  [48;5;17m                              [m
+            
+  [1;38;5;63mCOMMANDS[m  
+            
+    [38;5;212mcompletion[m[38;5;59m [command][m  [38;5;253mGenerate the autocompletion script for the specified shell[m
+    [38;5;212mhelp[m[38;5;59m [command][m        [38;5;253mHelp about any command[m
+         
+  [1;38;5;63mFLAGS[m  
+         
+    [38;5;42m--bool1[m               [38;5;253mA bool flag[m
+    [38;5;42m--bool2[m               [38;5;253mA bool flag[m[38;5;102m (true)[m
+    [38;5;42m-b --bool3[m            [38;5;253mA bool flag[m[38;5;102m (true)[m
+    [38;5;42m--float1[m              [38;5;253mA float flag[m
+    [38;5;42m--float2[m              [38;5;253mA float flag[m[38;5;102m (10)[m
+    [38;5;42m-f --float3[m           [38;5;253mA float flag[m[38;5;102m (10)[m
+    [38;5;42m-h --help[m             [38;5;253mHelp for simple[m
+    [38;5;42m--int1[m                [38;5;253mAn int flag[m
+    [38;5;42m--int2[m                [38;5;253mAn int flag[m[38;5;102m (10)[m
+    [38;5;42m-i --int3[m             [38;5;253mAn int flag[m[38;5;102m (10)[m
+    [38;5;42m--no-help[m             
+    [38;5;42m--string1[m             [38;5;253mA string flag[m[38;5;102m (default-value)[m
+    [38;5;42m--string2[m             [38;5;253mA string flag[m
+    [38;5;42m-s --string3[m          [38;5;253mA string flag[m
+    [38;5;42m-v --version[m          [38;5;253mVersion for simple[m
+

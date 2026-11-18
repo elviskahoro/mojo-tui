@@ -1,0 +1,475 @@
+{
+  "read": [
+    {
+      "error": "EOF",
+      "input": "",
+      "record": null
+    },
+    {
+      "error": null,
+      "input": "a",
+      "record": [
+        "a"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "a,b",
+      "record": [
+        "a",
+        "b"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "a,b\n",
+      "record": [
+        "a",
+        "b"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "a,b\nc,d",
+      "record": [
+        "a",
+        "b"
+      ],
+      "second_error": null,
+      "second_record": [
+        "c",
+        "d"
+      ]
+    },
+    {
+      "error": null,
+      "input": "\"a,b\",c",
+      "record": [
+        "a,b",
+        "c"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "\"a\"\"b\"",
+      "record": [
+        "a\"b"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": "parse error on line 1, column 2: bare \" in non-quoted-field",
+      "input": "a\"b",
+      "record": null
+    },
+    {
+      "error": "parse error on line 1, column 14: extraneous or missing \" in quoted-field",
+      "input": "\"unterminated",
+      "record": null
+    },
+    {
+      "error": "parse error on line 1, column 3: extraneous or missing \" in quoted-field",
+      "input": "\"a\"b",
+      "record": null
+    },
+    {
+      "error": null,
+      "input": " a, b ",
+      "record": [
+        " a",
+        " b "
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "a,,b",
+      "record": [
+        "a",
+        "",
+        "b"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": ",",
+      "record": [
+        "",
+        ""
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "\"\"",
+      "record": [
+        ""
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "\"a\r\nb\"",
+      "record": [
+        "a\nb"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "a\r\nb",
+      "record": [
+        "a"
+      ],
+      "second_error": null,
+      "second_record": [
+        "b"
+      ]
+    },
+    {
+      "error": "parse error on line 1, column 3: extraneous or missing \" in quoted-field",
+      "input": "\"x\"y",
+      "record": null
+    },
+    {
+      "error": "parse error on line 1, column 5: extraneous or missing \" in quoted-field",
+      "input": "a,\"b",
+      "record": [
+        "a"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": "EOF",
+      "input": "\n",
+      "record": null
+    },
+    {
+      "error": null,
+      "input": "\n\na",
+      "record": [
+        "a"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "\"a\nb\",c\nd",
+      "record": [
+        "a\nb",
+        "c"
+      ],
+      "second_error": "record on line 3: wrong number of fields",
+      "second_record": [
+        "d"
+      ]
+    },
+    {
+      "error": null,
+      "input": "\t",
+      "record": [
+        "\t"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "a\u0000b",
+      "record": [
+        "a\u0000b"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "é,ü",
+      "record": [
+        "é",
+        "ü"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "\"é\"",
+      "record": [
+        "é"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": "parse error on line 1, column 3: extraneous or missing \" in quoted-field",
+      "input": "\"a\" ",
+      "record": null
+    },
+    {
+      "error": "parse error on line 1, column 2: bare \" in non-quoted-field",
+      "input": " \"a\"",
+      "record": null
+    },
+    {
+      "error": "parse error on line 1, column 2: bare \" in non-quoted-field",
+      "input": "a\"",
+      "record": null
+    },
+    {
+      "error": "parse error on line 1, column 4: extraneous or missing \" in quoted-field",
+      "input": "\"\"\"",
+      "record": null
+    },
+    {
+      "error": "parse error on line 1, column 7: extraneous or missing \" in quoted-field",
+      "input": "\"a,b,c",
+      "record": null
+    },
+    {
+      "error": "record on line 1; parse error on line 2, column 2: extraneous or missing \" in quoted-field",
+      "input": "a,b,\"c\nd",
+      "record": [
+        "a",
+        "b"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "#comment",
+      "record": [
+        "#comment"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "a\rb",
+      "record": [
+        "a\rb"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "\"a\rb\"",
+      "record": [
+        "a\rb"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "1,2,3,4,5",
+      "record": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "x=1,\"y=2\"",
+      "record": [
+        "x=1",
+        "y=2"
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "=,=,=",
+      "record": [
+        "=",
+        "=",
+        "="
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "\"k=a,b \"",
+      "record": [
+        "k=a,b "
+      ],
+      "second_error": "EOF",
+      "second_record": null
+    },
+    {
+      "error": null,
+      "input": "a=1\nc=3",
+      "record": [
+        "a=1"
+      ],
+      "second_error": null,
+      "second_record": [
+        "c=3"
+      ]
+    }
+  ],
+  "write": [
+    {
+      "output": "\n",
+      "record": []
+    },
+    {
+      "output": "\n",
+      "record": [
+        ""
+      ]
+    },
+    {
+      "output": "a\n",
+      "record": [
+        "a"
+      ]
+    },
+    {
+      "output": "a,b\n",
+      "record": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "output": "\"a,b\"\n",
+      "record": [
+        "a,b"
+      ]
+    },
+    {
+      "output": "\"a\"\"b\"\n",
+      "record": [
+        "a\"b"
+      ]
+    },
+    {
+      "output": "\" lead\"\n",
+      "record": [
+        " lead"
+      ]
+    },
+    {
+      "output": "\"\tlead\"\n",
+      "record": [
+        "\tlead"
+      ]
+    },
+    {
+      "output": "trail \n",
+      "record": [
+        "trail "
+      ]
+    },
+    {
+      "output": "\"\\.\"\n",
+      "record": [
+        "\\."
+      ]
+    },
+    {
+      "output": "\"a\nb\"\n",
+      "record": [
+        "a\nb"
+      ]
+    },
+    {
+      "output": "\"a\rb\"\n",
+      "record": [
+        "a\rb"
+      ]
+    },
+    {
+      "output": ",\n",
+      "record": [
+        "",
+        ""
+      ]
+    },
+    {
+      "output": "é\n",
+      "record": [
+        "é"
+      ]
+    },
+    {
+      "output": "\" x\"\n",
+      "record": [
+        " x"
+      ]
+    },
+    {
+      "output": "\"　x\"\n",
+      "record": [
+        "　x"
+      ]
+    },
+    {
+      "output": "x \n",
+      "record": [
+        "x "
+      ]
+    },
+    {
+      "output": "k=v,\"a=1,2\"\n",
+      "record": [
+        "k=v",
+        "a=1,2"
+      ]
+    },
+    {
+      "output": "#c\n",
+      "record": [
+        "#c"
+      ]
+    },
+    {
+      "output": "\"a\r\nb\"\n",
+      "record": [
+        "a\r\nb"
+      ]
+    },
+    {
+      "output": "\"\"\"\",\"\"\"\"\"\"\n",
+      "record": [
+        "\"",
+        "\"\""
+      ]
+    },
+    {
+      "output": "\"\\.\",\\.x\n",
+      "record": [
+        "\\.",
+        "\\.x"
+      ]
+    }
+  ]
+}

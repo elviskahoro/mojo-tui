@@ -1,0 +1,4 @@
+[1;38;5;63mDEBUG[m slog debug
+[1;38;5;86mINFO[m  slog info
+[1;38;5;192mWARN[m  slog warn [2mfoo[m[2m=[mbar
+[1;38;5;204mERROR[m slog error [2mfoo[m[2m=[mbar

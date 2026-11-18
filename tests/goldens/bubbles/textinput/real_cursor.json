@@ -1,0 +1,46 @@
+{
+  "cursors": [
+    {
+      "case": "virtual cursor on, focused",
+      "nil": true,
+      "x": 0,
+      "y": 0,
+      "blink": false,
+      "shape": 0
+    },
+    {
+      "case": "real cursor, ascii end",
+      "nil": false,
+      "x": 5,
+      "y": 0,
+      "blink": true,
+      "shape": 0
+    },
+    {
+      "case": "real cursor, CJK value pos 2 (rune index, not cells)",
+      "nil": false,
+      "x": 4,
+      "y": 0,
+      "blink": true,
+      "shape": 0
+    },
+    {
+      "case": "real cursor, width 4 clamps x",
+      "nil": false,
+      "x": 6,
+      "y": 0,
+      "blink": true,
+      "shape": 0
+    },
+    {
+      "case": "real cursor, unfocused",
+      "nil": true,
+      "x": 0,
+      "y": 0,
+      "blink": false,
+      "shape": 0
+    }
+  ],
+  "unfocused_update_cmd": false,
+  "unfocused_update_value": ""
+}

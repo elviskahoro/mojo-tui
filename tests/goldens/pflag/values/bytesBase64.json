@@ -1,0 +1,234 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "bytesBase64",
+      "def_value": "",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag bytesBase64   usage text\n",
+      "getter": {
+        "value": ""
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "AQID",
+      "type": "bytesBase64",
+      "def_value": "AQID",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag bytesBase64   usage text (default AQID)\n",
+      "getter": {
+        "value": "010203"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "aGk=",
+      "type": "bytesBase64",
+      "def_value": "aGk=",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag bytesBase64   usage text (default aGk=)\n",
+      "getter": {
+        "value": "6869"
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "AQID",
+      "error": null,
+      "value": "AQID",
+      "getter": {
+        "value": "010203"
+      }
+    },
+    {
+      "input": "aGVsbG8=",
+      "error": null,
+      "value": "aGVsbG8=",
+      "getter": {
+        "value": "68656c6c6f"
+      }
+    },
+    {
+      "input": "/+8=",
+      "error": null,
+      "value": "/+8=",
+      "getter": {
+        "value": "ffef"
+      }
+    },
+    {
+      "input": "AA==",
+      "error": null,
+      "value": "AA==",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": "AQI",
+      "error": "illegal base64 data at input byte 0",
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    },
+    {
+      "input": "!!!!",
+      "error": "illegal base64 data at input byte 0",
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    },
+    {
+      "input": "aGVsbG8",
+      "error": "illegal base64 data at input byte 4",
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    },
+    {
+      "input": "A===",
+      "error": "illegal base64 data at input byte 1",
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    },
+    {
+      "input": "AQ==AQ==",
+      "error": "illegal base64 data at input byte 4",
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    },
+    {
+      "input": " AQID ",
+      "error": null,
+      "value": "AQID",
+      "getter": {
+        "value": "010203"
+      }
+    },
+    {
+      "input": "\tAQID",
+      "error": null,
+      "value": "AQID",
+      "getter": {
+        "value": "010203"
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    }
+  ],
+  "kind": "bytesBase64",
+  "sequential_value_set": [
+    {
+      "input": "AQID",
+      "error": null,
+      "value": "AQID",
+      "getter": {
+        "value": "010203"
+      }
+    },
+    {
+      "input": "aGVsbG8=",
+      "error": null,
+      "value": "aGVsbG8=",
+      "getter": {
+        "value": "68656c6c6f"
+      }
+    },
+    {
+      "input": "/+8=",
+      "error": null,
+      "value": "/+8=",
+      "getter": {
+        "value": "ffef"
+      }
+    },
+    {
+      "input": "AA==",
+      "error": null,
+      "value": "AA==",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": "AQI",
+      "error": "illegal base64 data at input byte 0",
+      "value": "AA==",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": "!!!!",
+      "error": "illegal base64 data at input byte 0",
+      "value": "AA==",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": "aGVsbG8",
+      "error": "illegal base64 data at input byte 4",
+      "value": "AA==",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": "A===",
+      "error": "illegal base64 data at input byte 1",
+      "value": "AA==",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": "AQ==AQ==",
+      "error": "illegal base64 data at input byte 4",
+      "value": "AA==",
+      "getter": {
+        "value": "00"
+      }
+    },
+    {
+      "input": " AQID ",
+      "error": null,
+      "value": "AQID",
+      "getter": {
+        "value": "010203"
+      }
+    },
+    {
+      "input": "\tAQID",
+      "error": null,
+      "value": "AQID",
+      "getter": {
+        "value": "010203"
+      }
+    },
+    {
+      "input": "",
+      "error": null,
+      "value": "",
+      "getter": {
+        "value": ""
+      }
+    }
+  ]
+}

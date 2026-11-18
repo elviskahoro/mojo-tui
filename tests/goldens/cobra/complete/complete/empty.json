@@ -1,0 +1,15 @@
+{
+  "fixture": "complete",
+  "argv": [
+    "__complete",
+    ""
+  ],
+  "writers": "set",
+  "out": "completion\tGenerate the autocompletion script for the specified shell\nd0\tdirective 0\nd1\tdirective 1\nd16\tdirective 16\nd2\tdirective 2\nd32\tdirective 32\nd4\tdirective 4\nd6\tdirective 6\nd63\tdirective 63\nd64\tdirective 64\nd8\tdirective 8\necho\tEcho args\nfgroups\tFlag groups\nfirst\tFirst command\nhelp\tHelp about any command\nmulti\tShorthand clusters\nnested\tNested parent\nnoparse\tNo flag parsing\npositional\tNo subcommands after args\nsecond\tSecond command\n:4\n",
+  "err": "Completion ended with directive: ShellCompDirectiveNoFileComp\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "prog __complete",
+  "changed_flags": []
+}

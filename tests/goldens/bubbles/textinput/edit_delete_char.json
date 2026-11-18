@@ -1,0 +1,72 @@
+[
+  {
+    "step": "SetValue(\"hello\") SetCursor(5)",
+    "value": "hello",
+    "position": 5,
+    "err": "",
+    "view_plain": "> hello "
+  },
+  {
+    "step": "backspace",
+    "value": "hell",
+    "position": 4,
+    "err": "",
+    "view_plain": "> hell "
+  },
+  {
+    "step": "backspace",
+    "value": "hel",
+    "position": 3,
+    "err": "",
+    "view_plain": "> hel "
+  },
+  {
+    "step": "ctrl+h",
+    "value": "he",
+    "position": 2,
+    "err": "",
+    "view_plain": "> he "
+  },
+  {
+    "step": "left",
+    "value": "he",
+    "position": 1,
+    "err": "",
+    "view_plain": "> he"
+  },
+  {
+    "step": "delete",
+    "value": "h",
+    "position": 1,
+    "err": "",
+    "view_plain": "> h "
+  },
+  {
+    "step": "ctrl+d",
+    "value": "h",
+    "position": 1,
+    "err": "",
+    "view_plain": "> h "
+  },
+  {
+    "step": "home",
+    "value": "h",
+    "position": 0,
+    "err": "",
+    "view_plain": "> h"
+  },
+  {
+    "step": "backspace",
+    "value": "h",
+    "position": 0,
+    "err": "",
+    "view_plain": "> h"
+  },
+  {
+    "step": "delete",
+    "value": "",
+    "position": 0,
+    "err": "",
+    "view_plain": ">  "
+  }
+]

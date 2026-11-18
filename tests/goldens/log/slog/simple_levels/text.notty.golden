@@ -1,0 +1,4 @@
+DEBUG slog debug
+INFO  slog info
+WARN  slog warn foo=bar
+ERROR slog error foo=bar

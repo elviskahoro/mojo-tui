@@ -1,0 +1,21 @@
+{
+  "fixture": "flaggroups-subcmd-inherited-required",
+  "argv": [
+    "subcmd",
+    "--e=foo"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  testcmd subcmd [flags]\n\nFlags:\n  -h, --help[=true|false]   help for subcmd\n      --subonly string\n\nGlobal Flags:\n      --e string   \n      --f string   \n      --g string\n\n",
+  "err": "Error: if any flags in the group [e f] are set they must all be set; missing [f]\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "if any flags in the group [e f] are set they must all be set; missing [f]",
+  "command_path": "testcmd subcmd",
+  "changed_flags": [
+    {
+      "name": "e",
+      "type": "string",
+      "value": "foo"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "input": {
+    "name": "parse_repeated",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "string",
+        "name": "s",
+        "usage": "string"
+      },
+      {
+        "kind": "bool",
+        "name": "b",
+        "usage": "bool"
+      }
+    ],
+    "pre_parses": [
+      [
+        "--s=first",
+        "--b",
+        "x",
+        "y"
+      ]
+    ],
+    "args": [
+      "--s=second"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 2,
+    "visit_all_order": [
+      "b",
+      "s"
+    ],
+    "visit_order": [
+      "b",
+      "s"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "b",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      },
+      {
+        "name": "s",
+        "shorthand": "",
+        "type": "string",
+        "value": "second",
+        "def_value": "",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "second"
+        }
+      }
+    ],
+    "flag_usages": "      --b[=true|false]   bool\n      --s string         string\n"
+  }
+}

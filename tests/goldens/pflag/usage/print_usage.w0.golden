@@ -1,0 +1,6 @@
+      --long-form[=true|false]    Some description
+      --long-form2[=true|false]   Some description
+                                    with multiline
+  -s, --long-name[=true|false]    Some description
+  -t, --long-name2[=true|false]   Some description with
+                                    multiline

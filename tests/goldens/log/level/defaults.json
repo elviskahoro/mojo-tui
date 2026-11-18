@@ -1,0 +1,24 @@
+{
+  "default_level": 0,
+  "default_prefix": "",
+  "default_time_format": "2006/01/02 15:04:05",
+  "formatters": {
+    "json": 1,
+    "logfmt": 2,
+    "text": 0
+  },
+  "keys": {
+    "caller": "caller",
+    "level": "level",
+    "message": "msg",
+    "prefix": "prefix",
+    "timestamp": "time"
+  },
+  "levels": {
+    "debug": -4,
+    "error": 8,
+    "fatal": 12,
+    "info": 0,
+    "warn": 4
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "setup": {
+    "height": 3,
+    "profile": "TrueColor",
+    "term": "xterm-256color",
+    "width": 10,
+    "writer": "bytes.Buffer (not a tty: no hard tabs, no backspace optimisation)"
+  },
+  "steps": [
+    {
+      "op": "Display(\"frame1\\nframe2\")",
+      "out": "\r\u001b[Jframe1\r\nframe2"
+    },
+    {
+      "op": "InsertAbove(\"log line\\nsecond\")",
+      "out": "\r\u001b[B\n\n\u001b[4A\u001b[2Llog line\u001b[K\r\nsecond\u001b[K\r\n"
+    },
+    {
+      "op": "InsertAbove(\"\")",
+      "out": ""
+    },
+    {
+      "op": "InsertAbove(long line wider than screen)",
+      "out": "\r\u001b[2B\n\n\n\u001b[5A\u001b[3L0123456789abcdefghijXYZ\u001b[K\r\n"
+    },
+    {
+      "op": "Display(\"frame1\\nframe3\")",
+      "out": "\n\u001b[5C3"
+    }
+  ]
+}

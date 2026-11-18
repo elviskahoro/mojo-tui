@@ -1,0 +1,52 @@
+[
+  {
+    "step": "SetValue(\"one\\ntwo words\")",
+    "value": "one\ntwo words",
+    "line": 1,
+    "column": 9,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 one                     \n┃   2 two words               \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "left",
+    "value": "one\ntwo words",
+    "line": 1,
+    "column": 8,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 one                     \n┃   2 two words               \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "left",
+    "value": "one\ntwo words",
+    "line": 1,
+    "column": 7,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 one                     \n┃   2 two words               \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+u",
+    "value": "one\nds",
+    "line": 1,
+    "column": 0,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 one                     \n┃   2 ds                      \n┃                             \n┃                             \n┃                             \n┃                             "
+  },
+  {
+    "step": "ctrl+u",
+    "value": "oneds",
+    "line": 0,
+    "column": 3,
+    "height": 6,
+    "scroll_y_offset": 0,
+    "selected_text": "",
+    "view_plain": "┃   1 oneds                   \n┃                             \n┃                             \n┃                             \n┃                             \n┃                             "
+  }
+]

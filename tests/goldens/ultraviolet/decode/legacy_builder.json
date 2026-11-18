@@ -1,0 +1,61 @@
+{
+  "all": 255,
+  "methods": [
+    {
+      "clear_from_0": 0,
+      "clear_from_all": 254,
+      "method": "CtrlAt",
+      "set_from_0": 1,
+      "set_from_all": 255
+    },
+    {
+      "clear_from_0": 0,
+      "clear_from_all": 253,
+      "method": "CtrlI",
+      "set_from_0": 2,
+      "set_from_all": 255
+    },
+    {
+      "clear_from_0": 0,
+      "clear_from_all": 251,
+      "method": "CtrlM",
+      "set_from_0": 4,
+      "set_from_all": 255
+    },
+    {
+      "clear_from_0": 0,
+      "clear_from_all": 247,
+      "method": "CtrlOpenBracket",
+      "set_from_0": 8,
+      "set_from_all": 255
+    },
+    {
+      "clear_from_0": 0,
+      "clear_from_all": 239,
+      "method": "Backspace",
+      "set_from_0": 16,
+      "set_from_all": 255
+    },
+    {
+      "clear_from_0": 0,
+      "clear_from_all": 223,
+      "method": "Find",
+      "set_from_0": 32,
+      "set_from_all": 255
+    },
+    {
+      "clear_from_0": 0,
+      "clear_from_all": 191,
+      "method": "Select",
+      "set_from_0": 64,
+      "set_from_all": 255
+    },
+    {
+      "clear_from_0": 0,
+      "clear_from_all": 127,
+      "method": "FKeys",
+      "set_from_0": 128,
+      "set_from_all": 255
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "fixture": "errprefix",
+  "argv": [
+    "sub",
+    "--unknown-flag"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n\n",
+  "err": "sub error prefix: unknown flag: --unknown-flag\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown flag: --unknown-flag",
+  "command_path": "root sub",
+  "changed_flags": []
+}

@@ -1,0 +1,14 @@
+Usage:
+  kubectl plugin [flags]
+  kubectl plugin [command]
+
+Available Commands:
+  completion  Generate the autocompletion script for the specified shell
+  help        Help about any command
+  sub         Sub command
+
+Flags:
+  -h, --help[=true|false]      help for kubectl plugin
+  -v, --version[=true|false]   version for kubectl plugin
+
+Use "kubectl plugin [command] --help" for more information about a command.

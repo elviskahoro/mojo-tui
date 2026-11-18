@@ -1,0 +1,16 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "matchall",
+    "one",
+    "one"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root matchall [flags]\n\nFlags:\n  -h, --help[=true|false]   help for matchall\n\n",
+  "err": "Error: duplicate argument \"one\" for \"root matchall\"\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "duplicate argument \"one\" for \"root matchall\"",
+  "command_path": "root matchall",
+  "changed_flags": []
+}

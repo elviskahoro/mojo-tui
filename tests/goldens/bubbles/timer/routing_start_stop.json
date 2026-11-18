@@ -1,0 +1,51 @@
+[
+  {
+    "step": "New",
+    "view": "5s",
+    "running": true,
+    "timedout": false,
+    "returned_cmd": false
+  },
+  {
+    "step": "foreign id tick",
+    "view": "5s",
+    "running": true,
+    "timedout": false,
+    "returned_cmd": false
+  },
+  {
+    "step": "ID 0 tick",
+    "view": "4s",
+    "running": true,
+    "timedout": false,
+    "returned_cmd": false
+  },
+  {
+    "step": "Stop() message",
+    "view": "4s",
+    "running": false,
+    "timedout": false,
+    "returned_cmd": false
+  },
+  {
+    "step": "tick while stopped",
+    "view": "4s",
+    "running": false,
+    "timedout": false,
+    "returned_cmd": false
+  },
+  {
+    "step": "Start() message",
+    "view": "4s",
+    "running": true,
+    "timedout": false,
+    "returned_cmd": false
+  },
+  {
+    "step": "tick",
+    "view": "3s",
+    "running": true,
+    "timedout": false,
+    "returned_cmd": false
+  }
+]

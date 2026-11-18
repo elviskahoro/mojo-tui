@@ -1,0 +1,15 @@
+{
+  "fixture": "disable-flag-parsing",
+  "argv": [
+    "raw",
+    "--help"
+  ],
+  "writers": "set",
+  "out": "run: root raw args=[\"--help\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root raw",
+  "changed_flags": []
+}

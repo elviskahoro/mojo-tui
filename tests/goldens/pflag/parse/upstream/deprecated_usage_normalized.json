@@ -1,0 +1,58 @@
+{
+  "input": {
+    "name": "deprecated_usage_normalized",
+    "set": {
+      "name": "bob",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "word_sep_dot"
+    },
+    "flags": [
+      {
+        "kind": "bool",
+        "name": "bad-double_flag",
+        "default": "true",
+        "usage": "always true",
+        "deprecated": "use --good-flag instead"
+      }
+    ],
+    "args": [
+      "--bad_double_flag"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "Flag --bad_double_flag has been deprecated, use --good-flag instead\n",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "bad.double.flag"
+    ],
+    "visit_order": [
+      "bad.double.flag"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "bad.double.flag",
+        "shorthand": "",
+        "type": "bool",
+        "value": "true",
+        "def_value": "true",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": true,
+        "deprecated": "use --good-flag instead",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": true
+        }
+      }
+    ],
+    "flag_usages": ""
+  }
+}

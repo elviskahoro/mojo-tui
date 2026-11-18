@@ -1,0 +1,54 @@
+{
+  "input": {
+    "name": "tristate_explicit_maybe",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "tristate",
+        "name": "tristate",
+        "short": "t",
+        "usage": "tristate value (true, maybe or false)"
+      }
+    ],
+    "args": [
+      "--tristate=maybe"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "tristate"
+    ],
+    "visit_order": [
+      "tristate"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "tristate",
+        "shorthand": "t",
+        "type": "version",
+        "value": "maybe",
+        "def_value": "false",
+        "no_opt_def_val": "true",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": ""
+      }
+    ],
+    "flag_usages": "  -t, --tristate[=true]   tristate value (true, maybe or false)\n"
+  }
+}

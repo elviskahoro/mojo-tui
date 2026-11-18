@@ -1,0 +1,10 @@
+> -rw-r--r--     0B a-empty
+  -rw-r--r--   999B b-999
+  -rw-r--r--  1.0kB c-1000
+  -rw-r-----   12kB d-12000
+  -rw-------  1.2MB e-1200000
+  -rwxr-xr-x  2.5MB f-exec
+  Lrwxrwxrwx     5B g-link → files/b-999
+
+
+

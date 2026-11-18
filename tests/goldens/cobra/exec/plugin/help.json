@@ -1,0 +1,20 @@
+{
+  "fixture": "plugin",
+  "argv": [
+    "--help"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  kubectl plugin [flags]\n  kubectl plugin [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sub         Sub command\n\nFlags:\n  -h, --help[=true|false]      help for kubectl plugin\n  -v, --version[=true|false]   version for kubectl plugin\n\nUse \"kubectl plugin [command] --help\" for more information about a command.\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "kubectl plugin",
+  "changed_flags": [
+    {
+      "name": "help",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

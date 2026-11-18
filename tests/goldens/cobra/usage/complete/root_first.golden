@@ -1,0 +1,9 @@
+Usage:
+  prog first [flags]
+
+Aliases:
+  first, one
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

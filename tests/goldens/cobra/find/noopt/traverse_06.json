@@ -1,0 +1,13 @@
+{
+  "method": "traverse",
+  "argv": [
+    "--color",
+    "sub"
+  ],
+  "command_path": "root",
+  "args": [
+    "--color",
+    "sub"
+  ],
+  "error": null
+}

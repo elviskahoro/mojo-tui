@@ -1,0 +1,14 @@
+[
+  {
+    "upstream_golden": "table/testdata/TestModel_View/Width_less_than_columns.golden",
+    "upstream_skip": "TestModel_View case has skip: true",
+    "generated_equals_upstream_golden": false,
+    "generated_file": "table/upstream_skipped_width_less_than_columns.golden"
+  },
+  {
+    "upstream_golden": "table/testdata/TestModel_View_CenteredInABox.golden",
+    "upstream_skip": "t.Skip() at top of test",
+    "generated_equals_upstream_golden": false,
+    "generated_file": "table/upstream_skipped_centered_in_a_box.golden"
+  }
+]

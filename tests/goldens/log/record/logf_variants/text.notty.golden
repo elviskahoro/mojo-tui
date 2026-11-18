@@ -1,0 +1,5 @@
+DEBUG d x
+INFO  i 1
+WARN  w [1]
+ERROR e "q"
+INFO  a=2

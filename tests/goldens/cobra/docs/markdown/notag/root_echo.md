@@ -1,0 +1,37 @@
+## root echo
+
+Echo anything to the screen
+
+### Synopsis
+
+an utterly useless command for testing
+
+### Examples
+
+```
+Just run cobra-test echo
+```
+
+### Options
+
+```
+  -b, --boolone[=true|false]          help message for flag boolone (default true)
+  -h, --help[=true|false]             help for echo
+  -i, --intone int                    help message for flag intone (default 123)
+  -p, --persistentbool[=true|false]   help message for flag persistentbool
+  -s, --strone string                 help message for flag strone (default "one")
+```
+
+### Options inherited from parent commands
+
+```
+  -r, --rootflag string    (default "two")
+  -t, --strtwo string     help message for parent flag strtwo (default "two")
+```
+
+### SEE ALSO
+
+* [root](root.md)	 - Root short description
+* [root echo echosub](root_echo_echosub.md)	 - second sub command for echo
+* [root echo times](root_echo_times.md)	 - Echo anything to the screen more times
+

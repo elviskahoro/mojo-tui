@@ -1,0 +1,10 @@
+{
+  "name": "plugin-empty-display",
+  "config": {},
+  "root": {
+    "use": "root",
+    "version": "1.0.0",
+    "runnable": true,
+    "display_name": ""
+  }
+}

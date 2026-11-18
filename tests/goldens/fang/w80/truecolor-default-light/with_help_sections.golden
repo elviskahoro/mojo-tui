@@ -1,0 +1,26 @@
+
+  [38;2;58;57;67mShort help[m                                                                    
+         
+  [1;38;2;107;80;255mUSAGE[m  
+         
+  [48;2;241;239;239m                              [m
+  [48;2;241;239;239m  [m[38;2;58;57;67;48;2;241;239;239m[38;2;0;164;255;48;2;241;239;239msimple[m[38;2;133;131;146;48;2;241;239;239m [command][m[38;2;133;131;146;48;2;241;239;239m [--flags][m[m[48;2;241;239;239m  [m
+  [48;2;241;239;239m                              [m
+            
+  [1;38;2;107;80;255mCOMMANDS[m  
+            
+    [38;2;255;79;191mcompletion[m[38;2;133;131;146m [command][m  [38;2;58;57;67mGenerate the autocompletion script for the specified shell[m
+    [38;2;255;79;191mhelp[m[38;2;133;131;146m [command][m        [38;2;58;57;67mHelp about any command[m
+         
+  [1;38;2;107;80;255mFLAGS[m  
+         
+    [38;2;12;179;127m-h --help[m             [38;2;58;57;67mHelp for simple[m
+    [38;2;12;179;127m--verbose-output[m      [38;2;58;57;67mPrint more output[m
+    [38;2;12;179;127m-v --version[m          [38;2;58;57;67mVersion for simple[m
+               
+  [1;38;2;107;80;255mENVIRONMENT[m  
+               
+    [38;2;12;179;127mAPP_DEBUG[m             [38;2;58;57;67mEnable debug mode[m
+    [38;2;12;179;127mAPP_LOG_LEVEL[m         [38;2;58;57;67mSet the log level[m
+    [38;2;58;57;67mVariables override flags.[m                                                   
+

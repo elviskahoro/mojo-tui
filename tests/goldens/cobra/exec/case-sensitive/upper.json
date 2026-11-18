@@ -1,0 +1,14 @@
+{
+  "fixture": "case-sensitive",
+  "argv": [
+    "CHILD"
+  ],
+  "writers": "set",
+  "out": "",
+  "err": "Error: unknown command \"CHILD\" for \"root\"\n\nDid you mean this?\n\tchild\n\nRun 'root --help' for usage.\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "unknown command \"CHILD\" for \"root\"\n\nDid you mean this?\n\tchild\n",
+  "command_path": "root",
+  "changed_flags": []
+}

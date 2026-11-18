@@ -1,0 +1,20 @@
+Root command
+
+Usage:
+  root [flags]
+  root [command]
+
+Available Commands:
+  completion  Generate the autocompletion script for the specified shell
+  help        Help about any command
+  other       Other command
+  parent      Parent command
+
+Flags:
+      --bar[=true|false]       parent bar usage
+  -c, --config file            config file
+  -h, --help[=true|false]      help for root
+  -l, --local string           root-only local flag
+  -v, --verbose[=true|false]   verbose output
+
+Use "root [command] --help" for more information about a command.

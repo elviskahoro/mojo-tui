@@ -1,0 +1,17 @@
+Usage:
+  prog second [flags]
+
+Flags:
+      --anyfile string         any file
+      --count int              how many
+      --dir string             a directory
+  -f, --file string            input file
+  -l, --level count            level
+  -m, --mode string            the mode
+  -o, --opt string[="yes"]     optional value
+      --tags strings           tags
+  -v, --verbose[=true|false]   verbose
+
+Global Flags:
+      --pbool[=true|false]   persistent bool
+  -p, --pflag string         persistent flag

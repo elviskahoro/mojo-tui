@@ -1,0 +1,21 @@
+{
+  "method": "traverse",
+  "argv": [
+    "-v",
+    "parent",
+    "-p",
+    "2",
+    "child",
+    "x"
+  ],
+  "command_path": "root",
+  "args": [
+    "-v",
+    "parent",
+    "-p",
+    "2",
+    "child",
+    "x"
+  ],
+  "error": null
+}

@@ -1,0 +1,15 @@
+{
+  "fixture": "validators",
+  "argv": [
+    "onlyvalid",
+    "one\tthe first"
+  ],
+  "writers": "set",
+  "out": "Usage:\n  root onlyvalid [flags]\n\nFlags:\n  -h, --help[=true|false]   help for onlyvalid\n\n",
+  "err": "Error: invalid argument \"one\\tthe first\" for \"root onlyvalid\"\n",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": "invalid argument \"one\\tthe first\" for \"root onlyvalid\"",
+  "command_path": "root onlyvalid",
+  "changed_flags": []
+}

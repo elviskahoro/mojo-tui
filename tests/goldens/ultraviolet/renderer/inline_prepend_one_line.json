@@ -1,0 +1,48 @@
+{
+  "setup": {
+    "backspace": false,
+    "caps": [
+      "VPA",
+      "CHA",
+      "CBT",
+      "ECH",
+      "ICH",
+      "SD",
+      "SU"
+    ],
+    "frame_size": [
+      10,
+      2
+    ],
+    "grapheme_width": false,
+    "hard_tabs": false,
+    "map_newline": false,
+    "mode": "inline (relative cursor)",
+    "profile": "TrueColor",
+    "scroll_optim": false,
+    "term": "xterm-256color",
+    "terminal_size": [
+      10,
+      10
+    ]
+  },
+  "steps": [
+    {
+      "cursor_after": [
+        6,
+        1
+      ],
+      "frame": "frame1\nframe2",
+      "op": "draw+render",
+      "out": "\rframe1\r\nframe2"
+    },
+    {
+      "cursor_after": [
+        0,
+        0
+      ],
+      "op": "PrependString(\"above\"); Render",
+      "out": "\r\n\u001b[2A\u001b[Labove\r\n"
+    }
+  ]
+}

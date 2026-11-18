@@ -1,0 +1,5 @@
+Usage:
+  root max2 [flags]
+
+Flags:
+  -h, --help[=true|false]   help for max2

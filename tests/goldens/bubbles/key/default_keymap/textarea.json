@@ -1,0 +1,345 @@
+[
+  {
+    "field": "CharacterBackward",
+    "keys": [
+      "left",
+      "ctrl+b"
+    ],
+    "keys_nil": false,
+    "help_key": "left",
+    "help_desc": "character backward",
+    "enabled": true
+  },
+  {
+    "field": "CharacterForward",
+    "keys": [
+      "right",
+      "ctrl+f"
+    ],
+    "keys_nil": false,
+    "help_key": "right",
+    "help_desc": "character forward",
+    "enabled": true
+  },
+  {
+    "field": "DeleteAfterCursor",
+    "keys": [
+      "ctrl+k"
+    ],
+    "keys_nil": false,
+    "help_key": "ctrl+k",
+    "help_desc": "delete after cursor",
+    "enabled": true
+  },
+  {
+    "field": "DeleteBeforeCursor",
+    "keys": [
+      "ctrl+u"
+    ],
+    "keys_nil": false,
+    "help_key": "ctrl+u",
+    "help_desc": "delete before cursor",
+    "enabled": true
+  },
+  {
+    "field": "DeleteCharacterBackward",
+    "keys": [
+      "backspace",
+      "ctrl+h"
+    ],
+    "keys_nil": false,
+    "help_key": "backspace",
+    "help_desc": "delete character backward",
+    "enabled": true
+  },
+  {
+    "field": "DeleteCharacterForward",
+    "keys": [
+      "delete",
+      "ctrl+d"
+    ],
+    "keys_nil": false,
+    "help_key": "delete",
+    "help_desc": "delete character forward",
+    "enabled": true
+  },
+  {
+    "field": "DeleteWordBackward",
+    "keys": [
+      "alt+backspace",
+      "ctrl+w",
+      "ctrl+backspace"
+    ],
+    "keys_nil": false,
+    "help_key": "alt+backspace",
+    "help_desc": "delete word backward",
+    "enabled": true
+  },
+  {
+    "field": "DeleteWordForward",
+    "keys": [
+      "alt+delete",
+      "alt+d",
+      "ctrl+delete"
+    ],
+    "keys_nil": false,
+    "help_key": "alt+delete",
+    "help_desc": "delete word forward",
+    "enabled": true
+  },
+  {
+    "field": "InsertNewline",
+    "keys": [
+      "enter",
+      "ctrl+m"
+    ],
+    "keys_nil": false,
+    "help_key": "enter",
+    "help_desc": "insert newline",
+    "enabled": true
+  },
+  {
+    "field": "LineEnd",
+    "keys": [
+      "end",
+      "ctrl+e"
+    ],
+    "keys_nil": false,
+    "help_key": "end",
+    "help_desc": "line end",
+    "enabled": true
+  },
+  {
+    "field": "LineNext",
+    "keys": [
+      "down",
+      "ctrl+n"
+    ],
+    "keys_nil": false,
+    "help_key": "down",
+    "help_desc": "next line",
+    "enabled": true
+  },
+  {
+    "field": "LinePrevious",
+    "keys": [
+      "up",
+      "ctrl+p"
+    ],
+    "keys_nil": false,
+    "help_key": "up",
+    "help_desc": "previous line",
+    "enabled": true
+  },
+  {
+    "field": "LineStart",
+    "keys": [
+      "home",
+      "ctrl+a"
+    ],
+    "keys_nil": false,
+    "help_key": "home",
+    "help_desc": "line start",
+    "enabled": true
+  },
+  {
+    "field": "PageUp",
+    "keys": [
+      "pgup"
+    ],
+    "keys_nil": false,
+    "help_key": "pgup",
+    "help_desc": "page up",
+    "enabled": true
+  },
+  {
+    "field": "PageDown",
+    "keys": [
+      "pgdown"
+    ],
+    "keys_nil": false,
+    "help_key": "pgdown",
+    "help_desc": "page down",
+    "enabled": true
+  },
+  {
+    "field": "Paste",
+    "keys": [
+      "ctrl+v"
+    ],
+    "keys_nil": false,
+    "help_key": "ctrl+v",
+    "help_desc": "paste",
+    "enabled": true
+  },
+  {
+    "field": "WordBackward",
+    "keys": [
+      "alt+left",
+      "ctrl+left",
+      "alt+b"
+    ],
+    "keys_nil": false,
+    "help_key": "alt+left",
+    "help_desc": "word backward",
+    "enabled": true
+  },
+  {
+    "field": "WordForward",
+    "keys": [
+      "alt+right",
+      "ctrl+right",
+      "alt+f"
+    ],
+    "keys_nil": false,
+    "help_key": "alt+right",
+    "help_desc": "word forward",
+    "enabled": true
+  },
+  {
+    "field": "InputBegin",
+    "keys": [
+      "alt+<",
+      "ctrl+home"
+    ],
+    "keys_nil": false,
+    "help_key": "alt+<",
+    "help_desc": "input begin",
+    "enabled": true
+  },
+  {
+    "field": "InputEnd",
+    "keys": [
+      "alt+>",
+      "ctrl+end"
+    ],
+    "keys_nil": false,
+    "help_key": "alt+>",
+    "help_desc": "input end",
+    "enabled": true
+  },
+  {
+    "field": "UppercaseWordForward",
+    "keys": [
+      "alt+u"
+    ],
+    "keys_nil": false,
+    "help_key": "alt+u",
+    "help_desc": "uppercase word forward",
+    "enabled": true
+  },
+  {
+    "field": "LowercaseWordForward",
+    "keys": [
+      "alt+l"
+    ],
+    "keys_nil": false,
+    "help_key": "alt+l",
+    "help_desc": "lowercase word forward",
+    "enabled": true
+  },
+  {
+    "field": "CapitalizeWordForward",
+    "keys": [
+      "alt+c"
+    ],
+    "keys_nil": false,
+    "help_key": "alt+c",
+    "help_desc": "capitalize word forward",
+    "enabled": true
+  },
+  {
+    "field": "TransposeCharacterBackward",
+    "keys": [
+      "ctrl+t"
+    ],
+    "keys_nil": false,
+    "help_key": "ctrl+t",
+    "help_desc": "transpose character backward",
+    "enabled": true
+  },
+  {
+    "field": "SelectCharacterForward",
+    "keys": [
+      "shift+right"
+    ],
+    "keys_nil": false,
+    "help_key": "shift+right",
+    "help_desc": "select character forward",
+    "enabled": true
+  },
+  {
+    "field": "SelectCharacterBackward",
+    "keys": [
+      "shift+left"
+    ],
+    "keys_nil": false,
+    "help_key": "shift+left",
+    "help_desc": "select character backward",
+    "enabled": true
+  },
+  {
+    "field": "SelectWordForward",
+    "keys": [
+      "ctrl+shift+right",
+      "alt+shift+right",
+      "alt+shift+f"
+    ],
+    "keys_nil": false,
+    "help_key": "alt+shift+right",
+    "help_desc": "select word forward",
+    "enabled": true
+  },
+  {
+    "field": "SelectWordBackward",
+    "keys": [
+      "ctrl+shift+left",
+      "alt+shift+left",
+      "alt+shift+b"
+    ],
+    "keys_nil": false,
+    "help_key": "alt+shift+left",
+    "help_desc": "select word backward",
+    "enabled": true
+  },
+  {
+    "field": "SelectLineUp",
+    "keys": [
+      "shift+up"
+    ],
+    "keys_nil": false,
+    "help_key": "shift+up",
+    "help_desc": "select line up",
+    "enabled": true
+  },
+  {
+    "field": "SelectLineDown",
+    "keys": [
+      "shift+down"
+    ],
+    "keys_nil": false,
+    "help_key": "shift+down",
+    "help_desc": "select line down",
+    "enabled": true
+  },
+  {
+    "field": "SelectAll",
+    "keys": [
+      "ctrl+g"
+    ],
+    "keys_nil": false,
+    "help_key": "ctrl+g",
+    "help_desc": "select all",
+    "enabled": true
+  },
+  {
+    "field": "CopySelection",
+    "keys": [
+      "ctrl+shift+c"
+    ],
+    "keys_nil": false,
+    "help_key": "ctrl+shift+c",
+    "help_desc": "copy selection",
+    "enabled": true
+  }
+]

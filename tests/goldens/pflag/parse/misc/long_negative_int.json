@@ -1,0 +1,57 @@
+{
+  "input": {
+    "name": "long_negative_int",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "int",
+        "name": "n",
+        "usage": "n usage"
+      }
+    ],
+    "args": [
+      "--n",
+      "-1"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "n"
+    ],
+    "visit_order": [
+      "n"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "n",
+        "shorthand": "",
+        "type": "int",
+        "value": "-1",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "-1"
+        }
+      }
+    ],
+    "flag_usages": "      --n int   n usage\n"
+  }
+}

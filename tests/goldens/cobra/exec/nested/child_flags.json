@@ -1,0 +1,36 @@
+{
+  "fixture": "nested",
+  "argv": [
+    "-v",
+    "parent",
+    "-p",
+    "3",
+    "child",
+    "--baz",
+    "f1"
+  ],
+  "writers": "set",
+  "out": "run: root parent child args=[\"f1\"]\n",
+  "err": "",
+  "process_stdout": "",
+  "process_stderr": "",
+  "error": null,
+  "command_path": "root parent child",
+  "changed_flags": [
+    {
+      "name": "baz",
+      "type": "bool",
+      "value": "true"
+    },
+    {
+      "name": "pflag",
+      "type": "int",
+      "value": "3"
+    },
+    {
+      "name": "verbose",
+      "type": "bool",
+      "value": "true"
+    }
+  ]
+}

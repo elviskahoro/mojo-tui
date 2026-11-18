@@ -1,0 +1,62 @@
+{
+  "input": {
+    "name": "invalid_argument_message_float64",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "float64",
+        "name": "float64",
+        "usage": ""
+      }
+    ],
+    "args": [
+      "--float64=x"
+    ]
+  },
+  "result": {
+    "error": {
+      "message": "invalid argument \"x\" for \"--float64\" flag: must be a number",
+      "go_type": "*pflag.InvalidValueError",
+      "kind": "INVALID_VALUE",
+      "is_usage_error": true,
+      "flag": "float64",
+      "value": "x",
+      "cause": "must be a number"
+    },
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 0,
+    "visit_all_order": [
+      "float64"
+    ],
+    "visit_order": [],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "float64",
+        "shorthand": "",
+        "type": "float64",
+        "value": "0",
+        "def_value": "0",
+        "no_opt_def_val": "",
+        "changed": false,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": "0"
+        }
+      }
+    ],
+    "flag_usages": "      --float64 float   \n"
+  }
+}

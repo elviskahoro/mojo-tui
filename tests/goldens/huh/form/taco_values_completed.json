@@ -1,0 +1,13 @@
+{
+  "base": "Chicken",
+  "discount": true,
+  "instructions": "Ring twice",
+  "name": "Glen",
+  "shell": "Soft",
+  "state": 1,
+  "toppings": [
+    "lettuce",
+    "tomatoes",
+    "corn"
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "defaults": [
+    {
+      "default": null,
+      "type": "int16",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag int16   usage text\n",
+      "getter": {
+        "value": "0"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "0",
+      "type": "int16",
+      "def_value": "0",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag int16   usage text\n",
+      "getter": {
+        "value": "0"
+      },
+      "is_bool_flag": false
+    },
+    {
+      "default": "16",
+      "type": "int16",
+      "def_value": "16",
+      "no_opt_def_val": "",
+      "usage_line": "      --flag int16   usage text (default 16)\n",
+      "getter": {
+        "value": "16"
+      },
+      "is_bool_flag": false
+    }
+  ],
+  "fresh_value_set": [
+    {
+      "input": "42",
+      "error": null,
+      "value": "42",
+      "getter": {
+        "value": "42"
+      }
+    },
+    {
+      "input": "-42",
+      "error": null,
+      "value": "-42",
+      "getter": {
+        "value": "-42"
+      }
+    },
+    {
+      "input": "+5",
+      "error": null,
+      "value": "5",
+      "getter": {
+        "value": "5"
+      }
+    },
+    {
+      "input": "0x1F",
+      "error": null,
+      "value": "31",
+      "getter": {
+        "value": "31"
+      }
+    },
+    {
+      "input": "0X1f",
+      "error": null,
+      "value": "31",
+      "getter": {
+        "value": "31"
+      }
+    },
+    {
+      "input": "0o17",
+      "error": null,
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "abc",
+      "error": "must be an integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "1.5",
+      "error": "must be an integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "0x",
+      "error": "must be an integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "_1",
+      "error": "must be an integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": " 1",
+      "error": "must be an integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "-32768",
+      "error": null,
+      "value": "-32768",
+      "getter": {
+        "value": "-32768"
+      }
+    },
+    {
+      "input": "32767",
+      "error": null,
+      "value": "32767",
+      "getter": {
+        "value": "32767"
+      }
+    },
+    {
+      "input": "32768",
+      "error": "must be an integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    },
+    {
+      "input": "-32769",
+      "error": "must be an integer",
+      "value": "0",
+      "getter": {
+        "value": "0"
+      }
+    }
+  ],
+  "kind": "int16",
+  "sequential_value_set": [
+    {
+      "input": "42",
+      "error": null,
+      "value": "42",
+      "getter": {
+        "value": "42"
+      }
+    },
+    {
+      "input": "-42",
+      "error": null,
+      "value": "-42",
+      "getter": {
+        "value": "-42"
+      }
+    },
+    {
+      "input": "+5",
+      "error": null,
+      "value": "5",
+      "getter": {
+        "value": "5"
+      }
+    },
+    {
+      "input": "0x1F",
+      "error": null,
+      "value": "31",
+      "getter": {
+        "value": "31"
+      }
+    },
+    {
+      "input": "0X1f",
+      "error": null,
+      "value": "31",
+      "getter": {
+        "value": "31"
+      }
+    },
+    {
+      "input": "0o17",
+      "error": null,
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "abc",
+      "error": "must be an integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "1.5",
+      "error": "must be an integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "0x",
+      "error": "must be an integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "_1",
+      "error": "must be an integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": " 1",
+      "error": "must be an integer",
+      "value": "15",
+      "getter": {
+        "value": "15"
+      }
+    },
+    {
+      "input": "-32768",
+      "error": null,
+      "value": "-32768",
+      "getter": {
+        "value": "-32768"
+      }
+    },
+    {
+      "input": "32767",
+      "error": null,
+      "value": "32767",
+      "getter": {
+        "value": "32767"
+      }
+    },
+    {
+      "input": "32768",
+      "error": "must be an integer",
+      "value": "32767",
+      "getter": {
+        "value": "32767"
+      }
+    },
+    {
+      "input": "-32769",
+      "error": "must be an integer",
+      "value": "32767",
+      "getter": {
+        "value": "32767"
+      }
+    }
+  ]
+}

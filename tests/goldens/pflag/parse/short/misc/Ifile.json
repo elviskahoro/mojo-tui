@@ -1,0 +1,64 @@
+{
+  "input": {
+    "name": "Ifile",
+    "set": {
+      "name": "test",
+      "sort_flags": true,
+      "interspersed": true,
+      "unknown_flags": "error",
+      "normalizer": "identity"
+    },
+    "flags": [
+      {
+        "kind": "stringSlice",
+        "name": "include",
+        "short": "I",
+        "usage": "include usage"
+      }
+    ],
+    "args": [
+      "-Ifile",
+      "-I",
+      "dir2",
+      "-I=dir3"
+    ]
+  },
+  "result": {
+    "error": null,
+    "output": "",
+    "parsed": true,
+    "args": [],
+    "n_arg": 0,
+    "args_len_at_dash": -1,
+    "n_flag": 1,
+    "visit_all_order": [
+      "include"
+    ],
+    "visit_order": [
+      "include"
+    ],
+    "callbacks": [],
+    "flags": [
+      {
+        "name": "include",
+        "shorthand": "I",
+        "type": "stringSlice",
+        "value": "[file,dir2,dir3]",
+        "def_value": "[]",
+        "no_opt_def_val": "",
+        "changed": true,
+        "hidden": false,
+        "deprecated": "",
+        "shorthand_deprecated": "",
+        "getter": {
+          "value": [
+            "file",
+            "dir2",
+            "dir3"
+          ]
+        }
+      }
+    ],
+    "flag_usages": "  -I, --include strings   include usage\n"
+  }
+}
