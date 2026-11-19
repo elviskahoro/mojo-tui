@@ -117,6 +117,14 @@ struct Window(Movable, Screen):
     def set_width_method(mut self, method: WidthMethod):
         self._method = method
 
+    def clear(mut self) raises:
+        """Clear: every cell of the window's buffer becomes EmptyCell
+        (upstream Window.Clear through the embedded Buffer)."""
+        if self._cell[] != None:
+            var b = self._cell[].take()
+            b.clear()
+            self._cell[] = _BufferCell(b^)
+
     def buffer(self) raises -> Buffer:
         """The (shared) buffer this window draws into."""
         return self._cell[][].copy()

@@ -13,19 +13,21 @@ optimizations, pen (SGR/OSC 8) management, phantom-cell (pending wrap)
 tracking, and shortest-sequence cursor movement (CUP vs relative, tabs,
 backspace, overwrite).
 
-Out of W1.9's scope, deliberately left for the tasks that own them:
-- scroll optimization (hashmap/hardscroll, TERM-157..TERM-162, task W1.10):
-  `_scroll_optimize` is a documented no-op; upstream's pass finds no
-  cost-effective line move on any frame without shifted lines, so W1.9's
-  goldens are byte-identical without it.
-- inline/fullscreen resize, drift-row autowrap negotiation and re-anchoring,
-  PrependString, the Erase/Redraw API surface (TERM-163..TERM-176, W1.10):
-  drift rows are repainted plainly here (`_paint_line` routes them to
-  `_repaint_line` without the autowrap-off dance of TERM-171); the `erase`
-  plumbing exists because every fullscreen golden's setup calls it.
+Task W1.10 (00 §4.16-§4.17) adds, on top of the W1.9 core: scroll
+optimization (line hashing, Heckel-style matching, hunk growing, hard
+scrolling via DECSTBM + SU/SD/DL/IL, TERM-157..TERM-162), resize latching
+and frame-shape reconciliation (TERM-163..TERM-166), the inline partial
+clear and last-row move (TERM-167..TERM-169), drift-row painting with the
+autowrap-off negotiation and re-anchor (TERM-170..TERM-173), the
+allocation-reuse guard (TERM-174), Erase/Redraw (TERM-175) and
+PrependString (TERM-176). TERM-177 (TerminalScreen.InsertAbove) lives in
+tui.term.screen.
+
+Out of scope, deliberately left for the tasks that own them:
 - the full TabStops public API (TERM-190, task W1.11): only the pieces the
   movement code needs (default stops, IsStop/Next/Prev/Resize) are here.
-- EnterAltScreen/ExitAltScreen and the screen surface (TERM-178+, W1.11).
+- EnterAltScreen/ExitAltScreen and the screen surface (TERM-178+, W1.11);
+  tui.term.screen carries only the inline slice InsertAbove needs.
 
 Mojo notes: Go's `nil` *RenderBuffer is a `has_newbuf` flag (the frame is
 copied in for the duration of one render and copied back out); Go's io.Writer
@@ -246,6 +248,43 @@ comptime SET_MODE_AUTO_WRAP = "\x1b[?7h"
 comptime RESET_MODE_AUTO_WRAP = "\x1b[?7l"
 
 
+def scroll_up(n: Int) -> String:
+    """SU: `CSI Pn S`, the parameter omitted when n <= 1 (x/ansi
+    ScrollUp)."""
+    return "\x1b[" + _num(n) + "S"
+
+
+def scroll_down(n: Int) -> String:
+    """SD: `CSI Pn T`, the parameter omitted when n <= 1 (x/ansi
+    ScrollDown)."""
+    return "\x1b[" + _num(n) + "T"
+
+
+def insert_line(n: Int) -> String:
+    """IL: `CSI Pn L`, the parameter omitted when n <= 1 (x/ansi
+    InsertLine)."""
+    return "\x1b[" + _num(n) + "L"
+
+
+def delete_line(n: Int) -> String:
+    """DL: `CSI Pn M`, the parameter omitted when n <= 1 (x/ansi
+    DeleteLine). Note `\x1b[M` (DL 1) is three bytes where RI is
+    `\x1bM`."""
+    return "\x1b[" + _num(n) + "M"
+
+
+def set_top_bottom_margins(top: Int, bot: Int) -> String:
+    """DECSTBM: `CSI Pt ; Pb r`, each parameter omitted when <= 0
+    (x/ansi SetTopBottomMargins)."""
+    var t = ""
+    var b = ""
+    if top > 0:
+        t = String(top)
+    if bot > 0:
+        b = String(bot)
+    return "\x1b[" + t + ";" + b + "r"
+
+
 def _repeat(s: String, n: Int) -> String:
     var out = String()
     var i = 0
@@ -409,6 +448,41 @@ def default_tab_stops(cols: Int) -> TabStops:
     return TabStops(cols)
 
 
+# --- line hashing (terminal_renderer_hashmap.go) ------------------------------
+
+
+comptime NEW_INDEX = -1
+"""oldnum sentinel: rows created by insertions and scrolls (upstream
+`newIndex`)."""
+
+
+@fieldwise_init
+struct HashEntry(Copyable, ImplicitlyCopyable, Movable):
+    """One hashmap slot: a line hash with its old/new counts and latest
+    indices (upstream `hashmap`)."""
+
+    var value: UInt64
+    var oldcount: Int
+    var newcount: Int
+    var oldindex: Int
+    var newindex: Int
+
+
+def line_hash(line: List[Cell]) -> UInt64:
+    """hash: the hash of a line, over the concatenated cell contents only
+    (no widths, no styles), exactly like upstream. Upstream seeds maphash
+    randomly, but only hash equality ever matters; FNV-1a 64 is
+    deterministic and stands in. 0 is the hashtab empty-slot sentinel, so a
+    0 digest maps to 1."""
+    var h = (UInt64(0xCBF29CE4) << 32) | UInt64(0x84222325)
+    for c in line:
+        for b in c.content.bytes():
+            h = (h ^ UInt64(b)) * UInt64(0x100000001B3)
+    if h == 0:
+        return 1
+    return h
+
+
 # --- size change accounting (Render's reconcileSize) ---------------------------
 
 
@@ -466,6 +540,17 @@ struct TerminalRenderer(Movable):
     var damaged: List[Bool]
     var profile: Int
 
+    # Scroll optimization state (terminal_renderer_hashmap.go).
+    var oldhash: List[UInt64]
+    var newhash: List[UInt64]
+    var hashtab: List[HashEntry]
+    var oldnum: List[Int]
+
+    # Test-only guard for TERM-174: how many times the per-render containers
+    # (damage slice, hash slices, hashtab, oldnum) were reallocated. Steady
+    # frames must keep this flat as the screen grows tall.
+    var container_allocs: Int
+
     def __init__(out self, term: String = "", profile: Int = PROFILE_TRUE_COLOR):
         """NewTerminalRenderer: caps from TERM, cursor at (-1, -1) to force
         an absolute first move (TERM-133)."""
@@ -496,6 +581,11 @@ struct TerminalRenderer(Movable):
         self.term_resized = False
         self.damaged = List[Bool]()
         self.profile = profile
+        self.oldhash = List[UInt64]()
+        self.newhash = List[UInt64]()
+        self.hashtab = List[HashEntry]()
+        self.oldnum = List[Int]()
+        self.container_allocs = 0
 
     # --- setters ------------------------------------------------------------
 
@@ -602,10 +692,16 @@ struct TerminalRenderer(Movable):
     # --- lifecycle -----------------------------------------------------------
 
     def erase(mut self):
-        """Erase: mark the screen for a full erase on the next render
-        (fullscreen setup plumbing; the Erase/Redraw API surface is
-        TERM-175, task W1.10)."""
+        """Erase: mark the screen for a full erase on the next render —
+        fullscreen: CSI H CSI 2J; inline: ED0 from row 0, both via
+        clearUpdate (TERM-175)."""
         self.clear_ = True
+
+    def redraw(mut self, var newbuf: RenderBuffer) raises -> RenderBuffer:
+        """Redraw: a full erase plus a render (upstream Redraw =
+        Erase + Render, TERM-175)."""
+        self.clear_ = True
+        return self.render(newbuf^)
 
     def resize(mut self, width: Int, height: Int):
         """Resize: tab stops follow; a real size change latches a repaint
@@ -627,13 +723,51 @@ struct TerminalRenderer(Movable):
 
     def render(mut self, var newbuf: RenderBuffer) raises -> RenderBuffer:
         """Render one frame and return it (the touch records are grown and
-        reset, as upstream does in place)."""
+        reset, as upstream does in place). The frame is handed back by
+        move, not copy: Mojo has no shared pointers, so the caller that
+        wants to keep drawing passes its buffer in with `^` and takes the
+        result back (this keeps steady-frame allocation flat, TERM-174)."""
         self.newbuf = newbuf^
         self.has_newbuf = True
         self._render()
         self.has_newbuf = False
-        # Copy out (moving the field out would leave self uninitialized).
-        return self.newbuf.copy()
+        var out = self.newbuf^
+        self.newbuf = RenderBuffer()
+        return out^
+
+    def prepend_string(mut self, var newbuf: RenderBuffer, text: String) raises:
+        """PrependString: add the lines of `text` above the frame (TERM-176,
+        inline). The prepended lines are unmanaged: the renderer neither
+        clears nor updates them. Scrolls with newlines (the cursor rides to
+        the bottom), moves to the top without the move checks, IL(offset),
+        then each line + CR LF. `offset` counts one line each plus the extra
+        rows a line wider than the terminal wraps onto."""
+        if len(text.bytes()) == 0:
+            return
+        self.newbuf = newbuf^
+        self.has_newbuf = True
+        var w = self.newbuf.width()
+        var h = self.newbuf.height()
+        self._move(0, h - 1)
+        var lines = text.split("\n")
+        var offset = 0
+        for line in lines:
+            var line_width = self.method.string_width(String(line))
+            if w > 0 and line_width > w:
+                offset += line_width // w
+            if line_width == 0 or w == 0 or line_width % w != 0:
+                offset += 1
+        self.buf += _repeat("\n", offset)
+        self.cur_y += offset
+        # moveCursor (not move): no cursor checks, inline first-move CR.
+        self._move_cursor_write(0, 0, False)
+        self.buf += insert_line(offset)
+        for line in lines:
+            self.buf += String(line)
+            self.buf += "\r\n"
+        self.has_newbuf = False
+        var _ = self.newbuf^
+        self.newbuf = RenderBuffer()
 
     def _render(mut self) raises:
         # Nothing touched, no pending clear, no latched resize: no-op
@@ -718,9 +852,526 @@ struct TerminalRenderer(Movable):
             self.newbuf.touched[i] = Optional[LineData](LineData(-1, -1))
             i += 1
 
-    def _scroll_optimize(mut self):
-        """No-op until task W1.10 (TERM-157..TERM-162); see module docstring."""
-        pass
+    def _scroll_optimize(mut self) raises:
+        """scrollOptimize (TERM-157..TERM-162; the fullscreen+enabled gate
+        is TERM-157's and lives in _render): hash-match lines, grow hunks,
+        then hard-scroll up-shifts top-down and down-shifts bottom-up,
+        grouping contiguous lines with equal shift (TERM-160)."""
+        var height = self.newbuf.height()
+        if len(self.oldnum) < height:
+            var grow = len(self.oldnum)
+            while grow < height:
+                self.oldnum.append(0)
+                grow += 1
+            self.container_allocs += 1
+
+        self._update_hashmap()
+        if len(self.hashtab) < height:
+            return
+
+        # Pass 1 - top to bottom, scrolling up (source below destination).
+        var i = 0
+        while i < height:
+            while i < height and (self.oldnum[i] == NEW_INDEX or self.oldnum[i] <= i):
+                i += 1
+            if i >= height:
+                break
+            var shift = self.oldnum[i] - i  # shift > 0
+            var start = i
+            i += 1
+            while (
+                i < height
+                and self.oldnum[i] != NEW_INDEX
+                and self.oldnum[i] - i == shift
+            ):
+                i += 1
+            var end = i - 1 + shift
+            if not self._scrolln(shift, start, end, height - 1):
+                continue
+
+        # Pass 2 - bottom to top, scrolling down (source above destination).
+        i = height - 1
+        while i >= 0:
+            while i >= 0 and (self.oldnum[i] == NEW_INDEX or self.oldnum[i] >= i):
+                i -= 1
+            if i < 0:
+                break
+            var shift = self.oldnum[i] - i  # shift < 0
+            var end = i
+            i -= 1
+            while (
+                i >= 0 and self.oldnum[i] != NEW_INDEX and self.oldnum[i] - i == shift
+            ):
+                i -= 1
+            var start = i + 1 - (-shift)
+            if not self._scrolln(shift, start, end, height - 1):
+                continue
+
+    # --- scroll optimization internals (hashmap + hardscroll) -----------------
+
+    def _update_hashmap(mut self) raises:
+        """updateHashmap (TERM-158): rehash changed lines (all of them on a
+        shape change), match unique old/new hashes into `oldnum`, then grow
+        hunks and discard moves that are not cost-effective."""
+        var height = self.newbuf.height()
+
+        if len(self.oldhash) >= height and len(self.newhash) >= height:
+            # rehash changed lines
+            var i = 0
+            while i < height:
+                if self.newbuf.touched[i] != None:
+                    self.oldhash[i] = line_hash(self.curbuf.buffer.lines[i])
+                    self.newhash[i] = line_hash(self.newbuf.buffer.lines[i])
+                i += 1
+        else:
+            # rehash all
+            if len(self.oldhash) != height:
+                self.oldhash = List[UInt64](capacity=height)
+                var j = 0
+                while j < height:
+                    self.oldhash.append(0)
+                    j += 1
+                self.container_allocs += 1
+            if len(self.newhash) != height:
+                self.newhash = List[UInt64](capacity=height)
+                var j = 0
+                while j < height:
+                    self.newhash.append(0)
+                    j += 1
+                self.container_allocs += 1
+            var i = 0
+            while i < height:
+                self.oldhash[i] = line_hash(self.curbuf.buffer.lines[i])
+                self.newhash[i] = line_hash(self.newbuf.buffer.lines[i])
+                i += 1
+
+        self.hashtab = List[HashEntry](capacity=(height + 1) * 2)
+        var z = 0
+        while z < (height + 1) * 2:
+            self.hashtab.append(HashEntry(0, 0, 0, 0, 0))
+            z += 1
+        self.container_allocs += 1
+
+        var i = 0
+        while i < height:
+            var hashval = self.oldhash[i]
+            # Find matching hash or empty slot
+            var idx = 0
+            while idx < len(self.hashtab) and self.hashtab[idx].value != 0:
+                if self.hashtab[idx].value == hashval:
+                    break
+                idx += 1
+            var e = self.hashtab[idx]
+            e.value = hashval  # in case this is a new hash
+            e.oldcount += 1
+            e.oldindex = i
+            self.hashtab[idx] = e
+            i += 1
+        i = 0
+        while i < height:
+            var hashval = self.newhash[i]
+            var idx = 0
+            while idx < len(self.hashtab) and self.hashtab[idx].value != 0:
+                if self.hashtab[idx].value == hashval:
+                    break
+                idx += 1
+            var e = self.hashtab[idx]
+            e.value = hashval
+            e.newcount += 1
+            e.newindex = i
+            self.hashtab[idx] = e
+            self.oldnum[i] = NEW_INDEX  # init old indices slice
+            i += 1
+
+        # Mark line pairs corresponding to unique hash pairs.
+        i = 0
+        while i < len(self.hashtab) and self.hashtab[i].value != 0:
+            var hsp = self.hashtab[i]
+            if hsp.oldcount == 1 and hsp.newcount == 1 and hsp.oldindex != hsp.newindex:
+                self.oldnum[hsp.newindex] = hsp.oldindex
+            i += 1
+
+        self._grow_hunks()
+
+        # Eliminate bad or impossible shifts: hunks too small for their
+        # shift distance can only destroy more than they carry.
+        i = 0
+        while i < height:
+            while i < height and self.oldnum[i] == NEW_INDEX:
+                i += 1
+            if i >= height:
+                break
+            var start = i
+            var shift = self.oldnum[i] - i
+            i += 1
+            while (
+                i < height
+                and self.oldnum[i] != NEW_INDEX
+                and self.oldnum[i] - i == shift
+            ):
+                i += 1
+            var size = i - start
+            if size < 3 or size + min(size // 8, 2) < abs(shift):
+                while start < i:
+                    self.oldnum[start] = NEW_INDEX
+                    start += 1
+
+        # After clearing invalid hunks, try grow the rest.
+        self._grow_hunks()
+
+    def _grow_hunks(mut self) raises:
+        """growHunks: extend each hunk forward and back while the next row
+        already matches across the shift or moving it is cost-effective.
+        backLimit/backRefLimit carry over between hunks, exactly like
+        upstream."""
+        var back_limit = 0  # limits for cells to fill
+        var back_ref_limit = 0  # limit for references
+        var height = self.newbuf.height()
+
+        var i = 0
+        while i < height and self.oldnum[i] == NEW_INDEX:
+            i += 1
+        while i < height:
+            var start = i
+            var shift = self.oldnum[i] - i
+            var forward_limit: Int
+            var forward_ref_limit: Int
+            var end: Int
+
+            # get forward limit
+            i = start + 1
+            while (
+                i < height
+                and self.oldnum[i] != NEW_INDEX
+                and self.oldnum[i] - i == shift
+            ):
+                i += 1
+            end = i
+            while i < height and self.oldnum[i] == NEW_INDEX:
+                i += 1
+
+            var next_hunk = i
+            forward_limit = i
+            if i >= height or self.oldnum[i] >= i:
+                forward_ref_limit = i
+            else:
+                forward_ref_limit = self.oldnum[i]
+
+            i = start - 1
+
+            # grow back
+            if shift < 0:
+                back_limit = back_ref_limit + (-shift)
+            while i >= back_limit:
+                if self.newhash[i] == self.oldhash[i + shift] or self._cost_effective(
+                    i + shift, i, shift < 0
+                ):
+                    self.oldnum[i] = i + shift
+                else:
+                    break
+                i -= 1
+
+            i = end
+            # grow forward
+            if shift > 0:
+                forward_limit = forward_ref_limit - shift
+            while i < forward_limit:
+                if self.newhash[i] == self.oldhash[i + shift] or self._cost_effective(
+                    i + shift, i, shift > 0
+                ):
+                    self.oldnum[i] = i + shift
+                else:
+                    break
+                i += 1
+
+            back_limit = i
+            back_ref_limit = back_limit
+            if shift > 0:
+                back_ref_limit += shift
+            i = next_hunk
+
+    def _cost_effective(self, from_: Int, to: Int, blank: Bool) raises -> Bool:
+        """costEffective (TERM-159): the count of differing cells before
+        the move must be at least the count after it."""
+        if from_ == to:
+            return False
+
+        var new_from = self.oldnum[from_]
+        if new_from == NEW_INDEX:
+            new_from = from_
+
+        # Costs before moving.
+        var cost_before: Int
+        if blank:
+            # Cost of updating a blank line at the destination.
+            cost_before = self._update_cost_blank(self.newbuf.buffer.lines[to])
+        else:
+            # Cost of updating the existing line at the destination.
+            cost_before = self._update_cost(
+                self.curbuf.buffer.lines[to], self.newbuf.buffer.lines[to]
+            )
+        # Cost of updating the source line.
+        cost_before += self._update_cost(
+            self.curbuf.buffer.lines[new_from], self.newbuf.buffer.lines[from_]
+        )
+
+        # Costs after moving.
+        var cost_after: Int
+        if new_from == from_:
+            # The source becomes blank after the move.
+            cost_after = self._update_cost_blank(self.newbuf.buffer.lines[from_])
+        else:
+            # The source gets updated from another line.
+            cost_after = self._update_cost(
+                self.curbuf.buffer.lines[new_from],
+                self.newbuf.buffer.lines[from_],
+            )
+        # Cost of moving the source line to the destination.
+        cost_after += self._update_cost(
+            self.curbuf.buffer.lines[from_], self.newbuf.buffer.lines[to]
+        )
+
+        return cost_before >= cost_after
+
+    def _update_cost(self, from_line: List[Cell], to_line: List[Cell]) raises -> Int:
+        """updateCost: the number of differing cells between two lines."""
+        var cost = 0
+        var width = self.curbuf.width()
+        var i = 0
+        while i < width:
+            if not cell_equal(line_at(from_line, i), line_at(to_line, i)):
+                cost += 1
+            i += 1
+        return cost
+
+    def _update_cost_blank(self, to_line: List[Cell]) raises -> Int:
+        """updateCostBlank: the cost of blanking a line (BCE assumed): its
+        cells that differ from the pen's blank cell."""
+        var blank = Optional[Cell](self.cur_cell.copy())
+        var cost = 0
+        var width = self.curbuf.width()
+        var i = 0
+        while i < width:
+            if not cell_equal(blank, line_at(to_line, i)):
+                cost += 1
+            i += 1
+        return cost
+
+    def _scrolln(mut self, n: Int, top: Int, bot: Int, max_y: Int) raises -> Bool:
+        """scrolln: scroll the screen up by n lines over [top, bot].
+        Tries the plain SU/SD (or LF/RI at the margins, or DL/IL at the
+        bottom) first; an interior region falls back to DECSTBM + the same
+        move inside the margins, then resets the region and invalidates the
+        cursor (TERM-161, TERM-162); a terminal with no usable scroll at
+        all falls back to the DL/IL pair (scrollIdl). On success the model
+        buffer is scrolled identically, the moved rows are damaged, and the
+        old hashes shift with them."""
+        var blank = Optional[Cell](self.cur_cell.copy())
+        var v = False
+        if n > 0:
+            # Scroll up (forward).
+            v = self._scroll_up(n, top, bot, 0, max_y, blank)
+            if not v:
+                self.buf += set_top_bottom_margins(top + 1, bot + 1)
+                self.cur_x = -1
+                self.cur_y = -1
+                v = self._scroll_up(n, top, bot, top, bot, blank)
+                self.buf += set_top_bottom_margins(1, max_y + 1)
+                self.cur_x = -1
+                self.cur_y = -1
+            if not v:
+                v = self._scroll_idl(n, top, bot - n + 1, blank)
+        elif n < 0:
+            # Scroll down (backward).
+            v = self._scroll_down(-n, top, bot, 0, max_y, blank)
+            if not v:
+                self.buf += set_top_bottom_margins(top + 1, bot + 1)
+                self.cur_x = -1
+                self.cur_y = -1
+                v = self._scroll_down(-n, top, bot, top, bot, blank)
+                self.buf += set_top_bottom_margins(1, max_y + 1)
+                self.cur_x = -1
+                self.cur_y = -1
+                if not v:
+                    v = self._scroll_idl(-n, bot + n + 1, top, blank)
+
+        if not v:
+            return False
+
+        self._scroll_buffer(n, top, bot, blank)
+
+        # Every row in the range moved, whether or not the application drew
+        # into it: a row the scroll already placed costs a comparison and no
+        # output, which is the point of scrolling in hardware.
+        self._damage(top, bot - top + 1)
+
+        # Shift hash values too; they can be reused.
+        self._scroll_oldhash(n, top, bot)
+
+        return True
+
+    def _scroll_buffer(
+        mut self, n: Int, top: Int, bot: Int, blank: Optional[Cell]
+    ) raises:
+        """scrollBuffer: scroll the model buffer by n lines over [top, bot],
+        blanking the rows shifted in."""
+        if top < 0 or bot < top or bot >= self.curbuf.height():
+            # Nothing to scroll
+            return
+
+        if n < 0:
+            # shift n lines downwards
+            var limit = top - n
+            var line = bot
+            while line >= limit and line >= 0 and line >= top:
+                var src = self.curbuf.buffer.lines[line + n].copy()
+                self.curbuf.buffer.lines[line] = src^
+                line -= 1
+            line = top
+            while line < limit and line <= self.curbuf.height() - 1 and line <= bot:
+                self.curbuf.fill_area(blank, rect(0, line, self.curbuf.width(), 1))
+                line += 1
+
+        if n > 0:
+            # shift n lines upwards
+            var limit = bot - n
+            var line = top
+            while line <= limit and line <= self.curbuf.height() - 1 and line <= bot:
+                var src = self.curbuf.buffer.lines[line + n].copy()
+                self.curbuf.buffer.lines[line] = src^
+                line += 1
+            line = bot
+            while line > limit and line >= 0 and line >= top:
+                self.curbuf.fill_area(blank, rect(0, line, self.curbuf.width(), 1))
+                line -= 1
+
+    def _scroll_up(
+        mut self,
+        n: Int,
+        top: Int,
+        bot: Int,
+        min_y: Int,
+        max_y: Int,
+        blank: Optional[Cell],
+    ) raises -> Bool:
+        """scrollUp: LF at the bottom margin for a single full-screen row,
+        DL at the top when the region reaches the bottom, SU (or LF\n when
+        absent) for a full-screen region (TERM-161)."""
+        if n == 1 and top == min_y and bot == max_y:
+            self._move(0, bot)
+            self._update_pen(blank)
+            self.buf += "\n"
+        elif n == 1 and bot == max_y:
+            self._move(0, top)
+            self._update_pen(blank)
+            self.buf += delete_line(1)
+        elif top == min_y and bot == max_y:
+            var supports_su = (self.caps & CAP_SU) != 0
+            self._move(0, bot)
+            self._update_pen(blank)
+            if supports_su:
+                self.buf += scroll_up(n)
+            else:
+                self.buf += _repeat("\n", n)
+        elif bot == max_y:
+            self._move(0, top)
+            self._update_pen(blank)
+            self.buf += delete_line(n)
+        else:
+            return False
+        return True
+
+    def _scroll_down(
+        mut self,
+        n: Int,
+        top: Int,
+        bot: Int,
+        min_y: Int,
+        max_y: Int,
+        blank: Optional[Cell],
+    ) raises -> Bool:
+        """scrollDown: RI at the top margin for a single full-screen row, IL
+        when the region reaches the bottom, SD (or RI\n when absent) for a
+        full-screen region (TERM-161)."""
+        if n == 1 and top == min_y and bot == max_y:
+            self._move(0, top)
+            self._update_pen(blank)
+            self.buf += REVERSE_INDEX
+        elif n == 1 and bot == max_y:
+            self._move(0, top)
+            self._update_pen(blank)
+            self.buf += insert_line(1)
+        elif top == min_y and bot == max_y:
+            self._move(0, top)
+            self._update_pen(blank)
+            if (self.caps & CAP_SD) != 0:
+                self.buf += scroll_down(n)
+            else:
+                self.buf += _repeat(REVERSE_INDEX, n)
+        elif bot == max_y:
+            self._move(0, top)
+            self._update_pen(blank)
+            self.buf += insert_line(n)
+        else:
+            return False
+        return True
+
+    def _scroll_idl(
+        mut self, n: Int, del_: Int, ins_: Int, blank: Optional[Cell]
+    ) raises -> Bool:
+        """scrollIdl: the DL/IL pair fallback — delete n lines at del_ and
+        insert n at ins_. Unreachable in practice (the DECSTBM retry always
+        succeeds once the margins match the region), kept because upstream
+        keeps it."""
+        if n < 0:
+            return False
+
+        # Delete lines
+        self._move(0, del_)
+        self._update_pen(blank)
+        self.buf += delete_line(n)
+
+        # Insert lines
+        self._move(0, ins_)
+        self._update_pen(blank)
+        self.buf += insert_line(n)
+
+        return True
+
+    def _scroll_oldhash(mut self, n: Int, top: Int, bot: Int) raises:
+        """scrollOldhash: shift the old hashes by n lines over [top, bot]
+        (memmove semantics), rehashing the rows shifted in from the
+        (already scrolled) model."""
+        if len(self.oldhash) == 0:
+            return
+
+        var size = bot - top + 1 - abs(n)
+        if n > 0:
+            # Move existing hashes up.
+            var i = top
+            while i < top + size:
+                if i + n < len(self.oldhash):
+                    self.oldhash[i] = self.oldhash[i + n]
+                i += 1
+            # Recalculate hashes for newly shifted-in lines.
+            i = bot
+            while i > bot - n:
+                if i < len(self.oldhash):
+                    self.oldhash[i] = line_hash(self.curbuf.buffer.lines[i])
+                i -= 1
+        else:
+            # Move existing hashes down (high to low: the ranges overlap).
+            var i = size - 1
+            while i >= 0:
+                if top - n + i < len(self.oldhash):
+                    self.oldhash[top - n + i] = self.oldhash[top + i]
+                i -= 1
+            # Recalculate hashes for newly shifted-in lines.
+            i = top
+            while i < top - n:
+                if i < len(self.oldhash):
+                    self.oldhash[i] = line_hash(self.curbuf.buffer.lines[i])
+                i += 1
 
     # --- damage and size reconciliation -------------------------------------
 
@@ -731,6 +1382,7 @@ struct TerminalRenderer(Movable):
             while i < height:
                 self.damaged.append(False)
                 i += 1
+            self.container_allocs += 1
             return
         var i = 0
         while i < len(self.damaged):
@@ -762,11 +1414,15 @@ struct TerminalRenderer(Movable):
             self.term_resized = False
 
         if change.frame_resized:
-            # Line hashes are worthless (the scroll task W1.10 owns them);
-            # the application's touch list never saw the vanished rows
-            # either, so every row is damaged.
+            # No row keeps its meaning, so the hashes that describe them
+            # are worth nothing (TERM-166); inline uses the narrower
+            # partial clear in _render instead.
+            self.oldhash = List[UInt64]()
+            self.newhash = List[UInt64]()
             if self.fullscreen():
                 self.clear_ = True
+            # Nor does the application's touch list, which never saw rows
+            # that vanished and came back between two frames.
             self._damage(0, new_height)
 
         # A width change re-measures drift-prone rows (TERM-173, W1.10); the
@@ -1318,9 +1974,9 @@ struct TerminalRenderer(Movable):
         var last = min(self.curbuf.width(), self.newbuf.width())
         var blank = self.cur_cell.copy()
         var can_clear_blank = can_clear_with(Optional[Cell](blank))
+        var row = total - 1
 
         if can_clear_blank:
-            var row = total - 1
             while row >= 0:
                 var old_line = self.curbuf.buffer.lines[row].copy()
                 var new_line = self.newbuf.buffer.lines[row].copy()
@@ -1346,6 +2002,20 @@ struct TerminalRenderer(Movable):
                 # starting earlier would wipe rows this frame never touches.
                 self._move(0, top)
                 self._clear_to_bottom(Optional[Cell](blank))
+                # The model rows the erase blanked now match the new frame,
+                # so their old hashes are the new hashes (upstream syncs
+                # them here; the scroll pass reuses them).
+                if (
+                    len(self.oldhash) > 0
+                    and len(self.newhash) > 0
+                    and row < len(self.oldhash)
+                    and row < len(self.newhash)
+                ):
+                    var r = top
+                    while r < self.newbuf.height():
+                        if r < len(self.oldhash) and r < len(self.newhash):
+                            self.oldhash[r] = self.newhash[r]
+                        r += 1
 
         return top
 
@@ -1384,9 +2054,9 @@ struct TerminalRenderer(Movable):
     # --- line painting (TERM-134..TERM-140, TERM-145, TERM-148) --------------
 
     def _line_has_drift(self, line: List[Cell]) raises -> Bool:
-        """lineHasDrift (TERM-170's predicate; the drift repaint policy is
-        W1.10's): a wide cell, or a cell whose width the active method and
-        the terminal's may disagree on. ASCII is always safe."""
+        """lineHasDrift (TERM-170): a wide cell, or a cell whose width the
+        active method and the terminal's may disagree on. ASCII is always
+        safe."""
         var i = 0
         while i < len(line):
             var c = line[i]
@@ -1411,18 +2081,48 @@ struct TerminalRenderer(Movable):
             self.drift_rows[y] = drift
 
     def _paint_line(mut self, y: Int, force: Bool) raises:
-        """paintLine: drift-prone or forced rows are repainted, everything
-        else is diffed (TERM-134). The autowrap-off drift negotiation and
-        re-anchor (TERM-171) land with task W1.10; drift rows take the plain
-        repaint path here (no W1.9 golden contains one)."""
+        """paintLine: a drift-prone row, or any row when forced, is
+        repainted; every other row is diffed (TERM-134). Without the
+        grapheme-width negotiation (mode 2027) the two width models may
+        disagree on a drift row, so it is painted with autowrap off (a
+        clipped half-glyph beats a wrap onto the next row) and the cursor
+        re-anchored absolutely afterward (TERM-171)."""
         var drift = self._line_has_drift(
             self.curbuf.buffer.lines[y]
         ) or self._line_has_drift(self.newbuf.buffer.lines[y])
         self._mark_drift(y, self.newbuf.height(), drift)
-        if drift or force:
+        if drift and (self.flags & T_GRAPHEME_WIDTH) == 0:
+            self.no_wrap_line = True
+            self.buf += RESET_MODE_AUTO_WRAP
+            self._repaint_line(y)
+            self.no_wrap_line = False
+            self.buf += SET_MODE_AUTO_WRAP
+            self._reanchor_wide_line()
+        elif drift or force:
             self._repaint_line(y)
         else:
             self._transform_line(y)
+
+    def _reanchor_wide_line(mut self) raises:
+        """reanchorWideLine: put the cursor back on a column (and row) the
+        model can name after a drift row that may have wrapped for real
+        (TERM-171). With grapheme width negotiated the models agree, so no
+        re-anchor is done. In relative mode only the column can be
+        recovered (CHA); otherwise an absolute CUP also cancels a pending
+        wrap."""
+        if (self.flags & T_RELATIVE_CURSOR) != 0:
+            if self.at_phantom or self.cur_x < 0 or self.cur_x >= self.newbuf.width():
+                return
+            self.buf += cursor_horizontal_absolute(self.cur_x + 1)
+            return
+
+        if self.cur_x < 0 or self.cur_y < 0:
+            return
+
+        var x = min(self.cur_x, self.newbuf.width() - 1)
+        self.buf += cursor_position(x + 1, self.cur_y + 1)
+        self.cur_x = x
+        self.at_phantom = False
 
     def _repaint_line(mut self, y: Int) raises:
         """repaintLine: EL0 from column 0 then the new cells, so the output
