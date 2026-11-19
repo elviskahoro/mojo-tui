@@ -22,7 +22,7 @@ yet. Find the golden file behind an item with
 | COB-069 | cobra | In `-v parent`, the root's persistent bool `-v` takes `parent` as its value. | pending |
 | FLG-201 | pflag | The CSV error reads `bare " in non-quoted-field`. | pending |
 | FLG-231, FLG-234 | pflag | Getters fail on an empty-default ipMask or ipNet. | pending |
-| FLG-075, FLG-047 | pflag | A shared parent flag shows `Changed`, but `NFlag()` is 0. | pending |
+| FLG-075, FLG-047 | pflag | A shared parent flag shows `Changed`, but `NFlag()` is 0. | decided (W5.8): spec error; the golden is authoritative. `Flag.Changed` is a field on the *shared* flag handle, so a child parse flips it for every set holding the handle (FLG-075), while `NFlag()` counts the set's *own* `actual` map, which only records sets made through that set (FLG-047). Implemented exactly so in `tui.pflag.flag`; pinned by `test_w58_flg_073_074_075_merging_shared` against `tests/goldens/pflag/scenarios/shared_flags_add_flag_set.json`. |
 | CLI-233 | fang | A subcommand that can't run prints help and returns no error. | pending |
 | CLI-045, CLI-046 | fang | The man page renders shorthands as `--b`, lists hidden flags and drops defaults. | pending |
 | CLI-154 | fang | `FOO= example` makes upstream panic. | pending |
