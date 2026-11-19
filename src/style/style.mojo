@@ -391,9 +391,15 @@ struct Style(Copyable, Movable):
         self._mark(k)
 
     def _set_int(mut self, k: UInt64, v: Int):
-        """Int props clamp negatives to 0, except tab width (STY-059)."""
+        """Int props clamp negatives to 0, except tab width (STY-059) and
+        the border blend offset (upstream set.go stores it unclamped so a
+        negative offset rotates the gradient the other way, STY-143)."""
         var clamped = v
-        if k != TAB_WIDTH_KEY and clamped < 0:
+        if (
+            k != TAB_WIDTH_KEY
+            and k != BORDER_FOREGROUND_BLEND_OFFSET_KEY
+            and clamped < 0
+        ):
             clamped = 0
         if k == WIDTH_KEY:
             self._width = clamped

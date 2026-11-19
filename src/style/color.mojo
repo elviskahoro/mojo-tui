@@ -467,20 +467,23 @@ def _linear_to_srgb(c: Float64) -> Float64:
 def _linear_rgb_to_xyz(
     r: Float64, g: Float64, b: Float64
 ) -> Tuple[Float64, Float64, Float64]:
+    # Exact go-colorful v1.2.0 LinearRgbToXyz coefficients (colors.go#L446);
+    # the rounded 4-decimal form shifts some blends by one byte.
     return (
-        0.4124564 * r + 0.3575761 * g + 0.1804375 * b,
-        0.2126729 * r + 0.7151522 * g + 0.0721750 * b,
-        0.0193339 * r + 0.1191920 * g + 0.9503041 * b,
+        0.41239079926595948 * r + 0.35758433938387796 * g + 0.18048078840183429 * b,
+        0.21263900587151036 * r + 0.71516867876775593 * g + 0.072192315360733715 * b,
+        0.019330818715591851 * r + 0.11919477979462599 * g + 0.95053215224966058 * b,
     )
 
 
 def _xyz_to_linear_rgb(
     x: Float64, y: Float64, z: Float64
 ) -> Tuple[Float64, Float64, Float64]:
+    # Exact go-colorful v1.2.0 XyzToLinearRgb coefficients (colors.go#L439).
     return (
-        3.2404542 * x - 1.5371385 * y - 0.4985314 * z,
-        -0.9692660 * x + 1.8760108 * y + 0.0415560 * z,
-        0.0556434 * x - 0.2040259 * y + 1.0572252 * z,
+        3.2409699419045214 * x - 1.5373831775700935 * y - 0.49861076029300328 * z,
+        -0.96924363628087983 * x + 1.8759675015077207 * y + 0.041555057407175613 * z,
+        0.055630079696993609 * x - 0.20397695888897657 * y + 1.0569715142428786 * z,
     )
 
 

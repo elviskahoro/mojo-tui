@@ -680,7 +680,10 @@ def align_text_horizontal(
 
 
 def align_text_vertical(s: String, pos: Float64, height: Int) -> String:
-    """`alignTextVertical` (STY-110): Top / Center / Bottom blank lines."""
+    """`alignTextVertical` (STY-110, STY-161): Top / Center / Bottom blank
+    lines; any other position value leaves the string unchanged (the
+    upstream switch has no default case).
+    """
     var str_height = s.count("\n") + 1
     if height < str_height:
         return s
@@ -694,7 +697,9 @@ def align_text_vertical(s: String, pos: Float64, height: Int) -> String:
         return _repeat_str("\n", top) + s + _repeat_str("\n", bottom)
     if pos == 1.0:
         return _repeat_str("\n", height - str_height) + s
-    return s + _repeat_str("\n", height - str_height)
+    if pos == 0.0:
+        return s + _repeat_str("\n", height - str_height)
+    return s
 
 
 # ---------------------------------------------------------------------------
