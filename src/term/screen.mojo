@@ -1,0 +1,798 @@
+"""tui.term.screen: the TerminalScreen surface (task W1.11).
+
+Port of charmbracelet/ultraviolet `terminal_screen.go` at the pinned commit
+a45b7c86333f9dfedb95f81064e80259b02937f0, covering spec 00 §4.18
+(TerminalScreen: alt screen, cursor, synchronized output, flush,
+TERM-178..TERM-189) and §4.19 (tab stops, TERM-190 — the TabStops
+Set/Reset/Clear methods land on `tui.term.renderer.TabStops`, which the
+movement code already shares). Upstream is read for behaviour only; the
+byte formats of the emitted sequences come from the pinned x/ansi v0.11.9
+(mode.go, cursor.go, kitty.go, screen.go) and colorprofile v0.4.3 (env.go).
+
+Structural notes (Go -> Mojo):
+- Go's `*Cursor` is `Optional[Cursor]`; a None cursor is "hidden by
+  default" exactly like upstream's nil.
+- Go's io.Writer is the `w_out` accumulator; `Flush` moves wrapped `buf`
+  bytes into it. Tests read and clear it with `take_output`.
+- The renderer's writer side is drained into `buf` after every render, so
+  the screen's `buf` interleaves direct setter writes and renderer flushes
+  in upstream order. A cursor `MoveTo` issued by `Flush` stays queued in
+  the renderer (upstream defers it to the next Render; the goldens pin
+  this, see docs/spec-corrections.md TERM-181/TERM-185).
+- The bracketed-paste, mouse and kitty keyboard *sequences* are emitted by
+  private helpers here because tasks W1.4-W1.6 own the public encoder
+  surface (and their tests); when they land, this module should call them
+  and the helpers should go.
+- `reset_tabs` (DECST8C on Restore) is always False: deciding it needs
+  termios state from a real tty (upstream `optimizeMovements`), which the
+  port's writer model does not have. The branch is kept for parity.
+- Color-profile detection (TERM-189) ports colorprofile v0.4.3
+  `Detect`'s env rules with an explicit tty flag. The terminfo/tmux
+  maximum is not ported (no terminfo database yet); the spec's enumerated
+  inputs (NO_COLOR, CLICOLOR_FORCE, COLORTERM, TERM, non-tty -> NoTTY)
+  are all covered.
+- Mode 2027 (grapheme width) negotiation (`requestGraphemeWidth` /
+  `enableGraphemeWidth`) is the input loop's job (W1.2+); `set_width_method`
+  is the explicit override this side owns.
+"""
+
+from std.collections import List
+
+from tui.term.buffer import (
+    Rectangle,
+    RenderBuffer,
+    Screen,
+    new_render_buffer,
+)
+from tui.term.cell import Cell
+from tui.term.cellcolor import (
+    PROFILE_ANSI,
+    PROFILE_ANSI256,
+    PROFILE_ASCII,
+    PROFILE_NO_TTY,
+    PROFILE_TRUE_COLOR,
+)
+from tui.term.color import Color, NoColor, RGB
+from tui.term.mode_encoders import (
+    CURSOR_BLOCK,
+    CursorShape,
+    PROGRESS_NONE,
+    ProgressBar,
+    ProgressBarState,
+    ProgramStatus,
+    encode_background_color,
+    encode_cursor_color,
+    encode_cursor_style,
+    encode_foreground_color,
+    encode_progress_bar,
+    encode_program_status,
+    encode_window_title,
+)
+from tui.term.renderer import TerminalRenderer
+from tui.term.styled import StyledString
+from tui.term.width import WidthMethod
+from tui.term.window import Window
+
+
+# --- mode sequences (x/ansi v0.11.9 mode.go / cursor.go / screen.go) -----------
+
+comptime SET_MODE_ALT_SCREEN = "\x1b[?1049h"  # SetModeAltScreenSaveCursor
+comptime RESET_MODE_ALT_SCREEN = "\x1b[?1049l"  # ResetModeAltScreenSaveCursor
+comptime SHOW_CURSOR = "\x1b[?25h"  # SetModeTextCursorEnable
+comptime HIDE_CURSOR = "\x1b[?25l"  # ResetModeTextCursorEnable
+comptime SET_MODE_BRACKETED_PASTE = "\x1b[?2004h"
+comptime RESET_MODE_BRACKETED_PASTE = "\x1b[?2004l"
+comptime SET_MODE_SYNCHRONIZED_OUTPUT = "\x1b[?2026h"
+comptime RESET_MODE_SYNCHRONIZED_OUTPUT = "\x1b[?2026l"
+comptime SET_CURSOR_STYLE_DEFAULT = "\x1b[0 q"  # ansi.SetCursorStyle(0)
+comptime SET_TAB_EVERY_8_COLUMNS = "\x1b[?5W"  # DECST8C (Restore, reset_tabs)
+
+
+# --- TERM-189: colour-profile detection (colorprofile v0.4.3 env.go) ----------
+
+
+struct Environ(Copyable, Movable):
+    """The environment slice colour detection reads (upstream passes
+    os.Environ to NewTerminalScreen). Empty strings mean unset; `term`
+    empty stands in for Go's "TERM missing" (both are dumb)."""
+
+    var term: String
+    var no_color: String
+    var clicolor: String
+    var clicolor_force: String
+    var colorterm: String
+    var tty_force: String
+    var wt_session: String
+    var google_cloud_shell: String
+
+    def __init__(
+        out self,
+        term: String = "",
+        no_color: String = "",
+        clicolor: String = "",
+        clicolor_force: String = "",
+        colorterm: String = "",
+        tty_force: String = "",
+        wt_session: String = "",
+        google_cloud_shell: String = "",
+    ):
+        self.term = term.copy()
+        self.no_color = no_color.copy()
+        self.clicolor = clicolor.copy()
+        self.clicolor_force = clicolor_force.copy()
+        self.colorterm = colorterm.copy()
+        self.tty_force = tty_force.copy()
+        self.wt_session = wt_session.copy()
+        self.google_cloud_shell = google_cloud_shell.copy()
+
+
+def _parse_bool(s: String) -> Bool:
+    """strconv.ParseBool: only the true spellings matter (every other
+    value, including the error Go ignores, is false)."""
+    if s == "1" or s == "t" or s == "T":
+        return True
+    if s == "true" or s == "TRUE" or s == "True":
+        return True
+    return False
+
+
+def _color_term(env: Environ) -> Bool:
+    var ct = env.colorterm.lower()
+    return ct == "truecolor" or ct == "24bit" or ct == "yes" or ct == "true"
+
+
+def _env_color_profile(env: Environ) -> Int:
+    """envColorProfile: the profile implied by TERM and friends."""
+    var term = env.term
+    var p = PROFILE_NO_TTY
+    if term.byte_length() > 0 and term != "dumb":
+        p = PROFILE_ANSI
+    # Terminals known to be true-color (switch order preserved).
+    var families = List[String](
+        ["alacritty", "contour", "foot", "ghostty", "kitty", "rio", "st", "wezterm"]
+    )
+    for name in families:
+        if term.find(name) >= 0:
+            return PROFILE_TRUE_COLOR
+    # (upstream's xterm-prefix branch is dead code there: p is already ANSI)
+    if term.startswith("tmux") or term.startswith("screen"):
+        if p < PROFILE_ANSI256:
+            p = PROFILE_ANSI256
+    if env.wt_session.byte_length() > 0:
+        return PROFILE_TRUE_COLOR
+    if _parse_bool(env.google_cloud_shell):
+        return PROFILE_TRUE_COLOR
+    # GNU Screen has no true color; tmux does not pass $COLORTERM through.
+    if _color_term(env):
+        if not term.startswith("screen") and not term.startswith("tmux"):
+            return PROFILE_TRUE_COLOR
+    if term.endswith("256color") and p < PROFILE_ANSI256:
+        p = PROFILE_ANSI256
+    if term.endswith("direct"):
+        return PROFILE_TRUE_COLOR
+    return p
+
+
+def _color_profile(env: Environ, isatty: Bool) -> Int:
+    """colorProfile: the env profile gated on tty-ness, honouring
+    NO_COLOR > CLICOLOR_FORCE > CLICOLOR exactly like upstream."""
+    var term = env.term
+    var is_dumb = term.byte_length() == 0 or term == "dumb"
+    var envp = _env_color_profile(env)
+    var p = PROFILE_NO_TTY
+    if isatty and not is_dumb:
+        p = envp
+    if _parse_bool(env.no_color) and isatty:
+        if p > PROFILE_ASCII:
+            p = PROFILE_ASCII
+        return p
+    if _parse_bool(env.clicolor_force):
+        if p < PROFILE_ANSI:
+            p = PROFILE_ANSI
+        if envp > p:
+            p = envp
+        return p
+    if _parse_bool(env.clicolor):
+        if isatty and not is_dumb and p < PROFILE_ANSI:
+            p = PROFILE_ANSI
+    return p
+
+
+def detect_color_profile(env: Environ, is_tty: Bool = False) -> Int:
+    """TERM-189: colorprofile.Detect for a writer whose tty-ness is
+    `is_tty` (TTY_FORCE overrides). TrueColor and NO_COLOR short-circuit
+    inside `_color_profile`; the terminfo/tmux maximum is deferred until a
+    terminfo reader lands (upstream takes max(env, terminfo, tmux) only for
+    a non-dumb tty, and every input the spec enumerates is decided here)."""
+    var isatty = _parse_bool(env.tty_force) or is_tty
+    return _color_profile(env, isatty)
+
+
+# --- kitty keyboard flags (uv.go; the full surface is W1.4's) ------------------
+
+
+struct KeyboardEnhancements(Copyable, Movable):
+    """The two flags `NewKeyboardEnhancements` can set (uv.go): bits 1 and
+    2 only. W1.4 owns the disambiguate/report-event-types behaviour and the
+    TERM-066 tests; the screen only needs to store and re-assert flags."""
+
+    var disambiguate_escape_codes: Bool
+    var report_event_types: Bool
+
+    def __init__(out self, flags: Int):
+        self.disambiguate_escape_codes = flags & 1 != 0
+        self.report_event_types = flags & 2 != 0
+
+    def flags(self) -> Int:
+        var bits = 0
+        if self.disambiguate_escape_codes:
+            bits |= 1
+        if self.report_event_types:
+            bits |= 2
+        return bits
+
+
+def _kitty_keyboard(flags: Int, mode: Int) -> String:
+    """x/ansi kitty.go KittyKeyboard: `CSI = flags ; mode u`."""
+    return "\x1b[=" + String(flags) + ";" + String(mode) + "u"
+
+
+def _encode_keyboard_enhancements(flags: Int) -> String:
+    """uv.go EncodeKeyboardEnhancements: push flags with mode 1."""
+    return _kitty_keyboard(flags, 1)
+
+
+# --- mouse and paste sequences (x/ansi mode.go; W1.4-W1.6 own the API) --------
+
+
+comptime MOUSE_MODE_NONE = 0
+comptime MOUSE_MODE_PRESS = 1
+comptime MOUSE_MODE_CLICK = 2
+comptime MOUSE_MODE_DRAG = 3
+comptime MOUSE_MODE_MOTION = 4
+
+comptime MOUSE_ENCODING_LEGACY = 0
+comptime MOUSE_ENCODING_SGR = 1
+comptime MOUSE_ENCODING_SGR_PIXEL = 2
+
+
+def _encode_mouse_mode(mode: Int) -> String:
+    """uv.go EncodeMouseMode: None resets 9/1000/1002/1003; press=9,
+    click=1000, drag=1002, motion=1003."""
+    if mode == MOUSE_MODE_NONE:
+        return "\x1b[?9l\x1b[?1000l\x1b[?1002l\x1b[?1003l"
+    if mode == MOUSE_MODE_PRESS:
+        return "\x1b[?9h"
+    if mode == MOUSE_MODE_CLICK:
+        return "\x1b[?1000h"
+    if mode == MOUSE_MODE_DRAG:
+        return "\x1b[?1002h"
+    return "\x1b[?1003h"
+
+
+def _encode_mouse_encoding(enc: Int) -> String:
+    """uv.go EncodeMouseEncoding: legacy resets 1006/1015/1016;
+    SGR=1006; SGR-pixel=1016."""
+    if enc == MOUSE_ENCODING_SGR:
+        return "\x1b[?1006h"
+    if enc == MOUSE_ENCODING_SGR_PIXEL:
+        return "\x1b[?1016h"
+    return "\x1b[?1006l\x1b[?1015l\x1b[?1016l"
+
+
+# --- the cursor (uv.go) --------------------------------------------------------
+
+
+@fieldwise_init
+struct Cursor(Copyable, Movable):
+    """The terminal cursor state (uv.go Cursor). `color` None means the
+    terminal default; the initial screen cursor is None (hidden)."""
+
+    var x: Int
+    var y: Int
+    var color: Color
+    var shape: CursorShape
+    var blink: Bool
+    var hidden: Bool
+    var has_color: Bool
+
+
+def new_cursor(x: Int, y: Int) -> Cursor:
+    """NewCursor: block, blinking, visible, default colour."""
+    return Cursor(
+        x,
+        y,
+        Color(NoColor(0)),
+        CursorShape(CURSOR_BLOCK),
+        True,
+        False,
+        False,
+    )
+
+
+# --- the screen ----------------------------------------------------------------
+
+
+struct TerminalScreen(Movable, Screen):
+    """A terminal screen: window + renderer + render buffer plus the
+    terminal state alt screen/cursor/modes manage (uv.go TerminalScreen,
+    00 §4.18). Output is queued in `buf` and committed to the writer side
+    (`w_out`) by `flush`; tests read it with `take_output`."""
+
+    var win: Window
+    var rend: TerminalRenderer
+    var rbuf: RenderBuffer
+    var buf: String
+    var w_out: String
+
+    var env: Environ
+    var profile: Int
+
+    var alt_screen_: Bool
+    var keyboard_enhancements_: Optional[KeyboardEnhancements]
+    var bracketed_paste_: Bool
+    var mouse_mode_: Int
+    var mouse_encoding_: Int
+    var cursor: Optional[Cursor]
+    var background_color_: Optional[Color]
+    var foreground_color_: Optional[Color]
+    var progress_bar_: Optional[ProgressBar]
+    var program_status_: Optional[ProgramStatus]
+    var window_title_: String
+    var sync_updates: Bool
+    var reset_tabs: Bool
+    var width_method_override: Bool
+
+    def __init__(out self, env: Environ = Environ(), is_tty: Bool = False) raises:
+        """NewTerminalScreen: inline mode by default (TERM-178), profile
+        detected from the writer/env (TERM-189). Tab-stop/backspace
+        optimization needs termios state, so it (and reset_tabs) stays off
+        for this port's writer model."""
+        self.win = Window(0, 0)
+        self.profile = detect_color_profile(env, is_tty)
+        self.rend = TerminalRenderer(env.term, self.profile)
+        self.rend.set_fullscreen(False)
+        self.rend.set_relative_cursor(True)
+        self.rend.set_color_profile(self.profile)
+        self.rbuf = new_render_buffer(0, 0)
+        self.buf = String()
+        self.w_out = String()
+        self.env = env.copy()
+        self.alt_screen_ = False
+        self.keyboard_enhancements_ = Optional[KeyboardEnhancements](None)
+        self.bracketed_paste_ = False
+        self.mouse_mode_ = MOUSE_MODE_NONE
+        self.mouse_encoding_ = MOUSE_ENCODING_LEGACY
+        self.cursor = Optional[Cursor](None)
+        self.background_color_ = Optional[Color](None)
+        self.foreground_color_ = Optional[Color](None)
+        self.progress_bar_ = Optional[ProgressBar](None)
+        self.program_status_ = Optional[ProgramStatus](None)
+        self.window_title_ = String()
+        self.sync_updates = False
+        self.reset_tabs = False
+        self.width_method_override = False
+        self.rend.set_map_newline(False)
+
+    # --- Screen surface (delegated to the window) --------------------------
+
+    def bounds(self) raises -> Rectangle:
+        return self.win.bounds()
+
+    def cell_at(self, x: Int, y: Int) raises -> Optional[Cell]:
+        return self.win.cell_at(x, y)
+
+    def set_cell(mut self, x: Int, y: Int, c: Optional[Cell]) raises:
+        self.win.set_cell(x, y, c)
+
+    def width(self) raises -> Int:
+        return self.win.width()
+
+    def height(self) raises -> Int:
+        return self.win.height()
+
+    def width_method(self) raises -> WidthMethod:
+        return self.win.width_method()
+
+    def string_width(self, str: String) raises -> Int:
+        return self.win.width_method().string_width(str)
+
+    def set_width_method(mut self, method: WidthMethod):
+        """SetWidthMethod: an explicit override that propagates to the
+        window and renderer (and suppresses mode-2027 negotiation)."""
+        self.width_method_override = True
+        self.win.set_width_method(method)
+        self.rend.set_width_method(method)
+
+    def set_color_profile(mut self, profile: Int):
+        """TERM-189: override the detected profile."""
+        self.profile = profile
+        self.rend.set_color_profile(profile)
+
+    # --- lifecycle ------------------------------------------------------------
+
+    def resize(mut self, width: Int, height: Int) raises:
+        """TERM-188: resize window, render buffer and renderer; the next
+        render erases (the renderer latches the real size change)."""
+        self.win.resize(width, height)
+        self.rbuf.resize(width, height)
+        self.rend.resize(width, height)
+        self.rend.erase()
+
+    def display(mut self, d: Optional[StyledString]) raises:
+        """TERM-184: clear the window, draw `d` over the full bounds,
+        render and flush. A None drawable re-renders only."""
+        if d != None:
+            self.win.clear()
+            d.value().draw(self.win, self.win.bounds())
+        self.render()
+        self.flush()
+
+    def render(mut self) raises:
+        """TERM-183: copy non-zero window cells into the render buffer
+        stepping by cell width (min 1), then render and pull the renderer's
+        flushed output into `buf`."""
+        var h = self.win.height()
+        var w = self.win.width()
+        var y = 0
+        while y < h:
+            var x = 0
+            while x < w:
+                var cell = self.win.cell_at(x, y)
+                if cell == None or cell.value().is_zero():
+                    x += 1
+                    continue
+                self.rbuf.set_cell(x, y, cell)
+                var cw = cell.value().width
+                if cw <= 0:
+                    cw = 1
+                x += cw
+            y += 1
+        self.rbuf = self.rend.render(self.rbuf.copy())
+        self.rend.flush()
+        self.buf += self.rend.take_output()
+
+    def flush(mut self) raises:
+        """TERM-181/TERM-182: move the cursor (queued in the renderer;
+        upstream writes it with the next render), then commit `buf` to the
+        writer — wrapped in mode 2026 when synchronized updates are on,
+        else in hide/show cursor when the cursor is visible. Empty output
+        writes nothing."""
+        if (
+            self.cursor != None
+            and not self.cursor.value().hidden
+            and self.cursor.value().x >= 0
+            and self.cursor.value().y >= 0
+        ):
+            self.rend.move_to(self.cursor.value().x, self.cursor.value().y)
+        elif not self.alt_screen_:
+            # Inline mode: a hidden cursor dangling at the last column can
+            # wrap lines, so park it at column 0 of the same row.
+            var pos = self.rend.position()
+            if pos[0] >= self.win.width() - 1:
+                self.rend.move_to(0, pos[1])
+
+        var visible = self.cursor != None and not self.cursor.value().hidden
+        var out = String()
+        if len(self.buf.bytes()) > 0:
+            if self.sync_updates:
+                out += SET_MODE_SYNCHRONIZED_OUTPUT
+            elif visible:
+                out += HIDE_CURSOR
+            out += self.buf
+            if self.sync_updates:
+                out += RESET_MODE_SYNCHRONIZED_OUTPUT
+            elif visible:
+                out += SHOW_CURSOR
+        self.w_out += out
+        self.buf = String()
+
+    # --- alt screen (TERM-179/TERM-180) --------------------------------------
+
+    def enter_alt_screen(mut self):
+        """TERM-179: `CSI ? 1049 h`, re-assert cursor visibility and kitty
+        flags; once: save the cursor model, erase, fullscreen + absolute
+        cursor."""
+        var sb = String()
+        sb += SET_MODE_ALT_SCREEN
+        if self.cursor == None or self.cursor.value().hidden:
+            sb += HIDE_CURSOR
+        else:
+            sb += SHOW_CURSOR
+        if self.keyboard_enhancements_ != None:
+            sb += _encode_keyboard_enhancements(
+                self.keyboard_enhancements_.value().flags()
+            )
+        self.buf += sb
+        if not self.alt_screen_:
+            self.rend.save_cursor()
+            self.rend.erase()
+            self.rend.set_fullscreen(True)
+            self.rend.set_relative_cursor(False)
+            self.alt_screen_ = True
+
+    def exit_alt_screen(mut self):
+        """TERM-180: `CSI ? 1049 l`, re-assert cursor visibility and kitty
+        flags; once: restore the saved cursor model, erase, inline +
+        relative cursor."""
+        var sb = String()
+        sb += RESET_MODE_ALT_SCREEN
+        if self.cursor == None or self.cursor.value().hidden:
+            sb += HIDE_CURSOR
+        else:
+            sb += SHOW_CURSOR
+        if self.keyboard_enhancements_ != None:
+            sb += _encode_keyboard_enhancements(
+                self.keyboard_enhancements_.value().flags()
+            )
+        self.buf += sb
+        if self.alt_screen_:
+            self.rend.restore_cursor()
+            self.rend.erase()
+            self.rend.set_fullscreen(False)
+            self.rend.set_relative_cursor(True)
+            self.alt_screen_ = False
+
+    def alt_screen(self) -> Bool:
+        return self.alt_screen_
+
+    # --- cursor (TERM-181) ----------------------------------------------------
+
+    def hide_cursor(mut self):
+        self.buf += HIDE_CURSOR
+        if self.cursor != None:
+            var c = self.cursor.take()
+            c.hidden = True
+            self.cursor = Optional[Cursor](c^)
+
+    def show_cursor(mut self):
+        self.buf += SHOW_CURSOR
+        if self.cursor != None:
+            var c = self.cursor.take()
+            c.hidden = False
+            self.cursor = Optional[Cursor](c^)
+        else:
+            self.cursor = Optional[Cursor](new_cursor(-1, -1))
+
+    def cursor_visible(self) -> Bool:
+        return self.cursor != None and not self.cursor.value().hidden
+
+    def set_cursor_position(mut self, x: Int, y: Int):
+        if self.cursor == None:
+            var c = new_cursor(x, y)
+            c.hidden = True
+            self.cursor = Optional[Cursor](c^)
+        else:
+            var c = self.cursor.take()
+            c.x = x
+            c.y = y
+            self.cursor = Optional[Cursor](c^)
+
+    def cursor_position(self) -> Tuple[Int, Int]:
+        if self.cursor != None:
+            return (self.cursor.value().x, self.cursor.value().y)
+        return (-1, -1)
+
+    def set_cursor_style(mut self, shape: CursorShape, blink: Bool):
+        self.buf += encode_cursor_style(shape, blink)
+        if self.cursor == None:
+            self.cursor = Optional[Cursor](new_cursor(-1, -1))
+        var c = self.cursor.take()
+        c.shape = shape.copy()
+        c.blink = blink
+        self.cursor = Optional[Cursor](c^)
+
+    def cursor_style(self) -> Tuple[CursorShape, Bool]:
+        if self.cursor != None:
+            return (self.cursor.value().shape.copy(), self.cursor.value().blink)
+        return (CursorShape(CURSOR_BLOCK), True)
+
+    def set_cursor_color(mut self, c: Color):
+        self.buf += encode_cursor_color(c)
+        if self.cursor == None:
+            self.cursor = Optional[Cursor](new_cursor(-1, -1))
+        var cur = self.cursor.take()
+        cur.color = c.copy()
+        cur.has_color = not c.isa[NoColor]()
+        self.cursor = Optional[Cursor](cur^)
+
+    def cursor_color(self) -> Optional[Color]:
+        if self.cursor != None and self.cursor.value().has_color:
+            return Optional[Color](self.cursor.value().color.copy())
+        return Optional[Color](None)
+
+    # --- colours --------------------------------------------------------------
+
+    def set_background_color(mut self, c: Color):
+        self.buf += encode_background_color(c)
+        self.background_color_ = Optional[Color](c.copy())
+
+    def background_color(self) -> Optional[Color]:
+        return self.background_color_
+
+    def set_foreground_color(mut self, c: Color):
+        self.buf += encode_foreground_color(c)
+        self.foreground_color_ = Optional[Color](c.copy())
+
+    def foreground_color(self) -> Optional[Color]:
+        return self.foreground_color_
+
+    # --- modes (TERM-187: setters always queue, no change detection) ---------
+
+    def enable_bracketed_paste(mut self):
+        self.buf += SET_MODE_BRACKETED_PASTE
+        self.bracketed_paste_ = True
+
+    def disable_bracketed_paste(mut self):
+        self.buf += RESET_MODE_BRACKETED_PASTE
+        self.bracketed_paste_ = False
+
+    def bracketed_paste(self) -> Bool:
+        return self.bracketed_paste_
+
+    def set_synchronized_updates(mut self, enabled: Bool):
+        """TERM-182: mode 2026 gating is applied by `flush`."""
+        self.sync_updates = enabled
+
+    def synchronized_updates(self) -> Bool:
+        return self.sync_updates
+
+    def set_mouse_mode(mut self, mode: Int):
+        self.buf += _encode_mouse_mode(mode)
+        self.mouse_mode_ = mode
+
+    def mouse_mode(self) -> Int:
+        return self.mouse_mode_
+
+    def set_mouse_encoding(mut self, enc: Int):
+        self.buf += _encode_mouse_encoding(enc)
+        self.mouse_encoding_ = enc
+
+    def mouse_encoding(self) -> Int:
+        return self.mouse_encoding_
+
+    def set_window_title(mut self, title: String):
+        self.buf += encode_window_title(title)
+        self.window_title_ = title
+
+    def window_title(self) -> String:
+        return self.window_title_
+
+    def set_keyboard_enhancements(mut self, ke: Optional[KeyboardEnhancements]):
+        if ke != None:
+            self.buf += _encode_keyboard_enhancements(ke.value().flags())
+        else:
+            self.buf += _encode_keyboard_enhancements(0)
+        self.keyboard_enhancements_ = ke.copy()
+
+    def keyboard_enhancements(self) -> Optional[KeyboardEnhancements]:
+        return self.keyboard_enhancements_
+
+    def set_progress_bar(mut self, pb: Optional[ProgressBar]) raises:
+        if pb != None:
+            self.buf += encode_progress_bar(pb.value())
+        else:
+            self.buf += encode_progress_bar()
+        self.progress_bar_ = pb.copy()
+
+    def progress_bar(self) -> Optional[ProgressBar]:
+        return self.progress_bar_
+
+    def set_program_status(mut self, ps: Optional[ProgramStatus]) raises:
+        if ps != None:
+            self.buf += encode_program_status(ps.value())
+        else:
+            self.buf += encode_program_status()
+        self.program_status_ = ps.copy()
+
+    def program_status(self) -> Optional[ProgramStatus]:
+        return self.program_status_
+
+    # --- stop/suspend and resume (TERM-185/TERM-186) --------------------------
+
+    def reset(mut self) raises:
+        """TERM-185: reset the terminal to defaults for stop/suspend —
+        kitty pop (twice when in alt screen, like upstream), leave alt
+        screen, mouse off + legacy encoding, show the cursor (unless it was
+        explicitly hidden), DECSCUSR 0 for a non-default shape, colour
+        resets, paste off, empty title, progress reset; then queue the move
+        to the last row (written by the next render, upstream). Program
+        status is deliberately kept: done/error records outlive programs."""
+        var sb = String()
+        var has_ke = self.keyboard_enhancements_ != None
+        if self.alt_screen_:
+            if has_ke:
+                sb += _kitty_keyboard(0, 1)
+            sb += RESET_MODE_ALT_SCREEN
+        if has_ke:
+            sb += _kitty_keyboard(0, 1)
+        if self.mouse_mode_ != MOUSE_MODE_NONE:
+            sb += _encode_mouse_mode(MOUSE_MODE_NONE)
+        if self.mouse_encoding_ != MOUSE_ENCODING_LEGACY:
+            sb += _encode_mouse_encoding(MOUSE_ENCODING_LEGACY)
+        if self.cursor == None or not self.cursor.value().hidden:
+            sb += SHOW_CURSOR
+        if self.cursor != None:
+            var c = self.cursor.value().copy()
+            if Int(c.shape.value) != CURSOR_BLOCK or not c.blink:
+                sb += SET_CURSOR_STYLE_DEFAULT
+            if c.has_color:
+                sb += encode_cursor_color(Color(NoColor(0)))
+        if self.background_color_ != None:
+            sb += encode_background_color(Color(NoColor(0)))
+        if self.foreground_color_ != None:
+            sb += encode_foreground_color(Color(NoColor(0)))
+        if self.bracketed_paste_:
+            sb += RESET_MODE_BRACKETED_PASTE
+        if self.window_title_.byte_length() > 0:
+            sb += encode_window_title("")
+        if self.progress_bar_ != None:
+            if Int(self.progress_bar_.value().state.value) != PROGRESS_NONE:
+                sb += encode_progress_bar()
+        self.buf += sb
+        # Go to the bottom of the screen, after all the resets.
+        self.rend.move_to(0, self.win.height() - 1)
+
+    def restore(mut self) raises:
+        """TERM-186: re-apply everything Reset turned off from stored
+        state, then render (which also writes Reset's deferred cursor
+        move)."""
+        var sb = String()
+        if self.reset_tabs:
+            sb += SET_TAB_EVERY_8_COLUMNS
+        if self.alt_screen_:
+            sb += SET_MODE_ALT_SCREEN
+        if self.cursor != None and not self.cursor.value().hidden:
+            sb += SHOW_CURSOR
+        else:
+            sb += HIDE_CURSOR
+        if self.keyboard_enhancements_ != None:
+            sb += _encode_keyboard_enhancements(
+                self.keyboard_enhancements_.value().flags()
+            )
+        if self.mouse_mode_ != MOUSE_MODE_NONE:
+            sb += _encode_mouse_mode(self.mouse_mode_)
+        if self.mouse_encoding_ != MOUSE_ENCODING_LEGACY:
+            sb += _encode_mouse_encoding(self.mouse_encoding_)
+        if self.cursor != None:
+            var c = self.cursor.value().copy()
+            if Int(c.shape.value) != CURSOR_BLOCK or not c.blink:
+                sb += encode_cursor_style(c.shape, c.blink)
+            if c.has_color:
+                sb += encode_cursor_color(c.color)
+        if self.background_color_ != None:
+            sb += encode_background_color(self.background_color_.value())
+        if self.foreground_color_ != None:
+            sb += encode_foreground_color(self.foreground_color_.value())
+        if self.bracketed_paste_:
+            sb += SET_MODE_BRACKETED_PASTE
+        if self.window_title_.byte_length() > 0:
+            sb += encode_window_title(self.window_title_)
+        if self.progress_bar_ != None:
+            if Int(self.progress_bar_.value().state.value) != PROGRESS_NONE:
+                sb += encode_progress_bar(self.progress_bar_.value())
+        if self.program_status_ != None:
+            sb += encode_program_status(self.program_status_.value())
+        self.buf += sb
+        # After the restore commands, so they are ordered before the
+        # render's output in the buffer.
+        self.render()
+
+    # --- raw writes and test access -------------------------------------------
+
+    def write_string(mut self, str: String):
+        """WriteString: queue raw bytes for the next flush."""
+        self.buf += str
+
+    def take_output(mut self) -> String:
+        """Test helper: everything committed to the writer so far."""
+        var o = self.w_out
+        self.w_out = String()
+        return o
+
+
+def new_terminal_screen(
+    env: Environ = Environ(), is_tty: Bool = False
+) raises -> TerminalScreen:
+    """NewTerminalScreen."""
+    return TerminalScreen(env, is_tty)
