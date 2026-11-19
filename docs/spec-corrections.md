@@ -46,8 +46,8 @@ yet. Find the golden file behind an item with
 | — | ultraviolet | Scanner panics: a CSI with more than 32 parameters; nil colour events. | pending |
 | TERM-065 | ultraviolet | `CSI ? u` reports flags 0. | pending |
 | TERM-058 | ultraviolet | `CSI 25~` decodes as F13 without terminfo. | pending |
-| TERM-187 | ultraviolet | Setters re-send their sequence every call. | pending |
-| TERM-181, TERM-185 | ultraviolet | Flush/reset cursor moves are deferred to the next render. | pending |
+| TERM-187 | ultraviolet | Setters re-send their sequence every call. | spec error — follow golden (W1.11) |
+| TERM-181, TERM-185 | ultraviolet | Flush/reset cursor moves are deferred to the next render. | spec error — follow golden (W1.11) |
 | TERM-139 | ultraviolet | ICH vs IRM. | pending |
 | TERM-155 | ultraviolet | `MoveTo` always sends an absolute sequence. | pending |
 | TERM-099 | ultraviolet | Win32 surrogate pairs. | pending |
@@ -64,6 +64,36 @@ decision cell with `spec error — follow golden` or `D6 deviation — fixed`,
 with a short evidence note (golden path, upstream source) appended below.
 
 ## Decisions
+
+- **TERM-187 (decided W1.11, task elviskahoro/tui#22): spec error — follow
+  golden.** `tests/goldens/ultraviolet/screen/setters_repeated.golden`:
+  every screen setter queues its sequence on every call — upstream
+  `TerminalScreen` stores the state and writes the encoder output
+  unconditionally (terminal_screen.go setters); there is no change
+  detection anywhere. The spec's "(inferred)" change-detection wording is
+  the error. The port mirrors upstream (state stored, sequence queued
+  each call), asserted byte-exactly in
+  `tests/test_w111_screen.mojo` (`test_w111_term_187_setters_repeated`).
+  Upstream the owner should drop the "only when changed" clause.
+
+- **TERM-181, TERM-185 (decided W1.11, task elviskahoro/tui#22): spec
+  error — follow golden.** The spec says Flush "writes" the cursor move
+  and Reset's move to the last row is written by Reset. The goldens
+  (`screen/cursor_visible_positioned.golden`,
+  `screen/inline_cursor_at_last_column.golden`,
+  `screen/reset_defaults.golden`,
+  `screen/program_status.golden`) show what Go actually does: the moves
+  go through `TerminalRenderer.MoveTo`, whose bytes stay queued in the
+  renderer's buffer and only reach the writer with the next
+  `Render`'s flush (an empty flush therefore writes nothing). The port
+  mirrors this (screen `flush`/`reset` call `rend.move_to`, whose output
+  lands in the next render), asserted in
+  `tests/test_w111_screen.mojo`
+  (`test_w111_term_181_182_cursor_visible_positioned`,
+  `test_w111_term_181_inline_cursor_at_last_column`,
+  `test_w111_term_178_185_reset_defaults`,
+  `test_w111_term_105_185_program_status_reset_restore`).
+  Upstream the owner should reword both requirements around the deferral.
 
 - **FLG-075, FLG-047 (W5.8, tui-r9y): spec error — follow golden.**
   `scenarios/shared_flags_add_flag_set.json`: after the child parses

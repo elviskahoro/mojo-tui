@@ -157,6 +157,14 @@ struct Window(Movable, Screen):
                 self._cell[] = _BufferCell(b^)
         self._bounds = _rect_wh(self._bounds.min.x, self._bounds.min.y, width, height)
 
+    def clear(mut self) raises:
+        """Clear: every cell in the window's buffer becomes an empty cell
+        (upstream Window embeds *Buffer; Display clears before drawing)."""
+        if self._cell[] != None:
+            var b = self._cell[].take()
+            b.clear()
+            self._cell[] = _BufferCell(b^)
+
     def new_view(mut self, x: Int, y: Int, width: Int, height: Int) raises -> Window:
         """NewView: a window sharing this window's buffer."""
         return Window(

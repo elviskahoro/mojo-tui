@@ -23,8 +23,9 @@ Out of W1.9's scope, deliberately left for the tasks that own them:
   drift rows are repainted plainly here (`_paint_line` routes them to
   `_repaint_line` without the autowrap-off dance of TERM-171); the `erase`
   plumbing exists because every fullscreen golden's setup calls it.
-- the full TabStops public API (TERM-190, task W1.11): only the pieces the
-  movement code needs (default stops, IsStop/Next/Prev/Resize) are here.
+- the full TabStops public API (TERM-190, task W1.11): Set/Reset/Clear
+  land on TabStops with W1.11 (the movement code's default stops,
+  IsStop/Next/Prev/Find/Resize were already here).
 - EnterAltScreen/ExitAltScreen and the screen surface (TERM-178+, W1.11).
 
 Mojo notes: Go's `nil` *RenderBuffer is a `has_newbuf` flag (the frame is
@@ -317,9 +318,9 @@ comptime DEFAULT_TAB_INTERVAL = 8
 
 
 struct TabStops(Copyable, Movable):
-    """Horizontal tab stops. Only what cursor movement needs: default
-    stops every `interval` columns, IsStop/Next/Prev over [0, width-1],
-    and Resize (TERM-190's full Set/Reset/Clear surface lands with W1.11)."""
+    """Horizontal tab stops (TERM-190): default stops every `interval`
+    columns, IsStop/Next/Prev/Find over [0, width-1], Set/Reset/Clear,
+    and Resize extending with default stops."""
 
     var stops: List[Int]
     var interval: Int
@@ -389,6 +390,25 @@ struct TabStops(Copyable, Movable):
             if self.is_stop(col):
                 count -= 1
         return col
+
+    def set(mut self, col: Int):
+        """Set: add a tab stop at the given column (TERM-190). Like
+        upstream, an out-of-range column is the caller's error."""
+        self.stops[col >> 3] |= self._mask(col)
+
+    def reset(mut self, col: Int):
+        """Reset: remove the tab stop at the given column (TERM-190)."""
+        self.stops[col >> 3] &= ~self._mask(col)
+
+    def clear(mut self):
+        """Clear: remove every tab stop (TERM-190); Resize afterwards
+        re-adds only default stops beyond the old width."""
+        var n = len(self.stops)
+        self.stops = List[Int]()
+        var i = 0
+        while i < n:
+            self.stops.append(0)
+            i += 1
 
     def _mask(self, col: Int) -> Int:
         return 1 << (col & (self.interval - 1))
