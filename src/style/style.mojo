@@ -1754,8 +1754,6 @@ struct Style(Copyable, Movable):
             parts.append(s)
         var str = " ".join(parts)
 
-        var t = WidthTables()
-
         var bold = self._get_bool(BOLD_KEY, False)
         var italic = self._get_bool(ITALIC_KEY, False)
         var strikethrough = self._get_bool(STRIKETHROUGH_KEY, False)
@@ -1811,6 +1809,11 @@ struct Style(Copyable, Movable):
 
         if self._props == 0:
             return self._maybe_convert_tabs(str)
+
+        # Width tables are only needed past the no-properties short
+        # circuit (W2.7: the zero-style whitespace renderer hits this path
+        # for every place/join fill, so the construction must stay lazy).
+        var t = WidthTables()
 
         var te = AnsiStyle()
         var te_space = AnsiStyle()
