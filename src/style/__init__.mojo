@@ -136,3 +136,14 @@ from tui.style.profile import (
     x_parse_color,
 )
 from tui.style.query import background_color, has_dark_background
+from tui.style.canvas import (
+    Canvas,
+    Compositor,
+    Layer,
+    LayerHit,
+    empty_hit,
+    new_canvas,
+    new_compositor,
+    new_layer,
+    nil_layer,
+)

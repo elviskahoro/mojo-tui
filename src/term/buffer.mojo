@@ -13,7 +13,7 @@ width 0) is the wide-cell continuation placeholder (TERM-106).
 from std.collections import List
 
 from tui.term.cell import Cell, Style, Link, empty_cell, style_diff, RESET_STYLE
-from tui.term.width import WidthMethod, WC_WIDTH
+from tui.term.width import WidthMethod, WC_WIDTH, _bytes_of
 
 
 @fieldwise_init
@@ -816,15 +816,20 @@ def trim_space(s: String) -> String:
     var out = List[String](capacity=len(lines))
     for line in lines:
         var l = String(line)
+        # Byte-level checks: `l[byte = n-1 : n]` slices assert a
+        # codepoint boundary at the slice start, which the middle of a
+        # multi-byte last grapheme (e.g. `你好世`) is not; the raw byte
+        # list has no such constraint. Found by W2.8's canvas renders.
+        var b = _bytes_of(l)
         var has_cr = False
-        var n = len(l.bytes())
+        var n = len(b)
         var body_end = n
-        if n > 0 and l[byte = n - 1 : n] == "\r":
+        if n > 0 and b[n - 1] == 0x0D:
             has_cr = True
             body_end = n - 1
         # trim right spaces
         var end = body_end
-        while end > 0 and l[byte = end - 1 : end] == " ":
+        while end > 0 and b[end - 1] == 0x20:
             end -= 1
         var piece = l[byte=0:end]
         if has_cr:
