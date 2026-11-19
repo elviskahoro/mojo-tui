@@ -42,3 +42,18 @@ echo "==> mojo build -I build cmd/pflagproc/main.mojo -o build/pflagproc"
 mojo build -I build cmd/pflagproc/main.mojo -o build/pflagproc
 python3 scripts/run_w59_process_goldens.py build/pflagproc
 echo "pflag process golden checks: 8 file(s) compared"
+
+# cobra process golden checks (task W5.12): the default-writers exec
+# golden (deprecation notice to process stderr, run output to process
+# stdout) and the COB-416 process-argv fallback run as subprocesses
+# through cmd/cobraproc against
+# tests/goldens/cobra/exec/deprecated/deprecated_cmd_default_writers.json
+# — stdout and stderr compared byte for byte. The writers-set exec
+# corpus (149 rows) and find corpus (49 rows) run in-process in
+# tests/test_w512_cobra_core.mojo; rows needing W5.10 value kinds
+# (exec/simple), W5.13-W5.15 behaviour, or DEVIATION hand assertions
+# are listed in docs/decisions/w5-12-cobra-core.md.
+echo "==> mojo build -I build cmd/cobraproc/main.mojo -o build/cobraproc"
+mojo build -I build cmd/cobraproc/main.mojo -o build/cobraproc
+python3 scripts/run_w512_process_goldens.py build/cobraproc
+echo "cobra process golden checks: 2 mode(s) compared"
