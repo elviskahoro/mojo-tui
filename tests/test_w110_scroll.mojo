@@ -33,7 +33,7 @@ from std.collections import List
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.term.buffer import ScreenBuffer, rect
-from tui.term.color import PROFILE_TRUE_COLOR
+from tui.term.cellcolor import PROFILE_TRUE_COLOR
 from tui.term.renderer import TerminalRenderer, xterm_caps
 from tui.term.styled import StyledString
 from tui.term.width import GRAPHEME_WIDTH, WidthMethod
