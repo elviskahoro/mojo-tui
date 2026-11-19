@@ -5,7 +5,7 @@ ultraviolet renderer goldens checked in under
 tests/goldens/ultraviolet/renderer/ (see tests/goldens/README.md for
 provenance). Regenerate with `python3 tools/goldens/gen_w19_data.py`.
 
-Profile ints mirror tui.term.color (NoTTY 1, Ascii 2, ANSI 3, ANSI256 4,
+Profile ints mirror tui.term.cellcolor (NoTTY 1, Ascii 2, ANSI 3, ANSI256 4,
 TrueColor 5). `caps` is the golden capability-name list for the setup's TERM
 (xtermCaps cross-check, TERM-154).
 """

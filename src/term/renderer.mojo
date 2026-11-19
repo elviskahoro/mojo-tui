@@ -58,7 +58,7 @@ from tui.term.cell import (
     empty_cell,
     style_diff,
 )
-from tui.term.color import PROFILE_TRUE_COLOR
+from tui.term.cellcolor import PROFILE_TRUE_COLOR
 from tui.term.width import (
     GRAPHEME_WIDTH,
     WC_WIDTH,
