@@ -783,6 +783,11 @@ struct ScreenBuffer(Copyable, Movable, Screen):
     def width_method(self) raises -> WidthMethod:
         return self.method
 
+    def resize(mut self, width: Int, height: Int) raises:
+        """Resize the frame buffer (upstream ScreenBuffer embeds
+        RenderBuffer, so its Resize is RenderBuffer.Resize)."""
+        self.render.resize(width, height)
+
     def width(self) -> Int:
         return self.render.width()
 

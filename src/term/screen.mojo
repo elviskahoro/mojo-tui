@@ -68,10 +68,25 @@ from tui.term.mode_encoders import (
     encode_program_status,
     encode_window_title,
 )
-from tui.term.renderer import TerminalRenderer
+from tui.term.renderer import (
+    ERASE_LINE_RIGHT,
+    TerminalRenderer,
+    cursor_down,
+    cursor_up,
+    insert_line,
+)
 from tui.term.styled import StyledString
 from tui.term.width import WidthMethod
 from tui.term.window import Window
+
+
+def _repeat(s: String, n: Int) -> String:
+    var out = String()
+    var i = 0
+    while i < n:
+        out += s
+        i += 1
+    return out
 
 
 # --- mode sequences (x/ansi v0.11.9 mode.go / cursor.go / screen.go) -----------
@@ -783,6 +798,51 @@ struct TerminalScreen(Movable, Screen):
     def write_string(mut self, str: String):
         """WriteString: queue raw bytes for the next flush."""
         self.buf += str
+
+    # --- unmanaged insertion (TERM-177, task W1.10) ---------------------------
+
+    def insert_above(mut self, content: String) raises:
+        """InsertAbove: insert `content` above the frame, pushing the
+        current content down (TERM-177). Writes directly to the writer (no
+        Flush needed): CR, CUD to the screen's last row, `offset` newlines
+        to scroll (offset = line count plus the extra rows a line wider
+        than the terminal wraps onto), CUU back to the top, IL(offset),
+        then each line + EL0 + CR LF. Sets the model cursor to (0, 0).
+        Empty content is a no-op. The prepended lines are unmanaged: the
+        renderer neither clears nor updates them."""
+        if len(content.bytes()) == 0:
+            return
+
+        var sb = String()
+        var w = self.win.width()
+        var h = self.win.height()
+        var y = self.rend.position()[1]
+
+        sb += "\r"
+        var down = h - y - 1
+        if down > 0:
+            sb += cursor_down(down)
+
+        var lines = content.split("\n")
+        var offset = len(lines)
+        for line in lines:
+            var line_width = self.win.width_method().string_width(String(line))
+            if w > 0 and line_width > w:
+                offset += line_width // w
+
+        sb += _repeat("\n", offset)
+
+        var up = offset + h - 1
+        sb += cursor_up(up)
+        sb += insert_line(offset)
+        for line in lines:
+            sb += String(line)
+            sb += ERASE_LINE_RIGHT
+            sb += "\r\n"
+
+        self.rend.set_position(0, 0)
+        # Direct write: bypasses the renderer's buffer and `buf` entirely.
+        self.w_out += sb
 
     def take_output(mut self) -> String:
         """Test helper: everything committed to the writer so far."""
