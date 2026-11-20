@@ -595,10 +595,13 @@ def _csi_tilde_key(param: Int) -> Int:
     return 0
 
 
-def _csi_letter_key(final: Int) -> Tuple[Int, Int]:
+def csi_letter_key(final: Int) -> Tuple[Int, Int]:
     """The plain CSI letter keys (decoder.go; a subset of TERM-048's surface
     — 'R' is the cursor-position/F3 ambiguity of TERM-053 and stays with
-    W1.3). Returns (code, base mod bits); (0, 0) when not a letter key."""
+    W1.3). Returns (code, base mod bits); (0, 0) when not a letter key.
+
+    Public since W1.5: the mouse/paste decoder (tui.term.decoder) reuses
+    this table for the letter keys its paste goldens exercise."""
     if final >= 0x61 and final <= 0x64:  # rxvt a-d: shifted arrows
         return (KEY_UP + (final - 0x61), 1)
     if final >= 0x41 and final <= 0x44:  # A-D: arrows
@@ -767,7 +770,7 @@ def _scan_csi(b: List[UInt8], var i: Int) raises -> Tuple[Int, KittyDecode]:
             tkey.mod = KeyMod(tkey.mod.bits | 5)
             return (i, KittyDecode(kind=KD_PRESS, key=tkey))
 
-        var lk = _csi_letter_key(final)
+        var lk = csi_letter_key(final)
         if lk[0] != 0:
             var lkey = Key(code=lk[0], mod=KeyMod(lk[1]))
             var id_ = param_value(_slot(pa, 0), 1)
