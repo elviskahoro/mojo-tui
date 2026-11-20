@@ -3,7 +3,7 @@
   "checkpoint_id": "01M7VFPVWN5SFQMNTWA2EAJN3A",
   "strategy": "manual-commit",
   "branch": "w1.4-kitty-keyboard",
-  "checkpoints_count": 2,
+  "checkpoints_count": 3,
   "files_touched": [
     "docs/spec-corrections.md",
     "src/term/key.mojo",
@@ -27,24 +27,31 @@
       "compact_transcript": "/1/transcript.jsonl",
       "content_hash": "/1/content_hash.txt",
       "prompt": "/1/prompt.txt"
+    },
+    {
+      "metadata": "/2/metadata.json",
+      "transcript": "/2/full.jsonl",
+      "compact_transcript": "/2/transcript.jsonl",
+      "content_hash": "/2/content_hash.txt",
+      "prompt": "/2/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 317883,
+    "input_tokens": 404442,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 15016285,
-    "output_tokens": 110093,
-    "api_call_count": 200
+    "cache_read_tokens": 20007208,
+    "output_tokens": 167850,
+    "api_call_count": 273
   },
   "redaction": {
-    "replacements": 2,
+    "replacements": 5,
     "layers": {
       "betterleaks": 0,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 2,
+      "credential_value": 4,
       "credentialed_uri": 0,
-      "entropy": 0,
+      "entropy": 1,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
