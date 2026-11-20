@@ -280,7 +280,13 @@ struct Key(Copyable, ImplicitlyCopyable, Movable):
                 # A multi-rune key writes its text.
                 sb += self.text
             else:
-                sb += chr(code)
+                if not valid_rune(code):
+                    # Go's string(rune) conversion writes U+FFFD for invalid
+                    # runes (surrogates, above U+10FFFF); the W1.6 win32
+                    # goldens exercise this through keypad base codes.
+                    sb += chr(0xFFFD)
+                else:
+                    sb += chr(code)
         return sb
 
     def match_string(self, *specs: String) -> Bool:

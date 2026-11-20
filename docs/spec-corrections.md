@@ -42,15 +42,15 @@ yet. Find the golden file behind an item with
 | FORM-168 | huh | The error is cleared by FORM-169 before it shows. | pending |
 | FORM-072 | huh | The spinner appears only after 25 ms. | pending |
 | FORM-188 | huh | The default theme is Charm upstream but Monokai under D8. | pending |
-| TERM-053, TERM-057 | ultraviolet | A lone cursor-position reply decodes as a modified F3 key. | pending |
-| — | ultraviolet | Scanner panics: a CSI with more than 32 parameters; nil colour events. | pending |
+| TERM-053, TERM-057 | ultraviolet | A lone cursor-position reply decodes as a modified F3 key. | spec error — follow golden (W1.6) |
+| — | ultraviolet | Scanner panics: a CSI with more than 32 parameters; nil colour events. | D6 deviation — fixed (W1.6) |
 | TERM-065 | ultraviolet | `CSI ? u` reports flags 0. | spec error — follow golden (W1.4) |
 | TERM-058 | ultraviolet | `CSI 25~` decodes as F13 without terminfo. | pending |
 | TERM-187 | ultraviolet | Setters re-send their sequence every call. | spec error — follow golden (W1.11) |
 | TERM-181, TERM-185 | ultraviolet | Flush/reset cursor moves are deferred to the next render. | spec error — follow golden (W1.11) |
 | TERM-139 | ultraviolet | ICH vs IRM. | pending |
 | TERM-155 | ultraviolet | `MoveTo` always sends an absolute sequence. | pending |
-| TERM-099 | ultraviolet | Win32 surrogate pairs. | pending |
+| TERM-099 | ultraviolet | Win32 surrogate pairs. | spec error — follow golden (W1.6) |
 | RT-049 | bubbletea | `Println` in alt screen. | pending |
 | RT-025 | bubbletea | Cancel cause. | pending |
 | RT-123, RT-125, RT-127 | bubbletea | Cite upstream goldens that merge frames; use the new `program/*` goldens. | pending |
@@ -186,3 +186,54 @@ Notes:
   this surface. Upstream the owner should reword TERM-065 to "missing
   parameter reports 0 (the zero-initialised slot); -1 is unreachable
   from the CSI ? u form".
+
+- **Scanner panics, CSI with more than 32 parameters and nil colour
+  events (decided W1.6, task elviskahoro/tui#17): D6 deviation —
+  fixed.** The goldens record two upstream crashes as `{panic}` rows:
+  `tests/goldens/ultraviolet/decode/replies.json` case 94 (a CSI with 33
+  parameters panics the stateless decoder's parameter array, upstream
+  `decoder.go` `parseCsi` indexing past `maxParams`), and
+  `tests/goldens/ultraviolet/events/event_methods.json` (`String()` on a
+  BackgroundColor/CursorColor event with a nil colour panics upstream
+  `event.go`; `IsDark()` on a nil CursorColor panics too). `tui` fixes
+  both instead of porting the crash: a CSI beyond 32 parameters flows
+  through the stateless path as a raw Unknown (`src/term/replies.mojo`
+  `_collect_params` cap) so the scanner never panics, and a nil colour
+  renders as the empty string and counts as dark (`Event.string`/
+  `is_dark`). Both fixes are asserted in
+  `tests/test_w16_replies.mojo` (`test_w16_term_100_unknown_csi_ss3_dcs`
+  drives the 33-parameter case and `test_w16_d6_upstream_panics_fixed`
+  plus `test_w16_term_088_colour_events_is_dark` drive the nil-colour
+  rows). Upstream the owner should cap `parseCsi` at `maxParams` and
+  nil-guard the event methods.
+
+- **TERM-053, TERM-057, lone cursor-position reply (decided W1.6, task
+  elviskahoro/tui#17): spec error — follow golden.** The spec describes
+  the cursor-position reply (CPR) as a position event, but
+  `tests/goldens/ultraviolet/decode/replies.json` pins what Go actually
+  does: only the DEC-extended form `CSI ? row;col R` produces a
+  CursorPosition event; a plain `CSI row;col R` decodes through the
+  modified-function-key lookup table, so a lone `CSI R` is the F3 key
+  (`KEY_F1+2`) and `CSI 1;mod R` is F3 with that modifier — the reply and
+  the F3 key sequence share bytes and upstream resolves them as keys
+  (terminal_reader.go reply table; the same table row backs TERM-057's
+  scan surface). `tui` implements the table exactly
+  (`src/term/replies.mojo` `_build_reply_lookup_table`) and the golden
+  cases are compared byte for byte in `tests/test_w16_replies.mojo`
+  (`test_w16_term_085_osc_terminators_and_cancels` .. reply-table rows).
+  Upstream the owner should state that only DECXCPR (`CSI ? ... R`) is a
+  position event and the unprefixed form is key-encoded F3.
+
+- **TERM-099, Win32 surrogate pairs (decided W1.6, task
+  elviskahoro/tui#17): spec error — follow golden.** The goldens pin two
+  layers: stateless decode of one UTF-16 surrogate half yields a key
+  event with U+FFFD text and reports consuming more bytes than it was
+  given (`tests/goldens/ultraviolet/decode/win32_input.json` cases 25-26
+  and the `n_exceeds_buffer` marker in `scan/split_reads.json`), while
+  the scanner holds the half and recombines the pair into the real code
+  point when the second half arrives (upstream `terminal_reader.go`
+  surrogate buffer). `tui` reproduces both layers exactly (stateless
+  U+FFFD per half plus the over-report, scanner recombination), asserted
+  in `tests/test_w16_replies.mojo` (`test_w16_term_099_win32_input_mode`
+  and the split-reads over-report marker check). Upstream the owner
+  should describe the two-layer behaviour and the over-report explicitly.
