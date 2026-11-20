@@ -223,28 +223,78 @@ def detect_color_profile(env: Environ, is_tty: Bool = False) -> Int:
     return _color_profile(env, isatty)
 
 
-# --- kitty keyboard flags (uv.go; the full surface is W1.4's) ------------------
+# --- kitty keyboard flags (uv.go; TERM-066/TERM-067) -------------------------
+
+
+comptime KITTY_DISAMBIGUATE_ESCAPE_CODES = 1
+comptime KITTY_REPORT_EVENT_TYPES = 2
+comptime KITTY_REPORT_ALTERNATE_KEYS = 4
+comptime KITTY_REPORT_ALL_KEYS_AS_ESCAPE_CODES = 8
+comptime KITTY_REPORT_ASSOCIATED_TEXT = 16
 
 
 struct KeyboardEnhancements(Copyable, Movable):
-    """The two flags `NewKeyboardEnhancements` can set (uv.go): bits 1 and
-    2 only. W1.4 owns the disambiguate/report-event-types behaviour and the
-    TERM-066 tests; the screen only needs to store and re-assert flags."""
+    """The keyboard enhancements to request (uv.go KeyboardEnhancements,
+    TERM-066): five switches, bits 1/2/4/8/16 on the wire.
+
+    `KeyboardEnhancements(flags)` is `NewKeyboardEnhancements`: a zero or
+    negative flags value is no enhancements, and only bits 1 (disambiguate)
+    and 2 (report event types) are read. The fieldwise constructor sets
+    the other three switches, which `Flags()` maps back to all five bits
+    (alternate keys 4, all-keys-as-escapes 8, associated text 16).
+    """
 
     var disambiguate_escape_codes: Bool
     var report_event_types: Bool
+    var report_alternate_keys: Bool
+    var report_all_keys_as_escape_codes: Bool
+    var report_associated_text: Bool
+
+    def __init__(
+        out self,
+        disambiguate_escape_codes: Bool = False,
+        report_event_types: Bool = False,
+        report_alternate_keys: Bool = False,
+        report_all_keys_as_escape_codes: Bool = False,
+        report_associated_text: Bool = False,
+    ):
+        self.disambiguate_escape_codes = disambiguate_escape_codes
+        self.report_event_types = report_event_types
+        self.report_alternate_keys = report_alternate_keys
+        self.report_all_keys_as_escape_codes = report_all_keys_as_escape_codes
+        self.report_associated_text = report_associated_text
 
     def __init__(out self, flags: Int):
-        self.disambiguate_escape_codes = flags & 1 != 0
-        self.report_event_types = flags & 2 != 0
+        # NewKeyboardEnhancements(flags): <= 0 is empty, only bits 1 and 2.
+        if flags <= 0:
+            self.disambiguate_escape_codes = False
+            self.report_event_types = False
+        else:
+            self.disambiguate_escape_codes = flags & 1 != 0
+            self.report_event_types = flags & 2 != 0
+        self.report_alternate_keys = False
+        self.report_all_keys_as_escape_codes = False
+        self.report_associated_text = False
 
     def flags(self) -> Int:
+        """Flags: the five switches back as wire bits (TERM-066)."""
         var bits = 0
         if self.disambiguate_escape_codes:
-            bits |= 1
+            bits |= KITTY_DISAMBIGUATE_ESCAPE_CODES
         if self.report_event_types:
-            bits |= 2
+            bits |= KITTY_REPORT_EVENT_TYPES
+        if self.report_alternate_keys:
+            bits |= KITTY_REPORT_ALTERNATE_KEYS
+        if self.report_all_keys_as_escape_codes:
+            bits |= KITTY_REPORT_ALL_KEYS_AS_ESCAPE_CODES
+        if self.report_associated_text:
+            bits |= KITTY_REPORT_ASSOCIATED_TEXT
         return bits
+
+
+def new_keyboard_enhancements(flags: Int) -> KeyboardEnhancements:
+    """uv.go NewKeyboardEnhancements (TERM-066): see KeyboardEnhancements."""
+    return KeyboardEnhancements(flags)
 
 
 def _kitty_keyboard(flags: Int, mode: Int) -> String:
@@ -255,6 +305,16 @@ def _kitty_keyboard(flags: Int, mode: Int) -> String:
 def _encode_keyboard_enhancements(flags: Int) -> String:
     """uv.go EncodeKeyboardEnhancements: push flags with mode 1."""
     return _kitty_keyboard(flags, 1)
+
+
+def encode_keyboard_enhancements(ke: Optional[KeyboardEnhancements]) -> String:
+    """uv.go EncodeKeyboardEnhancements (TERM-067): enabling the
+    enhancements writes `CSI = <flags> ; 1 u`; no enhancements (upstream
+    nil) writes the reset `CSI = 0 ; 1 u`. The screen re-asserts the same
+    bytes on alt-screen enter/exit and reset (TERM-179/TERM-180, W1.11)."""
+    if ke != None:
+        return _encode_keyboard_enhancements(ke.value().flags())
+    return _encode_keyboard_enhancements(0)
 
 
 # --- mouse and paste sequences (x/ansi mode.go; W1.4-W1.6 own the API) --------

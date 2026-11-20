@@ -44,7 +44,7 @@ yet. Find the golden file behind an item with
 | FORM-188 | huh | The default theme is Charm upstream but Monokai under D8. | pending |
 | TERM-053, TERM-057 | ultraviolet | A lone cursor-position reply decodes as a modified F3 key. | pending |
 | — | ultraviolet | Scanner panics: a CSI with more than 32 parameters; nil colour events. | pending |
-| TERM-065 | ultraviolet | `CSI ? u` reports flags 0. | pending |
+| TERM-065 | ultraviolet | `CSI ? u` reports flags 0. | spec error — follow golden (W1.4) |
 | TERM-058 | ultraviolet | `CSI 25~` decodes as F13 without terminfo. | pending |
 | TERM-187 | ultraviolet | Setters re-send their sequence every call. | spec error — follow golden (W1.11) |
 | TERM-181, TERM-185 | ultraviolet | Flush/reset cursor moves are deferred to the next render. | spec error — follow golden (W1.11) |
@@ -167,3 +167,22 @@ Notes:
   golden cases `underline/single` and `underline/curly`). Upstream fix:
   clarify 01 §4.10 STY-120 that the underline flag and the underline
   style parameter are both present when both are set.
+
+- **TERM-065 (decided W1.4, task elviskahoro/tui#15): spec error — follow
+  golden.** The spec says a missing flags parameter reports -1
+  (00-terminal.md section 4.6, TERM-065), reading upstream's
+  `flags, _, _ := pa.Param(0, -1)` (decoder.go#L399) as "missing ->
+  default". What Go actually does is report 0: ultraviolet's `parseCsi`
+  scans the '?' prefix byte as a parameter byte over a local
+  zero-initialised parameter array, so `CSI ? u` yields the parameter
+  list [0] and `Param(0, -1)` reads the zero. The golden
+  `tests/goldens/ultraviolet/decode/kitty_keyboard.json` pins flags 0
+  for `CSI ? u` (and 0 for `CSI ? 0 u`), and `tui` replicates the
+  scan exactly (`src/term/kitty.mojo` `_scan_csi`: zero-initialised
+  first slot, prefix re-scanned as a parameter byte), asserted byte for
+  byte in `tests/test_w14_kitty_keyboard.mojo`
+  (`test_w14_term_065_keyboard_enhancements_report`). The -1 default
+  survives only for a truly empty parameter list, which cannot occur on
+  this surface. Upstream the owner should reword TERM-065 to "missing
+  parameter reports 0 (the zero-initialised slot); -1 is unreachable
+  from the CSI ? u form".
