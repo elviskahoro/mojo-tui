@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M7VGJ4569GT43Q4A85G31K01",
+  "session_id": "01a1f227-cfbb-71fe-875d-f87f7076319d",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-20T03:38:51.511631Z",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "src/term/decoder.mojo",
+    "src/term/key.mojo",
+    "src/term/mouse.mojo",
+    "src/term/reader.mojo",
+    "tests/test_w15_decoder.mojo",
+    "tests/test_w15_mouse.mojo",
+    "tests/test_w15_scanner.mojo",
+    "tests/w15_decoder_data.mojo",
+    "tests/w15_mouse_data.mojo",
+    "tests/w15_scanner_data.mojo",
+    "tools/goldens/gen_w15_data.py"
+  ],
+  "agent": "Pi",
+  "model": "accounts/fireworks/routers/glm-5p3-fast",
+  "turn_id": "bb7a69eb2bea",
+  "checkpoint_transcript_start": 292,
+  "transcript_lines_at_start": 292,
+  "compact_transcript_start": 134,
+  "token_usage": {
+    "input_tokens": 0,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "api_call_count": 0
+  },
+  "redaction": {
+    "replacements": 1,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
