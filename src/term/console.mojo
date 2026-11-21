@@ -19,9 +19,11 @@ Behaviour notes (upstream is read for behaviour only):
 - `open_tty` opens `/dev/tty` for read and write (TERM-005).
 - `get_winsize` tries the input fd then the output fd (TERM-006).
 - `suspend` sends SIGTSTP to the process group and blocks until SIGCONT
-  (TERM-008): SIGCONT is blocked and a waiter thread sigwaits for it
-  while the whole group stops, because Mojo cannot install C signal
-  handlers (W0.2 finding) — the observable behaviour matches upstream.
+  (TERM-008). The port resets SIGTSTP to SIG_DFL and lets the kernel's
+  job-control stop be the wait (see `suspend` for why upstream's explicit
+  SIGCONT wait cannot be ported); the observable behaviour matches
+  upstream: the process stops at the kill and resumes exactly where it
+  stood when SIGCONT arrives.
 - `supports_hard_tabs` / `supports_backspace` mirror
   terminal_tabdly.go / terminal_bsdly.go (TERM-009/TERM-010).
 """
@@ -32,10 +34,7 @@ from tui.term.ffi import (
     ICANON,
     ISIG,
     I32,
-    SIG_BLOCK,
-    SIG_UNBLOCK,
     OPOST,
-    SIGCONT,
     SIGTSTP,
     Termios,
     c_string_to_string,
@@ -46,6 +45,7 @@ from tui.term.ffi import (
     is_tty,
     kill_process_group,
     open_dev_tty,
+    reset_signal_to_default,
     supports_backspace,
     supports_hard_tabs,
     termios_get,
@@ -102,7 +102,7 @@ struct Environ:
         var prefix = String(key, "=")
         while i >= 0:
             if self.entries[i].startswith(prefix):
-                return (String(self.entries[i][byte=prefix.byte_length():]), True)
+                return (String(self.entries[i][byte = prefix.byte_length() :]), True)
             i -= 1
         return ("", False)
 
@@ -142,7 +142,7 @@ struct Console:
         self._in_state = Optional[Termios](None)
         self._out_state = Optional[Termios](None)
 
-    def environ(self) -> ref [self] Environ:
+    def environ(self) -> ref[self] Environ:
         return self.env
 
     def getenv(self, key: String) -> String:
@@ -213,14 +213,10 @@ struct Console:
         """TERM-006: TIOCGWINSZ, trying the input fd then the output fd."""
         if self.in_fd >= 0 and is_tty(self.in_fd):
             var (row, col, xp, yp) = get_winsize_raw(self.in_fd)
-            return Winsize(
-                row=row, col=col, xpixel=xp, ypixel=yp
-            )
+            return Winsize(row=row, col=col, xpixel=xp, ypixel=yp)
         if self.out_fd >= 0 and is_tty(self.out_fd):
             var (row, col, xp, yp) = get_winsize_raw(self.out_fd)
-            return Winsize(
-                row=row, col=col, xpixel=xp, ypixel=yp
-            )
+            return Winsize(row=row, col=col, xpixel=xp, ypixel=yp)
         raise Error(ERR_NOT_TERMINAL)
 
     def get_size(mut self) raises -> Tuple[Int, Int]:
@@ -262,85 +258,38 @@ def open_tty_console(var env: List[String]) raises -> Console:
 
 # ---- suspend (TERM-008) --------------------------------------------------
 #
-# SIGCONT must be *blocked* process-wide (Mojo cannot install C signal
-# handlers — W0.2 finding), so a waiter thread can sigwait it: when the
-# process group is stopped by SIGTSTP and later continued, POSIX still
-# resumes the process while the signal stays pending for the sigwait. The
-# waiter's entry point and its pthread_create call site live together in
-# this module (W0.2 cross-module spawn rule), and the waiter only touches
-# preallocated storage (no allocation on the foreign thread).
-
-
-@fieldwise_init
-struct _SuspendWaitState(Copyable, Movable):
-    """Preallocated sigset + out-slot shared with the waiter thread."""
-
-    var set_bytes: List[UInt8]
-    var got: List[Int32]
-
-
-def _suspend_waiter(
-    arg: Pointer[mut=True, I64, MutUntrackedOrigin],
-) -> Pointer[mut=True, I64, MutUntrackedOrigin]:
-    var st = arg.unsafe_bitcast[_SuspendWaitState]()
-    var setp = (
-        Pointer(to=st[].set_bytes[0])
-        .unsafe_origin_cast[MutUntrackedOrigin]()
-    )
-    var gotp = (
-        Pointer(to=st[].got[0])
-        .unsafe_origin_cast[MutUntrackedOrigin]()
-        .unsafe_bitcast[I64]()
-    )
-    # sigwait consumes the pending SIGCONT once the group is continued;
-    # errors are ignored (the joiner observes the exit either way).
-    _ = external_call["sigwait", c_int](setp, gotp)
-    return arg
+# Upstream blocks with an explicit SIGCONT wait (signal.Notify + channel)
+# because Go's runtime catches every signal. That wait cannot be ported:
+# a sigwait only sees signals blocked in *all* threads, and the Mojo
+# runtime's pre-existing threads (spawned before user code runs) keep
+# default masks, so a process-directed SIGCONT is consumed by them before
+# it can pend for a waiter (W0.2 finding, confirmed in W1.1 probes: a
+# sigwait waiter never wakes). The port instead uses the kernel's own
+# job-control stop as the wait: with SIGTSTP at its default disposition,
+# kill(0, SIGTSTP) stops every thread of the process, and execution
+# resumes at the statement after the kill exactly when SIGCONT continues
+# the group — the same observable behaviour upstream produces. Two
+# environment realities are handled explicitly:
+#
+# - The SIGTSTP disposition is reset to SIG_DFL first: an inherited
+#   SIG_IGN (a harness or launcher that ignores SIGTSTP — the pty driver
+#   does exactly this so the shared group's kill cannot stop it) would
+#   otherwise swallow the stop silently.
+# - An orphaned process group (own session, no controlling tty) discards
+#   stop signals by POSIX rule; suspend documents this so callers run in
+#   a non-orphaned group (the pty driver keeps the child in its group).
 
 
 def suspend() raises:
     """TERM-008: SIGTSTP to the process group, block until SIGCONT.
 
-    The calling thread blocks SIGCONT first so the waiter (spawned next,
-    inheriting the mask) is the only place the signal can be consumed,
-    then unblocks it again once the waiter has exited.
+    Resets SIGTSTP to SIG_DFL (an inherited ignore would swallow the
+    stop), then signals the process group: the kernel stops every thread,
+    and this thread resumes right here once SIGCONT continues the group —
+    the kernel stop *is* the wait (see the section note for why
+    upstream's explicit SIGCONT wait is not portable to this runtime).
     """
-    comptime SIGSET_BYTES = 128
-    var set_bytes = List[UInt8](capacity=SIGSET_BYTES)
-    for _ in range(SIGSET_BYTES):
-        set_bytes.append(0)
-    var got = List[Int32](capacity=1)
-    got.append(0)
-    var setp = (
-        Pointer(to=set_bytes[0]).unsafe_origin_cast[MutUntrackedOrigin]()
-    )
-    var _ = external_call["sigemptyset", c_int](setp)
-    var _ = external_call["sigaddset", c_int](setp, c_int(SIGCONT))
-    # Block SIGCONT in this thread; the waiter inherits the mask.
-    _ = external_call["pthread_sigmask", c_int](c_int(SIG_BLOCK), setp, NULL)
-    # (second call below unblocks; SIG_BLOCK=1 on Darwin, 0 on Linux handled in ffi)
-
-    var state = _SuspendWaitState(set_bytes=set_bytes^, got=got^)
-    var arg = (
-        Pointer(to=state)
-        .unsafe_origin_cast[MutUntrackedOrigin]()
-        .unsafe_bitcast[I64]()
-    )
-    var tid = List[I64](capacity=1)
-    tid.append(0)
-    var rc = external_call["pthread_create", c_int](
-        Pointer(to=tid[0]),
-        Optional[Pointer[mut=True, I64, MutUntrackedOrigin]](None),
-        _suspend_waiter,
-        arg,
-    )
-    if rc != 0:
-        raise Error("pthread_create failed with code " + String(rc))
-    # Stop the whole process group; the waiter wakes on SIGCONT.
+    _ = reset_signal_to_default(I32(SIGTSTP))
     kill_process_group(I32(SIGTSTP))
-    var jrc = external_call["pthread_join", c_int](tid[0], NULL)
-    if jrc != 0:
-        raise Error("pthread_join failed with code " + String(jrc))
-    # Unblock SIGCONT in this thread again.
-    _ = external_call["pthread_sigmask", c_int](c_int(SIG_BLOCK), setp, NULL)
-    # (second call below unblocks; SIG_BLOCK=1 on Darwin, 0 on Linux handled in ffi)
+    # Stopped by the kernel above; SIGCONT resumes the whole process at
+    # this point.
