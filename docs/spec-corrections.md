@@ -45,7 +45,7 @@ yet. Find the golden file behind an item with
 | TERM-053, TERM-057 | ultraviolet | A lone cursor-position reply decodes as a modified F3 key. | pending |
 | — | ultraviolet | Scanner panics: a CSI with more than 32 parameters; nil colour events. | pending |
 | TERM-065 | ultraviolet | `CSI ? u` reports flags 0. | spec error — follow golden (W1.4) |
-| TERM-058 | ultraviolet | `CSI 25~` decodes as F13 without terminfo. | pending |
+| TERM-058 | ultraviolet | `CSI 25~` decodes as F13 without terminfo. | spec error — follow golden (W1.3) |
 | TERM-187 | ultraviolet | Setters re-send their sequence every call. | spec error — follow golden (W1.11) |
 | TERM-181, TERM-185 | ultraviolet | Flush/reset cursor moves are deferred to the next render. | spec error — follow golden (W1.11) |
 | TERM-139 | ultraviolet | ICH vs IRM. | pending |
@@ -186,3 +186,58 @@ Notes:
   this surface. Upstream the owner should reword TERM-065 to "missing
   parameter reports 0 (the zero-initialised slot); -1 is unreachable
   from the CSI ? u form".
+\n
+- **TERM-058 (decided W1.3, task elviskahoro/tui#14): spec error —
+  follow golden.** `tests/goldens/ultraviolet/keytable/default.json` pins
+  the default lookup table: `CSI 25~`..`CSI 34~` are F13..F20 (codes
+  1114168..1114175) with no terminfo database loaded, and there is no
+  F21+ (`CSI 35~` absent). `keytable/legacy_flag_diffs.json` pins that
+  the FKeys legacy flag changes nothing by itself (it only affects
+  terminfo-derived keys). The port follows both
+  (`src/term/key_table.mojo` `build_keys_table`, asserted in
+  `tests/test_w13_input_decoder.mojo` `test_w13_term_058_fkeys`).
+  Upstream the owner should state that F13-F20 come from the built-in
+  VT220 tilde table and F21+ require terminfo.
+
+- **TERM-045 (decided W1.3, task elviskahoro/tui#14): spec error —
+  follow golden.** The spec describes invalid UTF-8 leads as U+FFFD
+  replacement. The goldens pin what Go actually does
+  (`decode/high_bytes.json`, `decode/utf8.json`): an invalid UTF-8 lead
+  byte decodes to an Unknown event whose text is the UTF-8 re-encoding of
+  the raw byte as a Latin-1 rune (Go's deprecated `string(byte)`
+  conversion in `decoder.go` `parseUtf8`), consuming exactly one byte.
+  The port reproduces the re-encode (`src/term/decoder.mojo`
+  `_parse_utf8`), asserted byte for byte in
+  `tests/test_w13_input_decoder.mojo`
+  (`test_w13_term_045_invalid_utf8`). Upstream the owner should
+  reword TERM-045 around the Latin-1 re-encode (or upstream the fix to
+  ultraviolet; until then the golden is the contract).
+
+- **TERM-050, TERM-051 (decided W1.3, task elviskahoro/tui#14): spec
+  error — follow golden.** Two URxvt quirks the spec prose does not
+  describe, both pinned by `decode/csi_tilde_keys.json`: a CSI that
+  stops on a `$` intermediate with no final byte re-parses with `~` in
+  its place and adds shift (the URxvt `CSI <n> $` shift-modified keys),
+  and an unknown tilde number under `$` yields the raw-flavoured
+  Unknown rather than UnknownCsi. The port reproduces both
+  (`src/term/decoder.mojo` `_parse_csi` `$` reparse), asserted in
+  `tests/test_w13_input_decoder.mojo`
+  (`test_w13_term_050_051_tilde_keys`). Upstream the owner should add
+  the URxvt reparse clause to TERM-050/TERM-051.
+
+- **TERM-053, TERM-057 (decided W1.3, task elviskahoro/tui#14; the same
+  call the W1.6 reply port makes): spec error — follow golden.** Only
+  DECXCPR (`CSI ? row;col R`) is a cursor-position event; a plain
+  `CSI row;col R` shares bytes with modified F3, and the goldens pin
+  both resolutions: the stateless decoder reports both on row 1 with a
+  modifier-looking column (a Multi of modified-F3 and the position —
+  `decode/csi_letter_keys.json`), and the scanner resolves the sequence
+  through the lookup table first (`keytable/default.json`, 15
+  disagreeing rows exactly the F3/CPR family). The port implements both
+  halves (`src/term/decoder.mojo` `'R'` dispatch with the bare-`CSI R`
+  letter-table fallthrough, `src/term/key_table.mojo` table-first
+  lookup), asserted in `tests/test_w13_input_decoder.mojo`
+  (`test_w13_term_053_f3_cpr_ambiguity`,
+  `test_w13_term_057_lookup_table`). Upstream the owner should reword
+  TERM-053 around the dual report and TERM-057 around the table-first
+  resolution.
