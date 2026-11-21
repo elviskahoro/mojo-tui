@@ -9,6 +9,8 @@ behaviour that cannot be exercised headlessly in-process:
   termios) and restored after a normal exit (TERM-002/003/022),
 - the console is restored after an error exit (decision D7),
 - resizing the pty produces WindowSize events (TERM-016),
+- ControllingConsole opens /dev/tty when the pty is the controlling
+  terminal (TERM-005),
 - suspend stops the process group until SIGCONT and stays raw (TERM-008).
 
 mojotui's scripts/test-pty.py was read as the reference for the pty
@@ -30,6 +32,24 @@ import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHILD = os.path.join("tests", "pty", "w11_pty_child.mojo")
+# Spawn the mojo binary from the project environment directly: it must
+# be the driver's own child (not a `pixi run mojo` grandchild) so
+# waitpid can observe the suspend scenario's job-control stop of the
+# *program* process. When the driver itself runs under `pixi run`, this
+# is the same binary `mojo` on PATH would resolve to.
+MOJO = os.path.join(REPO, ".pixi", "envs", "default", "bin", "mojo")
+
+
+def mojo_env():
+    """Environment for the child: what `pixi run` would set for the
+    toolchain, so the driver also works when run outside pixi."""
+    env = dict(os.environ)
+    prefix = os.path.join(REPO, ".pixi", "envs", "default")
+    env["MODULAR_HOME"] = os.path.join(prefix, "share", "max")
+    env["CONDA_PREFIX"] = prefix
+    env["PATH"] = os.path.join(prefix, "bin") + os.pathsep + env.get("PATH", "")
+    return env
+
 
 # ioctl + termios constants (the termios module exports the flag bits)
 TIOCSWINSZ = 0x80087467 if sys.platform == "darwin" else 0x5414
@@ -45,21 +65,46 @@ def fail(scenario, message):
     print(f"  FAIL {scenario}: {message}")
 
 
-def spawn(mode, rows=24, cols=80):
-    """Spawn the child under a fresh pty; returns (master, slave, proc)."""
+def spawn(mode, rows=24, cols=80, in_own_group=True):
+    """Spawn the child under a fresh pty; returns (master, slave, proc).
+
+    in_own_group=False keeps the child in the driver's process group:
+    the TERM-005 scenario needs its program to be a NON-group-leader so
+    it can setsid()+TIOCSCTTY the pty as its controlling terminal (a
+    group leader can never setsid).
+    """
     master, slave = os.openpty()
     fcntl.ioctl(master, TIOCSWINSZ, struct.pack("HHHH", rows, cols, 0, 0))
-    env = dict(os.environ)
+    env = mojo_env()
     env["W11_MODE"] = mode
+    # With its own group (the default), the child's kill(0, SIGTSTP)
+    # reaches only itself — not this driver or the harness shell — while
+    # the driver (a session member and the child's parent) keeps the
+    # group non-orphaned (POSIX discards SIGTSTP for orphaned groups, so
+    # a whole new session would make the suspend scenario unable to
+    # stop). setpgid runs in both the child (pre-exec) and the parent to
+    # close the exec race. The driver also ignores SIGTSTP (see main):
+    # the child inherits the ignore and suspend() resets it to SIG_DFL
+    # before the kill, which is exactly the inherited-ignore case the
+    # library handles.
+    preexec = (lambda: os.setpgid(0, 0)) if in_own_group else None
     proc = subprocess.Popen(
-        ["mojo", "run", "-I", "build", "-I", ".", CHILD],
+        [MOJO, "run", "-I", "build", "-I", ".", CHILD],
         stdin=slave,
         stdout=slave,
         stderr=slave,
         cwd=REPO,
         env=env,
         close_fds=True,
+        preexec_fn=preexec,
     )
+    if in_own_group:
+        try:
+            os.setpgid(proc.pid, proc.pid)
+        except ProcessLookupError:
+            pass  # child already reaped
+        except PermissionError:
+            pass  # child already exec'd (its own pre-exec setpgid won the race)
     return master, slave, proc
 
 
@@ -180,6 +225,31 @@ def scenario_resize():
         close_all(master, slave, proc)
 
 
+def scenario_tty():
+    name = "tty"
+    # Not in its own group: the child must be a non-group-leader so its
+    # setsid()+TIOCSCTTY can make the pty the controlling terminal
+    # (TERM-005) — a group leader can never setsid.
+    master, slave, proc = spawn("tty", in_own_group=False)
+    try:
+        if not read_until(master, b"W11-READY"):
+            fail(name, "no W11-READY marker")
+            return
+        if not read_until(master, b"W11-TTY-OPENED is-tty= True"):
+            fail(name, "open_tty_console did not open /dev/tty as a tty")
+            return
+        if not read_until(master, b"W11-STOPPED"):
+            fail(name, "no W11-STOPPED marker")
+            return
+        status = wait_exit(proc)
+        if status is None or not os.WIFEXITED(status) or os.WEXITSTATUS(status) != 0:
+            fail(name, f"bad exit status {status}")
+            return
+        print("  ok: ControllingConsole opened /dev/tty (the pty) read-write")
+    finally:
+        close_all(master, slave, proc)
+
+
 def scenario_suspend():
     name = "suspend"
     master, slave, proc = spawn("suspend")
@@ -236,10 +306,16 @@ def close_all(master, slave, proc):
 
 
 def main():
+    # The suspend scenario's kill(0, SIGTSTP) hits this whole process
+    # group (the child must share it — see spawn): ignore SIGTSTP here so
+    # only the child stops. The child resets the inherited ignore inside
+    # suspend() before it kills the group.
+    signal.signal(signal.SIGTSTP, signal.SIG_IGN)
     scenarios = [
         ("raw-exit", scenario_raw_exit),
         ("error-exit", scenario_error_exit),
         ("resize", scenario_resize),
+        ("tty", scenario_tty),
         ("suspend", scenario_suspend),
     ]
     for name, fn in scenarios:

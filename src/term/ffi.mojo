@@ -25,6 +25,7 @@ W0.2 pthread findings in docs/decisions/w0-2-commands-callbacks-threads.md):
 """
 
 from std.ffi import external_call, c_int, c_short, c_uint, c_ulong, get_errno
+from std.memory import stack_allocation
 
 comptime CUInt = c_uint
 from std.sys import CompilationTarget
@@ -57,6 +58,7 @@ comptime O_NONBLOCK = 4 if IS_MACOS else 2048
 
 # ioctl winsize requests (Darwin: _IOC'd, Linux: plain)
 comptime TIOCGWINSZ = c_ulong(0x40087468) if IS_MACOS else c_ulong(0x5413)
+comptime TIOCSCTTY = c_ulong(0x20007461) if IS_MACOS else c_ulong(0x540E)
 comptime TIOCSWINSZ = c_ulong(0x80087467) if IS_MACOS else c_ulong(0x5414)
 
 # tcsetattr action: change immediately (same value on both platforms)
@@ -150,17 +152,6 @@ def c_string_to_string(ptr: Pointer[mut=True, U8, MutUntrackedOrigin]) -> String
     return out
 
 
-def _c_ptr(mut data: List[UInt8]) -> VoidPtr:
-    """The module's canonical void-pointer for external_call buffers
-    (every call site passes this exact type so a symbol never gets two
-    conflicting LLVM declarations)."""
-    return (
-        Pointer(to=data[0])
-        .unsafe_origin_cast[MutUntrackedOrigin]()
-        .unsafe_bitcast[I64]()
-    )
-
-
 def string_to_c_bytes(s: String) -> List[UInt8]:
     """Owned NUL-terminated byte copy of a Mojo String (for C `const char*`)."""
     var buf = List[UInt8](capacity=s.byte_length() + 1)
@@ -238,11 +229,25 @@ def fd_write_all(fd: Int32, mut data: List[UInt8]) raises:
 
 
 def open_dev_tty() raises -> Int32:
-    """Open the controlling terminal `/dev/tty` read-write (TERM-005)."""
-    var path = string_to_c_bytes("/dev/tty")
-    var p = _c_ptr(path)
+    """Open the controlling terminal `/dev/tty` read-write (TERM-005).
+
+    The path bytes are copied into stack storage before the call: passing
+    a `Pointer(to=<List element>)` built from a heap List to external_call
+    is unreliable — the codegen can hand C the address of a *temporary*
+    (verified in W1.1: that shape opened /dev/null fine in one compilation
+    and failed with ENOENT in another; see
+    docs/decisions/w1-1-console-lifecycle.md). Stack storage is the
+    reliable spelling; the pointer is bitcast to the canonical void
+    pointer so the `open` symbol keeps one declaration shape."""
+    comptime U8L = Scalar[DType.uint8]
+    var src = string_to_c_bytes("/dev/tty")
+    var path = stack_allocation[16, U8L]()
+    var i = 0
+    while i < len(src):
+        path[unsafe_offset=i] = src[i]
+        i += 1
     var fd = external_call["open", Int, num_fixed_args=2](
-        p, c_int(O_RDWR), 0
+        path.unsafe_bitcast[I64](), c_int(O_RDWR), 0
     )
     if fd < 0:
         raise Error(_errno_str("open /dev/tty"))
@@ -320,9 +325,7 @@ def try_winsize(fd: Int32) -> Optional[Tuple[UInt16, UInt16, UInt16, UInt16]]:
     )
     if rc != 0:
         return Optional[Tuple[UInt16, UInt16, UInt16, UInt16]](None)
-    return Optional[Tuple[UInt16, UInt16, UInt16, UInt16]](
-        (ws[0], ws[1], ws[2], ws[3])
-    )
+    return Optional[Tuple[UInt16, UInt16, UInt16, UInt16]]((ws[0], ws[1], ws[2], ws[3]))
 
 
 def set_winsize_raw(
@@ -338,6 +341,34 @@ def set_winsize_raw(
     _ = external_call["ioctl", Int, num_fixed_args=2](
         c_int(fd), TIOCSWINSZ, Pointer(to=ws[0])
     )
+
+
+def acquire_controlling_tty(fd: Int32) -> Bool:
+    """setsid() + ioctl(fd, TIOCSCTTY, 0): become a session leader and
+    make `fd`'s terminal this process's controlling terminal.
+
+    TERM-005 test helper. A Mojo program is forked by its launcher into a
+    session the launcher detached with setsid(), so the program never
+    inherits a controlling terminal and /dev/tty opens fail with ENOENT
+    (W1.1 finding, verified for `mojo run` and native binaries alike).
+    A pty child re-acquires one with this helper so
+    `tui.term.console.open_tty_console` can resolve /dev/tty end to end.
+    The ioctl's third argument is spelled as a pointer to zeroed storage
+    to keep the single process-wide `ioctl` declaration shape (the
+    argument is ignored for TIOCSCTTY unless stealing).
+
+    Returns True when both steps succeeded."""
+    var sid = external_call["setsid", Int]()
+    if sid < 0:
+        return False
+    comptime U8L = Scalar[DType.uint8]
+    var zero = stack_allocation[8, U8L]()
+    var zi = 0
+    while zi < 8:
+        zero[unsafe_offset=zi] = 0
+        zi += 1
+    var rc = external_call["ioctl", Int, num_fixed_args=2](c_int(fd), TIOCSCTTY, zero)
+    return rc == 0
 
 
 # ---- termios ------------------------------------------------------------
@@ -413,14 +444,10 @@ struct Termios(Copyable, Movable):
         VMIN=1/VTIME=0 so reads return per byte without timing out."""
         self.set_iflag(
             self.iflag()
-            & ~UInt64(
-                IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR | ICRNL | IXON
-            )
+            & ~UInt64(IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR | ICRNL | IXON)
         )
         self.set_oflag(self.oflag() & ~UInt64(OPOST))
-        self.set_lflag(
-            self.lflag() & ~UInt64(ECHO | ECHONL | ICANON | ISIG | IEXTEN)
-        )
+        self.set_lflag(self.lflag() & ~UInt64(ECHO | ECHONL | ICANON | ISIG | IEXTEN))
         self.set_cflag((self.cflag() & ~UInt64(CSIZE | PARENB)) | UInt64(CS8))
         self.set_cc(VMIN_INDEX, 1)
         self.set_cc(VTIME_INDEX, 0)
@@ -485,59 +512,22 @@ def supports_backspace(lflag: UInt64) -> Bool:
 # ---- signals ------------------------------------------------------------
 
 
-struct SigSet:
-    """A `sigset_t` as inline storage, built with sigemptyset/sigaddset."""
-
-    var _bytes: List[UInt8]
-
-    def __init__(out self, signal: Int32) raises:
-        self._bytes = List[UInt8](capacity=SIGSET_BYTES)
-        for _ in range(SIGSET_BYTES):
-            self._bytes.append(0)
-        var rc = external_call["sigemptyset", Int](self._ptr())
-        if rc != 0:
-            raise Error("sigemptyset failed")
-        rc = external_call["sigaddset", Int](self._ptr(), c_int(signal))
-        if rc != 0:
-            raise Error("sigaddset failed")
-
-    def _ptr(mut self) -> Pointer[mut=True, U8, MutUntrackedOrigin]:
-        return Pointer(to=self._bytes[0]).unsafe_origin_cast[MutUntrackedOrigin]()
-
-
-def block_signals(mut s: SigSet):
-    """pthread_sigmask(SIG_BLOCK) on the calling thread; threads spawned
-    later inherit the mask, so blocking before spawning covers them."""
-    _ = external_call["pthread_sigmask", Int](c_int(SIG_BLOCK), s._ptr(), OptPtr(None))
-
-
-def unblock_signals(mut s: SigSet):
-    """pthread_sigmask(SIG_UNBLOCK) on the calling thread."""
-    _ = external_call["pthread_sigmask", Int](c_int(SIG_UNBLOCK), s._ptr(), OptPtr(None))
-
-
-def sigwait_one(mut s: SigSet) raises -> Int32:
-    """sigwait(&s) -> the delivered signal number."""
-    var sig = sigwait_raw(s)
-    if sig < 0:
-        raise Error("sigwait failed")
-    return sig
-
-
-def sigwait_raw(mut s: SigSet) -> Int32:
-    """Non-raising sigwait for threads that cannot raise; -1 on failure."""
-    var sig = List[Int32](capacity=1)
-    sig.append(0)
-    var rc = external_call["sigwait", Int](s._ptr(), Pointer(to=sig[0]))
-    if rc != 0:
-        return Int32(-1)
-    return sig[0]
-
-
 def kill_process_group(sig: Int32):
     """kill(0, sig): signal the whole process group (suspend does this with
     SIGTSTP)."""
     _ = external_call["kill", Int](c_int(0), c_int(sig))
+
+
+def reset_signal_to_default(sig: Int32) -> Int:
+    """signal(sig, SIG_DFL): reset a disposition inherited as ignored.
+
+    suspend() does this for SIGTSTP before kill(0, SIGTSTP): a harness or
+    launcher that ignores SIGTSTP (the pty driver does, so the shared
+    group's kill cannot stop it) leaves the child with an inherited
+    SIG_IGN that would silently swallow the job-control stop. Returns
+    the previous handler value (0 = SIG_DFL, 1 = SIG_IGN, else a handler
+    address)."""
+    return external_call["signal", Int](c_int(sig), OptPtr(None))
 
 
 def kill_self(sig: Int32):
@@ -556,44 +546,27 @@ def pthread_kill(id: I64, sig: Int32):
 
 
 def join_thread(id: I64) raises:
-    """pthread_join; raises on failure (W0.2-proven wrapper)."""
-    var rc = external_call["pthread_join", Int](id, NULL)
+    """pthread_join; raises on failure (W0.2-proven wrapper).
+
+    The status out-argument is spelled NULL (an Optional pointer), exactly
+    like `tui.tea.ffi.join_thread` — the same symbol must keep one
+    declaration shape process-wide or LLVM legalization fails, and the
+    NULL shape is the one W0.2 proved. Passing a real out-pointer here
+    (a heap slot for the exit status) was probed during W1.1 and *corrupts
+    the tcmalloc heap*: the next large deallocation on the main thread
+    walks a freelist whose head was overwritten with the io POD's leading
+    fd pair and SIGSEGVs inside tc_free (see
+    docs/decisions/w1-1-console-lifecycle.md)."""
+    var rc = external_call["pthread_join", c_int](id, NULL)
     if rc != 0:
         raise Error("pthread_join failed with code " + String(rc))
 
 
-# ---- poll(2) (minimal input-thread wait; W1.2 formalizes the reader) ----
+# ---- poll(2) -------------------------------------------------------------
+
+# POLLIN is the only event the terminal's threads watch. The pollfd
+# arrays themselves live in tui.term.terminal as stack-allocated packed
+# words (passing a `Pointer(to=<List element>)` to poll is unreliable —
+# see docs/decisions/w1-1-console-lifecycle.md).
 
 comptime POLLIN = c_short(0x0001)
-
-
-def poll_readable_raw(fd: Int32, wake_fd: Int32, timeout_ms: Int) -> Tuple[Bool, Bool, Bool]:
-    """poll([fd, wake_fd], timeout): (fd_readable, wake_readable).
-
-    `struct pollfd` is eight bytes on both targets (32-bit fd + two 16-bit
-    masks); each pollfd is packed into two 32-bit words so no struct layout
-    is assumed (little-endian targets only, as documented above). A
-    negative timeout waits forever. Non-raising so the input thread (a
-    foreign pthread that must not allocate) can call it: the first element
-    of the result is False when poll itself failed.
-    """
-    var items = List[UInt32](capacity=4)
-    items.append(UInt32(Int(fd)))
-    items.append(UInt32(Int(POLLIN)))
-    items.append(UInt32(Int(wake_fd)))
-    items.append(UInt32(Int(POLLIN)))
-    while True:
-        var rc = external_call["poll", Int](
-            Pointer(to=items[0]), c_uint(2), c_int(timeout_ms)
-        )
-        if rc >= 0:
-            break
-        if get_errno().value != EINTR:
-            return (False, False, False)
-    var ev1 = items[1] >> 16
-    var ev2 = items[3] >> 16
-    return (
-        True,
-        (ev1 & UInt32(Int(POLLIN))) != 0,
-        (ev2 & UInt32(Int(POLLIN))) != 0,
-    )

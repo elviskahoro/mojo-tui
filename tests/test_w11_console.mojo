@@ -17,7 +17,7 @@ restored state, so "restored exactly" comparisons mask that one bit.
 
 from std.testing import TestSuite, assert_equal, assert_true
 
-from tui.term.console import Console, Environ, Winsize
+from tui.term.console import Console, Environ, Winsize, open_tty_console
 from tui.term.events import (
     MODE_NOT_RECOGNIZED,
     MODE_PERMANENTLY_RESET,
@@ -104,13 +104,12 @@ def _read_available(fd: Int32, timeout_ms: Int) raises -> List[UInt8]:
     var items = List[UInt32](capacity=2)
     items.append(UInt32(Int(fd)))
     items.append(UInt32(1))  # POLLIN
-    var itemp = (
-        Pointer(to=items[0])
-        .unsafe_origin_cast[MutUntrackedOrigin]()
-    )
+    var itemp = Pointer(to=items[0]).unsafe_origin_cast[MutUntrackedOrigin]()
     var waited = 0
     while True:
-        var rc = external_call["poll", Int](itemp, CUInt(1), c_int(timeout_ms if waited == 0 else 0))
+        var rc = external_call["poll", Int](
+            itemp, CUInt(1), c_int(timeout_ms if waited == 0 else 0)
+        )
         waited += 1
         if rc <= 0:
             break
@@ -229,6 +228,32 @@ def test_w11_term_002_make_raw_is_cfmakeraw_equivalent() raises:
     fd_close(slave)
 
 
+# ---- TERM-005: ControllingConsole / open /dev/tty ------------------------
+
+
+def test_w11_term_005_open_tty_opens_controlling_terminal() raises:
+    # With a controlling terminal the fd pair is a tty; without one
+    # (headless CI) the call raises the documented open error — upstream
+    # OpenTTY returns the open error too. The pty child covers the real
+    # controlling-terminal path end to end (scripts/test-pty.py tty).
+    var fd: Int32 = -1
+    var msg = ""
+    var raised = False
+    try:
+        var entries = List[String](capacity=1)
+        entries.append("A=B")
+        var con = open_tty_console(entries^)
+        fd = con.in_fd
+    except e:
+        raised = True
+        msg = String(e)
+    if raised:
+        assert_true(msg.startswith("open /dev/tty"))
+    else:
+        assert_true(is_tty(fd))
+        fd_close(fd)
+
+
 # ---- TERM-006: GetWinsize -------------------------------------------------
 
 
@@ -295,7 +320,9 @@ def test_w11_term_011_restore_emits_decst8c_only_with_hard_tabs() raises:
     scr.restore()
     var b = scr.take_pending_bytes()
     assert_true(_bytes_to_string(b).startswith("\x1b[?5W"))
-    var scr2 = TerminalScreen(out_fd=1, hard_tabs=False, backspace=True, uv_debug_path="")
+    var scr2 = TerminalScreen(
+        out_fd=1, hard_tabs=False, backspace=True, uv_debug_path=""
+    )
     scr2.restore()
     var b2 = scr2.take_pending_bytes()
     assert_true(not _bytes_to_string(b2).startswith("\x1b[?5W"))
@@ -312,7 +339,12 @@ def test_w11_term_013_option_defaults_and_clamping() raises:
     assert_true(not d.use_terminfo_keys)
     # Zero/negative values fall back to the defaults.
     var n = normalized_terminal_options(
-        TerminalOptions(buffer_size=0, event_timeout_ms=-1, lookup_keys=False, use_terminfo_keys=True)
+        TerminalOptions(
+            buffer_size=0,
+            event_timeout_ms=-1,
+            lookup_keys=False,
+            use_terminfo_keys=True,
+        )
     )
     assert_equal(n.buffer_size, 4096)
     assert_equal(n.event_timeout_ms, 100)
@@ -423,9 +455,7 @@ def test_w11_term_017_start_writes_restore_then_decrqm_2027() raises:
     var got = _read_available(master, 200)
     # A fresh pty has TAB0 -> hard tabs -> DECST8C first; then the default
     # (hidden) cursor; then the DECRQM query for mode 2027.
-    assert_equal(
-        _bytes_to_string(got), "\x1b[?5W\x1b[?25l\x1b[?2027$p"
-    )
+    assert_equal(_bytes_to_string(got), "\x1b[?5W\x1b[?25l\x1b[?2027$p")
     tm.stop()
     _ = _read_available(master, 100)
     fd_close(master)
@@ -604,9 +634,7 @@ def test_w11_term_023_start_after_stop_resumes() raises:
     assert_equal(len(evs), 1)
     assert_true(evs[0].isa[WindowSize]())
     var got = _read_available(master, 200)
-    assert_equal(
-        _bytes_to_string(got), "\x1b[?5W\x1b[?25l\x1b[?2027$p"
-    )
+    assert_equal(_bytes_to_string(got), "\x1b[?5W\x1b[?25l\x1b[?2027$p")
     tm.stop()
     _ = _read_available(master, 100)
     var after = termios_get(slave)

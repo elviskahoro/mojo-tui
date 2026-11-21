@@ -107,9 +107,7 @@ struct TerminalScreen:
                 .unsafe_origin_cast[MutUntrackedOrigin]()
                 .unsafe_bitcast[I64]()
             )
-            var fd = external_call["open", Int, num_fixed_args=2](
-                p, c_int(flags), 420
-            )
+            var fd = external_call["open", Int, num_fixed_args=2](p, c_int(flags), 420)
             if fd >= 0:
                 self.debug_fd = I32(fd)
 
