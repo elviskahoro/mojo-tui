@@ -18,6 +18,16 @@ for test_file in tests/test_*.mojo; do
     mojo run -I build -I . "$test_file"
 done
 
+# W1.1 pty lifecycle scenarios (raw/restore on a real controlling
+# terminal, suspend/resume): a Python driver spawns the mojo child on a
+# fresh pty per scenario (scripts/test-pty.py explains why these cannot
+# run headlessly in-process).
+if [ -x "$(command -v python3)" ] && [ -f scripts/test-pty.py ]; then
+    ran=$((ran + 1))
+    echo "==> python3 scripts/test-pty.py"
+    python3 scripts/test-pty.py
+fi
+
 echo "tui test suite: ${ran} file(s) run"
 
 # charmtone CLI (task W2.1): build and byte-compare css/scss/vim stdout against
