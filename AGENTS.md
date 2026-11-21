@@ -65,3 +65,7 @@ installs with `--locked`.
 push to `main` and on pull requests. Validate config edits with
 `rwx lint .rwx/tui-landscape.yml`; validate changes with
 `rwx run .rwx/tui-landscape.yml --wait` (stage new files with `git add` first).
+
+## Issue claims
+Before starting work on an issue, follow
+https://github.com/elviskahoro/oss-hq/blob/main/AGENT-LABELS.md
