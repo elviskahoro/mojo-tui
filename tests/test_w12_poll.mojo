@@ -267,9 +267,7 @@ def test_w12_term_027_negative_timeout_waits_forever() raises:
     # timeout = wait forever, TERM-027).
     var st = _WriteLaterState(fd=master, delay_ms=I32(150), byte=I32(122))
     var stp = (
-        Pointer(to=st)
-        .unsafe_origin_cast[MutUntrackedOrigin]()
-        .unsafe_bitcast[I64]()
+        Pointer(to=st).unsafe_origin_cast[MutUntrackedOrigin]().unsafe_bitcast[I64]()
     )
     var tid = _spawn_write_later(stp)
     var t0 = now_ms()
@@ -301,9 +299,7 @@ def test_w12_term_027_cancel_wakes_blocked_forever_poll() raises:
         reader_ptr=stp_local.unsafe_bitcast[I64](), delay_ms=I32(120)
     )
     var stp = (
-        Pointer(to=st)
-        .unsafe_origin_cast[MutUntrackedOrigin]()
-        .unsafe_bitcast[I64]()
+        Pointer(to=st).unsafe_origin_cast[MutUntrackedOrigin]().unsafe_bitcast[I64]()
     )
     var tid = _spawn_cancel_poll_later(stp)
     var t0 = now_ms()
@@ -394,9 +390,7 @@ def test_w12_term_029_fallback_cancel_is_concurrency_safe() raises:
         fallback_ptr=fbp_local.unsafe_bitcast[I64](), delay_ms=I32(120)
     )
     var stp = (
-        Pointer(to=st)
-        .unsafe_origin_cast[MutUntrackedOrigin]()
-        .unsafe_bitcast[I64]()
+        Pointer(to=st).unsafe_origin_cast[MutUntrackedOrigin]().unsafe_bitcast[I64]()
     )
     var tid = _spawn_cancel_fallback_later(stp)
     var t0 = now_ms()
@@ -420,9 +414,7 @@ def test_w12_term_029_fallback_cancel_is_concurrency_safe() raises:
         fallback_ptr=fbp2.unsafe_bitcast[I64](), delay_ms=I32(120)
     )
     var stp2 = (
-        Pointer(to=st2)
-        .unsafe_origin_cast[MutUntrackedOrigin]()
-        .unsafe_bitcast[I64]()
+        Pointer(to=st2).unsafe_origin_cast[MutUntrackedOrigin]().unsafe_bitcast[I64]()
     )
     var tid2 = _spawn_cancel_fallback_later(stp2)
     var raised2 = False
@@ -472,7 +464,12 @@ def test_w12_reader_wires_terminal_input_thread() raises:
     # into the terminal's accumulation buffer (drained by poll_event).
     var abc = _string_to_bytes("abc")
     _ = fd_write_slice(master, abc, 0, 3)
-    _ = tm.poll_event(500)
+    # Poll inside the escape-timeout window (100 ms default): incomplete
+    # bytes are held until the timeout, then flushed as expired
+    # (TERM-021), so a longer wait would observe 0 buffered bytes by
+    # design (the W1.1 suite's TERM-020 test polls at 80 ms for the
+    # same reason).
+    _ = tm.poll_event(80)
     assert_equal(tm.buffered_bytes(), 3)
     tm.stop()
     fd_close(master)

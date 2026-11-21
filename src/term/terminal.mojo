@@ -4,12 +4,15 @@ spec 00 §4.2; port of ultraviolet terminal.go under decisions D4/D7).
 One `Terminal` owns a `Console`, a `TerminalScreen` (the W1.1 slice),
 and two threads, mirroring upstream's goroutines (README D4):
 
-- an **input thread** that polls [console.in_fd, wake pipe], reads each
-  readiness in chunks of up to `READ_CHUNK` bytes and hands them to the
-  main side through a **data pipe** (TERM-020: main receives its own
+- an **input thread** that blocks in the W1.2 cancelable reader
+  (`tui.term.poll.PollReader`: epoll on Linux / poll(2) elsewhere, over
+  [console.in_fd, cancel pipe]), reads each readiness in chunks of up to
+  `READ_CHUNK` bytes and hands them to the main side through a **data pipe** (TERM-020: main receives its own
   private copy — the kernel copies the bytes; no buffer is ever aliased
   across reads). This is the minimal seed of the cancelable reader;
-  W1.2 (00 §4.3) formalizes it into a full pollReader with Cancel/Close.
+  W1.2 (00 §4.3) is that formalized pollReader (the input thread waits
+  inside it and `stop` wakes it through `Cancel`); `start` re-arms the
+  reader fresh at every restart.
 - a **winch thread** that re-queries the winsize on a 50 ms cadence and,
   whenever it changed from the baseline captured at `start`, writes the
   new (row, col, xpixel, ypixel) quad through a **resize pipe**; the
@@ -44,8 +47,8 @@ Lifecycle (Start/Stop/poll/SendEvent) follows terminal.go:
   initial size events only for non-zero dimensions (TERM-015), writes the
   screen Restore sequence plus the DECRQM 2027 query and flushes
   (TERM-017), and `start` after `stop` resumes with fresh threads and
-  re-raw (TERM-023; the wake pipe is drained so a stale stop byte cannot
-  kill the new generation).
+  re-raw (TERM-023; the reader is reset — upstream's new-reader-at-Start —
+  so a stale cancel byte cannot kill the new generation).
 - `poll_event` collects queued ring events, drains the data and resize
   pipes into the private accumulation buffer (copy, TERM-020), applies
   the escape timeout (bytes that do not yet form a complete event are
@@ -53,8 +56,8 @@ Lifecycle (Start/Stop/poll/SendEvent) follows terminal.go:
   actual decoding of expired/incomplete sequences is the W1.3 decoder
   seam), and waits up to `timeout_ms` for the first new event, waking
   immediately when either pipe delivers.
-- `stop` is idempotent and safe before `start` (TERM-022): it writes the
-  stop byte to the wake pipe (both threads exit on it; their joins are
+- `stop` is idempotent and safe before `start` (TERM-022): it cancels
+  the W1.2 reader (both threads exit on the cancel pipe; their joins are
   immediate/bounded by the 50 ms tick), drains the data and resize pipes
   so a writer blocked on a full pipe can exit, writes Reset, flushes,
   and restores the console even when the flush fails. `send_event` never
@@ -103,12 +106,12 @@ from tui.term.ffi import (
     TIOCGWINSZ,
     c_int,
     fd_read,
-    fd_write_slice,
     join_thread,
     make_pipe_pair,
     now_ms,
     try_winsize,
 )
+from tui.term.poll import PollReader, WAIT_CANCELED, WAIT_DATA
 
 
 comptime DEFAULT_BUFFER_SIZE = 4096
@@ -125,10 +128,6 @@ comptime U32 = Scalar[DType.uint32]
 
 comptime MUTEX_BYTES = 128
 comptime COND_BYTES = 128
-
-# The one byte ever written to the wake pipe: both threads treat any
-# readability of the wake pipe as the stop signal.
-comptime WAKE_STOP_BYTE = 1
 
 # Pty read chunk. 512 is PIPE_BUF on every supported target, so each
 # write into the data pipe is atomic and a non-full pipe accepts it in
@@ -303,7 +302,10 @@ struct _InputArg(Copyable, Movable):
     were not."""
 
     var in_fd: Int32
-    var wake_r: Int32
+    # The W1.2 reader's cancel-pipe read end: the thread's stack pollfds
+    # watch [in_fd, cancel_r] — stop() cancels the reader, the cancel
+    # byte wakes this thread (an fd value, plain POD).
+    var cancel_r: Int32
     var data_w: Int32
     var bar_r: Int32
     var bar_w: Int32
@@ -316,7 +318,10 @@ struct _WinchArg(Copyable, Movable):
     change it reports is a real resize (no start race)."""
 
     var in_fd: Int32
-    var wake_r: Int32
+    # The W1.2 reader's cancel-pipe read end: the watcher wakes the
+    # moment stop cancels the reader, and otherwise times out every
+    # 50 ms (an fd value, not a pointer — plain POD).
+    var cancel_r: Int32
     var resize_w: Int32
     var bar_r: Int32
     var bar_w: Int32
@@ -334,15 +339,16 @@ struct _TermShared:
     storage. Constructed and destroyed on the main thread only; the
     threads never touch this struct — they receive their own arg PODs.
 
-    Pipe map: wake (stop byte, main -> both threads), data (input bytes,
-    input thread -> main), resize (size quads, winch thread -> main),
-    in_bar / wi_bar (per-thread kernel-barrier round-trips for the
-    input pollfds and the winsize scratch — see `_kxfer`)."""
+    Pipe map: data (input bytes, input thread -> main), resize (size
+    quads, winch thread -> main), in_bar / wi_bar (per-thread
+    kernel-barrier round-trips for the input pollfds and the winsize
+    scratch — see `_kxfer`). The stop wake is the W1.2 reader's cancel
+    pipe: stop() cancels the reader and both threads watch the cancel
+    pipe's read end — the input thread in its pollfds, the winch thread
+    in its own)."""
 
     var in_fd: Int32
     var out_fd: Int32
-    var wake_r: Int32
-    var wake_w: Int32
     var data_r: Int32
     var data_w: Int32
     var resize_r: Int32
@@ -351,6 +357,13 @@ struct _TermShared:
     var in_bar_w: Int32
     var wi_bar_r: Int32
     var wi_bar_w: Int32
+
+    # The W1.2 cancelable reader (epoll on Linux / poll(2) elsewhere,
+    # over [in_fd, cancel pipe]), owned inline: it owns the cancel pipe
+    # both threads use as their stop wake (main cancels it in stop(),
+    # re-arms it in start()). Main-thread-only object — the threads get
+    # the cancel pipe's fd as a plain value in their arg PODs.
+    var reader: PollReader
 
     var input_arg_alloc: Allocation[_InputArg]
     var winch_arg_alloc: Allocation[_WinchArg]
@@ -371,7 +384,6 @@ struct _TermShared:
 
         # Pipes first: created before any allocation, so a failure cannot
         # leak storage.
-        var (wake_r, wake_w) = make_pipe_pair()
         var (data_r, data_w) = make_pipe_pair()
         var (resize_r, resize_w) = make_pipe_pair()
         var (in_bar_r, in_bar_w) = make_pipe_pair()
@@ -379,8 +391,6 @@ struct _TermShared:
 
         self.in_fd = in_fd
         self.out_fd = out_fd
-        self.wake_r = wake_r
-        self.wake_w = wake_w
         self.data_r = data_r
         self.data_w = data_w
         self.resize_r = resize_r
@@ -389,6 +399,12 @@ struct _TermShared:
         self.in_bar_w = in_bar_w
         self.wi_bar_r = wi_bar_r
         self.wi_bar_w = wi_bar_w
+
+        # The cancelable reader over the console's input fd (W1.2, 00
+        # §4.3). Its raising __init__ runs before the allocs below (the
+        # raising-before-storage ordering rule); on failure it closes its
+        # own fds, so nothing leaks.
+        self.reader = PollReader(fd=in_fd)
 
         self.input_arg_alloc = alloc(Layout[_InputArg](count=1))
         self.winch_arg_alloc = alloc(Layout[_WinchArg](count=1))
@@ -481,30 +497,34 @@ struct _TermShared:
 def _input_thread(
     arg: Pointer[mut=True, I64, MutUntrackedOrigin],
 ) -> Pointer[mut=True, I64, MutUntrackedOrigin]:
-    """Input loop: poll [in_fd, wake pipe]; on input, read up to
-    READ_CHUNK bytes and hand them to the main side through the data
-    pipe (the kernel copies the bytes — TERM-020). Exits when the wake
-    pipe is readable (stop) or at a real EOF/error — a spurious wakeup
-    (poll ready, read EAGAIN) just polls again.
+    """Input loop: poll [in_fd, the W1.2 reader's cancel pipe]; on
+    input, read up to READ_CHUNK bytes and hand them to the main side
+    through the data pipe (the kernel copies the bytes — TERM-020).
+    Exits when the cancel pipe is readable (stop cancels the reader) or
+    at a real EOF/error — a spurious wakeup (poll ready, read EAGAIN)
+    just polls again.
 
-    Everything this thread touches is its own: the pollfds and read
-    buffer are stack locals, and the only shared resource — the data pipe
-    — is written through the kernel. No allocation, no shared-memory
-    loads or stores (the W1.1 rules; see the module docstring)."""
+    The wait is the W1.2 cancelable reader's ([in_fd, cancel pipe]
+    epoll/poll) expressed in the thread-local, kernel-mediated shapes
+    the W1.1 finding requires: the pollfds are stack locals, the
+    revents come back through the barrier pipe, and the only shared
+    resource — the data pipe — is written through the kernel. No
+    allocation, no shared-memory loads or stores (see the module
+    docstring)."""
     var cfg = arg.unsafe_bitcast[_InputArg]()
     var in_fd = cfg[].in_fd
-    var wake_r = cfg[].wake_r
+    var cancel_r = cfg[].cancel_r
     var data_w = cfg[].data_w
     var bar_r = cfg[].bar_r
     var bar_w = cfg[].bar_w
-    # pollfds [in_fd, wake_r] as two packed 32-bit words each: fd, then
+    # pollfds [in_fd, cancel_r] as two packed 32-bit words each: fd, then
     # events (low 16) | revents (high 16). Both words must be written —
     # the events word comes from uninitialized stack, and events=0 means
     # poll(2) watches nothing, so a timeout=-1 poll never returns.
     var pfds = stack_allocation[4, U32]()
     pfds[unsafe_offset=0] = UInt32(Int(in_fd))
     pfds[unsafe_offset=1] = UInt32(Int(POLLIN))
-    pfds[unsafe_offset=2] = UInt32(Int(wake_r))
+    pfds[unsafe_offset=2] = UInt32(Int(cancel_r))
     pfds[unsafe_offset=3] = UInt32(Int(POLLIN))
     var pfds8 = pfds.unsafe_bitcast[U8]()
     # The revents are read back through the barrier pipe: plain loads of
@@ -520,9 +540,10 @@ def _input_thread(
             return arg
         _kxfer(bar_w, bar_r, pfds8, 0, snap8, 0, 16)
         var fd_ready = (snap[unsafe_offset=1] >> 16 & 1) != 0
-        var wake_ready = (snap[unsafe_offset=3] >> 16 & 1) != 0
-        if wake_ready:
-            # The wake pipe's only writer is stop().
+        var cancel_ready = (snap[unsafe_offset=3] >> 16 & 1) != 0
+        if cancel_ready:
+            # The cancel pipe's only writer is stop() (through the
+            # reader's Cancel).
             return arg
         if not fd_ready:
             continue
@@ -539,19 +560,20 @@ def _input_thread(
 def _winch_thread(
     arg: Pointer[mut=True, I64, MutUntrackedOrigin],
 ) -> Pointer[mut=True, I64, MutUntrackedOrigin]:
-    """Resize watcher (TERM-016): poll the wake pipe with a 50 ms timeout;
-    each tick, re-query the winsize and, when it changed from the
-    baseline (thread-local, captured by start() before this thread
-    existed), write the new quad through the resize pipe — the main
-    side's poll_event turns each quad into WindowSize/PixelSize events
-    like upstream's winch goroutine.
+    """Resize watcher (TERM-016): poll the reader's cancel pipe with a
+    50 ms timeout; each tick, re-query the winsize and, when it changed
+    from the baseline (thread-local, captured by start() before this
+    thread existed), write the new quad through the resize pipe — the
+    main side's poll_event turns each quad into WindowSize/PixelSize
+    events like upstream's winch goroutine. The watcher wakes the moment
+    stop cancels the reader.
 
     The winsize scratch is read back through the barrier pipe (plain
     loads after ioctl(2) would be hoisted — see _kxfer). Everything else
     this thread touches is stack-local."""
     var cfg = arg.unsafe_bitcast[_WinchArg]()
     var in_fd = cfg[].in_fd
-    var wake_r = cfg[].wake_r
+    var cancel_r = cfg[].cancel_r
     var resize_w = cfg[].resize_w
     var bar_r = cfg[].bar_r
     var bar_w = cfg[].bar_w
@@ -560,7 +582,7 @@ def _winch_thread(
     var last_xpixel = Int(cfg[].base_xpixel)
     var last_ypixel = Int(cfg[].base_ypixel)
     var pfds = stack_allocation[2, U32]()
-    pfds[unsafe_offset=0] = UInt32(Int(wake_r))
+    pfds[unsafe_offset=0] = UInt32(Int(cancel_r))
     pfds[unsafe_offset=1] = UInt32(Int(POLLIN))
     var ws = stack_allocation[4, U16]()
     var ws8 = ws.unsafe_bitcast[U8]()
@@ -573,7 +595,8 @@ def _winch_thread(
                 continue
             return arg
         if prc > 0:
-            # The wake pipe's only writer is stop().
+            # The cancel pipe's only writer is stop() (through the
+            # reader's Cancel).
             return arg
         # 50 ms tick: re-query and publish on change.
         var qrc = external_call["ioctl", Int, num_fixed_args=2](
@@ -751,15 +774,10 @@ struct Terminal:
             self.con.make_raw()
         except e:
             raise Error("failed to set terminal to raw mode: ", String(e))
-        # TERM-023: drain a stale stop byte so a restart's threads do not
-        # exit immediately (the byte is left in the wake pipe by stop()).
-        var stale = stack_allocation[1, U8]()
-        var (stale_wake, _) = _poll2_readable(self._sh.wake_r, self._sh.wake_r)
-        while stale_wake:
-            if _drain_readable_fd(self._sh.wake_r, stale, 1) != 1:
-                break
-            var (again, _) = _poll2_readable(self._sh.wake_r, self._sh.wake_r)
-            stale_wake = again
+        # TERM-023: Stop canceled the reader; a restart re-arms it fresh
+        # (upstream builds a new pollReader at Start) so no stale cancel
+        # byte can kill the restarted input thread instantly.
+        self._sh.reader.reset()
         # TERM-023: Stop closed the event ring; a restart reopens it
         # fresh (undelivered events from the previous generation are
         # dropped, like upstream's channel replacement).
@@ -771,7 +789,7 @@ struct Terminal:
         ]()
         iarg[] = _InputArg(
             in_fd=self._sh.in_fd,
-            wake_r=self._sh.wake_r,
+            cancel_r=self._sh.reader.cancel_r,
             data_w=self._sh.data_w,
             bar_r=self._sh.in_bar_r,
             bar_w=self._sh.in_bar_w,
@@ -796,7 +814,7 @@ struct Terminal:
         ]()
         warg[] = _WinchArg(
             in_fd=self._sh.in_fd,
-            wake_r=self._sh.wake_r,
+            cancel_r=self._sh.reader.cancel_r,
             resize_w=self._sh.resize_w,
             bar_r=self._sh.wi_bar_r,
             bar_w=self._sh.wi_bar_w,
@@ -825,14 +843,16 @@ struct Terminal:
 
     def stop(mut self) raises:
         """terminal.go Stop (TERM-022/024): idempotent and safe before
-        start. Writes the stop byte (both threads exit on it — the input
-        join is immediate, the winch join bounded by its 50 ms tick),
+        start. Cancels the W1.2 reader (both threads exit on the cancel
+        pipe — the input join is immediate, the winch join bounded by its
+        50 ms tick),
         drains the data and resize pipes so a writer blocked on a full
         pipe can exit, joins both threads, writes Reset, flushes, and
         restores the console — restoring even when the flush fails."""
-        var b = List[UInt8](capacity=1)
-        b.append(U8(WAKE_STOP_BYTE))
-        _ = fd_write_slice(self._sh.wake_w, b, 0, 1)
+        # Wake both threads deterministically: Cancel writes the reader's
+        # cancel pipe (the input thread waits inside the reader, the
+        # winch thread polls the same pipe).
+        _ = self._sh.reader.cancel()
         if self._running:
             # Unblock a possibly pipe-full writer before joining
             # (TERM-024: stop with input in flight is safe).
