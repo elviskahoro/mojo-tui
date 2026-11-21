@@ -4,11 +4,13 @@ spec 00 §4.2; port of ultraviolet terminal.go under decisions D4/D7).
 One `Terminal` owns a `Console`, a `TerminalScreen` (the W1.1 slice),
 and two threads, mirroring upstream's goroutines (README D4):
 
-- an **input thread** that polls [console.in_fd, wake pipe] and hands each
-  read's bytes to the main side as a private copy in a preallocated pool
-  slot (TERM-020: the read buffer is never aliased across reads). The
-  poll+wake-pipe loop here is the minimal seed of the cancelable reader;
-  W1.2 (00 §4.3) formalizes it into a full pollReader with Cancel/Close.
+- an **input thread** that blocks in the W1.2 cancelable reader
+  (`tui.term.poll.PollReader`: epoll on Linux / poll(2) elsewhere, over
+  [console.in_fd, cancel pipe]) and hands each read's bytes to the main
+  side as a private copy in a preallocated pool slot (TERM-020: the read
+  buffer is never aliased across reads). `stop` wakes it through the
+  reader's `cancel` (TERM-022/024), and `start` re-arms the reader fresh
+  (TERM-023, upstream's new-reader-at-Start).
 - a **winch thread** that watches for resize: it sleeps on a 50 ms poll
   and re-emits WindowSize/PixelSize whenever the winsize changed, like
   upstream's winch goroutine (TERM-016). Upstream is woken by the
@@ -72,12 +74,11 @@ from tui.term.ffi import (
     TIOCGWINSZ,
     c_int,
     fd_read,
-    fd_write_slice,
     join_thread,
-    make_pipe_pair,
     now_ms,
     try_winsize,
 )
+from tui.term.poll import PollReader
 
 
 comptime DEFAULT_BUFFER_SIZE = 4096
@@ -375,8 +376,6 @@ struct _TermShared:
 
     var in_fd: Int32
     var out_fd: Int32
-    var wake_r: Int32
-    var wake_w: Int32
     var buffer_size: Int32
 
     var done: Int32
@@ -392,10 +391,11 @@ struct _TermShared:
 
     var events: _EventRing
 
-    # Input-thread pollfds: [in_fd, wake_r] packed as fd + events|revents.
-    var poll_alloc: Allocation[U32]
-    var poll_items: Pointer[mut=True, U32, MutUntrackedOrigin]
-    # Winch-thread pollfds: [wake_r] only (the size watcher times out).
+    # The W1.2 cancelable reader: epoll/poll over [in_fd, cancel pipe].
+    # The input thread waits in it; stop wakes it via reader.cancel().
+    var reader: PollReader
+    # Winch-thread pollfds: [reader.cancel_r] only (the size watcher
+    # times out every 50 ms and also wakes the moment stop cancels).
     var wake_alloc: Allocation[U32]
     var wake_items: Pointer[mut=True, U32, MutUntrackedOrigin]
     var ws_alloc: Allocation[U16]
@@ -416,15 +416,17 @@ struct _TermShared:
     var cur_ypixel: Int32
     var resize_dirty: Int32
 
-    def __init__(
-        out self, in_fd: Int32, out_fd: Int32, wake_r: Int32, wake_w: Int32, buffer_size: Int
-    ):
+    def __init__(out self, in_fd: Int32, out_fd: Int32, buffer_size: Int) raises:
         self.in_fd = in_fd
         self.out_fd = out_fd
-        self.wake_r = wake_r
-        self.wake_w = wake_w
         self.buffer_size = I32(buffer_size)
         self.done = 0
+        # The cancelable reader over the console's input fd (W1.2, 00
+        # §4.3): cancel pipe + epoll/poll storage. Constructed before any
+        # owned storage exists below — its raising __init__ follows the
+        # same raising-before-storage rule, so a failure here leaves the
+        # shared state clean.
+        self.reader = PollReader(in_fd)
         comptime U8L = Scalar[DType.uint8]
         comptime U16L = Scalar[DType.uint16]
         comptime U32L = Scalar[DType.uint32]
@@ -439,13 +441,6 @@ struct _TermShared:
         self.pool_lock = _Mutex()
         self.chunks = _ChunkRing(CHUNK_RING_CAPACITY)
         self.events = _EventRing(EVENT_RING_CAPACITY)
-        # Four packed pollfd words: fd, events(POLLIN), fd, events.
-        self.poll_alloc = alloc(Layout[U32L](count=4))
-        self.poll_items = self.poll_alloc.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
-        self.poll_items[unsafe_offset=0] = 0
-        self.poll_items[unsafe_offset=1] = 1
-        self.poll_items[unsafe_offset=2] = 0
-        self.poll_items[unsafe_offset=3] = 1
         # Two packed pollfd words for the size watcher.
         self.wake_alloc = alloc(Layout[U32L](count=2))
         self.wake_items = self.wake_alloc.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
@@ -470,7 +465,6 @@ struct _TermShared:
         dies, after its __deinit__ has stopped and joined both threads."""
         dealloc(self.read_alloc^)
         dealloc(self.pool_alloc^)
-        dealloc(self.poll_alloc^)
         dealloc(self.wake_alloc^)
         dealloc(self.ws_alloc^)
 
@@ -529,30 +523,21 @@ def _send_winsize(sh: Pointer[mut=True, _TermShared, MutUntrackedOrigin]):
 def _input_thread(
     arg: Pointer[mut=True, I64, MutUntrackedOrigin],
 ) -> Pointer[mut=True, I64, MutUntrackedOrigin]:
-    """Input loop: poll [in_fd, wake pipe]; on input, read into the shared
-    read buffer and hand the event side a private copy in a pool slot
-    (TERM-020). Exits when woken (stop) or at a real EOF/error — a
-    spurious wakeup (poll ready, read EAGAIN) just polls again. Touches
-    only preallocated storage: foreign pthreads must not allocate (W0.2)."""
+    """Input loop: block forever in the cancelable reader (W1.2,
+    00 §4.3) — epoll/poll over [in_fd, cancel pipe] — and on data, read
+    into the shared read buffer and hand the event side a private copy in
+    a pool slot (TERM-020). Exits when canceled (stop) or at a real
+    EOF/error — a spurious wakeup (ready, read EAGAIN) just polls again.
+    Touches only preallocated storage: foreign pthreads must not allocate
+    (W0.2); the reader's wait is allocation-free for exactly this loop."""
     var sh = arg.unsafe_bitcast[_TermShared]()
     var readp = sh[].read_buf
-    var itemp = sh[].poll_items
-    # Fill in the pollfds: [in_fd, wake_r].
-    itemp[unsafe_offset=0] = UInt32(Int(sh[].in_fd))
-    itemp[unsafe_offset=2] = UInt32(Int(sh[].wake_r))
     while True:
-        # poll(2) over the two packed pollfds (in_fd, wake pipe), forever.
-        var rc = external_call["poll", Int](itemp, CUInt(2), c_int(-1))
-        if rc < 0:
-            if get_errno().value == EINTR:
-                continue
+        # 1 = data ready; anything else (canceled by stop, or a poll
+        # error) ends the loop like upstream's input goroutine.
+        var st = Int(sh[].reader._wait_raw(-1))
+        if st != 1:
             return arg
-        var fd_ready = (itemp[unsafe_offset=1] >> 16 & 1) != 0
-        var wake_ready = (itemp[unsafe_offset=3] >> 16 & 1) != 0
-        if wake_ready or sh[].done != 0:
-            return arg
-        if not fd_ready:
-            continue
         var n = fd_read(
             sh[].in_fd, readp.unsafe_bitcast[I64](), Int(sh[].buffer_size)
         )
@@ -578,14 +563,18 @@ def _input_thread(
 def _winch_thread(
     arg: Pointer[mut=True, I64, MutUntrackedOrigin],
 ) -> Pointer[mut=True, I64, MutUntrackedOrigin]:
-    """Resize watcher (TERM-016): poll the wake pipe with a 50 ms timeout;
-    each wake, re-query the winsize and emit WindowSize/PixelSize whenever
-    it changed. The first observation is only a baseline (start() already
-    emitted the initial size). Touches only preallocated storage (W0.2:
-    foreign pthreads must not allocate)."""
+    """Resize watcher (TERM-016): poll the reader's cancel pipe with a
+    50 ms timeout; each wake, re-query the winsize and emit
+    WindowSize/PixelSize whenever it changed. The first observation is
+    only a baseline (start() already emitted the initial size). Touches
+    only preallocated storage (W0.2: foreign pthreads must not
+    allocate)."""
     var sh = arg.unsafe_bitcast[_TermShared]()
     var wakep = sh[].wake_items
     var wsp = sh[].ws_buf
+    # The watcher polls the reader's cancel pipe: it wakes the moment
+    # stop cancels the reader, and otherwise times out every 50 ms.
+    wakep[unsafe_offset=0] = UInt32(Int(sh[].reader.cancel_r))
     # The size baseline was captured by start() before this thread was
     # spawned, so the first change the watcher sees is a real resize.
     while True:
@@ -680,12 +669,9 @@ struct Terminal:
             backspace=self.con.backspace_usable(),
             uv_debug_path=self.con.getenv("UV_DEBUG"),
         )
-        var (wake_r, wake_w) = make_pipe_pair()
         self._sh = _TermShared(
             in_fd=self.con.in_fd,
             out_fd=self.con.out_fd,
-            wake_r=wake_r,
-            wake_w=wake_w,
             buffer_size=self.opts.buffer_size,
         )
         self._input_tid = 0
@@ -705,12 +691,9 @@ struct Terminal:
             backspace=self.con.backspace_usable(),
             uv_debug_path=self.con.getenv("UV_DEBUG"),
         )
-        var (wake_r, wake_w) = make_pipe_pair()
         self._sh = _TermShared(
             in_fd=self.con.in_fd,
             out_fd=self.con.out_fd,
-            wake_r=wake_r,
-            wake_w=wake_w,
             buffer_size=self.opts.buffer_size,
         )
         self._input_tid = 0
@@ -757,6 +740,10 @@ struct Terminal:
         self._sh.done = 0
         self._sh.chunks.reopen()
         self._sh.events.reopen()
+        # TERM-023: a fresh reader for this run (upstream builds a new
+        # pollReader at Start; the pinned reader re-arms in place — no
+        # stale cancel byte can survive into the new run).
+        self._sh.reader.reset()
         # Capture the size-watcher baseline before the thread exists, so
         # the first change it reports is a real resize (no start race).
         var bl = try_winsize(self.con.in_fd)
@@ -789,24 +776,24 @@ struct Terminal:
 
     def stop(mut self) raises:
         """terminal.go Stop (TERM-022/024): idempotent and safe before
-        start. Wakes and joins both threads (the wake pipe and a
-        pthread_kill'd SIGWINCH make both joins deterministic), writes
-        Reset, flushes, and restores the console — restoring even when the
-        flush fails."""
+        start. Cancels the reader (waking both threads deterministically)
+        and joins them, closes the reader, writes Reset, flushes, and
+        restores the console — restoring even when the flush fails."""
         self._sh.done = 1
         if self._running:
-            var b = List[UInt8](capacity=1)
-            b.append(1)
-            _ = fd_write_slice(self._sh.wake_w, b, 0, 1)
-            # The winch (size-watcher) thread checks `done` on every 50 ms
-            # tick, so its join is bounded by the tick; the wake byte makes
-            # the input thread's join immediate.
+            # Reader Cancel wakes the input thread immediately (and the
+            # winch watcher, which polls the same cancel pipe); the winch
+            # join is otherwise bounded by its 50 ms tick.
+            _ = self._sh.reader.cancel()
             if self._input_tid != 0:
                 join_thread(self._input_tid)
             if self._winch_tid != 0:
                 join_thread(self._winch_tid)
             self._input_tid = 0
             self._winch_tid = 0
+            # Close the reader only after both threads are joined, so no
+            # thread can touch freed/closed reader state (TERM-024).
+            self._sh.reader.close()
         self._running = False
         self._sh.events.close()
         # Reset + flush; on flush failure restore anyway, then surface the
