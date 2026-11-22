@@ -1,0 +1,8736 @@
+"""GENERATED FILE — do not edit by hand.
+
+W5.12 cobra core golden cases, embedded as Mojo source because the
+Mojo test runner has no golden-file reader (tests/tone_golden_data.mojo
+set this precedent). Regenerate with
+`python3 scripts/gen_w512_cobra_cases.py`.
+
+Sources: tests/goldens/cobra/{exec/<W5.12 dirs>, find/<find,nested,
+noopt,stripflags>} — every row whose requirement IDs fall in W5.12's
+sections (09 §4.1-§4.6, §4.20) or the core-support set, excluding
+DEVIATION rows (hand-asserted in tests/test_w512_cobra_core.mojo,
+README D6), default-writers rows (cmd/cobraproc subprocess harness)
+and rows whose fixture needs W5.10 value kinds. Skipped rows are
+listed in docs/decisions/w5-12-cobra-core.md.
+"""
+
+from std.collections import List
+
+
+@fieldwise_init
+struct FxFlag(Copyable, Movable):
+    var name: String
+    var short: String
+    var kind: String
+    var default: String
+    var usage: String
+    var no_opt: String
+    var has_no_opt: Bool
+    var persistent: Bool
+    var hidden: Bool
+    var deprecated: String
+    var shorthand_deprecated: String
+    var required: Bool
+
+
+@fieldwise_init
+struct FxArgsSpec(Copyable, Movable):
+    var kind: String  # "" unset | no_args | arbitrary | only_valid | no_duplicates | minimum | maximum | exact | range | match_all | exact_valid
+    var a: Int
+    var b: Int
+
+
+@fieldwise_init
+struct FxNode(Copyable, Movable):
+    var parent: Int  # -1 = root; nodes are in DFS preorder
+    var use: String
+    var short: String
+    var long: String
+    var example: String
+    var version: String
+    var deprecated: String
+    var display_name: String
+    var has_display: Bool
+    var group_id: String
+    var help_command_group_id: String
+    var completion_command_group_id: String
+    var err_prefix: String
+    var flag_error_format: String
+    var runnable: Bool
+    var hooks: Bool
+    var hook_err_slot: String
+    var hook_err_message: String
+    var run_error: String
+    var hidden: Bool
+    var silence_errors: Bool
+    var silence_usage: Bool
+    var disable_flag_parsing: Bool
+    var disable_suggestions: Bool
+    var traverse_children: Bool
+    var suggestions_minimum_distance: Int
+    var fparse_unknown: Bool
+    var args: FxArgsSpec
+    var aliases: List[String]
+    var suggest_for: List[String]
+    var valid_args: List[String]
+    var arg_aliases: List[String]
+    var groups_ids: List[String]
+    var groups_titles: List[String]
+    var flags: List[FxFlag]
+
+
+@fieldwise_init
+struct FxConfig(Copyable, Movable):
+    var prefix_matching: Bool
+    var command_sorting: Bool
+    var case_insensitive: Bool
+    var traverse_run_hooks: Bool
+
+
+@fieldwise_init
+struct Fixture(Copyable, Movable):
+    var name: String
+    var config: FxConfig
+    var nodes: List[FxNode]
+
+
+@fieldwise_init
+struct ChangedFlag(Copyable, Movable):
+    var name: String
+    var kind: String
+    var value: String
+
+
+@fieldwise_init
+struct ExecCase(Copyable, Movable):
+    var source: String
+    var fixture: Int
+    var argv: List[String]
+    var want_out: String
+    var want_err: String
+    var want_error: String
+    var has_error: Bool
+    var panic: String
+    var want_path: String
+    var has_path: Bool
+    var changed: List[ChangedFlag]
+    var ids: List[String]
+
+
+@fieldwise_init
+struct FindCase(Copyable, Movable):
+    var source: String
+    var fixture: Int
+    var traverse: Bool
+    var argv: List[String]
+    var want_path: String
+    var want_args: List[String]
+    var want_error: String
+    var has_error: Bool
+    var ids: List[String]
+
+
+def w512_fixtures() -> List[Fixture]:
+    var out = List[Fixture]()
+    out.append(
+        Fixture("allowlist",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "child",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    True,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "sibling",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("case-insensitive",
+            FxConfig(False, True, True, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "child",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    ["alternative"],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    1,
+                    "GrandChild",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("case-sensitive",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "child",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    ["alternative"],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    1,
+                    "GrandChild",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("deprecated",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("old", "", "string", "", "old flag", "", False, False, False, "use --new", "", False),
+        FxFlag("new", "", "string", "", "new flag", "", False, False, False, "", "", False),
+        FxFlag("both", "b", "bool", "false", "short deprecated", "", False, False, False, "", "use --both", False)],
+                )
+                ,
+                FxNode(
+                    0,
+                    "olds",
+                    "Old sub",
+                    "",
+                    "",
+                    "",
+                    "use news instead",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "news",
+                    "New sub",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("disable-flag-parsing",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("req", "", "string", "", "required persistent", "", False, True, False, "", "", True),
+        FxFlag("pv", "", "bool", "false", "", "", False, True, False, "", "", False)],
+                )
+                ,
+                FxNode(
+                    0,
+                    "raw",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    True,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("empty-use",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "sub",
+                    "Sub",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("errprefix",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "root error prefix:",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "sub",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "sub error prefix:",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "plain",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("find",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("foo", "f", "string", "", "", "", False, True, False, "", "", False),
+        FxFlag("bar", "b", "string", "something", "", "", False, True, False, "", "", False)],
+                )
+                ,
+                FxNode(
+                    0,
+                    "child",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("flagerror",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "c",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "This is expected: %w",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("help", "", "bool", "false", "help for c", "", False, False, False, "", "", False)],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("groups-wrong",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    ["g1"],
+                    ["G1"],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "a",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "nope",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("groups-wrong-completion",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "nope",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "a",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("groups-wrong-help",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "nope",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "a",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("groups-wrong-nested",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "a",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    ["g1"],
+                    ["G1"],
+                    [],
+                )
+                ,
+                FxNode(
+                    1,
+                    "b",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "g2",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("help-topics",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "Root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "topic",
+                    "A help topic",
+                    "Topic long text.",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "group",
+                    "Non-runnable parent",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    2,
+                    "leaf",
+                    "Leaf",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "cmd",
+                    "Runnable",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("hooks",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    True,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "child",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    True,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    1,
+                    "grandchild",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "fail",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    True,
+                    "pre_run",
+                    "pre-run failed",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "runfail",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    True,
+                    "",
+                    "",
+                    "run failed",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "args",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    True,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("exact", 1, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("hooks-traverse",
+            FxConfig(False, True, False, True),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    True,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "child",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    True,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    1,
+                    "grandchild",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "fail",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    True,
+                    "pre_run",
+                    "pre-run failed",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "runfail",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    True,
+                    "",
+                    "",
+                    "run failed",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "args",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    True,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("exact", 1, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("minimal",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "min",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("nested",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "Root command",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("verbose", "v", "bool", "false", "verbose output", "", False, True, False, "", "", False),
+        FxFlag("config", "c", "string", "", "config `file`", "", False, True, False, "", "", False),
+        FxFlag("bar", "", "bool", "false", "parent bar usage", "", False, True, False, "", "", False),
+        FxFlag("local", "l", "string", "", "root-only local flag", "", False, False, False, "", "", False)],
+                )
+                ,
+                FxNode(
+                    0,
+                    "parent",
+                    "Parent command",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("pflag", "p", "int", "1", "parent persistent", "", False, True, False, "", "", False),
+        FxFlag("foo", "", "bool", "false", "parent foo usage", "", False, False, False, "", "", False)],
+                )
+                ,
+                FxNode(
+                    1,
+                    "child [file]",
+                    "Child command",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("baz", "", "bool", "false", "child baz usage", "", False, False, False, "", "", False),
+        FxFlag("foo", "", "bool", "false", "child foo usage", "", False, False, False, "", "", False),
+        FxFlag("config", "", "string", "child.yaml", "shadows root config", "", False, False, False, "", "", False)],
+                )
+                ,
+                FxNode(
+                    0,
+                    "other",
+                    "Other command",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    ["oth", "o"],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("noopt",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("color", "c", "string", "auto", "colour mode", "always", True, True, False, "", "", False),
+        FxFlag("quiet", "q", "bool", "false", "quiet", "", False, True, False, "", "", False)],
+                )
+                ,
+                FxNode(
+                    0,
+                    "sub",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "always",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("plugin",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "kubectl-plugin",
+                    "",
+                    "",
+                    "",
+                    "1.0.0",
+                    "",
+                    "kubectl plugin",
+                    True,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("no_args", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "sub [arg]",
+                    "Sub command",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("plugin-empty-display",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "1.0.0",
+                    "",
+                    "",
+                    True,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("prefix",
+            FxConfig(True, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "aCmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "echo",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    ["say"],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "status",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "start",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("required",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("foo2", "", "string", "", "", "", False, True, False, "", "", True),
+        FxFlag("foo1", "", "string", "", "", "", False, True, False, "", "", True),
+        FxFlag("bar2", "", "string", "", "", "", False, False, False, "", "", True),
+        FxFlag("bar1", "", "string", "", "", "", False, False, False, "", "", True)],
+                )
+                ,
+                FxNode(
+                    0,
+                    "child",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "raw",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    True,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("silence",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    True,
+                    True,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "sub",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "boom",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("silence-usage",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "sub",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "boom",
+                    False,
+                    False,
+                    True,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "quiet",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "boom",
+                    False,
+                    True,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "loud",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "boom",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("sorting",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "middle",
+                    "m",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "Zeta",
+                    "Z",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "alpha",
+                    "a",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "beta",
+                    "b",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("sorting-disabled",
+            FxConfig(False, False, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "middle",
+                    "m",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "Zeta",
+                    "Z",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "alpha",
+                    "a",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "beta",
+                    "b",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("stripflags",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "c",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("persist", "p", "bool", "false", "", "", False, True, False, "", "", False),
+        FxFlag("int", "i", "int", "-1", "", "", False, False, False, "", "", False),
+        FxFlag("str", "s", "string", "", "", "", False, False, False, "", "", False),
+        FxFlag("bool", "b", "bool", "false", "", "", False, False, False, "", "", False)],
+                )
+                ,
+                FxNode(
+                    0,
+                    "echo",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "bar",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "baz",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "blah",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "foo",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("suggest",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "times",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    ["counts"],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("suggest-disabled",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    True,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "times",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    ["counts"],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("suggest-distance",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    4,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "times",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "status",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "secret",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "old",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "gone",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "topic",
+                    "a topic",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("suggest-duplicate",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "times",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    ["tiems", "TIEMS"],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("traverse",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    True,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("str", "s", "string", "", "", "", False, False, False, "", "", False),
+        FxFlag("flag", "f", "bool", "false", "", "", False, False, False, "", "", False)],
+                )
+                ,
+                FxNode(
+                    0,
+                    "child",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("int", "i", "int", "0", "", "", False, False, False, "", "", False)],
+                )
+                ,
+                FxNode(
+                    1,
+                    "grand",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("unicode",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "héllo",
+                    "Greeter",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "日本",
+                    "日本語の説明",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "ab",
+                    "ascii",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "ñandú",
+                    "bird",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "über",
+                    "topic",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("unknownflag",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("namespace", "", "string", "", "a string flag", "", False, True, False, "", "", False)],
+                )
+                ,
+                FxNode(
+                    0,
+                    "child",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("bar", "", "bool", "false", "a boolean flag", "", False, False, False, "", "", False)],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("valid-args",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("only_valid", 0, 0),
+                    [],
+                    [],
+                    ["pod\tA pod", "service\tA service", "node"],
+                    ["po", "svc"],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("version",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "1.0.0",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "sub",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+                FxNode(
+                    0,
+                    "vsub",
+                    "",
+                    "",
+                    "",
+                    "2.0",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("version-empty-name",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "1.0.0",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("version-nonbool",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "1.0.0",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("version", "", "string", "", "string version flag", "", False, False, False, "", "", False),
+        FxFlag("help", "", "string", "", "string help flag", "", False, False, False, "", "", False)],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("version-short-taken",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "1.0.0",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("verbose", "v", "bool", "false", "verbose", "", False, False, False, "", "", False)],
+                )
+                ,
+            ],
+        )
+    )
+    out.append(
+        Fixture("version-user-flag",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "1.0.0",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [FxFlag("version", "", "bool", "false", "user version flag", "", False, False, False, "", "", False)],
+                )
+                ,
+            ],
+        )
+    )
+    return out^
+
+
+def w512_exec_cases() -> List[ExecCase]:
+    var out = List[ExecCase]()
+    out.append(
+        ExecCase(
+            "exec/allowlist/child_unknown_ok.json",
+            0,
+            ["child", "--unknown", "x"],
+            "run: root child args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root child",
+            True,
+            [],
+            ["COB-005", "COB-006"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/allowlist/root_unknown_err.json",
+            0,
+            ["--unknown"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sibling     \n\nFlags:\n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-006"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/allowlist/sibling_unknown_err.json",
+            0,
+            ["sibling", "--unknown"],
+            "Usage:\n  root sibling [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sibling\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root sibling",
+            True,
+            [],
+            ["COB-006"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/case-insensitive/alias_mixed.json",
+            1,
+            ["AlTeRnAtIvE"],
+            "run: root child args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root child",
+            True,
+            [],
+            ["COB-072"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/case-insensitive/grand.json",
+            1,
+            ["child", "grandchild"],
+            "run: root child GrandChild args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root child GrandChild",
+            True,
+            [],
+            ["COB-072"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/case-insensitive/unicode_fold.json",
+            1,
+            ["chİld"],
+            "",
+            "Error: unknown command \"chİld\" for \"root\"\n\nDid you mean this?\n\tchild\n\nRun 'root --help' for usage.\n",
+            "unknown command \"chİld\" for \"root\"\n\nDid you mean this?\n\tchild\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-072"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/case-insensitive/upper.json",
+            1,
+            ["CHILD"],
+            "run: root child args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root child",
+            True,
+            [],
+            ["COB-072"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/case-sensitive/grand.json",
+            2,
+            ["child", "grandchild"],
+            "run: root child args=[\"grandchild\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root child",
+            True,
+            [],
+            ["COB-072"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/case-sensitive/upper.json",
+            2,
+            ["CHILD"],
+            "",
+            "Error: unknown command \"CHILD\" for \"root\"\n\nDid you mean this?\n\tchild\n\nRun 'root --help' for usage.\n",
+            "unknown command \"CHILD\" for \"root\"\n\nDid you mean this?\n\tchild\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-072"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/deprecated/deprecated_cmd.json",
+            3,
+            ["olds", "x"],
+            "Command \"olds\" is deprecated, use news instead\nrun: root olds args=[\"x\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root olds",
+            True,
+            [],
+            ["COB-080"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/deprecated/deprecated_flag.json",
+            3,
+            ["--old", "x"],
+            "Flag --old has been deprecated, use --new\nrun: root args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("old", "string", "x")],
+            ["COB-106"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/deprecated/deprecated_shorthand.json",
+            3,
+            ["-b"],
+            "Flag shorthand -b has been deprecated, use --both\nrun: root args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("both", "bool", "true")],
+            ["COB-106"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/deprecated/help.json",
+            3,
+            ["--help"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  news        New sub\n\nFlags:\n      --both[=true|false]   short deprecated\n  -h, --help[=true|false]   help for root\n      --new string          new flag\n\nUse \"root [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-104"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/disable-flag-parsing/raw_help_passthrough.json",
+            4,
+            ["raw", "--help"],
+            "run: root raw args=[\"--help\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root raw",
+            True,
+            [],
+            ["COB-087"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/disable-flag-parsing/raw_passthrough.json",
+            4,
+            ["raw", "-v", "-race", "-file", "foo.go"],
+            "run: root raw args=[\"-v\",\"-race\",\"-file\",\"foo.go\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root raw",
+            True,
+            [],
+            ["COB-087", "COB-118"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/disable-flag-parsing/root_missing_required.json",
+            4,
+            ["x"],
+            "",
+            "Error: unknown command \"x\" for \"root\"\nRun 'root --help' for usage.\n",
+            "unknown command \"x\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-150"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/empty-use/help.json",
+            5,
+            ["--help"],
+            "Usage:\n   [flags]\n   [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sub         Sub\n\nFlags:\n  -h, --help[=true|false]   help for this command\n\nUse \" [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-021", "COB-107"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/empty-use/sub_help.json",
+            5,
+            ["sub", "--help"],
+            "Sub\n\nUsage:\n   sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n",
+            "",
+            "",
+            False,
+            "",
+            " sub",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-032"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/empty-use/unknown.json",
+            5,
+            ["x"],
+            "",
+            "Error: unknown command \"x\" for \"\"\nRun ' --help' for usage.\n",
+            "unknown command \"x\" for \"\"",
+            True,
+            "",
+            "",
+            True,
+            [],
+            ["COB-131"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/errprefix/plain.json",
+            6,
+            ["plain", "--unknown-flag"],
+            "Usage:\n  root plain [flags]\n\nFlags:\n  -h, --help[=true|false]   help for plain\n\n",
+            "root error prefix: unknown flag: --unknown-flag\n",
+            "unknown flag: --unknown-flag",
+            True,
+            "",
+            "root plain",
+            True,
+            [],
+            ["COB-204"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/errprefix/root.json",
+            6,
+            ["--unknown-flag"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  plain       \n  sub         \n\nFlags:\n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            "root error prefix: unknown flag: --unknown-flag\n",
+            "unknown flag: --unknown-flag",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-204"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/errprefix/sub.json",
+            6,
+            ["sub", "--unknown-flag"],
+            "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n\n",
+            "sub error prefix: unknown flag: --unknown-flag\n",
+            "unknown flag: --unknown-flag",
+            True,
+            "",
+            "root sub",
+            True,
+            [],
+            ["COB-204"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/errprefix/unknown_cmd.json",
+            6,
+            ["nope"],
+            "",
+            "root error prefix: unknown command \"nope\" for \"root\"\nRun 'root --help' for usage.\n",
+            "unknown command \"nope\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-044", "COB-204"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flagerror/long_help.json",
+            8,
+            ["--help"],
+            "Usage:\n  c [flags]\n\nFlags:\n      --help[=true|false]   help for c\n",
+            "",
+            "",
+            False,
+            "",
+            "c",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-112"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flagerror/short_help_undefined.json",
+            8,
+            ["-h"],
+            "Usage:\n  c [flags]\n\nFlags:\n      --help[=true|false]   help for c\n",
+            "",
+            "",
+            False,
+            "",
+            "c",
+            True,
+            [],
+            ["COB-112"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flagerror/unknown.json",
+            8,
+            ["--unknown-flag"],
+            "Usage:\n  c [flags]\n\nFlags:\n      --help[=true|false]   help for c\n\n",
+            "Error: This is expected: unknown flag: --unknown-flag\n",
+            "This is expected: unknown flag: --unknown-flag",
+            True,
+            "",
+            "c",
+            True,
+            [],
+            ["COB-082"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/groups-wrong/exec.json",
+            9,
+            ["a"],
+            "",
+            "",
+            "",
+            False,
+            "group id 'nope' is not defined for subcommand 'root a'",
+            "",
+            False,
+            [],
+            ["COB-050"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/groups-wrong-completion/exec.json",
+            10,
+            ["a"],
+            "",
+            "",
+            "",
+            False,
+            "group id 'nope' is not defined for subcommand 'root completion'",
+            "",
+            False,
+            [],
+            ["COB-050"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/groups-wrong-help/exec.json",
+            11,
+            ["a"],
+            "",
+            "",
+            "",
+            False,
+            "group id 'nope' is not defined for subcommand 'root help'",
+            "",
+            False,
+            [],
+            ["COB-050"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/groups-wrong-nested/exec.json",
+            12,
+            ["a"],
+            "",
+            "",
+            "",
+            False,
+            "group id 'g2' is not defined for subcommand 'root a b'",
+            "",
+            False,
+            [],
+            ["COB-050"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/help-topics/group.json",
+            13,
+            ["group"],
+            "Non-runnable parent\n\nUsage:\n  root group [command]\n\nAvailable Commands:\n  leaf        Leaf\n\nFlags:\n  -h, --help[=true|false]   help for group\n\nUse \"root group [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "root group",
+            True,
+            [],
+            ["COB-085"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/help-topics/group_args.json",
+            13,
+            ["group", "x"],
+            "Non-runnable parent\n\nUsage:\n  root group [command]\n\nAvailable Commands:\n  leaf        Leaf\n\nFlags:\n  -h, --help[=true|false]   help for group\n\nUse \"root group [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "root group",
+            True,
+            [],
+            ["COB-085"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/help-topics/help.json",
+            13,
+            ["--help"],
+            "Root\n\nUsage:\n  root [command]\n\nAvailable Commands:\n  cmd         Runnable\n  completion  Generate the autocompletion script for the specified shell\n  group       Non-runnable parent\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n\nAdditional help topics:\n  root topic      A help topic\n\nUse \"root [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-176"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/help-topics/help_topic.json",
+            13,
+            ["help", "topic"],
+            "Topic long text.\n\n",
+            "",
+            "",
+            False,
+            "",
+            "root help",
+            True,
+            [],
+            ["COB-173"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/help-topics/root_args_no_run.json",
+            13,
+            ["x"],
+            "",
+            "Error: unknown command \"x\" for \"root\"\nRun 'root --help' for usage.\n",
+            "unknown command \"x\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-085", "COB-131"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/help-topics/root_no_run.json",
+            13,
+            [],
+            "Root\n\nUsage:\n  root [command]\n\nAvailable Commands:\n  cmd         Runnable\n  completion  Generate the autocompletion script for the specified shell\n  group       Non-runnable parent\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n\nAdditional help topics:\n  root topic      A help topic\n\nUse \"root [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-085", "COB-176"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/help-topics/topic.json",
+            13,
+            ["topic"],
+            "Topic long text.\n\n",
+            "",
+            "",
+            False,
+            "",
+            "root topic",
+            True,
+            [],
+            ["COB-085"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/hooks-traverse/child.json",
+            15,
+            ["child", "one", "two"],
+            "persistent_pre_run: root child args=[\"one\",\"two\"]\npersistent_pre_run: root child args=[\"one\",\"two\"]\npre_run: root child args=[\"one\",\"two\"]\nrun: root child args=[\"one\",\"two\"]\npost_run: root child args=[\"one\",\"two\"]\npersistent_post_run: root child args=[\"one\",\"two\"]\npersistent_post_run: root child args=[\"one\",\"two\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root child",
+            True,
+            [],
+            ["COB-090", "COB-094"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/hooks-traverse/grandchild.json",
+            15,
+            ["child", "grandchild", "x"],
+            "persistent_pre_run: root child grandchild args=[\"x\"]\npersistent_pre_run: root child grandchild args=[\"x\"]\nrun: root child grandchild args=[\"x\"]\npersistent_post_run: root child grandchild args=[\"x\"]\npersistent_post_run: root child grandchild args=[\"x\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root child grandchild",
+            True,
+            [],
+            ["COB-090", "COB-094"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/hooks/args_error_no_hooks.json",
+            14,
+            ["args"],
+            "Usage:\n  root args [flags]\n\nFlags:\n  -h, --help[=true|false]   help for args\n\n",
+            "Error: accepts 1 arg(s), received 0\n",
+            "accepts 1 arg(s), received 0",
+            True,
+            "",
+            "root args",
+            True,
+            [],
+            ["COB-088", "COB-137"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/hooks/child.json",
+            14,
+            ["child", "one", "two"],
+            "persistent_pre_run: root child args=[\"one\",\"two\"]\npre_run: root child args=[\"one\",\"two\"]\nrun: root child args=[\"one\",\"two\"]\npost_run: root child args=[\"one\",\"two\"]\npersistent_post_run: root child args=[\"one\",\"two\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root child",
+            True,
+            [],
+            ["COB-089", "COB-094", "COB-095"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/hooks/grandchild_inherits.json",
+            14,
+            ["child", "grandchild", "x"],
+            "persistent_pre_run: root child grandchild args=[\"x\"]\nrun: root child grandchild args=[\"x\"]\npersistent_post_run: root child grandchild args=[\"x\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root child grandchild",
+            True,
+            [],
+            ["COB-089", "COB-094"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/hooks/pre_run_error.json",
+            14,
+            ["fail"],
+            "persistent_pre_run: root fail args=[]\npre_run: root fail args=[]\nUsage:\n  root fail [flags]\n\nFlags:\n  -h, --help[=true|false]   help for fail\n\n",
+            "Error: pre-run failed\n",
+            "pre-run failed",
+            True,
+            "",
+            "root fail",
+            True,
+            [],
+            ["COB-093", "COB-047"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/hooks/root.json",
+            14,
+            ["one", "two"],
+            "",
+            "Error: unknown command \"one\" for \"root\"\nRun 'root --help' for usage.\n",
+            "unknown command \"one\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-089", "COB-091", "COB-093", "COB-094", "COB-095"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/hooks/run_error.json",
+            14,
+            ["runfail"],
+            "persistent_pre_run: root runfail args=[]\npre_run: root runfail args=[]\nrun: root runfail args=[]\nUsage:\n  root runfail [flags]\n\nFlags:\n  -h, --help[=true|false]   help for runfail\n\n",
+            "Error: run failed\n",
+            "run failed",
+            True,
+            "",
+            "root runfail",
+            True,
+            [],
+            ["COB-093", "COB-047"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/minimal/args.json",
+            16,
+            ["a", "b"],
+            "run: min args=[\"a\",\"b\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "min",
+            True,
+            [],
+            ["COB-131"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/minimal/help.json",
+            16,
+            ["--help"],
+            "Usage:\n  min [flags]\n\nFlags:\n  -h, --help[=true|false]   help for min\n",
+            "",
+            "",
+            False,
+            "",
+            "min",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-245"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/minimal/help_word_is_arg.json",
+            16,
+            ["help"],
+            "run: min args=[\"help\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "min",
+            True,
+            [],
+            ["COB-245"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/alias.json",
+            17,
+            ["oth", "x"],
+            "run: root other args=[\"x\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root other",
+            True,
+            [],
+            ["COB-064", "COB-074"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/alias_short.json",
+            17,
+            ["o"],
+            "run: root other args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root other",
+            True,
+            [],
+            ["COB-064"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/child_arg_accepted.json",
+            17,
+            ["parent", "child", "a", "b"],
+            "run: root parent child args=[\"a\",\"b\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root parent child",
+            True,
+            [],
+            ["COB-131"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/child_flags.json",
+            17,
+            ["-v", "parent", "-p", "3", "child", "--baz", "f1"],
+            "run: root parent child args=[\"f1\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root parent child",
+            True,
+            [ChangedFlag("baz", "bool", "true"), ChangedFlag("pflag", "int", "3"), ChangedFlag("verbose", "bool", "true")],
+            ["COB-065", "COB-116"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/double_dash.json",
+            17,
+            ["parent", "child", "--", "-v", "x"],
+            "run: root parent child args=[\"-v\",\"x\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root parent child",
+            True,
+            [],
+            ["COB-087", "COB-115"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/flags_before_command.json",
+            17,
+            ["--config", "x.yaml", "parent", "child"],
+            "run: root parent child args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root parent child",
+            True,
+            [ChangedFlag("config", "string", "x.yaml")],
+            ["COB-065"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/help_child.json",
+            17,
+            ["help", "parent", "child"],
+            "Child command\n\nUsage:\n  root parent child [file] [flags]\n\nFlags:\n      --baz[=true|false]    child baz usage\n      --config string       shadows root config (default \"child.yaml\")\n      --foo[=true|false]    child foo usage\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -p, --pflag int              parent persistent (default 1)\n  -v, --verbose[=true|false]   verbose output\n",
+            "",
+            "",
+            False,
+            "",
+            "root help",
+            True,
+            [],
+            ["COB-247", "COB-251"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/help_child_flag.json",
+            17,
+            ["parent", "child", "--help"],
+            "Child command\n\nUsage:\n  root parent child [file] [flags]\n\nFlags:\n      --baz[=true|false]    child baz usage\n      --config string       shadows root config (default \"child.yaml\")\n      --foo[=true|false]    child foo usage\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -p, --pflag int              parent persistent (default 1)\n  -v, --verbose[=true|false]   verbose output\n",
+            "",
+            "",
+            False,
+            "",
+            "root parent child",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-177"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/help_nested_unknown.json",
+            17,
+            ["help", "parent", "nope"],
+            "Parent command\n\nUsage:\n  root parent [flags]\n  root parent [command]\n\nAvailable Commands:\n  child       Child command\n\nFlags:\n      --foo[=true|false]    parent foo usage\n  -h, --help[=true|false]   help for parent\n  -p, --pflag int           parent persistent (default 1)\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -c, --config file            config file\n  -v, --verbose[=true|false]   verbose output\n\nUse \"root parent [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "root help",
+            True,
+            [],
+            ["COB-248"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/parent_local_unknown_to_child.json",
+            17,
+            ["parent", "child", "--foo", "--local", "x"],
+            "Usage:\n  root parent child [file] [flags]\n\nFlags:\n      --baz[=true|false]    child baz usage\n      --config string       shadows root config (default \"child.yaml\")\n      --foo[=true|false]    child foo usage\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -p, --pflag int              parent persistent (default 1)\n  -v, --verbose[=true|false]   verbose output\n\n",
+            "Error: unknown flag: --local\n",
+            "unknown flag: --local",
+            True,
+            "",
+            "root parent child",
+            True,
+            [ChangedFlag("foo", "bool", "true")],
+            ["COB-066"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/parent_unknown_word.json",
+            17,
+            ["parent", "nope"],
+            "run: root parent args=[\"nope\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root parent",
+            True,
+            [],
+            ["COB-131"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/persistent_after_positional.json",
+            17,
+            ["parent", "child", "f1", "--verbose"],
+            "run: root parent child args=[\"f1\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root parent child",
+            True,
+            [ChangedFlag("verbose", "bool", "true")],
+            ["COB-116"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/root_local_unknown_to_child.json",
+            17,
+            ["-l", "x", "parent", "child"],
+            "Usage:\n  root parent child [file] [flags]\n\nFlags:\n      --baz[=true|false]    child baz usage\n      --config string       shadows root config (default \"child.yaml\")\n      --foo[=true|false]    child foo usage\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -p, --pflag int              parent persistent (default 1)\n  -v, --verbose[=true|false]   verbose output\n\n",
+            "Error: unknown shorthand flag: 'l' in -l\n",
+            "unknown shorthand flag: 'l' in -l",
+            True,
+            "",
+            "root parent child",
+            True,
+            [],
+            ["COB-066"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/shadowed_config.json",
+            17,
+            ["parent", "child", "--config", "y"],
+            "run: root parent child args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root parent child",
+            True,
+            [ChangedFlag("config", "string", "y")],
+            ["COB-101", "COB-103"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/nested/unknown_root_word.json",
+            17,
+            ["nope"],
+            "",
+            "Error: unknown command \"nope\" for \"root\"\nRun 'root --help' for usage.\n",
+            "unknown command \"nope\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-044", "COB-131"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/noopt/long_noopt_then_word.json",
+            18,
+            ["--color", "sub"],
+            "run: root sub args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root sub",
+            True,
+            [ChangedFlag("color", "string", "always")],
+            ["COB-060"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/noopt/short_bool_then_word.json",
+            18,
+            ["-q", "sub"],
+            "run: root sub args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root sub",
+            True,
+            [ChangedFlag("quiet", "bool", "true")],
+            ["COB-060"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/noopt/short_noopt_equals.json",
+            18,
+            ["-c=never", "sub"],
+            "run: root sub args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root sub",
+            True,
+            [ChangedFlag("color", "string", "never")],
+            ["COB-060"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/noopt/short_noopt_last.json",
+            18,
+            ["sub", "-c"],
+            "run: root sub args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root sub",
+            True,
+            [ChangedFlag("color", "string", "always")],
+            ["COB-060"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/plugin-empty-display/help.json",
+            20,
+            ["--help"],
+            "Usage:\n   [flags]\n\nFlags:\n  -h, --help[=true|false]      help for this command\n  -v, --version[=true|false]   version for\n",
+            "",
+            "",
+            False,
+            "",
+            "",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-031", "COB-107"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/plugin/help.json",
+            19,
+            ["--help"],
+            "Usage:\n  kubectl plugin [flags]\n  kubectl plugin [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sub         Sub command\n\nFlags:\n  -h, --help[=true|false]      help for kubectl plugin\n  -v, --version[=true|false]   version for kubectl plugin\n\nUse \"kubectl plugin [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "kubectl plugin",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-034"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/plugin/help_help.json",
+            19,
+            ["help", "help"],
+            "Help provides help for any command in the application.\nSimply type kubectl plugin help [path to command] for full details.\n\nUsage:\n  kubectl plugin help [command] [flags]\n\nFlags:\n  -h, --help[=true|false]   help for help\n",
+            "",
+            "",
+            False,
+            "",
+            "kubectl plugin help",
+            True,
+            [],
+            ["COB-034", "COB-246"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/plugin/sub_help.json",
+            19,
+            ["sub", "--help"],
+            "Sub command\n\nUsage:\n  kubectl plugin sub [arg] [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n",
+            "",
+            "",
+            False,
+            "",
+            "kubectl plugin sub",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-034"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/plugin/unknown.json",
+            19,
+            ["nope"],
+            "Usage:\n  kubectl plugin [flags]\n  kubectl plugin [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sub         Sub command\n\nFlags:\n  -h, --help[=true|false]      help for kubectl plugin\n  -v, --version[=true|false]   version for kubectl plugin\n\nUse \"kubectl plugin [command] --help\" for more information about a command.\n\n",
+            "Error: unknown command \"nope\" for \"kubectl plugin\"\n",
+            "unknown command \"nope\" for \"kubectl plugin\"",
+            True,
+            "",
+            "kubectl plugin",
+            True,
+            [],
+            ["COB-044"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/plugin/version.json",
+            19,
+            ["--version"],
+            "kubectl plugin version 1.0.0\n",
+            "",
+            "",
+            False,
+            "",
+            "kubectl plugin",
+            True,
+            [ChangedFlag("version", "bool", "true")],
+            ["COB-181"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/prefix/alias_prefix.json",
+            21,
+            ["sa"],
+            "run: root echo args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root echo",
+            True,
+            [],
+            ["COB-064", "COB-073"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/prefix/ambiguous.json",
+            21,
+            ["st"],
+            "",
+            "Error: unknown command \"st\" for \"root\"\n\nDid you mean this?\n\tstatus\n\tstart\n\nRun 'root --help' for usage.\n",
+            "unknown command \"st\" for \"root\"\n\nDid you mean this?\n\tstatus\n\tstart\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-064"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/prefix/case_sensitive_prefix.json",
+            21,
+            ["ACM"],
+            "",
+            "Error: unknown command \"ACM\" for \"root\"\n\nDid you mean this?\n\taCmd\n\nRun 'root --help' for usage.\n",
+            "unknown command \"ACM\" for \"root\"\n\nDid you mean this?\n\taCmd\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-072"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/prefix/prefix_a.json",
+            21,
+            ["a"],
+            "run: root aCmd args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root aCmd",
+            True,
+            [],
+            ["COB-064", "COB-073"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/prefix/unique_sta_r.json",
+            21,
+            ["star"],
+            "run: root start args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root start",
+            True,
+            [],
+            ["COB-064"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/required/all_set.json",
+            22,
+            ["--foo1", "x", "--foo2", "x", "--bar1", "x", "--bar2", "x"],
+            "run: root args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("bar1", "string", "x"), ChangedFlag("bar2", "string", "x"), ChangedFlag("foo1", "string", "x"), ChangedFlag("foo2", "string", "x")],
+            ["COB-150"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/required/child_missing_persistent.json",
+            22,
+            ["child"],
+            "Usage:\n  root child [flags]\n\nFlags:\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --foo1 string   \n      --foo2 string\n\n",
+            "Error: required flag(s) \"foo1\", \"foo2\" not set\n",
+            "required flag(s) \"foo1\", \"foo2\" not set",
+            True,
+            "",
+            "root child",
+            True,
+            [],
+            ["COB-150"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/required/help_skips_required.json",
+            22,
+            ["--help"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  raw         \n\nFlags:\n      --bar1 string         \n      --bar2 string         \n      --foo1 string         \n      --foo2 string         \n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-083"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/required/missing_all.json",
+            22,
+            [],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  raw         \n\nFlags:\n      --bar1 string         \n      --bar2 string         \n      --foo1 string         \n      --foo2 string         \n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            "Error: required flag(s) \"bar1\", \"bar2\", \"foo1\", \"foo2\" not set\n",
+            "required flag(s) \"bar1\", \"bar2\", \"foo1\", \"foo2\" not set",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-150"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/required/missing_some.json",
+            22,
+            ["--foo1", "x", "--bar2=y"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  raw         \n\nFlags:\n      --bar1 string         \n      --bar2 string         \n      --foo1 string         \n      --foo2 string         \n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            "Error: required flag(s) \"bar1\", \"foo2\" not set\n",
+            "required flag(s) \"bar1\", \"foo2\" not set",
+            True,
+            "",
+            "root",
+            True,
+            [ChangedFlag("bar2", "string", "y"), ChangedFlag("foo1", "string", "x")],
+            ["COB-150"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/required/raw_child_skips.json",
+            22,
+            ["raw", "--x"],
+            "run: root raw args=[\"--x\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root raw",
+            True,
+            [],
+            ["COB-118"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/silence-usage/loud.json",
+            24,
+            ["loud"],
+            "run: root loud args=[]\nUsage:\n  root loud [flags]\n\nFlags:\n  -h, --help[=true|false]   help for loud\n\n",
+            "Error: boom\n",
+            "boom",
+            True,
+            "",
+            "root loud",
+            True,
+            [],
+            ["COB-047", "COB-189"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/silence-usage/quiet.json",
+            24,
+            ["quiet"],
+            "run: root quiet args=[]\nUsage:\n  root quiet [flags]\n\nFlags:\n  -h, --help[=true|false]   help for quiet\n\n",
+            "",
+            "boom",
+            True,
+            "",
+            "root quiet",
+            True,
+            [],
+            ["COB-047"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/silence-usage/sub.json",
+            24,
+            ["sub"],
+            "run: root sub args=[]\n",
+            "Error: boom\n",
+            "boom",
+            True,
+            "",
+            "root sub",
+            True,
+            [],
+            ["COB-047"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/silence/run_error.json",
+            23,
+            ["sub"],
+            "run: root sub args=[]\n",
+            "",
+            "boom",
+            True,
+            "",
+            "root sub",
+            True,
+            [],
+            ["COB-047"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/silence/unknown.json",
+            23,
+            ["nope"],
+            "",
+            "",
+            "unknown command \"nope\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-048"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/sorting-disabled/help.json",
+            26,
+            ["--help"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  middle      m\n  Zeta        Z\n  alpha       a\n  beta        b\n  help        Help about any command\n  completion  Generate the autocompletion script for the specified shell\n\nFlags:\n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-024"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/sorting/help.json",
+            25,
+            ["--help"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  Zeta        Z\n  alpha       a\n  beta        b\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  middle      m\n\nFlags:\n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-024"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest-disabled/typo_time.json",
+            29,
+            ["time"],
+            "",
+            "Error: unknown command \"time\" for \"root\"\nRun 'root --help' for usage.\n",
+            "unknown command \"time\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-222"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest-distance/deprecated_not_suggested.json",
+            30,
+            ["olf"],
+            "",
+            "Error: unknown command \"olf\" for \"root\"\nRun 'root --help' for usage.\n",
+            "unknown command \"olf\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-224"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest-distance/help_not_suggested.json",
+            30,
+            ["hepl"],
+            "",
+            "Error: unknown command \"hepl\" for \"root\"\nRun 'root --help' for usage.\n",
+            "unknown command \"hepl\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-224"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest-distance/hidden_not_suggested.json",
+            30,
+            ["secrt"],
+            "",
+            "Error: unknown command \"secrt\" for \"root\"\nRun 'root --help' for usage.\n",
+            "unknown command \"secrt\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-224"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest-distance/topic_suggested.json",
+            30,
+            ["topik"],
+            "",
+            "Error: unknown command \"topik\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
+            "unknown command \"topik\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-221"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest-distance/typo_s.json",
+            30,
+            ["s"],
+            "",
+            "Error: unknown command \"s\" for \"root\"\n\nDid you mean this?\n\ttimes\n\tstatus\n\nRun 'root --help' for usage.\n",
+            "unknown command \"s\" for \"root\"\n\nDid you mean this?\n\ttimes\n\tstatus\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-221"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest-distance/typo_xxxxx.json",
+            30,
+            ["stattimes"],
+            "",
+            "Error: unknown command \"stattimes\" for \"root\"\n\nDid you mean this?\n\ttimes\n\tstatus\n\nRun 'root --help' for usage.\n",
+            "unknown command \"stattimes\" for \"root\"\n\nDid you mean this?\n\ttimes\n\tstatus\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-221", "COB-222"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_TIMES.json",
+            28,
+            ["TIMES"],
+            "",
+            "Error: unknown command \"TIMES\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
+            "unknown command \"TIMES\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_counts.json",
+            28,
+            ["counts"],
+            "",
+            "Error: unknown command \"counts\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
+            "unknown command \"counts\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_foo.json",
+            28,
+            ["foo"],
+            "",
+            "Error: unknown command \"foo\" for \"root\"\nRun 'root --help' for usage.\n",
+            "unknown command \"foo\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_ri.json",
+            28,
+            ["ri"],
+            "",
+            "Error: unknown command \"ri\" for \"root\"\nRun 'root --help' for usage.\n",
+            "unknown command \"ri\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_rimes.json",
+            28,
+            ["rimes"],
+            "",
+            "Error: unknown command \"rimes\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
+            "unknown command \"rimes\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_t.json",
+            28,
+            ["t"],
+            "",
+            "Error: unknown command \"t\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
+            "unknown command \"t\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_ti.json",
+            28,
+            ["ti"],
+            "",
+            "Error: unknown command \"ti\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
+            "unknown command \"ti\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_tiems.json",
+            28,
+            ["tiems"],
+            "",
+            "Error: unknown command \"tiems\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
+            "unknown command \"tiems\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_time.json",
+            28,
+            ["time"],
+            "",
+            "Error: unknown command \"time\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
+            "unknown command \"time\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_timeS.json",
+            28,
+            ["timeS"],
+            "",
+            "Error: unknown command \"timeS\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
+            "unknown command \"timeS\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_timely.json",
+            28,
+            ["timely"],
+            "",
+            "Error: unknown command \"timely\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
+            "unknown command \"timely\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_timezone.json",
+            28,
+            ["timezone"],
+            "",
+            "Error: unknown command \"timezone\" for \"root\"\nRun 'root --help' for usage.\n",
+            "unknown command \"timezone\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/suggest/typo_tims.json",
+            28,
+            ["tims"],
+            "",
+            "Error: unknown command \"tims\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
+            "unknown command \"tims\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-220", "COB-221", "COB-222", "COB-223"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/traverse/bad_child_flag.json",
+            32,
+            ["child", "--nope"],
+            "Usage:\n  root child [flags]\n  root child [command]\n\nAvailable Commands:\n  grand       \n\nFlags:\n  -h, --help[=true|false]   help for child\n  -i, --int int\n\nUse \"root child [command] --help\" for more information about a command.\n\n",
+            "Error: unknown flag: --nope\n",
+            "unknown flag: --nope",
+            True,
+            "",
+            "root child",
+            True,
+            [],
+            ["COB-070"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/traverse/bad_parent_flag.json",
+            32,
+            ["--nope", "child"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n\nFlags:\n  -f, --flag[=true|false]   \n  -h, --help[=true|false]   help for root\n  -s, --str string\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            "Error: unknown flag: --nope\n",
+            "unknown flag: --nope",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-070"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/traverse/no_parent_flags.json",
+            32,
+            ["child", "x"],
+            "run: root child args=[\"x\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root child",
+            True,
+            [],
+            ["COB-070"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/traverse/parent_flags.json",
+            32,
+            ["--str", "ok", "child", "-i", "3"],
+            "run: root child args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root child",
+            True,
+            [ChangedFlag("int", "int", "3")],
+            ["COB-069", "COB-070"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/traverse/two_subcommands.json",
+            32,
+            ["-f", "child", "grand"],
+            "run: root child grand args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root child grand",
+            True,
+            [],
+            ["COB-070"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/unknownflag/case01.json",
+            34,
+            ["--namespace", "foo", "--unknown", "child", "--bar"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n      --namespace string    a string flag\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root",
+            True,
+            [ChangedFlag("namespace", "string", "foo")],
+            ["COB-075"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/unknownflag/case02.json",
+            34,
+            ["--namespace", "foo", "child", "--unknown", "--bar"],
+            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root child",
+            True,
+            [ChangedFlag("namespace", "string", "foo")],
+            ["COB-075"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/unknownflag/case03.json",
+            34,
+            ["--namespace", "foo", "child", "--bar", "--unknown"],
+            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root child",
+            True,
+            [ChangedFlag("bar", "bool", "true"), ChangedFlag("namespace", "string", "foo")],
+            ["COB-075"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/unknownflag/case04.json",
+            34,
+            ["--unknown", "--namespace=foo", "child", "--bar"],
+            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root child",
+            True,
+            [],
+            ["COB-075"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/unknownflag/case05.json",
+            34,
+            ["--namespace=foo", "--unknown", "child", "--bar"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n      --namespace string    a string flag\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root",
+            True,
+            [ChangedFlag("namespace", "string", "foo")],
+            ["COB-075"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/unknownflag/case06.json",
+            34,
+            ["--namespace=foo", "child", "--unknown", "--bar"],
+            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root child",
+            True,
+            [ChangedFlag("namespace", "string", "foo")],
+            ["COB-075"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/unknownflag/case07.json",
+            34,
+            ["--namespace=foo", "child", "--bar", "--unknown"],
+            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root child",
+            True,
+            [ChangedFlag("bar", "bool", "true"), ChangedFlag("namespace", "string", "foo")],
+            ["COB-075"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/unknownflag/case08.json",
+            34,
+            ["--unknown", "--namespace=foo", "child", "--bar=true"],
+            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root child",
+            True,
+            [],
+            ["COB-075"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/unknownflag/case09.json",
+            34,
+            ["--namespace=foo", "--unknown", "child", "--bar=true"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n      --namespace string    a string flag\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root",
+            True,
+            [ChangedFlag("namespace", "string", "foo")],
+            ["COB-075"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/unknownflag/case10.json",
+            34,
+            ["--namespace=foo", "child", "--unknown", "--bar=true"],
+            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root child",
+            True,
+            [ChangedFlag("namespace", "string", "foo")],
+            ["COB-075"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/unknownflag/case11.json",
+            34,
+            ["--namespace=foo", "child", "--bar=true", "--unknown"],
+            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            "Error: unknown flag: --unknown\n",
+            "unknown flag: --unknown",
+            True,
+            "",
+            "root child",
+            True,
+            [ChangedFlag("bar", "bool", "true"), ChangedFlag("namespace", "string", "foo")],
+            ["COB-075"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/unknownflag/version_before_sub_no_version.json",
+            34,
+            ["--version", "child"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n      --namespace string    a string flag\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            "Error: unknown flag: --version\n",
+            "unknown flag: --version",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-111"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/valid-args/alias_invalid.json",
+            35,
+            ["po"],
+            "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]   help for root\n\n",
+            "Error: invalid argument \"po\" for \"root\"\n",
+            "invalid argument \"po\" for \"root\"",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-133"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/valid-args/valid.json",
+            35,
+            ["pod"],
+            "run: root args=[\"pod\"]\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-003", "COB-133"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version-empty-name/help.json",
+            37,
+            ["--help"],
+            "Usage:\n   [flags]\n\nFlags:\n  -h, --help[=true|false]      help for this command\n  -v, --version[=true|false]   version for this command\n",
+            "",
+            "",
+            False,
+            "",
+            "",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-107", "COB-109"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version-nonbool/help.json",
+            38,
+            ["--help", "x"],
+            "\"help\" flag declared as non-bool. Please correct your code\nUsage:\n  root [flags]\n\nFlags:\n      --help string      string help flag\n      --version string   string version flag\n\n",
+            "Error: trying to get bool value of flag of type string\n",
+            "trying to get bool value of flag of type string",
+            True,
+            "",
+            "root",
+            True,
+            [ChangedFlag("help", "string", "x")],
+            ["COB-083"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version-nonbool/run.json",
+            38,
+            ["a"],
+            "\"help\" flag declared as non-bool. Please correct your code\nUsage:\n  root [flags]\n\nFlags:\n      --help string      string help flag\n      --version string   string version flag\n\n",
+            "Error: trying to get bool value of flag of type string\n",
+            "trying to get bool value of flag of type string",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-083"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version-nonbool/version.json",
+            38,
+            ["--version", "x"],
+            "\"help\" flag declared as non-bool. Please correct your code\nUsage:\n  root [flags]\n\nFlags:\n      --help string      string help flag\n      --version string   string version flag\n\n",
+            "Error: trying to get bool value of flag of type string\n",
+            "trying to get bool value of flag of type string",
+            True,
+            "",
+            "root",
+            True,
+            [ChangedFlag("version", "string", "x")],
+            ["COB-084"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version-short-taken/help.json",
+            39,
+            ["--help"],
+            "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help for root\n  -v, --verbose[=true|false]   verbose\n      --version[=true|false]   version for root\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-109"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version-short-taken/long.json",
+            39,
+            ["--version"],
+            "root version 1.0.0\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("version", "bool", "true")],
+            ["COB-109"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version-short-taken/short_is_verbose.json",
+            39,
+            ["-v"],
+            "run: root args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("verbose", "bool", "true")],
+            ["COB-109"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version-user-flag/help.json",
+            40,
+            ["--help"],
+            "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help for root\n      --version[=true|false]   user version flag\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-109"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version-user-flag/long.json",
+            40,
+            ["--version"],
+            "root version 1.0.0\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("version", "bool", "true")],
+            ["COB-084"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version-user-flag/short.json",
+            40,
+            ["-v"],
+            "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help for root\n      --version[=true|false]   user version flag\n\n",
+            "Error: unknown shorthand flag: 'v' in -v\n",
+            "unknown shorthand flag: 'v' in -v",
+            True,
+            "",
+            "root",
+            True,
+            [],
+            ["COB-109"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version/help.json",
+            36,
+            ["--help"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sub         \n  vsub        \n\nFlags:\n  -h, --help[=true|false]      help for root\n  -v, --version[=true|false]   version for root\n\nUse \"root [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-188"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version/help_cmd.json",
+            36,
+            ["help"],
+            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sub         \n  vsub        \n\nFlags:\n  -h, --help[=true|false]      help for root\n  -v, --version[=true|false]   version for root\n\nUse \"root [command] --help\" for more information about a command.\n",
+            "",
+            "",
+            False,
+            "",
+            "root help",
+            True,
+            [],
+            ["COB-188"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version/long.json",
+            36,
+            ["--version"],
+            "root version 1.0.0\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("version", "bool", "true")],
+            ["COB-084", "COB-190"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version/short.json",
+            36,
+            ["-v"],
+            "root version 1.0.0\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("version", "bool", "true")],
+            ["COB-084", "COB-109"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version/short_version_before_sub.json",
+            36,
+            ["-v", "sub"],
+            "root version 1.0.0\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("version", "bool", "true")],
+            ["COB-075"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version/sub_short_version_unknown.json",
+            36,
+            ["sub", "-v"],
+            "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n\n",
+            "Error: unknown shorthand flag: 'v' in -v\n",
+            "unknown shorthand flag: 'v' in -v",
+            True,
+            "",
+            "root sub",
+            True,
+            [],
+            ["COB-110"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version/sub_version_unknown.json",
+            36,
+            ["sub", "--version"],
+            "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n\n",
+            "Error: unknown flag: --version\n",
+            "unknown flag: --version",
+            True,
+            "",
+            "root sub",
+            True,
+            [],
+            ["COB-110"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version/vsub_help.json",
+            36,
+            ["vsub", "--help"],
+            "Usage:\n  root vsub [flags]\n\nFlags:\n  -h, --help[=true|false]      help for vsub\n  -v, --version[=true|false]   version for vsub\n",
+            "",
+            "",
+            False,
+            "",
+            "root vsub",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-109"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version/vsub_version.json",
+            36,
+            ["vsub", "--version"],
+            "vsub version 2.0\n",
+            "",
+            "",
+            False,
+            "",
+            "root vsub",
+            True,
+            [ChangedFlag("version", "bool", "true")],
+            ["COB-109"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version/with_arg.json",
+            36,
+            ["--version", "arg1"],
+            "root version 1.0.0\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("version", "bool", "true")],
+            ["COB-084"],
+        )
+    )
+    return out^
+
+
+def w512_find_cases() -> List[FindCase]:
+    var out = List[FindCase]()
+    out.append(
+        FindCase(
+            "find/find/find_01.json",
+            7,
+            False,
+            ["child"],
+            "root child",
+            [],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/find/find_02.json",
+            7,
+            False,
+            ["child", "child"],
+            "root child",
+            ["child"],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/find/find_03.json",
+            7,
+            False,
+            ["child", "foo", "child", "bar", "child", "baz", "child"],
+            "root child",
+            ["foo", "child", "bar", "child", "baz", "child"],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/find/find_04.json",
+            7,
+            False,
+            ["-f", "child", "child"],
+            "root child",
+            ["-f", "child"],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/find/find_05.json",
+            7,
+            False,
+            ["child", "-f", "child"],
+            "root child",
+            ["-f", "child"],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/find/find_06.json",
+            7,
+            False,
+            ["-b", "child", "child"],
+            "root child",
+            ["-b", "child"],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/find/find_07.json",
+            7,
+            False,
+            ["child", "-b", "child"],
+            "root child",
+            ["-b", "child"],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/find/find_08.json",
+            7,
+            False,
+            ["child", "-b"],
+            "root child",
+            ["-b"],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/find/find_09.json",
+            7,
+            False,
+            ["-b", "-f", "child", "child"],
+            "root child",
+            ["-b", "-f", "child"],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/find/find_10.json",
+            7,
+            False,
+            ["-f", "child", "-b", "something", "child"],
+            "root child",
+            ["-f", "child", "-b", "something"],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/find/find_11.json",
+            7,
+            False,
+            ["-f", "child", "child", "-b"],
+            "root child",
+            ["-f", "child", "-b"],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/find/find_12.json",
+            7,
+            False,
+            ["-f=child", "-b=something", "child"],
+            "root child",
+            ["-f=child", "-b=something"],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/find/find_13.json",
+            7,
+            False,
+            ["--foo", "child", "--bar", "something", "child"],
+            "root child",
+            ["--foo", "child", "--bar", "something"],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/find_01.json",
+            17,
+            False,
+            ["parent", "child"],
+            "root parent child",
+            [],
+            "",
+            False,
+            ["COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/find_02.json",
+            17,
+            False,
+            ["-c", "x", "parent", "child", "y"],
+            "root parent child",
+            ["-c", "x", "y"],
+            "",
+            False,
+            ["COB-060", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/find_03.json",
+            17,
+            False,
+            ["--config", "parent", "child"],
+            "root",
+            ["--config", "parent", "child"],
+            "unknown command \"child\" for \"root\"",
+            True,
+            ["COB-060", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/find_04.json",
+            17,
+            False,
+            ["-v", "parent", "child"],
+            "root parent child",
+            ["-v"],
+            "",
+            False,
+            ["COB-060", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/find_05.json",
+            17,
+            False,
+            ["parent", "--", "child"],
+            "root parent",
+            ["--", "child"],
+            "",
+            False,
+            ["COB-060", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/find_06.json",
+            17,
+            False,
+            ["nope"],
+            "root",
+            ["nope"],
+            "unknown command \"nope\" for \"root\"",
+            True,
+            ["COB-062", "COB-063", "COB-131"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/find_07.json",
+            17,
+            False,
+            ["parent", "nope"],
+            "root parent",
+            ["nope"],
+            "",
+            False,
+            ["COB-062", "COB-131"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/find_08.json",
+            17,
+            False,
+            ["o", "parent"],
+            "root other",
+            ["parent"],
+            "",
+            False,
+            ["COB-064"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/find_09.json",
+            17,
+            False,
+            ["", "parent"],
+            "root parent",
+            [""],
+            "",
+            False,
+            ["COB-068"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/find_10.json",
+            17,
+            False,
+            ["--unknown", "parent", "child"],
+            "root",
+            ["--unknown", "parent", "child"],
+            "unknown command \"child\" for \"root\"",
+            True,
+            ["COB-060", "COB-075"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/traverse_11.json",
+            17,
+            True,
+            ["-v", "parent", "-p", "2", "child", "x"],
+            "root",
+            ["-v", "parent", "-p", "2", "child", "x"],
+            "",
+            False,
+            ["COB-069"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/traverse_12.json",
+            17,
+            True,
+            ["--config", "f", "parent", "child"],
+            "root parent child",
+            [],
+            "",
+            False,
+            ["COB-069"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/traverse_13.json",
+            17,
+            True,
+            ["--nope", "parent"],
+            "root",
+            ["--nope", "parent"],
+            "",
+            False,
+            ["COB-069", "COB-070"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/traverse_14.json",
+            17,
+            True,
+            ["parent", "--foo", "child"],
+            "root parent child",
+            [],
+            "",
+            False,
+            ["COB-069"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/traverse_15.json",
+            17,
+            True,
+            ["parent", "child", "--zzz"],
+            "root parent child",
+            ["--zzz"],
+            "",
+            False,
+            ["COB-070"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/nested/traverse_16.json",
+            17,
+            True,
+            ["nope", "x"],
+            "root",
+            ["nope", "x"],
+            "",
+            False,
+            ["COB-069"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/noopt/find_03.json",
+            18,
+            False,
+            ["--color", "sub"],
+            "root sub",
+            ["--color"],
+            "",
+            False,
+            ["COB-060"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/noopt/find_04.json",
+            18,
+            False,
+            ["-q", "sub"],
+            "root sub",
+            ["-q"],
+            "",
+            False,
+            ["COB-060"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/noopt/traverse_05.json",
+            18,
+            True,
+            ["-c", "sub"],
+            "root",
+            ["-c", "sub"],
+            "",
+            False,
+            ["COB-069"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/noopt/traverse_06.json",
+            18,
+            True,
+            ["--color", "sub"],
+            "root",
+            ["--color", "sub"],
+            "",
+            False,
+            ["COB-069"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_01.json",
+            27,
+            False,
+            ["foo", "bar"],
+            "c foo",
+            ["bar"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_02.json",
+            27,
+            False,
+            ["foo", "--str", "-s"],
+            "c foo",
+            ["--str", "-s"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_03.json",
+            27,
+            False,
+            ["-s", "foo", "--str", "bar"],
+            "c",
+            ["-s", "foo", "--str", "bar"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_04.json",
+            27,
+            False,
+            ["-i10", "echo"],
+            "c echo",
+            ["-i10"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_05.json",
+            27,
+            False,
+            ["-i=10", "echo"],
+            "c echo",
+            ["-i=10"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_06.json",
+            27,
+            False,
+            ["--int=100", "echo"],
+            "c echo",
+            ["--int=100"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_07.json",
+            27,
+            False,
+            ["-ib", "echo", "-sfoo", "baz"],
+            "c echo",
+            ["-ib", "-sfoo", "baz"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_08.json",
+            27,
+            False,
+            ["-i=baz", "bar", "-i", "foo", "blah"],
+            "c bar",
+            ["-i=baz", "-i", "foo", "blah"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_09.json",
+            27,
+            False,
+            ["--int=baz", "-sbar", "-i", "foo", "blah"],
+            "c blah",
+            ["--int=baz", "-sbar", "-i", "foo"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_10.json",
+            27,
+            False,
+            ["--bool", "bar", "-i", "foo", "blah"],
+            "c bar",
+            ["--bool", "-i", "foo", "blah"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_11.json",
+            27,
+            False,
+            ["-b", "bar", "-i", "foo", "blah"],
+            "c bar",
+            ["-b", "-i", "foo", "blah"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_12.json",
+            27,
+            False,
+            ["--persist", "bar"],
+            "c bar",
+            ["--persist"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_13.json",
+            27,
+            False,
+            ["-p", "bar"],
+            "c bar",
+            ["-p"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_14.json",
+            27,
+            False,
+            ["-s", "echo"],
+            "c",
+            ["-s", "echo"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_15.json",
+            27,
+            False,
+            ["-s"],
+            "c",
+            ["-s"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    out.append(
+        FindCase(
+            "find/stripflags/find_16.json",
+            27,
+            False,
+            ["--str", "echo", "bar"],
+            "c bar",
+            ["--str", "echo"],
+            "",
+            False,
+            ["COB-060", "COB-061", "COB-062"],
+        )
+    )
+    return out^
+
+
+def w512_exec_cases_for(req: String) -> List[ExecCase]:
+    """Exec cases whose MANIFEST row names `req` (resolved at
+    generation time from the exact source paths; no file IO here)."""
+    var all = w512_exec_cases()
+    var out = List[ExecCase]()
+    # (req, exact case source paths), generated:
+    if req == "COB-003":
+        for c in all:
+            if (
+                c.source == "exec/valid-args/valid.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-005":
+        for c in all:
+            if (
+                c.source == "exec/allowlist/child_unknown_ok.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-006":
+        for c in all:
+            if (
+                c.source == "exec/allowlist/child_unknown_ok.json" or
+                c.source == "exec/allowlist/root_unknown_err.json" or
+                c.source == "exec/allowlist/sibling_unknown_err.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-021":
+        for c in all:
+            if (
+                c.source == "exec/empty-use/help.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-024":
+        for c in all:
+            if (
+                c.source == "exec/sorting-disabled/help.json" or
+                c.source == "exec/sorting/help.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-031":
+        for c in all:
+            if (
+                c.source == "exec/plugin-empty-display/help.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-032":
+        for c in all:
+            if (
+                c.source == "exec/empty-use/sub_help.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-034":
+        for c in all:
+            if (
+                c.source == "exec/plugin/help.json" or
+                c.source == "exec/plugin/help_help.json" or
+                c.source == "exec/plugin/sub_help.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-044":
+        for c in all:
+            if (
+                c.source == "exec/errprefix/unknown_cmd.json" or
+                c.source == "exec/nested/unknown_root_word.json" or
+                c.source == "exec/plugin/unknown.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-047":
+        for c in all:
+            if (
+                c.source == "exec/hooks/pre_run_error.json" or
+                c.source == "exec/hooks/run_error.json" or
+                c.source == "exec/silence-usage/loud.json" or
+                c.source == "exec/silence-usage/quiet.json" or
+                c.source == "exec/silence-usage/sub.json" or
+                c.source == "exec/silence/run_error.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-048":
+        for c in all:
+            if (
+                c.source == "exec/silence/unknown.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-050":
+        for c in all:
+            if (
+                c.source == "exec/groups-wrong/exec.json" or
+                c.source == "exec/groups-wrong-completion/exec.json" or
+                c.source == "exec/groups-wrong-help/exec.json" or
+                c.source == "exec/groups-wrong-nested/exec.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-060":
+        for c in all:
+            if (
+                c.source == "exec/noopt/long_noopt_then_word.json" or
+                c.source == "exec/noopt/short_bool_then_word.json" or
+                c.source == "exec/noopt/short_noopt_equals.json" or
+                c.source == "exec/noopt/short_noopt_last.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-064":
+        for c in all:
+            if (
+                c.source == "exec/nested/alias.json" or
+                c.source == "exec/nested/alias_short.json" or
+                c.source == "exec/prefix/alias_prefix.json" or
+                c.source == "exec/prefix/ambiguous.json" or
+                c.source == "exec/prefix/prefix_a.json" or
+                c.source == "exec/prefix/unique_sta_r.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-065":
+        for c in all:
+            if (
+                c.source == "exec/nested/child_flags.json" or
+                c.source == "exec/nested/flags_before_command.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-066":
+        for c in all:
+            if (
+                c.source == "exec/nested/parent_local_unknown_to_child.json" or
+                c.source == "exec/nested/root_local_unknown_to_child.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-069":
+        for c in all:
+            if (
+                c.source == "exec/traverse/parent_flags.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-070":
+        for c in all:
+            if (
+                c.source == "exec/traverse/bad_child_flag.json" or
+                c.source == "exec/traverse/bad_parent_flag.json" or
+                c.source == "exec/traverse/no_parent_flags.json" or
+                c.source == "exec/traverse/parent_flags.json" or
+                c.source == "exec/traverse/two_subcommands.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-072":
+        for c in all:
+            if (
+                c.source == "exec/case-insensitive/alias_mixed.json" or
+                c.source == "exec/case-insensitive/grand.json" or
+                c.source == "exec/case-insensitive/unicode_fold.json" or
+                c.source == "exec/case-insensitive/upper.json" or
+                c.source == "exec/case-sensitive/grand.json" or
+                c.source == "exec/case-sensitive/upper.json" or
+                c.source == "exec/prefix/case_sensitive_prefix.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-073":
+        for c in all:
+            if (
+                c.source == "exec/prefix/alias_prefix.json" or
+                c.source == "exec/prefix/prefix_a.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-074":
+        for c in all:
+            if (
+                c.source == "exec/nested/alias.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-075":
+        for c in all:
+            if (
+                c.source == "exec/unknownflag/case01.json" or
+                c.source == "exec/unknownflag/case02.json" or
+                c.source == "exec/unknownflag/case03.json" or
+                c.source == "exec/unknownflag/case04.json" or
+                c.source == "exec/unknownflag/case05.json" or
+                c.source == "exec/unknownflag/case06.json" or
+                c.source == "exec/unknownflag/case07.json" or
+                c.source == "exec/unknownflag/case08.json" or
+                c.source == "exec/unknownflag/case09.json" or
+                c.source == "exec/unknownflag/case10.json" or
+                c.source == "exec/unknownflag/case11.json" or
+                c.source == "exec/version/short_version_before_sub.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-080":
+        for c in all:
+            if (
+                c.source == "exec/deprecated/deprecated_cmd.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-082":
+        for c in all:
+            if (
+                c.source == "exec/flagerror/unknown.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-083":
+        for c in all:
+            if (
+                c.source == "exec/required/help_skips_required.json" or
+                c.source == "exec/version-nonbool/help.json" or
+                c.source == "exec/version-nonbool/run.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-084":
+        for c in all:
+            if (
+                c.source == "exec/version-nonbool/version.json" or
+                c.source == "exec/version-user-flag/long.json" or
+                c.source == "exec/version/long.json" or
+                c.source == "exec/version/short.json" or
+                c.source == "exec/version/with_arg.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-085":
+        for c in all:
+            if (
+                c.source == "exec/help-topics/group.json" or
+                c.source == "exec/help-topics/group_args.json" or
+                c.source == "exec/help-topics/root_args_no_run.json" or
+                c.source == "exec/help-topics/root_no_run.json" or
+                c.source == "exec/help-topics/topic.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-087":
+        for c in all:
+            if (
+                c.source == "exec/disable-flag-parsing/raw_help_passthrough.json" or
+                c.source == "exec/disable-flag-parsing/raw_passthrough.json" or
+                c.source == "exec/nested/double_dash.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-088":
+        for c in all:
+            if (
+                c.source == "exec/hooks/args_error_no_hooks.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-089":
+        for c in all:
+            if (
+                c.source == "exec/hooks/child.json" or
+                c.source == "exec/hooks/grandchild_inherits.json" or
+                c.source == "exec/hooks/root.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-090":
+        for c in all:
+            if (
+                c.source == "exec/hooks-traverse/child.json" or
+                c.source == "exec/hooks-traverse/grandchild.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-091":
+        for c in all:
+            if (
+                c.source == "exec/hooks/root.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-093":
+        for c in all:
+            if (
+                c.source == "exec/hooks/pre_run_error.json" or
+                c.source == "exec/hooks/root.json" or
+                c.source == "exec/hooks/run_error.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-094":
+        for c in all:
+            if (
+                c.source == "exec/hooks-traverse/child.json" or
+                c.source == "exec/hooks-traverse/grandchild.json" or
+                c.source == "exec/hooks/child.json" or
+                c.source == "exec/hooks/grandchild_inherits.json" or
+                c.source == "exec/hooks/root.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-095":
+        for c in all:
+            if (
+                c.source == "exec/hooks/child.json" or
+                c.source == "exec/hooks/root.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-101":
+        for c in all:
+            if (
+                c.source == "exec/nested/shadowed_config.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-103":
+        for c in all:
+            if (
+                c.source == "exec/nested/shadowed_config.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-104":
+        for c in all:
+            if (
+                c.source == "exec/deprecated/help.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-106":
+        for c in all:
+            if (
+                c.source == "exec/deprecated/deprecated_flag.json" or
+                c.source == "exec/deprecated/deprecated_shorthand.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-107":
+        for c in all:
+            if (
+                c.source == "exec/empty-use/help.json" or
+                c.source == "exec/plugin-empty-display/help.json" or
+                c.source == "exec/version-empty-name/help.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-109":
+        for c in all:
+            if (
+                c.source == "exec/version-empty-name/help.json" or
+                c.source == "exec/version-short-taken/help.json" or
+                c.source == "exec/version-short-taken/long.json" or
+                c.source == "exec/version-short-taken/short_is_verbose.json" or
+                c.source == "exec/version-user-flag/help.json" or
+                c.source == "exec/version-user-flag/short.json" or
+                c.source == "exec/version/short.json" or
+                c.source == "exec/version/vsub_help.json" or
+                c.source == "exec/version/vsub_version.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-110":
+        for c in all:
+            if (
+                c.source == "exec/version/sub_short_version_unknown.json" or
+                c.source == "exec/version/sub_version_unknown.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-111":
+        for c in all:
+            if (
+                c.source == "exec/unknownflag/version_before_sub_no_version.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-112":
+        for c in all:
+            if (
+                c.source == "exec/flagerror/long_help.json" or
+                c.source == "exec/flagerror/short_help_undefined.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-115":
+        for c in all:
+            if (
+                c.source == "exec/nested/double_dash.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-116":
+        for c in all:
+            if (
+                c.source == "exec/nested/child_flags.json" or
+                c.source == "exec/nested/persistent_after_positional.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-118":
+        for c in all:
+            if (
+                c.source == "exec/disable-flag-parsing/raw_passthrough.json" or
+                c.source == "exec/required/raw_child_skips.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-131":
+        for c in all:
+            if (
+                c.source == "exec/empty-use/unknown.json" or
+                c.source == "exec/help-topics/root_args_no_run.json" or
+                c.source == "exec/minimal/args.json" or
+                c.source == "exec/nested/child_arg_accepted.json" or
+                c.source == "exec/nested/parent_unknown_word.json" or
+                c.source == "exec/nested/unknown_root_word.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-133":
+        for c in all:
+            if (
+                c.source == "exec/valid-args/alias_invalid.json" or
+                c.source == "exec/valid-args/valid.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-137":
+        for c in all:
+            if (
+                c.source == "exec/hooks/args_error_no_hooks.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-150":
+        for c in all:
+            if (
+                c.source == "exec/disable-flag-parsing/root_missing_required.json" or
+                c.source == "exec/required/all_set.json" or
+                c.source == "exec/required/child_missing_persistent.json" or
+                c.source == "exec/required/missing_all.json" or
+                c.source == "exec/required/missing_some.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-173":
+        for c in all:
+            if (
+                c.source == "exec/help-topics/help_topic.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-176":
+        for c in all:
+            if (
+                c.source == "exec/help-topics/help.json" or
+                c.source == "exec/help-topics/root_no_run.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-177":
+        for c in all:
+            if (
+                c.source == "exec/nested/help_child_flag.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-181":
+        for c in all:
+            if (
+                c.source == "exec/plugin/version.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-188":
+        for c in all:
+            if (
+                c.source == "exec/version/help.json" or
+                c.source == "exec/version/help_cmd.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-189":
+        for c in all:
+            if (
+                c.source == "exec/silence-usage/loud.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-190":
+        for c in all:
+            if (
+                c.source == "exec/version/long.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-204":
+        for c in all:
+            if (
+                c.source == "exec/errprefix/plain.json" or
+                c.source == "exec/errprefix/root.json" or
+                c.source == "exec/errprefix/sub.json" or
+                c.source == "exec/errprefix/unknown_cmd.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-220":
+        for c in all:
+            if (
+                c.source == "exec/suggest/typo_TIMES.json" or
+                c.source == "exec/suggest/typo_counts.json" or
+                c.source == "exec/suggest/typo_foo.json" or
+                c.source == "exec/suggest/typo_ri.json" or
+                c.source == "exec/suggest/typo_rimes.json" or
+                c.source == "exec/suggest/typo_t.json" or
+                c.source == "exec/suggest/typo_ti.json" or
+                c.source == "exec/suggest/typo_tiems.json" or
+                c.source == "exec/suggest/typo_time.json" or
+                c.source == "exec/suggest/typo_timeS.json" or
+                c.source == "exec/suggest/typo_timely.json" or
+                c.source == "exec/suggest/typo_timezone.json" or
+                c.source == "exec/suggest/typo_tims.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-221":
+        for c in all:
+            if (
+                c.source == "exec/suggest-distance/topic_suggested.json" or
+                c.source == "exec/suggest-distance/typo_s.json" or
+                c.source == "exec/suggest-distance/typo_xxxxx.json" or
+                c.source == "exec/suggest/typo_TIMES.json" or
+                c.source == "exec/suggest/typo_counts.json" or
+                c.source == "exec/suggest/typo_foo.json" or
+                c.source == "exec/suggest/typo_ri.json" or
+                c.source == "exec/suggest/typo_rimes.json" or
+                c.source == "exec/suggest/typo_t.json" or
+                c.source == "exec/suggest/typo_ti.json" or
+                c.source == "exec/suggest/typo_tiems.json" or
+                c.source == "exec/suggest/typo_time.json" or
+                c.source == "exec/suggest/typo_timeS.json" or
+                c.source == "exec/suggest/typo_timely.json" or
+                c.source == "exec/suggest/typo_timezone.json" or
+                c.source == "exec/suggest/typo_tims.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-222":
+        for c in all:
+            if (
+                c.source == "exec/suggest-disabled/typo_time.json" or
+                c.source == "exec/suggest-distance/typo_xxxxx.json" or
+                c.source == "exec/suggest/typo_TIMES.json" or
+                c.source == "exec/suggest/typo_counts.json" or
+                c.source == "exec/suggest/typo_foo.json" or
+                c.source == "exec/suggest/typo_ri.json" or
+                c.source == "exec/suggest/typo_rimes.json" or
+                c.source == "exec/suggest/typo_t.json" or
+                c.source == "exec/suggest/typo_ti.json" or
+                c.source == "exec/suggest/typo_tiems.json" or
+                c.source == "exec/suggest/typo_time.json" or
+                c.source == "exec/suggest/typo_timeS.json" or
+                c.source == "exec/suggest/typo_timely.json" or
+                c.source == "exec/suggest/typo_timezone.json" or
+                c.source == "exec/suggest/typo_tims.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-223":
+        for c in all:
+            if (
+                c.source == "exec/suggest/typo_TIMES.json" or
+                c.source == "exec/suggest/typo_counts.json" or
+                c.source == "exec/suggest/typo_foo.json" or
+                c.source == "exec/suggest/typo_ri.json" or
+                c.source == "exec/suggest/typo_rimes.json" or
+                c.source == "exec/suggest/typo_t.json" or
+                c.source == "exec/suggest/typo_ti.json" or
+                c.source == "exec/suggest/typo_tiems.json" or
+                c.source == "exec/suggest/typo_time.json" or
+                c.source == "exec/suggest/typo_timeS.json" or
+                c.source == "exec/suggest/typo_timely.json" or
+                c.source == "exec/suggest/typo_timezone.json" or
+                c.source == "exec/suggest/typo_tims.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-224":
+        for c in all:
+            if (
+                c.source == "exec/suggest-distance/deprecated_not_suggested.json" or
+                c.source == "exec/suggest-distance/help_not_suggested.json" or
+                c.source == "exec/suggest-distance/hidden_not_suggested.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-245":
+        for c in all:
+            if (
+                c.source == "exec/minimal/help.json" or
+                c.source == "exec/minimal/help_word_is_arg.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-246":
+        for c in all:
+            if (
+                c.source == "exec/plugin/help_help.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-247":
+        for c in all:
+            if (
+                c.source == "exec/nested/help_child.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-248":
+        for c in all:
+            if (
+                c.source == "exec/nested/help_nested_unknown.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-251":
+        for c in all:
+            if (
+                c.source == "exec/nested/help_child.json"
+            ):
+                out.append(c.copy())
+    return out^
+
+
+def w512_find_cases_for(req: String) -> List[FindCase]:
+    """Find cases whose MANIFEST row names `req`."""
+    var all = w512_find_cases()
+    var out = List[FindCase]()
+    # (req, exact case source paths), generated:
+    if req == "COB-060":
+        for c in all:
+            if (
+                c.source == "find/nested/find_02.json" or
+                c.source == "find/nested/find_03.json" or
+                c.source == "find/nested/find_04.json" or
+                c.source == "find/nested/find_05.json" or
+                c.source == "find/nested/find_10.json" or
+                c.source == "find/noopt/find_03.json" or
+                c.source == "find/noopt/find_04.json" or
+                c.source == "find/stripflags/find_01.json" or
+                c.source == "find/stripflags/find_02.json" or
+                c.source == "find/stripflags/find_03.json" or
+                c.source == "find/stripflags/find_04.json" or
+                c.source == "find/stripflags/find_05.json" or
+                c.source == "find/stripflags/find_06.json" or
+                c.source == "find/stripflags/find_07.json" or
+                c.source == "find/stripflags/find_08.json" or
+                c.source == "find/stripflags/find_09.json" or
+                c.source == "find/stripflags/find_10.json" or
+                c.source == "find/stripflags/find_11.json" or
+                c.source == "find/stripflags/find_12.json" or
+                c.source == "find/stripflags/find_13.json" or
+                c.source == "find/stripflags/find_14.json" or
+                c.source == "find/stripflags/find_15.json" or
+                c.source == "find/stripflags/find_16.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-061":
+        for c in all:
+            if (
+                c.source == "find/stripflags/find_01.json" or
+                c.source == "find/stripflags/find_02.json" or
+                c.source == "find/stripflags/find_03.json" or
+                c.source == "find/stripflags/find_04.json" or
+                c.source == "find/stripflags/find_05.json" or
+                c.source == "find/stripflags/find_06.json" or
+                c.source == "find/stripflags/find_07.json" or
+                c.source == "find/stripflags/find_08.json" or
+                c.source == "find/stripflags/find_09.json" or
+                c.source == "find/stripflags/find_10.json" or
+                c.source == "find/stripflags/find_11.json" or
+                c.source == "find/stripflags/find_12.json" or
+                c.source == "find/stripflags/find_13.json" or
+                c.source == "find/stripflags/find_14.json" or
+                c.source == "find/stripflags/find_15.json" or
+                c.source == "find/stripflags/find_16.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-062":
+        for c in all:
+            if (
+                c.source == "find/find/find_01.json" or
+                c.source == "find/find/find_02.json" or
+                c.source == "find/find/find_03.json" or
+                c.source == "find/find/find_04.json" or
+                c.source == "find/find/find_05.json" or
+                c.source == "find/find/find_06.json" or
+                c.source == "find/find/find_07.json" or
+                c.source == "find/find/find_08.json" or
+                c.source == "find/find/find_09.json" or
+                c.source == "find/find/find_10.json" or
+                c.source == "find/find/find_11.json" or
+                c.source == "find/find/find_12.json" or
+                c.source == "find/find/find_13.json" or
+                c.source == "find/nested/find_01.json" or
+                c.source == "find/nested/find_02.json" or
+                c.source == "find/nested/find_03.json" or
+                c.source == "find/nested/find_04.json" or
+                c.source == "find/nested/find_05.json" or
+                c.source == "find/nested/find_06.json" or
+                c.source == "find/nested/find_07.json" or
+                c.source == "find/stripflags/find_01.json" or
+                c.source == "find/stripflags/find_02.json" or
+                c.source == "find/stripflags/find_03.json" or
+                c.source == "find/stripflags/find_04.json" or
+                c.source == "find/stripflags/find_05.json" or
+                c.source == "find/stripflags/find_06.json" or
+                c.source == "find/stripflags/find_07.json" or
+                c.source == "find/stripflags/find_08.json" or
+                c.source == "find/stripflags/find_09.json" or
+                c.source == "find/stripflags/find_10.json" or
+                c.source == "find/stripflags/find_11.json" or
+                c.source == "find/stripflags/find_12.json" or
+                c.source == "find/stripflags/find_13.json" or
+                c.source == "find/stripflags/find_14.json" or
+                c.source == "find/stripflags/find_15.json" or
+                c.source == "find/stripflags/find_16.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-063":
+        for c in all:
+            if (
+                c.source == "find/nested/find_06.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-064":
+        for c in all:
+            if (
+                c.source == "find/nested/find_08.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-068":
+        for c in all:
+            if (
+                c.source == "find/nested/find_09.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-069":
+        for c in all:
+            if (
+                c.source == "find/nested/traverse_11.json" or
+                c.source == "find/nested/traverse_12.json" or
+                c.source == "find/nested/traverse_13.json" or
+                c.source == "find/nested/traverse_14.json" or
+                c.source == "find/nested/traverse_16.json" or
+                c.source == "find/noopt/traverse_05.json" or
+                c.source == "find/noopt/traverse_06.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-070":
+        for c in all:
+            if (
+                c.source == "find/nested/traverse_13.json" or
+                c.source == "find/nested/traverse_15.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-075":
+        for c in all:
+            if (
+                c.source == "find/nested/find_10.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-131":
+        for c in all:
+            if (
+                c.source == "find/nested/find_06.json" or
+                c.source == "find/nested/find_07.json"
+            ):
+                out.append(c.copy())
+    return out^
