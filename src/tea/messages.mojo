@@ -1,10 +1,18 @@
-"""tui.tea.messages: W0.2 spike (README D1; 02-runtime §3.1; 03-components §3.1).
+"""tui.tea.messages: the closed message union (README D1; 02-runtime §3.1).
 
 The closed message union. Go's `tea.Msg = any` becomes, per decision D1, one
 closed `Variant` of terminal events plus a single app-defined type `A`
 (components nest their own unions inside `A`, Elm-style).
 
-Spike findings baked in here:
+Wave 3 (task W3.1, 02-runtime §4.1/§4.2) extends the W0.2 spike union with
+the system messages the program loop itself produces or consumes:
+`InterruptMsg` (RT-024), `ColorProfileMsg` (RT-007), and `EnvMsg` (RT-007,
+RT-015). Key presses stay `Int` key codes until W3.6 ports the full input
+translation (the spike's POD rule — see the W0.2 decision doc — is kept for
+the `KeyMsg` payload; probes for W3.1 showed heap-owning payloads survive
+the generic loop, so `EnvMsg.environ` is a real `List[String]`).
+
+Spike findings baked in here (see docs/decisions/w0-2-commands-callbacks-threads.md):
 
 - `Variant` lives in `std.utils` (not `std.collections`), with `isa[T]()`,
   a consuming `unwrap[T]()`, `set`, `replace` and borrowing `unsafe_get[T]()`.
@@ -15,23 +23,17 @@ Spike findings baked in here:
   owned-message style the Elm-architecture loop wants: each popped message
   is moved into `Model.update` with `^`.
 - `alias` is gone; package-level type aliases are `comptime` declarations.
-- **Non-POD payloads are corrupted across generic boundaries:** a message
-  whose fields own heap data (e.g. `String`) is silently corrupted when it
-  is moved through a *generic* function instantiated elsewhere — the
-  length survives, the data pointer is garbage, and any read of the data
-  (equality, `codepoints()`, ...) SIGBUSes, even after the value is handed
-  back to a non-generic caller. The spike therefore keeps message payloads
-  POD (key presses are `Int` key codes); the wave-3 runtime must either
-  keep the closed union POD, own per-app concrete loops, or require an
-  upstream fix before allowing heap-owning payloads.
 """
 
+from std.collections import List
 from std.utils import Variant
 
 # Key codes are plain ints (POD) on purpose: see the module docstring —
-# heap-owning payloads (String) are corrupted when a message is moved
-# across a generic-function boundary, so the spike keeps messages POD.
-# The real key type (wave 1) is an enum anyway, which is POD too.
+# heap-owning payloads were corrupted when a message moved through a
+# *generic* function instantiated in a different module during the W0.2
+# spike, so the spike kept message payloads POD. W3.1 probes re-verified
+# the shapes this module actually uses; the full decoded key type (W1.3's
+# `Key`) lands with W3.6's input translation.
 comptime KEY_UP = 1
 comptime KEY_DOWN = 2
 comptime KEY_RESET = 3
@@ -40,7 +42,7 @@ comptime KEY_QUIT = 4
 
 @fieldwise_init
 struct KeyMsg(Copyable, Movable):
-    """A decoded key press (02-runtime §3.1; full decoding is wave 1)."""
+    """A decoded key press (02-runtime §3.1; full decoding is W3.6)."""
 
     var key_code: Int
 
@@ -63,7 +65,65 @@ struct QuitMsg(Copyable, Movable):
     var code: Int
 
 
-comptime SystemMsg = Variant[KeyMsg, WindowSizeMsg, TickMsg, QuitMsg]
+@fieldwise_init
+struct InterruptMsg(Copyable, Movable):
+    """SIGINT-style interruption (RT-024): ends the loop with an error that
+    is both ErrProgramKilled and ErrInterrupted; consumed without reaching
+    `update` (RT-006)."""
+
+    pass
+
+
+@fieldwise_init
+struct ColorProfileMsg(Copyable, Movable):
+    """The program's colour profile, sent at startup (RT-007) and on
+    capability upgrades. `profile` uses tui.term.cellcolor's constants
+    (PROFILE_NO_TTY..PROFILE_TRUE_COLOR)."""
+
+    var profile: Int
+
+
+@fieldwise_init
+struct EnvMsg(Copyable, Movable):
+    """The program environment, sent at startup (RT-007).
+
+    RT-015: exposes `getenv(key)` and `lookup_env(key)` over the program's
+    environment. Semantics pinned by tests/goldens/bubbletea/unit/env_msg.json
+    (upstream environ.go): the last occurrence of a duplicated key wins
+    (`DUP=first`,`DUP=second` -> `second`); the value is everything after
+    the *first* `=` (`EQ=a=b` -> `a=b`); entries without `=` never match;
+    lookups are case-sensitive; a missing key yields `("", False)` and
+    `getenv` returns `""`.
+    """
+
+    var environ: List[String]
+
+    def getenv(self, key: String) -> String:
+        var result = self.lookup_env(key)
+        return result[0]
+
+    def lookup_env(self, key: String) -> Tuple[String, Bool]:
+        var value = ""
+        var found = False
+        for entry in self.environ:
+            if entry.startswith(key + "="):
+                var parts = entry.split("=", maxsplit=1)
+                value = String(parts[1])
+                found = True
+        if found:
+            return (value, True)
+        return ("", False)
+
+
+comptime SystemMsg = Variant[
+    KeyMsg,
+    WindowSizeMsg,
+    TickMsg,
+    QuitMsg,
+    InterruptMsg,
+    ColorProfileMsg,
+    EnvMsg,
+]
 
 
 @fieldwise_init
@@ -101,6 +161,18 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
         return Msg[Self.A](SystemMsg(QuitMsg(code=code)))
 
     @staticmethod
+    def interrupt() -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(InterruptMsg()))
+
+    @staticmethod
+    def color_profile(profile: Int) -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(ColorProfileMsg(profile=profile)))
+
+    @staticmethod
+    def env(var environ: List[String]) -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(EnvMsg(environ=environ^)))
+
+    @staticmethod
     def app(var a: Self.A) -> Msg[Self.A]:
         return Msg[Self.A](a^)
 
@@ -132,6 +204,21 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
             return False
         return self._v.unsafe_get[SystemMsg]().isa[QuitMsg]()
 
+    def is_interrupt(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[InterruptMsg]()
+
+    def is_color_profile(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[ColorProfileMsg]()
+
+    def is_env(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[EnvMsg]()
+
     # ---- consuming accessors (move the message out) -----------------------
 
     def take_system(deinit self) -> SystemMsg:
@@ -151,3 +238,43 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
         if not sys.isa[TickMsg]():
             raise Error("Msg.take_tick on a non-TickMsg message")
         return sys^.unwrap[TickMsg]()
+
+    def take_quit(deinit self) raises -> QuitMsg:
+        var sys = self._v^.unwrap[SystemMsg]()
+        if not sys.isa[QuitMsg]():
+            raise Error("Msg.take_quit on a non-QuitMsg message")
+        return sys^.unwrap[QuitMsg]()
+
+    def take_interrupt(deinit self) raises -> InterruptMsg:
+        var sys = self._v^.unwrap[SystemMsg]()
+        if not sys.isa[InterruptMsg]():
+            raise Error("Msg.take_interrupt on a non-InterruptMsg message")
+        return sys^.unwrap[InterruptMsg]()
+
+    def take_window(deinit self) raises -> WindowSizeMsg:
+        var sys = self._v^.unwrap[SystemMsg]()
+        if not sys.isa[WindowSizeMsg]():
+            raise Error("Msg.take_window on a non-WindowSizeMsg message")
+        return sys^.unwrap[WindowSizeMsg]()
+
+    def take_env(deinit self) raises -> EnvMsg:
+        var sys = self._v^.unwrap[SystemMsg]()
+        if not sys.isa[EnvMsg]():
+            raise Error("Msg.take_env on a non-EnvMsg message")
+        return sys^.unwrap[EnvMsg]()
+
+
+def is_plausible_window_size(width: Int, height: Int) -> Bool:
+    """screen.go isPlausibleWindowSize (referenced by RT-004's drop step;
+    the full RT-072 golden table is W3.4's to pin): negative dims, any dim
+    over 4096, or width*height over 1<<20 are implausible and dropped
+    before the filter and `update` (RT-099's clause). 4096*256 == 1<<20 is
+    plausible (the comparison is strict)."""
+
+    if width < 0 or height < 0:
+        return False
+    if width > 4096 or height > 4096:
+        return False
+    if width * height > 1 << 20:
+        return False
+    return True
