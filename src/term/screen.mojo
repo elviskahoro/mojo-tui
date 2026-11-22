@@ -19,13 +19,19 @@ Structural notes (Go -> Mojo):
   in upstream order. A cursor `MoveTo` issued by `Flush` stays queued in
   the renderer (upstream defers it to the next Render; the goldens pin
   this, see docs/spec-corrections.md TERM-181/TERM-185).
-- The bracketed-paste, mouse and kitty keyboard *sequences* are emitted by
-  private helpers here because tasks W1.4-W1.6 own the public encoder
-  surface (and their tests); when they land, this module should call them
-  and the helpers should go.
-- `reset_tabs` (DECST8C on Restore) is always False: deciding it needs
-  termios state from a real tty (upstream `optimizeMovements`), which the
-  port's writer model does not have. The branch is kept for parity.
+- The bracketed-paste and mouse sequences now come from `tui.term.mouse`'s
+  public encoders (W1.5, TERM-074/TERM-075/TERM-082) — the private helpers
+  this module carried until W1.5 landed are gone. The kitty keyboard
+  sequences are still emitted by private helpers here: W1.4 landed the
+  decode surface only, and no public encoder exists to call yet.
+- `reset_tabs` (DECST8C on Restore) follows the caller's `hard_tabs`
+  (upstream NewTerminalScreen derives it from the console's termios via
+  optimizeMovements; the W1.1 Terminal passes its console's state,
+  TERM-009/TERM-011). The default is False (the writer-model tests).
+- Mode 2027 (grapheme width) negotiation: `request_grapheme_width` /
+  `enable_grapheme_width` (ported from W1.1's slice, TERM-017/TERM-018)
+  queue the DECRST/DECRQM bytes for the next flush; `set_width_method`
+  remains the explicit override this side owns (TERM-019).
 - Color-profile detection (TERM-189) ports colorprofile v0.4.3
   `Detect`'s env rules with an explicit tty flag. The terminfo/tmux
   maximum is not ported (no terminfo database yet); the spec's enumerated
@@ -68,6 +74,19 @@ from tui.term.mode_encoders import (
     encode_program_status,
     encode_window_title,
 )
+from tui.term.mouse import (
+    MOUSE_ENCODING_LEGACY,
+    MOUSE_ENCODING_SGR,
+    MOUSE_ENCODING_SGR_PIXEL,
+    MOUSE_MODE_CLICK,
+    MOUSE_MODE_DRAG,
+    MOUSE_MODE_MOTION,
+    MOUSE_MODE_NONE,
+    MOUSE_MODE_PRESS,
+    encode_bracketed_paste,
+    encode_mouse_encoding,
+    encode_mouse_mode,
+)
 from tui.term.renderer import (
     ERASE_LINE_RIGHT,
     TerminalRenderer,
@@ -95,12 +114,12 @@ comptime SET_MODE_ALT_SCREEN = "\x1b[?1049h"  # SetModeAltScreenSaveCursor
 comptime RESET_MODE_ALT_SCREEN = "\x1b[?1049l"  # ResetModeAltScreenSaveCursor
 comptime SHOW_CURSOR = "\x1b[?25h"  # SetModeTextCursorEnable
 comptime HIDE_CURSOR = "\x1b[?25l"  # ResetModeTextCursorEnable
-comptime SET_MODE_BRACKETED_PASTE = "\x1b[?2004h"
-comptime RESET_MODE_BRACKETED_PASTE = "\x1b[?2004l"
 comptime SET_MODE_SYNCHRONIZED_OUTPUT = "\x1b[?2026h"
 comptime RESET_MODE_SYNCHRONIZED_OUTPUT = "\x1b[?2026l"
 comptime SET_CURSOR_STYLE_DEFAULT = "\x1b[0 q"  # ansi.SetCursorStyle(0)
 comptime SET_TAB_EVERY_8_COLUMNS = "\x1b[?5W"  # DECST8C (Restore, reset_tabs)
+comptime REQUEST_MODE_2027 = "\x1b[?2027$p"  # DECRQM, Unicode core (W1.1)
+comptime SET_MODE_2027 = "\x1b[?2027h"  # DECSET, Unicode core (W1.1)
 
 
 # --- TERM-189: colour-profile detection (colorprofile v0.4.3 env.go) ----------
@@ -317,44 +336,6 @@ def encode_keyboard_enhancements(ke: Optional[KeyboardEnhancements]) -> String:
     return _encode_keyboard_enhancements(0)
 
 
-# --- mouse and paste sequences (x/ansi mode.go; W1.4-W1.6 own the API) --------
-
-
-comptime MOUSE_MODE_NONE = 0
-comptime MOUSE_MODE_PRESS = 1
-comptime MOUSE_MODE_CLICK = 2
-comptime MOUSE_MODE_DRAG = 3
-comptime MOUSE_MODE_MOTION = 4
-
-comptime MOUSE_ENCODING_LEGACY = 0
-comptime MOUSE_ENCODING_SGR = 1
-comptime MOUSE_ENCODING_SGR_PIXEL = 2
-
-
-def _encode_mouse_mode(mode: Int) -> String:
-    """uv.go EncodeMouseMode: None resets 9/1000/1002/1003; press=9,
-    click=1000, drag=1002, motion=1003."""
-    if mode == MOUSE_MODE_NONE:
-        return "\x1b[?9l\x1b[?1000l\x1b[?1002l\x1b[?1003l"
-    if mode == MOUSE_MODE_PRESS:
-        return "\x1b[?9h"
-    if mode == MOUSE_MODE_CLICK:
-        return "\x1b[?1000h"
-    if mode == MOUSE_MODE_DRAG:
-        return "\x1b[?1002h"
-    return "\x1b[?1003h"
-
-
-def _encode_mouse_encoding(enc: Int) -> String:
-    """uv.go EncodeMouseEncoding: legacy resets 1006/1015/1016;
-    SGR=1006; SGR-pixel=1016."""
-    if enc == MOUSE_ENCODING_SGR:
-        return "\x1b[?1006h"
-    if enc == MOUSE_ENCODING_SGR_PIXEL:
-        return "\x1b[?1016h"
-    return "\x1b[?1006l\x1b[?1015l\x1b[?1016l"
-
-
 # --- the cursor (uv.go) --------------------------------------------------------
 
 
@@ -418,11 +399,19 @@ struct TerminalScreen(Movable, Screen):
     var reset_tabs: Bool
     var width_method_override: Bool
 
-    def __init__(out self, env: Environ = Environ(), is_tty: Bool = False) raises:
+    def __init__(
+        out self,
+        env: Environ = Environ(),
+        is_tty: Bool = False,
+        hard_tabs: Bool = False,
+    ) raises:
         """NewTerminalScreen: inline mode by default (TERM-178), profile
-        detected from the writer/env (TERM-189). Tab-stop/backspace
-        optimization needs termios state, so it (and reset_tabs) stays off
-        for this port's writer model."""
+        detected from the writer/env (TERM-189). `hard_tabs` is the
+        console's termios tab state (upstream optimizeMovements): it
+        decides `reset_tabs`, the DECST8C on Restore (TERM-009/TERM-011;
+        the W1.1 Terminal passes its console's state). Backspace-based
+        cursor optimization stays with the renderer's termios wiring
+        (W1.9), which this writer model does not carry."""
         self.win = Window(0, 0)
         self.profile = detect_color_profile(env, is_tty)
         self.rend = TerminalRenderer(env.term, self.profile)
@@ -445,7 +434,7 @@ struct TerminalScreen(Movable, Screen):
         self.program_status_ = Optional[ProgramStatus](None)
         self.window_title_ = String()
         self.sync_updates = False
-        self.reset_tabs = False
+        self.reset_tabs = hard_tabs
         self.width_method_override = False
         self.rend.set_map_newline(False)
 
@@ -483,6 +472,29 @@ struct TerminalScreen(Movable, Screen):
         """TERM-189: override the detected profile."""
         self.profile = profile
         self.rend.set_color_profile(profile)
+
+    # --- mode 2027 negotiation (W1.1 lifecycle port, TERM-017..TERM-019) ------
+
+    def request_grapheme_width(mut self):
+        """TERM-017: queue `CSI ? 2027 $p` (DECRQM for Unicode core). The
+        Terminal's Start calls this unless the width method was
+        overridden; the reply gates `enable_grapheme_width`."""
+        self.buf += REQUEST_MODE_2027
+
+    def enable_grapheme_width(mut self):
+        """TERM-018: queue `CSI ? 2027 h` when the mode is settable/active.
+        A no-op when the application overrode the width method (upstream
+        enableGraphemeWidth). The caller commits it with the next flush."""
+        if self.width_method_override:
+            return
+        self.buf += SET_MODE_2027
+
+    def set_width_method_override(mut self):
+        """TERM-019: an explicit width-method choice on the screen
+        suppresses the automatic mode-2027 negotiation (the no-arg seam
+        the W1.1 Terminal exposes; `set_width_method` below also
+        propagates a concrete method)."""
+        self.width_method_override = True
 
     # --- lifecycle ------------------------------------------------------------
 
@@ -695,11 +707,11 @@ struct TerminalScreen(Movable, Screen):
     # --- modes (TERM-187: setters always queue, no change detection) ---------
 
     def enable_bracketed_paste(mut self):
-        self.buf += SET_MODE_BRACKETED_PASTE
+        self.buf += encode_bracketed_paste(True)
         self.bracketed_paste_ = True
 
     def disable_bracketed_paste(mut self):
-        self.buf += RESET_MODE_BRACKETED_PASTE
+        self.buf += encode_bracketed_paste(False)
         self.bracketed_paste_ = False
 
     def bracketed_paste(self) -> Bool:
@@ -713,14 +725,14 @@ struct TerminalScreen(Movable, Screen):
         return self.sync_updates
 
     def set_mouse_mode(mut self, mode: Int):
-        self.buf += _encode_mouse_mode(mode)
+        self.buf += encode_mouse_mode(mode)
         self.mouse_mode_ = mode
 
     def mouse_mode(self) -> Int:
         return self.mouse_mode_
 
     def set_mouse_encoding(mut self, enc: Int):
-        self.buf += _encode_mouse_encoding(enc)
+        self.buf += encode_mouse_encoding(enc)
         self.mouse_encoding_ = enc
 
     def mouse_encoding(self) -> Int:
@@ -782,9 +794,9 @@ struct TerminalScreen(Movable, Screen):
         if has_ke:
             sb += _kitty_keyboard(0, 1)
         if self.mouse_mode_ != MOUSE_MODE_NONE:
-            sb += _encode_mouse_mode(MOUSE_MODE_NONE)
+            sb += encode_mouse_mode(MOUSE_MODE_NONE)
         if self.mouse_encoding_ != MOUSE_ENCODING_LEGACY:
-            sb += _encode_mouse_encoding(MOUSE_ENCODING_LEGACY)
+            sb += encode_mouse_encoding(MOUSE_ENCODING_LEGACY)
         if self.cursor == None or not self.cursor.value().hidden:
             sb += SHOW_CURSOR
         if self.cursor != None:
@@ -798,7 +810,7 @@ struct TerminalScreen(Movable, Screen):
         if self.foreground_color_ != None:
             sb += encode_foreground_color(Color(NoColor(0)))
         if self.bracketed_paste_:
-            sb += RESET_MODE_BRACKETED_PASTE
+            sb += encode_bracketed_paste(False)
         if self.window_title_.byte_length() > 0:
             sb += encode_window_title("")
         if self.progress_bar_ != None:
@@ -826,9 +838,9 @@ struct TerminalScreen(Movable, Screen):
                 self.keyboard_enhancements_.value().flags()
             )
         if self.mouse_mode_ != MOUSE_MODE_NONE:
-            sb += _encode_mouse_mode(self.mouse_mode_)
+            sb += encode_mouse_mode(self.mouse_mode_)
         if self.mouse_encoding_ != MOUSE_ENCODING_LEGACY:
-            sb += _encode_mouse_encoding(self.mouse_encoding_)
+            sb += encode_mouse_encoding(self.mouse_encoding_)
         if self.cursor != None:
             var c = self.cursor.value().copy()
             if Int(c.shape.value) != CURSOR_BLOCK or not c.blink:
@@ -840,7 +852,7 @@ struct TerminalScreen(Movable, Screen):
         if self.foreground_color_ != None:
             sb += encode_foreground_color(self.foreground_color_.value())
         if self.bracketed_paste_:
-            sb += SET_MODE_BRACKETED_PASTE
+            sb += encode_bracketed_paste(True)
         if self.window_title_.byte_length() > 0:
             sb += encode_window_title(self.window_title_)
         if self.progress_bar_ != None:

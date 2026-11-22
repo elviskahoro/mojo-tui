@@ -95,6 +95,7 @@ from tui.term.events import (
     mode_setting_is_set,
 )
 from tui.term.screen import TerminalScreen
+from tui.term.screen import Environ as ScreenEnviron
 from std.ffi import get_errno
 from std.memory import Allocation, alloc, dealloc, Layout
 
@@ -106,6 +107,8 @@ from tui.term.ffi import (
     TIOCGWINSZ,
     c_int,
     fd_read,
+    fd_write_all,
+    is_tty,
     join_thread,
     make_pipe_pair,
     now_ms,
@@ -705,10 +708,18 @@ struct Terminal:
         self.con = Console()
         self.opts = normalized_terminal_options(opts^)
         self.scr = TerminalScreen(
-            out_fd=self.con.out_fd,
+            env=ScreenEnviron(
+                term=self.con.getenv("TERM"),
+                no_color=self.con.getenv("NO_COLOR"),
+                clicolor=self.con.getenv("CLICOLOR"),
+                clicolor_force=self.con.getenv("CLICOLOR_FORCE"),
+                colorterm=self.con.getenv("COLORTERM"),
+                tty_force=self.con.getenv("TTY_FORCE"),
+                wt_session=self.con.getenv("WT_SESSION"),
+                google_cloud_shell=self.con.getenv("GOOGLE_CLOUD_SHELL"),
+            ),
+            is_tty=is_tty(self.con.out_fd),
             hard_tabs=self.con.hard_tabs_usable(),
-            backspace=self.con.backspace_usable(),
-            uv_debug_path=self.con.getenv("UV_DEBUG"),
         )
         self._sh = _TermShared(in_fd=self.con.in_fd, out_fd=self.con.out_fd)
         self._input_tid = 0
@@ -725,10 +736,18 @@ struct Terminal:
         self.con = con^
         self.opts = normalized_terminal_options(opts^)
         self.scr = TerminalScreen(
-            out_fd=self.con.out_fd,
+            env=ScreenEnviron(
+                term=self.con.getenv("TERM"),
+                no_color=self.con.getenv("NO_COLOR"),
+                clicolor=self.con.getenv("CLICOLOR"),
+                clicolor_force=self.con.getenv("CLICOLOR_FORCE"),
+                colorterm=self.con.getenv("COLORTERM"),
+                tty_force=self.con.getenv("TTY_FORCE"),
+                wt_session=self.con.getenv("WT_SESSION"),
+                google_cloud_shell=self.con.getenv("GOOGLE_CLOUD_SHELL"),
+            ),
+            is_tty=is_tty(self.con.out_fd),
             hard_tabs=self.con.hard_tabs_usable(),
-            backspace=self.con.backspace_usable(),
-            uv_debug_path=self.con.getenv("UV_DEBUG"),
         )
         self._sh = _TermShared(in_fd=self.con.in_fd, out_fd=self.con.out_fd)
         self._input_tid = 0
@@ -751,7 +770,22 @@ struct Terminal:
                 pass
         elif self.con.is_raw():
             self.con.restore_silently()
-        self.scr.close_debug()
+
+    def _flush_screen(mut self) raises:
+        """Terminal.Flush on the W1.11 screen: the screen's flush()
+        commits its buffer to the writer side; the terminal owns the
+        console fd, so the committed bytes are written out here (the W1.1
+        slice wrote them from inside the screen)."""
+        self.scr.flush()
+        var out = self.scr.take_output()
+        if out.byte_length() == 0:
+            return
+        # The raw bytes only — string_to_c_bytes would append the C
+        # terminator and the pty byte tests pin exact output.
+        var data = List[UInt8](capacity=out.byte_length())
+        for b in out.bytes():
+            data.append(b)
+        fd_write_all(self.con.out_fd, data)
 
     def get_size(mut self) raises -> Tuple[Int, Int]:
         try:
@@ -837,7 +871,7 @@ struct Terminal:
         if not self.scr.width_method_override:
             self.scr.request_grapheme_width()
         try:
-            self.scr.flush()
+            self._flush_screen()
         except e:
             raise Error("failed to flush terminal screen: ", String(e))
 
@@ -879,7 +913,7 @@ struct Terminal:
         # flush error (upstream Stop).
         self.scr.reset()
         try:
-            self.scr.flush()
+            self._flush_screen()
         except e:
             self.con.restore_silently()
             raise Error("failed to flush terminal screen: ", String(e))
@@ -894,10 +928,10 @@ struct Terminal:
         self.scr.set_width_method_override()
 
     def replace_output_fd(mut self, fd: Int32):
-        """Point the console and screen at a different output fd (the
-        Stop-with-failing-flush test breaks only the output side)."""
+        """Point the console at a different output fd (the
+        Stop-with-failing-flush test breaks only the output side; the
+        terminal owns the fd the screen's writer side drains to)."""
         self.con.out_fd = fd
-        self.scr.out_fd = fd
 
     def send_event(mut self, var ev: Event) -> Bool:
         """terminal.go SendEvent (TERM-025): inject into the event queue;
@@ -916,6 +950,8 @@ struct Terminal:
                 mode_setting_is_set(mr.value) or mr.value == MODE_RESET
             ):
                 self.scr.enable_grapheme_width()
+                # Upstream commits the mode byte immediately (Flush).
+                self._flush_screen()
 
     def poll_event(mut self, timeout_ms: Int) raises -> List[Event]:
         """One event-loop step (the reactor step from the spec's API sketch):

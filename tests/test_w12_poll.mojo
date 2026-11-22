@@ -460,6 +460,12 @@ def test_w12_reader_wires_terminal_input_thread() raises:
     _ = tm.poll_event(100)
     tm.stop()
     tm.start()
+    # Consume the initial size events the restart re-emits (TERM-015)
+    # before feeding: poll_event returns as soon as any event is ready,
+    # and a pending WindowSize would return it before the input thread
+    # has delivered the fed bytes to the data pipe (a drain race, not a
+    # reader defect — the bytes arrive on the next poll either way).
+    _ = tm.poll_event(100)
     # Feed input through the pty: the restarted input thread must read it
     # into the terminal's accumulation buffer (drained by poll_event).
     var abc = _string_to_bytes("abc")

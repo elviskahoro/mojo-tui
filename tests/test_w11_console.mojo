@@ -316,16 +316,16 @@ def test_w11_term_010_backspace_follows_bsdly_in_lflag() raises:
 
 
 def test_w11_term_011_restore_emits_decst8c_only_with_hard_tabs() raises:
-    var scr = TerminalScreen(out_fd=1, hard_tabs=True, backspace=True, uv_debug_path="")
+    var scr = TerminalScreen(hard_tabs=True)
     scr.restore()
-    var b = scr.take_pending_bytes()
-    assert_true(_bytes_to_string(b).startswith("\x1b[?5W"))
-    var scr2 = TerminalScreen(
-        out_fd=1, hard_tabs=False, backspace=True, uv_debug_path=""
-    )
+    scr.flush()
+    var b = scr.take_output()
+    assert_true(b.startswith("\x1b[?5W"))
+    var scr2 = TerminalScreen(hard_tabs=False)
     scr2.restore()
-    var b2 = scr2.take_pending_bytes()
-    assert_true(not _bytes_to_string(b2).startswith("\x1b[?5W"))
+    scr2.flush()
+    var b2 = scr2.take_output()
+    assert_true(not b2.startswith("\x1b[?5W"))
 
 
 # ---- TERM-013: Options defaults -------------------------------------------
@@ -580,7 +580,11 @@ def test_w11_term_022_stop_safe_before_start_and_idempotent() raises:
     tm.stop()
     sleep(0.05)
     var got = _read_available(master, 100)
-    assert_equal(_bytes_to_string(got), "\x1b[?25h\r")
+    # W1.11 semantics (golden reset_defaults; spec-corrections
+    # TERM-181/TERM-185): Reset's move to the last row is queued in the
+    # renderer and only written by the next Render, so Stop's Reset+Flush
+    # commits just the mode bytes (upstream Stop = Reset + Flush).
+    assert_equal(_bytes_to_string(got), "\x1b[?25h")
     # A second Stop is safe (idempotent): like upstream's Stop it re-writes
     # the Reset sequence rather than crashing on closed channels.
     tm.stop()
@@ -634,7 +638,10 @@ def test_w11_term_023_start_after_stop_resumes() raises:
     assert_equal(len(evs), 1)
     assert_true(evs[0].isa[WindowSize]())
     var got = _read_available(master, 200)
-    assert_equal(_bytes_to_string(got), "\x1b[?5W\x1b[?25l\x1b[?2027$p")
+    # The intervening Stop's Reset queued its move to the last row in the
+    # renderer; this Restore's Render writes it out (CR then cursor-up,
+    # the renderer's first inline move), exactly like upstream.
+    assert_equal(_bytes_to_string(got), "\x1b[?5W\x1b[?25l\r\x1b[A\x1b[?2027$p")
     tm.stop()
     _ = _read_available(master, 100)
     var after = termios_get(slave)
