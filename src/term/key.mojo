@@ -1125,3 +1125,37 @@ def code_from_name(name: String) -> Int:
     if name == "space":
         return KEY_SPACE
     return -1
+
+
+# --- modifier names (added by W1.5 for the mouse/paste goldens) ---
+
+
+def mod_names(mod: KeyMod) -> List[String]:
+    """The modifier names of a KeyMod, in upstream order (shift, alt,
+    ctrl, meta, hyper, super, capslock, numlock, scrolllock).
+
+    The ultraviolet goldens list exactly these next to every event that
+    carries modifiers (mouse reports, key events), so the W1.5 tests
+    assert them; only the six functional modifiers ever print in a
+    keystroke (Key.Keystroke), but the lock bits are still named here.
+    """
+    var out = List[String]()
+    if mod.bits & MOD_SHIFT != 0:
+        out.append("shift")
+    if mod.bits & MOD_ALT != 0:
+        out.append("alt")
+    if mod.bits & MOD_CTRL != 0:
+        out.append("ctrl")
+    if mod.bits & MOD_META != 0:
+        out.append("meta")
+    if mod.bits & MOD_HYPER != 0:
+        out.append("hyper")
+    if mod.bits & MOD_SUPER != 0:
+        out.append("super")
+    if mod.bits & MOD_CAPS_LOCK != 0:
+        out.append("capslock")
+    if mod.bits & MOD_NUM_LOCK != 0:
+        out.append("numlock")
+    if mod.bits & MOD_SCROLL_LOCK != 0:
+        out.append("scrolllock")
+    return out^
