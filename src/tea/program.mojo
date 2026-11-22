@@ -46,7 +46,7 @@ from std.sys import size_of
 from std.time import sleep
 from std.utils import Variant
 
-from tui.tea.cmd import Cmd, NoCmd, EmitCmd, TickCmd, QuitCmd
+from tui.tea.cmd import Cmd, NoCmd, EmitCmd, TickCmd, EveryCmd, QuitCmd, GroupCmd, EndCmd
 from tui.tea.error import (
     RunError,
     RunResult,
@@ -56,7 +56,7 @@ from tui.tea.error import (
     run_error_read_error,
     run_error_nil_model,
 )
-from tui.tea.ffi import RawMutex, RawCond, now_ns
+from tui.tea.ffi import RawMutex, RawCond, now_ns, wall_ns
 from tui.tea.input import (
     InputEvent,
     WordsPtr,
@@ -716,21 +716,59 @@ struct Program[A: Copyable & Deinitable]:
             var m = Msg[Self.A].tick(now_ns())
             _ = self._msgs.push(m^)
             return
+        if cmd.is_every():
+            # Stopgap like tick: block until the scheduled wall-clock fire
+            # time, then deliver one TickMsg carrying it (RT-044).
+            var ev = cmd^.take_every()
+            var remaining_ns = ev.deadline_ns - wall_ns()
+            if remaining_ns > 0:
+                sleep(Float64(remaining_ns) / 1_000_000_000.0)
+            var m = Msg[Self.A].tick(ev.deadline_ns)
+            _ = self._msgs.push(m^)
+            return
         if cmd.is_batch() or cmd.is_sequence():
-            var items: List[Variant[NoCmd, EmitCmd[Self.A], TickCmd, QuitCmd]]
+            var items: List[Cmd[Self.A].Item]
             if cmd.is_batch():
                 var b = cmd^.take_batch()
                 items = b.items.copy()
             else:
                 var s = cmd^.take_sequence()
                 items = s.items.copy()
-            for i in range(len(items)):
-                if self._aborted():
-                    return  # RT-029: drop the remaining children
-                var leaf = items[i].copy()
-                var leaf_cmd = Cmd[Self.A].from_leaf(leaf^)
-                self._execute_cmd(leaf_cmd^)
+            self._execute_items(items^)
             return
+
+    def _execute_items(mut self, var items: List[Cmd[Self.A].Item]) raises:
+        """Run a batch/sequence token list in order; a nested group (marked
+        by GroupCmd..EndCmd) runs to completion before the next sibling
+        (RT-040). Kill/cancel is checked between children (RT-029)."""
+        var i = 0
+        while i < len(items):
+            if self._aborted():
+                return  # RT-029: drop the remaining children
+            var tok = items[i].copy()
+            if tok.isa[GroupCmd]():
+                var depth = 1
+                var j = i + 1
+                while j < len(items) and depth > 0:
+                    var probe = items[j].copy()
+                    if probe.isa[GroupCmd]():
+                        depth += 1
+                    elif probe.isa[EndCmd]():
+                        depth -= 1
+                    j += 1
+                if depth != 0:
+                    raise Error("unbalanced GroupCmd in command items")
+                var inner = List[Cmd[Self.A].Item]()
+                for k in range(i + 1, j - 1):
+                    inner.append(items[k].copy())
+                self._execute_items(inner^)
+                i = j
+                continue
+            if tok.isa[EndCmd]():
+                raise Error("unmatched EndCmd in command items")
+            var leaf_cmd = Cmd[Self.A].from_leaf(tok^)
+            self._execute_cmd(leaf_cmd^)
+            i += 1
 
     def _translate_input(mut self, ev: InputEvent):
         """RT-004's translate step: input event -> Msg, pushed into the

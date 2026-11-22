@@ -82,7 +82,7 @@ struct TagMsg(Copyable, Movable):
 comptime AppMsg = Variant[TagMsg]
 
 # Leaf-command union (the spike's Cmd shape: batch/sequence hold leaves).
-comptime TestLeaf = Variant[NoCmd, EmitCmd[AppMsg], TickCmd, QuitCmd]
+comptime TestLeaf = Cmd[AppMsg]
 
 # App message tags (recorded by update as human names).
 comptime TAG_BEFORE_RUN = 1
@@ -121,11 +121,11 @@ def strs(*xs: String) -> List[String]:
 
 
 def emit_leaf(var msg: Msg[AppMsg]) raises -> TestLeaf:
-    return TestLeaf(EmitCmd[AppMsg](msg=msg^))
+    return Cmd[AppMsg].emit(msg^)
 
 
 def tick_leaf(delay_s: Float64) raises -> TestLeaf:
-    return TestLeaf(TickCmd(delay_s=delay_s))
+    return Cmd[AppMsg].tick(delay_s)
 
 
 comptime ProgramPtr = Pointer[mut=True, Program[AppMsg], MutUntrackedOrigin]
@@ -1324,13 +1324,15 @@ def test_w31_rt_028_cancel_during_batch_no_deadlock() raises:
     var opts = ProgramOptions()
     opts.cancel_token = token.cb_ptr()
     var p = Program[AppMsg](opts^)
+    # Start the clock before the canceller's 50 ms countdown begins, so the
+    # lower bound below cannot be undercut by setup time.
+    var start = now_ns()
     var tid = spawn_canceller(token.cb_ptr())
 
     def init_batch(mut model: Rec) raises -> Cmd[AppMsg]:
         model.inits += 1
         return batch_cmd(20, 0.02)  # ~800 ms of work; cancel at ~50 ms
 
-    var start = now_ns()
     var res = p.run(Optional[Rec](new_rec()), init_batch, inc_update, rec_view)
     var elapsed_ms = (now_ns() - start) // 1_000_000
     join(tid)
@@ -1340,7 +1342,10 @@ def test_w31_rt_028_cancel_during_batch_no_deadlock() raises:
     # The batch was mid-flight when the cancel landed (the canceller sleeps
     # 50 ms; the batch holds ~800 ms of work) and shutdown did not wait:
     # the run returned while ~most of the batch was still outstanding.
-    assert_true(elapsed_ms >= 45, "RT-028: cancel landed mid-batch")
+    assert_true(
+        elapsed_ms >= 45,
+        "RT-028: cancel landed mid-batch, elapsed_ms=" + String(elapsed_ms),
+    )
     assert_true(elapsed_ms < 500, "RT-028: remaining children dropped")
 
 
