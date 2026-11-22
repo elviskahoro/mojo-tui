@@ -178,6 +178,11 @@ comptime UNDERLINE_DOTTED = Underline(4)
 comptime UNDERLINE_DASHED = Underline(5)
 
 
+def _byte_slice(s: String, a: Int, b: Int) -> String:
+    """`s[byte=a:b]` as an owned `String` (slicing yields a span)."""
+    return String(s[byte=a:b])
+
+
 # ---------------------------------------------------------------------------
 # Transform (D2: closures are not storable; transforms are data)
 
@@ -185,6 +190,9 @@ comptime UNDERLINE_DASHED = Underline(5)
 comptime TRANSFORM_NONE: UInt8 = 0
 comptime TRANSFORM_UPPER: UInt8 = 1
 comptime TRANSFORM_LOWER: UInt8 = 2
+comptime TRANSFORM_REPLACE_FIRST: UInt8 = 3
+comptime TRANSFORM_WRAP_LOWER_STRIP_DOT: UInt8 = 4
+comptime TRANSFORM_CONSTANT: UInt8 = 5
 
 
 struct Transform(Copyable, ImplicitlyCopyable, Movable):
@@ -194,12 +202,49 @@ struct Transform(Copyable, ImplicitlyCopyable, Movable):
     storable function values (D2), so the transform is a closed set of
     named transforms. `apply` maps ASCII case only for now; full Unicode
     casing lands with the W2.5 render pipeline if a golden needs it.
+
+    W2.9 adds the data-driven kinds the upstream list tests pin
+    (`TestEnumeratorsTransform`): replace the first occurrence of a
+    substring, `prefix + lower(s) minus one "." + suffix`, and a
+    constant string.
     """
 
     var kind: UInt8
+    var from_str: String
+    var to_str: String
+    var prefix: String
+    var suffix: String
+    var text: String
 
     def __init__(out self, kind: UInt8):
         self.kind = kind
+        self.from_str = ""
+        self.to_str = ""
+        self.prefix = ""
+        self.suffix = ""
+        self.text = ""
+
+    def __init__(out self, kind: UInt8, from_str: String, to_str: String):
+        self.kind = kind
+        self.from_str = from_str
+        self.to_str = to_str
+        self.prefix = ""
+        self.suffix = ""
+        self.text = ""
+
+    def __init__(
+        out self,
+        kind: UInt8,
+        prefix: String,
+        suffix: String,
+        text: String,
+    ):
+        self.kind = kind
+        self.from_str = ""
+        self.to_str = ""
+        self.prefix = prefix
+        self.suffix = suffix
+        self.text = text
 
     def __eq__(self, other: Self) -> Bool:
         return self.kind == other.kind
@@ -226,6 +271,24 @@ struct Transform(Copyable, ImplicitlyCopyable, Movable):
                 else:
                     out += String(cp)
             return out
+        if self.kind == TRANSFORM_REPLACE_FIRST:
+            var idx = s.find(self.from_str)
+            if idx < 0:
+                return s
+            var out = _byte_slice(s, 0, idx) + self.to_str
+            out += _byte_slice(s, idx + self.from_str.byte_length(), s.byte_length())
+            return out
+        if self.kind == TRANSFORM_WRAP_LOWER_STRIP_DOT:
+            var lowered = Transform(TRANSFORM_LOWER).apply(s)
+            var idx2 = lowered.find(".")
+            var stripped = lowered
+            if idx2 >= 0:
+                stripped = _byte_slice(lowered, 0, idx2) + _byte_slice(
+                    lowered, idx2 + 1, lowered.byte_length()
+                )
+            return self.prefix + stripped + self.suffix
+        if self.kind == TRANSFORM_CONSTANT:
+            return self.text
         return s
 
 
