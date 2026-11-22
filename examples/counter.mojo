@@ -28,7 +28,8 @@ quits; the reset emit is executed by the loop before the quit key is
 processed, because commands run at the point their triggering message is
 handled.
 
-Run: pixi run mojo run -I . examples/counter.mojo
+Run: mkdir -p build && ln -sfn ../src build/tui
+     pixi run mojo run -I build -I . examples/counter.mojo
 """
 
 from std.ffi import external_call, c_int
@@ -44,6 +45,7 @@ from tui.tea.queue import MsgQueue
 
 # ---- the app's own message union (D1): the "component" slot --------------
 
+
 @fieldwise_init
 struct ResetMsg(Copyable, Movable):
     """App message: reset the counter (round-trips through a data command)."""
@@ -55,6 +57,7 @@ comptime CounterMsg = Variant[ResetMsg]
 
 
 # ---- the model: plain data + free functions -------------------------------
+
 
 @fieldwise_init
 struct CounterModel(Copyable, Movable):
@@ -101,13 +104,17 @@ def counter_view(model: CounterModel) raises -> String:
     var ticks = model.ticks_seen
     var resets = model.resets_seen
     return (
-        "count: " + String(count)
-        + "  ticks: " + String(ticks)
-        + "  resets: " + String(resets)
+        "count: "
+        + String(count)
+        + "  ticks: "
+        + String(ticks)
+        + "  resets: "
+        + String(resets)
     )
 
 
 # ---- the event-source thread (input + ticker in one producer) -------------
+
 
 def counter_events_entry(arg: VoidPtr) -> VoidPtr:
     """Producer thread: keys and ticks, straight into the message queue.
@@ -135,9 +142,9 @@ def counter_events_entry(arg: VoidPtr) -> VoidPtr:
 
 def start_events(arg: VoidPtr) raises -> I64:
     var tid_slot = stack_allocation[1, I64]()
-    var rc = external_call[
-        "pthread_create", c_int
-    ](tid_slot, Optional[VoidPtr](None), counter_events_entry, arg)
+    var rc = external_call["pthread_create", c_int](
+        tid_slot, Optional[VoidPtr](None), counter_events_entry, arg
+    )
     if rc != 0:
         raise Error("pthread_create(events) failed: " + String(rc))
     return tid_slot[]
@@ -145,14 +152,11 @@ def start_events(arg: VoidPtr) raises -> I64:
 
 # ---- the main-thread loop (the only consumer and model owner) -------------
 
+
 def run_counter_loop(
     var model: CounterModel,
-    msg_queue: Pointer[
-        mut=True, MsgQueue[Msg[CounterMsg]], MutUntrackedOrigin
-    ],
-    cmd_queue: Pointer[
-        mut=True, MsgQueue[Cmd[CounterMsg]], MutUntrackedOrigin
-    ],
+    msg_queue: Pointer[mut=True, MsgQueue[Msg[CounterMsg]], MutUntrackedOrigin],
+    cmd_queue: Pointer[mut=True, MsgQueue[Cmd[CounterMsg]], MutUntrackedOrigin],
     deadline_s: Float64,
 ) raises -> CounterModel:
     """Pop, update, execute data-commands — all on the main thread.
@@ -183,14 +187,13 @@ def run_counter_loop(
 
 # ---- wire it all up -------------------------------------------------------
 
+
 def main() raises:
     var msg_q = MsgQueue[Msg[CounterMsg]]()
     var cmd_q = MsgQueue[Cmd[CounterMsg]]()
 
     var msg_q_arg = (
-        Pointer(to=msg_q)
-        .unsafe_origin_cast[MutUntrackedOrigin]()
-        .unsafe_bitcast[I64]()
+        Pointer(to=msg_q).unsafe_origin_cast[MutUntrackedOrigin]().unsafe_bitcast[I64]()
     )
     var t_events = start_events(msg_q_arg)
 
