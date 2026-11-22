@@ -41,12 +41,13 @@ docs/decisions/w5-8-pflag-flagset.md):
   and fails to lower).
 """
 
-from std.collections import Dict, List
+from std.collections import List
 from std.ffi import external_call
 from std.memory import ArcPointer, alloc, dealloc, Layout, Pointer
 from std.utils import Variant
 
 from tui.binding import Binding
+from tui.gocompat import GoDuration, GoTime, IP, IPMask, IPNet
 from tui.pflag.values import (
     FlagValue,
     Kind,
@@ -63,6 +64,30 @@ from tui.pflag.values import (
     KUint16,
     KUint32,
     KUint64,
+    KFloat32,
+    KFloat64,
+    KDuration,
+    KIP,
+    KIPMask,
+    KIPNet,
+    KBytesHex,
+    KBytesBase64,
+    KTime,
+    KBoolSlice,
+    KIntSlice,
+    KInt32Slice,
+    KInt64Slice,
+    KUintSlice,
+    KFloat32Slice,
+    KFloat64Slice,
+    KDurationSlice,
+    KIPSlice,
+    KIPNetSlice,
+    KStringSlice,
+    KStringArray,
+    KStringToString,
+    KStringToInt,
+    KStringToInt64,
     ValueKind,
     fv_is_bool_flag,
     fv_kind,
@@ -862,6 +887,141 @@ struct FlagSet:
         fr[].hidden = True
         return Optional[FlagError](None)
 
+    # -- typed getters (§4.20; FLG-230..FLG-235) ---------------------------
+
+    def get[K: Kind](self, name: String) raises -> K.Native:
+        """Generic typed getter (FLG-230, FLG-285).
+
+        NOT_EXIST text is `flag "<name>" does not exist`; the time
+        getter alone keeps upstream's older `flag accessed but not
+        defined: <name>` (FLG-192). A type mismatch reads `trying to
+        get <want> value of flag of type <actual>` (FLG-230). Getters
+        work before `parse` and return the default (FLG-234); kinds are
+        told apart by type name only (FLG-233).
+        """
+        var want = String(K.TYPE_NAME)
+        var maybe = self.lookup(name)
+        if maybe == None:
+            if want == "time":
+                raise Error("flag accessed but not defined: " + name)
+            raise Error('flag "' + name + '" does not exist')
+        var fr = maybe[]
+        var actual = fv_type_name(fr[].value)
+        if actual != want:
+            raise Error("trying to get " + want + " value of flag of type " + actual)
+        return K.current(fr[].value)
+
+    def get_bool(self, name: String) raises -> Bool:
+        return self.get[KBool](name)
+
+    def get_int(self, name: String) raises -> Int:
+        return self.get[KInt](name)
+
+    def get_int8(self, name: String) raises -> Int8:
+        return self.get[KInt8](name)
+
+    def get_int16(self, name: String) raises -> Int16:
+        return self.get[KInt16](name)
+
+    def get_int32(self, name: String) raises -> Int32:
+        return self.get[KInt32](name)
+
+    def get_int64(self, name: String) raises -> Int64:
+        return self.get[KInt64](name)
+
+    def get_uint(self, name: String) raises -> UInt:
+        return self.get[KUint](name)
+
+    def get_uint8(self, name: String) raises -> UInt8:
+        return self.get[KUint8](name)
+
+    def get_uint16(self, name: String) raises -> UInt16:
+        return self.get[KUint16](name)
+
+    def get_uint32(self, name: String) raises -> UInt32:
+        return self.get[KUint32](name)
+
+    def get_uint64(self, name: String) raises -> UInt64:
+        return self.get[KUint64](name)
+
+    def get_float32(self, name: String) raises -> Float32:
+        return self.get[KFloat32](name)
+
+    def get_float64(self, name: String) raises -> Float64:
+        return self.get[KFloat64](name)
+
+    def get_string(self, name: String) raises -> String:
+        return self.get[KString](name)
+
+    def get_count(self, name: String) raises -> Int:
+        return self.get[KCount](name)
+
+    def get_duration(self, name: String) raises -> GoDuration:
+        return self.get[KDuration](name)
+
+    def get_ip(self, name: String) raises -> IP:
+        return self.get[KIP](name)
+
+    def get_ipv4_mask(self, name: String) raises -> IPMask:
+        return self.get[KIPMask](name)
+
+    def get_ip_net(self, name: String) raises -> IPNet:
+        return self.get[KIPNet](name)
+
+    def get_bytes_hex(self, name: String) raises -> List[UInt8]:
+        return self.get[KBytesHex](name)
+
+    def get_bytes_base64(self, name: String) raises -> List[UInt8]:
+        return self.get[KBytesBase64](name)
+
+    def get_time(self, name: String) raises -> GoTime:
+        return self.get[KTime](name)
+
+    def get_bool_slice(self, name: String) raises -> List[Bool]:
+        return self.get[KBoolSlice](name)
+
+    def get_int_slice(self, name: String) raises -> List[Int]:
+        return self.get[KIntSlice](name)
+
+    def get_int32_slice(self, name: String) raises -> List[Int32]:
+        return self.get[KInt32Slice](name)
+
+    def get_int64_slice(self, name: String) raises -> List[Int64]:
+        return self.get[KInt64Slice](name)
+
+    def get_uint_slice(self, name: String) raises -> List[UInt]:
+        return self.get[KUintSlice](name)
+
+    def get_float32_slice(self, name: String) raises -> List[Float32]:
+        return self.get[KFloat32Slice](name)
+
+    def get_float64_slice(self, name: String) raises -> List[Float64]:
+        return self.get[KFloat64Slice](name)
+
+    def get_duration_slice(self, name: String) raises -> List[GoDuration]:
+        return self.get[KDurationSlice](name)
+
+    def get_ip_slice(self, name: String) raises -> List[IP]:
+        return self.get[KIPSlice](name)
+
+    def get_ip_net_slice(self, name: String) raises -> List[IPNet]:
+        return self.get[KIPNetSlice](name)
+
+    def get_string_slice(self, name: String) raises -> List[String]:
+        return self.get[KStringSlice](name)
+
+    def get_string_array(self, name: String) raises -> List[String]:
+        return self.get[KStringArray](name)
+
+    def get_string_to_string(self, name: String) raises -> Dict[String, String]:
+        return self.get[KStringToString](name)
+
+    def get_string_to_int(self, name: String) raises -> Dict[String, Int]:
+        return self.get[KStringToInt](name)
+
+    def get_string_to_int64(self, name: String) raises -> Dict[String, Int]:
+        return self.get[KStringToInt64](name)
+
     # -- argument accessors (FLG-048, FLG-054; populated by the W5.9 parser)
 
     def args(self) -> List[String]:
@@ -1020,15 +1180,11 @@ struct FlagSet:
                         self._args.append(arguments[pos])
                         pos += 1
                     return Optional[FlagError](None)
-                var lpair = self._parse_long_arg[is_parse_all, cb](
-                    s, arguments, pos
-                )
+                var lpair = self._parse_long_arg[is_parse_all, cb](s, arguments, pos)
                 pos = lpair[0]
                 err = lpair[1].copy()
             else:
-                var spair = self._parse_short_arg[is_parse_all, cb](
-                    s, arguments, pos
-                )
+                var spair = self._parse_short_arg[is_parse_all, cb](s, arguments, pos)
                 pos = spair[0]
                 err = spair[1].copy()
             if err != None:
@@ -1048,9 +1204,9 @@ struct FlagSet:
     def _parse_long_arg[
         is_parse_all: Bool,
         cb: def(FlagRef, String) capturing raises -> None,
-    ](
-        mut self, s: String, arguments: List[String], base_pos: Int
-    ) raises -> Tuple[Int, Optional[FlagError]]:
+    ](mut self, s: String, arguments: List[String], base_pos: Int) raises -> Tuple[
+        Int, Optional[FlagError]
+    ]:
         """Upstream `parseLongArg` (FLG-090..FLG-097). Returns
         (next position, error)."""
         var n = len(arguments)
@@ -1059,11 +1215,7 @@ struct FlagSet:
         var name = String(s[byte=2:slen])
         var nb = name.byte_length()
         var first = name.unsafe_ptr()[unsafe_offset=0]
-        if (
-            nb == 0
-            or first == UInt8(ord("-"))
-            or first == UInt8(ord("="))
-        ):
+        if nb == 0 or first == UInt8(ord("-")) or first == UInt8(ord("=")):
             # FLG-090/FLG-143: '---x', '--=x', '--='.
             var e = self._fail(FlagError.invalid_syntax(s))
             return (pos, Optional[FlagError](e^))
@@ -1074,7 +1226,7 @@ struct FlagSet:
         while i < nb:
             if name.unsafe_ptr()[unsafe_offset=i] == UInt8(ord("=")):
                 has_value = True
-                value = String(name[byte=i + 1 : nb])
+                value = String(name[byte = i + 1 : nb])
                 var head = String(name[byte=0:i])
                 name = head^
                 break
@@ -1100,8 +1252,7 @@ struct FlagSet:
                     var nextb = arguments[pos]
                     if not (
                         nextb.byte_length() > 0
-                        and nextb.unsafe_ptr()[unsafe_offset=0]
-                        == UInt8(ord("-"))
+                        and nextb.unsafe_ptr()[unsafe_offset=0] == UInt8(ord("-"))
                     ):
                         pos += 1
                 return (pos, Optional[FlagError](None))
@@ -1134,9 +1285,9 @@ struct FlagSet:
     def _parse_short_arg[
         is_parse_all: Bool,
         cb: def(FlagRef, String) capturing raises -> None,
-    ](
-        mut self, s: String, arguments: List[String], base_pos: Int
-    ) raises -> Tuple[Int, Optional[FlagError]]:
+    ](mut self, s: String, arguments: List[String], base_pos: Int) raises -> Tuple[
+        Int, Optional[FlagError]
+    ]:
         """Upstream `parseShortArg` (FLG-100..FLG-109, FLG-125, FLG-126):
         walk the cluster left to right. Under PASS with interspersed on,
         unknown letters accumulate into one '-letters' token that is
@@ -1207,7 +1358,7 @@ struct FlagSet:
         var seq = utf8_seq_len(c, s, idx)
         var letter = String()
         if seq > 1:
-            letter = String(s[byte=idx : idx + seq])
+            letter = String(s[byte = idx : idx + seq])
         else:
             letter = chr(Int(c))
         var key = Int(c)
@@ -1267,12 +1418,12 @@ struct FlagSet:
         if (n - idx) > 2 and s.unsafe_ptr()[unsafe_offset=idx + 1] == UInt8(ord("=")):
             # FLG-101: '-f=VALUE' (at least one byte after '='), so the
             # value may be empty only in the FLG-107 '-f=' shape below.
-            value = String(s[byte=idx + 2 : n])
+            value = String(s[byte = idx + 2 : n])
             out_idx = n
         elif (n - idx) > 1 and f[].no_opt_def_val == "":
             # FLG-102: '-fVALUE' — the rest of the cluster is the value
             # (including '-f=' giving '=' for required-value flags).
-            value = String(s[byte=idx + 1 : n])
+            value = String(s[byte = idx + 1 : n])
             out_idx = n
         elif (
             (n - idx) == 1
@@ -1709,6 +1860,462 @@ struct FlagSet:
     ) raises -> FlagRef:
         return self.add_var[KUint64](cell, name, default_value, usage, short)
 
+    def float32(
+        mut self,
+        name: String,
+        default_value: Float32,
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[Float32]:
+        return self.add[KFloat32](name, default_value, usage, short)
+
+    def float32_var(
+        mut self,
+        cell: Binding[Float32],
+        name: String,
+        default_value: Float32,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KFloat32](cell, name, default_value, usage, short)
+
+    def float64(
+        mut self,
+        name: String,
+        default_value: Float64,
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[Float64]:
+        return self.add[KFloat64](name, default_value, usage, short)
+
+    def float64_var(
+        mut self,
+        cell: Binding[Float64],
+        name: String,
+        default_value: Float64,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KFloat64](cell, name, default_value, usage, short)
+
+    def duration(
+        mut self,
+        name: String,
+        default_value: GoDuration,
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[GoDuration]:
+        return self.add[KDuration](name, default_value, usage, short)
+
+    def duration_var(
+        mut self,
+        cell: Binding[GoDuration],
+        name: String,
+        default_value: GoDuration,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KDuration](cell, name, default_value, usage, short)
+
+    def ip(
+        mut self,
+        name: String,
+        default_value: IP,
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[IP]:
+        return self.add[KIP](name, default_value, usage, short)
+
+    def ip_var(
+        mut self,
+        cell: Binding[IP],
+        name: String,
+        default_value: IP,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KIP](cell, name, default_value, usage, short)
+
+    def ip_mask(
+        mut self,
+        name: String,
+        default_value: IPMask,
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[IPMask]:
+        return self.add[KIPMask](name, default_value, usage, short)
+
+    def ip_mask_var(
+        mut self,
+        cell: Binding[IPMask],
+        name: String,
+        default_value: IPMask,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KIPMask](cell, name, default_value, usage, short)
+
+    def ip_net(
+        mut self,
+        name: String,
+        default_value: IPNet,
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[IPNet]:
+        return self.add[KIPNet](name, default_value, usage, short)
+
+    def ip_net_var(
+        mut self,
+        cell: Binding[IPNet],
+        name: String,
+        default_value: IPNet,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KIPNet](cell, name, default_value, usage, short)
+
+    def bytes_hex(
+        mut self,
+        name: String,
+        default_value: List[UInt8],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[UInt8]]:
+        return self.add[KBytesHex](name, default_value, usage, short)
+
+    def bytes_hex_var(
+        mut self,
+        cell: Binding[List[UInt8]],
+        name: String,
+        default_value: List[UInt8],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KBytesHex](cell, name, default_value, usage, short)
+
+    def bytes_base64(
+        mut self,
+        name: String,
+        default_value: List[UInt8],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[UInt8]]:
+        return self.add[KBytesBase64](name, default_value, usage, short)
+
+    def bytes_base64_var(
+        mut self,
+        cell: Binding[List[UInt8]],
+        name: String,
+        default_value: List[UInt8],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KBytesBase64](cell, name, default_value, usage, short)
+
+    def time(
+        mut self,
+        name: String,
+        default_value: GoTime,
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[GoTime]:
+        return self.add[KTime](name, default_value, usage, short)
+
+    def time_var(
+        mut self,
+        cell: Binding[GoTime],
+        name: String,
+        default_value: GoTime,
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KTime](cell, name, default_value, usage, short)
+
+    def bool_slice(
+        mut self,
+        name: String,
+        default_value: List[Bool],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[Bool]]:
+        return self.add[KBoolSlice](name, default_value, usage, short)
+
+    def bool_slice_var(
+        mut self,
+        cell: Binding[List[Bool]],
+        name: String,
+        default_value: List[Bool],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KBoolSlice](cell, name, default_value, usage, short)
+
+    def int_slice(
+        mut self,
+        name: String,
+        default_value: List[Int],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[Int]]:
+        return self.add[KIntSlice](name, default_value, usage, short)
+
+    def int_slice_var(
+        mut self,
+        cell: Binding[List[Int]],
+        name: String,
+        default_value: List[Int],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KIntSlice](cell, name, default_value, usage, short)
+
+    def int32_slice(
+        mut self,
+        name: String,
+        default_value: List[Int32],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[Int32]]:
+        return self.add[KInt32Slice](name, default_value, usage, short)
+
+    def int32_slice_var(
+        mut self,
+        cell: Binding[List[Int32]],
+        name: String,
+        default_value: List[Int32],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KInt32Slice](cell, name, default_value, usage, short)
+
+    def int64_slice(
+        mut self,
+        name: String,
+        default_value: List[Int64],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[Int64]]:
+        return self.add[KInt64Slice](name, default_value, usage, short)
+
+    def int64_slice_var(
+        mut self,
+        cell: Binding[List[Int64]],
+        name: String,
+        default_value: List[Int64],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KInt64Slice](cell, name, default_value, usage, short)
+
+    def uint_slice(
+        mut self,
+        name: String,
+        default_value: List[UInt],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[UInt]]:
+        return self.add[KUintSlice](name, default_value, usage, short)
+
+    def uint_slice_var(
+        mut self,
+        cell: Binding[List[UInt]],
+        name: String,
+        default_value: List[UInt],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KUintSlice](cell, name, default_value, usage, short)
+
+    def float32_slice(
+        mut self,
+        name: String,
+        default_value: List[Float32],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[Float32]]:
+        return self.add[KFloat32Slice](name, default_value, usage, short)
+
+    def float32_slice_var(
+        mut self,
+        cell: Binding[List[Float32]],
+        name: String,
+        default_value: List[Float32],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KFloat32Slice](cell, name, default_value, usage, short)
+
+    def float64_slice(
+        mut self,
+        name: String,
+        default_value: List[Float64],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[Float64]]:
+        return self.add[KFloat64Slice](name, default_value, usage, short)
+
+    def float64_slice_var(
+        mut self,
+        cell: Binding[List[Float64]],
+        name: String,
+        default_value: List[Float64],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KFloat64Slice](cell, name, default_value, usage, short)
+
+    def duration_slice(
+        mut self,
+        name: String,
+        default_value: List[GoDuration],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[GoDuration]]:
+        return self.add[KDurationSlice](name, default_value, usage, short)
+
+    def duration_slice_var(
+        mut self,
+        cell: Binding[List[GoDuration]],
+        name: String,
+        default_value: List[GoDuration],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KDurationSlice](cell, name, default_value, usage, short)
+
+    def ip_slice(
+        mut self,
+        name: String,
+        default_value: List[IP],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[IP]]:
+        return self.add[KIPSlice](name, default_value, usage, short)
+
+    def ip_slice_var(
+        mut self,
+        cell: Binding[List[IP]],
+        name: String,
+        default_value: List[IP],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KIPSlice](cell, name, default_value, usage, short)
+
+    def ip_net_slice(
+        mut self,
+        name: String,
+        default_value: List[IPNet],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[IPNet]]:
+        return self.add[KIPNetSlice](name, default_value, usage, short)
+
+    def ip_net_slice_var(
+        mut self,
+        cell: Binding[List[IPNet]],
+        name: String,
+        default_value: List[IPNet],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KIPNetSlice](cell, name, default_value, usage, short)
+
+    def string_slice(
+        mut self,
+        name: String,
+        default_value: List[String],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[String]]:
+        return self.add[KStringSlice](name, default_value, usage, short)
+
+    def string_slice_var(
+        mut self,
+        cell: Binding[List[String]],
+        name: String,
+        default_value: List[String],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KStringSlice](cell, name, default_value, usage, short)
+
+    def string_array(
+        mut self,
+        name: String,
+        default_value: List[String],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[List[String]]:
+        return self.add[KStringArray](name, default_value, usage, short)
+
+    def string_array_var(
+        mut self,
+        cell: Binding[List[String]],
+        name: String,
+        default_value: List[String],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KStringArray](cell, name, default_value, usage, short)
+
+    def string_to_string(
+        mut self,
+        name: String,
+        default_value: Dict[String, String],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[Dict[String, String]]:
+        return self.add[KStringToString](name, default_value, usage, short)
+
+    def string_to_string_var(
+        mut self,
+        cell: Binding[Dict[String, String]],
+        name: String,
+        default_value: Dict[String, String],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KStringToString](cell, name, default_value, usage, short)
+
+    def string_to_int(
+        mut self,
+        name: String,
+        default_value: Dict[String, Int],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[Dict[String, Int]]:
+        return self.add[KStringToInt](name, default_value, usage, short)
+
+    def string_to_int_var(
+        mut self,
+        cell: Binding[Dict[String, Int]],
+        name: String,
+        default_value: Dict[String, Int],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KStringToInt](cell, name, default_value, usage, short)
+
+    def string_to_int64(
+        mut self,
+        name: String,
+        default_value: Dict[String, Int],
+        usage: String,
+        short: String = "",
+    ) raises -> Binding[Dict[String, Int64]]:
+        return self.add[KStringToInt64](name, default_value, usage, short)
+
+    def string_to_int64_var(
+        mut self,
+        cell: Binding[Dict[String, Int]],
+        name: String,
+        default_value: Dict[String, Int],
+        usage: String,
+        short: String = "",
+    ) raises -> FlagRef:
+        return self.add_var[KStringToInt64](cell, name, default_value, usage, short)
+
 
 # ---------------------------------------------------------------------------
 # Usage helpers (upstream UnquoteUsage / defaultIsZeroValue)
@@ -1793,6 +2400,19 @@ def _default_is_zero_value(fr: FlagRef) -> Bool:
         return fr[].def_value == "0"
     if k == ValueKind.STRING:
         return fr[].def_value == ""
+    if k == ValueKind.DURATION:
+        return fr[].def_value == "0" or fr[].def_value == "0s"
+    if k == ValueKind.IP or k == ValueKind.IPMASK or k == ValueKind.IPNET:
+        return fr[].def_value == "<nil>"
+    if (
+        k == ValueKind.INT_SLICE
+        or k == ValueKind.STRING_SLICE
+        or k == ValueKind.STRING_ARRAY
+    ):
+        return fr[].def_value == "[]"
+    # every other kind (int16, the other slices, maps, bytes, time, func
+    # and custom values) is zero only on false/<nil>/""/0 — so e.g. an
+    # empty float64Slice or stringToString default shows `(default [])`
     return (
         fr[].def_value == "false"
         or fr[].def_value == "<nil>"

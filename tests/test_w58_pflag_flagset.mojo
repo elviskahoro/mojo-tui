@@ -48,6 +48,7 @@ from tui.pflag import (
     OutputBuffer,
 )
 from tui.pflag.values import (
+    KFloat32,
     BoolValue,
     FlagValue,
     KFloat64,
@@ -435,19 +436,16 @@ def test_FLG_031_every_available_kind_has_definers() raises:
     assert_equal(fs.lookup("u64")[][].def_value, "64")
 
 
-def test_FLG_031_float_definers_raise_until_W5_10() raises:
-    # Blocked on the gocompat shortest-float formatter (FLG-275).
+def test_FLG_031_float_definers_unblocked_in_W5_10() raises:
+    # W5.8 raised here, blocked on the gocompat shortest-float formatter
+    # (FLG-275); W5.10 landed it, so the definers now succeed. Full
+    # float semantics are pinned by tests/test_w510_pflag_values.mojo.
     var fs = fresh("t")
-    var caught: Bool = False
-    try:
-        _ = fs.add[KFloat64]("never", 1.0, "never")
-    except e:
-        caught = True
-        assert_equal(
-            String(e),
-            "pflag: float value semantics land with W5.10 (FLG-275 gocompat)",
-        )
-    assert_true(caught)
+    _ = fs.add[KFloat64]("ratio", 2.5, "ratio usage")
+    var fr = fs.lookup("ratio")
+    assert_equal(fr[][].def_value, "2.5")
+    _ = fs.add[KFloat32]("f32", 2.5, "f32 usage")
+    assert_equal(fs.lookup("f32")[][].def_value, "2.5")
 
 
 def test_FLG_029_add_flag_prebuilt_keeps_fields() raises:
