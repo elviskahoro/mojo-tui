@@ -166,6 +166,14 @@ struct Cmd[A: Copyable & Deinitable](Copyable, Movable):
             raise Error("Cmd.take_tick on a non-tick command")
         return self._v^.unwrap[TickCmd]()
 
+    def take_quit(deinit self) raises -> QuitCmd:
+        """Consuming quit accessor (pairs with take_emit/take_tick; the
+        W3.3 headless harness executes quit commands inline and needs the
+        exit code)."""
+        if not self._v.isa[QuitCmd]():
+            raise Error("Cmd.take_quit on a non-quit command")
+        return self._v^.unwrap[QuitCmd]()
+
     def take_batch(deinit self) raises -> BatchCmd[Self.A]:
         if not self._v.isa[BatchCmd[Self.A]]():
             raise Error("Cmd.take_batch on a non-batch command")

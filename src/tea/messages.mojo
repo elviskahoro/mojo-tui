@@ -151,3 +151,19 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
         if not sys.isa[TickMsg]():
             raise Error("Msg.take_tick on a non-TickMsg message")
         return sys^.unwrap[TickMsg]()
+
+    def take_window(deinit self) raises -> WindowSizeMsg:
+        """Consuming window-size accessor (pairs with take_key/take_tick;
+        W3.3 headless programs read the configured size through it)."""
+        var sys = self._v^.unwrap[SystemMsg]()
+        if not sys.isa[WindowSizeMsg]():
+            raise Error("Msg.take_window on a non-WindowSizeMsg message")
+        return sys^.unwrap[WindowSizeMsg]()
+
+    def take_quit(deinit self) raises -> QuitMsg:
+        """Consuming quit accessor (W3.3: apps answer a QuitMsg from the
+        harness `quit` helper with `Cmd.quit(code)`)."""
+        var sys = self._v^.unwrap[SystemMsg]()
+        if not sys.isa[QuitMsg]():
+            raise Error("Msg.take_quit on a non-QuitMsg message")
+        return sys^.unwrap[QuitMsg]()
