@@ -1,0 +1,2 @@
+file	requirement_ids	description
+harness/counter_frames.golden	RT-161	tui's own headless-harness frame encoding for the scripted demo counter run (initial render, startup WindowSizeMsg, six keys with one emit round-trip and one tick, graceful quit, final render) at 10x5 with TERM=xterm-256color; regenerate with tools/goldens/gen_w33_data.py

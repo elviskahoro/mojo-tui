@@ -11,7 +11,9 @@ tree is owned by this repo from now on.
 
 - One directory per upstream library: `bubbletea/ bubbles/ cobra/ fang/
   huh/ lipgloss/ log/ pflag/ tone/ ultraviolet/` (module names, not spec
-  numbers).
+  numbers). `tea/` is the one exception: tui's own headless-harness
+  reference output (W3.3, RT-161), generated in-repo by
+  `tools/goldens/gen_w33_data.py` — see `tea/README.md`.
 - `<lib>/MANIFEST.tsv` maps every file to the requirement IDs it pins
   (columns `file`, `requirement_ids`, `description`; `-` means "not a
   numbered requirement"). Pick a task's goldens with
