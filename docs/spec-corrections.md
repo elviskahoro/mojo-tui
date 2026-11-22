@@ -20,8 +20,8 @@ yet. Find the golden file behind an item with
 | COB-177, COB-112 | cobra/pflag | Current pflag adds `[=true|false]` to every bool flag in cobra's default help (`-h, --help` included); the requirements pin help text without it, so every cobra help golden differs. 09-cobra §1.3's claim that fang is unaffected is probably wrong too. | pending |
 | COB-283 | cobra | Contradicts D12 for `-o value`. | pending |
 | COB-069 | cobra | In `-v parent`, the root's persistent bool `-v` takes `parent` as its value. | pending |
-| FLG-201 | pflag | The CSV error reads `bare " in non-quoted-field`. | pending |
-| FLG-231, FLG-234 | pflag | Getters fail on an empty-default ipMask or ipNet. | pending |
+| FLG-201 | pflag | The CSV error reads `bare " in non-quoted-field`. | spec error — follow golden (W5.10) |
+| FLG-231, FLG-234 | pflag | Getters fail on an empty-default ipMask or ipNet. | spec error — follow golden (W5.10) |
 | FLG-075, FLG-047 | pflag | A shared parent flag shows `Changed`, but `NFlag()` is 0. | spec error — follow golden (W5.8) |
 | CLI-233 | fang | A subcommand that can't run prints help and returns no error. | pending |
 | CLI-045, CLI-046 | fang | The man page renders shorthands as `--b`, lists hidden flags and drops defaults. | pending |
