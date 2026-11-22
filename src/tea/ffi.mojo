@@ -25,12 +25,15 @@ docs/decisions/w0-2-commands-callbacks-threads.md):
   `sizeof(pthread_mutex_t)`/`sizeof(pthread_cond_t)` on Linux and macOS.
 """
 
+from std.collections import List
 from std.ffi import external_call, c_int
 from std.memory import Pointer, stack_allocation
 from std.time import perf_counter_ns
 
 comptime I64 = Scalar[DType.int64]
 comptime VoidPtr = Pointer[mut=True, I64, MutUntrackedOrigin]
+comptime U8 = Scalar[DType.uint8]
+comptime CharPtr = Pointer[mut=True, U8, MutUntrackedOrigin]
 
 comptime PTHREAD_MUTEX_BYTES = 128
 comptime PTHREAD_COND_BYTES = 128
@@ -60,6 +63,48 @@ def wall_ns() -> Int:
     var sec = ts[unsafe_offset=0]
     var usec = Int(t32[unsafe_offset=2])
     return Int(sec) * 1_000_000_000 + usec * 1_000
+
+
+# ---------------------------------------------------------------------------
+# libc environment / clock helpers (W3.5: RT-078, RT-088)
+
+
+def getenv(name: String) -> Optional[String]:
+    """`getenv(3)`; `None` when unset (RT-088 default-environ lookups)."""
+    var name_mut = name  # as_c_string_span is a mutating method
+    var p: Optional[CharPtr] = external_call["getenv", Optional[CharPtr]](
+        name_mut.as_c_string_span()
+    )
+    if p is None:
+        return Optional[String](None)
+    var q = p.value()
+    var n = 0
+    while q[unsafe_offset=n] != 0:
+        n += 1
+    var v = List[UInt8](capacity=n)
+    for i in range(n):
+        v.append(q[unsafe_offset=i])
+    return Optional[String](String(unsafe_from_utf8=Span[UInt8](v)))
+
+
+def setenv(name: String, value: String):
+    """`setenv(3)` with overwrite (test fixture; RT-078/RT-088 tests)."""
+    var name_mut = name
+    var value_mut = value
+    _ = external_call["setenv", c_int](
+        name_mut.as_c_string_span(), value_mut.as_c_string_span(), c_int(1)
+    )
+
+
+def unsetenv(name: String):
+    """`unsetenv(3)` (test fixture)."""
+    var name_mut = name
+    _ = external_call["unsetenv", c_int](name_mut.as_c_string_span())
+
+
+def unix_seconds() -> Int:
+    """`time(NULL)`: seconds since the epoch (RT-078 log filename)."""
+    return Int(external_call["time", I64](NULL))
 
 
 def join_thread(id: I64) raises:

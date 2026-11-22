@@ -75,3 +75,12 @@ echo "cobra process golden checks: 2 mode(s) compared"
 # resumes it with SIGCONT.
 echo "==> mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend"
 mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend
+
+# W3.5 panic/cleanup (RT-082, D7): the atexit tty-restore hook cannot be
+# observed from inside a Mojo test process (a test cannot inspect termios
+# after its own exit), so cmd/teaexit runs as a real subprocess under a
+# fresh pty and scripts/run_w35_pty_checks.py asserts the hook restored
+# the terminal (mirrors the W5.9 subprocess-golden pattern above).
+echo "==> mojo build -I build cmd/teaexit/main.mojo -o build/teaexit"
+mojo build -I build cmd/teaexit/main.mojo -o build/teaexit
+python3 scripts/run_w35_pty_checks.py build/teaexit
