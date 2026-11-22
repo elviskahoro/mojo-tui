@@ -37,11 +37,11 @@ def counter_update(mut model: CounterModel, var msg: Msg[AppMsg]) raises -> Bool
     """Returns True when the message was a key the model recognises."""
     if msg.is_key():
         var k = msg^.take_key()
-        if k.key_code == KEY_UP:
+        if k.key.code == KEY_UP:
             model.count += 1
-        elif k.key_code == KEY_DOWN:
+        elif k.key.code == KEY_DOWN:
             model.count -= 1
-        elif k.key_code == KEY_QUIT:
+        elif k.key.code == KEY_QUIT:
             model.quitting = True
         return True
     return False

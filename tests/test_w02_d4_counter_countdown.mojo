@@ -44,15 +44,15 @@ def counter_update(
 ) raises -> Cmd[CounterMsg]:
     if msg.is_key():
         var k = msg^.take_key()
-        if k.key_code == KEY_UP:
+        if k.key.code == KEY_UP:
             model.count += 1
-        elif k.key_code == KEY_DOWN:
+        elif k.key.code == KEY_DOWN:
             model.count -= 1
-        elif k.key_code == KEY_RESET:
+        elif k.key.code == KEY_RESET:
             return Cmd[CounterMsg].emit(
                 Msg[CounterMsg].app(CounterMsg(ResetMsg(marker=0)))
             )
-        elif k.key_code == KEY_QUIT:
+        elif k.key.code == KEY_QUIT:
             model.quitting = True
             return Cmd[CounterMsg].quit()
         return Cmd[CounterMsg].none()

@@ -43,7 +43,7 @@ yet. Find the golden file behind an item with
 | FORM-072 | huh | The spinner appears only after 25 ms. | pending |
 | FORM-188 | huh | The default theme is Charm upstream but Monokai under D8. | pending |
 | TERM-053, TERM-057 | ultraviolet | A lone cursor-position reply decodes as a modified F3 key. | pending |
-| — | ultraviolet | Scanner panics: a CSI with more than 32 parameters; nil colour events. | pending |
+| — | ultraviolet | Scanner panics: a CSI with more than 32 parameters; nil colour events. | D6 deviation, in part (W3.6): an OSC 10/11/12 reply whose colour string does not parse (the case where ultraviolet constructs a colour event with a nil color, which later panics in String/IsDark) passes through as an unknown event in `tui.tea.input` instead of constructing a nil-colour message; the 32-parameter panic is TERM-side (W1.3) and still pending. |
 | TERM-065 | ultraviolet | `CSI ? u` reports flags 0. | spec error — follow golden (W1.4) |
 | TERM-058 | ultraviolet | `CSI 25~` decodes as F13 without terminfo. | pending |
 | TERM-187 | ultraviolet | Setters re-send their sequence every call. | spec error — follow golden (W1.11) |
