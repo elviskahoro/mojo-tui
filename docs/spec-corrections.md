@@ -52,7 +52,7 @@ yet. Find the golden file behind an item with
 | TERM-155 | ultraviolet | `MoveTo` always sends an absolute sequence. | pending |
 | TERM-099 | ultraviolet | Win32 surrogate pairs. | spec error — follow golden (W1.6) |
 | RT-049 | bubbletea | `Println` in alt screen. | pending |
-| RT-025 | bubbletea | Cancel cause. | pending |
+| RT-025 | bubbletea | Cancel cause. | spec error — follow golden (W3.1) |
 | RT-123, RT-125, RT-127 | bubbletea | Cite upstream goldens that merge frames; use the new `program/*` goldens. | pending |
 | CMP-TBL-017 | bubbles | Relies on upstream tests that are skipped. | pending |
 | CMP-VP-019, CMP-VP-030 | bubbles | Wide-character horizontal scroll renders an extra row. | pending |
@@ -64,6 +64,21 @@ decision cell with `spec error — follow golden` or `D6 deviation — fixed`,
 with a short evidence note (golden path, upstream source) appended below.
 
 ## Decisions
+
+- **RT-025 (decided W3.1, task elviskahoro/tui#33): spec error — follow
+  golden.** The spec says cancelling the external token makes `run()`
+  return an error "that is ErrProgramKilled and wraps the token's cause".
+  The golden `tests/goldens/bubbletea/lifecycle/lifecycle.json`
+  (`RT-025_context_cancel_cause`) pins what Go actually does: the error is
+  `"program was killed: context canceled"` with `is_custom_cause: false` —
+  the custom cancel cause is NOT wrapped into the run error. The port
+  follows the golden (`RunError` carries no cause; `CancelToken` is a
+  bare cancelled flag — src/tea/program.mojo), asserted in
+  `tests/test_w31_program.mojo` (`test_w31_rt_025_external_cancel_golden`,
+  which also checks the cause text never leaks into the message).
+  Upstream the owner should reword RT-025 to "…returns an error that is
+  ErrProgramKilled wrapping context.Canceled (the token's cause is not
+  wrapped)".
 
 - **TERM-187 (decided W1.11, task elviskahoro/tui#22): spec error — follow
   golden.** `tests/goldens/ultraviolet/screen/setters_repeated.golden`:

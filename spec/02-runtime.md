@@ -176,9 +176,15 @@ cannot be proven for the field. Nested batches need heap boxing in wave 3.
 ### 3.3 Program and options
 
 Unchanged in intent (RT-011's "return the final model, never raise it
-away" stands). Shape note: until cross-module instantiation bugs are
-fixed, the loop and worker glue are instantiated per application (see the
-W0.2 examples); `Program` re-centralises them in wave 3 once fixed.
+away" stands). **Updated by W3.1** (decision doc:
+`docs/decisions/w3-1-program-lifecycle.md`): `Program[A]`
+(src/tea/program.mojo) re-centralises the loop *now*, working around the
+still-unfixed toolchain bugs rather than waiting for them — model
+behaviour passes as callable parameters (`run(model, init, update, view)`
+and `run_with_filter(...)`), the control state lives in a raw-word
+control block behind a pthread mutex (foreign threads never read Mojo
+struct fields), and the input reader is a poll(2)-based scripted thread
+that touches only raw words. The W0.2 examples remain as spike history.
 
 ### 3.4 Concurrency
 
