@@ -676,6 +676,18 @@ struct TerminalRenderer(Movable):
     def buffered(self) -> Int:
         return len(self.buf.bytes())
 
+    def write_string(mut self, str: String):
+        """WriteString (uv terminal_renderer.go): queue raw bytes for the
+        next flush. A passthrough for escape sequences the caller manages
+        itself (mode sets, OSC reports); the renderer neither interprets
+        nor reorders them relative to its own output."""
+        self.buf += str
+
+    def scroll_optim(self) -> Bool:
+        """Whether scroll optimization is enabled (RT-143: on except
+        Windows; this port only targets non-Windows termios)."""
+        return (self.flags & T_SCROLL_OPTIM) != 0
+
     def flush(mut self):
         """Flush: move the queued output to the writer side."""
         if len(self.buf.bytes()) > 0:
