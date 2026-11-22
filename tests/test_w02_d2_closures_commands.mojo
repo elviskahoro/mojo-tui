@@ -14,7 +14,7 @@ from std.collections import List
 from std.utils import Variant
 
 from tui.tea.messages import Msg, KEY_UP
-from tui.tea.cmd import Cmd, NoCmd, EmitCmd, TickCmd, QuitCmd
+from tui.tea.cmd import Cmd
 
 
 @fieldwise_init
@@ -97,19 +97,25 @@ def test_w02_d2_02s2_cmd_is_inspectable_data() raises:
 
 
 def test_w02_d2_03s2_cmd_batch_holds_leaf_commands() raises:
-    # W0.2 / README D2 / 03 §3.2: batch is data too — a list of leaf
-    # commands, inspectable without execution. (One level only: a Cmd
-    # variant member holding List[Cmd[A]] is mutually recursive and the
-    # compiler cannot prove Deinitable for the field — see the decision
-    # doc.)
-    comptime Leaf = Variant[NoCmd, EmitCmd[AppMsgUnion], TickCmd, QuitCmd]
-    var leaves = List[Leaf]()
-    var n = NoCmd()
-    leaves.append(Leaf(n^))
-    leaves.append(Leaf(TickCmd(delay_s=0.01)))
-    var batch_cmd = Cmd[AppMsgUnion].batch(leaves^)
-    assert_true(batch_cmd.is_batch())
-    var b = batch_cmd^.take_batch()
+    # W0.2 / README D2 / 03 §3.2: batch is data too — inspectable without
+    # execution. Since W3.2 (02 §4.3 RT-036) the constructor compacts:
+    # none children are dropped and a single valid child is returned as
+    # that command itself.
+    var items = List[Cmd[AppMsgUnion]]()
+    items.append(Cmd[AppMsgUnion].none())
+    items.append(Cmd[AppMsgUnion].tick(0.01))
+    var batch_cmd = Cmd[AppMsgUnion].batch(items^)
+    assert_true(batch_cmd.is_tick())
+    var t = batch_cmd^.take_tick()
+    assert_equal(t.delay_s, 0.01)
+
+    # two valid children stay a batch
+    var two = List[Cmd[AppMsgUnion]]()
+    two.append(Cmd[AppMsgUnion].tick(0.01))
+    two.append(Cmd[AppMsgUnion].quit())
+    var two_cmd = Cmd[AppMsgUnion].batch(two^)
+    assert_true(two_cmd.is_batch())
+    var b = two_cmd^.take_batch()
     assert_equal(len(b.items), 2)
 
 
