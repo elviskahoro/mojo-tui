@@ -51,9 +51,9 @@ yet. Find the golden file behind an item with
 | TERM-139 | ultraviolet | ICH vs IRM. | pending |
 | TERM-155 | ultraviolet | `MoveTo` always sends an absolute sequence. | pending |
 | TERM-099 | ultraviolet | Win32 surrogate pairs. | pending |
-| RT-049 | bubbletea | `Println` in alt screen. | pending |
+| RT-049 | bubbletea | `Println` in alt screen: the golden (print/println_altscreen, tagged DEVIATION) shows upstream still emitting the insert-above sequence; RT-049 says no-op. | D6 deviation — port emits nothing (decided W3.7; tests/test_w37_renderer.mojo test_w37_rt_049_deviation_println_altscreen_noop) |
 | RT-025 | bubbletea | Cancel cause. | pending |
-| RT-123, RT-125, RT-127 | bubbletea | Cite upstream goldens that merge frames; use the new `program/*` goldens. | pending |
+| RT-123, RT-125, RT-127 | bubbletea | Cite upstream goldens that merge frames; use the new `program/*` goldens. | follow the `program/*` goldens (decided W3.7; driven byte-exact in tests/test_w37_renderer.mojo) |
 | CMP-TBL-017 | bubbles | Relies on upstream tests that are skipped. | pending |
 | CMP-VP-019, CMP-VP-030 | bubbles | Wide-character horizontal scroll renders an extra row. | pending |
 | STY-120 | lipgloss | Underline(true) + UnderlineStyle emits both parameters (`4;4`), not one. | spec error — follow golden |
