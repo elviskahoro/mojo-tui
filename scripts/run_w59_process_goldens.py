@@ -17,6 +17,7 @@ Usage: python3 scripts/run_w59_process_goldens.py <pflagproc-binary>
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -33,6 +34,9 @@ RUN_CASES = [
     "exit_n_x.json",
     "exit_nope.json",
     "exit_v_a__b.json",
+    "global_help.json",
+    "global_name_x_rest.json",
+    "global_nope.json",
     "panic_help.json",
     "panic_nope.json",
 ]
@@ -51,8 +55,11 @@ def main() -> int:
     for name in RUN_CASES:
         path = PROCESS / name
         case = json.loads(path.read_text(encoding="utf-8"))
-        argv = [str(proc), case["mode"], *case["argv"]]
-        got = subprocess.run(argv, capture_output=True, text=True)
+        env = {**os.environ, "PFLAGPROC_MODE": case["mode"]}
+        # Exec as `prog`: the global set is named argv[0] (FLG-260) and the
+        # goldens pin "Usage of prog:"; exit/panic modes hardcode "prog".
+        argv = ["prog", *case["argv"]]
+        got = subprocess.run(argv, executable=str(proc), capture_output=True, text=True, env=env)
         for what, got_value, want in (
             ("exit_code", got.returncode, case["exit_code"]),
             ("stdout", got.stdout, case["stdout"]),

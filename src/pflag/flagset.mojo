@@ -21,8 +21,9 @@ ported from upstream `parseArgs`/`parseLongArg`/`parseShortArg`/
 task rules).
 
 Deferred by the work breakdown (and why): value kinds needing the
-gocompat module (§4.13-§4.20, W5.10), usage wrapping (§4.21, W5.11),
-the process-global set (§4.22, W5.11), typed getters (§4.20, W5.10).
+gocompat module (§4.13-§4.20, W5.10), typed getters (§4.20, W5.10),
+the process-global set (§4.22, W5.11 — landed in `tui.pflag.process`).
+Usage wrapping (§4.21) is implemented here as of W5.11.
 
 Toolchain adaptations (Mojo 1.2.0; details and probes in
 docs/decisions/w5-8-pflag-flagset.md):
@@ -1583,13 +1584,17 @@ struct FlagSet:
         return self.flag_usages_wrapped(0)
 
     def flag_usages_wrapped(mut self, cols: Int) raises -> String:
-        """`FlagUsagesWrapped(cols)`.
+        """`FlagUsagesWrapped(cols)` (FLG-242..FLG-252).
 
-        Only `cols == 0` (no wrapping) is implemented in W5.8; column
-        wrapping (FLG-246, FLG-251) lands with W5.11.
+        One line per non-hidden flag in `visit_all` order; the prefix
+        (FLG-243..FLG-245) is column-aligned on **byte** lengths
+        (FLG-246, FLG-254) and the description is wrapped by the port of
+        upstream `wrap`/`wrapN` (FLG-249..FLG-251) — `cols == 0` only
+        re-indents embedded newlines. `flag_usages()` is exactly this
+        at width 0 (FLG-252).
         """
-        if cols != 0:
-            raise Error("pflag: wrapped usage formatting lands with W5.11 (FLG-246)")
+        if cols < 0:
+            raise Error("pflag: flag_usages_wrapped cols must be >= 0")
         var lines = List[String]()
         var maxlen: Int = 0
 
@@ -1644,15 +1649,14 @@ struct FlagSet:
             while i > 0:
                 spacing += " "
                 i -= 1
-            # Fprintln(buf, prefix, spacing, rest) joins with single spaces.
-            out += (
-                String(line[byte=0:sidx])
-                + " "
-                + spacing
-                + " "
-                + String(line[byte = sidx + 1 : line.byte_length()])
-                + "\n"
+            # fmt.Fprintln(buf, prefix, spacing, wrap(maxlen+2, cols, rest)):
+            # operands join with single spaces, the wrapped rest ends the
+            # line. maxlen counts the \x00 marker byte, so the description
+            # column is maxlen+2 (= FLG-246's M+3).
+            var wrapped = _wrap(
+                maxlen + 2, cols, String(line[byte = sidx + 1 : line.byte_length()])
             )
+            out += String(line[byte=0:sidx]) + " " + spacing + " " + wrapped + "\n"
         return out
 
     # -- thin named definers (FLG-285: one generic implementation) ----------
@@ -1977,40 +1981,40 @@ struct FlagSet:
     def bytes_hex(
         mut self,
         name: String,
-        default_value: List[UInt8],
+        var default_value: List[UInt8],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[UInt8]]:
-        return self.add[KBytesHex](name, default_value, usage, short)
+        return self.add[KBytesHex](name, default_value^, usage, short)
 
     def bytes_hex_var(
         mut self,
         cell: Binding[List[UInt8]],
         name: String,
-        default_value: List[UInt8],
+        var default_value: List[UInt8],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KBytesHex](cell, name, default_value, usage, short)
+        return self.add_var[KBytesHex](cell, name, default_value^, usage, short)
 
     def bytes_base64(
         mut self,
         name: String,
-        default_value: List[UInt8],
+        var default_value: List[UInt8],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[UInt8]]:
-        return self.add[KBytesBase64](name, default_value, usage, short)
+        return self.add[KBytesBase64](name, default_value^, usage, short)
 
     def bytes_base64_var(
         mut self,
         cell: Binding[List[UInt8]],
         name: String,
-        default_value: List[UInt8],
+        var default_value: List[UInt8],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KBytesBase64](cell, name, default_value, usage, short)
+        return self.add_var[KBytesBase64](cell, name, default_value^, usage, short)
 
     def time(
         mut self,
@@ -2034,287 +2038,289 @@ struct FlagSet:
     def bool_slice(
         mut self,
         name: String,
-        default_value: List[Bool],
+        var default_value: List[Bool],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[Bool]]:
-        return self.add[KBoolSlice](name, default_value, usage, short)
+        return self.add[KBoolSlice](name, default_value^, usage, short)
 
     def bool_slice_var(
         mut self,
         cell: Binding[List[Bool]],
         name: String,
-        default_value: List[Bool],
+        var default_value: List[Bool],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KBoolSlice](cell, name, default_value, usage, short)
+        return self.add_var[KBoolSlice](cell, name, default_value^, usage, short)
 
     def int_slice(
         mut self,
         name: String,
-        default_value: List[Int],
+        var default_value: List[Int],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[Int]]:
-        return self.add[KIntSlice](name, default_value, usage, short)
+        return self.add[KIntSlice](name, default_value^, usage, short)
 
     def int_slice_var(
         mut self,
         cell: Binding[List[Int]],
         name: String,
-        default_value: List[Int],
+        var default_value: List[Int],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KIntSlice](cell, name, default_value, usage, short)
+        return self.add_var[KIntSlice](cell, name, default_value^, usage, short)
 
     def int32_slice(
         mut self,
         name: String,
-        default_value: List[Int32],
+        var default_value: List[Int32],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[Int32]]:
-        return self.add[KInt32Slice](name, default_value, usage, short)
+        return self.add[KInt32Slice](name, default_value^, usage, short)
 
     def int32_slice_var(
         mut self,
         cell: Binding[List[Int32]],
         name: String,
-        default_value: List[Int32],
+        var default_value: List[Int32],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KInt32Slice](cell, name, default_value, usage, short)
+        return self.add_var[KInt32Slice](cell, name, default_value^, usage, short)
 
     def int64_slice(
         mut self,
         name: String,
-        default_value: List[Int64],
+        var default_value: List[Int64],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[Int64]]:
-        return self.add[KInt64Slice](name, default_value, usage, short)
+        return self.add[KInt64Slice](name, default_value^, usage, short)
 
     def int64_slice_var(
         mut self,
         cell: Binding[List[Int64]],
         name: String,
-        default_value: List[Int64],
+        var default_value: List[Int64],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KInt64Slice](cell, name, default_value, usage, short)
+        return self.add_var[KInt64Slice](cell, name, default_value^, usage, short)
 
     def uint_slice(
         mut self,
         name: String,
-        default_value: List[UInt],
+        var default_value: List[UInt],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[UInt]]:
-        return self.add[KUintSlice](name, default_value, usage, short)
+        return self.add[KUintSlice](name, default_value^, usage, short)
 
     def uint_slice_var(
         mut self,
         cell: Binding[List[UInt]],
         name: String,
-        default_value: List[UInt],
+        var default_value: List[UInt],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KUintSlice](cell, name, default_value, usage, short)
+        return self.add_var[KUintSlice](cell, name, default_value^, usage, short)
 
     def float32_slice(
         mut self,
         name: String,
-        default_value: List[Float32],
+        var default_value: List[Float32],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[Float32]]:
-        return self.add[KFloat32Slice](name, default_value, usage, short)
+        return self.add[KFloat32Slice](name, default_value^, usage, short)
 
     def float32_slice_var(
         mut self,
         cell: Binding[List[Float32]],
         name: String,
-        default_value: List[Float32],
+        var default_value: List[Float32],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KFloat32Slice](cell, name, default_value, usage, short)
+        return self.add_var[KFloat32Slice](cell, name, default_value^, usage, short)
 
     def float64_slice(
         mut self,
         name: String,
-        default_value: List[Float64],
+        var default_value: List[Float64],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[Float64]]:
-        return self.add[KFloat64Slice](name, default_value, usage, short)
+        return self.add[KFloat64Slice](name, default_value^, usage, short)
 
     def float64_slice_var(
         mut self,
         cell: Binding[List[Float64]],
         name: String,
-        default_value: List[Float64],
+        var default_value: List[Float64],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KFloat64Slice](cell, name, default_value, usage, short)
+        return self.add_var[KFloat64Slice](cell, name, default_value^, usage, short)
 
     def duration_slice(
         mut self,
         name: String,
-        default_value: List[GoDuration],
+        var default_value: List[GoDuration],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[GoDuration]]:
-        return self.add[KDurationSlice](name, default_value, usage, short)
+        return self.add[KDurationSlice](name, default_value^, usage, short)
 
     def duration_slice_var(
         mut self,
         cell: Binding[List[GoDuration]],
         name: String,
-        default_value: List[GoDuration],
+        var default_value: List[GoDuration],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KDurationSlice](cell, name, default_value, usage, short)
+        return self.add_var[KDurationSlice](cell, name, default_value^, usage, short)
 
     def ip_slice(
         mut self,
         name: String,
-        default_value: List[IP],
+        var default_value: List[IP],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[IP]]:
-        return self.add[KIPSlice](name, default_value, usage, short)
+        return self.add[KIPSlice](name, default_value^, usage, short)
 
     def ip_slice_var(
         mut self,
         cell: Binding[List[IP]],
         name: String,
-        default_value: List[IP],
+        var default_value: List[IP],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KIPSlice](cell, name, default_value, usage, short)
+        return self.add_var[KIPSlice](cell, name, default_value^, usage, short)
 
     def ip_net_slice(
         mut self,
         name: String,
-        default_value: List[IPNet],
+        var default_value: List[IPNet],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[IPNet]]:
-        return self.add[KIPNetSlice](name, default_value, usage, short)
+        return self.add[KIPNetSlice](name, default_value^, usage, short)
 
     def ip_net_slice_var(
         mut self,
         cell: Binding[List[IPNet]],
         name: String,
-        default_value: List[IPNet],
+        var default_value: List[IPNet],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KIPNetSlice](cell, name, default_value, usage, short)
+        return self.add_var[KIPNetSlice](cell, name, default_value^, usage, short)
 
     def string_slice(
         mut self,
         name: String,
-        default_value: List[String],
+        var default_value: List[String],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[String]]:
-        return self.add[KStringSlice](name, default_value, usage, short)
+        return self.add[KStringSlice](name, default_value^, usage, short)
 
     def string_slice_var(
         mut self,
         cell: Binding[List[String]],
         name: String,
-        default_value: List[String],
+        var default_value: List[String],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KStringSlice](cell, name, default_value, usage, short)
+        return self.add_var[KStringSlice](cell, name, default_value^, usage, short)
 
     def string_array(
         mut self,
         name: String,
-        default_value: List[String],
+        var default_value: List[String],
         usage: String,
         short: String = "",
     ) raises -> Binding[List[String]]:
-        return self.add[KStringArray](name, default_value, usage, short)
+        return self.add[KStringArray](name, default_value^, usage, short)
 
     def string_array_var(
         mut self,
         cell: Binding[List[String]],
         name: String,
-        default_value: List[String],
+        var default_value: List[String],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KStringArray](cell, name, default_value, usage, short)
+        return self.add_var[KStringArray](cell, name, default_value^, usage, short)
 
     def string_to_string(
         mut self,
         name: String,
-        default_value: Dict[String, String],
+        var default_value: Dict[String, String],
         usage: String,
         short: String = "",
     ) raises -> Binding[Dict[String, String]]:
-        return self.add[KStringToString](name, default_value, usage, short)
+        return self.add[KStringToString](name, default_value^, usage, short)
 
     def string_to_string_var(
         mut self,
         cell: Binding[Dict[String, String]],
         name: String,
-        default_value: Dict[String, String],
+        var default_value: Dict[String, String],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KStringToString](cell, name, default_value, usage, short)
+        return self.add_var[KStringToString](cell, name, default_value^, usage, short)
 
     def string_to_int(
         mut self,
         name: String,
-        default_value: Dict[String, Int],
+        var default_value: Dict[String, Int],
         usage: String,
         short: String = "",
     ) raises -> Binding[Dict[String, Int]]:
-        return self.add[KStringToInt](name, default_value, usage, short)
+        return self.add[KStringToInt](name, default_value^, usage, short)
 
     def string_to_int_var(
         mut self,
         cell: Binding[Dict[String, Int]],
         name: String,
-        default_value: Dict[String, Int],
+        var default_value: Dict[String, Int],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KStringToInt](cell, name, default_value, usage, short)
+        return self.add_var[KStringToInt](cell, name, default_value^, usage, short)
 
     def string_to_int64(
         mut self,
         name: String,
-        default_value: Dict[String, Int],
+        var default_value: Dict[String, Int],
         usage: String,
         short: String = "",
-    ) raises -> Binding[Dict[String, Int64]]:
-        return self.add[KStringToInt64](name, default_value, usage, short)
+    ) raises -> Binding[Dict[String, Int]]:
+        # The cell holds Dict[String, Int] by the kind's own choice
+        # (KStringToInt64 in values.mojo: Mojo's Int is 64-bit already).
+        return self.add[KStringToInt64](name, default_value^, usage, short)
 
     def string_to_int64_var(
         mut self,
         cell: Binding[Dict[String, Int]],
         name: String,
-        default_value: Dict[String, Int],
+        var default_value: Dict[String, Int],
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KStringToInt64](cell, name, default_value, usage, short)
+        return self.add_var[KStringToInt64](cell, name, default_value^, usage, short)
 
 
 # ---------------------------------------------------------------------------
@@ -2330,6 +2336,116 @@ def _find_marker(line: String) -> Int:
             return i
         i += 1
     return n
+
+
+def _spaces(n: Int) -> String:
+    """`strings.Repeat(" ", n)`."""
+    var out = String()
+    var i: Int = 0
+    while i < n:
+        out += " "
+        i += 1
+    return out
+
+
+def _replace_nl_indent(s: String, spaces: String) -> String:
+    """`strings.ReplaceAll(s, "\n", "\n"+spaces)`, byte-safe: slices are
+    copied verbatim so multi-byte UTF-8 survives (FLG-249/FLG-251)."""
+    var out = String()
+    var start: Int = 0
+    var n = s.byte_length()
+    var p = s.unsafe_ptr()
+    var i: Int = 0
+    while i < n:
+        if Int(p[unsafe_offset=i]) == 10:
+            out += String(s[byte=start:i]) + "\n" + spaces
+            start = i + 1
+        i += 1
+    out += String(s[byte=start:n])
+    return out
+
+
+def _wrap_n(i: Int, slop: Int, s: String) -> Tuple[String, String]:
+    """Upstream `wrapN(i, slop, s)` (FLG-251), byte semantics.
+
+    Splits `s` into an initial chunk up to `i` bytes (going `slop` over
+    when that covers the whole rest) and the remainder; breaks at the
+    last space/tab/newline in the first `i` bytes, an earlier newline
+    winning, and an over-wide word is emitted alone.
+    """
+    var n = s.byte_length()
+    if i + slop > n:
+        return (s, "")
+    var p = s.unsafe_ptr()
+    # w: last index in [0, i) of ' ', '\t' or '\n' (LastIndexAny).
+    var w: Int = -1
+    var k: Int = i - 1
+    while k >= 0:
+        var b = Int(p[unsafe_offset=k])
+        if b == 32 or b == 9 or b == 10:
+            w = k
+            break
+        k -= 1
+    if w <= 0:
+        # No break in the first i bytes: emit the over-wide word alone
+        # and continue after the next whitespace (IndexAny).
+        var nxt: Int = -1
+        k = 0
+        while k < n:
+            var b = Int(p[unsafe_offset=k])
+            if b == 32 or b == 9 or b == 10:
+                nxt = k
+                break
+            k += 1
+        if nxt <= 0:
+            return (s, "")
+        return (String(s[byte=0:nxt]), String(s[byte = nxt + 1 : n]))
+    # nl: last '\n' in [0, i) (LastIndex); an earlier newline wins.
+    var nl: Int = -1
+    k = i - 1
+    while k >= 0:
+        if Int(p[unsafe_offset=k]) == 10:
+            nl = k
+            break
+        k -= 1
+    if nl > 0 and nl < w:
+        return (String(s[byte=0:nl]), String(s[byte = nl + 1 : n]))
+    return (String(s[byte=0:w]), String(s[byte = w + 1 : n]))
+
+
+def _wrap(i: Int, w: Int, s: String) -> String:
+    """Upstream `wrap(i, w, s)` (FLG-249/FLG-250/FLG-251).
+
+    Wraps `s` to width `w` with continuation indent `i`; `w == 0` only
+    re-indents embedded newlines. Widths too narrow for a 24-column
+    description fall back to indent 16, then to no wrapping at all.
+    """
+    if w == 0:
+        return _replace_nl_indent(s, _spaces(i))
+    var indent = i
+    var ii = i
+    var wrapw = w - i
+    var r = String()
+    if wrapw < 24:
+        # Not enough space: wrap as a block on the next line at 16.
+        ii = 16
+        wrapw = w - ii
+        r += "\n" + _spaces(ii)
+    if wrapw < 24:
+        # Still not enough: keep the caller's indent, no wrapping.
+        return _replace_nl_indent(s, _spaces(indent))
+    # 5 bytes of slop avoid short orphan words on the final line.
+    var slop = 5
+    wrapw = wrapw - slop
+    var cur_indent = _spaces(ii)
+    var pair = _wrap_n(wrapw, slop, s)
+    r += _replace_nl_indent(pair[0], cur_indent)
+    var rest = pair[1]
+    while rest != "":
+        pair = _wrap_n(wrapw, slop, rest)
+        r += "\n" + cur_indent + _replace_nl_indent(pair[0], cur_indent)
+        rest = pair[1]
+    return r
 
 
 def unquote_usage(fr: FlagRef) -> Tuple[String, String]:
