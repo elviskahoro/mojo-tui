@@ -8,7 +8,8 @@ file's docstring and docs/decisions/w0-2-commands-callbacks-threads.md for
 why everything lives in this module and why the producer thread receives
 the queue pointer directly.
 
-Run: pixi run mojo run -I . examples/countdown.mojo
+Run: mkdir -p build && ln -sfn ../src build/tui
+     pixi run mojo run -I build -I . examples/countdown.mojo
 """
 
 from std.ffi import external_call, c_int
@@ -24,6 +25,7 @@ from tui.tea.queue import MsgQueue
 
 # ---- the app's own message union (D1) --------------------------------------
 
+
 @fieldwise_init
 struct LiftoffMsg(Copyable, Movable):
     """App message: the countdown reached zero (round-trips through a command)."""
@@ -38,6 +40,7 @@ comptime TICK_INTERVAL_S = 0.02
 
 
 # ---- the model ---------------------------------------------------------------
+
 
 @fieldwise_init
 struct CountdownModel(Copyable, Movable):
@@ -78,6 +81,7 @@ def countdown_view(model: CountdownModel) raises -> String:
 
 # ---- the ticker thread -----------------------------------------------------
 
+
 def countdown_ticker_entry(arg: VoidPtr) -> VoidPtr:
     """Producer thread: START ticks at TICK_INTERVAL_S, then goes quiet."""
     var q = arg.unsafe_bitcast[MsgQueue[Msg[CountdownMsg]]]()
@@ -92,9 +96,9 @@ def countdown_ticker_entry(arg: VoidPtr) -> VoidPtr:
 
 def start_ticker(arg: VoidPtr) raises -> I64:
     var tid_slot = stack_allocation[1, I64]()
-    var rc = external_call[
-        "pthread_create", c_int
-    ](tid_slot, Optional[VoidPtr](None), countdown_ticker_entry, arg)
+    var rc = external_call["pthread_create", c_int](
+        tid_slot, Optional[VoidPtr](None), countdown_ticker_entry, arg
+    )
     if rc != 0:
         raise Error("pthread_create(ticker) failed: " + String(rc))
     return tid_slot[]
@@ -102,14 +106,11 @@ def start_ticker(arg: VoidPtr) raises -> I64:
 
 # ---- the main-thread loop --------------------------------------------------
 
+
 def run_countdown_loop(
     var model: CountdownModel,
-    msg_queue: Pointer[
-        mut=True, MsgQueue[Msg[CountdownMsg]], MutUntrackedOrigin
-    ],
-    cmd_queue: Pointer[
-        mut=True, MsgQueue[Cmd[CountdownMsg]], MutUntrackedOrigin
-    ],
+    msg_queue: Pointer[mut=True, MsgQueue[Msg[CountdownMsg]], MutUntrackedOrigin],
+    cmd_queue: Pointer[mut=True, MsgQueue[Cmd[CountdownMsg]], MutUntrackedOrigin],
     deadline_s: Float64,
 ) raises -> CountdownModel:
     var deadline_ns = now_ns() + Int(deadline_s * 1_000_000_000.0)
@@ -135,14 +136,13 @@ def run_countdown_loop(
 
 # ---- wire it all up --------------------------------------------------------
 
+
 def main() raises:
     var msg_q = MsgQueue[Msg[CountdownMsg]]()
     var cmd_q = MsgQueue[Cmd[CountdownMsg]]()
 
     var msg_q_arg = (
-        Pointer(to=msg_q)
-        .unsafe_origin_cast[MutUntrackedOrigin]()
-        .unsafe_bitcast[I64]()
+        Pointer(to=msg_q).unsafe_origin_cast[MutUntrackedOrigin]().unsafe_bitcast[I64]()
     )
     var t_ticker = start_ticker(msg_q_arg)
 
