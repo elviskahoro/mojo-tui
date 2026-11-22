@@ -63,7 +63,32 @@ struct QuitMsg(Copyable, Movable):
     var code: Int
 
 
-comptime SystemMsg = Variant[KeyMsg, WindowSizeMsg, TickMsg, QuitMsg]
+struct InterruptMsg(Copyable, Movable):
+    """SIGINT reached the program (RT-064); the loop turns it into an
+    interrupt exit like upstream's ErrInterrupted."""
+
+    def __init__(out self):
+        pass
+
+
+struct SuspendMsg(Copyable, Movable):
+    """Ask the program to suspend (RT-061); POSIX-only — on a platform
+    without suspend it is ignored (RT-062, vacuous in this port)."""
+
+    def __init__(out self):
+        pass
+
+
+struct ResumeMsg(Copyable, Movable):
+    """The program resumed after a suspend (RT-061)."""
+
+    def __init__(out self):
+        pass
+
+
+comptime SystemMsg = Variant[
+    KeyMsg, WindowSizeMsg, TickMsg, QuitMsg, InterruptMsg, SuspendMsg, ResumeMsg
+]
 
 
 @fieldwise_init
@@ -101,6 +126,18 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
         return Msg[Self.A](SystemMsg(QuitMsg(code=code)))
 
     @staticmethod
+    def interrupt() -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(InterruptMsg()))
+
+    @staticmethod
+    def suspend() -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(SuspendMsg()))
+
+    @staticmethod
+    def resume() -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(ResumeMsg()))
+
+    @staticmethod
     def app(var a: Self.A) -> Msg[Self.A]:
         return Msg[Self.A](a^)
 
@@ -131,6 +168,21 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
         if not self._v.isa[SystemMsg]():
             return False
         return self._v.unsafe_get[SystemMsg]().isa[QuitMsg]()
+
+    def is_interrupt(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[InterruptMsg]()
+
+    def is_suspend(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[SuspendMsg]()
+
+    def is_resume(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[ResumeMsg]()
 
     # ---- consuming accessors (move the message out) -----------------------
 

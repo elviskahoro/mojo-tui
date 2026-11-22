@@ -25,8 +25,9 @@ Design notes:
 """
 
 from std.collections import List
-from std.ffi import external_call, c_int
+from std.ffi import c_int, c_ulong, external_call
 from std.memory import stack_allocation
+from std.sys import CompilationTarget
 from std.time import perf_counter_ns
 
 comptime I64 = Scalar[DType.int64]
@@ -143,6 +144,71 @@ def restore(fd: Int, mut state: TermiosState) raises:
     var rc = external_call["tcsetattr", c_int](c_int(fd), c_int(TCSANOW), state._ptr())
     if rc != 0:
         raise Error("termios restore failed with code " + String(rc))
+
+
+# ---------------------------------------------------------------------------
+# Window size (x/term GetSize; consumed by tui.tea W3.4)
+
+
+comptime TIOCGWINSZ = 0x5413 if CompilationTarget.is_linux() else 0x40087468
+comptime TIOCSWINSZ = 0x5414 if CompilationTarget.is_linux() else 0x80087467
+
+
+def window_size_fd(fd: Int) raises -> Tuple[Int, Int]:
+    """`x/term.GetSize`: (width, height) of the terminal on `fd`.
+
+    `ioctl(fd, TIOCGWINSZ, &ws)` with the four `unsigned short` fields of
+    `struct winsize` read through a 16-byte stack buffer. `ioctl` is
+    variadic, so the call goes through `num_fixed_args=2` (the first two
+    arguments are the fixed ones; the pointer rides in the variadic slot
+    — without the flag the JIT marshals it wrong and the kernel sees a
+    garbage pointer, EFAULT). Raises on any non-tty/invalid fd.
+    """
+    var ws = stack_allocation[2, I64]()  # 4 x uint16
+    var rc = external_call["ioctl", c_int, num_fixed_args=2](
+        c_int(fd), c_ulong(TIOCGWINSZ), ws.unsafe_bitcast[I64]()
+    )
+    if rc != 0:
+        raise Error("could not get window size: ioctl failed")
+    var w16 = ws.unsafe_bitcast[I16]()
+    # struct winsize: ws_row, ws_col, ws_xpixel, ws_ypixel
+    return (Int(w16[unsafe_offset=1]), Int(w16[unsafe_offset=0]))
+
+
+def set_window_size_fd(fd: Int, width: Int, height: Int) raises:
+    """`ioctl(fd, TIOCSWINSZ, &ws)` — test driver: set a pty's size.
+
+    Setting the winsize of a pty delivers SIGWINCH to its foreground
+    process group; tests that only need the queryable size (not the
+    signal) call this directly.
+    """
+    var ws = stack_allocation[2, I64]()
+    var w16 = ws.unsafe_bitcast[I16]()
+    w16[unsafe_offset=0] = I16(height)  # ws_row
+    w16[unsafe_offset=1] = I16(width)  # ws_col
+    w16[unsafe_offset=2] = I16(0)
+    w16[unsafe_offset=3] = I16(0)
+    var rc = external_call["ioctl", c_int, num_fixed_args=2](
+        c_int(fd), c_ulong(TIOCSWINSZ), ws.unsafe_bitcast[I64]()
+    )
+    if rc != 0:
+        raise Error("could not set window size: ioctl failed")
+
+
+def termios_lflag(fd: Int) raises -> Int:
+    """The c_lflag word of `fd`'s termios (verification helper: raw mode
+    must clear ISIG so ctrl+c is a keystroke, not a signal — RT-067).
+
+    Layout differs: macOS `tcflag_t` is 64-bit (lflag = word 3), Linux
+    32-bit flags pack c_cflag/c_lflag into word 1 (lflag = high half).
+    """
+    var state = termios_snapshot(fd)
+    if CompilationTarget.is_linux():
+        return Int(state._bytes[1] >> 32) & 0xFFFFFFFF
+    return Int(state._bytes[3]) & 0xFFFFFFFF
+
+
+comptime ISIG_FLAG = 0x1 if CompilationTarget.is_linux() else 0x80
 
 
 # ---------------------------------------------------------------------------

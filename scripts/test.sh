@@ -42,3 +42,11 @@ echo "==> mojo build -I build cmd/pflagproc/main.mojo -o build/pflagproc"
 mojo build -I build cmd/pflagproc/main.mojo -o build/pflagproc
 python3 scripts/run_w59_process_goldens.py build/pflagproc
 echo "pflag process golden checks: 8 file(s) compared"
+
+# W3.4 suspend harness (task W3.4, RT-061): SIGTSTP stops the whole
+# process group, so the suspend sequence must run in an isolated child.
+# tests/test_w34_suspend.mojo spawns this binary with
+# POSIX_SPAWN_SETPGROUP, observes the stop with waitpid(WUNTRACED), and
+# resumes it with SIGCONT.
+echo "==> mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend"
+mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend
