@@ -42,3 +42,12 @@ echo "==> mojo build -I build cmd/pflagproc/main.mojo -o build/pflagproc"
 mojo build -I build cmd/pflagproc/main.mojo -o build/pflagproc
 python3 scripts/run_w59_process_goldens.py build/pflagproc
 echo "pflag process golden checks: 8 file(s) compared"
+
+# W3.5 panic/cleanup (RT-082, D7): the atexit tty-restore hook cannot be
+# observed from inside a Mojo test process (a test cannot inspect termios
+# after its own exit), so cmd/teaexit runs as a real subprocess under a
+# fresh pty and scripts/run_w35_pty_checks.py asserts the hook restored
+# the terminal (mirrors the W5.9 subprocess-golden pattern above).
+echo "==> mojo build -I build cmd/teaexit/main.mojo -o build/teaexit"
+mojo build -I build cmd/teaexit/main.mojo -o build/teaexit
+python3 scripts/run_w35_pty_checks.py build/teaexit

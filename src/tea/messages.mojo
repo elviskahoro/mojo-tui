@@ -151,3 +151,15 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
         if not sys.isa[TickMsg]():
             raise Error("Msg.take_tick on a non-TickMsg message")
         return sys^.unwrap[TickMsg]()
+
+    def take_window(deinit self) raises -> WindowSizeMsg:
+        var sys = self._v^.unwrap[SystemMsg]()
+        if not sys.isa[WindowSizeMsg]():
+            raise Error("Msg.take_window on a non-WindowSizeMsg message")
+        return sys^.unwrap[WindowSizeMsg]()
+
+    def take_quit(deinit self) raises -> QuitMsg:
+        var sys = self._v^.unwrap[SystemMsg]()
+        if not sys.isa[QuitMsg]():
+            raise Error("Msg.take_quit on a non-QuitMsg message")
+        return sys^.unwrap[QuitMsg]()
