@@ -55,7 +55,12 @@ struct WindowSizeMsg(Copyable, Movable):
 
 @fieldwise_init
 struct TickMsg(Copyable, Movable):
-    """Timer fire; `at_ns` is the scheduled fire time (perf_counter_ns clock)."""
+    """Timer fire (02-runtime §4.3): `at_ns` is the *scheduled* fire time
+    on the clock the arming command used — the monotonic `now_ns()` clock
+    for `Cmd.tick` (deadline = construction + delay, RT-043) and the
+    epoch `wall_ns()` clock for `Cmd.every` (deadline = next wall-clock
+    multiple of the interval, RT-044). Delivered exactly once per
+    command; repetition is the app re-arming from `update` (RT-045)."""
 
     var at_ns: Int
 

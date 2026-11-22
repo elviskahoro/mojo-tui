@@ -39,8 +39,27 @@ comptime NULL = Optional[VoidPtr](None)
 
 
 def now_ns() -> Int:
-    """Nanosecond clock (used for tick timestamps and loop deadlines)."""
+    """Nanosecond monotonic clock (tick deadlines and loop timeouts)."""
     return perf_counter_ns()
+
+
+def wall_ns() -> Int:
+    """Wall-clock nanoseconds since the Unix epoch (gettimeofday).
+
+    Used by `every` (02-runtime §4.3 RT-044), which aligns its fire time
+    to a wall-clock multiple of the interval; `now_ns()` is monotonic and
+    has no epoch, so it cannot express that alignment. `gettimeofday` is
+    called through the same 32-bit `tv_usec` view as `RawCond.wait_timeout`
+    (Darwin's `struct timeval` packs a 32-bit usec after the 64-bit sec;
+    reading the whole slot drags in padding garbage).
+    """
+    comptime I32 = Scalar[DType.int32]
+    var ts = stack_allocation[2, I64]()
+    _ = external_call["gettimeofday", c_int](ts, NULL)
+    var t32 = ts.unsafe_bitcast[I32]()
+    var sec = ts[unsafe_offset=0]
+    var usec = Int(t32[unsafe_offset=2])
+    return Int(sec) * 1_000_000_000 + usec * 1_000
 
 
 def join_thread(id: I64) raises:
