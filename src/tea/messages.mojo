@@ -120,6 +120,21 @@ struct EnvMsg(Copyable, Movable):
         return ("", False)
 
 
+@fieldwise_init
+struct SuspendMsg(Copyable, Movable):
+    """Ask the program to suspend (RT-061); POSIX-only — on a platform
+    without suspend it is ignored (RT-062, vacuous in this port)."""
+
+    pass
+
+
+@fieldwise_init
+struct ResumeMsg(Copyable, Movable):
+    """The program resumed after a suspend (RT-061)."""
+
+    pass
+
+
 comptime SystemMsg = Variant[
     KeyMsg,
     WindowSizeMsg,
@@ -128,6 +143,8 @@ comptime SystemMsg = Variant[
     InterruptMsg,
     ColorProfileMsg,
     EnvMsg,
+    SuspendMsg,
+    ResumeMsg,
 ]
 
 
@@ -178,6 +195,15 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
         return Msg[Self.A](SystemMsg(EnvMsg(environ=environ^)))
 
     @staticmethod
+    @staticmethod
+    def suspend() -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(SuspendMsg()))
+
+    @staticmethod
+    def resume() -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(ResumeMsg()))
+
+    @staticmethod
     def app(var a: Self.A) -> Msg[Self.A]:
         return Msg[Self.A](a^)
 
@@ -223,6 +249,16 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
         if not self._v.isa[SystemMsg]():
             return False
         return self._v.unsafe_get[SystemMsg]().isa[EnvMsg]()
+
+    def is_suspend(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[SuspendMsg]()
+
+    def is_resume(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[ResumeMsg]()
 
     # ---- consuming accessors (move the message out) -----------------------
 
