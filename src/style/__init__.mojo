@@ -210,3 +210,14 @@ from tui.style.table import (
     new_string_data,
     table_filter,
 )
+from tui.style.canvas import (
+    Canvas,
+    Compositor,
+    Layer,
+    LayerHit,
+    empty_hit,
+    new_canvas,
+    new_compositor,
+    new_layer,
+    nil_layer,
+)

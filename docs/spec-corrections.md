@@ -34,11 +34,11 @@ yet. Find the golden file behind an item with
 | LOG-068, LOG-087 | log | Tabs become spaces. | pending |
 | LOG-102 | log | JSON writes `\b` and `\f`. | pending |
 | LOG-112 | log | Duration and Time encoding; an empty slog group produces invalid JSON. | pending |
-| STY-191 | lipgloss | The z-order sort is not stable. | pending |
+| STY-191 | lipgloss | The z-order sort is not stable. | D6 deviation — fixed (W2.8) |
 | STY-TREE-001 | lipgloss | Tree `Child` drops arguments. | pending |
 | STY-TBL-020 | lipgloss | Table `At` panics on negative indices. | pending |
 | STY-050 | lipgloss | The profile writer rewrites SGR. | spec error — follow golden (decided W2.3) |
-| STY-194, STY-195 | lipgloss | Layers are clipped at any offset away from (0,0). | pending |
+| STY-194, STY-195 | lipgloss | Layers are clipped at any offset away from (0,0). | spec error — follow golden (decided W2.8) |
 | STY-057 | lipgloss | The requirement says the property bitset "MUST hold at least 54 keys"; the pinned upstream (lipgloss a79c946) defines 50 prop keys (bold..linkParams, bits 0-49), and `attrs_test.go` pins the 64-bit-ness (bool props at bit index >= 32 round-trip), not a count. | spec error — follow golden (decided W2.4) |
 | FORM-168 | huh | The error is cleared by FORM-169 before it shows. | pending |
 | FORM-072 | huh | The spinner appears only after 25 ms. | pending |
@@ -307,3 +307,42 @@ Notes:
   in `tests/test_w16_replies.mojo` (`test_w16_term_099_win32_input_mode`
   and the split-reads over-report marker check). Upstream the owner
   should describe the two-layer behaviour and the over-report explicitly.
+
+- **STY-191 (decided W2.8, task elviskahoro/tui#30):** D6 deviation —
+  fixed. Upstream's `Compositor.flatten` sorts with `slices.SortFunc`,
+  which is unstable, so equal-z layers draw in an unspecified order; the
+  golden `tests/goldens/lipgloss/layer/mixed_z_many.golden` (40 layers
+  at (0,0) with z=i%3) pinned Go's pdqsort artifact `R` (M17), while
+  STY-191 MUSTs a stable sort and the generator's own
+  `layer/hit.json` field `mixed_z_many_stable_expectation` records the
+  intended winner `M38`. The port implements the stable order
+  (equal z keeps flatten order, so the last-added equal-z layer draws on
+  top and wins `Hit`; `src/style/canvas.mojo` `_flatten`), and the two
+  golden fields that pinned the unstable artifacts are replaced with the
+  fixed expectations: `mixed_z_many.golden` holds `M` and `hit.json`'s
+  `mixed_z_many_hit_0_0` holds `M38` (MANIFEST rows tagged DEVIATION).
+  `equal_z_many` already matched the stable order (`D`, `L29`).
+  Verified by `tests/test_w28_layer.mojo`
+  (`test_w28_sty_191_flatten_stable_sort_and_bounds`,
+  `test_w28_all_layer_goldens`). Upstream fix: replace
+  `slices.SortFunc` with `slices.SortStableFunc` in lipgloss `layer.go`
+  `flatten` at a79c946.
+
+- **STY-194, STY-195 (decided W2.8, task elviskahoro/tui#30):** spec
+  error — follow golden. `Compositor.Render` sizes its canvas
+  `bounds.Dx() x bounds.Dy()` rooted at (0,0) while layers draw at their
+  absolute bounds, so anything outside that window is clipped — negative
+  coordinates (`layer/negative_offset.golden`,
+  `layer/only_negative.golden`) and, less obviously, positive offsets
+  past the bounds size (`layer/positive_offset_only.golden` renders
+  blank; the GC layer at absolute (7,7) is lost in
+  `layer/children_offsets.golden`). The spec prose already says "keep
+  parity" (STY-195) and STY-194's canvas-sizing sentence is exactly what
+  upstream does, so the port keeps the behaviour
+  (`src/style/canvas.mojo` `Compositor.render`), pinned byte for byte by
+  the goldens in `tests/test_w28_layer.mojo`
+  (`test_w28_sty_194_render_canvas_sizing_and_refresh`,
+  `test_w28_sty_195_negative_offsets_clip`). Upstream fix: clarify 01
+  §4.16 STY-194 that the bounds-sized canvas is rooted at (0,0) and
+  layer draws are not translated by `bounds.Min`, so content outside
+  `[0, Dx) x [0, Dy)` is clipped at any offset.

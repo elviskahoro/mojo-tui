@@ -256,9 +256,9 @@ join/horizontal.json	STY-165,STY-170,STY-177	JoinHorizontal(pos, ...) incl. Test
 join/vertical.json	STY-166,STY-170,STY-177	JoinVertical(pos, ...) incl. TestJoinVertical cases
 layer/children_offsets.golden	STY-188,STY-191	nested children: offsets summed, z not summed
 layer/equal_z_many.golden	STY-191,STY-193	30 layers at (0,0) with equal z; stable sort shows the last added (D)
-layer/hit.json	STY-188,STY-189,STY-190,STY-191,STY-193	Compositor.Hit over a grid, bounds, layer sizes, GetLayer, MaxZ, nil-child panic
+layer/hit.json	STY-188,STY-189,STY-190,STY-191,STY-193	Compositor.Hit over a grid, bounds, layer sizes, GetLayer, MaxZ, nil-child panic. DEVIATION (D6, decided in tui W2.8): mixed_z_many_hit_0_0 is the fixed stable-sort expectation M38 (upstream's unstable sort hit M17); every other field is upstream behaviour
 layer/hit_scene.golden	STY-192,STY-194	scene used by layer/hit.json
-layer/mixed_z_many.golden	STY-191,STY-193	40 layers at (0,0) with z=i%3; upstream slices.SortFunc is unstable and shows R (M17) where the stable sort required by STY-191 gives M (M38)
+layer/mixed_z_many.golden	STY-191,STY-193	40 layers at (0,0) with z=i%3. DEVIATION (D6, decided in tui W2.8): upstream slices.SortFunc is unstable and showed R (M17); STY-191 MUSTs a stable sort, so the port draws M (M38, the last z=2 layer in flatten order) and this golden holds the fixed expectation
 layer/negative_offset.golden	STY-195	layer at negative offset (canvas origin 0,0 clips)
 layer/only_negative.golden	STY-195	only layer at negative offset
 layer/overlap_z.golden	STY-191,STY-192,STY-194	two overlapping boxes, second has higher z
