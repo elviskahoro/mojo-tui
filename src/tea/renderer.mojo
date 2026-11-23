@@ -74,10 +74,8 @@ from tui.term.renderer import (
 from tui.term.screen import (
     HIDE_CURSOR,
     RESET_MODE_ALT_SCREEN,
-    RESET_MODE_BRACKETED_PASTE,
     RESET_MODE_SYNCHRONIZED_OUTPUT,
     SET_MODE_ALT_SCREEN,
-    SET_MODE_BRACKETED_PASTE,
     SET_MODE_SYNCHRONIZED_OUTPUT,
     SET_TAB_EVERY_8_COLUMNS,
     SHOW_CURSOR,
@@ -90,6 +88,8 @@ from tui.term.width import GRAPHEME_WIDTH, WidthMethod
 
 # --- sequences not owned by tui.term (x/ansi v0.11.9 mode.go / kitty.go) ------
 
+comptime SET_MODE_BRACKETED_PASTE = "\x1b[?2004h"  # SetModeBracketedPaste
+comptime RESET_MODE_BRACKETED_PASTE = "\x1b[?2004l"  # ResetModeBracketedPaste
 comptime SET_MODE_FOCUS_EVENT = "\x1b[?1004h"  # SetModeFocusEvent
 comptime RESET_MODE_FOCUS_EVENT = "\x1b[?1004l"  # ResetModeFocusEvent
 
