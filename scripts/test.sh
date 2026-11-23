@@ -11,6 +11,14 @@ shopt -s nullglob
 mkdir -p build
 ln -sfn ../src build/tui
 
+# W3.4 suspend harness (task W3.4, RT-061): SIGTSTP stops the whole
+# process group, so the suspend sequence must run in an isolated child.
+# tests/test_w34_suspend.mojo spawns this binary with
+# POSIX_SPAWN_SETPGROUP, observes the stop with waitpid(WUNTRACED), and
+# resumes it with SIGCONT.
+echo "==> mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend"
+mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend
+
 ran=0
 for test_file in tests/test_*.mojo; do
     ran=$((ran + 1))
@@ -67,14 +75,6 @@ echo "==> mojo build -I build cmd/cobraproc/main.mojo -o build/cobraproc"
 mojo build -I build cmd/cobraproc/main.mojo -o build/cobraproc
 python3 scripts/run_w512_process_goldens.py build/cobraproc
 echo "cobra process golden checks: 2 mode(s) compared"
-
-# W3.4 suspend harness (task W3.4, RT-061): SIGTSTP stops the whole
-# process group, so the suspend sequence must run in an isolated child.
-# tests/test_w34_suspend.mojo spawns this binary with
-# POSIX_SPAWN_SETPGROUP, observes the stop with waitpid(WUNTRACED), and
-# resumes it with SIGCONT.
-echo "==> mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend"
-mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend
 
 # W3.5 panic/cleanup (RT-082, D7): the atexit tty-restore hook cannot be
 # observed from inside a Mojo test process (a test cannot inspect termios
