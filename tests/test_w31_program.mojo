@@ -1336,6 +1336,10 @@ def test_w31_rt_028_cancel_during_batch_no_deadlock() raises:
     var res = p.run(Optional[Rec](new_rec()), init_batch, inc_update, rec_view)
     var elapsed_ms = (now_ns() - start) // 1_000_000
     join(tid)
+    # Keep the token alive until the canceller thread has finished: Mojo
+    # destroys a value after its last use, which would free the block the
+    # canceller writes to and let the allocator reuse it.
+    _ = token.is_cancelled()
     assert_true(res.err() is not None, "RT-028: cancelled error")
     assert_true(res.err().value().is_context_canceled(), "RT-028: context canceled")
     assert_true(elapsed_ms < 2000, "RT-028: no deadlock (prompt return)")
