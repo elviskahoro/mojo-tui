@@ -67,10 +67,13 @@ func genCanvas() {
 	addS("canvas/set_cell_wide.golden", "STY-185", "SetCell with a wide cell", c.Render())
 
 	// Compositor scenes.
+	sceneRender := func(name, reqs, desc, render string, comp *lipgloss.Compositor) *lipgloss.Compositor {
+		addS("layer/"+name+".golden", reqs, desc, render)
+		return comp
+	}
 	scene := func(name, reqs, desc string, layers ...*lipgloss.Layer) *lipgloss.Compositor {
 		comp := lipgloss.NewCompositor(layers...)
-		addS("layer/"+name+".golden", reqs, desc, comp.Render())
-		return comp
+		return sceneRender(name, reqs, desc, comp.Render(), comp)
 	}
 	scene("single", "STY-191,STY-194", "one layer", lipgloss.NewLayer(box("hi", "#FF0000")))
 	scene("overlap_z", "STY-191,STY-192,STY-194", "two overlapping boxes, second has higher z",
@@ -114,8 +117,20 @@ func genCanvas() {
 	for i := 0; i < 40; i++ {
 		mixed = append(mixed, lipgloss.NewLayer(fmt.Sprintf("%c", 'A'+rune(i%26))).ID(fmt.Sprintf("M%02d", i)).Z(i%3))
 	}
-	compMixed := scene("mixed_z_many", "STY-191,STY-193", "40 layers at (0,0) with z=i%3; upstream slices.SortFunc is unstable and shows R (M17) where the stable sort required by STY-191 gives M (M38)", mixed...)
-	hitMixed := compMixed.Hit(0, 0)
+	// D6 deviation (decided in tui W2.8): upstream's slices.SortFunc is unstable
+	// and shows R (M17); STY-191 MUSTs a stable sort, so the golden holds the
+	// stable expectation: the last layer with the highest z. Computed here, not
+	// taken from upstream's output.
+	stableID, stableRender := "", ""
+	for i := range mixed {
+		if i%3 == 2 {
+			stableID = fmt.Sprintf("M%02d", i)
+			stableRender = fmt.Sprintf("%c", 'A'+rune(i%26))
+		}
+	}
+	sceneRender("mixed_z_many", "STY-191,STY-193",
+		"40 layers at (0,0) with z=i%3. DEVIATION (D6, decided in tui W2.8): upstream slices.SortFunc is unstable and showed R (M17); STY-191 MUSTs a stable sort, so the port draws M (M38, the last z=2 layer in flatten order) and this golden holds the fixed expectation",
+		stableRender, lipgloss.NewCompositor(mixed...))
 
 	// Hit testing + layer queries.
 	root := lipgloss.NewLayer("root").ID("root")
@@ -167,7 +182,7 @@ func genCanvas() {
 		lipgloss.NewLayer("x").AddLayers(lipgloss.NewLayer("y"), nil)
 		return ""
 	}()
-	addJSON("layer/hit.json", "STY-188,STY-189,STY-190,STY-191,STY-193", "Compositor.Hit over a grid, bounds, layer sizes, GetLayer, MaxZ, nil-child panic", map[string]any{
+	addJSON("layer/hit.json", "STY-188,STY-189,STY-190,STY-191,STY-193", "Compositor.Hit over a grid, bounds, layer sizes, GetLayer, MaxZ, nil-child panic. DEVIATION (D6, decided in tui W2.8): mixed_z_many_hit_0_0 is the fixed stable-sort expectation M38 (upstream's unstable sort hit M17); every other field is upstream behaviour", map[string]any{
 		"bounds":                          []int{bd.Min.X, bd.Min.Y, bd.Max.X, bd.Max.Y},
 		"hits":                            hits,
 		"layers":                          []layerInfo{li(root), li(a), li(b), li(child), li(anon)},
@@ -179,8 +194,8 @@ func genCanvas() {
 		"add_nil_layer_panic":             nilPanic,
 		"equal_z_many_hit_0_0":            hitMany.ID(),
 		"equal_z_many_render":             compMany.Render(),
-		"mixed_z_many_hit_0_0":            hitMixed.ID(),
-		"mixed_z_many_stable_expectation": "M38",
+		"mixed_z_many_hit_0_0":            stableID,
+		"mixed_z_many_stable_expectation": stableID,
 	})
 
 	// Refresh after mutation.
