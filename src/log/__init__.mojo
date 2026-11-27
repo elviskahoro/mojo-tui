@@ -1,1 +1,3 @@
-"""tui.log: logging (Charm log). Implemented from scratch in Mojo; upstream is read for behaviour only."""
+"""tui.log: logging (Charm log)."""
+
+from tui.log.level import Level, parse_level
