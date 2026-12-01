@@ -2,9 +2,10 @@
 # review prompt; use it to encode deliberate house decisions so the reviewer
 # stops re-flagging them.
 
-# Review with the pi agent via Fireworks (needs FIREWORKS_API_KEY in the env).
+# Review with the pi agent via the Vercel AI Gateway (the package overrides the
+# model per attempt from the code-review vault's GATEWAY_MODELS).
 agent = "pi"
-model = "fireworks/accounts/fireworks/models/glm-5p3-flash"
+model = "vercel/deepseek/deepseek-v4.1-flash-1017"
 
 review_guidelines = """
 - `pixi.lock` is committed on purpose and `pixi install --locked` in CI proves
