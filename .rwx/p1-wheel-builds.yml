@@ -1,0 +1,89 @@
+# RWX build config for multi-platform wheel builds (P1)
+# Builds tui-tone, tui-charmtone, tui-harmonica, etc. on Linux x86_64
+#
+# Usage:
+#   rwx run .rwx/p1-wheel-builds.yml --wait
+#   rwx artifacts            # download wheels from last run
+
+on:
+  cli:
+    init:
+      commit-sha: ${{ event.git.sha }}
+      branch: ${{ event.git.branch }}
+      repository: https://github.com/elviskahoro/tui.git
+      event-type: push
+      before-sha: ""
+
+base:
+  image: ubuntu:26.04
+  config: rwx/base 1.2.1
+
+tasks:
+  - key: code
+    call: git/clone 2.4.1
+    with:
+      repository: ${{ init.repository }}
+      ref: ${{ init.commit-sha }}
+      github-token: ${{ vaults.default.secrets.GITHUB_TOKEN }}
+
+  - key: pixi
+    run: |
+      curl -fsSL --retry 3 https://pixi.sh/install.sh -o /tmp/pixi-install.sh
+      PIXI_VERSION=v0.84.2 PIXI_NO_PATH_UPDATE=1 DO_NOT_TRACK=1 bash /tmp/pixi-install.sh
+      echo "$HOME/.pixi/bin" >> "$RWX_ENV/PATH"
+      echo "1" > "$RWX_ENV/DO_NOT_TRACK"
+
+  - key: build-tools
+    run: |
+      sudo apt-get update -qq
+      sudo apt-get install -y -qq build-essential git python3-dev
+
+  - key: wheels
+    use: [code, pixi, build-tools]
+    timeout: 30m
+    run: |
+      set -euo pipefail
+
+      echo "=== Environment ==="
+      uname -m
+      python3 --version
+      mojo_version=$(pixi run mojo --version | head -1)
+      echo "Mojo: $mojo_version"
+
+      echo ""
+      echo "=== Install pixi dependencies ==="
+      cd ${{ code.path }}
+      pixi install --locked
+
+      echo ""
+      echo "=== Build wheels ==="
+      python3 -m pip install -q build wheel
+
+      mkdir -p dist
+
+      for pkg in packages/tui-tone packages/tui-charmtone packages/tui-harmonica \
+                 packages/tui-style packages/tui-tea; do
+        if [ -d "$pkg" ]; then
+          echo "Building $pkg..."
+          cd "$pkg"
+          python3 -m build --wheel -q
+          cp dist/*.whl ../../dist/ 2>/dev/null || true
+          cd - > /dev/null
+        fi
+      done
+
+      echo ""
+      echo "=== Wheels built ==="
+      ls -lh dist/*.whl || echo "No wheels found!"
+
+      # Verify wheels are valid
+      for whl in dist/*.whl; do
+        echo "Checking $whl..."
+        python3 -m zipfile -l "$whl" | head -5
+      done
+
+  - key: collect
+    use: [wheels]
+    run: |
+      echo "=== Wheels ready for artifact collection ==="
+      ls -lh ${{ wheels.path }}/dist/*.whl 2>/dev/null || echo "No wheels found"
