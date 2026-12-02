@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M8W5EWM5NFDGDGX6NH1AJK6G",
+  "session_id": "79c8696e-25d9-4a58-9c2d-42469e9a5759",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-02T19:59:47.183747941Z",
+  "branch": "w-2179/charm-to-mojo-migration",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".gitignore",
+    "docs/P0-results.md"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-haiku-4-5-20251001",
+  "turn_id": "6d35091bf411",
+  "checkpoint_transcript_start": 650,
+  "transcript_lines_at_start": 650,
+  "compact_transcript_start": 74,
+  "token_usage": {
+    "input_tokens": 32,
+    "cache_creation_tokens": 4150,
+    "cache_read_tokens": 327257,
+    "output_tokens": 3341,
+    "api_call_count": 4
+  },
+  "redaction": {
+    "replacements": 9,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 4,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 5,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 3
+  }
+}
