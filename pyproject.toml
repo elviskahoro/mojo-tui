@@ -1,0 +1,25 @@
+[build-system]
+requires = ["wheel", "build"]
+build-backend = "build_mojo:MojoBackend"
+
+[project]
+name = "tui"
+version = "0.1.0.dev0"
+description = "Charm TUI stack in Mojo"
+authors = [{name = "Elvis Kahoro", email = "elvis@elvis.ai"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.build-mojo]
+packages = ["tui-tone", "tui-charmtone", "tui-harmonica"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+
+# Phase P0 (complete)
+tui-tone = {path = "packages/tui-tone", develop = true}
+tui-charmtone = {path = "packages/tui-charmtone", develop = true}
+
+# Phase P1 (in progress)
+tui-harmonica = {path = "packages/tui-harmonica", develop = true}

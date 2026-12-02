@@ -1,24 +1,36 @@
-# Beads / Dolt files (added by bd init)
-.dolt/
-.beads-credential-key
-.beads/proxieddb/
-*.gate.lock*
+# Python packaging
+packages/*/dist/
+packages/*/build/
+packages/*/*.egg-info
+packages/*/src/*.egg-info
+packages/*/.pytest_cache
 
-# Build output
-.pixi/
+# Build artifacts
 build/
-dist/
-target/
+*.so
+*.dylib
+*.o
 
-# Editors / OS
-.DS_Store
-**/.DS_Store
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
 *.swp
-.claude/settings.local.json
+*.swo
+*~
 
-# Logs
-*.log
+# OS
+.DS_Store
+.env.local
 
-# Go build output (tools/width/goldens)
-tools/width/goldens/goldens
-tools/width/goldens/width-goldens
+# Test
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# pixi
+.pixi/

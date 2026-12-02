@@ -1,0 +1,117 @@
+# Roadmap: mirroring the Charm ecosystem in Mojo, published as pip packages
+
+Status snapshot (2026-12-02). Go LOC is non-test source in `charm/*`.
+
+## 1. Inventory of the 21 submodules
+
+| Repo | Go LOC | What it is | Mojo status | Tier |
+| --- | ---: | --- | --- | --- |
+| ultraviolet | 19.5k | terminal cell buffer, input, renderer | `tui.term` ~20k LOC, in progress | A |
+| x (ansi, cellbuf, vt, xpty, termios, input, editor, powernap...) | 52k | grab bag of terminal primitives | partial, absorbed into `tui.term` | A |
+| colorprofile | 0.8k | colour profile detection and downsampling | in `tui.style` (w2-3) | A |
+| lipgloss | 11k | styling, layout, table/list/tree | `tui.style` ~10k LOC, in progress | A |
+| tone (charmtone) | 0.9k | palette | `tui.tone` done | A |
+| harmonica | 0.9k | spring and projectile physics | not started (small) | A |
+| bubbletea | 13.7k | Elm-style runtime | `tui.tea` ~6.6k LOC | A |
+| bubbles | 10.8k | components | **stub** | B |
+| huh | 9.8k | forms | **stub** | B |
+| log | 1.8k | structured logger | **stub** | B |
+| fang | 1.2k | cobra CLI front end | **stub** (cobra/pflag/roff exist) | B |
+| glamour | 6.5k | markdown to ANSI | not started | C |
+| sequin | 1.4k | ANSI sequence debugger CLI | not started | C |
+| gum | 5.7k | shell-script TUI CLI | not started | D |
+| glow | 4.9k | markdown reader | not started | D |
+| freeze | 1.9k | code/ANSI to image | not started | D |
+| pop | 2.5k | email CLI | not started | D |
+| vhs | 8.5k | terminal GIF recorder | not started | D |
+| wish | 3.9k | SSH app server | not started | E |
+| wishlist | 3.1k | SSH directory | not started | E |
+| crush | 126k | AI coding agent | out of scope | E |
+
+Tiers: **A** foundation libraries, **B** application-layer libraries,
+**C** libraries/tools with big third-party deps (markdown, syntax), **D** apps
+built on A-C, **E** needs networking/crypto Mojo does not have, or is not a library.
+
+## 2. Packaging decision (needs owner sign-off)
+
+The spec's D11 says "Python-facing API: not in v0". Publishing pip packages
+contradicts that, so D11 must be revised first. Two distribution shapes:
+
+1. **Binary wheels for CLIs (gum, glow, vhs, freeze, pop, sequin, charmtone).**
+   Compile with `mojo build`, ship the executable as package data with a
+   console-script shim (the pattern used by `ruff`, `uv`). Low risk, works now.
+2. **Python extension modules for libraries (`tui-style`, `tui-tea`, ...).**
+   Mojo can export Python modules (`PythonModuleBuilder` + `mojo build --emit shared-lib`).
+   Wheels must be built per platform (manylinux x86_64/aarch64, macOS arm64/x86_64,
+   consistent with D10: no Windows). The Python API surface needs designing per
+   package; closures/`Variant` messages (D1/D2) don't map directly, so the Python
+   API should be a thin, hand-written facade, not an automatic mirror.
+
+Open questions: PyPI naming (`tui-style`? `mojo-lipgloss`?), whether the Mojo
+runtime must be bundled (libs `libKGENCompilerRTShared` etc.) or is a dependency
+of the wheel, and Mojo's licence terms for redistributing compiled output.
+**Spike P0 resolves these before any publishing work.**
+
+Proposed distribution names mirror upstream: `tui-term`, `tui-style`, `tui-tone`,
+`tui-tea`, `tui-bubbles`, `tui-huh`, `tui-log`, `tui-pflag`, `tui-cobra`,
+`tui-fang`, plus apps `tui-gum`, `tui-glow`, ... under one uv/pixi workspace with
+a shared release workflow.
+
+## 3. Phases
+
+**P0 — Packaging spike (1 issue).** Build one tiny extension (`tui.tone`) and one
+binary (`charmtone`) into wheels, install in a clean venv on Linux and macOS,
+publish to TestPyPI. Decide naming, runtime bundling, and update D11. Add
+`pyproject.toml`, wheel build, and an RWX release pipeline.
+
+**P1 — Finish tier A (already underway).** Close out `tui.term`, `tui.style`,
+`tui.tea` against the spec; add `tui.harmonica` (new package, small, pins
+`charm/harmonica`; bubbles' progress needs it). Reconcile submodules: `upstream/`
+duplicates `charm/` for x, colorprofile, harmonica; drop `upstream/` or point
+it at the same pins so there is a single source.
+
+**P2 — Tier B, in dependency order.**
+`tui.log` (needs only style) → `tui.bubbles` (354 reqs, split per component:
+key/help, spinner, progress, textinput, textarea, viewport, list, table, filepicker,
+paginator, stopwatch/timer, cursor) → `tui.huh` (needs bubbles) →
+`tui.fang` (needs cobra, already built). Specs 02-06 exist; specs 04-08 and
+10 are referenced but not vendored (`spec/` has 00-03, 09), so vendor them first.
+
+**P3 — Tier C.** `tui.glamour` needs a markdown parser (goldmark, CommonMark +
+GFM) and syntax highlighting (chroma). Decide: write a CommonMark parser in
+Mojo (bounded, ~3-4k LOC) and ship a small set of lexers (Go, Python, Mojo,
+JSON, shell, markdown) rather than chroma's hundreds. `sequin` is easy once
+`tui.term` ansi parsing is stable; ship as the first non-trivial CLI wheel.
+
+**P4 — Tier D apps.** Order by value and dependency weight:
+`gum` (subcommands over bubbles/huh/style, mostly glue) → `glow` (glamour + pager;
+skip GitHub/GitLab fetching at first) → `freeze` (needs SVG output first, PNG
+later; PNG needs rasterisation, defer) → `pop` (SMTP/Resend: needs TLS, check Mojo
+libs or shell out) → `vhs` (needs pty, headless terminal `x/vt`, ffmpeg, a browser
+for rendering; heaviest, last).
+
+**P5 — Tier E, parked.** `wish`/`wishlist` need an SSH server/client and crypto;
+revisit only if Mojo gets an SSH story or we bind `libssh` via FFI. `crush` is
+an application with LLM/MCP/LSP/SQL dependencies, not a library to mirror.
+
+## 4. Working method per package (matches CLAUDE.md conventions)
+
+1. Vendor/read the spec for the package; every requirement gets an ID.
+2. Generate goldens from the pinned Go source on RWX (D16).
+3. Implement in `src/<pkg>`, test IDs in test names, `pixi run test` green.
+4. Add Python facade + wheel build once P0 lands.
+5. Track each package as a GitHub issue with a tracking epic per phase, using
+   the label rules in CLAUDE.md.
+
+## 5. Risks
+
+- **Scale:** tier A alone is ~100k Go LOC upstream; D/E tiers dwarf it. Expect
+  months, not weeks. Sequence for value: foundation → bubbles/huh/log → gum.
+- **Mojo maturity:** pinned toolchain (1.2.0); closures, threads, and Python
+  interop each carry spike risk (see `docs/decisions/w0-2-*`).
+- **Third-party Go deps with no Mojo equivalent:** goldmark, chroma, go-git,
+  gliderlabs/ssh, SQLite. Each needs a build-vs-bind decision.
+- **Licensing:** Charm repos are MIT; cobra/pflag Apache/BSD (attribution kept).
+  Port from behaviour, not copied code, as the README states.
+- **Submodule hygiene:** `charm/*` are forks (elviskahoro/*) at unpinned HEADs;
+  record the pinned commit per library in the spec before porting.
