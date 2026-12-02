@@ -3,16 +3,79 @@
 	url = https://github.com/elviskahoro/skills-reflex
 [submodule "upstream/x"]
 	path = upstream/x
-	url = https://github.com/charmbracelet/x.git
+	url = https://github.com/elviskahoro/x.git
 [submodule "upstream/displaywidth"]
 	path = upstream/displaywidth
-	url = https://github.com/clipperhouse/displaywidth.git
+	url = https://github.com/elviskahoro/displaywidth.git
 [submodule "upstream/colorprofile"]
 	path = upstream/colorprofile
-	url = https://github.com/charmbracelet/colorprofile.git
+	url = https://github.com/elviskahoro/colorprofile.git
 [submodule "upstream/harmonica"]
 	path = upstream/harmonica
-	url = https://github.com/charmbracelet/harmonica.git
+	url = https://github.com/elviskahoro/harmonica.git
 [submodule "upstream/fuzzy"]
 	path = upstream/fuzzy
-	url = https://github.com/sahilm/fuzzy.git
+	url = https://github.com/elviskahoro/fuzzy.git
+[submodule "charm/bubbletea"]
+	path = charm/bubbletea
+	url = https://github.com/elviskahoro/bubbletea.git
+[submodule "charm/lipgloss"]
+	path = charm/lipgloss
+	url = https://github.com/elviskahoro/lipgloss.git
+[submodule "charm/bubbles"]
+	path = charm/bubbles
+	url = https://github.com/elviskahoro/bubbles.git
+[submodule "charm/huh"]
+	path = charm/huh
+	url = https://github.com/elviskahoro/huh.git
+[submodule "charm/glamour"]
+	path = charm/glamour
+	url = https://github.com/elviskahoro/glamour.git
+[submodule "charm/log"]
+	path = charm/log
+	url = https://github.com/elviskahoro/log.git
+[submodule "charm/fang"]
+	path = charm/fang
+	url = https://github.com/elviskahoro/fang.git
+[submodule "charm/harmonica"]
+	path = charm/harmonica
+	url = https://github.com/elviskahoro/harmonica.git
+[submodule "charm/colorprofile"]
+	path = charm/colorprofile
+	url = https://github.com/elviskahoro/colorprofile.git
+[submodule "charm/ultraviolet"]
+	path = charm/ultraviolet
+	url = https://github.com/elviskahoro/ultraviolet.git
+[submodule "charm/x"]
+	path = charm/x
+	url = https://github.com/elviskahoro/x.git
+[submodule "charm/tone"]
+	path = charm/tone
+	url = https://github.com/elviskahoro/tone.git
+[submodule "charm/sequin"]
+	path = charm/sequin
+	url = https://github.com/elviskahoro/sequin.git
+[submodule "charm/wish"]
+	path = charm/wish
+	url = https://github.com/elviskahoro/wish.git
+[submodule "charm/gum"]
+	path = charm/gum
+	url = https://github.com/elviskahoro/gum.git
+[submodule "charm/glow"]
+	path = charm/glow
+	url = https://github.com/elviskahoro/glow.git
+[submodule "charm/vhs"]
+	path = charm/vhs
+	url = https://github.com/elviskahoro/vhs.git
+[submodule "charm/freeze"]
+	path = charm/freeze
+	url = https://github.com/elviskahoro/freeze.git
+[submodule "charm/pop"]
+	path = charm/pop
+	url = https://github.com/elviskahoro/pop.git
+[submodule "charm/wishlist"]
+	path = charm/wishlist
+	url = https://github.com/elviskahoro/wishlist.git
+[submodule "charm/crush"]
+	path = charm/crush
+	url = https://github.com/elviskahoro/crush.git
