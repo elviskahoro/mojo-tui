@@ -1,0 +1,7 @@
+Let's do path B
+also for any dependencies, we should maintain our own fork
+Also for the pins we should always point to our fork since we can change that code however we like
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
