@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M8W5DSWYGCVV1PSJ9RKG52H5",
+  "session_id": "79c8696e-25d9-4a58-9c2d-42469e9a5759",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-02T19:59:12.5031574Z",
+  "branch": "w-2179/charm-to-mojo-migration",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "build_mojo.py",
+    "packages/tui-charmtone/setup.py",
+    "packages/tui-charmtone/src/tui_charmtone/__init__.py",
+    "packages/tui-tone/setup.py",
+    "packages/tui-tone/src/tui/__init__.py",
+    "packages/tui-tone/src/tui/tone/__init__.py",
+    "pyproject.toml"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-haiku-4-5-20251001",
+  "turn_id": "6d35091bf411",
+  "checkpoint_transcript_start": 266,
+  "transcript_lines_at_start": 266,
+  "compact_transcript_start": 28,
+  "token_usage": {
+    "input_tokens": 372,
+    "cache_creation_tokens": 30277,
+    "cache_read_tokens": 3088231,
+    "output_tokens": 15346,
+    "api_call_count": 47
+  },
+  "redaction": {
+    "replacements": 9,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 4,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 5,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 3
+  }
+}
