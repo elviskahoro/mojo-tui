@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M8WASVN0462HK9P91687EVWF",
+  "session_id": "79c8696e-25d9-4a58-9c2d-42469e9a5759",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-02T21:33:09.70641298Z",
+  "branch": "main",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "packages/tui-cobra/setup.py",
+    "packages/tui-cobra/src/tui_cobra/__init__.py",
+    "packages/tui-pflag/setup.py",
+    "packages/tui-pflag/src/tui_pflag/__init__.py"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-haiku-4-5-20251001",
+  "turn_id": "59573c3c074a",
+  "checkpoint_transcript_start": 1515,
+  "transcript_lines_at_start": 1515,
+  "compact_transcript_start": 172,
+  "token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 2072,
+    "cache_read_tokens": 486651,
+    "output_tokens": 1454,
+    "api_call_count": 3
+  },
+  "redaction": {
+    "replacements": 11,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 4,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 7,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 6
+  }
+}
