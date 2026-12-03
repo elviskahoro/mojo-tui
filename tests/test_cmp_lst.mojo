@@ -5,7 +5,7 @@ tests/goldens/bubbles/list (charmbracelet/bubbles@1deada9, D16)."""
 from std.collections import Dict
 from std.testing import TestSuite, assert_equal, assert_true
 
-from tui.bubbles import DefaultDelegate, ListItem, ListModel
+from tui.bubbles import Binding, DefaultDelegate, ListItem, ListModel
 from tui.term.seq import strip
 
 from tests.bubbles_list_data import (
@@ -177,6 +177,76 @@ def test_cmp_lst_status_variants() raises:
     var none = new_list(0, 40, 10)
     none.set_status_bar_item_name("fruit", "fruits")
     is_view(none, "no_items_custom_name", gs)
+
+
+def test_cmp_lst_chrome_and_help_keys() raises:
+    """CMP-LST-006, 028, 031, 032, 034, 035: show flags, additional help
+    keys, disabled quit, status message."""
+    var gs = load()
+    var a = new_list(3, 50, 12)
+    var keys = List[String]()
+    keys.append("a")
+    a.additional_short_help.append(Binding(keys, "a", "add"))
+    a.disable_quit_keybindings()
+    is_view(a, "additional_help_no_quit", gs)
+    var h = new_list(3, 40, 12)
+    h.set_show_title(False)
+    h.set_show_status_bar(False)
+    h.set_show_help(False)
+    h.set_show_pagination(False)
+    is_view(h, "all_chrome_hidden", gs)
+    h.set_filtering_enabled(False)
+    is_view(h, "all_chrome_hidden_no_filtering", gs)
+    var m = new_list(5, 40, 14)
+    m.set_status_message("Added Apple")
+    is_view(m, "status_message", gs)
+    var t = new_list(5, 30, 14)
+    t.set_status_message("A status message far too long for the title bar")
+    is_view(t, "status_message_truncated", gs)
+
+
+def joined(l: ListModel) -> String:
+    return ",".join(l.enabled_key_names())
+
+
+def test_cmp_lst_key_enablement() raises:
+    """CMP-LST-004, 005: which bindings are enabled in each state."""
+    assert_equal(
+        joined(new_list(0, 40, 20)), "ShowFullHelp,CloseFullHelp,Quit,ForceQuit"
+    )
+    var common = "CursorUp,CursorDown,NextPage,PrevPage,GoToStart,GoToEnd,Filter,ShowFullHelp,CloseFullHelp,Quit,ForceQuit"
+    assert_equal(joined(new_list(5, 40, 20)), common)
+    assert_equal(joined(new_list(25, 40, 20)), common)
+    var l = new_list(25, 40, 20)
+    _ = l.update_key("/")
+    assert_equal(joined(l), "CancelWhileFiltering,ForceQuit")
+    _ = l.update_key("a", "a")
+    assert_equal(joined(l), "CancelWhileFiltering,AcceptWhileFiltering,ForceQuit")
+    _ = l.update_key("enter")
+    assert_equal(
+        joined(l),
+        "CursorUp,CursorDown,NextPage,PrevPage,GoToStart,GoToEnd,Filter,ClearFilter,ShowFullHelp,CloseFullHelp,Quit,ForceQuit",
+    )
+
+
+def test_cmp_lst_item_ops() raises:
+    """CMP-LST-013, 014: set, insert (append / clamp) and remove."""
+    var l = new_list(3, 40, 20)
+    l.insert_item(1, ListItem("New", "d"))
+    assert_equal(l.items[1].title, "New")
+    assert_equal(len(l.items), 4)
+    l.insert_item(99, ListItem("Last", "d"))
+    assert_equal(l.items[4].title, "Last")
+    l.insert_item(-5, ListItem("First", "d"))
+    assert_equal(l.items[0].title, "First")
+    l.remove_item(99)
+    assert_equal(len(l.items), 6)
+    l.remove_item(0)
+    assert_equal(l.items[0].title, "Apple")
+    l.set_item(0, ListItem("Changed", "x"))
+    assert_equal(l.items[0].title, "Changed")
+    l.set_items(fruits(2))
+    assert_equal(len(l.items), 2)
 
 
 def main() raises:
