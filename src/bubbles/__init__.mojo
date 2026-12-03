@@ -54,3 +54,4 @@ from tui.bubbles.stopwatch import (
 )
 
 from tui.bubbles.progress import Progress, format_percent
+from tui.bubbles.viewport import Viewport
