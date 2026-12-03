@@ -1,0 +1,5 @@
+don't ask me what to work on, just use your judgement and keep going in a loop!
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
