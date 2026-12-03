@@ -28,6 +28,9 @@ part="${TUI_TEST_PART:-all}"
 shard_index="${RWX_PARALLEL_INDEX:-0}"
 shard_total="${RWX_PARALLEL_TOTAL:-1}"
 jobs="${TUI_TEST_JOBS:-$(nproc 2>/dev/null || echo 2)}"
+# A hung test file must fail in bounded time instead of eating the whole CI
+# task timeout (a file that deadlocks in test_w31_program did exactly that).
+file_timeout="${TUI_TEST_FILE_TIMEOUT:-300}"
 
 ran=0
 if [ "$part" != "extras" ]; then
@@ -50,12 +53,22 @@ if [ "$part" != "extras" ]; then
     echo "shard $shard_index/$shard_total: ${ran} test file(s), ${jobs} job(s)"
 
     logdir="$(mktemp -d)"
+    # xargs/background jobs replace stdin with /dev/null, which several tests
+    # (program, exec) depend on; keep the caller's stdin on fd 3 and hand it
+    # back to each test.
+    exec 3<&0
+    export file_timeout
     run_one() {
         local f="$1" log="$2/$(basename "$1").log"
-        {
+        (
             echo "==> mojo run -I build -I . $f"
-            mojo run -I build -I . "$f"
-        } >"$log" 2>&1 && rc=0 || rc=$?
+            timeout --kill-after=10 "$file_timeout" mojo run -I build -I . "$f" <&3
+            rc=$?
+            if [ "$rc" -eq 124 ]; then
+                echo "TIMEOUT: $f exceeded ${file_timeout}s"
+            fi
+            exit "$rc"
+        ) >"$log" 2>&1 && rc=0 || rc=$?
         cat "$log"
         return $rc
     }
