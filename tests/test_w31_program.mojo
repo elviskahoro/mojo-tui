@@ -941,6 +941,10 @@ def test_w31_rt_011_final_model_returned_on_all_exit_paths() raises:
         rec_view,
     )
     assert_true(r4.model is not None, "RT-011: read-error model")
+    # Keep `p2` (its control block is read by foreign threads through a raw
+    # pointer) alive past the last join: Mojo destroys a value after its
+    # last use.
+    _ = p2.is_killed()
 
 
 def test_w31_rt_012_run_twice_golden() raises:
@@ -998,6 +1002,10 @@ def test_w31_rt_014_kill_concurrent_with_startup_waits_no_corruption() raises:
             rec_view,
         )
         join(tid)
+        # Keep `p` (and its control block, which the killer thread locks
+        # through a raw pointer) alive until the killer has been joined:
+        # Mojo destroys a value right after its last use, which was run().
+        _ = p.is_killed()
         if res.err() is not None:
             assert_true(
                 res.err().value().is_killed(),
@@ -1143,6 +1151,10 @@ def test_w31_rt_021_kill_during_run_golden() raises:
     )
     join(tid)
     assert_run_outcome(res.err(), w31_kill_during_run(), "RT-021")
+    # Keep `p` (its control block is read by foreign threads through a raw
+    # pointer) alive past the last join: Mojo destroys a value after its
+    # last use.
+    _ = p.is_killed()
 
 
 def run_wait_case(kill: Bool, golden: RunOutcomeError, label: String) raises:
@@ -1177,6 +1189,10 @@ def run_wait_case(kill: Bool, golden: RunOutcomeError, label: String) raises:
         sleep(0.005)
     assert_equal(cell.done, 1, label + ": wait returned")
     join(waiter_tid)
+    # Keep `p` (its control block is read by foreign threads through a raw
+    # pointer) alive past the last join: Mojo destroys a value after its
+    # last use.
+    _ = p.is_killed()
 
 
 def test_w31_rt_022_wait_from_another_thread_golden() raises:
@@ -1226,6 +1242,9 @@ def test_w31_rt_025_external_cancel_golden() raises:
         rec_view,
     )
     assert_run_outcome(res.err(), w31_context_cancel(), "RT-025 cancel")
+    # `token` is handed to the program as a raw pointer; keep it alive past
+    # run() (Mojo destroys a value right after its last use).
+    _ = token.is_cancelled()
 
     # Cause variant: same cancellation, cause text absent from the error.
     var token2 = CancelToken()
@@ -1240,6 +1259,7 @@ def test_w31_rt_025_external_cancel_golden() raises:
     )
     assert_run_outcome(res2.err(), w31_context_cancel_cause(), "RT-025 cancel+cause")
     assert_equal(w31_is_custom_cause(), False, "RT-025: golden pins no cause wrapping")
+    _ = token2.is_cancelled()
     var msg = res2.err().value().to_string()
     assert_true(
         msg.find("custom cause") < 0,
@@ -1263,6 +1283,10 @@ def test_w31_rt_026_internal_kill_is_plain_killed_error() raises:
     var e = res.err().value().copy()
     assert_equal(e.is_context_canceled(), False, "RT-026: no context flag on kill")
     assert_equal(e.is_interrupted(), False, "RT-026: no interrupt flag on kill")
+    # Keep `p` (its control block is read by foreign threads through a raw
+    # pointer) alive past the last join: Mojo destroys a value after its
+    # last use.
+    _ = p.is_killed()
 
 
 def test_w31_rt_027_update_cancel_then_block_no_deadlock_golden() raises:
@@ -1284,6 +1308,8 @@ def test_w31_rt_027_update_cancel_then_block_no_deadlock_golden() raises:
     assert_run_outcome(res.err(), w31_context_implode(), "RT-027")
     assert_true(res.model is not None, "RT-027: returned (no deadlock)")
     assert_true(elapsed_ms < 5000, "RT-027: returned promptly")
+    # Keep `token` alive past run(): the program holds only its raw pointer.
+    _ = token.is_cancelled()
 
 
 def batch_cmd(pairs: Int, tick_s: Float64) raises -> Cmd[AppMsg]:
@@ -1375,6 +1401,10 @@ def test_w31_rt_029_shutdown_does_not_wait_for_in_flight_cmds() raises:
     # most the current child, then drops the rest — decision doc).
     assert_true(elapsed_ms >= 45, "RT-029: kill landed mid-batch")
     assert_true(elapsed_ms < 500, "RT-029: shutdown did not wait")
+    # Keep `p` (its control block is read by foreign threads through a raw
+    # pointer) alive past the last join: Mojo destroys a value after its
+    # last use.
+    _ = p.is_killed()
 
 
 def test_w31_rt_030_shutdown_is_idempotent() raises:
@@ -1536,3 +1566,10 @@ def test_w31_foreign_thread_control_stability() raises:
 
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
+    # RT-032 leaves an unresponsive reader thread running by design. Under
+    # `mojo run` the JIT is torn down while that thread is still alive and
+    # the process segfaults after the suite has passed (the compiled binary
+    # exits cleanly). A failing suite raises above, so only a passing run
+    # reaches this: flush and leave without running teardown.
+    _ = external_call["fflush", c_int](Int(0))
+    external_call["_exit", NoneType](c_int(0))
