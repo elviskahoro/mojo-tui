@@ -23,6 +23,7 @@ from tests.bubbles_textinput_data import (
     edit_word_motion_steps,
     overflow_window_steps,
     plain_views,
+    suggestions_steps,
     typing_and_paste_steps,
 )
 
@@ -274,6 +275,63 @@ def test_cmp_ti_placeholders() raises:
                     tag = "0" + tag
                 var st = "focused" if f == 0 else "blurred"
                 view_is(t, "placeholder_" + names[n] + "_w" + tag + "_" + st, gs)
+
+
+def sug_snap(mut t: TextInput, rows: List[String], i: Int) raises:
+    var b = i * 6
+    var tag = rows[b]
+    assert_equal(t.value(), rows[b + 1], tag + " value")
+    assert_equal("|".join(t.matched_suggestions()), rows[b + 2], tag + " matched")
+    assert_equal(String(t.current_suggestion_index()), rows[b + 3], tag + " index")
+    assert_equal(t.current_suggestion(), rows[b + 4], tag + " current")
+    assert_equal(strip(t.view()), rows[b + 5], tag + " view")
+
+
+def test_cmp_ti_suggestions() raises:
+    """CMP-TI-021, 024, 030, 031, 032, 034: prefix matches, wrap-around
+    navigation, accept with tab, blurred input hides the completion."""
+    var rows = suggestions_steps()
+    var t = new_focused()
+    t.show_suggestions = True
+    var sugs = List[String]()
+    sugs.append("apple")
+    sugs.append("Apricot")
+    sugs.append("banana")
+    sugs.append("application")
+    sugs.append("ap")
+    t.set_suggestions(sugs)
+    sug_snap(t, rows, 0)
+    t.update_key("a", "a")
+    sug_snap(t, rows, 1)
+    t.update_key("p", "p")
+    sug_snap(t, rows, 2)
+    var i = 3
+    var keys = String("down down down down ctrl+p up").split(" ")
+    for k in keys:
+        t.update_key(String(k))
+        sug_snap(t, rows, i)
+        i += 1
+    t.blur()
+    sug_snap(t, rows, i)
+    i += 1
+    t.focus()
+    t.update_key("tab")
+    sug_snap(t, rows, i)
+    i += 1
+    t.update_key("x", "x")
+    sug_snap(t, rows, i)
+    i += 1
+    t.set_value("")
+    t.update_key("B", "B")
+    sug_snap(t, rows, i)
+    # A value set programmatically does not recompute matches (CMP-TI-024).
+    var c = new_focused()
+    c.show_suggestions = True
+    var one = List[String]()
+    one.append("charmbracelet")
+    c.set_suggestions(one)
+    c.set_value("char")
+    assert_equal(strip(c.view()), "> char ")
 
 
 def main() raises:
