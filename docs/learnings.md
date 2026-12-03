@@ -45,6 +45,26 @@ component id counter) we map one anonymous page at a fixed hint address with
 `MAP_FIXED_NOREPLACE`; see `src/bubbles/ids.mojo`. It is not atomic across
 threads, which is fine for state only touched on the message-loop thread.
 
+### Process-wide state: `std.ffi._Global`
+
+For a lazily created global holding a real value (strings, handles) use the
+stdlib's named global instead of the mmap page trick:
+
+```mojo
+from std.ffi import _Global
+
+def _init() -> Logger: ...
+comptime _DEFAULT = _Global["unique_name", _init]
+var p = _DEFAULT.get_or_create_ptr()   # raises; Pointer[mut=True, T, MutUntrackedOrigin]
+p[] = new_value
+```
+
+`init_pointee_move` does not exist on this toolchain's pointer types, so a
+malloc-and-move approach does not work. `global` is a keyword, so a module
+cannot be called `global` (`tui.log.defaultlog`). Used by
+`src/log/defaultlog.mojo`; the mmap page in `tui.bubbles.ids` is only needed
+for plain integers.
+
 ### Syntax and library changes that bit us
 
 - `fn` is removed: use `def`.
