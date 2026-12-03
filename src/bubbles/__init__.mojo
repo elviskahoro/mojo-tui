@@ -52,3 +52,5 @@ from tui.bubbles.stopwatch import (
     StartStopMsg as StopwatchStartStopMsg,
     ResetMsg as StopwatchResetMsg,
 )
+
+from tui.bubbles.progress import Progress, format_percent
