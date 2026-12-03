@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M8X941RHG7WYSR0W0328NRT9",
+  "session_id": "79c8696e-25d9-4a58-9c2d-42469e9a5759",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-03T06:23:00.879312711Z",
+  "branch": "w-2179/ci-speedup",
+  "checkpoints_count": 4,
+  "files_touched": [
+    "scripts/test.sh"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-haiku-4-5-20251001",
+  "turn_id": "d1a60112879c",
+  "checkpoint_transcript_start": 2341,
+  "transcript_lines_at_start": 2341,
+  "compact_transcript_start": 259,
+  "token_usage": {
+    "input_tokens": 86,
+    "cache_creation_tokens": 32292,
+    "cache_read_tokens": 11576752,
+    "output_tokens": 18603,
+    "api_call_count": 38
+  },
+  "redaction": {
+    "replacements": 130,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 111,
+      "credentialed_uri": 0,
+      "entropy": 4,
+      "key_context": 15,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 17
+  }
+}
