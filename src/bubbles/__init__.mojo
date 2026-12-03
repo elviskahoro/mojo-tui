@@ -61,3 +61,4 @@ from tui.bubbles.table import Column, Table, Styles as TableStyles
 from tui.bubbles.textinput import ECHO_NONE, ECHO_NORMAL, ECHO_PASSWORD, TextInput
 from tui.bubbles.tree import Tree
 from tui.bubbles.textarea import LineInfo, TextArea, wrap as wrap_text
+from tui.bubbles.filepicker import Entry as FileEntry, Filepicker, humanize_bytes
