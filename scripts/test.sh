@@ -16,15 +16,60 @@ ln -sfn ../src build/tui
 # tests/test_w34_suspend.mojo spawns this binary with
 # POSIX_SPAWN_SETPGROUP, observes the stop with waitpid(WUNTRACED), and
 # resumes it with SIGCONT.
-echo "==> mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend"
-mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend
+# Sharding and parallelism (CI speed-up):
+#   TUI_TEST_PART   all (default) | mojo (test_*.mojo only) | extras (pty,
+#                   process-golden and charmtone checks only)
+#   RWX_PARALLEL_INDEX / RWX_PARALLEL_TOTAL  run slice INDEX of TOTAL of the
+#                   test files (files sorted by size, dealt round-robin, so
+#                   the slow big files spread across shards)
+#   TUI_TEST_JOBS   concurrent test files within this process (default:
+#                   nproc); each file's output is buffered and printed whole.
+part="${TUI_TEST_PART:-all}"
+shard_index="${RWX_PARALLEL_INDEX:-0}"
+shard_total="${RWX_PARALLEL_TOTAL:-1}"
+jobs="${TUI_TEST_JOBS:-$(nproc 2>/dev/null || echo 2)}"
 
 ran=0
-for test_file in tests/test_*.mojo; do
-    ran=$((ran + 1))
-    echo "==> mojo run -I build -I . ${test_file}"
-    mojo run -I build -I . "$test_file"
-done
+if [ "$part" != "extras" ]; then
+    # W3.4 suspend harness (task W3.4, RT-061): SIGTSTP stops the whole
+    # process group, so the suspend sequence must run in an isolated child.
+    # tests/test_w34_suspend.mojo spawns this binary with
+    # POSIX_SPAWN_SETPGROUP, observes the stop with waitpid(WUNTRACED), and
+    # resumes it with SIGCONT.
+    echo "==> mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend"
+    mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend
+
+    mapfile -t all_files < <(ls -S tests/test_*.mojo 2>/dev/null || true)
+    my_files=()
+    for i in "${!all_files[@]}"; do
+        if [ $((i % shard_total)) -eq "$shard_index" ]; then
+            my_files+=("${all_files[$i]}")
+        fi
+    done
+    ran=${#my_files[@]}
+    echo "shard $shard_index/$shard_total: ${ran} test file(s), ${jobs} job(s)"
+
+    logdir="$(mktemp -d)"
+    run_one() {
+        local f="$1" log="$2/$(basename "$1").log"
+        {
+            echo "==> mojo run -I build -I . $f"
+            mojo run -I build -I . "$f"
+        } >"$log" 2>&1 && rc=0 || rc=$?
+        cat "$log"
+        return $rc
+    }
+    export -f run_one
+    if [ "${#my_files[@]}" -gt 0 ]; then
+        printf '%s\0' "${my_files[@]}" |
+            xargs -0 -n1 -P "$jobs" -I{} bash -c 'run_one "$1" "$2"' _ {} "$logdir"
+    fi
+fi
+
+if [ "$part" = "mojo" ]; then
+    echo "tui test suite: ${ran} file(s) run"
+    exit 0
+fi
 
 # W1.1 pty lifecycle scenarios (raw/restore on a real controlling
 # terminal, suspend/resume): a Python driver spawns the mojo child on a
