@@ -31,7 +31,10 @@ def main() -> int:
     for name in SCENARIOS:
         case = json.loads((FATAL / f"{name}.json").read_text(encoding="utf-8"))
         got = subprocess.run(  # noqa: S603
-            [str(proc), name], capture_output=True, text=True, check=False
+            [str(proc), name],
+            capture_output=True,
+            text=True,
+            check=False,
         )
         for what, have, want in (
             ("exit_code", got.returncode, case["exit_code"]),
