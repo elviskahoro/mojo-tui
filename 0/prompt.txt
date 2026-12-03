@@ -1,0 +1,6 @@
+Make a learnings MD and add this
+Mojo quirk worth knowing: passing a list element directly into a variadic call (style.render(frames[i])) crashes the JIT. Copying it into a local variable first fixes it.
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
