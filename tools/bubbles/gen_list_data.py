@@ -13,7 +13,7 @@ LIST = ROOT / "tests" / "goldens" / "bubbles" / "list"
 ESCAPES = {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\t": "\\t", "\r": "\\r"}
 SPACE = 0x20
 DEL = 0x7F
-STEP_TABLES = ["navigation_finite", "navigation_infinite"]
+STEP_TABLES = ["navigation_finite", "navigation_infinite", "filter_flow"]
 
 
 def lit(text: str) -> str:
@@ -63,6 +63,7 @@ def main() -> None:
             values += [
                 step["step"],
                 step["filter_state"],
+                step["filter_value"],
                 str(step["index"]),
                 str(step["page"]),
                 str(step["visible_items"]),

@@ -324,6 +324,7 @@ def navigation_finite_steps() -> List[String]:
     var o = List[String]()
     o.append("initial")
     o.append("unfiltered")
+    o.append("")
     o.append("0")
     o.append("0")
     o.append("7")
@@ -341,6 +342,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("up")
     o.append("unfiltered")
+    o.append("")
     o.append("0")
     o.append("0")
     o.append("7")
@@ -358,6 +360,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("k")
     o.append("unfiltered")
+    o.append("")
     o.append("0")
     o.append("0")
     o.append("7")
@@ -375,6 +378,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("1")
     o.append("0")
     o.append("7")
@@ -392,6 +396,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("2")
     o.append("1")
     o.append("7")
@@ -409,6 +414,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("3")
     o.append("1")
     o.append("7")
@@ -426,6 +432,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("4")
     o.append("2")
     o.append("7")
@@ -443,6 +450,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("5")
     o.append("2")
     o.append("7")
@@ -460,6 +468,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("6")
     o.append("3")
     o.append("7")
@@ -477,6 +486,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("6")
     o.append("3")
     o.append("7")
@@ -494,6 +504,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("6")
     o.append("3")
     o.append("7")
@@ -511,6 +522,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("l")
     o.append("unfiltered")
+    o.append("")
     o.append("6")
     o.append("3")
     o.append("7")
@@ -528,6 +540,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("h")
     o.append("unfiltered")
+    o.append("")
     o.append("4")
     o.append("2")
     o.append("7")
@@ -545,6 +558,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("G")
     o.append("unfiltered")
+    o.append("")
     o.append("6")
     o.append("3")
     o.append("7")
@@ -562,6 +576,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("g")
     o.append("unfiltered")
+    o.append("")
     o.append("0")
     o.append("0")
     o.append("7")
@@ -579,6 +594,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("end")
     o.append("unfiltered")
+    o.append("")
     o.append("6")
     o.append("3")
     o.append("7")
@@ -596,6 +612,7 @@ def navigation_finite_steps() -> List[String]:
     )
     o.append("home")
     o.append("unfiltered")
+    o.append("")
     o.append("0")
     o.append("0")
     o.append("7")
@@ -618,6 +635,7 @@ def navigation_infinite_steps() -> List[String]:
     var o = List[String]()
     o.append("initial")
     o.append("unfiltered")
+    o.append("")
     o.append("0")
     o.append("0")
     o.append("7")
@@ -635,6 +653,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("up")
     o.append("unfiltered")
+    o.append("")
     o.append("6")
     o.append("3")
     o.append("7")
@@ -652,6 +671,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("k")
     o.append("unfiltered")
+    o.append("")
     o.append("5")
     o.append("2")
     o.append("7")
@@ -669,6 +689,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("6")
     o.append("3")
     o.append("7")
@@ -686,6 +707,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("0")
     o.append("0")
     o.append("7")
@@ -703,6 +725,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("1")
     o.append("0")
     o.append("7")
@@ -720,6 +743,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("2")
     o.append("1")
     o.append("7")
@@ -737,6 +761,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("3")
     o.append("1")
     o.append("7")
@@ -754,6 +779,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("4")
     o.append("2")
     o.append("7")
@@ -771,6 +797,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("5")
     o.append("2")
     o.append("7")
@@ -788,6 +815,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("down")
     o.append("unfiltered")
+    o.append("")
     o.append("6")
     o.append("3")
     o.append("7")
@@ -805,6 +833,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("l")
     o.append("unfiltered")
+    o.append("")
     o.append("6")
     o.append("3")
     o.append("7")
@@ -822,6 +851,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("h")
     o.append("unfiltered")
+    o.append("")
     o.append("4")
     o.append("2")
     o.append("7")
@@ -839,6 +869,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("G")
     o.append("unfiltered")
+    o.append("")
     o.append("6")
     o.append("3")
     o.append("7")
@@ -856,6 +887,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("g")
     o.append("unfiltered")
+    o.append("")
     o.append("0")
     o.append("0")
     o.append("7")
@@ -873,6 +905,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("end")
     o.append("unfiltered")
+    o.append("")
     o.append("6")
     o.append("3")
     o.append("7")
@@ -890,6 +923,7 @@ def navigation_infinite_steps() -> List[String]:
     )
     o.append("home")
     o.append("unfiltered")
+    o.append("")
     o.append("0")
     o.append("0")
     o.append("7")
@@ -902,6 +936,226 @@ def navigation_infinite_steps() -> List[String]:
         "                        \n  Fruit number 2, a apricot                       \n"
         "                                                  \n                          "
         "                        \n  ••••                                            \n"
+        "                                                  \n  ↑/k up • ↓/j down • /"
+        " filter • v select • ? more"
+    )
+    return o^
+
+
+def filter_flow_steps() -> List[String]:
+    var o = List[String]()
+    o.append("initial")
+    o.append("unfiltered")
+    o.append("")
+    o.append("0")
+    o.append("0")
+    o.append("25")
+    o.append(
+        "   Fruits                                         \n                          "
+        "                        \n  25 items                                        \n"
+        "                                                  \n│ Apple                   "
+        "                        \n│ Fruit number 1, a apple                         \n"
+        "                                                  \n  Apricot                 "
+        "                        \n  Fruit number 2, a apricot                       \n"
+        "                                                  \n  Avocado                 "
+        "                        \n  Fruit number 3, a avocado                       \n"
+        "                                                  \n  Banana                  "
+        "                        \n  Fruit number 4, a banana                        \n"
+        "                                                  \n                          "
+        "                        \n  •••••••                                         \n"
+        "                                                  \n  ↑/k up • ↓/j down • /"
+        " filter • v select • ? more"
+    )
+    o.append("/ (start filtering, empty filter)")
+    o.append("filtering")
+    o.append("")
+    o.append("0")
+    o.append("0")
+    o.append("25")
+    o.append(
+        "  Filter:                               \n                                    "
+        "    \n  25 items                              \n                              "
+        "          \n  Apple                                 \n  Fruit number 1, a"
+        " apple               \n                                        \n  Apricot    "
+        "                           \n  Fruit number 2, a apricot             \n       "
+        "                                 \n  Avocado                               \n "
+        " Fruit number 3, a avocado             \n                                     "
+        "   \n  Banana                                \n  Fruit number 4, a banana     "
+        "         \n                                        \n                         "
+        "               \n  •••••••                               \n                   "
+        "                     \n  esc cancel                            "
+    )
+    o.append("type a")
+    o.append("filtering")
+    o.append("a")
+    o.append("0")
+    o.append("0")
+    o.append("14")
+    o.append(
+        "  Filter: a                             \n                                    "
+        "    \n  14 items • 11 filtered                \n                              "
+        "          \n  Apple                                 \n  Fruit number 1, a"
+        " apple               \n                                        \n  Apricot    "
+        "                           \n  Fruit number 2, a apricot             \n       "
+        "                                 \n  Avocado                               \n "
+        " Fruit number 3, a avocado             \n                                     "
+        "   \n  Date                                  \n  Fruit number 11, a date      "
+        "         \n                                        \n                         "
+        "               \n  •••••••                               \n                   "
+        "                     \n  enter apply filter • esc cancel       "
+    )
+    o.append("type p")
+    o.append("filtering")
+    o.append("ap")
+    o.append("0")
+    o.append("0")
+    o.append("5")
+    o.append(
+        "  Filter: ap                            \n                                    "
+        "    \n  5 items • 20 filtered                 \n                              "
+        "          \n  Apple                                 \n  Fruit number 1, a"
+        " apple               \n                                        \n  Apricot    "
+        "                           \n  Fruit number 2, a apricot             \n       "
+        "                                 \n  Papaya                                \n "
+        " Fruit number 25, a papaya             \n                                     "
+        "   \n  Grape                                 \n  Fruit number 15, a grape     "
+        "         \n                                        \n                         "
+        "               \n  ••••                                  \n                   "
+        "                     \n  enter apply filter • esc cancel       "
+    )
+    o.append("down while filtering (AcceptWhileFiltering key)")
+    o.append("filter applied")
+    o.append("ap")
+    o.append("0")
+    o.append("0")
+    o.append("5")
+    o.append(
+        "   Fruits                       \n                                \n  “ap” 5"
+        " items • 20 filtered    \n                                \n│ Apple           "
+        "              \n│ Fruit number 1, a apple       \n                            "
+        "    \n  Apricot                       \n  Fruit number 2, a apricot     \n    "
+        "                            \n  Papaya                        \n  Fruit number"
+        " 25, a papaya     \n                                \n  Grape                 "
+        "        \n  Fruit number 15, a grape      \n                                \n"
+        "                                \n  ••                            \n          "
+        "                      \n  ↑/k up • ↓/j down • / filter …"
+    )
+    o.append("enter (accept)")
+    o.append("filter applied")
+    o.append("ap")
+    o.append("0")
+    o.append("0")
+    o.append("5")
+    o.append(
+        "   Fruits                       \n                                \n  “ap” 5"
+        " items • 20 filtered    \n                                \n│ Apple           "
+        "              \n│ Fruit number 1, a apple       \n                            "
+        "    \n  Apricot                       \n  Fruit number 2, a apricot     \n    "
+        "                            \n  Papaya                        \n  Fruit number"
+        " 25, a papaya     \n                                \n  Grape                 "
+        "        \n  Fruit number 15, a grape      \n                                \n"
+        "                                \n  ••                            \n          "
+        "                      \n  ↑/k up • ↓/j down • / filter …"
+    )
+    o.append("down")
+    o.append("filter applied")
+    o.append("ap")
+    o.append("1")
+    o.append("0")
+    o.append("5")
+    o.append(
+        "   Fruits                       \n                                \n  “ap” 5"
+        " items • 20 filtered    \n                                \n  Apple           "
+        "              \n  Fruit number 1, a apple       \n                            "
+        "    \n│ Apricot                       \n│ Fruit number 2, a apricot     \n    "
+        "                            \n  Papaya                        \n  Fruit number"
+        " 25, a papaya     \n                                \n  Grape                 "
+        "        \n  Fruit number 15, a grape      \n                                \n"
+        "                                \n  ••                            \n          "
+        "                      \n  ↑/k up • ↓/j down • / filter …"
+    )
+    o.append("esc (clear filter)")
+    o.append("unfiltered")
+    o.append("")
+    o.append("1")
+    o.append("0")
+    o.append("25")
+    o.append(
+        "   Fruits                                         \n                          "
+        "                        \n  25 items                                        \n"
+        "                                                  \n  Apple                   "
+        "                        \n  Fruit number 1, a apple                         \n"
+        "                                                  \n│ Apricot                 "
+        "                        \n│ Fruit number 2, a apricot                       \n"
+        "                                                  \n  Avocado                 "
+        "                        \n  Fruit number 3, a avocado                       \n"
+        "                                                  \n  Banana                  "
+        "                        \n  Fruit number 4, a banana                        \n"
+        "                                                  \n                          "
+        "                        \n  •••••••                                         \n"
+        "                                                  \n  ↑/k up • ↓/j down • /"
+        " filter • v select • ? more"
+    )
+    o.append("/ zzq")
+    o.append("filtering")
+    o.append("zzq")
+    o.append("0")
+    o.append("0")
+    o.append("0")
+    o.append(
+        "  Filter: zzq                           \n                                    "
+        "    \n  Nothing matched • 25 filtered         \n                              "
+        "          \n                                        \n                        "
+        "                \n                                        \n                  "
+        "                      \n                                        \n            "
+        "                            \n                                        \n      "
+        "                                  \n                                        \n"
+        "                                        \n                                    "
+        "    \n                                        \n                              "
+        "          \n                                        \n                        "
+        "                \n  enter apply filter • esc cancel       "
+    )
+    o.append("enter with no matches (resets)")
+    o.append("unfiltered")
+    o.append("")
+    o.append("0")
+    o.append("0")
+    o.append("25")
+    o.append(
+        "   Fruits                                         \n                          "
+        "                        \n  25 items                                        \n"
+        "                                                  \n│ Apple                   "
+        "                        \n│ Fruit number 1, a apple                         \n"
+        "                                                  \n  Apricot                 "
+        "                        \n  Fruit number 2, a apricot                       \n"
+        "                                                  \n  Avocado                 "
+        "                        \n  Fruit number 3, a avocado                       \n"
+        "                                                  \n  Banana                  "
+        "                        \n  Fruit number 4, a banana                        \n"
+        "                                                  \n                          "
+        "                        \n  •••••••                                         \n"
+        "                                                  \n  ↑/k up • ↓/j down • /"
+        " filter • v select • ? more"
+    )
+    o.append("/ esc (cancel)")
+    o.append("unfiltered")
+    o.append("")
+    o.append("0")
+    o.append("0")
+    o.append("25")
+    o.append(
+        "   Fruits                                         \n                          "
+        "                        \n  25 items                                        \n"
+        "                                                  \n│ Apple                   "
+        "                        \n│ Fruit number 1, a apple                         \n"
+        "                                                  \n  Apricot                 "
+        "                        \n  Fruit number 2, a apricot                       \n"
+        "                                                  \n  Avocado                 "
+        "                        \n  Fruit number 3, a avocado                       \n"
+        "                                                  \n  Banana                  "
+        "                        \n  Fruit number 4, a banana                        \n"
+        "                                                  \n                          "
+        "                        \n  •••••••                                         \n"
         "                                                  \n  ↑/k up • ↓/j down • /"
         " filter • v select • ? more"
     )

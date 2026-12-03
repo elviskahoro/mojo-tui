@@ -12,11 +12,14 @@ from std.collections import List
 
 from tui.bubbles.help import Help as HelpModel
 from tui.bubbles.key import Binding
+from tui.bubbles.fuzzy import find as fuzzy_find
 from tui.bubbles.paginator import DOTS, ARABIC, Paginator
+from tui.bubbles.textinput import TextInput
 from tui.style import (
     Style,
     color,
     join_vertical,
+    style_runes,
     truncate,
     width as cell_width,
     height as cell_height,
@@ -30,6 +33,9 @@ comptime FILTER_APPLIED = 2
 
 comptime BULLET = "•"
 comptime ELLIPSIS = "…"
+# The Line spinner frame is one cell wide; upstream reserves it even when the
+# spinner is hidden.
+comptime SPINNER_WIDTH = 1
 
 
 @fieldwise_init
@@ -196,6 +202,11 @@ struct List_(Movable):
     var help: HelpModel
     var paginator: Paginator
     var infinite_scrolling: Bool
+    var filter_state: Int
+    var filter_input: TextInput
+    var _filtered_index: List[Int]
+    var _filtered_matches: List[List[Int]]
+    var _has_filtered: Bool
     var status_message: String
     var _cursor: Int
     var _width: Int
@@ -228,6 +239,14 @@ struct List_(Movable):
         self.paginator.active_dot = self.styles.active_dot.copy().render()
         self.paginator.inactive_dot = self.styles.inactive_dot.copy().render()
         self.infinite_scrolling = False
+        self.filter_state = UNFILTERED
+        self.filter_input = TextInput()
+        self.filter_input.prompt = "Filter: "
+        self.filter_input.char_limit = 64
+        self.filter_input.focus()
+        self._filtered_index = List[Int]()
+        self._filtered_matches = List[List[Int]]()
+        self._has_filtered = False
         self.status_message = String()
         self._cursor = 0
         self._width = width
@@ -245,6 +264,26 @@ struct List_(Movable):
 
     # -- accessors (CMP-LST-008, 012, 031) --------------------------------------
 
+    def visible_items(self) -> List[ListItem]:
+        """CMP-LST-012."""
+        if self.filter_state == UNFILTERED:
+            return self.items.copy()
+        var out = List[ListItem]()
+        for i in self._filtered_index:
+            out.append(self.items[i].copy())
+        return out^
+
+    def _visible_count(self) -> Int:
+        if self.filter_state == UNFILTERED:
+            return len(self.items)
+        return len(self._filtered_index)
+
+    def matches_for_item(self, index: Int) -> List[Int]:
+        """CMP-LST-016."""
+        if not self._has_filtered or index >= len(self._filtered_matches):
+            return List[Int]()
+        return self._filtered_matches[index].copy()
+
     def index(self) -> Int:
         return self.paginator.page * self.paginator.per_page + self._cursor
 
@@ -253,9 +292,10 @@ struct List_(Movable):
 
     def selected_item(self) -> Optional[ListItem]:
         var i = self.index()
-        if i < 0 or i >= len(self.items):
+        var items = self.visible_items()
+        if i < 0 or i >= len(items):
             return None
-        return Optional[ListItem](self.items[i].copy())
+        return Optional[ListItem](items[i].copy())
 
     def set_show_title(mut self, v: Bool) raises:
         self._show_title = v
@@ -281,11 +321,19 @@ struct List_(Movable):
         self._filtering_enabled = v
         self._update_pagination()
 
+    def set_status_bar_item_name(mut self, singular: String, plural: String):
+        self._item_singular = singular
+        self._item_plural = plural
+
     def set_size(mut self, w: Int, h: Int) raises:
         """CMP-LST-030 (filter input width is part of the filtering slice)."""
         self._width = w
         self._height = h
         self.help.set_width(w)
+        var prompt_w = cell_width(
+            self.styles.title.copy().render(self.filter_input.prompt)
+        )
+        self.filter_input.set_width(w - prompt_w - SPINNER_WIDTH)
         self._update_pagination()
         self._update_keybindings()
 
@@ -301,7 +349,7 @@ struct List_(Movable):
     # -- navigation (CMP-LST-009..011) ----------------------------------------------
 
     def _max_cursor_index(self) -> Int:
-        var n = self.paginator.items_on_page(len(self.items)) - 1
+        var n = self.paginator.items_on_page(self._visible_count()) - 1
         return n if n > 0 else 0
 
     def go_to_start(mut self):
@@ -362,7 +410,7 @@ struct List_(Movable):
             avail -= cell_height(self._help_view())
         var per = avail // (self.delegate.height() + self.delegate.spacing())
         self.paginator.per_page = per if per > 1 else 1
-        var pages = len(self.items)
+        var pages = self._visible_count()
         _ = self.paginator.set_total_pages(pages if pages >= 1 else 1)
         if pages < 1:
             self.paginator.total_pages = 1
@@ -409,6 +457,24 @@ struct List_(Movable):
         return out^
 
     def _update_keybindings(mut self):
+        """CMP-LST-004, 005."""
+        if self.filter_state == FILTERING:
+            self.keys.cursor_up.set_enabled(False)
+            self.keys.cursor_down.set_enabled(False)
+            self.keys.next_page.set_enabled(False)
+            self.keys.prev_page.set_enabled(False)
+            self.keys.go_to_start.set_enabled(False)
+            self.keys.go_to_end.set_enabled(False)
+            self.keys.filter.set_enabled(False)
+            self.keys.clear_filter.set_enabled(False)
+            self.keys.cancel_while_filtering.set_enabled(True)
+            self.keys.accept_while_filtering.set_enabled(
+                self.filter_input.value() != ""
+            )
+            self.keys.quit.set_enabled(False)
+            self.keys.show_full_help.set_enabled(False)
+            self.keys.close_full_help.set_enabled(False)
+            return
         var has_items = len(self.items) != 0
         self.keys.cursor_up.set_enabled(has_items)
         self.keys.cursor_down.set_enabled(has_items)
@@ -418,7 +484,7 @@ struct List_(Movable):
         self.keys.go_to_start.set_enabled(has_items)
         self.keys.go_to_end.set_enabled(has_items)
         self.keys.filter.set_enabled(self._filtering_enabled and has_items)
-        self.keys.clear_filter.set_enabled(False)
+        self.keys.clear_filter.set_enabled(self.filter_state == FILTER_APPLIED)
         self.keys.cancel_while_filtering.set_enabled(False)
         self.keys.accept_while_filtering.set_enabled(False)
         self.keys.quit.set_enabled(True)
@@ -436,11 +502,68 @@ struct List_(Movable):
 
     # -- input (CMP-LST-024, browsing) ----------------------------------------------------
 
-    def update_key(mut self, key: String) raises -> Bool:
-        """Browsing keys; returns True when the quit key was pressed."""
-        if self.keys.quit.matches(key):
+    def _filter_all(mut self):
+        """`itemsAsFilterItems`: every item, index left at zero (upstream)."""
+        self._filtered_index = List[Int]()
+        self._filtered_matches = List[List[Int]]()
+        for i in range(len(self.items)):
+            self._filtered_index.append(i)
+            self._filtered_matches.append(List[Int]())
+        self._has_filtered = True
+
+    def _run_filter(mut self):
+        """CMP-LST-018: the filter command, executed synchronously."""
+        if self.filter_input.value() == "" or self.filter_state == UNFILTERED:
+            self._filter_all()
+            return
+        var targets = List[String]()
+        for it in self.items:
+            targets.append(it.filter_value())
+        var found = fuzzy_find(self.filter_input.value(), targets)
+        self._filtered_index = List[Int]()
+        self._filtered_matches = List[List[Int]]()
+        for m in found:
+            self._filtered_index.append(m.index)
+            self._filtered_matches.append(m.matched_indexes.copy())
+        self._has_filtered = True
+
+    def _reset_filtering(mut self) raises:
+        """CMP-LST-021."""
+        if self.filter_state == UNFILTERED:
+            return
+        self.filter_state = UNFILTERED
+        self.filter_input.reset()
+        self._filtered_index = List[Int]()
+        self._filtered_matches = List[List[Int]]()
+        self._has_filtered = False
+        self._update_pagination()
+        self._update_keybindings()
+
+    def reset_filter(mut self) raises:
+        self._reset_filtering()
+
+    def set_filter_text(mut self, s: String) raises:
+        """CMP-LST-020."""
+        self.filter_state = FILTERING
+        self.filter_input.set_value(s)
+        self._run_filter()
+        self.filter_state = FILTER_APPLIED
+        self.go_to_start()
+        self.filter_input.cursor_end()
+        self._update_pagination()
+        self._update_keybindings()
+
+    def update_key(mut self, key: String, text: String = "") raises -> Bool:
+        """Browsing and filtering keys; returns True when the quit key was
+        pressed while browsing."""
+        if self.filter_state == FILTERING:
+            self._handle_filtering(key, text)
+            return False
+        if self.keys.clear_filter.matches(key):
+            self._reset_filtering()
+        elif self.keys.quit.matches(key):
             return True
-        if self.keys.cursor_up.matches(key):
+        elif self.keys.cursor_up.matches(key):
             self.cursor_up()
         elif self.keys.cursor_down.matches(key):
             self.cursor_down()
@@ -452,6 +575,14 @@ struct List_(Movable):
             self.go_to_start()
         elif self.keys.go_to_end.matches(key):
             self.go_to_end()
+        elif self.keys.filter.matches(key):
+            if self.filter_input.value() == "":
+                self._filter_all()
+            self.go_to_start()
+            self.filter_state = FILTERING
+            self.filter_input.cursor_end()
+            self.filter_input.focus()
+            self._update_keybindings()
         elif self.keys.show_full_help.matches(key) or self.keys.close_full_help.matches(
             key
         ):
@@ -460,28 +591,78 @@ struct List_(Movable):
         self._cursor = _clamp(self._cursor, 0, self._max_cursor_index())
         return False
 
+    def _handle_filtering(mut self, key: String, text: String) raises:
+        """CMP-LST-026, 027."""
+        if self.keys.cancel_while_filtering.matches(key):
+            self._reset_filtering()
+            self.keys.filter.set_enabled(True)
+            self.keys.clear_filter.set_enabled(False)
+        elif self.keys.accept_while_filtering.matches(key):
+            if len(self.items) > 0:
+                if self._visible_count() == 0:
+                    self._reset_filtering()
+                else:
+                    self.filter_input.blur()
+                    self.filter_state = FILTER_APPLIED
+                    self._update_keybindings()
+                    if self.filter_input.value() == "":
+                        self._reset_filtering()
+        var before = self.filter_input.value()
+        self.filter_input.update_key(key, text)
+        var changed = self.filter_input.value() != before
+        if changed:
+            self.keys.accept_while_filtering.set_enabled(
+                self.filter_input.value() != ""
+            )
+        self._update_pagination()
+        if changed:
+            # Upstream delivers the filter result as a later `FilterMatchesMsg`,
+            # which replaces the matches without updating the pagination, so
+            # the page count lags one keystroke behind (CMP-LST-019).
+            self._run_filter()
+
     # -- views (CMP-LST-034..039) -----------------------------------------------------------
 
-    def _title_view(self) raises -> String:
+    def _title_view(mut self) raises -> String:
         var view = String()
         var bar = self.styles.title_bar.copy()
-        if self._show_title:
+        if self._show_filter and self.filter_state == FILTERING:
+            view += self.filter_input.view()
+        elif self._show_title:
             view += self.styles.title.copy().render(self.title)
-            view += "  " + self.status_message
-            view = truncate(view, self._width, ELLIPSIS)
+            if self.filter_state != FILTERING:
+                view += "  " + self.status_message
+                view = truncate(view, self._width - SPINNER_WIDTH, ELLIPSIS)
         if view.byte_length() > 0:
             return bar.render(view)
         return view
 
     def _status_view(self) raises -> String:
+        """CMP-LST-036."""
         var total = len(self.items)
-        var name = self._item_plural if total != 1 else self._item_singular
-        var display = String(total) + " " + name
+        var visible = self._visible_count()
+        var name = self._item_plural if visible != 1 else self._item_singular
+        var display = String(visible) + " " + name
         var status = String()
-        if total == 0:
+        if self.filter_state == FILTERING:
+            if visible == 0:
+                status = self.styles.status_empty.copy().render("Nothing matched")
+            else:
+                status = display
+        elif total == 0:
             status = self.styles.status_empty.copy().render("No " + self._item_plural)
         else:
-            status = display
+            if self.filter_state == FILTER_APPLIED:
+                var f = String(self.filter_input.value().strip())
+                f = truncate(f, 10, "…")
+                status += "“" + f + "” "
+            status += display
+        var num_filtered = total - visible
+        if num_filtered > 0:
+            status += self.styles.divider_dot.copy().render()
+            status += self.styles.status_bar_filter_count.copy().render(
+                String(num_filtered) + " filtered"
+            )
         return self.styles.status_bar.copy().render(status)
 
     def _pagination_view(self) raises -> String:
@@ -518,10 +699,31 @@ struct List_(Movable):
                 lines.append(truncate(String(line), textwidth, ELLIPSIS))
                 i += 1
             desc = "\n".join(lines)
-        if index == self.index():
+        var is_selected = index == self.index()
+        var empty_filter = (
+            self.filter_state == FILTERING and self.filter_input.value() == ""
+        )
+        var is_filtered = (
+            self.filter_state == FILTERING or self.filter_state == FILTER_APPLIED
+        )
+        var matched = List[Int]()
+        if is_filtered and index < len(self._filtered_index):
+            matched = self.matches_for_item(index)
+        if empty_filter:
+            title = s.dimmed_title.copy().render(title)
+            desc = s.dimmed_desc.copy().render(desc)
+        elif is_selected and self.filter_state != FILTERING:
+            if is_filtered:
+                var unmatched = s.selected_title.copy().inline(True)
+                var hit = unmatched.copy().inherit(s.filter_match)
+                title = style_runes(title, matched, hit, unmatched)
             title = s.selected_title.copy().render(title)
             desc = s.selected_desc.copy().render(desc)
         else:
+            if is_filtered:
+                var unmatched = s.normal_title.copy().inline(True)
+                var hit = unmatched.copy().inherit(s.filter_match)
+                title = style_runes(title, matched, hit, unmatched)
             title = s.normal_title.copy().render(title)
             desc = s.normal_desc.copy().render(desc)
         if self.delegate.show_description:
@@ -529,16 +731,19 @@ struct List_(Movable):
         return title
 
     def _populated_view(self) raises -> String:
-        if len(self.items) == 0:
+        var items = self.visible_items()
+        if len(items) == 0:
+            if self.filter_state == FILTERING:
+                return String()
             return self.styles.no_items.copy().render("No " + self._item_plural + ".")
         var out = String()
-        var b = self.paginator.slice_bounds(len(self.items))
+        var b = self.paginator.slice_bounds(len(items))
         for i in range(b[0], b[1]):
-            out += self._render_item(i, self.items[i])
+            out += self._render_item(i, items[i])
             if i != b[1] - 1:
                 for _ in range(self.delegate.spacing() + 1):
                     out += "\n"
-        var on_page = self.paginator.items_on_page(len(self.items))
+        var on_page = self.paginator.items_on_page(len(items))
         if on_page < self.paginator.per_page:
             var n = (self.paginator.per_page - on_page) * (
                 self.delegate.height() + self.delegate.spacing()
@@ -547,7 +752,7 @@ struct List_(Movable):
                 out += "\n"
         return out^
 
-    def view(self) raises -> String:
+    def view(mut self) raises -> String:
         var sections = List[String]()
         var avail = self._height
         if self._show_title or (self._show_filter and self._filtering_enabled):
