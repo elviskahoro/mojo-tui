@@ -1,0 +1,70 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M8YG6V29XMF6DRVJQHRY0G0Q",
+  "session_id": "00b2436b-bb00-4d58-b605-bf1749356136",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-03T17:46:06.871459949Z",
+  "branch": "w4-6/textinput-suggestions",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "src/bubbles/textinput.mojo",
+    "tests/bubbles_textinput_data.mojo",
+    "tests/test_cmp_ti.mojo",
+    "tools/bubbles/gen_textinput_data.py"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "turn_id": "7c6f007c4b5b",
+  "checkpoint_transcript_start": 2812,
+  "transcript_lines_at_start": 2812,
+  "compact_transcript_start": 351,
+  "token_usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 12069,
+    "cache_read_tokens": 3682173,
+    "output_tokens": 6765,
+    "api_call_count": 6
+  },
+  "redaction": {
+    "replacements": 34,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 14,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 14,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "prompt-skill-claude-code-loop-2026-12-03T17:44:47.027499707Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "loop"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "7c6f007c4b5b",
+      "timestamp": "2026-12-03T17:44:47.027499707Z",
+      "native": {
+        "command": "/loop"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/loop",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 12
+  }
+}
