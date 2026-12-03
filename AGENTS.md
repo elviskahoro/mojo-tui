@@ -19,6 +19,33 @@ export RWX_ACCESS_TOKEN="$(printenv "RWX_ACCESS_TOKEN_$OWNER" || printenv "RWC_A
 - `rwx results <run-id>`, `rwx logs <task-id>`, `rwx artifacts`, `rwx runs list`.
 - `rwx sandbox exec -- <cmd>`, `rwx lint .rwx/tui-landscape.yml`, `rwx docs search|pull`.
 
+## Sandbox first (default for running Mojo)
+
+Run builds and tests in the RWX sandbox (`.rwx/sandbox.yml`) rather than on
+the local machine: it is Linux like CI (catches Linux-only failures such as
+pty `EIO`, no controlling tty), has the pinned toolchain cached, 4 CPUs, and
+syncs your uncommitted edits up/down automatically, so there is no commit or
+push. Export `RWX_ACCESS_TOKEN` first (see above).
+
+```bash
+rwx sandbox exec -- pixi run mojo run -I build -I . tests/test_cmp_spn.mojo   # one file
+rwx sandbox exec -- bash -c 'TUI_TEST_PART=mojo RWX_PARALLEL_INDEX=0 RWX_PARALLEL_TOTAL=8 pixi run bash scripts/test.sh'  # a shard
+rwx sandbox exec -- pixi run test                                              # whole suite
+rwx sandbox stop                                                               # when finished
+```
+
+- Wrap `mojo` in `pixi run`; direct calls need `build/tui -> ../src` first
+  (`mkdir -p build && ln -sfn ../src build/tui`).
+- First start ~1 min, then a single file ~4 s. Use the sandbox to reproduce
+  any CI-only failure before guessing.
+- Confirm with `rwx run .rwx/tui-landscape.yml --wait` (sharded: 4 shards x 4
+  jobs, ~4 min) before merging; check the run's logs, not just its colour.
+- Read `docs/learnings.md` first: Mojo quirks (value lifetime/keepalive,
+  no globals, variadic-call crash) and CI gotchas that cost hours.
+- Test runner knobs (`scripts/test.sh`): `TUI_TEST_PART=mojo|extras|all`,
+  `TUI_TEST_JOBS`, `TUI_TEST_FILE_TIMEOUT` (default 300 s), plus
+  `RWX_PARALLEL_INDEX/TOTAL` for sharding.
+
 ## Build & Test
 
 ```bash

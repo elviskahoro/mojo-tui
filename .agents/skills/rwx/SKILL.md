@@ -87,6 +87,17 @@ Verify the link with `curl -sL -o /dev/null -w "%{http_code}"`; a 200 does not p
 
 Persistent cloud environments built from run definitions; local changes sync up before each command and back after. Iterate with `rwx sandbox exec -- <targeted tests>`, then confirm with a full `rwx run ... --wait`. Create `.rwx/sandbox.yml` with `rwx sandbox init`.
 
+In `elviskahoro/tui` the sandbox is already configured (`.rwx/sandbox.yml`, same toolchain and 4-CPU runner as CI, pixi install cached on `pixi.toml`/`pixi.lock` via `filter:`). Default to it for every Mojo build or test run:
+
+```bash
+rwx sandbox exec -- pixi run mojo run -I build -I . tests/<file>.mojo
+rwx sandbox exec -- pixi run test        # whole suite
+rwx sandbox push                          # sync without running
+rwx sandbox list ; rwx sandbox stop       # inspect / tear down
+```
+
+Sandboxes are keyed by git branch plus config path (worktrees get their own). Run commands through `pixi run` so `mojo` is on PATH. The first start takes about a minute; later commands are seconds. Reproduce CI-only (Linux) failures here before changing code. See `docs/learnings.md` and the `tui-mojo-testing` skill.
+
 ## Full logs
 
 Logs are extracted by default — use `rwx logs <task-id> --json --output /tmp/logs` and grep the downloaded files (e.g. for `ERROR`) rather than pasting logs into context.
