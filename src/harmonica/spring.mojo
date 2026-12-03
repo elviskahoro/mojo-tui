@@ -120,7 +120,9 @@ struct Spring:
             self.vel_pos_coef = -omega * time_exp_freq
             self.vel_vel_coef = -time_exp_freq + exp_term
 
-    def update(self, pos: Float64, vel: Float64, equilibrium_pos: Float64) -> Tuple[Float64, Float64]:
+    def update(
+        self, pos: Float64, vel: Float64, equilibrium_pos: Float64
+    ) -> Tuple[Float64, Float64]:
         """Update position and velocity toward equilibrium.
 
         Args:
@@ -136,7 +138,9 @@ struct Spring:
         var old_vel = vel
 
         # Apply transformation
-        var new_pos = old_pos * self.pos_pos_coef + old_vel * self.pos_vel_coef + equilibrium_pos
+        var new_pos = (
+            old_pos * self.pos_pos_coef + old_vel * self.pos_vel_coef + equilibrium_pos
+        )
         var new_vel = old_pos * self.vel_pos_coef + old_vel * self.vel_vel_coef
 
         return (new_pos, new_vel)
