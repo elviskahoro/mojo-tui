@@ -1,0 +1,40 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M8X6PHFY6499DN49SEK9XP6J",
+  "strategy": "manual-commit",
+  "branch": "w-2179/fix-pullfrog",
+  "checkpoints_count": 6,
+  "files_touched": [
+    ".rwx/pullfrog.yml"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 1380,
+    "cache_read_tokens": 575167,
+    "output_tokens": 853,
+    "api_call_count": 2
+  },
+  "redaction": {
+    "replacements": 97,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 81,
+      "credentialed_uri": 0,
+      "entropy": 4,
+      "key_context": 12,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
