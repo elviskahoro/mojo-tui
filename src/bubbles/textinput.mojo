@@ -3,8 +3,9 @@
 Upstream: charm.land/bubbles/v2 textinput/textinput.go, read for behaviour
 only. This slice covers value editing, the overflow window, echo modes, char
 limit, placeholder and view rendering. Suggestions, the real (non-virtual)
-cursor, `Validate` callbacks and clipboard commands are not ported yet
-(Mojo 1.2 cannot store callbacks in a struct).
+cursor and clipboard commands are not ported yet. `Validate` is a closed
+`Validator` data type (docs/decisions/w0-3-stored-callbacks.md), since Mojo
+1.2 cannot store callbacks in a struct.
 """
 
 from std.collections import List
@@ -72,6 +73,60 @@ def _join(rs: List[String], a: Int, b: Int) -> String:
     return out^
 
 
+comptime VALIDATE_NONE: UInt8 = 0
+comptime VALIDATE_REJECT_CHARS: UInt8 = 1
+comptime VALIDATE_MAX_RUNES: UInt8 = 2
+
+
+struct Validator(Copyable, Movable):
+    """CMP-TI-029: `Validate` as data (no stored closures).
+
+    `none` never errors; `reject_chars(chars, message)` errors when the value
+    contains any rune of `chars`; `max_runes(n, message)` errors when the value
+    has more than `n` runes. A new behaviour gets a new kind.
+    """
+
+    var kind: UInt8
+    var chars: String
+    var limit: Int
+    var message: String
+
+    def __init__(out self):
+        self.kind = VALIDATE_NONE
+        self.chars = String()
+        self.limit = 0
+        self.message = String()
+
+    @staticmethod
+    def reject_chars(chars: String, message: String) -> Self:
+        var v = Validator()
+        v.kind = VALIDATE_REJECT_CHARS
+        v.chars = chars
+        v.message = message
+        return v^
+
+    @staticmethod
+    def max_runes(n: Int, message: String) -> Self:
+        var v = Validator()
+        v.kind = VALIDATE_MAX_RUNES
+        v.limit = n
+        v.message = message
+        return v^
+
+    def check(self, value: List[String]) -> String:
+        """Return the error message, or "" when the value is valid."""
+        if self.kind == VALIDATE_REJECT_CHARS:
+            var banned = runes_of(self.chars)
+            for r in value:
+                for b in banned:
+                    if r == b:
+                        return self.message
+        elif self.kind == VALIDATE_MAX_RUNES:
+            if len(value) > self.limit:
+                return self.message
+        return String()
+
+
 struct StyleState(Copyable, Movable):
     var text: Style
     var placeholder: Style
@@ -92,6 +147,7 @@ struct TextInput(Movable):
     var echo_character: String
     var char_limit: Int
     var err: String
+    var validate: Validator
     var focused_style: StyleState
     var blurred_style: StyleState
     var _cursor: Cursor
@@ -116,6 +172,7 @@ struct TextInput(Movable):
         self.echo_character = "*"
         self.char_limit = 0
         self.err = String()
+        self.validate = Validator()
         var fs = StyleState()
         fs.placeholder = Style().foreground(color("240"))
         fs.suggestion = Style().foreground(color("240"))
@@ -224,6 +281,7 @@ struct TextInput(Movable):
                 cut.append(limited[i])
             limited = cut^
         self._value = limited^
+        self._run_validate()
         if (self._pos == 0 and empty) or self._pos > len(self._value):
             self._set_pos(len(self._value))
         else:
@@ -349,6 +407,12 @@ struct TextInput(Movable):
         for i in range(keep_from, len(self._value)):
             out.append(self._value[i])
         self._value = out^
+        self._run_validate()
+
+    def _run_validate(mut self):
+        """CMP-TI-029: error goes to `err`, never blocks the edit."""
+        if self.validate.kind != VALIDATE_NONE:
+            self.err = self.validate.check(self._value)
 
     def delete_character_backward(mut self):
         self.err = String()

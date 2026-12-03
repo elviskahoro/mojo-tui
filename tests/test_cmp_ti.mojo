@@ -6,7 +6,7 @@ from std.collections import Dict
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles import ECHO_NONE, ECHO_PASSWORD, TextInput
-from tui.bubbles.textinput import runes_of
+from tui.bubbles.textinput import Validator, runes_of
 from tui.term.seq import strip
 
 from tests.bubbles_textinput_data import (
@@ -365,6 +365,28 @@ def test_cmp_ti_real_cursor() raises:
     off.set_virtual_cursor(False)
     off.set_value("no virtual cursor")
     assert_equal(strip(off.view()), "> no virtual cursor ")
+
+
+def test_cmp_ti_029_validate() raises:
+    """CMP-TI-029: Validate error lands in err, never blocks the edit
+    (golden textinput/validate.json)."""
+    var t = new_focused()
+    t.validate = Validator.reject_chars("0123456789", "digits not allowed")
+    assert_equal(t.err, "")
+    t.update_key("a", "a")
+    t.update_key("b", "b")
+    assert_equal(t.err, "")
+    t.update_key("1", "1")
+    assert_equal(t.value(), "ab1")
+    assert_equal(t.position(), 3)
+    assert_equal(t.err, "digits not allowed")
+    t.update_key("backspace")
+    assert_equal(t.value(), "ab")
+    assert_equal(t.err, "")
+    t.set_value("9")
+    assert_equal(t.value(), "9")
+    assert_equal(t.position(), 1)
+    assert_equal(t.err, "digits not allowed")
 
 
 def main() raises:
