@@ -63,6 +63,18 @@ struct Help(Movable):
             return self.full_help_view(full)
         return self.short_help_view(short)
 
+    def _tail(self, total: Int, w: Int) raises -> String:
+        """Upstream `shouldAddItem`: a non-empty tail means "stop here and
+        append the ellipsis"; when the ellipsis does not fit the item is
+        added anyway (which is why wide items can overflow the width)."""
+        if self.width > 0 and total + w > self.width:
+            var tail = " " + self.styles.ellipsis.copy().inline(True).render(
+                self.ellipsis
+            )
+            if total + width(tail) < self.width:
+                return tail
+        return String()
+
     def short_help_view(self, bindings: List[Binding]) raises -> String:
         """CMP-HLP-004, CMP-HLP-005."""
         if len(bindings) == 0:
@@ -86,12 +98,9 @@ struct Help(Movable):
                 + self.styles.short_desc.copy().inline(True).render(h.desc)
             )
             var w = width(item)
-            if self.width > 0 and total + w > self.width:
-                var tail = " " + self.styles.ellipsis.copy().inline(True).render(
-                    self.ellipsis
-                )
-                if total + width(tail) < self.width:
-                    out += tail
+            var tail = self._tail(total, w)
+            if tail.byte_length() > 0:
+                out += tail
                 break
             total += w
             out += item
@@ -123,12 +132,9 @@ struct Help(Movable):
             var desc_col = self.styles.full_desc.copy().render("\n".join(descs))
             var col = join_horizontal(TOP, sep, key_col, " ", desc_col)
             var w = width(col)
-            if self.width > 0 and total + w > self.width:
-                var tail = " " + self.styles.ellipsis.copy().inline(True).render(
-                    self.ellipsis
-                )
-                if total + width(tail) < self.width:
-                    cols.append(tail)
+            var tail = self._tail(total, w)
+            if tail.byte_length() > 0:
+                cols.append(tail)
                 break
             total += w
             cols.append(col)

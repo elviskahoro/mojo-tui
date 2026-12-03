@@ -90,20 +90,15 @@ def test_cmp_hlp_default_and_widths() raises:
     widths.append(30)
     widths.append(40)
     widths.append(60)
-    # Upstream's goldens print unlimited output at short 1/30 and full 1/20/40,
-    # which is not monotone in the width and contradicts CMP-HLP-005/007 as
-    # written; those widths are skipped (see the PR notes).
     for w in widths:
         var tag = String(w)
         if w < 10:
             tag = "0" + tag
         m.set_width(w)
-        if w != 1 and w != 30:
-            m.show_all = False
-            check("short_width_" + tag, m.view(short_list(), full_groups()), gs)
-        if w != 1 and w != 20 and w != 40:
-            m.show_all = True
-            check("full_width_" + tag, m.view(short_list(), full_groups()), gs)
+        m.show_all = False
+        check("short_width_" + tag, m.view(short_list(), full_groups()), gs)
+        m.show_all = True
+        check("full_width_" + tag, m.view(short_list(), full_groups()), gs)
 
 
 def test_cmp_hlp_empty_and_explicit_styles() raises:
