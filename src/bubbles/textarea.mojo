@@ -136,6 +136,9 @@ struct TextArea(Movable):
     var _san: Sanitizer
     var _virtual_cursor: Bool
     var placeholder: String
+    var dynamic_height: Bool
+    var min_height: Int
+    var max_content_height: Int
     var _sel_active: Bool
     var _sel_anchor_row: Int
     var _sel_anchor_col: Int
@@ -165,6 +168,9 @@ struct TextArea(Movable):
         self._san = Sanitizer("\n", "    ")
         self._virtual_cursor = True
         self.placeholder = String()
+        self.dynamic_height = False
+        self.min_height = 1
+        self.max_content_height = 0
         self._sel_active = False
         self._sel_anchor_row = 0
         self._sel_anchor_col = 0
@@ -178,6 +184,32 @@ struct TextArea(Movable):
     def _digits(self, n: Int) -> Int:
         return String(n).byte_length()
 
+    def _recalc_height(mut self):
+        """CMP-TA-053: grow/shrink to the visual line count within
+        [min_height, max_height]; never leave the viewport past the end."""
+        if not self.dynamic_height:
+            return
+        var total = self._total_visual_lines()
+        var h = total
+        var lo = self.min_height if self.min_height > 1 else 1
+        if h < lo:
+            h = lo
+        if self.max_height > 0 and h > self.max_height:
+            h = self.max_height
+        if h != self._height:
+            self.set_height(h)
+        var max_off = total - h
+        if max_off < 0:
+            max_off = 0
+        if self.viewport.y_offset > max_off:
+            self.viewport.set_y_offset(max_off)
+
+    def _content_limit_reached(self) -> Bool:
+        """CMP-TA-037."""
+        if self.max_content_height > 0:
+            return self._total_visual_lines() >= self.max_content_height
+        return self.max_height > 0 and len(self._value) >= self.max_height
+
     def set_width(mut self, w: Int):
         self._prompt_width = cell_width(self.prompt)
         var reserved_inner = self._prompt_width
@@ -190,6 +222,7 @@ struct TextArea(Movable):
             input_width = self.max_width
         self.viewport.set_width(input_width)
         self._width = input_width - reserved_inner
+        self._recalc_height()
 
     def set_height(mut self, h: Int):
         var x = h if h > 1 else 1
@@ -257,7 +290,7 @@ struct TextArea(Movable):
     def insert_rune(mut self, r: String):
         self.insert_string(r)
 
-    def insert_string(mut self, s: String):
+    def _insert_unchecked(mut self, s: String):
         var runes = runes_of(self._san.sanitize(s))
         if self.char_limit > 0:
             var avail = self.char_limit - self.length()
@@ -317,6 +350,47 @@ struct TextArea(Movable):
                 head.append(r)
             self._value[self._row] = head^
         self.set_cursor_column(self._col)
+
+    def insert_string(mut self, s: String):
+        """CMP-TA-014: with `max_content_height`, drop trailing inserted
+        lines while the insertion would exceed the visual-line budget; if even
+        the first line does not fit, insert nothing."""
+        if self.max_content_height <= 0:
+            self._insert_unchecked(s)
+            self._recalc_height()
+            return
+        var runes = runes_of(self._san.sanitize(s))
+        var parts = List[String]()
+        var cur = String()
+        for r in runes:
+            if r == "\n":
+                parts.append(cur)
+                cur = String()
+            else:
+                cur += r
+        parts.append(cur)
+        var remaining = self.max_content_height - self._total_visual_lines()
+        var keep = len(parts)
+        var need = 0
+        for p in parts:
+            need += len(wrap(runes_of(p), self._width))
+        while keep > 0 and need > remaining:
+            keep -= 1
+            need -= len(wrap(runes_of(parts[keep]), self._width))
+        if keep > 0:
+            self._insert_unchecked("\n".join(self._take(parts, keep)))
+        self._recalc_height()
+
+    def _take(self, parts: List[String], n: Int) -> List[String]:
+        var out = List[String]()
+        for i in range(n):
+            out.append(parts[i])
+        return out^
+
+    def paste(mut self, s: String):
+        """CMP-TA-043 (text part): replace the selection, then insert."""
+        _ = self.delete_selection()
+        self.insert_string(s)
 
     # -- line info (CMP-TA-020, CMP-TA-021) -----------------------------------------------
 
@@ -615,7 +689,7 @@ struct TextArea(Movable):
         self.set_cursor_column(old)
 
     def insert_newline(mut self):
-        if self.max_height > 0 and len(self._value) >= self.max_height:
+        if self._content_limit_reached():
             return
         var head = List[String]()
         var tail = List[String]()
@@ -818,6 +892,7 @@ struct TextArea(Movable):
             or key == "ctrl+end"
         )
         if deleting and self.delete_selection():
+            self._recalc_height()
             return
         if moving:
             self.clear_selection()
@@ -869,6 +944,7 @@ struct TextArea(Movable):
             self.transpose_left()
         elif text != "":
             self.insert_string(text)
+        self._recalc_height()
 
     # -- view (CMP-TA-046, 047, 050) -----------------------------------------------------------------
 

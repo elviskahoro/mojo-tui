@@ -16,7 +16,9 @@ from tests.bubbles_textarea_data import (
     edit_vertical_memory_steps,
     edit_word_case_steps,
     edit_word_delete_steps,
+    dynamic_height_steps,
     edit_word_motion_steps,
+    max_content_height_steps,
     insert_sanitize_limit_steps,
     plain_views,
     selection_keys_steps,
@@ -172,6 +174,62 @@ def test_cmp_ta_placeholder() raises:
         if raw[i].endswith("focused") and not raw[i].endswith("blurred"):
             t.focus()
         assert_equal(strip(t.view()), raw[i + 1], raw[i])
+
+
+def test_cmp_ta_dynamic_height() raises:
+    """CMP-TA-053, 054: grows with newlines, soft wrap and paste; shrinks on
+    deletion; scroll offset stays in range."""
+    var rows = dynamic_height_steps()
+    var t = TextArea()
+    t.dynamic_height = True
+    t.min_height = 2
+    t.max_height = 5
+    t.show_line_numbers = True
+    t.set_width(20)
+    t.focus()
+    snap(t, rows, 0)
+    var keys = String("a enter b enter c enter d enter e enter f").split(" ")
+    for i in range(len(keys)):
+        var k = String(keys[i])
+        if k == "enter":
+            t.update_key("enter")
+        else:
+            t.update_key(k, k)
+        snap(t, rows, i + 1)
+    var n = len(keys) + 1
+    t.paste(" a long pasted tail that soft wraps")
+    t._recalc_height()
+    snap(t, rows, n)
+    n += 1
+    for _ in range(4):
+        t.update_key("ctrl+u")
+        t.update_key("backspace")
+        snap(t, rows, n)
+        n += 1
+
+
+def test_cmp_ta_max_content_height() raises:
+    """CMP-TA-014, 036, 037: the visual-line budget blocks Enter and paste."""
+    var rows = max_content_height_steps()
+    var t = TextArea()
+    t.dynamic_height = True
+    t.max_height = 3
+    t.max_content_height = 4
+    t.show_line_numbers = False
+    t.set_width(12)
+    t.focus()
+    snap(t, rows, 0)
+    var seq = String("1 enter 2 enter 3 enter 4 enter 5").split(" ")
+    for i in range(len(seq)):
+        var k = String(seq[i])
+        if k == "enter":
+            t.update_key("enter")
+        else:
+            t.update_key(k, k)
+        snap(t, rows, i + 1)
+    t.paste("x\ny\nz")
+    t._recalc_height()
+    snap(t, rows, len(seq) + 1)
 
 
 def main() raises:
