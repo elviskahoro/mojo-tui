@@ -44,7 +44,7 @@ tasks:
     with:
       repository: ${{ init.repository }}
       ref: ${{ init.commit-sha }}
-      github-token: ${{ vaults.default.secrets.GITHUB_TOKEN }}
+      github-token: ${{ github.token }}
 
   - key: pixi
     run: |

@@ -65,7 +65,7 @@ tasks:
     with:
       repository: ${{ init.repository }}
       ref: ${{ init.commit-sha }}
-      github-token: ${{ vaults.default.secrets.GITHUB_TOKEN }}
+      github-token: ${{ github.token }}
 
   - key: go
     call: golang/install 1.3.1
