@@ -54,6 +54,20 @@ threads, which is fine for state only touched on the message-loop thread.
 - Helper methods cannot take `out self`; do the work inline in `__init__`.
 - Discard unused results explicitly (`_ = list.pop()`).
 
+### Function types cannot be stored in `Optional` or struct fields
+
+`Optional[def(GoTime) -> GoTime]` is rejected ("`Optional` parameter `T` has
+`AnyType` type"), and passing a plain `def` to a `def(...) raises -> String`
+parameter fails with "cannot be converted ... thin". `tui.log` therefore models
+`TimeFunction`/`CallerFormatter` as data (`Options.time_fixed`, `time_utc`,
+`caller_fixed`) and the log tests dispatch cases by name instead of by
+function value.
+
+### `String(s[byte=a:b])` assigned back to `s` is an aliasing error
+
+`s = String(s[byte=0:end])` fails with "aliasing values passed immutably ...".
+Bind the slice to a temporary first (`var t = String(s[byte=0:end]); s = t`).
+
 ### `mojo run` can segfault at exit when a thread is leaked on purpose
 
 RT-032 deliberately leaks an unresponsive input reader. Under `mojo run` the
@@ -140,3 +154,15 @@ behaviour from the Go source. Drive tests from the goldens
 (`tools/bubbles/gen_golden_data.py` embeds them as `tests/bubbles_golden_data.mojo`)
 rather than from hand-written expectations: ports that "passed" my own tests
 had never been compared with upstream output.
+
+## Go text and logfmt quirks pinned by the log goldens
+
+- Text separators follow the record *position*: a skipped first element (an
+  empty level badge) still leaves a leading space before the message
+  (`level_style_empty_string`). Skipped elements later in the record do not.
+- logfmt strips bad characters from keys (`a b` -> `ab`) and only omits the pair
+  when nothing is left; it does not drop the pair for a bad key.
+- Reserved keys `caller` and `prefix` with non-string values are dropped in Text
+  and JSON but kept by logfmt (`caller=7`).
+- Go's no-colour writer discards stray invalid UTF-8 bytes (`a\xffb` prints as
+  `ab`), so `tui.log` drops them on the NoTTY path only.
