@@ -1,0 +1,16 @@
+create a github issue for this:
+Constraint: this Mojo version can’t store function values in a struct, so callback-style options (Validate, style and gutter functions, custom enumerators) can’t be ported until you pick a replacement design.
+
+and then i'll work on it with another agent!
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+https://github.com/elviskahoro/tui/issues/118#issuecomment-7389179795
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
