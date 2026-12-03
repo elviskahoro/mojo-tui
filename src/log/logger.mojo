@@ -7,6 +7,7 @@ Fields/sub-loggers beyond `with_fields`/`with_prefix`, locking, caller
 capture, the global logger and the std-lib/slog adapters belong to W5.2.
 """
 
+from std.ffi import c_int, external_call
 from std.memory import ArcPointer
 from std.sys import exit
 
@@ -43,6 +44,8 @@ comptime DEFAULT_TIME_FORMAT = "2006/01/02 15:04:05"
 comptime TEXT = 0
 comptime JSON = 1
 comptime LOGFMT = 2
+
+comptime _MUTEX_BYTES = 64  # >= sizeof(pthread_mutex_t) on Linux and macOS
 
 comptime SINK_BUFFER = 0
 comptime SINK_STDOUT = 1
@@ -195,10 +198,23 @@ struct Sink(Movable):
 
     var kind: Int
     var buf: String
+    var _lock: Int  # address of a malloc'd pthread_mutex_t (pinned, LOG-142)
 
     def __init__(out self, kind: Int):
         self.kind = kind
         self.buf = String()
+        self._lock = external_call["malloc", Int](_MUTEX_BYTES)
+        _ = external_call["pthread_mutex_init", c_int](self._lock, Int(0))
+
+    def __del__(deinit self):
+        _ = external_call["pthread_mutex_destroy", c_int](self._lock)
+        _ = external_call["free", c_int](self._lock)
+
+    def lock(self):
+        _ = external_call["pthread_mutex_lock", c_int](self._lock)
+
+    def unlock(self):
+        _ = external_call["pthread_mutex_unlock", c_int](self._lock)
 
 
 def now_utc(t: GoTime) -> GoTime:
@@ -507,12 +523,16 @@ struct Logger(Copyable, Movable):
         else:
             out = profile_write(s, self.profile)
         var kind = self.sink[].kind
+        # LOG-142: the whole record reaches the sink under the sink-wide lock,
+        # so a logger and its sub-loggers never interleave within a line.
+        self.sink[].lock()
         if kind == SINK_BUFFER:
             self.sink.unsafe_ptr()[].buf += out
         elif kind == SINK_STDOUT:
             _ = write_fd(1, out)
         elif kind == SINK_STDERR:
             _ = write_fd(2, out)
+        self.sink[].unlock()
 
     def _format(self, rec: List[Value]) raises -> String:
         if self.formatter == JSON:
