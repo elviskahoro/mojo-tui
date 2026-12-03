@@ -1,0 +1,492 @@
+"""tui.bubbles.textinput: single-line text input (spec 03 CMP-TI).
+
+Upstream: charm.land/bubbles/v2 textinput/textinput.go, read for behaviour
+only. This slice covers value editing, the overflow window, echo modes, char
+limit, placeholder and view rendering. Suggestions, the real (non-virtual)
+cursor, `Validate` callbacks and clipboard commands are not ported yet
+(Mojo 1.2 cannot store callbacks in a struct).
+"""
+
+from std.collections import List
+
+from tui.bubbles.cursor import Cursor
+from tui.bubbles.runeutil import Sanitizer
+from tui.gocompat import utf8_decode, utf8_seq_len
+from tui.style import Style, color, width as cell_width
+from tui.term.width import string_width
+
+comptime ECHO_NORMAL = 0
+comptime ECHO_PASSWORD = 1
+comptime ECHO_NONE = 2
+
+
+def runes_of(s: String) -> List[String]:
+    """One String per code point (invalid bytes are skipped)."""
+    var out = List[String]()
+    var i = 0
+    var n = s.byte_length()
+    while i < n:
+        var w = utf8_seq_len(s, i)
+        if w == 0:
+            i += 1
+            continue
+        out.append(String(s[byte = i : i + w]))
+        i += w
+    return out^
+
+
+def _is_space(r: String) -> Bool:
+    if r.byte_length() == 1:
+        var c = Int(r.unsafe_ptr()[unsafe_offset=0])
+        return c == 0x20 or (c >= 0x09 and c <= 0x0D)
+    var cp = utf8_decode(r, 0)
+    return (
+        cp == 0x85
+        or cp == 0xA0
+        or cp == 0x1680
+        or (cp >= 0x2000 and cp <= 0x200A)
+        or cp == 0x2028
+        or cp == 0x2029
+        or cp == 0x202F
+        or cp == 0x205F
+        or cp == 0x3000
+    )
+
+
+def _rune_width(r: String) -> Int:
+    return string_width(r)
+
+
+def _join(rs: List[String], a: Int, b: Int) -> String:
+    var out = String()
+    for i in range(a, b):
+        out += rs[i]
+    return out^
+
+
+struct StyleState(Copyable, Movable):
+    var text: Style
+    var placeholder: Style
+    var suggestion: Style
+    var prompt: Style
+
+    def __init__(out self):
+        self.text = Style()
+        self.placeholder = Style()
+        self.suggestion = Style()
+        self.prompt = Style()
+
+
+struct TextInput(Movable):
+    var prompt: String
+    var placeholder: String
+    var echo_mode: Int
+    var echo_character: String
+    var char_limit: Int
+    var err: String
+    var focused_style: StyleState
+    var blurred_style: StyleState
+    var _cursor: Cursor
+    var _width: Int
+    var _value: List[String]
+    var _focus: Bool
+    var _pos: Int
+    var _offset: Int
+    var _offset_right: Int
+    var _san: Sanitizer
+
+    def __init__(out self) raises:
+        """CMP-TI-001, CMP-TI-002 (dark theme)."""
+        self.prompt = "> "
+        self.placeholder = String()
+        self.echo_mode = ECHO_NORMAL
+        self.echo_character = "*"
+        self.char_limit = 0
+        self.err = String()
+        var fs = StyleState()
+        fs.placeholder = Style().foreground(color("240"))
+        fs.suggestion = Style().foreground(color("240"))
+        fs.prompt = Style().foreground(color("7"))
+        var bs = StyleState()
+        bs.placeholder = Style().foreground(color("240"))
+        bs.suggestion = Style().foreground(color("240"))
+        bs.prompt = Style().foreground(color("7"))
+        bs.text = Style().foreground(color("245"))
+        self.focused_style = fs^
+        self.blurred_style = bs^
+        self._cursor = Cursor()
+        self._width = 0
+        self._value = List[String]()
+        self._focus = False
+        self._pos = 0
+        self._offset = 0
+        self._offset_right = 0
+        self._san = Sanitizer(" ", " ")
+
+    # -- accessors (CMP-TI-007 .. CMP-TI-010) ---------------------------------
+
+    def value(self) -> String:
+        return _join(self._value, 0, len(self._value))
+
+    def position(self) -> Int:
+        return self._pos
+
+    def focused(self) -> Bool:
+        return self._focus
+
+    def width(self) -> Int:
+        return self._width
+
+    def set_width(mut self, w: Int):
+        self._width = w
+        self._handle_overflow()
+
+    def focus(mut self):
+        self._focus = True
+        _ = self._cursor.focus()
+
+    def blur(mut self):
+        self._focus = False
+        self._cursor.blur()
+
+    def reset(mut self):
+        self._value = List[String]()
+        self._set_pos(0)
+
+    def set_cursor(mut self, pos: Int):
+        var p = pos
+        if p > len(self._value):
+            p = len(self._value)
+        if p < 0:
+            p = 0
+        self._set_pos(p)
+
+    def cursor_start(mut self):
+        self.set_cursor(0)
+
+    def cursor_end(mut self):
+        self.set_cursor(len(self._value))
+
+    def _set_pos(mut self, p: Int):
+        self._pos = p
+        self._handle_overflow()
+
+    # -- value (CMP-TI-004 .. CMP-TI-006, CMP-TI-011) ---------------------------
+
+    def set_value(mut self, s: String):
+        var rs = runes_of(self._san.sanitize(s))
+        self._set_runes(rs)
+
+    def _set_runes(mut self, rs: List[String]):
+        var empty = len(self._value) == 0
+        var limited = rs.copy()
+        if self.char_limit > 0 and len(limited) > self.char_limit:
+            var cut = List[String]()
+            for i in range(self.char_limit):
+                cut.append(limited[i])
+            limited = cut^
+        self._value = limited^
+        if (self._pos == 0 and empty) or self._pos > len(self._value):
+            self._set_pos(len(self._value))
+        else:
+            self._handle_overflow()
+
+    def insert_text(mut self, s: String):
+        """CMP-TI-011: sanitize, truncate to the remaining room, insert at the
+        cursor, advance."""
+        var ins = runes_of(self._san.sanitize(s))
+        if len(ins) == 0:
+            return
+        if self.char_limit > 0:
+            var room = self.char_limit - len(self._value)
+            if room <= 0:
+                return
+            if len(ins) > room:
+                var cut = List[String]()
+                for i in range(room):
+                    cut.append(ins[i])
+                ins = cut^
+        var head = List[String]()
+        for i in range(self._pos):
+            head.append(self._value[i])
+        var tail = List[String]()
+        for i in range(self._pos, len(self._value)):
+            tail.append(self._value[i])
+        var all = head^
+        var pos = self._pos
+        for r in ins:
+            all.append(r)
+            pos += 1
+        for r in tail:
+            all.append(r)
+        self._set_runes(all)
+        self._set_pos(pos)
+
+    # -- overflow (CMP-TI-012, CMP-TI-013) ----------------------------------------
+
+    def _handle_overflow(mut self):
+        var n = len(self._value)
+        if self._width <= 0 or string_width(self.value()) <= self._width:
+            self._offset = 0
+            self._offset_right = n
+            return
+        if self._offset_right > n:
+            self._offset_right = n
+        if self._pos < self._offset:
+            self._offset = self._pos
+            var w = 0
+            var i = 0
+            while self._offset + i < n and w <= self._width:
+                w += _rune_width(self._value[self._offset + i])
+                if w <= self._width + 1:
+                    i += 1
+            self._offset_right = self._offset + i
+        elif self._pos >= self._offset_right:
+            self._offset_right = self._pos
+            var w = 0
+            var count = self._offset_right
+            var i = count - 1
+            while i > 0 and w < self._width:
+                w += _rune_width(self._value[i])
+                if w <= self._width:
+                    i -= 1
+            self._offset = self._offset_right - (count - 1 - i)
+
+    # -- editing (CMP-TI-014 .. CMP-TI-019) ------------------------------------------
+
+    def _splice(mut self, keep_to: Int, keep_from: Int):
+        """value = value[:keep_to] + value[keep_from:]"""
+        var out = List[String]()
+        for i in range(keep_to):
+            out.append(self._value[i])
+        for i in range(keep_from, len(self._value)):
+            out.append(self._value[i])
+        self._value = out^
+
+    def delete_character_backward(mut self):
+        self.err = String()
+        if len(self._value) == 0:
+            return
+        if self._pos == 0:
+            self._splice(0, 0)
+        else:
+            self._splice(self._pos - 1, self._pos)
+            self._set_pos(self._pos - 1)
+
+    def delete_character_forward(mut self):
+        if len(self._value) > 0 and self._pos < len(self._value):
+            self._splice(self._pos, self._pos + 1)
+            self._handle_overflow()
+
+    def delete_before_cursor(mut self):
+        self._splice(0, self._pos)
+        self._offset = 0
+        self._set_pos(0)
+
+    def delete_after_cursor(mut self):
+        self._splice(self._pos, len(self._value))
+        self.set_cursor(len(self._value))
+
+    def delete_word_backward(mut self):
+        if self._pos == 0 or len(self._value) == 0:
+            return
+        if self.echo_mode != ECHO_NORMAL:
+            self.delete_before_cursor()
+            return
+        var old = self._pos
+        self.set_cursor(self._pos - 1)
+        while _is_space(self._value[self._pos]):
+            if self._pos <= 0:
+                break
+            self.set_cursor(self._pos - 1)
+        while self._pos > 0:
+            if not _is_space(self._value[self._pos - 1]):
+                self.set_cursor(self._pos - 1)
+            else:
+                break
+        if old > len(self._value):
+            self._splice(self._pos, len(self._value))
+        else:
+            self._splice(self._pos, old)
+
+    def delete_word_forward(mut self):
+        if self._pos >= len(self._value) or len(self._value) == 0:
+            return
+        if self.echo_mode != ECHO_NORMAL:
+            self.delete_after_cursor()
+            return
+        var old = self._pos
+        self.set_cursor(self._pos + 1)
+        while self._pos < len(self._value) and _is_space(self._value[self._pos]):
+            self.set_cursor(self._pos + 1)
+        while self._pos < len(self._value):
+            if not _is_space(self._value[self._pos]):
+                self.set_cursor(self._pos + 1)
+            else:
+                break
+        if self._pos > len(self._value):
+            self._splice(old, len(self._value))
+        else:
+            self._splice(old, self._pos)
+        self.set_cursor(old)
+
+    def word_backward(mut self):
+        if self._pos == 0 or len(self._value) == 0:
+            return
+        if self.echo_mode != ECHO_NORMAL:
+            self.cursor_start()
+            return
+        var i = self._pos - 1
+        while i >= 0:
+            if _is_space(self._value[i]):
+                self.set_cursor(self._pos - 1)
+                i -= 1
+            else:
+                break
+        while i >= 0:
+            if not _is_space(self._value[i]):
+                self.set_cursor(self._pos - 1)
+                i -= 1
+            else:
+                break
+
+    def word_forward(mut self):
+        if self._pos >= len(self._value) or len(self._value) == 0:
+            return
+        if self.echo_mode != ECHO_NORMAL:
+            self.cursor_end()
+            return
+        var i = self._pos
+        while i < len(self._value):
+            if _is_space(self._value[i]):
+                self.set_cursor(self._pos + 1)
+                i += 1
+            else:
+                break
+        while i < len(self._value):
+            if not _is_space(self._value[i]):
+                self.set_cursor(self._pos + 1)
+                i += 1
+            else:
+                break
+
+    def update_key(mut self, key: String, text: String = ""):
+        """CMP-TI-020, CMP-TI-022: dispatch in upstream order; unfocused is a
+        no-op. `text` is the typed text for plain keys (CMP-TI-027)."""
+        if not self._focus:
+            return
+        if key == "alt+backspace" or key == "ctrl+w" or key == "ctrl+backspace":
+            self.delete_word_backward()
+        elif key == "backspace" or key == "ctrl+h":
+            self.delete_character_backward()
+        elif key == "alt+left" or key == "ctrl+left" or key == "alt+b":
+            self.word_backward()
+        elif key == "left" or key == "ctrl+b":
+            if self._pos > 0:
+                self.set_cursor(self._pos - 1)
+        elif key == "alt+right" or key == "ctrl+right" or key == "alt+f":
+            self.word_forward()
+        elif key == "right" or key == "ctrl+f":
+            if self._pos < len(self._value):
+                self.set_cursor(self._pos + 1)
+        elif key == "home" or key == "ctrl+a":
+            self.cursor_start()
+        elif key == "delete" or key == "ctrl+d":
+            self.delete_character_forward()
+        elif key == "end" or key == "ctrl+e":
+            self.cursor_end()
+        elif key == "ctrl+k":
+            self.delete_after_cursor()
+        elif key == "ctrl+u":
+            self.delete_before_cursor()
+        elif key == "alt+delete" or key == "alt+d" or key == "ctrl+delete":
+            self.delete_word_forward()
+        else:
+            self.insert_text(text)
+        self._handle_overflow()  # CMP-TI-026: overflow is recomputed last
+
+    # -- view (CMP-TI-028, 033 .. 036, 041) ---------------------------------------------
+
+    def _echo(self, s: String) -> String:
+        if self.echo_mode == ECHO_NONE:
+            return String()
+        if self.echo_mode == ECHO_PASSWORD:
+            var out = String()
+            for _ in range(string_width(s)):
+                out += self.echo_character
+            return out^
+        return s
+
+    def view(mut self) raises -> String:
+        if len(self._value) == 0 and self.placeholder != "":
+            return self._placeholder_view()
+        var focused = self._focus
+        var text_style = (
+            self.focused_style.text.copy() if focused else self.blurred_style.text.copy()
+        ).inline(True)
+        var prompt = (
+            self.focused_style.prompt.copy() if focused else self.blurred_style.prompt.copy()
+        ).render(self.prompt)
+        self._cursor.text_style = text_style.copy()
+        var pos = self._pos - self._offset
+        if pos < 0:
+            pos = 0
+        var visible = List[String]()
+        for i in range(self._offset, self._offset_right):
+            visible.append(self._value[i])
+        var v = text_style.render(self._echo(_join(visible, 0, pos)))
+        if pos < len(visible):
+            self._cursor.set_char(self._echo(visible[pos]))
+            v += self._cursor.view()
+            v += text_style.render(self._echo(_join(visible, pos + 1, len(visible))))
+        else:
+            self._cursor.set_char(" ")
+            v += self._cursor.view()
+        var val_width = string_width(_join(visible, 0, len(visible)))
+        if self._width > 0 and val_width <= self._width:
+            var padding = self._width - val_width
+            if padding < 0:
+                padding = 0
+            if val_width + padding <= self._width and pos < len(visible):
+                padding += 1
+            var pad = String()
+            for _ in range(padding):
+                pad += " "
+            v += text_style.render(pad)
+        return prompt + v
+
+    def _placeholder_view(mut self) raises -> String:
+        var focused = self._focus
+        var style = (
+            self.focused_style.placeholder.copy() if focused else self.blurred_style.placeholder.copy()
+        )
+        var render_style = style.copy().inline(True)
+        var prompt = (
+            self.focused_style.prompt.copy() if focused else self.blurred_style.prompt.copy()
+        ).render(self.prompt)
+        var ph = runes_of(self.placeholder)
+        var p = List[String]()
+        for i in range(self._width + 1):
+            p.append(ph[i] if i < len(ph) else "\x00")  # Go zero runes
+        self._cursor.text_style = style^
+        var first = p[0]
+        self._cursor.set_char(first)
+        var v = self._cursor.view()
+        if self._width < 1 and len(p) <= 1:
+            return prompt + v
+        if self._width > 0:
+            var min_width = cell_width(self.placeholder)
+            var avail = self._width - min_width + 1
+            if avail < 0:
+                min_width += avail
+                avail = 0
+            var mid = String()
+            for i in range(1, min_width):
+                if i < len(p):
+                    mid += p[i]
+            var pad = String()
+            for _ in range(avail):
+                pad += " "
+            v += render_style.render(mid)
+            v += render_style.render(pad)
+        return prompt + v
