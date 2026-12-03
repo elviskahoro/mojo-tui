@@ -9,6 +9,7 @@ from tui.bubbles import DefaultDelegate, ListItem, ListModel
 from tui.term.seq import strip
 
 from tests.bubbles_list_data import (
+    filter_flow_steps,
     navigation_finite_steps,
     navigation_infinite_steps,
     plain_views,
@@ -43,7 +44,7 @@ def load() -> Dict[String, String]:
     return d^
 
 
-def is_view(l: ListModel, name: String, gs: Dict[String, String]) raises:
+def is_view(mut l: ListModel, name: String, gs: Dict[String, String]) raises:
     assert_true(name in gs, "missing golden " + name)
     assert_equal(strip(l.view()), gs[name], name)
 
@@ -51,9 +52,12 @@ def is_view(l: ListModel, name: String, gs: Dict[String, String]) raises:
 def test_cmp_lst_static_views() raises:
     """CMP-LST-001, 003, 007, 011, 033, 034..041, 042."""
     var gs = load()
-    is_view(new_list(0, 40, 20), "default_00_items_40x20", gs)
-    is_view(new_list(1, 40, 20), "default_01_items_40x20", gs)
-    is_view(new_list(25, 40, 20), "default_25_items_40x20", gs)
+    var l_default_00_items_40x20 = new_list(0, 40, 20)
+    is_view(l_default_00_items_40x20, "default_00_items_40x20", gs)
+    var l_default_01_items_40x20 = new_list(1, 40, 20)
+    is_view(l_default_01_items_40x20, "default_01_items_40x20", gs)
+    var l_default_25_items_40x20 = new_list(25, 40, 20)
+    is_view(l_default_25_items_40x20, "default_25_items_40x20", gs)
     var nosize = ListModel(fruits(25), DefaultDelegate(), 40, 20)
     is_view(nosize, "new_without_setsize_25_items", gs)
     var sel = new_list(25, 40, 20)
@@ -64,8 +68,10 @@ def test_cmp_lst_static_views() raises:
     var key = new_list(25, 40, 20)
     _ = key.update_key("?")
     is_view(key, "help_full_via_key", gs)
-    is_view(new_list(25, 40, 12), "narrow_height_12", gs)
-    is_view(new_list(25, 24, 20), "narrow_width_24", gs)
+    var l_narrow_height_12 = new_list(25, 40, 12)
+    is_view(l_narrow_height_12, "narrow_height_12", gs)
+    var l_narrow_width_24 = new_list(25, 24, 20)
+    is_view(l_narrow_width_24, "narrow_width_24", gs)
     var d = DefaultDelegate()
     d.show_description = False
     d.set_spacing(0)
@@ -82,11 +88,11 @@ def nav(infinite: Bool, rows: List[String]) raises:
         "up k down down down down down down down down l h G g end home"
     ).split(" ")
 
-    def snap(l: ListModel, rows: List[String], i: Int) raises:
-        var b = i * 6
-        assert_equal(String(l.index()), rows[b + 2], rows[b] + " index")
-        assert_equal(String(l.paginator.page), rows[b + 3], rows[b] + " page")
-        assert_equal(strip(l.view()), rows[b + 5], rows[b] + " view")
+    def snap(mut l: ListModel, rows: List[String], i: Int) raises:
+        var b = i * 7
+        assert_equal(String(l.index()), rows[b + 3], rows[b] + " index")
+        assert_equal(String(l.paginator.page), rows[b + 4], rows[b] + " page")
+        assert_equal(strip(l.view()), rows[b + 6], rows[b] + " view")
 
     snap(l, rows, 0)
     for k in keys:
@@ -99,6 +105,78 @@ def test_cmp_lst_navigation() raises:
     """CMP-LST-009, 010, 011: cursor, paging and infinite scrolling."""
     nav(False, navigation_finite_steps())
     nav(True, navigation_infinite_steps())
+
+
+def state_name(s: Int) -> String:
+    if s == 0:
+        return "unfiltered"
+    if s == 1:
+        return "filtering"
+    return "filter applied"
+
+
+def check_flow(mut l: ListModel, rows: List[String], i: Int) raises:
+    var b = i * 7
+    assert_equal(state_name(l.filter_state), rows[b + 1], rows[b] + " state")
+    assert_equal(l.filter_input.value(), rows[b + 2], rows[b] + " value")
+    assert_equal(String(l.index()), rows[b + 3], rows[b] + " index")
+    assert_equal(String(l.paginator.page), rows[b + 4], rows[b] + " page")
+    assert_equal(String(len(l.visible_items())), rows[b + 5], rows[b] + " visible")
+    assert_equal(strip(l.view()), rows[b + 6], rows[b] + " view")
+
+
+def test_cmp_lst_filter_flow() raises:
+    """CMP-LST-004, 005, 017..022, 024, 026, 027, 036: filtering by keys."""
+    var rows = filter_flow_steps()
+    var gs = load()
+    var l = new_list(25, 40, 20)
+
+    check_flow(l, rows, 0)
+    _ = l.update_key("/")
+    check_flow(l, rows, 1)
+    is_view(l, "filtering_empty", gs)
+    _ = l.update_key("a", "a")
+    check_flow(l, rows, 2)
+    _ = l.update_key("p", "p")
+    check_flow(l, rows, 3)
+    is_view(l, "filtering_matches", gs)
+    _ = l.update_key("down")
+    check_flow(l, rows, 4)
+    _ = l.update_key("enter")
+    check_flow(l, rows, 5)
+    is_view(l, "filter_applied", gs)
+    _ = l.update_key("down")
+    check_flow(l, rows, 6)
+    _ = l.update_key("esc")
+    check_flow(l, rows, 7)
+    _ = l.update_key("/")
+    _ = l.update_key("z", "z")
+    _ = l.update_key("z", "z")
+    _ = l.update_key("q", "q")
+    check_flow(l, rows, 8)
+    is_view(l, "filtering_nothing_matched", gs)
+    _ = l.update_key("enter")
+    check_flow(l, rows, 9)
+    _ = l.update_key("/")
+    _ = l.update_key("esc")
+    check_flow(l, rows, 10)
+
+
+def test_cmp_lst_status_variants() raises:
+    """CMP-LST-031, 036, 038: singular, custom names, truncated filter."""
+    var gs = load()
+    var one = new_list(1, 40, 10)
+    is_view(one, "status_one_item", gs)
+    var c = new_list(3, 40, 10)
+    c.set_status_bar_item_name("fruit", "fruits")
+    c.set_filter_text("ch")
+    is_view(c, "status_custom_name_filtered", gs)
+    var long = new_list(25, 40, 20)
+    long.set_filter_text("a very long filter text")
+    is_view(long, "status_long_filter_truncated", gs)
+    var none = new_list(0, 40, 10)
+    none.set_status_bar_item_name("fruit", "fruits")
+    is_view(none, "no_items_custom_name", gs)
 
 
 def main() raises:
