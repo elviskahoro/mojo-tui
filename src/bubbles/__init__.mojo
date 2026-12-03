@@ -62,3 +62,4 @@ from tui.bubbles.textinput import ECHO_NONE, ECHO_NORMAL, ECHO_PASSWORD, TextInp
 from tui.bubbles.tree import Tree
 from tui.bubbles.textarea import LineInfo, TextArea, wrap as wrap_text
 from tui.bubbles.filepicker import Entry as FileEntry, Filepicker, humanize_bytes
+from tui.bubbles.fuzzy import find as fuzzy_find, find_no_sort as fuzzy_find_no_sort
