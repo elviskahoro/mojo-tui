@@ -34,54 +34,54 @@ file_timeout="${TUI_TEST_FILE_TIMEOUT:-300}"
 
 ran=0
 if [ "$part" != "extras" ]; then
-    # W3.4 suspend harness (task W3.4, RT-061): SIGTSTP stops the whole
-    # process group, so the suspend sequence must run in an isolated child.
-    # tests/test_w34_suspend.mojo spawns this binary with
-    # POSIX_SPAWN_SETPGROUP, observes the stop with waitpid(WUNTRACED), and
-    # resumes it with SIGCONT.
-    echo "==> mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend"
-    mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend
+	# W3.4 suspend harness (task W3.4, RT-061): SIGTSTP stops the whole
+	# process group, so the suspend sequence must run in an isolated child.
+	# tests/test_w34_suspend.mojo spawns this binary with
+	# POSIX_SPAWN_SETPGROUP, observes the stop with waitpid(WUNTRACED), and
+	# resumes it with SIGCONT.
+	echo "==> mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend"
+	mojo build -I build cmd/w34suspend/main.mojo -o build/w34suspend
 
-    mapfile -t all_files < <(ls -S tests/test_*.mojo 2>/dev/null || true)
-    my_files=()
-    for i in "${!all_files[@]}"; do
-        if [ $((i % shard_total)) -eq "$shard_index" ]; then
-            my_files+=("${all_files[$i]}")
-        fi
-    done
-    ran=${#my_files[@]}
-    echo "shard $shard_index/$shard_total: ${ran} test file(s), ${jobs} job(s)"
+	mapfile -t all_files < <(ls -S tests/test_*.mojo 2>/dev/null || true)
+	my_files=()
+	for i in "${!all_files[@]}"; do
+		if [ $((i % shard_total)) -eq "$shard_index" ]; then
+			my_files+=("${all_files[$i]}")
+		fi
+	done
+	ran=${#my_files[@]}
+	echo "shard $shard_index/$shard_total: ${ran} test file(s), ${jobs} job(s)"
 
-    logdir="$(mktemp -d)"
-    # xargs/background jobs replace stdin with /dev/null, which several tests
-    # (program, exec) depend on; keep the caller's stdin on fd 3 and hand it
-    # back to each test.
-    exec 3<&0
-    export file_timeout
-    run_one() {
-        local f="$1" log="$2/$(basename "$1").log"
-        (
-            echo "==> mojo run -I build -I . $f"
-            timeout --kill-after=10 "$file_timeout" mojo run -I build -I . "$f" <&3
-            rc=$?
-            if [ "$rc" -eq 124 ]; then
-                echo "TIMEOUT: $f exceeded ${file_timeout}s"
-            fi
-            exit "$rc"
-        ) >"$log" 2>&1 && rc=0 || rc=$?
-        cat "$log"
-        return $rc
-    }
-    export -f run_one
-    if [ "${#my_files[@]}" -gt 0 ]; then
-        printf '%s\0' "${my_files[@]}" |
-            xargs -0 -n1 -P "$jobs" -I{} bash -c 'run_one "$1" "$2"' _ {} "$logdir"
-    fi
+	logdir="$(mktemp -d)"
+	# xargs/background jobs replace stdin with /dev/null, which several tests
+	# (program, exec) depend on; keep the caller's stdin on fd 3 and hand it
+	# back to each test.
+	exec 3<&0
+	export file_timeout
+	run_one() {
+		local f="$1" log="$2/$(basename "$1").log"
+		(
+			echo "==> mojo run -I build -I . $f"
+			timeout --kill-after=10 "$file_timeout" mojo run -I build -I . "$f" <&3
+			rc=$?
+			if [ "$rc" -eq 124 ]; then
+				echo "TIMEOUT: $f exceeded ${file_timeout}s"
+			fi
+			exit "$rc"
+		) >"$log" 2>&1 && rc=0 || rc=$?
+		cat "$log"
+		return $rc
+	}
+	export -f run_one
+	if [ "${#my_files[@]}" -gt 0 ]; then
+		printf '%s\0' "${my_files[@]}" |
+			xargs -0 -n1 -P "$jobs" -I{} bash -c 'run_one "$1" "$2"' _ {} "$logdir"
+	fi
 fi
 
 if [ "$part" = "mojo" ]; then
-    echo "tui test suite: ${ran} file(s) run"
-    exit 0
+	echo "tui test suite: ${ran} file(s) run"
+	exit 0
 fi
 
 # W1.1 pty lifecycle scenarios (raw/restore on a real controlling
@@ -89,9 +89,9 @@ fi
 # fresh pty per scenario (scripts/test-pty.py explains why these cannot
 # run headlessly in-process).
 if [ -x "$(command -v python3)" ] && [ -f scripts/test-pty.py ]; then
-    ran=$((ran + 1))
-    echo "==> python3 scripts/test-pty.py"
-    python3 scripts/test-pty.py
+	ran=$((ran + 1))
+	echo "==> python3 scripts/test-pty.py"
+	python3 scripts/test-pty.py
 fi
 
 echo "tui test suite: ${ran} file(s) run"
@@ -102,8 +102,8 @@ echo "tui test suite: ${ran} file(s) run"
 echo "==> mojo build -I build cmd/charmtone/main.mojo -o build/charmtone"
 mojo build -I build cmd/charmtone/main.mojo -o build/charmtone
 for format in css scss vim; do
-    echo "==> build/charmtone $format | cmp tests/goldens/tone/cli/$format.golden"
-    build/charmtone "$format" | cmp - "tests/goldens/tone/cli/$format.golden"
+	echo "==> build/charmtone $format | cmp tests/goldens/tone/cli/$format.golden"
+	build/charmtone "$format" | cmp - "tests/goldens/tone/cli/$format.golden"
 done
 echo "charmtone golden checks: 3 format(s) compared"
 
