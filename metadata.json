@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M8YBD4NGQJ52ZEPM1NVR5HAC",
+  "strategy": "manual-commit",
+  "branch": "w5-2/log-fatal",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "cmd/logproc/main.mojo",
+    "scripts/__init__.py",
+    "scripts/run_log_process_goldens.py",
+    "scripts/test.sh"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 6757,
+    "cache_read_tokens": 1866723,
+    "output_tokens": 4283,
+    "api_call_count": 5
+  },
+  "redaction": {
+    "replacements": 28,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 12,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 10,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
