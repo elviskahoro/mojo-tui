@@ -58,7 +58,13 @@ from tui.bubbles.viewport import Viewport
 from tui.bubbles.cursor import BlinkCmd, Cursor, mode_string
 from tui.bubbles.help import Help as HelpModel, Styles as HelpStyles
 from tui.bubbles.table import Column, Table, Styles as TableStyles
-from tui.bubbles.textinput import ECHO_NONE, ECHO_NORMAL, ECHO_PASSWORD, TextInput
+from tui.bubbles.textinput import (
+    ECHO_NONE,
+    ECHO_NORMAL,
+    ECHO_PASSWORD,
+    TextInput,
+    Validator,
+)
 from tui.bubbles.tree import Tree
 from tui.bubbles.textarea import LineInfo, TextArea, wrap as wrap_text
 from tui.bubbles.filepicker import Entry as FileEntry, Filepicker, humanize_bytes
