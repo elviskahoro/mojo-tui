@@ -1,0 +1,108 @@
+# Learnings
+
+Non-obvious things we hit while porting Charm to Mojo (toolchain pinned at
+Mojo 1.2.0) and running the suite on RWX. Add to this file when something
+cost real time and the code alone does not explain it.
+
+## Mojo 1.2
+
+### A list element passed straight into a variadic call crashes the JIT
+
+`style.render(frames[i])` (a `List[String]` element handed directly to a
+variadic `*strs: String` parameter) crashes under `mojo run` with a stack
+trace inside `libKGENCompilerRTShared.so`. Copy the element into a local
+first:
+
+```mojo
+var f = self.spinner.frames[self._frame]
+return self.style.render(f)
+```
+
+Found porting the spinner (`src/bubbles/spinner.mojo`).
+
+### Values are destroyed right after their last use
+
+If you hand a raw pointer to a value (a `Program` control block, a
+`CancelToken`) to another thread, or store it in something that outlives the
+statement, the owner is destroyed after its last *named* use, freeing the
+memory the pointer points at. Symptoms: a thread blocks forever in
+`pthread_mutex_lock` on freed memory, a waiter never sees state change, or a
+segfault. Keep the owner alive past the last use of its raw pointer:
+
+```mojo
+join(tid)
+_ = p.is_killed()   # keepalive: the killer thread locks p's control block
+```
+
+This was the whole story behind the "RT-014 deadlock" in
+`tests/test_w31_program.mojo` (issue #93): five tests were missing the
+keepalive that RT-028 already had.
+
+### No global variables
+
+`var counter = ...` at file scope is an error. For process-wide state (the
+component id counter) we map one anonymous page at a fixed hint address with
+`MAP_FIXED_NOREPLACE`; see `src/bubbles/ids.mojo`. It is not atomic across
+threads, which is fine for state only touched on the message-loop thread.
+
+### Syntax and library changes that bit us
+
+- `fn` is removed: use `def`.
+- Expressions are not allowed at file scope (no `__all__ = [...]`).
+- Math lives under `std.math` (`from std.math import exp, sqrt`), not `math`.
+- `len(String)` is rejected: use `s.byte_length()`.
+- Helper methods cannot take `out self`; do the work inline in `__init__`.
+- Discard unused results explicitly (`_ = list.pop()`).
+
+### `mojo run` can segfault at exit when a thread is leaked on purpose
+
+RT-032 deliberately leaks an unresponsive input reader. Under `mojo run` the
+JIT is torn down while that thread is alive and the process segfaults *after*
+the suite has printed its Summary (the `mojo build` binary exits cleanly).
+`tests/test_w31_program.mojo` flushes and calls `_exit(0)` after a passing
+run. A failing suite raises first, so failures are still reported.
+
+## Linux vs macOS
+
+### A pty master returns EIO, not EOF, once the slave side is closed
+
+Reading the master of a pty whose slave fds are all closed fails with `EIO`
+on Linux and returns 0 (EOF) on macOS. Code developed on macOS then fails in
+CI with "could not read from input: read failed". `drain_fd`
+(`src/term/tty.mojo`) treats a read error as end of stream.
+
+## Test runner and CI (RWX)
+
+### xargs and background jobs replace stdin with /dev/null
+
+`scripts/test.sh` runs test files concurrently with `xargs -P`. Tests that
+read stdin then see `/dev/null`. The runner duplicates the caller's stdin to
+fd 3 and gives it back to each test (`<&3`).
+
+### Give every test file a timeout
+
+A single hung file used to eat the whole 15-minute task limit and hide that
+the rest of the suite was fast. `TUI_TEST_FILE_TIMEOUT` (default 300 s) fails
+the one file with `TIMEOUT: <file>` instead.
+
+### Shard by file size, not by name
+
+Files are sorted by size and dealt round-robin across `RWX_PARALLEL_TOTAL`
+shards so the slow, large files spread out. 4 shards x 4 jobs took the suite
+from "over 15 minutes" to about 3.5 minutes.
+
+### RWX details
+
+- `filter:` on a task limits both its cache key *and* which workspace files
+  exist on disk. The task still needs `use: code`; the filter then keeps only
+  the listed files. We use it to make `pixi install --locked` a cache hit
+  unless `pixi.toml` or `pixi.lock` change.
+- A task that fetches a private repo needs `github-token: ${{ github.token }}`
+  on `git/clone`. Without it the failure shows up in
+  `code.get-latest-sha-for-ref` as "Invalid username or token" (this is what
+  made `pullfrog-approval` fail).
+- A green run is not proof the step worked: read the task logs. The
+  `pullfrog-approval` log shows `===== Pullfrog verdict: APPROVE =====` when
+  the review really ran.
+- Check CI before merging. Statuses on `main` showed `RWX: test` red for a
+  long time before anyone noticed.
