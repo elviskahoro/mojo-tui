@@ -1,6 +1,7 @@
 """LOG-043, LOG-066, LOG-150, LOG-151, LOG-152, LOG-153, LOG-040: caller
 formatters and caller rendering, against tests/goldens/log/caller."""
 
+from std.reflection import call_location
 from std.testing import TestSuite, assert_equal
 
 from tui.gocompat import GoTime
@@ -11,7 +12,10 @@ from tui.log import (
     TEXT,
     Logger,
     Options,
+    INFO,
+    Value,
     long_caller_formatter,
+    v_str,
     short_caller_formatter,
     trim_caller_path,
 )
@@ -80,6 +84,50 @@ def test_log_caller_rendering() raises:
     off.set_report_caller(False)
     off.info("b")
     assert_equal(off.output(), "INFO  b\n")
+
+
+@always_inline
+def here() -> Int:
+    return call_location().line()
+
+
+def capture_logger() raises -> Logger:
+    var o = Options()
+    o.report_caller = True
+    var l = Logger(SINK_BUFFER, o^)
+    l.set_color_profile(PROFILE_NOTTY)
+    return l^
+
+
+def test_log_caller_capture() raises:
+    """LOG-154: the reported location is the user's call site."""
+    var l = capture_logger()
+    var n = here()
+    l.info("hi")
+    assert_equal(
+        l.output(), "INFO  <tests/test_log_caller.mojo:" + String(n + 1) + "> hi\n"
+    )
+    var m = here()
+    l.debug("filtered")
+    l.error("boom")
+    assert_equal(
+        l.output(),
+        "INFO  <tests/test_log_caller.mojo:"
+        + String(n + 1)
+        + "> hi\n"
+        + "ERROR <tests/test_log_caller.mojo:"
+        + String(m + 2)
+        + "> boom\n",
+    )
+
+
+def test_log_caller_log_at_and_none() raises:
+    """LOG-155, LOG-156: helpers pass their own caller via `log_at`; an empty
+    file means no caller element."""
+    var l = capture_logger()
+    l.log_at(INFO, v_str("a"), List[Value](), "x/y/z.mojo", 7)
+    l.log_at(INFO, v_str("b"), List[Value](), "", 0)
+    assert_equal(l.output(), "INFO  <y/z.mojo:7> a\nINFO  b\n")
 
 
 def main() raises:

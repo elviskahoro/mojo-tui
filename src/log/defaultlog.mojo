@@ -10,9 +10,11 @@ The first `default()` call builds a stderr logger with `report_timestamp=True`;
 
 from std.ffi import _Global
 from std.os import abort
+from std.reflection import call_location
+from std.sys import exit
 
-from tui.log.level import Level
-from tui.log.logger import Logger, Options, SINK_STDERR
+from tui.log.level import DEBUG, ERROR, FATAL, INFO, NO_LEVEL, WARN, Level
+from tui.log.logger import Logger, Options, SINK_STDERR, split_location
 from tui.log.value import Value, v_str
 from tui.style.color import Profile
 
@@ -86,30 +88,45 @@ def with_prefix(prefix: String) raises -> Logger:
     return _current()[].with_prefix(prefix)
 
 
+@always_inline
 def log(level: Level, msg: String, kvs: List[Value] = List[Value]()) raises:
-    _current()[].log(level, v_str(msg), kvs)
+    var loc = split_location(String(call_location()))
+    _current()[].log_at(level, v_str(msg), kvs, loc[0], loc[1])
 
 
+@always_inline
 def debug(msg: String, kvs: List[Value] = List[Value]()) raises:
-    _current()[].debug(msg, kvs)
+    var loc = split_location(String(call_location()))
+    _current()[].log_at(DEBUG, v_str(msg), kvs, loc[0], loc[1])
 
 
+@always_inline
 def info(msg: String, kvs: List[Value] = List[Value]()) raises:
-    _current()[].info(msg, kvs)
+    var loc = split_location(String(call_location()))
+    _current()[].log_at(INFO, v_str(msg), kvs, loc[0], loc[1])
 
 
+@always_inline
 def warn(msg: String, kvs: List[Value] = List[Value]()) raises:
-    _current()[].warn(msg, kvs)
+    var loc = split_location(String(call_location()))
+    _current()[].log_at(WARN, v_str(msg), kvs, loc[0], loc[1])
 
 
+@always_inline
 def error(msg: String, kvs: List[Value] = List[Value]()) raises:
-    _current()[].error(msg, kvs)
+    var loc = split_location(String(call_location()))
+    _current()[].log_at(ERROR, v_str(msg), kvs, loc[0], loc[1])
 
 
+@always_inline
 def print(msg: String, kvs: List[Value] = List[Value]()) raises:
-    _current()[].print(msg, kvs)
+    var loc = split_location(String(call_location()))
+    _current()[].log_at(NO_LEVEL, v_str(msg), kvs, loc[0], loc[1])
 
 
+@always_inline
 def fatal(msg: String, kvs: List[Value] = List[Value]()) raises:
     """LOG-175: log, then exit with status 1."""
-    _current()[].fatal(msg, kvs)
+    var loc = split_location(String(call_location()))
+    _current()[].log_at(FATAL, v_str(msg), kvs, loc[0], loc[1])
+    exit(1)

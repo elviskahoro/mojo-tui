@@ -48,7 +48,7 @@ struct StdLogWriter(Movable):
         if self.has_force:
             # LOG-183; LOG-184 deviation: Fatal and custom levels log at
             # that level instead of being dropped.
-            self.logger.log(self.force_level, v_str(text), List[Value]())
+            self.logger.log_at(self.force_level, v_str(text), List[Value](), "", 0)
             return n
         var level = INFO
         var msg = text
@@ -67,5 +67,5 @@ struct StdLogWriter(Movable):
         elif text.startswith("ERR"):
             level = ERROR
             msg = _trim_space(String(text[byte = 3 : text.byte_length()]))
-        self.logger.log(level, v_str(msg), List[Value]())
+        self.logger.log_at(level, v_str(msg), List[Value](), "", 0)
         return n
