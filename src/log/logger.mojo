@@ -256,6 +256,16 @@ def _stamp_now() -> GoTime:
     return GoTime(1970, 1, 1, 0, 0, 0, 0, 0)
 
 
+@fieldwise_init
+struct Record(Copyable, Movable):
+    """The slog record handed to `Logger.handle` (spec 05 §3.7)."""
+
+    var time: GoTime
+    var level: Level
+    var message: String
+    var attrs: List[Value]
+
+
 struct Logger(Copyable, Movable):
     """A cheap handle: configuration is by value (sub-loggers snapshot it,
     LOG-133), the sink is shared (LOG-134)."""
@@ -359,6 +369,37 @@ struct Logger(Copyable, Movable):
             c.fields.append(fields[i])
         return c^
 
+    # -- slog handler surface (LOG-190 .. LOG-195) -----------------------
+
+    def handle(mut self, record: Record) raises:
+        """LOG-191: re-check enabled, attrs become fields in order, the
+        record time goes through the time conversion, no location means no
+        caller."""
+        if not self.enabled(record.level):
+            return
+        var rec = self._assemble(
+            record.level,
+            v_str(record.message),
+            record.attrs,
+            record.time,
+            True,
+        )
+        var out = self._format(rec)
+        self._write(out)
+
+    def with_attrs(self, attrs: List[Value]) -> Logger:
+        """LOG-193: same as `with_fields`."""
+        return self.with_fields(attrs)
+
+    def with_group(self, name: String) -> Logger:
+        """LOG-194/195: only the prefix changes (`prefix.name`)."""
+        var c = self.copy()
+        if c.prefix == "":
+            c.prefix = name
+        else:
+            c.prefix = c.prefix + "." + name
+        return c^
+
     def with_prefix(self, prefix: String) -> Logger:
         var c = self.copy()
         c.prefix = prefix
@@ -408,20 +449,29 @@ struct Logger(Copyable, Movable):
         return t
 
     def _assemble(
-        self, level: Level, msg: Value, kvs: List[Value]
+        self,
+        level: Level,
+        msg: Value,
+        kvs: List[Value],
+        ts: Optional[GoTime] = None,
+        no_caller: Bool = False,
     ) raises -> List[Value]:
         """LOG-040: timestamp, level, caller, prefix, message, logger fields,
         call-site fields. Keys are strings stored at even slots."""
         var r = List[Value]()
         if self.report_timestamp:
             var t = self._now()
+            if ts:
+                t = ts.value()
+                if self.time_utc:
+                    t = now_utc(t)
             if not go_time_is_zero(t):
                 r.append(v_str("time"))
                 r.append(v_time(t))
         if self.styles.has_level_style(level.value):  # LOG-010
             r.append(v_str("level"))
             r.append(v_level(level))
-        if self.report_caller:
+        if self.report_caller and not no_caller:
             # LOG-043: gated on a known file, not on the formatted text.
             if self.caller_fixed or self.caller_file != "":
                 var c = String()

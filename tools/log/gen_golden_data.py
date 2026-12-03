@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 GOLDENS = ROOT / "tests" / "goldens" / "log"
-AREAS = ["record", "styles", "profiles", "sublogger"]
+AREAS = ["record", "styles", "profiles", "sublogger", "slog"]
 ESCAPES = {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\t": "\\t", "\r": "\\r"}
 DEL = 0x7F
 SPACE = 0x20
@@ -63,6 +63,21 @@ def stdlog_lines() -> list[str]:
     return lines
 
 
+def timelayout_lines() -> list[str]:
+    """Emit `goldens_timelayouts`: rows of (zone, input, layout, formatted)."""
+    data = json.loads((GOLDENS / "time" / "layouts.json").read_text())
+    lines = [
+        "def goldens_timelayouts() -> List[String]:",
+        "    var o = List[String]()",
+    ]
+    for case in data["cases"]:
+        for zone, formatted in case["formatted"].items():
+            fields = (zone, data["inputs"][zone], case["layout"], formatted)
+            lines.extend(f"    o.append({lit(f.encode())})" for f in fields)
+    lines.extend(["    return o^", ""])
+    return lines
+
+
 def main() -> None:
     """Write tests/log_golden_data.mojo."""
     lines = [
@@ -79,6 +94,7 @@ def main() -> None:
     for area in AREAS:
         lines.extend(area_lines(area, skipped))
     lines.extend(stdlog_lines())
+    lines.extend(timelayout_lines())
     (ROOT / "tests" / "log_golden_data.mojo").write_text("\n".join(lines))
     print("skipped (not valid UTF-8):", skipped)  # noqa: T201
 
