@@ -23,6 +23,7 @@ from tui.pflag.flagset import (
     normalize_name,
     write_stderr,
 )
+from tui.pflag.commandline import command_line, parse_command_line
 from tui.pflag.values import (
     FlagValue,
     Kind,

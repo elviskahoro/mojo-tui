@@ -1583,14 +1583,10 @@ struct FlagSet:
         return self.flag_usages_wrapped(0)
 
     def flag_usages_wrapped(mut self, cols: Int) raises -> String:
-        """`FlagUsagesWrapped(cols)`.
-
-        Only `cols == 0` (no wrapping) is implemented in W5.8; column
-        wrapping (FLG-246, FLG-251) lands with W5.11.
-        """
-        if cols != 0:
-            raise Error("pflag: wrapped usage formatting lands with W5.11 (FLG-246)")
+        """`FlagUsagesWrapped(cols)` (FLG-242 .. FLG-252): `cols == 0` keeps
+        each description on its line; `cols > 0` wraps it (FLG-250/251)."""
         var lines = List[String]()
+        var rests = List[String]()
         var maxlen: Int = 0
 
         @__parameter
@@ -1625,19 +1621,21 @@ struct FlagSet:
             line += "\x00"
             if line.byte_length() > maxlen:
                 maxlen = line.byte_length()
-            line += usage
+            var rest = usage
             if not _default_is_zero_value(fr):
                 if fv_type_name(fr[].value) == "string":
-                    line += " (default " + go_quote(fr[].def_value) + ")"
+                    rest += " (default " + go_quote(fr[].def_value) + ")"
                 else:
-                    line += " (default " + fr[].def_value + ")"
+                    rest += " (default " + fr[].def_value + ")"
             if fr[].deprecated != "":
-                line += " (DEPRECATED: " + fr[].deprecated + ")"
+                rest += " (DEPRECATED: " + fr[].deprecated + ")"
             lines.append(line^)
+            rests.append(rest^)
 
         self.visit_all[build]()
         var out = String()
-        for line in lines:
+        for li in range(len(lines)):
+            var line = lines[li]
             var sidx = _find_marker(line)
             var spacing = String()
             var i: Int = maxlen - sidx
@@ -1650,7 +1648,7 @@ struct FlagSet:
                 + " "
                 + spacing
                 + " "
-                + String(line[byte = sidx + 1 : line.byte_length()])
+                + _wrap_usage(maxlen + 2, cols, rests[li])
                 + "\n"
             )
         return out
@@ -2266,7 +2264,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[Dict[String, String]]:
-        return self.add[KStringToString](name, default_value, usage, short)
+        return self.add[KStringToString](name, default_value.copy(), usage, short)
 
     def string_to_string_var(
         mut self,
@@ -2276,7 +2274,9 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KStringToString](cell, name, default_value, usage, short)
+        return self.add_var[KStringToString](
+            cell, name, default_value.copy(), usage, short
+        )
 
     def string_to_int(
         mut self,
@@ -2285,7 +2285,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[Dict[String, Int]]:
-        return self.add[KStringToInt](name, default_value, usage, short)
+        return self.add[KStringToInt](name, default_value.copy(), usage, short)
 
     def string_to_int_var(
         mut self,
@@ -2295,7 +2295,9 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KStringToInt](cell, name, default_value, usage, short)
+        return self.add_var[KStringToInt](
+            cell, name, default_value.copy(), usage, short
+        )
 
     def string_to_int64(
         mut self,
@@ -2304,7 +2306,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[Dict[String, Int64]]:
-        return self.add[KStringToInt64](name, default_value, usage, short)
+        return self.add[KStringToInt64](name, default_value.copy(), usage, short)
 
     def string_to_int64_var(
         mut self,
@@ -2314,12 +2316,96 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KStringToInt64](cell, name, default_value, usage, short)
+        return self.add_var[KStringToInt64](
+            cell, name, default_value.copy(), usage, short
+        )
 
 
 # ---------------------------------------------------------------------------
 # Usage helpers (upstream UnquoteUsage / defaultIsZeroValue)
 # ---------------------------------------------------------------------------
+
+
+def _is_ws_byte(b: Int) -> Bool:
+    return b == 0x20 or b == 0x09 or b == 0x0A
+
+
+def _repeat_space(n: Int) -> String:
+    var out = String()
+    for _ in range(n):
+        out += " "
+    return out
+
+
+def _replace_newlines(s: String, with_: String) -> String:
+    var out = String()
+    var start = 0
+    var n = s.byte_length()
+    var i = 0
+    while i < n:
+        if Int(s.unsafe_ptr()[unsafe_offset=i]) == 0x0A:
+            out += String(s[byte=start:i]) + with_
+            start = i + 1
+        i += 1
+    out += String(s[byte=start:n])
+    return out
+
+
+def _wrap_n(i: Int, slop: Int, s: String) -> Tuple[String, String]:
+    """Upstream `wrapN` (FLG-251): split `s` at a break point within the first
+    `i` bytes; returns (chunk, rest)."""
+    var n = s.byte_length()
+    if i + slop > n:
+        return Tuple(s, String())
+    var w = -1
+    var nl = -1
+    var k = i - 1
+    while k >= 0:
+        var b = Int(s.unsafe_ptr()[unsafe_offset=k])
+        if w < 0 and _is_ws_byte(b):
+            w = k
+        if nl < 0 and b == 0x0A:
+            nl = k
+        k -= 1
+    if w <= 0:
+        # An over-wide word: emit up to the first whitespace, then continue.
+        var j = 0
+        while j < n:
+            if _is_ws_byte(Int(s.unsafe_ptr()[unsafe_offset=j])):
+                return Tuple(String(s[byte=0:j]), String(s[byte = j + 1 : n]))
+            j += 1
+        return Tuple(s, String())
+    if nl > 0 and nl < w:
+        return Tuple(String(s[byte=0:nl]), String(s[byte = nl + 1 : n]))
+    return Tuple(String(s[byte=0:w]), String(s[byte = w + 1 : n]))
+
+
+def _wrap_usage(indent: Int, cols: Int, s: String) -> String:
+    """Upstream `wrap(i, w, s)` (FLG-249 .. FLG-251)."""
+    var pad = _repeat_space(indent)
+    if cols == 0:
+        return _replace_newlines(s, "\n" + pad)
+    var i = indent
+    var width = cols - i
+    var r = String()
+    if width < 24:
+        i = 16
+        width = cols - i
+        r += "\n" + _repeat_space(i)
+    if width < 24:
+        # FLG-250: still too narrow, so format as with `cols == 0`, at the
+        # original indent and without moving to a new line.
+        return _replace_newlines(s, "\n" + pad)
+    var slop = 5
+    width -= slop
+    var first = _wrap_n(width, slop, s)
+    var rest = first[1]
+    r += _replace_newlines(first[0], "\n" + _repeat_space(i))
+    while rest != "":
+        var t = _wrap_n(width, slop, rest)
+        rest = t[1]
+        r += "\n" + _repeat_space(i) + _replace_newlines(t[0], "\n" + _repeat_space(i))
+    return r
 
 
 def _find_marker(line: String) -> Int:
