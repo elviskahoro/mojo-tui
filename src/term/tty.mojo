@@ -325,7 +325,14 @@ def drain_fd(fd: Int, timeout_ms: Int) raises -> String:
             remain = 0
         if poll_fd(fd, Int(remain)) == 0:
             break
-        var got = read_fd(fd, acc)
+        var got = 0
+        try:
+            got = read_fd(fd, acc)
+        except:
+            # Linux reports a pty master whose slave side is fully closed
+            # as EIO where macOS reports EOF: either way the stream has
+            # ended, so return what was collected.
+            break
         if got == 0:
             break
     return String(unsafe_from_utf8=Span[UInt8](acc))
