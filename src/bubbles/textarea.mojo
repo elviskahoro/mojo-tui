@@ -1014,6 +1014,27 @@ struct TextArea(Movable):
         elif row > maximum:
             self.viewport.scroll_down(row - maximum)
 
+    def set_virtual_cursor(mut self, v: Bool):
+        """CMP-TA-005: off hides the cursor model; on restores blinking."""
+        self._virtual_cursor = v
+        if not v:
+            _ = self._cursor.set_mode(HIDE)
+        else:
+            _ = self._cursor.set_mode(BLINK)
+
+    def cursor_position(self) raises -> Optional[Tuple[Int, Int]]:
+        """CMP-TA-052: the real cursor cell, or None when the virtual cursor
+        is on or the textarea is unfocused (Base frame offsets not applied)."""
+        if self._virtual_cursor or not self._focus:
+            return None
+        var li = self.line_info()
+        var ln_width = 0
+        if self.show_line_numbers:
+            ln_width = self._digits(self.max_height) + 2
+        var x = li.char_offset + self._prompt_width + ln_width
+        var y = self._cursor_line_number() - self.viewport.y_offset
+        return Optional[Tuple[Int, Int]]((x, y))
+
     def scroll_y_offset(self) -> Int:
         return self.viewport.y_offset
 

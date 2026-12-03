@@ -232,5 +232,24 @@ def test_cmp_ta_max_content_height() raises:
     snap(t, rows, len(seq) + 1)
 
 
+def test_cmp_ta_real_cursor() raises:
+    """CMP-TA-005, 052: real cursor cell with the virtual cursor off."""
+    var t = TextArea()
+    t.set_virtual_cursor(False)
+    t.focus()
+    t.set_width(30)
+    t.set_value("ab\ncdef")
+    var c = t.cursor_position()
+    assert_true(c is not None)
+    assert_equal(c.value()[0], 10)
+    assert_equal(c.value()[1], 1)
+    var v = TextArea()
+    v.focus()
+    assert_true(v.cursor_position() is None, "virtual cursor on")
+    var u = TextArea()
+    u.set_virtual_cursor(False)
+    assert_true(u.cursor_position() is None, "unfocused")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
