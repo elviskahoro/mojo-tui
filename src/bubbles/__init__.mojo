@@ -11,10 +11,29 @@ Ported from charm.land/bubbles@1deada954e6eead9c054837f1cd3d669e912cd4d
 from tui.bubbles.key import Binding, Help, matches
 from tui.bubbles.runeutil import Sanitizer
 from tui.bubbles.memoization import MemoCache
+from tui.bubbles.ids import next_component_id
 from tui.bubbles.paginator import (
     Paginator,
     KeyMap as PaginatorKeyMap,
     ARABIC,
     DOTS,
     format_ints,
+)
+from tui.bubbles.spinner import (
+    Spinner,
+    SpinnerDef,
+    TickMsg as SpinnerTickMsg,
+    NextTick as SpinnerNextTick,
+    line as spinner_line,
+    dot as spinner_dot,
+    mini_dot as spinner_mini_dot,
+    jump as spinner_jump,
+    pulse as spinner_pulse,
+    points as spinner_points,
+    globe as spinner_globe,
+    moon as spinner_moon,
+    monkey as spinner_monkey,
+    meter as spinner_meter,
+    hamburger as spinner_hamburger,
+    ellipsis as spinner_ellipsis,
 )
