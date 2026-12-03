@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M8YE8RZ3PSRVR45PJHEWZ4TG",
+  "strategy": "manual-commit",
+  "branch": "w4-3/cursor",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "src/bubbles/__init__.mojo",
+    "src/bubbles/cursor.mojo",
+    "tests/test_cmp_cur.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 18,
+    "cache_creation_tokens": 12407,
+    "cache_read_tokens": 4594635,
+    "output_tokens": 6269,
+    "api_call_count": 9
+  },
+  "redaction": {
+    "replacements": 32,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 14,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 12,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
