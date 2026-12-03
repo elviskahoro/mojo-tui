@@ -119,6 +119,14 @@ mojo build -I build cmd/pflagproc/main.mojo -o build/pflagproc
 python3 scripts/run_w59_process_goldens.py build/pflagproc
 echo "pflag process golden checks: 8 file(s) compared"
 
+# log fatal golden checks (LOG-013, LOG-175): Fatal exits the process, so each
+# scenario runs as a subprocess through cmd/logproc against
+# tests/goldens/log/fatal/*.json (stdout and exit code).
+echo "==> mojo build -I build cmd/logproc/main.mojo -o build/logproc"
+mojo build -I build cmd/logproc/main.mojo -o build/logproc
+python3 scripts/run_log_process_goldens.py build/logproc
+echo "log fatal golden checks: 5 scenario(s) compared"
+
 # cobra process golden checks (task W5.12): the default-writers exec
 # golden (deprecation notice to process stderr, run output to process
 # stdout) and the COB-416 process-argv fallback run as subprocesses
