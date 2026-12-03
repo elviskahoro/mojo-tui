@@ -9,7 +9,7 @@ cursor, `Validate` callbacks and clipboard commands are not ported yet
 
 from std.collections import List
 
-from tui.bubbles.cursor import Cursor
+from tui.bubbles.cursor import BLINK, HIDE, Cursor
 from tui.bubbles.runeutil import Sanitizer
 from tui.gocompat import utf8_decode, utf8_seq_len
 from tui.style import Style, color, width as cell_width
@@ -102,6 +102,7 @@ struct TextInput(Movable):
     var _offset: Int
     var _offset_right: Int
     var show_suggestions: Bool
+    var _virtual_cursor: Bool
     var _suggestions: List[String]
     var _matched: List[String]
     var _sug_index: Int
@@ -134,6 +135,7 @@ struct TextInput(Movable):
         self._offset = 0
         self._offset_right = 0
         self.show_suggestions = False
+        self._virtual_cursor = True
         self._suggestions = List[String]()
         self._matched = List[String]()
         self._sug_index = 0
@@ -164,6 +166,26 @@ struct TextInput(Movable):
     def blur(mut self):
         self._focus = False
         self._cursor.blur()
+
+    def set_virtual_cursor(mut self, v: Bool):
+        """CMP-TI-040: off hides the cursor model; on restores blinking."""
+        self._virtual_cursor = v
+        if not v:
+            _ = self._cursor.set_mode(HIDE)
+        else:
+            _ = self._cursor.set_mode(BLINK)
+
+    def cursor_position(self) raises -> Optional[Tuple[Int, Int]]:
+        """CMP-TI-039: the real cursor cell, or None when the virtual cursor
+        is on or the input is unfocused. `x` uses the rune index (upstream
+        quirk), clamped to the width plus the prompt when a width is set."""
+        if self._virtual_cursor or not self._focus:
+            return None
+        var pw = cell_width(self.prompt)
+        var x = self._pos + pw
+        if self._width > 0 and x > self._width + pw:
+            x = self._width + pw
+        return Optional[Tuple[Int, Int]]((x, 0))
 
     def reset(mut self):
         self._value = List[String]()

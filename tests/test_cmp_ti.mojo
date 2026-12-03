@@ -334,5 +334,38 @@ def test_cmp_ti_suggestions() raises:
     assert_equal(strip(c.view()), "> char ")
 
 
+def test_cmp_ti_real_cursor() raises:
+    """CMP-TI-020, 039, 040: unfocused update is a no-op; real cursor cells."""
+    var u = TextInput()
+    u.update_key("a", "a")
+    assert_equal(u.value(), "")
+    var v = new_focused()
+    v.set_value("abc")
+    assert_true(v.cursor_position() is None, "virtual cursor on")
+    var a = new_focused()
+    a.set_virtual_cursor(False)
+    a.set_value("abc")
+    a.set_cursor(3)
+    assert_equal(a.cursor_position().value()[0], 5)
+    var c = new_focused()
+    c.set_virtual_cursor(False)
+    c.set_value("世界abc")
+    c.set_cursor(2)
+    assert_equal(c.cursor_position().value()[0], 4)
+    var w = new_focused()
+    w.set_virtual_cursor(False)
+    w.set_width(4)
+    w.set_value("abcdefghij")
+    w.set_cursor(10)
+    assert_equal(w.cursor_position().value()[0], 6)
+    var n = TextInput()
+    n.set_virtual_cursor(False)
+    assert_true(n.cursor_position() is None, "unfocused")
+    var off = new_focused()
+    off.set_virtual_cursor(False)
+    off.set_value("no virtual cursor")
+    assert_equal(strip(off.view()), "> no virtual cursor ")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
