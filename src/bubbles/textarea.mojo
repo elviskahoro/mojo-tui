@@ -1,0 +1,785 @@
+"""tui.bubbles.textarea: multi-line text input (spec 03 CMP-TA).
+
+Upstream: charm.land/bubbles/v2 textarea/textarea.go, read for behaviour only.
+This slice covers the buffer, soft-wrap line info, cursor movement, editing
+and the normal view. Selection, placeholder view, dynamic height, memoization
+(wrapping is recomputed), clipboard and prompt functions are not ported yet
+(Mojo 1.2 cannot store callbacks in a struct).
+"""
+
+from std.collections import List
+
+from tui.bubbles.cursor import BLINK, HIDE, Cursor
+from tui.bubbles.runeutil import Sanitizer
+from tui.bubbles.textinput import runes_of
+from tui.bubbles.viewport import Viewport
+from tui.style import Style, width as cell_width
+from tui.term.width import string_width
+
+comptime MAX_LINES = 10000
+
+
+def _is_space(r: String) -> Bool:
+    if r.byte_length() == 1:
+        var c = Int(r.unsafe_ptr()[unsafe_offset=0])
+        return c == 0x20 or (c >= 0x09 and c <= 0x0D)
+    return r == " " or r == "　" or r == " "
+
+
+def _rw(r: String) -> Int:
+    return string_width(r)
+
+
+def _row_width(rs: List[String]) -> Int:
+    var w = 0
+    for r in rs:
+        w += string_width(r)
+    return w
+
+
+def _spaces(n: Int) -> List[String]:
+    var out = List[String]()
+    for _ in range(n):
+        out.append(" ")
+    return out^
+
+
+def _join(rs: List[String], a: Int, b: Int) -> String:
+    var out = String()
+    for i in range(a, b):
+        out += rs[i]
+    return out^
+
+
+def wrap(runes: List[String], width: Int) -> List[List[String]]:
+    """Upstream `wrap` (CMP-TA-018): word wrap with the trailing-space
+    convention on every row."""
+    var lines = List[List[String]]()
+    lines.append(List[String]())
+    var word = List[String]()
+    var row = 0
+    var spaces = 0
+    for r in runes:
+        if _is_space(r):
+            spaces += 1
+        else:
+            word.append(r)
+        if spaces > 0:
+            if _row_width(lines[row]) + _row_width(word) + spaces > width:
+                row += 1
+                lines.append(List[String]())
+                for w in word:
+                    lines[row].append(w)
+                for s in _spaces(spaces):
+                    lines[row].append(s)
+            else:
+                for w in word:
+                    lines[row].append(w)
+                for s in _spaces(spaces):
+                    lines[row].append(s)
+            spaces = 0
+            word = List[String]()
+        else:
+            var last_len = _rw(word[len(word) - 1])
+            if _row_width(word) + last_len > width:
+                if len(lines[row]) > 0:
+                    row += 1
+                    lines.append(List[String]())
+                for w in word:
+                    lines[row].append(w)
+                word = List[String]()
+    if _row_width(lines[row]) + _row_width(word) + spaces >= width:
+        lines.append(List[String]())
+        for w in word:
+            lines[row + 1].append(w)
+        spaces += 1
+        for s in _spaces(spaces):
+            lines[row + 1].append(s)
+    else:
+        for w in word:
+            lines[row].append(w)
+        spaces += 1
+        for s in _spaces(spaces):
+            lines[row].append(s)
+    return lines^
+
+
+@fieldwise_init
+struct LineInfo(Copyable, Movable):
+    var width: Int
+    var char_width: Int
+    var height: Int
+    var start_column: Int
+    var column_offset: Int
+    var row_offset: Int
+    var char_offset: Int
+
+
+struct TextArea(Movable):
+    var prompt: String
+    var show_line_numbers: Bool
+    var end_of_buffer: String
+    var char_limit: Int
+    var max_height: Int
+    var max_width: Int
+    var err: String
+    var _value: List[List[String]]
+    var _row: Int
+    var _col: Int
+    var _last_char_offset: Int
+    var _width: Int
+    var _height: Int
+    var _prompt_width: Int
+    var _focus: Bool
+    var _cursor: Cursor
+    var viewport: Viewport
+    var _san: Sanitizer
+    var _virtual_cursor: Bool
+
+    def __init__(out self) raises:
+        """CMP-TA-001."""
+        self.prompt = "┃ "
+        self.show_line_numbers = True
+        self.end_of_buffer = " "
+        self.char_limit = 0
+        self.max_height = 99
+        self.max_width = 500
+        self.err = String()
+        self._value = List[List[String]]()
+        self._value.append(List[String]())
+        self._row = 0
+        self._col = 0
+        self._last_char_offset = 0
+        self._width = 0
+        self._height = 0
+        self._prompt_width = 0
+        self._focus = False
+        self._cursor = Cursor()
+        self.viewport = Viewport(0, 0)
+        self._san = Sanitizer("\n", "    ")
+        self._virtual_cursor = True
+        self.set_height(6)
+        self.set_width(40)
+
+    # -- sizing (CMP-TA-006, CMP-TA-007) -------------------------------------------
+
+    def _digits(self, n: Int) -> Int:
+        return String(n).byte_length()
+
+    def set_width(mut self, w: Int):
+        self._prompt_width = cell_width(self.prompt)
+        var reserved_inner = self._prompt_width
+        if self.show_line_numbers:
+            reserved_inner += self._digits(self.max_height) + 2
+        var input_width = w
+        if input_width < reserved_inner + 1:
+            input_width = reserved_inner + 1
+        if self.max_width > 0 and input_width > self.max_width:
+            input_width = self.max_width
+        self.viewport.set_width(input_width)
+        self._width = input_width - reserved_inner
+
+    def set_height(mut self, h: Int):
+        var x = h if h > 1 else 1
+        if self.max_height > 0 and x > self.max_height:
+            x = self.max_height
+        self._height = x
+        self.viewport.set_height(x)
+
+    # -- getters (CMP-TA-016) --------------------------------------------------------
+
+    def value(self) -> String:
+        var parts = List[String]()
+        for line in self._value:
+            parts.append(_join(line, 0, len(line)))
+        return "\n".join(parts)
+
+    def line_count(self) -> Int:
+        return len(self._value)
+
+    def line(self) -> Int:
+        return self._row
+
+    def column(self) -> Int:
+        return self._col
+
+    def width(self) -> Int:
+        return self._width
+
+    def height(self) -> Int:
+        return self._height
+
+    def focused(self) -> Bool:
+        return self._focus
+
+    def length(self) -> Int:
+        """CMP-TA-012: summed cell widths plus line breaks."""
+        var n = 0
+        for line in self._value:
+            n += _row_width(line)
+        return n + len(self._value) - 1
+
+    def focus(mut self):
+        self._focus = True
+        _ = self._cursor.focus()
+
+    def blur(mut self):
+        self._focus = False
+        self._cursor.blur()
+
+    def reset(mut self):
+        """CMP-TA-017."""
+        self._value = List[List[String]]()
+        self._value.append(List[String]())
+        self._col = 0
+        self._row = 0
+        self._last_char_offset = 0
+        self.viewport.set_y_offset(0)
+
+    # -- insertion (CMP-TA-010 .. CMP-TA-015) -------------------------------------------
+
+    def set_value(mut self, s: String):
+        self.reset()
+        self.insert_string(s)
+
+    def insert_rune(mut self, r: String):
+        self.insert_string(r)
+
+    def insert_string(mut self, s: String):
+        var runes = runes_of(self._san.sanitize(s))
+        if self.char_limit > 0:
+            var avail = self.char_limit - self.length()
+            if avail <= 0:
+                return
+            if avail < len(runes):
+                var cut = List[String]()
+                for i in range(avail):
+                    cut.append(runes[i])
+                runes = cut^
+        var lines = List[List[String]]()
+        var cur = List[String]()
+        for r in runes:
+            if r == "\n":
+                lines.append(cur^)
+                cur = List[String]()
+            else:
+                cur.append(r)
+        lines.append(cur^)
+        if MAX_LINES > 0 and len(self._value) + len(lines) - 1 > MAX_LINES:
+            var allowed = MAX_LINES - len(self._value) + 1
+            if allowed < 0:
+                allowed = 0
+            var cut = List[List[String]]()
+            for i in range(allowed):
+                cut.append(lines[i].copy())
+            lines = cut^
+        if len(lines) == 0:
+            return
+        var tail = List[String]()
+        for i in range(self._col, len(self._value[self._row])):
+            tail.append(self._value[self._row][i])
+        var head = List[String]()
+        for i in range(self._col):
+            head.append(self._value[self._row][i])
+        for r in lines[0]:
+            head.append(r)
+        self._col += len(lines[0])
+        var extra = len(lines) - 1
+        if extra > 0:
+            var out = List[List[String]]()
+            for i in range(self._row):
+                out.append(self._value[i].copy())
+            out.append(head^)
+            for i in range(1, len(lines)):
+                out.append(lines[i].copy())
+            var last = len(out) - 1
+            for r in tail:
+                out[last].append(r)
+            for i in range(self._row + 1, len(self._value)):
+                out.append(self._value[i].copy())
+            self._value = out^
+            self._row += extra
+            self._col = len(lines[len(lines) - 1])
+        else:
+            for r in tail:
+                head.append(r)
+            self._value[self._row] = head^
+        self.set_cursor_column(self._col)
+
+    # -- line info (CMP-TA-020, CMP-TA-021) -----------------------------------------------
+
+    def line_info(self) -> LineInfo:
+        var grid = wrap(self._value[self._row], self._width)
+        var counter = 0
+        for i in range(len(grid)):
+            var ln = len(grid[i])
+            if counter + ln == self._col and i + 1 < len(grid):
+                return LineInfo(
+                    len(grid[i + 1]),
+                    _row_width(grid[i]),
+                    len(grid),
+                    self._col,
+                    0,
+                    i + 1,
+                    0,
+                )
+            if counter + ln >= self._col:
+                var upto = self._col - counter
+                if upto < 0:
+                    upto = 0
+                var cw = 0
+                for k in range(upto):
+                    cw += _rw(grid[i][k])
+                return LineInfo(
+                    ln,
+                    _row_width(grid[i]),
+                    len(grid),
+                    counter,
+                    self._col - counter,
+                    i,
+                    cw,
+                )
+            counter += ln
+        return LineInfo(0, 0, 0, 0, 0, 0, 0)
+
+    def _cursor_line_number(self) -> Int:
+        var n = 0
+        for i in range(self._row):
+            n += len(wrap(self._value[i], self._width))
+        return n + self.line_info().row_offset
+
+    def _total_visual_lines(self) -> Int:
+        var n = 0
+        for i in range(len(self._value)):
+            n += len(wrap(self._value[i], self._width))
+        return n
+
+    # -- cursor movement (CMP-TA-023 .. CMP-TA-028) -----------------------------------------
+
+    def set_cursor_column(mut self, c: Int):
+        var n = len(self._value[self._row])
+        self._col = 0 if c < 0 else (n if c > n else c)
+        self._last_char_offset = 0
+
+    def cursor_start(mut self):
+        self.set_cursor_column(0)
+
+    def cursor_end(mut self):
+        self.set_cursor_column(len(self._value[self._row]))
+
+    def move_to_begin(mut self):
+        self._row = 0
+        self.set_cursor_column(0)
+
+    def move_to_end(mut self):
+        self._row = len(self._value) - 1
+        self.set_cursor_column(len(self._value[self._row]))
+
+    def character_right(mut self):
+        if self._col < len(self._value[self._row]):
+            self.set_cursor_column(self._col + 1)
+        elif self._row < len(self._value) - 1:
+            self._row += 1
+            self.cursor_start()
+
+    def character_left(mut self, inside_line: Bool):
+        if self._col == 0 and self._row != 0:
+            self._row -= 1
+            self.cursor_end()
+            if not inside_line:
+                return
+        if self._col > 0:
+            self.set_cursor_column(self._col - 1)
+
+    def word_left(mut self):
+        while True:
+            self.character_left(True)
+            if self._col == 0 and self._row == 0:
+                break
+            if self._col < len(self._value[self._row]) and not _is_space(
+                self._value[self._row][self._col]
+            ):
+                break
+        while self._col > 0:
+            if _is_space(self._value[self._row][self._col - 1]):
+                break
+            self.set_cursor_column(self._col - 1)
+
+    def _do_word_right(mut self, mode: Int):
+        """mode 0: move; 1: upper; 2: lower; 3: capitalize."""
+        while self._col >= len(self._value[self._row]) or _is_space(
+            self._value[self._row][self._col]
+        ):
+            if self._row == len(self._value) - 1 and self._col == len(
+                self._value[self._row]
+            ):
+                break
+            self.character_right()
+        var idx = 0
+        while self._col < len(self._value[self._row]):
+            if _is_space(self._value[self._row][self._col]):
+                break
+            var r = self._value[self._row][self._col]
+            if mode == 1:
+                self._value[self._row][self._col] = r.upper()
+            elif mode == 2:
+                self._value[self._row][self._col] = r.lower()
+            elif mode == 3 and idx == 0:
+                self._value[self._row][self._col] = r.upper()
+            self.set_cursor_column(self._col + 1)
+            idx += 1
+
+    def word_right(mut self):
+        self._do_word_right(0)
+
+    def cursor_down(mut self):
+        var li = self.line_info()
+        var char_offset = li.char_offset
+        if self._last_char_offset > char_offset:
+            char_offset = self._last_char_offset
+        self._last_char_offset = char_offset
+        if li.row_offset + 1 >= li.height and self._row < len(self._value) - 1:
+            self._row += 1
+            self._col = 0
+        else:
+            var c = li.start_column + li.width + 2
+            var limit = len(self._value[self._row]) - 1
+            self._col = c if c < limit else limit
+        var nli = self.line_info()
+        self._col = nli.start_column
+        if nli.width <= 0:
+            return
+        var offset = 0
+        while offset < char_offset:
+            if (
+                self._row >= len(self._value)
+                or self._col >= len(self._value[self._row])
+                or offset >= nli.char_width - 1
+            ):
+                break
+            offset += _rw(self._value[self._row][self._col])
+            self._col += 1
+
+    def cursor_up(mut self):
+        var li = self.line_info()
+        var char_offset = li.char_offset
+        if self._last_char_offset > char_offset:
+            char_offset = self._last_char_offset
+        self._last_char_offset = char_offset
+        if li.row_offset <= 0 and self._row > 0:
+            self._row -= 1
+            self._col = len(self._value[self._row])
+        else:
+            self._col = li.start_column - 2
+        var nli = self.line_info()
+        self._col = nli.start_column
+        if nli.width <= 0:
+            return
+        var offset = 0
+        while offset < char_offset:
+            if self._col >= len(self._value[self._row]) or offset >= nli.char_width - 1:
+                break
+            offset += _rw(self._value[self._row][self._col])
+            self._col += 1
+
+    # -- editing (CMP-TA-031 .. CMP-TA-039) --------------------------------------------------
+
+    def _merge_below(mut self, row: Int):
+        if row >= len(self._value) - 1:
+            return
+        for r in self._value[row + 1]:
+            self._value[row].append(r)
+        var out = List[List[String]]()
+        for i in range(len(self._value)):
+            if i != row + 1:
+                out.append(self._value[i].copy())
+        self._value = out^
+
+    def _merge_above(mut self, row: Int):
+        if row <= 0:
+            return
+        self._col = len(self._value[row - 1])
+        self._row = row - 1
+        for r in self._value[row]:
+            self._value[row - 1].append(r)
+        var out = List[List[String]]()
+        for i in range(len(self._value)):
+            if i != row:
+                out.append(self._value[i].copy())
+        self._value = out^
+
+    def delete_after_cursor(mut self):
+        if self._col >= len(self._value[self._row]):
+            self._merge_below(self._row)
+            return
+        var kept = List[String]()
+        for i in range(self._col):
+            kept.append(self._value[self._row][i])
+        self._value[self._row] = kept^
+        self.set_cursor_column(len(self._value[self._row]))
+
+    def delete_before_cursor(mut self):
+        if self._col <= 0:
+            self._merge_above(self._row)
+            return
+        var kept = List[String]()
+        for i in range(self._col, len(self._value[self._row])):
+            kept.append(self._value[self._row][i])
+        self._value[self._row] = kept^
+        self.set_cursor_column(0)
+
+    def delete_character_backward(mut self):
+        if self._col <= 0:
+            self._merge_above(self._row)
+            return
+        if len(self._value[self._row]) > 0:
+            var out = List[String]()
+            for i in range(len(self._value[self._row])):
+                if i != self._col - 1:
+                    out.append(self._value[self._row][i])
+            self._value[self._row] = out^
+            if self._col > 0:
+                self.set_cursor_column(self._col - 1)
+
+    def delete_character_forward(mut self):
+        if len(self._value[self._row]) > 0 and self._col < len(self._value[self._row]):
+            var out = List[String]()
+            for i in range(len(self._value[self._row])):
+                if i != self._col:
+                    out.append(self._value[self._row][i])
+            self._value[self._row] = out^
+        if self._col >= len(self._value[self._row]):
+            self._merge_below(self._row)
+
+    def delete_word_backward(mut self):
+        if self._col <= 0:
+            self._merge_above(self._row)
+            return
+        if len(self._value[self._row]) > 0:
+            var old = self._col
+            self.set_cursor_column(self._col - 1)
+            while _is_space(self._value[self._row][self._col]):
+                if self._col <= 0:
+                    break
+                self.set_cursor_column(self._col - 1)
+            while self._col > 0:
+                if not _is_space(self._value[self._row][self._col - 1]):
+                    self.set_cursor_column(self._col - 1)
+                else:
+                    break
+            var out = List[String]()
+            var n = len(self._value[self._row])
+            if old > n:
+                old = n
+            for i in range(self._col):
+                out.append(self._value[self._row][i])
+            for i in range(old, n):
+                out.append(self._value[self._row][i])
+            self._value[self._row] = out^
+
+    def delete_word_forward(mut self):
+        if self._col >= len(self._value[self._row]) or len(self._value[self._row]) == 0:
+            self._merge_below(self._row)
+            return
+        var old = self._col
+        self.set_cursor_column(self._col + 1)
+        while _is_space(self._value[self._row][self._col - 1]):
+            if self._col < len(self._value[self._row]):
+                self.set_cursor_column(self._col + 1)
+            else:
+                break
+        while self._col < len(self._value[self._row]):
+            if not _is_space(self._value[self._row][self._col]):
+                self.set_cursor_column(self._col + 1)
+            else:
+                break
+        var out = List[String]()
+        for i in range(old):
+            out.append(self._value[self._row][i])
+        if self._col <= len(self._value[self._row]):
+            for i in range(self._col, len(self._value[self._row])):
+                out.append(self._value[self._row][i])
+        self._value[self._row] = out^
+        self.set_cursor_column(old)
+
+    def insert_newline(mut self):
+        if self.max_height > 0 and len(self._value) >= self.max_height:
+            return
+        var head = List[String]()
+        var tail = List[String]()
+        for i in range(len(self._value[self._row])):
+            if i < self._col:
+                head.append(self._value[self._row][i])
+            else:
+                tail.append(self._value[self._row][i])
+        var out = List[List[String]]()
+        for i in range(self._row):
+            out.append(self._value[i].copy())
+        out.append(head^)
+        out.append(tail^)
+        for i in range(self._row + 1, len(self._value)):
+            out.append(self._value[i].copy())
+        self._value = out^
+        self._col = 0
+        self._row += 1
+
+    def transpose_left(mut self):
+        var n = len(self._value[self._row])
+        if self._col == 0 or n < 2:
+            return
+        if self._col >= n:
+            self.set_cursor_column(n - 1)
+        var tmp = self._value[self._row][self._col - 1]
+        self._value[self._row][self._col - 1] = self._value[self._row][self._col]
+        self._value[self._row][self._col] = tmp
+        self.set_cursor_column(self._col + 1)
+
+    def word(self) -> String:
+        """CMP-TA-039: the whitespace-delimited word containing the rune
+        before the cursor."""
+        var line = self._value[self._row]
+        var col = self._col - 1
+        if col < 0:
+            return String()
+        if col >= len(line):
+            col = len(line) - 1
+        if col < 0 or _is_space(line[col]):
+            return String()
+        var start = col
+        while start > 0 and not _is_space(line[start - 1]):
+            start -= 1
+        var end = col
+        while end < len(line) - 1 and not _is_space(line[end + 1]):
+            end += 1
+        return _join(line, start, end + 1)
+
+    # -- input (CMP-TA-002, CMP-TA-041) ----------------------------------------------------------
+
+    def update_key(mut self, key: String, text: String = ""):
+        if not self._focus:
+            return
+        if key == "ctrl+k":
+            self.delete_after_cursor()
+        elif key == "ctrl+u":
+            self.delete_before_cursor()
+        elif key == "backspace" or key == "ctrl+h":
+            self.delete_character_backward()
+        elif key == "delete" or key == "ctrl+d":
+            self.delete_character_forward()
+        elif key == "alt+backspace" or key == "ctrl+w" or key == "ctrl+backspace":
+            self.delete_word_backward()
+        elif key == "alt+delete" or key == "alt+d" or key == "ctrl+delete":
+            self.delete_word_forward()
+        elif key == "enter" or key == "ctrl+m":
+            self.insert_newline()
+        elif key == "end" or key == "ctrl+e":
+            self.cursor_end()
+        elif key == "home" or key == "ctrl+a":
+            self.cursor_start()
+        elif key == "right" or key == "ctrl+f":
+            self.character_right()
+        elif key == "left" or key == "ctrl+b":
+            self.character_left(False)
+        elif key == "alt+right" or key == "ctrl+right" or key == "alt+f":
+            self.word_right()
+        elif key == "alt+left" or key == "ctrl+left" or key == "alt+b":
+            self.word_left()
+        elif key == "down" or key == "ctrl+n":
+            self.cursor_down()
+        elif key == "up" or key == "ctrl+p":
+            self.cursor_up()
+        elif key == "alt+<" or key == "ctrl+home":
+            self.move_to_begin()
+        elif key == "alt+>" or key == "ctrl+end":
+            self.move_to_end()
+        elif key == "alt+c":
+            self._do_word_right(3)
+        elif key == "alt+l":
+            self._do_word_right(2)
+        elif key == "alt+u":
+            self._do_word_right(1)
+        elif key == "ctrl+t":
+            self.transpose_left()
+        elif text != "":
+            self.insert_string(text)
+
+    # -- view (CMP-TA-046, 047, 050) -----------------------------------------------------------------
+
+    def _format_line_number(self, label: String) -> String:
+        var w = self._digits(self.max_height)
+        var s = label
+        while s.byte_length() < w:
+            s = " " + s
+        return " " + s + " "
+
+    def _content(mut self) raises -> String:
+        var out = String()
+        var widest_ln = 0
+        var li = self.line_info()
+        for l in range(len(self._value)):
+            var grid = wrap(self._value[l], self._width)
+            for wl in range(len(grid)):
+                out += self.prompt
+                var ln = String()
+                if self.show_line_numbers:
+                    if wl == 0:
+                        ln = self._format_line_number(String(l + 1))
+                    else:
+                        ln = self._format_line_number(" ")
+                    out += ln
+                if cell_width(ln) > widest_ln:
+                    widest_ln = cell_width(ln)
+                var row = grid[wl].copy()
+                var strwidth = _row_width(row)
+                var padding = self._width - strwidth
+                if strwidth > self._width:
+                    if len(row) > 0 and row[len(row) - 1] == " ":
+                        _ = row.pop()
+                    padding -= self._width - strwidth
+                if self._row == l and li.row_offset == wl:
+                    out += _join(row, 0, li.column_offset)
+                    if (
+                        self._col >= len(self._value[l])
+                        and li.char_offset >= self._width
+                    ):
+                        self._cursor.set_char(" ")
+                        out += self._cursor.view()
+                    else:
+                        self._cursor.set_char(row[li.column_offset])
+                        out += self._cursor.view()
+                        out += _join(row, li.column_offset + 1, len(row))
+                else:
+                    out += _join(row, 0, len(row))
+                for _ in range(padding if padding > 0 else 0):
+                    out += " "
+                out += "\n"
+        for _ in range(self._height):
+            out += self.prompt
+            var gap = self._width - cell_width(self.end_of_buffer) + widest_ln
+            out += self.end_of_buffer
+            for _ in range(gap if gap > 0 else 0):
+                out += " "
+            out += "\n"
+        return out^
+
+    def _reposition(mut self):
+        var minimum = self.viewport.y_offset
+        var maximum = minimum + self.viewport.height() - 1
+        var row = self._cursor_line_number()
+        if row < minimum:
+            self.viewport.scroll_up(minimum - row)
+        elif row > maximum:
+            self.viewport.scroll_down(row - maximum)
+
+    def scroll_y_offset(self) -> Int:
+        return self.viewport.y_offset
+
+    def view(mut self) raises -> String:
+        self.viewport.set_content(self._content())
+        self._reposition()
+        return self.viewport.view()
+
+    def sync(mut self) raises:
+        """Refresh the viewport content and scroll after a mutation."""
+        self.viewport.set_content(self._content())
+        self._reposition()

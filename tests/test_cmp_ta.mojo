@@ -1,0 +1,126 @@
+"""CMP-TA-001, 006, 010..013, 015..018, 020, 023..028, 031..035, 038, 039,
+041, 046, 047, 050: textarea buffer, editing and normal view, step by step
+against tests/goldens/bubbles/textarea (charmbracelet/bubbles@1deada9, D16)."""
+
+from std.testing import TestSuite, assert_equal, assert_true
+
+from tui.bubbles import TextArea, wrap_text
+from tui.bubbles.textinput import runes_of
+from tui.term.seq import strip
+
+from tests.bubbles_textarea_data import (
+    edit_char_wrap_across_lines_steps,
+    edit_delete_before_cursor_steps,
+    edit_delete_merge_lines_steps,
+    edit_transpose_steps,
+    edit_vertical_memory_steps,
+    edit_word_case_steps,
+    edit_word_delete_steps,
+    edit_word_motion_steps,
+    insert_sanitize_limit_steps,
+)
+
+comptime F = 7
+
+
+def snap(mut t: TextArea, rows: List[String], i: Int) raises:
+    var b = i * F
+    var tag = rows[b]
+    assert_equal(t.value(), rows[b + 1], tag + " value")
+    assert_equal(String(t.line()), rows[b + 2], tag + " line")
+    assert_equal(String(t.column()), rows[b + 3], tag + " column")
+    assert_equal(String(t.height()), rows[b + 4], tag + " height")
+    assert_equal(strip(t.view()), rows[b + 6], tag + " view")
+    assert_equal(String(t.scroll_y_offset()), rows[b + 5], tag + " scroll")
+
+
+def replay(rows: List[String], init: String, keys: String) raises:
+    var t = TextArea()
+    t.focus()
+    t.set_width(30)
+    t.set_value(init)
+    snap(t, rows, 0)
+    var ks = keys.split(" ")
+    for i in range(len(ks)):
+        t.update_key(String(ks[i]))
+        snap(t, rows, i + 1)
+
+
+def test_cmp_ta_edit_sequences() raises:
+    """CMP-TA-023..028, 031..035, 038, 041."""
+    replay(edit_word_case_steps(), "hello big world", "home alt+u alt+l alt+c alt+c")
+    replay(edit_transpose_steps(), "abcd", "ctrl+t ctrl+t home right ctrl+t")
+    replay(
+        edit_delete_merge_lines_steps(),
+        "one\ntwo\nthree",
+        "up home backspace ctrl+e delete ctrl+k ctrl+k",
+    )
+    replay(
+        edit_delete_before_cursor_steps(), "one\ntwo words", "left left ctrl+u ctrl+u"
+    )
+    replay(
+        edit_word_delete_steps(),
+        "alpha beta  gamma\ndelta",
+        "alt+backspace ctrl+w ctrl+w ctrl+w alt+< alt+d alt+delete",
+    )
+    replay(
+        edit_word_motion_steps(),
+        "  lead  words\n  next",
+        (
+            "alt+< alt+right alt+right alt+right alt+left alt+left alt+left alt+left"
+            " ctrl+end"
+        ),
+    )
+    replay(
+        edit_vertical_memory_steps(),
+        "a long first line\nab\nanother long line",
+        "alt+< ctrl+e down down up up",
+    )
+    replay(
+        edit_char_wrap_across_lines_steps(),
+        "ab\ncd",
+        "alt+< right right right left left left",
+    )
+
+
+def bad_bytes() -> String:
+    var b = List[UInt8]()
+    for c in String("esc").as_bytes():
+        b.append(c)
+    b.append(0x1B)
+    b.append(0xFF)
+    for c in String("ok").as_bytes():
+        b.append(c)
+    return String(unsafe_from_utf8=Span(b))
+
+
+def test_cmp_ta_insert_sanitize_limit() raises:
+    """CMP-TA-010..013, 016: sanitising and CharLimit by cell length."""
+    var rows = insert_sanitize_limit_steps()
+    var t = TextArea()
+    t.focus()
+    t.set_width(30)
+    snap(t, rows, 0)
+    t.insert_string("tab\there\r\n" + bad_bytes())
+    snap(t, rows, 1)
+    t.char_limit = 20
+    t.insert_string("0123456789abcdef")
+    snap(t, rows, 2)
+    t.insert_rune("Z")
+    snap(t, rows, 3)
+    t.set_value("😀👍🏽 emoji")
+    snap(t, rows, 4)
+
+
+def test_cmp_ta_wrap() raises:
+    """CMP-TA-018: the word-wrap rows keep a trailing space."""
+    var rows = wrap_text(runes_of("the quick brown fox"), 10)
+    assert_equal(len(rows), 2)
+    var first = String()
+    for r in rows[0]:
+        first += r
+    assert_equal(first, "the quick ")
+
+
+def main() raises:
+    TestSuite.discover_tests[__functions_in_module()]().run()
