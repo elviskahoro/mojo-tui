@@ -1,0 +1,93 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M8YGNY305MMY29TPHT0KGH44",
+  "session_id": "00b2436b-bb00-4d58-b605-bf1749356136",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-03T17:54:21.530429783Z",
+  "branch": "w4-10/tree",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "src/bubbles/__init__.mojo",
+    "src/bubbles/tree.mojo",
+    "tests/bubbles_tree_data.mojo",
+    "tests/test_cmp_tree.mojo",
+    "tools/bubbles/gen_tree_data.py"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "turn_id": "e19372f40c6e",
+  "checkpoint_transcript_start": 2877,
+  "transcript_lines_at_start": 2877,
+  "compact_transcript_start": 360,
+  "token_usage": {
+    "input_tokens": 38,
+    "cache_creation_tokens": 36095,
+    "cache_read_tokens": 11492176,
+    "output_tokens": 19280,
+    "api_call_count": 18
+  },
+  "redaction": {
+    "replacements": 34,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 14,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 14,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "prompt-skill-claude-code-loop-2026-12-03T17:44:47.027499707Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "loop"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "7c6f007c4b5b",
+      "timestamp": "2026-12-03T17:44:47.027499707Z",
+      "native": {
+        "command": "/loop"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/loop",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "prompt-skill-claude-code-loop-2026-12-03T17:50:00.427256181Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "loop"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "e19372f40c6e",
+      "timestamp": "2026-12-03T17:50:00.427256181Z",
+      "native": {
+        "command": "/loop"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/loop",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 13
+  }
+}
