@@ -28,6 +28,11 @@ def weekday(t: GoTime) -> Int:
     return (days_from_civil(t.year, t.month, t.day) + 1) % 7
 
 
+def day_of_year(t: GoTime) -> Int:
+    """1-based day of the year."""
+    return days_from_civil(t.year, t.month, t.day) - days_from_civil(t.year, 1, 1) + 1
+
+
 def _month_long(m: Int) -> String:
     var names = List[String]()
     names.append("January")
@@ -136,15 +141,39 @@ def go_time_format(layout: String, t: GoTime) -> String:
         elif _starts(layout, i, "pm"):
             out += "pm" if t.hour >= 12 else "am"
             i += 2
+        elif _starts(layout, i, "Z07:00:00"):
+            out += "Z" if t.offset == 0 else _zone_hm(t.offset, True) + ":00"
+            i += 9
+        elif _starts(layout, i, "-07:00:00"):
+            out += _zone_hm(t.offset, True) + ":00"
+            i += 9
         elif _starts(layout, i, "Z07:00"):
             out += "Z" if t.offset == 0 else _zone_hm(t.offset, True)
             i += 6
         elif _starts(layout, i, "-07:00"):
             out += _zone_hm(t.offset, True)
             i += 6
+        elif _starts(layout, i, "Z0700"):
+            out += "Z" if t.offset == 0 else _zone_hm(t.offset, False)
+            i += 5
         elif _starts(layout, i, "-0700"):
             out += _zone_hm(t.offset, False)
             i += 5
+        elif _starts(layout, i, "Z07"):
+            out += "Z" if t.offset == 0 else String(_zone_hm(t.offset, False)[byte=0:3])
+            i += 3
+        elif _starts(layout, i, "-07"):
+            out += String(_zone_hm(t.offset, False)[byte=0:3])
+            i += 3
+        elif _starts(layout, i, "__2"):
+            var yd = String(day_of_year(t))
+            while yd.byte_length() < 3:
+                yd = " " + yd
+            out += yd
+            i += 3
+        elif _starts(layout, i, "002"):
+            out += _pad(day_of_year(t), 3)
+            i += 3
         elif _starts(layout, i, "_2"):
             var d = String(t.day)
             out += (" " + d) if t.day < 10 else d

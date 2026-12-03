@@ -26,6 +26,7 @@ from tui.log.logger import (
     SINK_STDOUT,
     Logger,
     Options,
+    Record,
     Styles,
     default_styles,
     now_utc,
