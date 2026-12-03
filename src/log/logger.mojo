@@ -9,6 +9,7 @@ capture, the global logger and the std-lib/slog adapters belong to W5.2.
 
 from std.ffi import c_int, external_call
 from std.memory import ArcPointer
+from std.reflection import call_location
 from std.sys import exit
 
 from tui.gocompat import GoTime, days_from_civil, go_time_format_rfc3339nano
@@ -268,6 +269,20 @@ struct Options(Copyable, Movable):
 # ---------------------------------------------------------------------------
 
 
+def split_location(loc: String) raises -> Tuple[String, Int]:
+    """`file:line:col` -> (file, line)."""
+    var parts = loc.split(":")
+    var n = len(parts)
+    if n < 3:
+        return Tuple(loc, 0)
+    var file = String()
+    for i in range(n - 2):
+        if i > 0:
+            file += ":"
+        file += String(parts[i])
+    return Tuple(file, Int(String(parts[n - 2])))
+
+
 def _stamp_now() -> GoTime:
     return GoTime(1970, 1, 1, 0, 0, 0, 0, 0)
 
@@ -426,35 +441,64 @@ struct Logger(Copyable, Movable):
     def enabled(self, level: Level) -> Bool:
         return level >= self.level
 
-    def log(mut self, level: Level, msg: Value, kvs: List[Value]) raises:
-        """LOG-006 filter, LOG-028 discard short-circuit, then one write."""
+    def log_at(
+        mut self,
+        level: Level,
+        msg: Value,
+        kvs: List[Value],
+        file: String,
+        line: Int,
+    ) raises:
+        """LOG-006 filter, LOG-028 discard short-circuit, then one write. An
+        empty `file` means "no known location" (no caller element). Helpers
+        attribute their line to their own caller by passing
+        `call_location[inline_count=N]()` here (LOG-155/156)."""
         if self.discard or level < self.level:
             return
-        var rec = self._assemble(level, msg, kvs)
+        var rec = self._assemble(level, msg, kvs, None, False, file, line)
         var out = self._format(rec)
         self._write(out)
 
+    @always_inline
+    def log(mut self, level: Level, msg: Value, kvs: List[Value]) raises:
+        """Log at `level`; the caller element is the user's call site
+        (LOG-154)."""
+        var loc = split_location(String(call_location()))
+        self.log_at(level, msg, kvs, loc[0], loc[1])
+
+    @always_inline
     def debug(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
-        self.log(DEBUG, v_str(msg), kvs)
+        var loc = split_location(String(call_location()))
+        self.log_at(DEBUG, v_str(msg), kvs, loc[0], loc[1])
 
+    @always_inline
     def info(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
-        self.log(INFO, v_str(msg), kvs)
+        var loc = split_location(String(call_location()))
+        self.log_at(INFO, v_str(msg), kvs, loc[0], loc[1])
 
+    @always_inline
     def warn(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
-        self.log(WARN, v_str(msg), kvs)
+        var loc = split_location(String(call_location()))
+        self.log_at(WARN, v_str(msg), kvs, loc[0], loc[1])
 
+    @always_inline
     def error(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
-        self.log(ERROR, v_str(msg), kvs)
+        var loc = split_location(String(call_location()))
+        self.log_at(ERROR, v_str(msg), kvs, loc[0], loc[1])
 
+    @always_inline
     def fatal(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
         """LOG-013: log (subject to the filter), then exit with status 1
         even if the record was filtered."""
-        self.log(FATAL, v_str(msg), kvs)
+        var loc = split_location(String(call_location()))
+        self.log_at(FATAL, v_str(msg), kvs, loc[0], loc[1])
         exit(1)
 
+    @always_inline
     def print(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
         """LOG-009: passes every filter, no level element."""
-        self.log(NO_LEVEL, v_str(msg), kvs)
+        var loc = split_location(String(call_location()))
+        self.log_at(NO_LEVEL, v_str(msg), kvs, loc[0], loc[1])
 
     def _now(self) -> GoTime:
         var t = _stamp_now()
@@ -471,6 +515,8 @@ struct Logger(Copyable, Movable):
         kvs: List[Value],
         ts: Optional[GoTime] = None,
         no_caller: Bool = False,
+        loc_file: String = "",
+        loc_line: Int = 0,
     ) raises -> List[Value]:
         """LOG-040: timestamp, level, caller, prefix, message, logger fields,
         call-site fields. Keys are strings stored at even slots."""
@@ -489,14 +535,19 @@ struct Logger(Copyable, Movable):
             r.append(v_level(level))
         if self.report_caller and not no_caller:
             # LOG-043: gated on a known file, not on the formatted text.
-            if self.caller_fixed or self.caller_file != "":
+            var file = self.caller_file
+            var line = self.caller_line
+            if file == "":
+                file = loc_file
+                line = loc_line
+            if self.caller_fixed or file != "":
                 var c = String()
                 if self.caller_fixed:
                     c = self.caller_fixed.value()
                 elif self.caller_long:
-                    c = long_caller_formatter(self.caller_file, self.caller_line, "")
+                    c = long_caller_formatter(file, line, "")
                 else:
-                    c = short_caller_formatter(self.caller_file, self.caller_line, "")
+                    c = short_caller_formatter(file, line, "")
                 r.append(v_str("caller"))
                 r.append(v_str(c))
         if self.prefix != "":

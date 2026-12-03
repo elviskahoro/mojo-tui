@@ -2,6 +2,7 @@
 LOG-136: the default logger and package-level wrappers, against
 tests/goldens/log/global."""
 
+from std.reflection import call_location
 from std.testing import TestSuite, assert_equal
 
 from tui.gocompat import GoTime
@@ -104,6 +105,23 @@ def test_log_global_default_is_created_once() raises:
     fresh(False)
     g.set_prefix("x")
     assert_equal(g.default().get_prefix(), "x")
+
+
+@always_inline
+def here() -> Int:
+    return call_location().line()
+
+
+def test_log_global_caller_is_user_site() raises:
+    """LOG-154: package-level wrappers report the user's call site."""
+    var o = Options()
+    o.report_caller = True
+    var l = Logger(SINK_BUFFER, o^)
+    l.set_color_profile(PROFILE_NOTTY)
+    g.set_default(l)
+    var n = here()
+    g.info("hi")
+    assert_equal(out(), "INFO  <tests/test_log_global.mojo:" + String(n + 1) + "> hi\n")
 
 
 def main() raises:
