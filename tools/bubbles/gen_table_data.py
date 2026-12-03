@@ -50,7 +50,7 @@ def main() -> None:
     lines.extend(["    return o^", ""])
     nav = json.loads((TABLE / "navigation.json").read_text(encoding="utf-8"))
     lines.extend(
-        ["def navigation_rows() -> List[String]:", "    var o = List[String]()"]
+        ["def navigation_rows() -> List[String]:", "    var o = List[String]()"],
     )
     for row in nav:
         lines.append(f"    o.append({lit(row['key'])})")
