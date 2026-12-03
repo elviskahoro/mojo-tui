@@ -23,6 +23,8 @@ STEP_TABLES = [
     "edit_vertical_memory",
     "edit_char_wrap_across_lines",
     "insert_sanitize_limit",
+    "dynamic_height",
+    "max_content_height",
 ]
 
 
