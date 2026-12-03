@@ -126,3 +126,17 @@ commands in `pixi run` so `mojo` is on PATH, and create the `build/tui`
 symlink first if you call `mojo` directly (`scripts/test.sh` does it for you).
 Sandboxes are keyed by git branch plus the config path, so worktrees get
 separate sandboxes.
+
+## Goldens beat the submodule
+
+The `charm/*` submodules are shallow clones of each fork's *current* HEAD,
+which can be newer than the commit the spec and the committed goldens were
+generated from (bubbles: spec/goldens pin `1deada9`, submodule HEAD is
+`e209d47`). They can differ in behaviour: the stopwatch at the pin adds
+`Interval` per tick (golden: 1s, 2s, 3s), while HEAD measures wall-clock.
+Port to the goldens and spec (D16), use the submodule only to understand
+structure, and check `tests/goldens/<lib>/MANIFEST.tsv` before assuming a
+behaviour from the Go source. Drive tests from the goldens
+(`tools/bubbles/gen_golden_data.py` embeds them as `tests/bubbles_golden_data.mojo`)
+rather than from hand-written expectations: ports that "passed" my own tests
+had never been compared with upstream output.
