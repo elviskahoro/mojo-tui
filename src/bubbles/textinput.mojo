@@ -53,6 +53,14 @@ def _is_space(r: String) -> Bool:
     )
 
 
+def _lower(s: String) -> String:
+    var out = String()
+    for i in range(s.byte_length()):
+        var c = Int(s.unsafe_ptr()[unsafe_offset=i])
+        out += chr(c + 32) if c >= 0x41 and c <= 0x5A else String(s[byte = i : i + 1])
+    return out^
+
+
 def _rune_width(r: String) -> Int:
     return string_width(r)
 
@@ -93,6 +101,10 @@ struct TextInput(Movable):
     var _pos: Int
     var _offset: Int
     var _offset_right: Int
+    var show_suggestions: Bool
+    var _suggestions: List[String]
+    var _matched: List[String]
+    var _sug_index: Int
     var _san: Sanitizer
 
     def __init__(out self) raises:
@@ -121,6 +133,10 @@ struct TextInput(Movable):
         self._pos = 0
         self._offset = 0
         self._offset_right = 0
+        self.show_suggestions = False
+        self._suggestions = List[String]()
+        self._matched = List[String]()
+        self._sug_index = 0
         self._san = Sanitizer(" ", " ")
 
     # -- accessors (CMP-TI-007 .. CMP-TI-010) ---------------------------------
@@ -252,6 +268,55 @@ struct TextInput(Movable):
                     i -= 1
             self._offset = self._offset_right - (count - 1 - i)
 
+    # -- suggestions (CMP-TI-030 .. CMP-TI-032) --------------------------------
+
+    def set_suggestions(mut self, sugs: List[String]):
+        self._suggestions = sugs.copy()
+        self._update_suggestions()
+
+    def matched_suggestions(self) -> List[String]:
+        return self._matched.copy()
+
+    def current_suggestion_index(self) -> Int:
+        return self._sug_index
+
+    def current_suggestion(self) -> String:
+        if self._sug_index >= 0 and self._sug_index < len(self._matched):
+            return self._matched[self._sug_index]
+        return String()
+
+    def _update_suggestions(mut self):
+        """CMP-TI-031."""
+        if not self.show_suggestions:
+            return
+        if len(self._value) == 0 or len(self._suggestions) == 0:
+            self._matched = List[String]()
+            return
+        var prefix = _lower(self.value())
+        var matches = List[String]()
+        for sug in self._suggestions:
+            if _lower(sug).startswith(prefix):
+                matches.append(sug)
+        var same = len(matches) == len(self._matched)
+        if same:
+            for i in range(len(matches)):
+                if matches[i] != self._matched[i]:
+                    same = False
+                    break
+        if not same:
+            self._sug_index = 0
+        self._matched = matches^
+
+    def next_suggestion(mut self):
+        self._sug_index += 1
+        if self._sug_index >= len(self._matched):
+            self._sug_index = 0
+
+    def previous_suggestion(mut self):
+        self._sug_index -= 1
+        if self._sug_index < 0:
+            self._sug_index = len(self._matched) - 1
+
     # -- editing (CMP-TI-014 .. CMP-TI-019) ------------------------------------------
 
     def _splice(mut self, keep_to: Int, keep_from: Int):
@@ -375,6 +440,17 @@ struct TextInput(Movable):
         no-op. `text` is the typed text for plain keys (CMP-TI-027)."""
         if not self._focus:
             return
+        if key == "tab" and len(self._matched) > 0:  # CMP-TI-021
+            var sug = runes_of(self.current_suggestion())
+            if len(sug) > len(self._value):
+                var all = self._value.copy()
+                for i in range(len(self._value), len(sug)):
+                    all.append(sug[i])
+                self._set_runes(all)
+                self.cursor_end()
+            self._handle_overflow()
+            self._update_suggestions()
+            return
         if key == "alt+backspace" or key == "ctrl+w" or key == "ctrl+backspace":
             self.delete_word_backward()
         elif key == "backspace" or key == "ctrl+h":
@@ -401,8 +477,13 @@ struct TextInput(Movable):
             self.delete_before_cursor()
         elif key == "alt+delete" or key == "alt+d" or key == "ctrl+delete":
             self.delete_word_forward()
+        elif key == "down" or key == "ctrl+n":
+            self.next_suggestion()
+        elif key == "up" or key == "ctrl+p":
+            self.previous_suggestion()
         else:
             self.insert_text(text)
+        self._update_suggestions()  # CMP-TI-024
         self._handle_overflow()  # CMP-TI-026: overflow is recomputed last
 
     # -- view (CMP-TI-028, 033 .. 036, 041) ---------------------------------------------
@@ -439,9 +520,20 @@ struct TextInput(Movable):
             self._cursor.set_char(self._echo(visible[pos]))
             v += self._cursor.view()
             v += text_style.render(self._echo(_join(visible, pos + 1, len(visible))))
+            v += self._completion_view(1)
         else:
-            self._cursor.set_char(" ")
-            v += self._cursor.view()
+            var sug = runes_of(self.current_suggestion())
+            if focused and len(self._matched) > 0 and len(self._value) < len(sug):
+                var sstyle = (
+                    self.focused_style.suggestion.copy() if focused else self.blurred_style.suggestion.copy()
+                )
+                self._cursor.text_style = sstyle^
+                self._cursor.set_char(self._echo(sug[pos]))
+                v += self._cursor.view()
+                v += self._completion_view(1)
+            else:
+                self._cursor.set_char(" ")
+                v += self._cursor.view()
         var val_width = string_width(_join(visible, 0, len(visible)))
         if self._width > 0 and val_width <= self._width:
             var padding = self._width - val_width
@@ -454,6 +546,23 @@ struct TextInput(Movable):
                 pad += " "
             v += text_style.render(pad)
         return prompt + v
+
+    def _completion_view(self, offset: Int) -> String:
+        """The suggestion tail after the cursor (empty unless a match exists)."""
+        if len(self._matched) == 0:
+            return String()
+        var sug = runes_of(self.current_suggestion())
+        if len(self._value) < len(sug):
+            var style = self.focused_style.suggestion.copy().inline(True)
+            if not self._focus:
+                style = self.blurred_style.suggestion.copy().inline(True)
+            try:
+                return style.render(
+                    self._echo(_join(sug, len(self._value) + offset, len(sug)))
+                )
+            except:
+                return String()
+        return String()
 
     def _placeholder_view(mut self) raises -> String:
         var focused = self._focus

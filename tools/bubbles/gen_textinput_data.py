@@ -6,6 +6,7 @@ Run: python3 -I tools/bubbles/gen_textinput_data.py
 """
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -82,6 +83,18 @@ def main() -> None:
                 step["view_plain"],
             ]
         lines.extend(func(f"{name}_steps", values))
+    sug: list[str] = []
+    ansi = re.compile(r"\x1b\[[0-9;]*m")
+    for step in json.loads((TEXTINPUT / "suggestions.json").read_text("utf-8")):
+        sug += [
+            step["step"],
+            step["value"],
+            "|".join(step["matched"]),
+            str(step["index"]),
+            step["current"],
+            ansi.sub("", step["view"]),
+        ]
+    lines.extend(func("suggestions_steps", sug))
     (ROOT / "tests" / "bubbles_textinput_data.mojo").write_text("\n".join(lines))
 
 
