@@ -15,6 +15,7 @@ from tui.gocompat.gotime import go_time_is_zero
 from tui.style import Style, Profile, color, detect_profile, profile_write
 from tui.style.color import PROFILE_NOTTY, PROFILE_TRUECOLOR
 from tui.term.tty import write_fd
+from tui.log.caller import long_caller_formatter, short_caller_formatter
 from tui.log.encode import (
     drop_invalid_bytes,
     escape_text,
@@ -224,6 +225,9 @@ struct Options(Copyable, Movable):
     var time_fixed: Optional[GoTime]  # replaces `TimeFunction`: a constant clock
     var time_utc: Bool  # LOG-032: apply `now_utc` to the clock
     var caller_fixed: Optional[String]  # replaces `CallerFormatter`: constant text
+    var caller_file: String  # reported location (no stack capture yet)
+    var caller_line: Int
+    var caller_long: Bool  # long instead of short formatter (LOG-152)
     var formatter: Int
     var fields: List[Value]
 
@@ -236,6 +240,9 @@ struct Options(Copyable, Movable):
         self.time_fixed = None
         self.time_utc = False
         self.caller_fixed = None
+        self.caller_file = String()
+        self.caller_line = 0
+        self.caller_long = False
         self.formatter = TEXT
         self.fields = List[Value]()
 
@@ -262,6 +269,9 @@ struct Logger(Copyable, Movable):
     var time_fixed: Optional[GoTime]
     var time_utc: Bool
     var caller_fixed: Optional[String]
+    var caller_file: String
+    var caller_line: Int
+    var caller_long: Bool
     var formatter: Int
     var fields: List[Value]
     var styles: Styles
@@ -280,6 +290,9 @@ struct Logger(Copyable, Movable):
         self.time_fixed = opts.time_fixed
         self.time_utc = opts.time_utc
         self.caller_fixed = opts.caller_fixed
+        self.caller_file = opts.caller_file
+        self.caller_line = opts.caller_line
+        self.caller_long = opts.caller_long
         self.formatter = opts.formatter
         self.fields = opts.fields.copy()
         self.styles = default_styles()
@@ -410,11 +423,16 @@ struct Logger(Copyable, Movable):
             r.append(v_level(level))
         if self.report_caller:
             # LOG-043: gated on a known file, not on the formatted text.
-            var c = String("file.go:1")
-            if self.caller_fixed:
-                c = self.caller_fixed.value()
-            r.append(v_str("caller"))
-            r.append(v_str(c))
+            if self.caller_fixed or self.caller_file != "":
+                var c = String()
+                if self.caller_fixed:
+                    c = self.caller_fixed.value()
+                elif self.caller_long:
+                    c = long_caller_formatter(self.caller_file, self.caller_line, "")
+                else:
+                    c = short_caller_formatter(self.caller_file, self.caller_line, "")
+                r.append(v_str("caller"))
+                r.append(v_str(c))
         if self.prefix != "":
             r.append(v_str("prefix"))
             r.append(v_str(self.prefix))

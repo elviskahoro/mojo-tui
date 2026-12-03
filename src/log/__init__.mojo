@@ -1,5 +1,10 @@
 """tui.log: logging (Charm log). Implemented from scratch in Mojo; upstream is read for behaviour only."""
 
+from tui.log.caller import (
+    long_caller_formatter,
+    short_caller_formatter,
+    trim_caller_path,
+)
 from tui.log.level import (
     DEBUG,
     ERROR,
@@ -43,3 +48,4 @@ from tui.log.value import (
     v_time,
     v_uint,
 )
+from tui.log.stdlog import StdLogWriter
