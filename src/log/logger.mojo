@@ -1,0 +1,591 @@
+"""tui.log.logger: levels, options, record assembly and the three
+formatters (spec 05 §4.1-§4.6, issue W5.1).
+
+Scope of this slice: leveled filtering, `Options`, the shared sink, record
+assembly in upstream order, and the Text, JSON and logfmt formatters.
+Fields/sub-loggers beyond `with_fields`/`with_prefix`, locking, caller
+capture, the global logger and the std-lib/slog adapters belong to W5.2.
+"""
+
+from std.memory import ArcPointer
+from std.sys import exit
+
+from tui.gocompat import GoTime, days_from_civil, go_time_format_rfc3339nano
+from tui.gocompat.gotime import go_time_is_zero
+from tui.style import Style, Profile, color, detect_profile, profile_write
+from tui.style.color import PROFILE_NOTTY, PROFILE_TRUECOLOR
+from tui.term.tty import write_fd
+from tui.log.encode import (
+    drop_invalid_bytes,
+    escape_text,
+    json_string,
+    logfmt_key,
+    logfmt_value,
+    needs_quoting,
+)
+from tui.log.level import DEBUG, ERROR, FATAL, INFO, NO_LEVEL, WARN, Level
+from tui.log.timefmt import civil_from_days, go_time_format
+from tui.log.value import (
+    K_LEVEL,
+    K_NONE,
+    K_STR,
+    K_TIME,
+    Value,
+    v_err,
+    v_level,
+    v_str,
+    v_time,
+)
+
+comptime DEFAULT_TIME_FORMAT = "2006/01/02 15:04:05"
+
+comptime TEXT = 0
+comptime JSON = 1
+comptime LOGFMT = 2
+
+comptime SINK_BUFFER = 0
+comptime SINK_STDOUT = 1
+comptime SINK_STDERR = 2
+comptime SINK_DISCARD = 3
+
+
+# ---------------------------------------------------------------------------
+# Styles (LOG-061, LOG-089)
+# ---------------------------------------------------------------------------
+
+
+struct Styles(Copyable, Movable):
+    """Text formatter styles. `levels`/`keys`/`values` are association lists
+    (Mojo has no Dict[Int, Style] we rely on here; lookups are by linear scan)."""
+
+    var timestamp: Style
+    var caller: Style
+    var prefix: Style
+    var message: Style
+    var key: Style
+    var value: Style
+    var separator: Style
+    var level_ids: List[Int]
+    var level_styles: List[Style]
+    var key_names: List[String]
+    var key_styles: List[Style]
+    var value_names: List[String]
+    var value_styles: List[Style]
+
+    def __init__(out self):
+        self.timestamp = Style()
+        self.caller = Style()
+        self.prefix = Style()
+        self.message = Style()
+        self.key = Style()
+        self.value = Style()
+        self.separator = Style()
+        self.level_ids = List[Int]()
+        self.level_styles = List[Style]()
+        self.key_names = List[String]()
+        self.key_styles = List[Style]()
+        self.value_names = List[String]()
+        self.value_styles = List[Style]()
+
+    def set_level_style(mut self, level: Int, style: Style):
+        for i in range(len(self.level_ids)):
+            if self.level_ids[i] == level:
+                self.level_styles[i] = style.copy()
+                return
+        self.level_ids.append(level)
+        self.level_styles.append(style.copy())
+
+    def remove_level_style(mut self, level: Int):
+        var ids = List[Int]()
+        var sts = List[Style]()
+        for i in range(len(self.level_ids)):
+            if self.level_ids[i] != level:
+                ids.append(self.level_ids[i])
+                sts.append(self.level_styles[i].copy())
+        self.level_ids = ids^
+        self.level_styles = sts^
+
+    def has_level_style(self, level: Int) -> Bool:
+        for i in range(len(self.level_ids)):
+            if self.level_ids[i] == level:
+                return True
+        return False
+
+    def level_style(self, level: Int) -> Style:
+        for i in range(len(self.level_ids)):
+            if self.level_ids[i] == level:
+                return self.level_styles[i].copy()
+        return Style()
+
+    def set_key_style(mut self, name: String, style: Style):
+        for i in range(len(self.key_names)):
+            if self.key_names[i] == name:
+                self.key_styles[i] = style.copy()
+                return
+        self.key_names.append(name)
+        self.key_styles.append(style.copy())
+
+    def set_value_style(mut self, name: String, style: Style):
+        for i in range(len(self.value_names)):
+            if self.value_names[i] == name:
+                self.value_styles[i] = style.copy()
+                return
+        self.value_names.append(name)
+        self.value_styles.append(style.copy())
+
+    def key_style_for(self, name: String) -> Style:
+        for i in range(len(self.key_names)):
+            if self.key_names[i] == name:
+                return self.key_styles[i].copy()
+        return self.key.copy()
+
+    def has_value_style(self, name: String) -> Bool:
+        for i in range(len(self.value_names)):
+            if self.value_names[i] == name:
+                return True
+        return False
+
+    def value_style_for(self, name: String) -> Style:
+        for i in range(len(self.value_names)):
+            if self.value_names[i] == name:
+                return self.value_styles[i].copy()
+        return self.value.copy()
+
+
+def default_styles() raises -> Styles:
+    """LOG-061/089: badges are uppercase names, bold, width 5, ANSI-256
+    foreground 63/86/192/204/134; key, separator, caller faint, prefix bold+faint."""
+    var s = Styles()
+    s.caller = Style().faint(True)
+    s.prefix = Style().bold(True).faint(True)
+    s.key = Style().faint(True)
+    s.separator = Style().faint(True)
+    s.set_level_style(
+        DEBUG.value,
+        Style().set_string("DEBUG").bold(True).width(5).foreground(color("63")),
+    )
+    s.set_level_style(
+        INFO.value,
+        Style().set_string("INFO").bold(True).width(5).foreground(color("86")),
+    )
+    s.set_level_style(
+        WARN.value,
+        Style().set_string("WARN").bold(True).width(5).foreground(color("192")),
+    )
+    s.set_level_style(
+        ERROR.value,
+        Style().set_string("ERROR").bold(True).width(5).foreground(color("204")),
+    )
+    s.set_level_style(
+        FATAL.value,
+        Style().set_string("FATAL").bold(True).width(5).foreground(color("134")),
+    )
+    return s^
+
+
+# ---------------------------------------------------------------------------
+# Sink and options
+# ---------------------------------------------------------------------------
+
+
+struct Sink(Movable):
+    """The output shared by a logger and all its sub-loggers (LOG-134).
+    `SINK_BUFFER` accumulates into `buf` (tests, capture)."""
+
+    var kind: Int
+    var buf: String
+
+    def __init__(out self, kind: Int):
+        self.kind = kind
+        self.buf = String()
+
+
+def now_utc(t: GoTime) -> GoTime:
+    """LOG-032: convert to UTC (offset folded into the civil date)."""
+    var days = days_from_civil(t.year, t.month, t.day)
+    var secs = t.hour * 3600 + t.minute * 60 + t.second - t.offset
+    days += secs // 86400
+    secs = secs % 86400
+    var c = civil_from_days(days)
+    return GoTime(
+        c[0], c[1], c[2], secs // 3600, (secs % 3600) // 60, secs % 60, t.nanos, 0
+    )
+
+
+struct Options(Copyable, Movable):
+    """LOG-020: defaults are level Info, no prefix, no timestamp/caller,
+    short caller formatter, Text formatter."""
+
+    var level: Level
+    var prefix: String
+    var report_timestamp: Bool
+    var report_caller: Bool
+    var time_format: String
+    var time_fixed: Optional[GoTime]  # replaces `TimeFunction`: a constant clock
+    var time_utc: Bool  # LOG-032: apply `now_utc` to the clock
+    var caller_fixed: Optional[String]  # replaces `CallerFormatter`: constant text
+    var formatter: Int
+    var fields: List[Value]
+
+    def __init__(out self):
+        self.level = INFO
+        self.prefix = String()
+        self.report_timestamp = False
+        self.report_caller = False
+        self.time_format = String()
+        self.time_fixed = None
+        self.time_utc = False
+        self.caller_fixed = None
+        self.formatter = TEXT
+        self.fields = List[Value]()
+
+
+# ---------------------------------------------------------------------------
+# Logger
+# ---------------------------------------------------------------------------
+
+
+def _stamp_now() -> GoTime:
+    return GoTime(1970, 1, 1, 0, 0, 0, 0, 0)
+
+
+struct Logger(Copyable, Movable):
+    """A cheap handle: configuration is by value (sub-loggers snapshot it,
+    LOG-133), the sink is shared (LOG-134)."""
+
+    var sink: ArcPointer[Sink]
+    var level: Level
+    var prefix: String
+    var report_timestamp: Bool
+    var report_caller: Bool
+    var time_format: String
+    var time_fixed: Optional[GoTime]
+    var time_utc: Bool
+    var caller_fixed: Optional[String]
+    var formatter: Int
+    var fields: List[Value]
+    var styles: Styles
+    var profile: Profile
+    var discard: Bool
+
+    def __init__(out self, kind: Int, opts: Options) raises:
+        self.sink = ArcPointer(Sink(kind))
+        self.level = opts.level
+        self.prefix = opts.prefix
+        self.report_timestamp = opts.report_timestamp
+        self.report_caller = opts.report_caller
+        self.time_format = (
+            opts.time_format if opts.time_format != "" else DEFAULT_TIME_FORMAT
+        )
+        self.time_fixed = opts.time_fixed
+        self.time_utc = opts.time_utc
+        self.caller_fixed = opts.caller_fixed
+        self.formatter = opts.formatter
+        self.fields = opts.fields.copy()
+        self.styles = default_styles()
+        # LOG-025: detect from the descriptor and environment; a capture
+        # buffer is not a tty, so ANSI is stripped.
+        self.profile = PROFILE_NOTTY
+        if kind == SINK_STDOUT:
+            self.profile = detect_profile(1)
+        elif kind == SINK_STDERR:
+            self.profile = detect_profile(2)
+        self.discard = kind == SINK_DISCARD
+
+    # -- configuration (LOG-026, LOG-030) ----------------------------------
+
+    def set_level(mut self, l: Level):
+        self.level = l
+
+    def get_level(self) -> Level:
+        return self.level
+
+    def set_prefix(mut self, p: String):
+        self.prefix = p
+
+    def get_prefix(self) -> String:
+        return self.prefix
+
+    def set_report_timestamp(mut self, b: Bool):
+        self.report_timestamp = b
+
+    def set_report_caller(mut self, b: Bool):
+        self.report_caller = b
+
+    def set_color_profile(mut self, p: Profile):
+        self.profile = p
+
+    def set_formatter(mut self, f: Int):
+        self.formatter = f
+
+    def set_styles(mut self, s: Styles):
+        self.styles = s.copy()
+
+    def reset_styles(mut self) raises:
+        """LOG-029: `set_styles(None)` installs the defaults."""
+        self.styles = default_styles()
+
+    def set_time_format(mut self, f: String):
+        self.time_format = f
+
+    def set_fixed_time(mut self, t: GoTime):
+        self.time_fixed = t
+
+    def set_caller_text(mut self, text: String):
+        self.caller_fixed = text
+
+    def output(self) -> String:
+        """Everything written so far (buffer sink only)."""
+        return self.sink[].buf
+
+    # -- derivation (LOG-130, LOG-133, LOG-136) ----------------------------
+
+    def with_fields(self, fields: List[Value]) -> Logger:
+        var c = self.copy()
+        for i in range(len(fields)):
+            c.fields.append(fields[i])
+        return c^
+
+    def with_prefix(self, prefix: String) -> Logger:
+        var c = self.copy()
+        c.prefix = prefix
+        return c^
+
+    # -- emitting ----------------------------------------------------------
+
+    def enabled(self, level: Level) -> Bool:
+        return level >= self.level
+
+    def log(mut self, level: Level, msg: Value, kvs: List[Value]) raises:
+        """LOG-006 filter, LOG-028 discard short-circuit, then one write."""
+        if self.discard or level < self.level:
+            return
+        var rec = self._assemble(level, msg, kvs)
+        var out = self._format(rec)
+        self._write(out)
+
+    def debug(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
+        self.log(DEBUG, v_str(msg), kvs)
+
+    def info(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
+        self.log(INFO, v_str(msg), kvs)
+
+    def warn(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
+        self.log(WARN, v_str(msg), kvs)
+
+    def error(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
+        self.log(ERROR, v_str(msg), kvs)
+
+    def fatal(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
+        """LOG-013: log (subject to the filter), then exit with status 1
+        even if the record was filtered."""
+        self.log(FATAL, v_str(msg), kvs)
+        exit(1)
+
+    def print(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
+        """LOG-009: passes every filter, no level element."""
+        self.log(NO_LEVEL, v_str(msg), kvs)
+
+    def _now(self) -> GoTime:
+        var t = _stamp_now()
+        if self.time_fixed:
+            t = self.time_fixed.value()
+        if self.time_utc:
+            return now_utc(t)
+        return t
+
+    def _assemble(
+        self, level: Level, msg: Value, kvs: List[Value]
+    ) raises -> List[Value]:
+        """LOG-040: timestamp, level, caller, prefix, message, logger fields,
+        call-site fields. Keys are strings stored at even slots."""
+        var r = List[Value]()
+        if self.report_timestamp:
+            var t = self._now()
+            if not go_time_is_zero(t):
+                r.append(v_str("time"))
+                r.append(v_time(t))
+        if self.styles.has_level_style(level.value):  # LOG-010
+            r.append(v_str("level"))
+            r.append(v_level(level))
+        if self.report_caller:
+            # LOG-043: gated on a known file, not on the formatted text.
+            var c = String("file.go:1")
+            if self.caller_fixed:
+                c = self.caller_fixed.value()
+            r.append(v_str("caller"))
+            r.append(v_str(c))
+        if self.prefix != "":
+            r.append(v_str("prefix"))
+            r.append(v_str(self.prefix))
+        if msg.kind != K_NONE and msg.text != "":
+            r.append(v_str("msg"))
+            r.append(v_str(msg.text))
+        for i in range(len(self.fields)):
+            r.append(self.fields[i])
+        if len(self.fields) % 2 == 1:
+            r.append(v_err("missing value"))
+        for i in range(len(kvs)):
+            r.append(kvs[i])
+        if len(kvs) % 2 == 1:
+            r.append(v_err("missing value"))
+        return r^
+
+    def _write(mut self, s: String) raises:
+        """LOG-051: one write per record, ANSI handled by the profile."""
+        var out: String
+        if self.profile.value <= PROFILE_NOTTY.value:
+            out = profile_write(drop_invalid_bytes(s), self.profile)
+        else:
+            out = profile_write(s, self.profile)
+        var kind = self.sink[].kind
+        if kind == SINK_BUFFER:
+            self.sink.unsafe_ptr()[].buf += out
+        elif kind == SINK_STDOUT:
+            _ = write_fd(1, out)
+        elif kind == SINK_STDERR:
+            _ = write_fd(2, out)
+
+    def _format(self, rec: List[Value]) raises -> String:
+        if self.formatter == JSON:
+            return self._format_json(rec)
+        if self.formatter == LOGFMT:
+            return self._format_logfmt(rec)
+        return self._format_text(rec)
+
+    # -- Text (LOG-060 .. LOG-090) -------------------------------------------
+
+    def _format_text(self, rec: List[Value]) raises -> String:
+        var out = String()
+        var i = 0
+        var n = len(rec)
+        while i + 1 < n:
+            var key = rec[i].text
+            var val = rec[i + 1]
+            var more = i + 2 < n
+            var idx = i
+            i += 2
+            var piece = String()
+            if key == "time":
+                if val.kind != K_TIME:
+                    continue
+                piece = self.styles.timestamp.render(
+                    go_time_format(self.time_format, val.time)
+                )
+            elif key == "level":
+                if val.kind != K_LEVEL:
+                    continue
+                if not self.styles.has_level_style(val.level):
+                    continue
+                piece = self.styles.level_style(val.level).render()
+                if piece == "":
+                    continue
+            elif key == "caller":
+                if val.kind != K_STR:
+                    continue
+                var c = val.text
+                piece = self.styles.caller.render("<" + c + ">")
+            elif key == "prefix":
+                if val.kind != K_STR:
+                    continue
+                piece = self.styles.prefix.render(val.text + ":")
+            elif key == "msg":
+                piece = self.styles.message.render(val.text)
+            else:
+                if key == "":
+                    continue
+                var text = val.text
+                if text == "":
+                    text = '""'
+                if text.find("\n") >= 0 and val.text != "":
+                    # Block form (LOG-082 .. LOG-085).
+                    out += "\n  " + self.styles.key_style_for(key).render(key)
+                    out += self.styles.separator.render("=") + "\n"
+                    var segs = val.text.split("\n")
+                    var m = len(segs)
+                    for j in range(m):
+                        var seg = String(segs[j])
+                        var last = j == m - 1
+                        if last and seg == "":
+                            break
+                        var st = self.styles.value.copy()
+                        if last and self.styles.has_value_style(key):
+                            st = self.styles.value_style_for(key)
+                        out += self.styles.separator.render("  │ ")
+                        out += st.render(escape_text(seg, False))
+                        if not last:
+                            out += "\n"
+                    if more and not out.endswith("\n"):
+                        out += "\n"
+                    continue
+                if val.text != "" and needs_quoting(val.text):
+                    text = '"' + escape_text(val.text, True) + '"'
+                piece = self.styles.key_style_for(key).render(key)
+                piece += self.styles.separator.render("=")
+                piece += self.styles.value_style_for(key).render(text)
+            # Upstream separates by record position, so a skipped first
+            # element (e.g. an empty level badge) leaves a leading space.
+            if idx > 0:
+                out += " "
+            out += piece
+        out += "\n"
+        return out^
+
+    # -- JSON (LOG-100 .. LOG-117) -------------------------------------------
+
+    def _format_json(self, rec: List[Value]) raises -> String:
+        var out = String("{")
+        var first = True
+        var i = 0
+        var n = len(rec)
+        while i + 1 < n:
+            var key = rec[i].text
+            var val = rec[i + 1]
+            i += 2
+            var vtext = String()
+            if key == "time":
+                if val.kind != K_TIME:
+                    continue
+                vtext = json_string(go_time_format(self.time_format, val.time))
+            elif key == "level":
+                if val.kind != K_LEVEL:
+                    continue
+                vtext = json_string(val.text)
+            elif (key == "caller" or key == "prefix") and val.kind != K_STR:
+                continue
+            else:
+                vtext = val.json if val.json_ok else '"invalid value"'
+            if not first:
+                out += ","
+            out += json_string(key) + ":" + vtext
+            first = False
+        out += "}\n"
+        return out^
+
+    # -- logfmt (LOG-120 .. LOG-128) -----------------------------------------
+
+    def _format_logfmt(self, rec: List[Value]) raises -> String:
+        var out = String()
+        var first = True
+        var i = 0
+        var n = len(rec)
+        while i + 1 < n:
+            var key = rec[i].text
+            var val = rec[i + 1]
+            i += 2
+            var v = String()
+            if key == "time" and val.kind == K_TIME:
+                v = go_time_format(self.time_format, val.time)
+            elif key == "level" and val.kind == K_LEVEL:
+                v = val.text
+            else:
+                v = val.lf
+            var k = logfmt_key(key)
+            if k == "":
+                continue
+            if not first:
+                out += " "
+            out += k + "=" + logfmt_value(v)
+            first = False
+        out += "\n"
+        return out^
