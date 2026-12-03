@@ -742,3 +742,78 @@ def insert_sanitize_limit_steps() -> List[String]:
         " \n┃                             "
     )
     return o^
+
+
+def plain_views() -> List[String]:
+    var o = List[String]()
+    o.append("placeholder_wrapped_blurred")
+    o.append(
+        "┃   1 Write a message,  \n┃     it will wrap over \n┃     several rows of  "
+        " \n┃     the area          "
+    )
+    o.append("placeholder_wrapped_focused")
+    o.append(
+        "┃   1 Write a message,  \n┃     it will wrap over \n┃     several rows of  "
+        " \n┃     the area          "
+    )
+    return o^
+
+
+def selection_keys_steps() -> List[String]:
+    var o = List[String]()
+    o.append("MoveToBegin")
+    o.append("hello world\nsecond line\nthird")
+    o.append("0")
+    o.append("0")
+    o.append("")
+    o.append("shift+right")
+    o.append("hello world\nsecond line\nthird")
+    o.append("0")
+    o.append("1")
+    o.append("h")
+    o.append("shift+right")
+    o.append("hello world\nsecond line\nthird")
+    o.append("0")
+    o.append("2")
+    o.append("he")
+    o.append("shift+right")
+    o.append("hello world\nsecond line\nthird")
+    o.append("0")
+    o.append("3")
+    o.append("hel")
+    o.append("ctrl+shift+right")
+    o.append("hello world\nsecond line\nthird")
+    o.append("0")
+    o.append("5")
+    o.append("hello")
+    o.append("shift+down")
+    o.append("hello world\nsecond line\nthird")
+    o.append("1")
+    o.append("5")
+    o.append("hello world\nsecon")
+    o.append("shift+down")
+    o.append("hello world\nsecond line\nthird")
+    o.append("2")
+    o.append("5")
+    o.append("hello world\nsecond line\nthird")
+    o.append("shift+left")
+    o.append("hello world\nsecond line\nthird")
+    o.append("2")
+    o.append("4")
+    o.append("hello world\nsecond line\nthir")
+    o.append("type X replaces selection")
+    o.append("Xd")
+    o.append("0")
+    o.append("1")
+    o.append("")
+    o.append("ctrl+g select all")
+    o.append("Xd")
+    o.append("0")
+    o.append("1")
+    o.append("Xd")
+    o.append("backspace deletes selection")
+    o.append("")
+    o.append("0")
+    o.append("0")
+    o.append("")
+    return o^
