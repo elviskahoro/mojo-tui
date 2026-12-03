@@ -186,3 +186,13 @@ had never been compared with upstream output.
   and JSON but kept by logfmt (`caller=7`).
 - Go's no-colour writer discards stray invalid UTF-8 bytes (`a\xffb` prints as
   `ab`), so `tui.log` drops them on the NoTTY path only.
+
+## Read the pinned upstream source
+
+`charm/*` submodules are empty until initialised, but the pinned commit is
+available: `git submodule update --init --depth 1 charm/bubbles`, then
+`git -C charm/bubbles fetch --depth 1 origin <pin> && git -C charm/bubbles
+checkout <pin>` (pins are in `tests/goldens/README.md`). Do not commit the
+submodule pointer change. Spec prose is sometimes wrong where the source is
+clear: help's `shouldAddItem` only stops when the ellipsis fits (the spec said
+it always stops), which explained five "non-monotone" help goldens.
