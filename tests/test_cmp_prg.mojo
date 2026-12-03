@@ -1,0 +1,166 @@
+"""CMP-PRG-001..018: the progress bar view (solid, blend, ASCII, narrow
+widths, custom percent format) and spring animation, byte-compared against
+tests/goldens/bubbles/progress (charmbracelet/bubbles@1deada9, D16)."""
+
+from std.collections import Dict
+from std.testing import TestSuite, assert_equal, assert_true
+
+from tui.bubbles import Progress, format_percent
+from tui.term.seq import strip
+
+from tests.bubbles_progress_data import (
+    animate_0_to_1,
+    animate_1_to_0p25,
+    progress_goldens,
+)
+
+
+def pct(token: String) raises -> Float64:
+    """`0p333` -> 0.333, `m0p25` -> -0.25, `1p5` -> 1.5, `1` -> 1.0."""
+    var t = token
+    var neg = False
+    if t.startswith("m"):
+        neg = True
+        t = String(token[byte = 1 : token.byte_length()])
+    var parts = t.split("p")
+    var v = Float64(Int(String(parts[0])))
+    if len(parts) > 1:
+        var f = String(parts[1])
+        var scale = 1.0
+        for _ in range(f.byte_length()):
+            scale *= 10.0
+        v += Float64(Int(f)) / scale
+    return -v if neg else v
+
+
+def load() -> Dict[String, String]:
+    var raw = progress_goldens()
+    var d = Dict[String, String]()
+    for i in range(0, len(raw), 2):
+        d[raw[i]] = raw[i + 1]
+    return d^
+
+
+def check(name: String, got: String, gs: Dict[String, String]) raises:
+    assert_true(name in gs, "missing golden " + name)
+    assert_equal(got, gs[name], name)
+    var plain = name + ".plain"
+    if plain in gs:
+        assert_equal(strip(got), gs[plain], plain)
+
+
+def test_cmp_prg_solid_default() raises:
+    """CMP-PRG-001, 002, 003, 010, 011, 012, 016, 018: solid default bar."""
+    var gs = load()
+    var names = List[String]()
+    names.append("0")
+    names.append("0p333")
+    names.append("0p5")
+    names.append("0p999")
+    names.append("1")
+    names.append("out_of_range_m0p25")
+    names.append("out_of_range_1p5")
+    for n in names:
+        var p = Progress()
+        var key = String("solid_default_") + n
+        var tok = n
+        if n.startswith("out_of_range_"):
+            tok = String(n[byte = 13 : n.byte_length()])
+        check(key, p.view_as(pct(tok)), gs)
+
+
+def test_cmp_prg_ascii_and_narrow() raises:
+    """CMP-PRG-012 (round half away from zero), CMP-PRG-018 (narrow widths)."""
+    var gs = load()
+    var toks = List[String]()
+    toks.append("0")
+    toks.append("0p024")
+    toks.append("0p025")
+    toks.append("0p026")
+    toks.append("0p074")
+    toks.append("0p075")
+    toks.append("0p5")
+    toks.append("0p975")
+    toks.append("1")
+    for t in toks:
+        var p = Progress()
+        p.with_fill_characters("#", ".")
+        p.without_percentage()
+        p.set_width(20)
+        check("ascii_nopct_w20_" + t, p.view_as(pct(t)), gs)
+    var widths = List[Int]()
+    widths.append(0)
+    widths.append(3)
+    widths.append(4)
+    widths.append(5)
+    widths.append(6)
+    for w in widths:
+        var p = Progress()
+        p.set_width(w)
+        check("narrow_width_" + String(w) + "_0p5", p.view_as(0.5), gs)
+    var q = Progress()
+    q.percent_format = " %5.1f%%"
+    q.set_width(20)
+    check("custom_percent_format", q.view_as(0.4567), gs)
+
+
+def test_cmp_prg_blend() raises:
+    """CMP-PRG-004, 005, 013, 015, 017: blends."""
+    var gs = load()
+    var toks = List[String]()
+    toks.append("0p25")
+    toks.append("0p5")
+    toks.append("1")
+    for t in toks:
+        var full = Progress()
+        full.with_default_blend()
+        full.full = "█"
+        check("default_blend_fullblock_" + t, full.view_as(pct(t)), gs)
+        var half = Progress()
+        half.with_default_blend()
+        check("default_blend_halfblock_" + t, half.view_as(pct(t)), gs)
+        var scaled = Progress()
+        scaled.with_default_blend()
+        scaled.with_scaled(True)
+        check("default_blend_scaled_" + t, scaled.view_as(pct(t)), gs)
+        var zero = Progress()
+        zero.set_width(20)
+        zero.with_default_blend()
+        zero.with_colors()
+        check("blend_then_zero_colours_" + t, zero.view_as(pct(t)), gs)
+
+
+def test_cmp_prg_format_percent() raises:
+    """CMP-PRG-011: the Sprintf subset."""
+    assert_equal(format_percent(" %3.0f%%", 50.0), "  50%")
+    assert_equal(format_percent(" %5.1f%%", 45.67), "  45.7%")
+    assert_equal(format_percent("%.2f", 1.005), "1.00")
+
+
+def frames_match(want: List[String], mut p: Progress, target: Float64) raises:
+    var tag = p.set_percent(target)
+    var i = 0
+    assert_equal(p.view(), want[0], "frame 0")
+    assert_equal(want[1], "1" if p.is_animating() else "0")
+    i = 1
+    while i * 2 < len(want):
+        var more = p.update_frame(p.id(), tag)
+        assert_equal(p.view(), want[i * 2], "frame " + String(i))
+        assert_equal(
+            want[i * 2 + 1], "1" if p.is_animating() else "0", "anim " + String(i)
+        )
+        i += 1
+        if not more:
+            break
+
+
+def test_cmp_prg_animation() raises:
+    """CMP-PRG-006, 007, 008, 009: spring frames match upstream."""
+    var p = Progress()
+    p.with_fill_characters("#", ".")
+    p.set_width(50)
+    frames_match(animate_0_to_1(), p, 1.0)
+
+
+def main() raises:
+    TestSuite.discover_tests[__functions_in_module()]().run()
