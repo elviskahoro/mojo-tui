@@ -1,0 +1,18 @@
+/loop keep working on things as you see fit. do not ask me for what to work on next user your best judgement
+
+---
+
+make a github issue for this:
+What I need from you: fix the RWX GitHub token, then re-run CI on main.
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+keep going, i'm addressing 111 myself
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
