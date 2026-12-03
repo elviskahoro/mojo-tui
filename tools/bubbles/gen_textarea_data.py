@@ -73,6 +73,20 @@ def main() -> None:
                 step["view_plain"],
             ]
         lines.extend(func(f"{name}_steps", values))
+    plain: list[str] = []
+    for path in sorted(TEXTAREA.glob("placeholder_*.plain.golden")):
+        plain += [path.name[: -len(".plain.golden")], path.read_text("utf-8")]
+    lines.extend(func("plain_views", plain))
+    sel: list[str] = []
+    for step in json.loads((TEXTAREA / "selection_keys.json").read_text("utf-8")):
+        sel += [
+            step["step"],
+            step["value"],
+            str(step["line"]),
+            str(step["column"]),
+            step["selected_text"],
+        ]
+    lines.extend(func("selection_keys_steps", sel))
     (ROOT / "tests" / "bubbles_textarea_data.mojo").write_text("\n".join(lines))
 
 

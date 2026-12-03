@@ -135,6 +135,12 @@ struct TextArea(Movable):
     var viewport: Viewport
     var _san: Sanitizer
     var _virtual_cursor: Bool
+    var placeholder: String
+    var _sel_active: Bool
+    var _sel_anchor_row: Int
+    var _sel_anchor_col: Int
+    var _sel_head_row: Int
+    var _sel_head_col: Int
 
     def __init__(out self) raises:
         """CMP-TA-001."""
@@ -158,6 +164,12 @@ struct TextArea(Movable):
         self.viewport = Viewport(0, 0)
         self._san = Sanitizer("\n", "    ")
         self._virtual_cursor = True
+        self.placeholder = String()
+        self._sel_active = False
+        self._sel_anchor_row = 0
+        self._sel_anchor_col = 0
+        self._sel_head_row = 0
+        self._sel_head_col = 0
         self.set_height(6)
         self.set_width(40)
 
@@ -653,11 +665,166 @@ struct TextArea(Movable):
             end += 1
         return _join(line, start, end + 1)
 
+    # -- selection (CMP-TA-055 .. CMP-TA-059) ---------------------------------------------------
+
+    def has_selection(self) -> Bool:
+        return self._sel_active and (
+            self._sel_anchor_row != self._sel_head_row
+            or self._sel_anchor_col != self._sel_head_col
+        )
+
+    def clear_selection(mut self):
+        self._sel_active = False
+        self._sel_anchor_row = 0
+        self._sel_anchor_col = 0
+        self._sel_head_row = 0
+        self._sel_head_col = 0
+
+    def _ordered(self) -> Tuple[Int, Int, Int, Int]:
+        var ar = self._sel_anchor_row
+        var ac = self._sel_anchor_col
+        var hr = self._sel_head_row
+        var hc = self._sel_head_col
+        if hr < ar or (hr == ar and hc < ac):
+            return Tuple(hr, hc, ar, ac)
+        return Tuple(ar, ac, hr, hc)
+
+    def selected_text(self) -> String:
+        if not self.has_selection():
+            return String()
+        var r = self._ordered()
+        var parts = List[String]()
+        for row in range(r[0], r[2] + 1):
+            var a = r[1] if row == r[0] else 0
+            var b = r[3] if row == r[2] else len(self._value[row])
+            parts.append(_join(self._value[row], a, b))
+        return "\n".join(parts)
+
+    def select_all(mut self):
+        self._sel_active = True
+        self._sel_anchor_row = 0
+        self._sel_anchor_col = 0
+        self._sel_head_row = len(self._value) - 1
+        self._sel_head_col = len(self._value[self._sel_head_row])
+
+    def delete_selection(mut self) -> Bool:
+        """CMP-TA-059: remove the range, cursor to its start."""
+        if not self.has_selection():
+            return False
+        var r = self._ordered()
+        var head = List[String]()
+        for i in range(r[1]):
+            head.append(self._value[r[0]][i])
+        for i in range(r[3], len(self._value[r[2]])):
+            head.append(self._value[r[2]][i])
+        var out = List[List[String]]()
+        for i in range(r[0]):
+            out.append(self._value[i].copy())
+        out.append(head^)
+        for i in range(r[2] + 1, len(self._value)):
+            out.append(self._value[i].copy())
+        self._value = out^
+        self._row = r[0]
+        self.clear_selection()
+        self.set_cursor_column(r[1])
+        return True
+
+    def _select_move(mut self, kind: Int):
+        if not self._sel_active:
+            self._sel_active = True
+            self._sel_anchor_row = self._row
+            self._sel_anchor_col = self._col
+        if kind == 0:
+            self.character_right()
+        elif kind == 1:
+            self.character_left(False)
+        elif kind == 2:
+            self.word_right()
+        elif kind == 3:
+            self.word_left()
+        elif kind == 4:
+            self.cursor_up()
+        else:
+            self.cursor_down()
+        self._sel_head_row = self._row
+        self._sel_head_col = self._col
+
     # -- input (CMP-TA-002, CMP-TA-041) ----------------------------------------------------------
 
     def update_key(mut self, key: String, text: String = ""):
         if not self._focus:
             return
+        if key == "shift+right":
+            self._select_move(0)
+            return
+        if key == "shift+left":
+            self._select_move(1)
+            return
+        if (
+            key == "ctrl+shift+right"
+            or key == "alt+shift+right"
+            or key == "alt+shift+f"
+        ):
+            self._select_move(2)
+            return
+        if key == "ctrl+shift+left" or key == "alt+shift+left" or key == "alt+shift+b":
+            self._select_move(3)
+            return
+        if key == "shift+up":
+            self._select_move(4)
+            return
+        if key == "shift+down":
+            self._select_move(5)
+            return
+        if key == "ctrl+g":
+            self.select_all()
+            return
+        var deleting = (
+            key == "ctrl+k"
+            or key == "ctrl+u"
+            or key == "backspace"
+            or key == "ctrl+h"
+            or key == "delete"
+            or key == "ctrl+d"
+            or key == "alt+backspace"
+            or key == "ctrl+w"
+            or key == "ctrl+backspace"
+            or key == "alt+delete"
+            or key == "alt+d"
+            or key == "ctrl+delete"
+        )
+        var moving = (
+            key == "end"
+            or key == "ctrl+e"
+            or key == "home"
+            or key == "ctrl+a"
+            or key == "right"
+            or key == "ctrl+f"
+            or key == "left"
+            or key == "ctrl+b"
+            or key == "alt+right"
+            or key == "ctrl+right"
+            or key == "alt+f"
+            or key == "alt+left"
+            or key == "ctrl+left"
+            or key == "alt+b"
+            or key == "down"
+            or key == "ctrl+n"
+            or key == "up"
+            or key == "ctrl+p"
+            or key == "alt+<"
+            or key == "ctrl+home"
+            or key == "alt+>"
+            or key == "ctrl+end"
+        )
+        if deleting and self.delete_selection():
+            return
+        if moving:
+            self.clear_selection()
+        if key == "enter" or key == "ctrl+m":
+            _ = self.delete_selection()
+        elif text != "" and not deleting and not moving:
+            _ = self.delete_selection()
         if key == "ctrl+k":
             self.delete_after_cursor()
         elif key == "ctrl+u":
@@ -774,7 +941,74 @@ struct TextArea(Movable):
     def scroll_y_offset(self) -> Int:
         return self.viewport.y_offset
 
+    def _placeholder_rows(self) -> List[String]:
+        """Word wrap then hard wrap the placeholder to the text width."""
+        var rows = List[String]()
+        var cur = String()
+        for word in self.placeholder.split(" "):
+            var w = String(word)
+            if cur == "":
+                cur = w
+            elif string_width(cur) + 1 + string_width(w) <= self._width:
+                cur += " " + w
+            else:
+                rows.append(cur)
+                cur = w
+            while string_width(cur) > self._width and self._width > 0:
+                var rs = runes_of(cur)
+                var part = String()
+                var k = 0
+                while k < len(rs) and string_width(part + rs[k]) <= self._width:
+                    part += rs[k]
+                    k += 1
+                if k == 0:
+                    break
+                rows.append(part)
+                cur = _join(rs, k, len(rs))
+        if cur != "":
+            rows.append(cur)
+        return rows^
+
+    def _placeholder_view(mut self) raises -> String:
+        var plines = self._placeholder_rows()
+        var out = String()
+        for i in range(self._height):
+            var has_text = i < len(plines)
+            out += self.prompt
+            if self.show_line_numbers:
+                if i == 0:
+                    out += self._format_line_number("1")
+                elif has_text:
+                    out += self._format_line_number(" ")
+                else:
+                    out += self._format_line_number(" ")
+            if i == 0:
+                var rs = runes_of(plines[0])
+                self._cursor.set_char(rs[0])
+                out += self._cursor.view()
+                out += _join(rs, 1, len(rs))
+                for _ in range(self._width - string_width(plines[0])):
+                    out += " "
+            elif has_text:
+                out += plines[i]
+                for _ in range(self._width - string_width(plines[i])):
+                    out += " "
+            else:
+                out += self.end_of_buffer
+            if i != self._height - 1:
+                out += "\n"
+        self.viewport.set_content(out)
+        return self.viewport.view()
+
     def view(mut self) raises -> String:
+        if (
+            self.placeholder != ""
+            and len(self._value) == 1
+            and len(self._value[0]) == 0
+            and self._row == 0
+            and self._col == 0
+        ):
+            return self._placeholder_view()
         self.viewport.set_content(self._content())
         self._reposition()
         return self.viewport.view()

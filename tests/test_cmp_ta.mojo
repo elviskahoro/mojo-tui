@@ -18,6 +18,8 @@ from tests.bubbles_textarea_data import (
     edit_word_delete_steps,
     edit_word_motion_steps,
     insert_sanitize_limit_steps,
+    plain_views,
+    selection_keys_steps,
 )
 
 comptime F = 7
@@ -120,6 +122,56 @@ def test_cmp_ta_wrap() raises:
     for r in rows[0]:
         first += r
     assert_equal(first, "the quick ")
+
+
+def test_cmp_ta_selection_keys() raises:
+    """CMP-TA-042, 055..059: keyboard selection, replace and delete."""
+    var rows = selection_keys_steps()
+    var t = TextArea()
+    t.focus()
+    t.set_width(20)
+    t.set_height(4)
+    t.show_line_numbers = False
+    t.prompt = ""
+    t.set_width(20)
+    t.set_value("hello world\nsecond line\nthird")
+    t.move_to_begin()
+    var b = 0
+    var steps = List[String]()
+    assert_equal(t.value(), rows[1])
+    var keys = String(
+        "shift+right shift+right shift+right ctrl+shift+right shift+down shift+down"
+        " shift+left"
+    ).split(" ")
+    for i in range(len(keys)):
+        t.update_key(String(keys[i]))
+        var base = (i + 1) * 5
+        assert_equal(String(t.line()), rows[base + 2], rows[base] + " line")
+        assert_equal(String(t.column()), rows[base + 3], rows[base] + " column")
+        assert_equal(t.selected_text(), rows[base + 4], rows[base] + " selection")
+    t.update_key("X", "X")
+    assert_equal(t.value(), rows[8 * 5 + 1])
+    assert_equal(String(t.column()), rows[8 * 5 + 3])
+    assert_equal(t.selected_text(), "")
+    t.update_key("ctrl+g")
+    assert_equal(t.selected_text(), rows[9 * 5 + 4])
+    assert_equal(String(t.column()), rows[9 * 5 + 3])
+    t.update_key("backspace")
+    assert_equal(t.value(), "")
+    assert_equal(String(t.column()), "0")
+
+
+def test_cmp_ta_placeholder() raises:
+    """CMP-TA-045: wrapped placeholder, focused and blurred."""
+    var raw = plain_views()
+    for i in range(0, len(raw), 2):
+        var t = TextArea()
+        t.placeholder = "Write a message, it will wrap over several rows of the area"
+        t.set_width(24)
+        t.set_height(4)
+        if raw[i].endswith("focused") and not raw[i].endswith("blurred"):
+            t.focus()
+        assert_equal(strip(t.view()), raw[i + 1], raw[i])
 
 
 def main() raises:
