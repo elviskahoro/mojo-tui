@@ -58,12 +58,43 @@ tasks:
       sudo apt-get update -qq
       sudo apt-get install -y -qq build-essential git
 
-  # `pixi run test` executes the (currently near-empty) Mojo suite; the
-  # --locked install proves pixi.toml and the committed pixi.lock agree.
-  - key: test
-    use: [code, pixi, build-tools]
+  # The Mojo toolchain install depends only on the manifest and lock file, so
+  # filter the cache key to those two files: every other commit is a cache
+  # hit and skips the download. --locked proves pixi.toml and pixi.lock agree.
+  - key: pixi-install
+    use: [code, pixi]
+    filter:
+      - pixi.toml
+      - pixi.lock
+    run: pixi install --locked
+
+  # The Mojo test files, sharded across 4 runners (scripts/test.sh deals the
+  # files round-robin by size using RWX_PARALLEL_INDEX/TOTAL) and run 4 at a
+  # time on each. Without this the serial suite exceeded the old 15m limit.
+  - key: test-mojo
+    use: [code, pixi, build-tools, pixi-install]
+    parallel: 4
+    runner:
+      cpus: 4
     timeout: 15m
+    env:
+      TUI_TEST_PART: mojo
+      TUI_TEST_JOBS: "4"
     run: |
       set -euo pipefail
-      pixi install --locked
       pixi run test
+
+  # Pty scenarios, process goldens and the charmtone golden compare.
+  - key: test-extras
+    use: [code, pixi, build-tools, pixi-install]
+    timeout: 15m
+    env:
+      TUI_TEST_PART: extras
+    run: |
+      set -euo pipefail
+      pixi run test
+
+  # Aggregate so `--target test` and the "test" status check keep working.
+  - key: test
+    use: [test-mojo, test-extras]
+    run: echo "all test shards passed"
