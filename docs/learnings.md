@@ -106,3 +106,23 @@ from "over 15 minutes" to about 3.5 minutes.
   the review really ran.
 - Check CI before merging. Statuses on `main` showed `RWX: test` red for a
   long time before anyone noticed.
+
+## RWX sandbox (fast iteration without pushing)
+
+`.rwx/sandbox.yml` is a persistent cloud sandbox with the same toolchain as
+CI (cached `pixi install --locked`, 4 CPUs). Local edits sync up before every
+command and results sync back; no commit or push needed.
+
+```bash
+rwx sandbox exec -- pixi run mojo run -I build -I . tests/test_cmp_spn.mojo
+rwx sandbox exec -- bash -c 'TUI_TEST_PART=mojo RWX_PARALLEL_INDEX=0 RWX_PARALLEL_TOTAL=8 pixi run bash scripts/test.sh'
+rwx sandbox push      # sync only
+rwx sandbox stop      # tear down
+```
+
+Measured: first start ~56 s, then a single test file in ~4 s. Use it to
+reproduce CI-only failures (Linux, no controlling tty) from a laptop. Wrap
+commands in `pixi run` so `mojo` is on PATH, and create the `build/tui`
+symlink first if you call `mojo` directly (`scripts/test.sh` does it for you).
+Sandboxes are keyed by git branch plus the config path, so worktrees get
+separate sandboxes.
