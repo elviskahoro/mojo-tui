@@ -169,6 +169,7 @@ struct ListKeys(Movable):
     var show_full_help: Binding
     var close_full_help: Binding
     var quit: Binding
+    var force_quit: Binding
 
     def __init__(out self):
         self.cursor_up = _b("up,k", "↑/k", "up")
@@ -186,6 +187,7 @@ struct ListKeys(Movable):
         self.show_full_help = _b("?", "?", "more")
         self.close_full_help = _b("?", "?", "close help")
         self.quit = _b("v", "v", "select")
+        self.force_quit = _b("ctrl+c", "", "")
 
 
 def _clamp(v: Int, low: Int, high: Int) -> Int:
@@ -202,6 +204,9 @@ struct List_(Movable):
     var help: HelpModel
     var paginator: Paginator
     var infinite_scrolling: Bool
+    var additional_short_help: List[Binding]
+    var additional_full_help: List[Binding]
+    var _disable_quit: Bool
     var filter_state: Int
     var filter_input: TextInput
     var _filtered_index: List[Int]
@@ -239,6 +244,9 @@ struct List_(Movable):
         self.paginator.active_dot = self.styles.active_dot.copy().render()
         self.paginator.inactive_dot = self.styles.inactive_dot.copy().render()
         self.infinite_scrolling = False
+        self.additional_short_help = List[Binding]()
+        self.additional_full_help = List[Binding]()
+        self._disable_quit = False
         self.filter_state = UNFILTERED
         self.filter_input = TextInput()
         self.filter_input.prompt = "Filter: "
@@ -320,6 +328,107 @@ struct List_(Movable):
     def set_filtering_enabled(mut self, v: Bool) raises:
         self._filtering_enabled = v
         self._update_pagination()
+
+    def disable_quit_keybindings(mut self):
+        """CMP-LST-006."""
+        self._disable_quit = True
+        self.keys.quit.set_enabled(False)
+        self.keys.force_quit.set_enabled(False)
+
+    def set_status_message(mut self, msg: String):
+        """CMP-LST-028 (the timeout timer is the glue's job)."""
+        self.status_message = msg
+
+    def set_items(mut self, var items: List[ListItem]) raises:
+        """CMP-LST-013."""
+        self.items = items^
+        if self.filter_state != UNFILTERED:
+            self._run_filter()
+        self._update_pagination()
+        self._update_keybindings()
+
+    def set_item(mut self, index: Int, var item: ListItem) raises:
+        """CMP-LST-014."""
+        self.items[index] = item^
+        if self.filter_state != UNFILTERED:
+            self._run_filter()
+        self._update_pagination()
+
+    def insert_item(mut self, index: Int, var item: ListItem) raises:
+        var i = index
+        if i < 0:
+            i = 0
+        var out = List[ListItem]()
+        if i >= len(self.items):
+            for it in self.items:
+                out.append(it.copy())
+            out.append(item^)
+        else:
+            for k in range(len(self.items)):
+                if k == i:
+                    out.append(item.copy())
+                out.append(self.items[k].copy())
+        self.items = out^
+        if self.filter_state != UNFILTERED:
+            self._run_filter()
+        self._update_pagination()
+        self._update_keybindings()
+
+    def remove_item(mut self, index: Int) raises:
+        """CMP-LST-014/015: a no-op past the end; while filtered the same
+        index is also removed from the matches (upstream quirk, kept)."""
+        if index < 0 or index >= len(self.items):
+            return
+        var out = List[ListItem]()
+        for k in range(len(self.items)):
+            if k != index:
+                out.append(self.items[k].copy())
+        self.items = out^
+        if self.filter_state != UNFILTERED:
+            var fi = List[Int]()
+            var fm = List[List[Int]]()
+            for k in range(len(self._filtered_index)):
+                if k != index:
+                    fi.append(self._filtered_index[k])
+                    fm.append(self._filtered_matches[k].copy())
+            self._filtered_index = fi^
+            self._filtered_matches = fm^
+            if len(self._filtered_index) == 0:
+                self._reset_filtering()
+        self._update_pagination()
+
+    def enabled_key_names(self) -> List[String]:
+        """The enabled `KeyMap` bindings in field order (test helper)."""
+        var out = List[String]()
+        if self.keys.cursor_up.enabled():
+            out.append("CursorUp")
+        if self.keys.cursor_down.enabled():
+            out.append("CursorDown")
+        if self.keys.next_page.enabled():
+            out.append("NextPage")
+        if self.keys.prev_page.enabled():
+            out.append("PrevPage")
+        if self.keys.go_to_start.enabled():
+            out.append("GoToStart")
+        if self.keys.go_to_end.enabled():
+            out.append("GoToEnd")
+        if self.keys.filter.enabled():
+            out.append("Filter")
+        if self.keys.clear_filter.enabled():
+            out.append("ClearFilter")
+        if self.keys.cancel_while_filtering.enabled():
+            out.append("CancelWhileFiltering")
+        if self.keys.accept_while_filtering.enabled():
+            out.append("AcceptWhileFiltering")
+        if self.keys.show_full_help.enabled():
+            out.append("ShowFullHelp")
+        if self.keys.close_full_help.enabled():
+            out.append("CloseFullHelp")
+        if self.keys.quit.enabled():
+            out.append("Quit")
+        if self.keys.force_quit.enabled():
+            out.append("ForceQuit")
+        return out^
 
     def set_status_bar_item_name(mut self, singular: String, plural: String):
         self._item_singular = singular
@@ -430,6 +539,9 @@ struct List_(Movable):
         out.append(self.keys.clear_filter.copy())
         out.append(self.keys.accept_while_filtering.copy())
         out.append(self.keys.cancel_while_filtering.copy())
+        if self.filter_state != FILTERING:
+            for kb in self.additional_short_help:
+                out.append(kb.copy())
         out.append(self.keys.quit.copy())
         out.append(self.keys.show_full_help.copy())
         return out^
@@ -447,6 +559,9 @@ struct List_(Movable):
         g2.append(self.keys.clear_filter.copy())
         g2.append(self.keys.accept_while_filtering.copy())
         g2.append(self.keys.cancel_while_filtering.copy())
+        if self.filter_state != FILTERING:
+            for kb in self.additional_full_help:
+                g2.append(kb.copy())
         var g3 = List[Binding]()
         g3.append(self.keys.quit.copy())
         g3.append(self.keys.close_full_help.copy())
@@ -487,7 +602,7 @@ struct List_(Movable):
         self.keys.clear_filter.set_enabled(self.filter_state == FILTER_APPLIED)
         self.keys.cancel_while_filtering.set_enabled(False)
         self.keys.accept_while_filtering.set_enabled(False)
-        self.keys.quit.set_enabled(True)
+        self.keys.quit.set_enabled(not self._disable_quit)
         if self.help.show_all:
             self.keys.show_full_help.set_enabled(True)
             self.keys.close_full_help.set_enabled(True)
