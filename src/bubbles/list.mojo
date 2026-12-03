@@ -1,0 +1,580 @@
+"""tui.bubbles.list: paginated list model (spec 03 CMP-LST).
+
+Upstream: charm.land/bubbles/v2 list/list.go and defaultitem.go, read from the
+pinned `charm/bubbles@1deada9` source for behaviour only. This slice covers
+the unfiltered list: items, the default delegate, cursor and pagination,
+title/status/pagination/help sections and `view`. Filtering (textinput,
+`FilterMatchesMsg`), the spinner, status-message timers and custom delegates
+are not ported yet (callbacks: docs/decisions/w0-3-stored-callbacks.md).
+"""
+
+from std.collections import List
+
+from tui.bubbles.help import Help as HelpModel
+from tui.bubbles.key import Binding
+from tui.bubbles.paginator import DOTS, ARABIC, Paginator
+from tui.style import (
+    Style,
+    color,
+    join_vertical,
+    truncate,
+    width as cell_width,
+    height as cell_height,
+)
+from tui.style.borders import normal_border
+from tui.style.style import LEFT
+
+comptime UNFILTERED = 0
+comptime FILTERING = 1
+comptime FILTER_APPLIED = 2
+
+comptime BULLET = "•"
+comptime ELLIPSIS = "…"
+
+
+@fieldwise_init
+struct ListItem(Copyable, Movable):
+    """A `DefaultItem`: title, description and filter value (the title)."""
+
+    var title: String
+    var description: String
+
+    def filter_value(self) -> String:
+        return self.title
+
+
+struct ItemStyles(Copyable, Movable):
+    """CMP-LST-041 (dark theme)."""
+
+    var normal_title: Style
+    var normal_desc: Style
+    var selected_title: Style
+    var selected_desc: Style
+    var dimmed_title: Style
+    var dimmed_desc: Style
+    var filter_match: Style
+
+    def __init__(out self) raises:
+        self.normal_title = Style().foreground(color("#dddddd")).padding_left(2)
+        self.normal_desc = Style().foreground(color("#777777")).padding_left(2)
+        self.selected_title = (
+            Style()
+            .border(normal_border(), False, False, False, True)
+            .border_foreground(color("#AD58B4"))
+            .foreground(color("#EE6FF8"))
+            .padding_left(1)
+        )
+        self.selected_desc = (
+            Style()
+            .border(normal_border(), False, False, False, True)
+            .border_foreground(color("#AD58B4"))
+            .foreground(color("#AD58B4"))
+            .padding_left(1)
+        )
+        self.dimmed_title = Style().foreground(color("#777777")).padding_left(2)
+        self.dimmed_desc = Style().foreground(color("#4D4D4D")).padding_left(2)
+        self.filter_match = Style().underline(True)
+
+
+struct DefaultDelegate(Copyable, Movable):
+    """CMP-LST-040."""
+
+    var show_description: Bool
+    var styles: ItemStyles
+    var _height: Int
+    var _spacing: Int
+
+    def __init__(out self) raises:
+        self.show_description = True
+        self.styles = ItemStyles()
+        self._height = 2
+        self._spacing = 1
+
+    def height(self) -> Int:
+        return self._height if self.show_description else 1
+
+    def set_height(mut self, h: Int):
+        self._height = h
+
+    def spacing(self) -> Int:
+        return self._spacing
+
+    def set_spacing(mut self, s: Int):
+        self._spacing = s
+
+
+struct ListStyles(Copyable, Movable):
+    """CMP-LST-003 (dark theme)."""
+
+    var title_bar: Style
+    var title: Style
+    var status_bar: Style
+    var status_empty: Style
+    var status_bar_filter_count: Style
+    var no_items: Style
+    var arabic_pagination: Style
+    var pagination: Style
+    var help: Style
+    var active_dot: Style
+    var inactive_dot: Style
+    var divider_dot: Style
+
+    def __init__(out self) raises:
+        var very_subdued = color("#3C3C3C")
+        var subdued = color("#5C5C5C")
+        self.title_bar = Style().padding(0, 0, 1, 2)
+        self.title = (
+            Style().background(color("62")).foreground(color("230")).padding(0, 1)
+        )
+        self.status_bar = Style().foreground(color("#777777")).padding(0, 0, 1, 2)
+        self.status_empty = Style().foreground(subdued)
+        self.status_bar_filter_count = Style().foreground(very_subdued)
+        self.no_items = Style().foreground(color("#626262"))
+        self.arabic_pagination = Style().foreground(subdued)
+        self.pagination = Style().padding_left(2)
+        self.help = Style().padding(1, 0, 0, 2)
+        self.active_dot = Style().foreground(color("#979797")).set_string(BULLET)
+        self.inactive_dot = Style().foreground(very_subdued).set_string(BULLET)
+        self.divider_dot = (
+            Style().foreground(very_subdued).set_string(" " + BULLET + " ")
+        )
+
+
+def _b(keys: String, hk: String, hd: String) -> Binding:
+    var ks = List[String]()
+    for k in keys.split(","):
+        ks.append(String(k))
+    return Binding(ks, hk, hd)
+
+
+struct ListKeys(Movable):
+    """CMP-LST-002 as in the pinned source."""
+
+    var cursor_up: Binding
+    var cursor_down: Binding
+    var prev_page: Binding
+    var next_page: Binding
+    var go_to_start: Binding
+    var go_to_end: Binding
+    var filter: Binding
+    var clear_filter: Binding
+    var cancel_while_filtering: Binding
+    var accept_while_filtering: Binding
+    var show_full_help: Binding
+    var close_full_help: Binding
+    var quit: Binding
+
+    def __init__(out self):
+        self.cursor_up = _b("up,k", "↑/k", "up")
+        self.cursor_down = _b("down,j", "↓/j", "down")
+        self.prev_page = _b("left,h,pgup,b,u", "←/h/pgup", "prev page")
+        self.next_page = _b("right,l,pgdown,f,d", "→/l/pgdn", "next page")
+        self.go_to_start = _b("home,g", "g/home", "go to start")
+        self.go_to_end = _b("end,G", "G/end", "go to end")
+        self.filter = _b("/", "/", "filter")
+        self.clear_filter = _b("esc", "esc", "clear filter")
+        self.cancel_while_filtering = _b("esc", "esc", "cancel")
+        self.accept_while_filtering = _b(
+            "enter,tab,shift+tab,ctrl+k,up,ctrl+j,down", "enter", "apply filter"
+        )
+        self.show_full_help = _b("?", "?", "more")
+        self.close_full_help = _b("?", "?", "close help")
+        self.quit = _b("v", "v", "select")
+
+
+def _clamp(v: Int, low: Int, high: Int) -> Int:
+    var x = v if v > low else low
+    return x if x < high else high
+
+
+struct List_(Movable):
+    var title: String
+    var items: List[ListItem]
+    var delegate: DefaultDelegate
+    var styles: ListStyles
+    var keys: ListKeys
+    var help: HelpModel
+    var paginator: Paginator
+    var infinite_scrolling: Bool
+    var status_message: String
+    var _cursor: Int
+    var _width: Int
+    var _height: Int
+    var _show_title: Bool
+    var _show_filter: Bool
+    var _show_status_bar: Bool
+    var _show_pagination: Bool
+    var _show_help: Bool
+    var _filtering_enabled: Bool
+    var _item_singular: String
+    var _item_plural: String
+
+    def __init__(
+        out self,
+        var items: List[ListItem],
+        var delegate: DefaultDelegate,
+        width: Int,
+        height: Int,
+    ) raises:
+        """CMP-LST-001."""
+        self.title = "List"
+        self.items = items^
+        self.delegate = delegate^
+        self.styles = ListStyles()
+        self.keys = ListKeys()
+        self.help = HelpModel()
+        self.paginator = Paginator()
+        self.paginator.type = DOTS
+        self.paginator.active_dot = self.styles.active_dot.copy().render()
+        self.paginator.inactive_dot = self.styles.inactive_dot.copy().render()
+        self.infinite_scrolling = False
+        self.status_message = String()
+        self._cursor = 0
+        self._width = width
+        self._height = height
+        self._show_title = True
+        self._show_filter = True
+        self._show_status_bar = True
+        self._show_pagination = True
+        self._show_help = True
+        self._filtering_enabled = True
+        self._item_singular = "item"
+        self._item_plural = "items"
+        self._update_pagination()
+        self._update_keybindings()
+
+    # -- accessors (CMP-LST-008, 012, 031) --------------------------------------
+
+    def index(self) -> Int:
+        return self.paginator.page * self.paginator.per_page + self._cursor
+
+    def cursor(self) -> Int:
+        return self._cursor
+
+    def selected_item(self) -> Optional[ListItem]:
+        var i = self.index()
+        if i < 0 or i >= len(self.items):
+            return None
+        return Optional[ListItem](self.items[i].copy())
+
+    def set_show_title(mut self, v: Bool) raises:
+        self._show_title = v
+        self._update_pagination()
+
+    def set_show_filter(mut self, v: Bool) raises:
+        self._show_filter = v
+        self._update_pagination()
+
+    def set_show_status_bar(mut self, v: Bool) raises:
+        self._show_status_bar = v
+        self._update_pagination()
+
+    def set_show_pagination(mut self, v: Bool) raises:
+        self._show_pagination = v
+        self._update_pagination()
+
+    def set_show_help(mut self, v: Bool) raises:
+        self._show_help = v
+        self._update_pagination()
+
+    def set_filtering_enabled(mut self, v: Bool) raises:
+        self._filtering_enabled = v
+        self._update_pagination()
+
+    def set_size(mut self, w: Int, h: Int) raises:
+        """CMP-LST-030 (filter input width is part of the filtering slice)."""
+        self._width = w
+        self._height = h
+        self.help.set_width(w)
+        self._update_pagination()
+        self._update_keybindings()
+
+    def set_delegate(mut self, var d: DefaultDelegate) raises:
+        self.delegate = d^
+        self._update_pagination()
+
+    def select(mut self, index: Int):
+        """CMP-LST-011: no bounds check."""
+        self.paginator.page = index // self.paginator.per_page
+        self._cursor = index % self.paginator.per_page
+
+    # -- navigation (CMP-LST-009..011) ----------------------------------------------
+
+    def _max_cursor_index(self) -> Int:
+        var n = self.paginator.items_on_page(len(self.items)) - 1
+        return n if n > 0 else 0
+
+    def go_to_start(mut self):
+        self.paginator.page = 0
+        self._cursor = 0
+
+    def go_to_end(mut self):
+        var p = self.paginator.total_pages - 1
+        self.paginator.page = p if p > 0 else 0
+        self._cursor = self._max_cursor_index()
+
+    def cursor_up(mut self):
+        self._cursor -= 1
+        if self._cursor < 0 and self.paginator.on_first_page():
+            if self.infinite_scrolling:
+                self.go_to_end()
+                return
+            self._cursor = 0
+            return
+        if self._cursor >= 0:
+            return
+        self.paginator.prev_page_()
+        self._cursor = self._max_cursor_index()
+
+    def cursor_down(mut self):
+        var max_idx = self._max_cursor_index()
+        self._cursor += 1
+        if self._cursor <= max_idx:
+            return
+        if not self.paginator.on_last_page():
+            self.paginator.next_page_()
+            self._cursor = 0
+            return
+        self._cursor = max_idx if max_idx > 0 else 0
+        if self.infinite_scrolling:
+            self.go_to_start()
+
+    def prev_page(mut self):
+        self.paginator.prev_page_()
+        self._cursor = _clamp(self._cursor, 0, self._max_cursor_index())
+
+    def next_page(mut self):
+        self.paginator.next_page_()
+        self._cursor = _clamp(self._cursor, 0, self._max_cursor_index())
+
+    # -- layout (CMP-LST-007) --------------------------------------------------------
+
+    def _update_pagination(mut self) raises:
+        var idx = self.index()
+        var avail = self._height
+        if self._show_title or (self._show_filter and self._filtering_enabled):
+            avail -= cell_height(self._title_view())
+        if self._show_status_bar:
+            avail -= cell_height(self._status_view())
+        if self._show_pagination:
+            avail -= cell_height(self._pagination_view())
+        if self._show_help:
+            avail -= cell_height(self._help_view())
+        var per = avail // (self.delegate.height() + self.delegate.spacing())
+        self.paginator.per_page = per if per > 1 else 1
+        var pages = len(self.items)
+        _ = self.paginator.set_total_pages(pages if pages >= 1 else 1)
+        if pages < 1:
+            self.paginator.total_pages = 1
+        self.paginator.page = idx // self.paginator.per_page
+        self._cursor = idx % self.paginator.per_page
+        if self.paginator.page >= self.paginator.total_pages - 1:
+            var p = self.paginator.total_pages - 1
+            self.paginator.page = p if p > 0 else 0
+
+    # -- keybindings and help (CMP-LST-005, 032, 033) ------------------------------------
+
+    def _short_help(self) -> List[Binding]:
+        var out = List[Binding]()
+        out.append(self.keys.cursor_up.copy())
+        out.append(self.keys.cursor_down.copy())
+        out.append(self.keys.filter.copy())
+        out.append(self.keys.clear_filter.copy())
+        out.append(self.keys.accept_while_filtering.copy())
+        out.append(self.keys.cancel_while_filtering.copy())
+        out.append(self.keys.quit.copy())
+        out.append(self.keys.show_full_help.copy())
+        return out^
+
+    def _full_help(self) -> List[List[Binding]]:
+        var g1 = List[Binding]()
+        g1.append(self.keys.cursor_up.copy())
+        g1.append(self.keys.cursor_down.copy())
+        g1.append(self.keys.next_page.copy())
+        g1.append(self.keys.prev_page.copy())
+        g1.append(self.keys.go_to_start.copy())
+        g1.append(self.keys.go_to_end.copy())
+        var g2 = List[Binding]()
+        g2.append(self.keys.filter.copy())
+        g2.append(self.keys.clear_filter.copy())
+        g2.append(self.keys.accept_while_filtering.copy())
+        g2.append(self.keys.cancel_while_filtering.copy())
+        var g3 = List[Binding]()
+        g3.append(self.keys.quit.copy())
+        g3.append(self.keys.close_full_help.copy())
+        var out = List[List[Binding]]()
+        out.append(g1^)
+        out.append(g2^)
+        out.append(g3^)
+        return out^
+
+    def _update_keybindings(mut self):
+        var has_items = len(self.items) != 0
+        self.keys.cursor_up.set_enabled(has_items)
+        self.keys.cursor_down.set_enabled(has_items)
+        var has_pages = self.paginator.total_pages > 1
+        self.keys.next_page.set_enabled(has_pages)
+        self.keys.prev_page.set_enabled(has_pages)
+        self.keys.go_to_start.set_enabled(has_items)
+        self.keys.go_to_end.set_enabled(has_items)
+        self.keys.filter.set_enabled(self._filtering_enabled and has_items)
+        self.keys.clear_filter.set_enabled(False)
+        self.keys.cancel_while_filtering.set_enabled(False)
+        self.keys.accept_while_filtering.set_enabled(False)
+        self.keys.quit.set_enabled(True)
+        if self.help.show_all:
+            self.keys.show_full_help.set_enabled(True)
+            self.keys.close_full_help.set_enabled(True)
+        else:
+            var n = 0
+            for g in self._full_help():
+                for kb in g:
+                    if kb.enabled():
+                        n += 1
+            self.keys.show_full_help.set_enabled(n > 1)
+            self.keys.close_full_help.set_enabled(n > 1)
+
+    # -- input (CMP-LST-024, browsing) ----------------------------------------------------
+
+    def update_key(mut self, key: String) raises -> Bool:
+        """Browsing keys; returns True when the quit key was pressed."""
+        if self.keys.quit.matches(key):
+            return True
+        if self.keys.cursor_up.matches(key):
+            self.cursor_up()
+        elif self.keys.cursor_down.matches(key):
+            self.cursor_down()
+        elif self.keys.prev_page.matches(key):
+            self.paginator.prev_page_()
+        elif self.keys.next_page.matches(key):
+            self.paginator.next_page_()
+        elif self.keys.go_to_start.matches(key):
+            self.go_to_start()
+        elif self.keys.go_to_end.matches(key):
+            self.go_to_end()
+        elif self.keys.show_full_help.matches(key) or self.keys.close_full_help.matches(
+            key
+        ):
+            self.help.show_all = not self.help.show_all
+            self._update_pagination()
+        self._cursor = _clamp(self._cursor, 0, self._max_cursor_index())
+        return False
+
+    # -- views (CMP-LST-034..039) -----------------------------------------------------------
+
+    def _title_view(self) raises -> String:
+        var view = String()
+        var bar = self.styles.title_bar.copy()
+        if self._show_title:
+            view += self.styles.title.copy().render(self.title)
+            view += "  " + self.status_message
+            view = truncate(view, self._width, ELLIPSIS)
+        if view.byte_length() > 0:
+            return bar.render(view)
+        return view
+
+    def _status_view(self) raises -> String:
+        var total = len(self.items)
+        var name = self._item_plural if total != 1 else self._item_singular
+        var display = String(total) + " " + name
+        var status = String()
+        if total == 0:
+            status = self.styles.status_empty.copy().render("No " + self._item_plural)
+        else:
+            status = display
+        return self.styles.status_bar.copy().render(status)
+
+    def _pagination_view(self) raises -> String:
+        if self.paginator.total_pages < 2:
+            return String()
+        var s = self.paginator.view()
+        if cell_width(s) > self._width:
+            var arabic = Paginator(self.paginator.per_page, self.paginator.total_pages)
+            arabic.page = self.paginator.page
+            arabic.type = ARABIC
+            s = self.styles.arabic_pagination.copy().render(arabic.view())
+        var style = self.styles.pagination.copy()
+        if self.delegate.spacing() == 0:
+            style = style.margin_top(1)
+        return style.render(s)
+
+    def _help_view(self) raises -> String:
+        var text = self.help.view(self._short_help(), self._full_help())
+        return self.styles.help.copy().render(text)
+
+    def _render_item(self, index: Int, item: ListItem) raises -> String:
+        if self._width <= 0:
+            return String()
+        var s = self.delegate.styles.copy()
+        var textwidth = self._width - 2
+        var title = truncate(item.title, textwidth, ELLIPSIS)
+        var desc = String()
+        if self.delegate.show_description:
+            var lines = List[String]()
+            var i = 0
+            for line in item.description.split("\n"):
+                if i >= self.delegate._height - 1:
+                    break
+                lines.append(truncate(String(line), textwidth, ELLIPSIS))
+                i += 1
+            desc = "\n".join(lines)
+        if index == self.index():
+            title = s.selected_title.copy().render(title)
+            desc = s.selected_desc.copy().render(desc)
+        else:
+            title = s.normal_title.copy().render(title)
+            desc = s.normal_desc.copy().render(desc)
+        if self.delegate.show_description:
+            return title + "\n" + desc
+        return title
+
+    def _populated_view(self) raises -> String:
+        if len(self.items) == 0:
+            return self.styles.no_items.copy().render("No " + self._item_plural + ".")
+        var out = String()
+        var b = self.paginator.slice_bounds(len(self.items))
+        for i in range(b[0], b[1]):
+            out += self._render_item(i, self.items[i])
+            if i != b[1] - 1:
+                for _ in range(self.delegate.spacing() + 1):
+                    out += "\n"
+        var on_page = self.paginator.items_on_page(len(self.items))
+        if on_page < self.paginator.per_page:
+            var n = (self.paginator.per_page - on_page) * (
+                self.delegate.height() + self.delegate.spacing()
+            )
+            for _ in range(n):
+                out += "\n"
+        return out^
+
+    def view(self) raises -> String:
+        var sections = List[String]()
+        var avail = self._height
+        if self._show_title or (self._show_filter and self._filtering_enabled):
+            var v = self._title_view()
+            avail -= cell_height(v)
+            sections.append(v)
+        if self._show_status_bar:
+            var v = self._status_view()
+            avail -= cell_height(v)
+            sections.append(v)
+        var pagination = String()
+        if self._show_pagination:
+            pagination = self._pagination_view()
+            avail -= cell_height(pagination)
+        var help = String()
+        if self._show_help:
+            help = self._help_view()
+            avail -= cell_height(help)
+        sections.append(Style().height(avail).render(self._populated_view()))
+        if self._show_pagination:
+            sections.append(pagination)
+        if self._show_help:
+            sections.append(help)
+        var out = String()
+        for i in range(len(sections)):
+            if i == 0:
+                out = sections[0]
+            else:
+                out = join_vertical(LEFT, out, sections[i])
+        return out^
