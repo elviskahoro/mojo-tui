@@ -1,5 +1,8 @@
 """LRU memoization cache for expensive computations."""
 
+from std.collections import List, Optional
+
+
 struct LRUCache:
     """Simple LRU cache for memoization."""
     var max_size: Int
@@ -22,4 +25,4 @@ struct LRUCache:
         self.cache.append((key, value))
         if len(self.cache) > self.max_size:
             # Remove oldest item
-            self.cache.pop(0)
+            _ = self.cache.pop(0)

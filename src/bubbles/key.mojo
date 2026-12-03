@@ -1,6 +1,9 @@
 """Key bindings: user-rebindable keyboard shortcuts."""
 
-struct Binding:
+from std.collections import List
+
+
+struct Binding(Copyable, Movable):
     """A single key binding with optional help text."""
     var key: String          # The key combination (e.g., "ctrl+c")
     var help: String         # Help text
