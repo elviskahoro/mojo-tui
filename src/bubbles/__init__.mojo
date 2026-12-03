@@ -56,3 +56,4 @@ from tui.bubbles.stopwatch import (
 from tui.bubbles.progress import Progress, format_percent
 from tui.bubbles.viewport import Viewport
 from tui.bubbles.cursor import BlinkCmd, Cursor, mode_string
+from tui.bubbles.help import Help as HelpModel, Styles as HelpStyles
