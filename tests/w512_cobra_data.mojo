@@ -79,6 +79,7 @@ struct FxNode(Copyable, Movable):
     var groups_titles: List[String]
     var flags: List[FxFlag]
     var flag_groups: List[String]
+    var templates: List[String]  # help|usage|version, "" when unset
 
 
 @fieldwise_init
@@ -176,6 +177,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -214,6 +216,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -252,6 +255,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -298,6 +302,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -336,6 +341,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     1,
@@ -374,6 +380,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -420,6 +427,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -458,6 +466,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     1,
@@ -496,6 +505,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -585,6 +595,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -623,6 +634,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -661,6 +673,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -736,6 +749,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -774,6 +788,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -820,6 +835,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -858,6 +874,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -904,6 +921,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -942,6 +960,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -980,6 +999,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -1055,6 +1075,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -1093,6 +1114,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -1154,6 +1176,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -1299,6 +1322,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["required_together|a b"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -1352,6 +1376,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -1497,6 +1522,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["required_together|a b", "mutually_exclusive|a b"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -1550,6 +1576,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -1695,6 +1722,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["mutually_exclusive|a b c"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -1748,6 +1776,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -1897,6 +1926,7 @@ def w512_fixtures() -> List[Fixture]:
                         "mutually_exclusive|a b",
                         "mutually_exclusive|a c",
                     ],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -1950,6 +1980,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -2095,6 +2126,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["mutually_exclusive|a b c", "mutually_exclusive|a d"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -2148,6 +2180,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -2293,6 +2326,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["one_required|a b", "one_required|d e"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -2346,6 +2380,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -2491,6 +2526,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["required_together|a b c", "required_together|a d"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -2544,6 +2580,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -2689,6 +2726,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -2742,6 +2780,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -2887,6 +2926,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["one_required|a b"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -2940,6 +2980,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -3085,6 +3126,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["one_required|d e", "one_required|a b", "one_required|f g"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -3138,6 +3180,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -3287,6 +3330,7 @@ def w512_fixtures() -> List[Fixture]:
                         "required_together|e f",
                         "mutually_exclusive|f g",
                     ],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -3340,6 +3384,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -3485,6 +3530,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["one_required|a b", "one_required|e f", "mutually_exclusive|e f"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -3538,6 +3584,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -3683,6 +3730,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["one_required|a b", "one_required|e f", "mutually_exclusive|e f"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -3736,6 +3784,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -3885,6 +3934,7 @@ def w512_fixtures() -> List[Fixture]:
                         "required_together|e f",
                         "mutually_exclusive|f g",
                     ],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -3938,6 +3988,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -4083,6 +4134,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["required_together|a b c"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -4136,6 +4188,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -4285,6 +4338,7 @@ def w512_fixtures() -> List[Fixture]:
                         "required_together|a b",
                         "required_together|a c",
                     ],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -4338,6 +4392,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -4483,6 +4538,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["required_together|a b"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -4536,6 +4592,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -4681,6 +4738,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["one_required|e f"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -4734,6 +4792,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -4879,6 +4938,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     ["required_together|e f"],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -4932,6 +4992,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -5077,6 +5138,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -5130,6 +5192,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     ["mutually_exclusive|e subonly"],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -5275,6 +5338,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -5328,6 +5392,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     ["required_together|e subonly"],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -5374,6 +5439,7 @@ def w512_fixtures() -> List[Fixture]:
                     ["G1"],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -5412,6 +5478,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -5458,6 +5525,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -5496,6 +5564,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -5542,6 +5611,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -5580,6 +5650,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -5626,6 +5697,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -5664,6 +5736,7 @@ def w512_fixtures() -> List[Fixture]:
                     ["G1"],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     1,
@@ -5702,6 +5775,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -5748,6 +5822,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -5786,6 +5861,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -5824,6 +5900,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     2,
@@ -5862,6 +5939,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -5900,6 +5978,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -5946,6 +6025,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -5984,6 +6064,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     1,
@@ -6022,6 +6103,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6060,6 +6142,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6098,6 +6181,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6136,6 +6220,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -6182,6 +6267,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6220,6 +6306,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     1,
@@ -6258,6 +6345,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6296,6 +6384,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6334,6 +6423,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6372,6 +6462,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -6418,6 +6509,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -6521,6 +6613,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6588,6 +6681,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     1,
@@ -6669,6 +6763,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6707,6 +6802,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -6782,6 +6878,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6820,6 +6917,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6858,6 +6956,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -6904,6 +7003,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6942,6 +7042,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -6980,6 +7081,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -7018,6 +7120,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -7064,6 +7167,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -7102,6 +7206,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -7148,6 +7253,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -7194,6 +7300,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -7232,6 +7339,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -7270,6 +7378,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -7308,6 +7417,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -7346,6 +7456,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -7449,6 +7560,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -7487,6 +7599,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -7525,6 +7638,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -7571,6 +7685,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -7609,6 +7724,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -7655,6 +7771,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -7693,6 +7810,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -7731,6 +7849,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -7769,6 +7888,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -8082,6 +8202,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8120,6 +8241,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -8166,6 +8288,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8204,6 +8327,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8242,6 +8366,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8280,6 +8405,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8318,6 +8444,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -8364,6 +8491,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8402,6 +8530,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8440,6 +8569,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8478,6 +8608,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8516,6 +8647,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -8619,6 +8751,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8657,6 +8790,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8695,6 +8829,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8733,6 +8868,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8771,6 +8907,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8809,6 +8946,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -8855,6 +8993,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8893,6 +9032,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -8939,6 +9079,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -8977,6 +9118,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -9023,6 +9165,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9061,6 +9204,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9099,6 +9243,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9137,6 +9282,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9175,6 +9321,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9213,6 +9360,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -9259,6 +9407,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9297,6 +9446,93 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "templates",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0, []),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    ["WORKS {{.UseLine}}\n", "", ""],
+                ),
+                FxNode(
+                    0,
+                    "u",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "fail",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0, []),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    ["", "USAGE {{.UseLine}}\n", ""],
                 ),
             ],
         )
@@ -9372,6 +9608,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9425,6 +9662,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     1,
@@ -9463,6 +9701,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -9509,6 +9748,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9547,6 +9787,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9585,6 +9826,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9623,6 +9865,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9661,6 +9904,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -9722,6 +9966,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9775,6 +10020,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -9821,6 +10067,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -9867,6 +10114,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9905,6 +10153,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9943,6 +10192,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -9981,6 +10231,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10019,6 +10270,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10057,6 +10309,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10095,6 +10348,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10133,6 +10387,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10171,6 +10426,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10209,6 +10465,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10247,6 +10504,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10285,6 +10543,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10323,6 +10582,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10361,6 +10621,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10404,6 +10665,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10442,6 +10704,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10480,6 +10743,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     16,
@@ -10518,6 +10782,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -10564,6 +10829,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10602,6 +10868,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
                 FxNode(
                     0,
@@ -10640,6 +10907,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -10686,6 +10954,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -10761,6 +11030,7 @@ def w512_fixtures() -> List[Fixture]:
                         ),
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -10822,6 +11092,54 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "version-template",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "1.0.0",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0, []),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    ["", "", "customized version: {{.Version}}"],
                 ),
             ],
         )
@@ -10883,6 +11201,7 @@ def w512_fixtures() -> List[Fixture]:
                         )
                     ],
                     [],
+                    ["", "", ""],
                 ),
             ],
         )
@@ -10892,6 +11211,86 @@ def w512_fixtures() -> List[Fixture]:
 
 def w512_exec_cases() -> List[ExecCase]:
     var out = List[ExecCase]()
+    out.append(
+        ExecCase(
+            "exec/version-template/long.json",
+            65,
+            ["--version"],
+            "customized version: 1.0.0",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("version", "bool", "true")],
+            ["COB-184", "COB-186"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/version-template/short.json",
+            65,
+            ["-v"],
+            "customized version: 1.0.0",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("version", "bool", "true")],
+            ["COB-184", "COB-186"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/templates/child_help_inherits.json",
+            55,
+            ["u", "--help"],
+            "WORKS root u [flags]\n",
+            "",
+            "",
+            False,
+            "",
+            "root u",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-184"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/templates/help.json",
+            55,
+            ["--help"],
+            "WORKS root [flags]\n",
+            "",
+            "",
+            False,
+            "",
+            "root",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-184", "COB-186"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/templates/usage_on_error.json",
+            55,
+            ["u"],
+            "run: root u args=[]\nUSAGE root u [flags]\n\n",
+            "Error: fail\n",
+            "fail",
+            True,
+            "",
+            "root u",
+            True,
+            [],
+            ["COB-184", "COB-186"],
+        )
+    )
     out.append(
         ExecCase(
             "exec/onlyvalid-suggest/first_invalid.json",
@@ -10921,7 +11320,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/arbitrary.json",
-            59,
+            60,
             ["arbitrary", "x", "y"],
             'run: root arbitrary args=["x","y"]\n',
             "",
@@ -10937,7 +11336,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/child_help_ignores_args.json",
-            59,
+            60,
             ["noargs", "--help", "x"],
             (
                 "Usage:\n  root noargs [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -10956,7 +11355,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/exact1_err.json",
-            59,
+            60,
             ["exact1", "a", "b"],
             (
                 "Usage:\n  root exact1 [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -10975,7 +11374,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/exact2_err.json",
-            59,
+            60,
             ["exact2", "a"],
             (
                 "Usage:\n  root exact2 [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -10994,7 +11393,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/exact2_ok.json",
-            59,
+            60,
             ["exact2", "a", "b"],
             'run: root exact2 args=["a","b"]\n',
             "",
@@ -11010,7 +11409,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/exactvalid_count_err.json",
-            59,
+            60,
             ["exactvalid", "one"],
             (
                 "Usage:\n  root exactvalid [flags]\n\nFlags:\n  -h, --help[=true|false]"
@@ -11029,7 +11428,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/exactvalid_invalid_err.json",
-            59,
+            60,
             ["exactvalid", "one", "four"],
             (
                 "Usage:\n  root exactvalid [flags]\n\nFlags:\n  -h, --help[=true|false]"
@@ -11048,7 +11447,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/exactvalid_ok.json",
-            59,
+            60,
             ["exactvalid", "one", "two"],
             'run: root exactvalid args=["one","two"]\n',
             "",
@@ -11064,7 +11463,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/legacy_child_accepts.json",
-            59,
+            60,
             ["legacy", "a", "b"],
             'run: root legacy args=["a","b"]\n',
             "",
@@ -11080,7 +11479,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/legacy_parent_accepts.json",
-            59,
+            60,
             ["legacy-parent", "nope"],
             'run: root legacy-parent args=["nope"]\n',
             "",
@@ -11096,7 +11495,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/matchall_count.json",
-            59,
+            60,
             ["matchall", "one"],
             (
                 "Usage:\n  root matchall [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -11115,7 +11514,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/matchall_dup.json",
-            59,
+            60,
             ["matchall", "one", "one"],
             (
                 "Usage:\n  root matchall [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -11134,7 +11533,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/matchall_invalid.json",
-            59,
+            60,
             ["matchall", "one", "four"],
             (
                 "Usage:\n  root matchall [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -11153,7 +11552,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/matchall_ok.json",
-            59,
+            60,
             ["matchall", "one", "two"],
             'run: root matchall args=["one","two"]\n',
             "",
@@ -11169,7 +11568,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/max2_err.json",
-            59,
+            60,
             ["max2", "a", "b", "c"],
             (
                 "Usage:\n  root max2 [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -11188,7 +11587,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/max2_ok.json",
-            59,
+            60,
             ["max2", "a"],
             'run: root max2 args=["a"]\n',
             "",
@@ -11204,7 +11603,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/min1_err0.json",
-            59,
+            60,
             ["min1"],
             (
                 "Usage:\n  root min1 [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -11223,7 +11622,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/min2_err0.json",
-            59,
+            60,
             ["min2"],
             (
                 "Usage:\n  root min2 [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -11242,7 +11641,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/min2_err1.json",
-            59,
+            60,
             ["min2", "a"],
             (
                 "Usage:\n  root min2 [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -11261,7 +11660,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/min2_ok.json",
-            59,
+            60,
             ["min2", "a", "b", "c"],
             'run: root min2 args=["a","b","c"]\n',
             "",
@@ -11277,7 +11676,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/noargs_err.json",
-            59,
+            60,
             ["noargs", "illegal"],
             (
                 "Usage:\n  root noargs [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -11296,7 +11695,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/noargs_ok.json",
-            59,
+            60,
             ["noargs"],
             "run: root noargs args=[]\n",
             "",
@@ -11312,7 +11711,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/noargs_valid_err.json",
-            59,
+            60,
             ["noargs-valid", "one"],
             (
                 "Usage:\n  root noargs-valid [flags]\n\nFlags:\n  -h,"
@@ -11331,7 +11730,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/nodup_err.json",
-            59,
+            60,
             ["nodup", "a", "b", "a", "b"],
             (
                 "Usage:\n  root nodup [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -11350,7 +11749,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/nodup_ok.json",
-            59,
+            60,
             ["nodup", "a", "b"],
             'run: root nodup args=["a","b"]\n',
             "",
@@ -11366,7 +11765,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/onlyvalid_desc_value_err.json",
-            59,
+            60,
             ["onlyvalid", "one\tthe first"],
             (
                 "Usage:\n  root onlyvalid [flags]\n\nFlags:\n  -h, --help[=true|false] "
@@ -11385,7 +11784,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/onlyvalid_empty_valid.json",
-            59,
+            60,
             ["onlyvalid-empty", "anything"],
             'run: root onlyvalid-empty args=["anything"]\n',
             "",
@@ -11401,7 +11800,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/onlyvalid_err.json",
-            59,
+            60,
             ["onlyvalid", "four"],
             (
                 "Usage:\n  root onlyvalid [flags]\n\nFlags:\n  -h, --help[=true|false] "
@@ -11420,7 +11819,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/onlyvalid_ok.json",
-            59,
+            60,
             ["onlyvalid", "one", "two"],
             'run: root onlyvalid args=["one","two"]\n',
             "",
@@ -11436,7 +11835,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/range_err0.json",
-            59,
+            60,
             ["range"],
             (
                 "Usage:\n  root range [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -11455,7 +11854,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/range_err3.json",
-            59,
+            60,
             ["range", "a", "b", "c"],
             (
                 "Usage:\n  root range [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -11474,7 +11873,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/validators/root_unknown.json",
-            59,
+            60,
             ["nope"],
             "",
             (
@@ -14972,7 +15371,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/bad_child_flag.json",
-            55,
+            56,
             ["child", "--nope"],
             (
                 "Usage:\n  root child [flags]\n  root child [command]\n\nAvailable"
@@ -14993,7 +15392,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/bad_parent_flag.json",
-            55,
+            56,
             ["--nope", "child"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -15016,7 +15415,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/no_parent_flags.json",
-            55,
+            56,
             ["child", "x"],
             'run: root child args=["x"]\n',
             "",
@@ -15032,7 +15431,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/parent_flags.json",
-            55,
+            56,
             ["--str", "ok", "child", "-i", "3"],
             "run: root child args=[]\n",
             "",
@@ -15048,7 +15447,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/two_subcommands.json",
-            55,
+            56,
             ["-f", "child", "grand"],
             "run: root child grand args=[]\n",
             "",
@@ -15064,7 +15463,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case01.json",
-            57,
+            58,
             ["--namespace", "foo", "--unknown", "child", "--bar"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -15087,7 +15486,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case02.json",
-            57,
+            58,
             ["--namespace", "foo", "child", "--unknown", "--bar"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -15107,7 +15506,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case03.json",
-            57,
+            58,
             ["--namespace", "foo", "child", "--bar", "--unknown"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -15130,7 +15529,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case04.json",
-            57,
+            58,
             ["--unknown", "--namespace=foo", "child", "--bar"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -15150,7 +15549,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case05.json",
-            57,
+            58,
             ["--namespace=foo", "--unknown", "child", "--bar"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -15173,7 +15572,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case06.json",
-            57,
+            58,
             ["--namespace=foo", "child", "--unknown", "--bar"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -15193,7 +15592,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case07.json",
-            57,
+            58,
             ["--namespace=foo", "child", "--bar", "--unknown"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -15216,7 +15615,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case08.json",
-            57,
+            58,
             ["--unknown", "--namespace=foo", "child", "--bar=true"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -15236,7 +15635,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case09.json",
-            57,
+            58,
             ["--namespace=foo", "--unknown", "child", "--bar=true"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -15259,7 +15658,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case10.json",
-            57,
+            58,
             ["--namespace=foo", "child", "--unknown", "--bar=true"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -15279,7 +15678,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case11.json",
-            57,
+            58,
             ["--namespace=foo", "child", "--bar=true", "--unknown"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -15302,7 +15701,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/version_before_sub_no_version.json",
-            57,
+            58,
             ["--version", "child"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -15325,7 +15724,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/valid-args/alias_invalid.json",
-            58,
+            59,
             ["po"],
             (
                 "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]   help for"
@@ -15344,7 +15743,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/valid-args/valid.json",
-            58,
+            59,
             ["pod"],
             'run: root args=["pod"]\n',
             "",
@@ -15360,7 +15759,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-empty-name/help.json",
-            61,
+            62,
             ["--help"],
             (
                 "Usage:\n   [flags]\n\nFlags:\n  -h, --help[=true|false]      help for"
@@ -15380,7 +15779,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-nonbool/help.json",
-            62,
+            63,
             ["--help", "x"],
             (
                 '"help" flag declared as non-bool. Please correct your code\nUsage:\n '
@@ -15400,7 +15799,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-nonbool/run.json",
-            62,
+            63,
             ["a"],
             (
                 '"help" flag declared as non-bool. Please correct your code\nUsage:\n '
@@ -15420,7 +15819,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-nonbool/version.json",
-            62,
+            63,
             ["--version", "x"],
             (
                 '"help" flag declared as non-bool. Please correct your code\nUsage:\n '
@@ -15440,7 +15839,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-short-taken/help.json",
-            63,
+            64,
             ["--help"],
             (
                 "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help"
@@ -15460,7 +15859,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-short-taken/long.json",
-            63,
+            64,
             ["--version"],
             "root version 1.0.0\n",
             "",
@@ -15476,7 +15875,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-short-taken/short_is_verbose.json",
-            63,
+            64,
             ["-v"],
             "run: root args=[]\n",
             "",
@@ -15492,7 +15891,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-user-flag/help.json",
-            64,
+            66,
             ["--help"],
             (
                 "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help"
@@ -15511,7 +15910,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-user-flag/long.json",
-            64,
+            66,
             ["--version"],
             "root version 1.0.0\n",
             "",
@@ -15527,7 +15926,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-user-flag/short.json",
-            64,
+            66,
             ["-v"],
             (
                 "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help"
@@ -15546,7 +15945,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/help.json",
-            60,
+            61,
             ["--help"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -15569,7 +15968,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/help_cmd.json",
-            60,
+            61,
             ["help"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -15592,7 +15991,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/long.json",
-            60,
+            61,
             ["--version"],
             "root version 1.0.0\n",
             "",
@@ -15608,7 +16007,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/short.json",
-            60,
+            61,
             ["-v"],
             "root version 1.0.0\n",
             "",
@@ -15624,7 +16023,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/short_version_before_sub.json",
-            60,
+            61,
             ["-v", "sub"],
             "root version 1.0.0\n",
             "",
@@ -15640,7 +16039,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/sub_short_version_unknown.json",
-            60,
+            61,
             ["sub", "-v"],
             (
                 "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help"
@@ -15659,7 +16058,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/sub_version_unknown.json",
-            60,
+            61,
             ["sub", "--version"],
             (
                 "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help"
@@ -15678,7 +16077,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/vsub_help.json",
-            60,
+            61,
             ["vsub", "--help"],
             (
                 "Usage:\n  root vsub [flags]\n\nFlags:\n  -h, --help[=true|false]     "
@@ -15697,7 +16096,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/vsub_version.json",
-            60,
+            61,
             ["vsub", "--version"],
             "vsub version 2.0\n",
             "",
@@ -15713,7 +16112,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/with_arg.json",
-            60,
+            61,
             ["--version", "arg1"],
             "root version 1.0.0\n",
             "",
@@ -17054,6 +17453,25 @@ def w512_exec_cases_for(req: String) -> List[ExecCase]:
     if req == "COB-181":
         for c in all:
             if c.source == "exec/plugin/version.json":
+                out.append(c.copy())
+    if req == "COB-184":
+        for c in all:
+            if (
+                c.source == "exec/version-template/long.json"
+                or c.source == "exec/version-template/short.json"
+                or c.source == "exec/templates/child_help_inherits.json"
+                or c.source == "exec/templates/help.json"
+                or c.source == "exec/templates/usage_on_error.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-186":
+        for c in all:
+            if (
+                c.source == "exec/version-template/long.json"
+                or c.source == "exec/version-template/short.json"
+                or c.source == "exec/templates/help.json"
+                or c.source == "exec/templates/usage_on_error.json"
+            ):
                 out.append(c.copy())
     if req == "COB-188":
         for c in all:

@@ -339,6 +339,12 @@ def _build_fixture(fx: Fixture) raises -> CommandTree[NoState]:
         var id = CommandId(i)
         for fl in node.flags:
             _fx_define_flag(tree, id, fl.copy())
+        if node.templates[0] != "":
+            tree.set_help_template(id, node.templates[0])
+        if node.templates[1] != "":
+            tree.set_usage_template(id, node.templates[1])
+        if node.templates[2] != "":
+            tree.set_version_template(id, node.templates[2])
         for fg in node.flag_groups:
             var bar = fg.find("|")
             var fkind = String(fg[byte=0:bar])
@@ -2232,17 +2238,15 @@ def test_COB_411_no_any_typed_values() raises:
     assert_equal(ctx.value("k"), Optional[String]("v"))
 
 
-def test_COB_412_default_output_without_template_engine() raises:
-    # The default help/usage/version rendering never touches a
-    # template; a custom template raises TEMPLATE_UNSUPPORTED (COB-186
-    # support) and the core imports no template module (there is none
-    # in src/ until W5.14).
+def test_COB_412_custom_help_template_renders() raises:
+    # COB-184: a custom help template renders through the template engine.
     var fx = _fx_by_name("minimal")
     var tree = _build_fixture(fx)
     var root = tree.root()
     tree.set_help_template(root, "WORKS {{.UseLine}}\n")
     tree.set_args(root, [String("--help")])
     tree.set_out(root, Sink.to_buffer())
+    var tbuf = tree.node(root)[].out.value()
 
     @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
@@ -2259,8 +2263,9 @@ def test_COB_412_default_output_without_template_engine() raises:
         _fx_init_fin(tag, state)
 
     var res = tree.execute_c[hook, ferr, fin]()
-    assert_true(res.error != None)
-    assert_true(res.error[].kind == ErrorKind.TEMPLATE_UNSUPPORTED)
+    # The template engine now exists (COB-184): the custom help renders.
+    assert_true(res.error == None)
+    assert_true(tbuf.text().startswith("WORKS "))
 
 
 def test_COB_413_trees_are_independent() raises:

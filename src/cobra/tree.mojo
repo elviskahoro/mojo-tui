@@ -52,6 +52,7 @@ from tui.pflag.flagset import Flag
 from tui.pflag.values import fv_is_bool_flag, fv_string, fv_type_name
 
 from tui.cobra.args import ArgsRule, valid_arg_value
+from tui.cobra.template import render as render_template
 from tui.cobra.support import (
     BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION,
     MUTUALLY_EXCLUSIVE_ANNOTATION,
@@ -2108,16 +2109,63 @@ struct CommandTree[S: AppState](Movable):
         var w = self.out_or_stderr(id)
         return self._default_usage(id, w)
 
+    def _nearest_template(self, id: CommandId, which: Int) -> Optional[String]:
+        """The nearest custom template up the parent chain (COB-186/190):
+        0 help, 1 usage, 2 version."""
+        var cur = id
+        while True:
+            var np = self.node(cur)
+            var t = Optional[String](None)
+            if which == 0:
+                t = np[].help_template
+            elif which == 1:
+                t = np[].usage_template
+            else:
+                t = np[].version_template
+            if t != None:
+                return t
+            if np[].parent.is_none():
+                return Optional[String](None)
+            cur = np[].parent
+
+    def _template_vars(mut self, id: CommandId) raises -> Dict[String, String]:
+        """The command fields a custom template may read (COB-184)."""
+        var np = self.node(id)
+        var v = Dict[String, String]()
+        v["UseLine"] = self.use_line(id)
+        v["Version"] = np[].cmd.version
+        v["Name"] = self.name(id)
+        v["CommandPath"] = self.command_path(id)
+        v["Short"] = np[].cmd.short
+        v["Long"] = np[].cmd.long
+        v["Example"] = np[].cmd.example
+        v["Runnable"] = "true" if self.runnable(id) else ""
+        v["HasExample"] = "true" if self.has_example(id) else ""
+        v["HasSubCommands"] = "true" if self.has_sub_commands(id) else ""
+        v["HasAvailableSubCommands"] = "true" if self.has_available_sub_commands(
+            id
+        ) else ""
+        v["HasAvailableFlags"] = "true" if self.has_available_flags(id) else ""
+        v["DisplayName"] = self.display_name(id)
+        return v^
+
+    def _render_template(
+        mut self, id: CommandId, tpl: String, w: Sink
+    ) raises -> Optional[CobraError]:
+        try:
+            w.write(render_template(tpl, self._template_vars(id)))
+        except e:
+            return Optional[CobraError](
+                CobraError(ErrorKind.TEMPLATE_UNSUPPORTED, String(e))
+            )
+        return Optional[CobraError](None)
+
     def _default_usage(mut self, id: CommandId, w: Sink) raises -> Optional[CobraError]:
         """COB-174: byte-identical port of cobra's defaultUsageFunc."""
         var np = self.node(id)
-        if np[].usage_template != None:
-            return Optional[CobraError](
-                CobraError(
-                    ErrorKind.TEMPLATE_UNSUPPORTED,
-                    "cobra: usage templates land with W5.14 (COB-186)",
-                )
-            )
+        var ut = self._nearest_template(id, 1)
+        if ut != None:
+            return self._render_template(id, ut.value(), w)
         w.write("Usage:")
         if self.runnable(id):
             w.write("\n  " + self.use_line(id))
@@ -2225,13 +2273,9 @@ struct CommandTree[S: AppState](Movable):
         """COB-173: long or short text (trailing whitespace stripped),
         then the usage string when runnable or with children."""
         var np = self.node(id)
-        if np[].help_template != None:
-            return Optional[CobraError](
-                CobraError(
-                    ErrorKind.TEMPLATE_UNSUPPORTED,
-                    "cobra: help templates land with W5.14 (COB-186)",
-                )
-            )
+        var ht = self._nearest_template(id, 0)
+        if ht != None:
+            return self._render_template(id, ht.value(), w)
         var text = np[].cmd.long
         if text == "":
             text = np[].cmd.short
@@ -2246,6 +2290,12 @@ struct CommandTree[S: AppState](Movable):
         """COB-190 support (W5.14 owns the template engine and the
         empty-name deviation COB-179)."""
         var np = self.node(id)
+        var vt = self._nearest_template(id, 2)
+        if vt != None:
+            var err = self._render_template(id, vt.value(), w)
+            if err != None:
+                self.println(id, err.value().message)
+            return
         w.write(self.display_name(id) + " version " + np[].cmd.version + "\n")
 
     # -- default commands (COB-042 steps 3/5/6, COB-049) ----------------------
