@@ -252,8 +252,12 @@ struct CompletionOptions(Copyable, ImplicitlyCopyable, Movable):
     var disable_no_desc_flag: Bool
     var disable_descriptions: Bool
     var hidden_default_cmd: Bool
+    var has_default_directive: Bool
+    var default_directive: Int
 
     def __init__(out self):
+        self.has_default_directive = False
+        self.default_directive = 0
         self.disable_default_cmd = False
         self.disable_no_desc_flag = False
         self.disable_descriptions = False

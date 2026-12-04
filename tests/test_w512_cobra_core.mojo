@@ -41,6 +41,7 @@ Deferred (listed in docs/decisions/w5-12-cobra-core.md): exec/simple/**
 """
 
 from std.collections import Dict, List
+from std.os import setenv, unsetenv
 from std.memory import ArcPointer
 from std.testing import TestSuite, assert_equal, assert_true
 
@@ -310,6 +311,20 @@ def _fx_define_flag(mut tree: CommandTree[NoState], id: CommandId, fl: FxFlag) r
             tree.mark_persistent_flag_required(id, fl.name)
         else:
             tree.mark_flag_required(id, fl.name)
+    if fl.has_exts:
+        var fsx = tree.persistent_flags(id) if fl.persistent else tree.flags(id)
+        _ = fsx[].set_annotation(
+            fl.name, "cobra_annotation_bash_completion_filename_extensions", fl.exts
+        )
+    if fl.dirname:
+        var fsd = tree.persistent_flags(id) if fl.persistent else tree.flags(id)
+        _ = fsd[].set_annotation(
+            fl.name,
+            "cobra_annotation_bash_completion_subdirs_in_dir",
+            List[String](),
+        )
+    if fl.completion != "":
+        tree.register_flag_completion(id, fl.name, fl.completion)
 
 
 def _build_fixture(fx: Fixture) raises -> CommandTree[NoState]:
@@ -339,6 +354,25 @@ def _build_fixture(fx: Fixture) raises -> CommandTree[NoState]:
         var id = CommandId(i)
         for fl in node.flags:
             _fx_define_flag(tree, id, fl.copy())
+        if node.valid_args_fn != "":
+            tree.node(id)[].cmd.valid_args_function = node.valid_args_fn
+        for co in node.comp_opts:
+            var kv = co.split("=")
+            var ck = String(kv[0])
+            var cv = atol(String(kv[1]))
+            var cop = tree.node(id)[].cmd.completion_options
+            if ck == "disable_default_cmd":
+                cop.disable_default_cmd = cv != 0
+            elif ck == "disable_no_desc_flag":
+                cop.disable_no_desc_flag = cv != 0
+            elif ck == "disable_descriptions":
+                cop.disable_descriptions = cv != 0
+            elif ck == "hidden_default_cmd":
+                cop.hidden_default_cmd = cv != 0
+            elif ck == "default_shell_comp_directive":
+                cop.has_default_directive = True
+                cop.default_directive = cv
+            tree.node(id)[].cmd.completion_options = cop
         if node.templates[0] != "":
             tree.set_help_template(id, node.templates[0])
         if node.templates[1] != "":
@@ -486,6 +520,18 @@ def _want_changed(c: ExecCase, mut tree: CommandTree[NoState], id: CommandId) ra
 
 
 def _run_exec_case(c: ExecCase, fxs: List[Fixture]) raises:
+    for kv in c.env:
+        var pair = kv.split("=", 1)
+        _ = setenv(String(pair[0]), String(pair[1]), True)
+    try:
+        _run_exec_case_inner(c, fxs)
+    finally:
+        for kv in c.env:
+            var pair = kv.split("=", 1)
+            _ = unsetenv(String(pair[0]))
+
+
+def _run_exec_case_inner(c: ExecCase, fxs: List[Fixture]) raises:
     var fx = fxs[c.fixture].copy()
     var tree = _build_fixture(fx^)
     var outb = Sink.to_buffer()
@@ -2381,6 +2427,27 @@ def test_COB_152_unknown_flag_in_group() raises:
             ),
         )
     assert_true(failed)
+
+
+def test_COB_280_292_complete_goldens() raises:
+    """COB-280..297: every complete/** golden runs through `__complete`;
+    failures are listed together (and must match COMPLETE_KNOWN_FAILURES)."""
+    var fxs = w512_fixtures()
+    var failed = List[String]()
+    var ran = 0
+    for c in w512_exec_cases():
+        if not c.source.startswith("complete/"):
+            continue
+        ran += 1
+        try:
+            _run_exec_case(c, fxs)
+        except e:
+            failed.append(c.source + " :: " + String(e).split("\n")[0])
+    assert_true(ran > 0)
+    var report = String()
+    for f in failed:
+        report += f + "\n"
+    assert_equal(report, "")
 
 
 def test_COB_150_support_required_flags() raises:
