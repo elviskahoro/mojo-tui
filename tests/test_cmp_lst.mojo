@@ -249,5 +249,27 @@ def test_cmp_lst_item_ops() raises:
     assert_equal(len(l.items), 2)
 
 
+def test_cmp_lst_017_unsorted_filter_kind() raises:
+    """CMP-LST-017 (#123): the filter choice is data; the unsorted kind keeps
+    source order while the default sorts by score."""
+    from tui.bubbles.list import FILTER_UNSORTED
+
+    var d = new_list(25, 40, 20)
+    d.set_filter_text("an")
+    var u = new_list(25, 40, 20)
+    u.filter_kind = FILTER_UNSORTED
+    u.set_filter_text("an")
+    var du = d.visible_items()
+    var uu = u.visible_items()
+    # fuzzy_filter_ranks.json, term "an": unsorted [3,9,11,21,23], sorted
+    # [21,3,9,11,23] (indexes into the 25 fruit names).
+    assert_equal(len(du), 5)
+    assert_equal(len(uu), 5)
+    assert_equal(uu[0].title, "Banana")
+    assert_equal(uu[3].title, "Mango")
+    assert_equal(du[0].title, "Mango")
+    assert_equal(du[1].title, "Banana")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

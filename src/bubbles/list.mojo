@@ -12,7 +12,7 @@ from std.collections import List
 
 from tui.bubbles.help import Help as HelpModel
 from tui.bubbles.key import Binding
-from tui.bubbles.fuzzy import find as fuzzy_find
+from tui.bubbles.fuzzy import find as fuzzy_find, find_no_sort as fuzzy_find_no_sort
 from tui.bubbles.paginator import DOTS, ARABIC, Paginator
 from tui.bubbles.textinput import TextInput
 from tui.style import (
@@ -26,6 +26,9 @@ from tui.style import (
 )
 from tui.style.borders import normal_border
 from tui.style.style import LEFT
+
+comptime FILTER_DEFAULT = 0
+comptime FILTER_UNSORTED = 1
 
 comptime UNFILTERED = 0
 comptime FILTERING = 1
@@ -204,6 +207,7 @@ struct List_(Movable):
     var help: HelpModel
     var paginator: Paginator
     var infinite_scrolling: Bool
+    var filter_kind: Int
     var additional_short_help: List[Binding]
     var additional_full_help: List[Binding]
     var _disable_quit: Bool
@@ -244,6 +248,7 @@ struct List_(Movable):
         self.paginator.active_dot = self.styles.active_dot.copy().render()
         self.paginator.inactive_dot = self.styles.inactive_dot.copy().render()
         self.infinite_scrolling = False
+        self.filter_kind = FILTER_DEFAULT
         self.additional_short_help = List[Binding]()
         self.additional_full_help = List[Binding]()
         self._disable_quit = False
@@ -635,6 +640,8 @@ struct List_(Movable):
         for it in self.items:
             targets.append(it.filter_value())
         var found = fuzzy_find(self.filter_input.value(), targets)
+        if self.filter_kind == FILTER_UNSORTED:
+            found = fuzzy_find_no_sort(self.filter_input.value(), targets)
         self._filtered_index = List[Int]()
         self._filtered_matches = List[List[Int]]()
         for m in found:
