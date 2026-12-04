@@ -44,6 +44,8 @@ GOLDEN = ROOT / "tests" / "goldens" / "cobra"
 # the W5.12 core implements; their formal ownership stays with
 # W5.13/W5.14 (docs/decisions/w5-12-cobra-core.md).
 EXEC_DIRS = [
+    "version-template",
+    "templates",
     "onlyvalid-suggest",
     "validators",
     "flaggroups-all-set-ok",
@@ -289,6 +291,9 @@ COMMAND_KEYS = {
     "arg_aliases",
     "bash_completion_function",
     "groups",
+    "help_template",
+    "usage_template",
+    "version_template",
     "flags",
     "flag_groups",
     "commands",
@@ -524,6 +529,7 @@ def main() -> int:
     w("    var groups_titles: List[String]")
     w("    var flags: List[FxFlag]")
     w("    var flag_groups: List[String]")
+    w("    var templates: List[String]  # help|usage|version, \"\" when unset")
     w("")
     w("")
     w("@fieldwise_init")
@@ -672,6 +678,12 @@ def main() -> int:
             g["kind"] + "|" + " ".join(g["flags"]) for g in node.get("flag_groups", [])
         ]
         out.append(f"    {list_str(fgs)},")
+        tpls = [
+            node.get("help_template", ""),
+            node.get("usage_template", ""),
+            node.get("version_template", ""),
+        ]
+        out.append(f"    {list_str(tpls)},")
         out.append(")")
         return out
 
