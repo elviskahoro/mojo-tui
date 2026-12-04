@@ -110,7 +110,7 @@ def _title(name: String) -> String:
 
 
 def _flag_desc(f: FlagRow) -> String:
-    var desc = title_first_word(f.usage)
+    var desc = title_first_word(f.usage)  # only the first word of line 0
     var d = f.def_value
     if d != "" and d != "false" and d != "0" and d != "[]":
         desc += " (" + d + ")"
@@ -124,7 +124,23 @@ def _flag_key(f: FlagRow) -> String:
 
 
 def _row(key: String, desc: String, space: Int, t: WidthTables) -> String:
-    return "    " + key + _spaces(space - string_width(t, key)) + desc + "\n"
+    if not ("\n" in desc):
+        return "    " + key + _spaces(space - string_width(t, key)) + desc + "\n"
+    # CLI-166: multi-line blocks are right-padded to the widest line and
+    # continuation lines are indented to the description column.
+    var lines = desc.split("\n")
+    var widest = 0
+    for l in lines:
+        widest = max(widest, string_width(t, String(l)))
+    var out = String()
+    for i in range(len(lines)):
+        var l = String(lines[i])
+        var padded = l + _spaces(widest - string_width(t, l))
+        if i == 0:
+            out += "    " + key + _spaces(space - string_width(t, key)) + padded + "\n"
+        else:
+            out += _spaces(4 + space) + padded + "\n"
+    return out
 
 
 def _trim(s: String) -> String:
