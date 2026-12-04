@@ -44,6 +44,7 @@ GOLDEN = ROOT / "tests" / "goldens" / "cobra"
 # the W5.12 core implements; their formal ownership stays with
 # W5.13/W5.14 (docs/decisions/w5-12-cobra-core.md).
 EXEC_DIRS = [
+    "simple",
     "allowlist",
     "case-insensitive",
     "case-sensitive",
@@ -106,6 +107,12 @@ FIND_DIRS = {
 }
 
 AVAILABLE_KINDS = {
+    "float64",
+    "duration",
+    "stringSlice",
+    "stringArray",
+    "intSlice",
+    "stringToString",
     "bool",
     "count",
     "string",
@@ -137,6 +144,11 @@ ZERO_DEFAULT = {
     "uint32": "0",
     "uint64": "0",
     "float64": "0",
+    "duration": "0s",
+    "stringSlice": "",
+    "stringArray": "",
+    "intSlice": "",
+    "stringToString": "",
 }
 
 

@@ -2781,28 +2781,18 @@ def _levenshtein(s: String, t: String, ignore_case: Bool) -> Int:
 
 
 def _go_quote_slice(args: List[String]) -> String:
-    """Go's %#q of a []string: [`a` `b`] when every element is
-    backquote-safe, else double-quoted."""
-    var all_simple = True
-    for a in args:
-        if not _backquote_safe(a):
-            all_simple = False
-            break
-    if all_simple:
-        var out = "["
-        for i in range(len(args)):
-            if i > 0:
-                out += " "
-            out += "`" + args[i] + "`"
-        out += "]"
-        return out
-    var out2 = "["
+    """Go's %#q of a []string: each element is backquoted when it can be,
+    else double-quoted (decided per element)."""
+    var out = "["
     for i in range(len(args)):
         if i > 0:
-            out2 += " "
-        out2 += go_quote(args[i])
-    out2 += "]"
-    return out2
+            out += " "
+        if _backquote_safe(args[i]):
+            out += "`" + args[i] + "`"
+        else:
+            out += go_quote(args[i])
+    out += "]"
+    return out
 
 
 def _backquote_safe(s: String) -> Bool:
