@@ -6,6 +6,8 @@ from std.collections import Dict
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles import Progress, format_percent
+from tui.bubbles.progress import ColorFunc, CF_THRESHOLDS
+from tui.style import color
 from tui.term.seq import strip
 
 from tests.bubbles_progress_data import (
@@ -128,6 +130,43 @@ def test_cmp_prg_blend() raises:
         zero.with_default_blend()
         zero.with_colors()
         check("blend_then_zero_colours_" + t, zero.view_as(pct(t)), gs)
+
+
+def rgb_func() raises -> ColorFunc:
+    var f = ColorFunc()
+    f.kind = CF_THRESHOLDS
+    f.bounds.append(0.3)
+    f.bounds.append(0.7)
+    f.colors.append(color("#FF0000"))
+    f.colors.append(color("#00FF00"))
+    f.colors.append(color("#0000FF"))
+    return f^
+
+
+def test_cmp_prg_color_func() raises:
+    """CMP-PRG-004, 005, 013, 014: colour function kinds, half and full block,
+    and a later 2-colour `with_colors` not clearing it."""
+    var gs = load()
+    var toks = List[String]()
+    toks.append("0p25")
+    toks.append("0p5")
+    toks.append("1")
+    for t in toks:
+        var half = Progress()
+        half.with_color_func(rgb_func())
+        half.set_width(20)
+        check("colorfunc_halfblock_w20_" + t, half.view_as(pct(t)), gs)
+        var full = Progress()
+        full.with_color_func(rgb_func())
+        full.set_width(20)
+        full.full = "█"
+        full.empty = "░"
+        check("colorfunc_fullblock_w20_" + t, full.view_as(pct(t)), gs)
+        var both = Progress()
+        both.with_color_func(rgb_func())
+        both.with_colors(color("#ff0000"), color("#0000ff"))
+        both.set_width(20)
+        check("colorfunc_then_blend_" + t, both.view_as(pct(t)), gs)
 
 
 def test_cmp_prg_format_percent() raises:
