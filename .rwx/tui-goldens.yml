@@ -46,19 +46,6 @@ base:
 tool-cache:
   vault: default
 
-aliases:
-  gen: &gen
-    use: go-modules
-    run: |
-      OUT="$PWD/regenerated"; mkdir -p "$OUT"
-      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
-      cd tests/goldens/gen
-      go vet "./cmd/$LIB/..."
-      go run "./cmd/$LIB" -out "$OUT/$LIB"
-      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
-        head -200 "$OUT/$LIB.diff"; exit 1; }
-      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
-
 tasks:
   - key: code
     call: git/clone 2.4.1
@@ -105,7 +92,15 @@ tasks:
       path: upstream/fang
 
   - key: ultraviolet
-    <<: *gen
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
+        head -200 "$OUT/$LIB.diff"; exit 1; }
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     use: [go-modules, src-ultraviolet]
     filter:
       - tests/goldens/gen/go.mod
@@ -121,7 +116,15 @@ tasks:
           path: regenerated/ultraviolet-goldens.tgz
 
   - key: bubbletea
-    <<: *gen
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
+        head -200 "$OUT/$LIB.diff"; exit 1; }
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     use: [go-modules, src-bubbletea]
     filter:
       - tests/goldens/gen/go.mod
@@ -137,7 +140,16 @@ tasks:
           path: regenerated/bubbletea-goldens.tgz
 
   - key: bubbles
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
+        head -200 "$OUT/$LIB.diff"; exit 1; }
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
@@ -151,7 +163,16 @@ tasks:
           path: regenerated/bubbles-goldens.tgz
 
   - key: lipgloss
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
+        head -200 "$OUT/$LIB.diff"; exit 1; }
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
@@ -165,7 +186,16 @@ tasks:
           path: regenerated/lipgloss-goldens.tgz
 
   - key: tone
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
+        head -200 "$OUT/$LIB.diff"; exit 1; }
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
@@ -179,7 +209,16 @@ tasks:
           path: regenerated/tone-goldens.tgz
 
   - key: log
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
+        head -200 "$OUT/$LIB.diff"; exit 1; }
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
@@ -193,7 +232,16 @@ tasks:
           path: regenerated/log-goldens.tgz
 
   - key: huh
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
+        head -200 "$OUT/$LIB.diff"; exit 1; }
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
@@ -207,7 +255,15 @@ tasks:
           path: regenerated/huh-goldens.tgz
 
   - key: fang
-    <<: *gen
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
+        head -200 "$OUT/$LIB.diff"; exit 1; }
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     use: [go-modules, src-fang]
     filter:
       - tests/goldens/gen/go.mod
@@ -223,7 +279,16 @@ tasks:
           path: regenerated/fang-goldens.tgz
 
   - key: cobra
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
+        head -200 "$OUT/$LIB.diff"; exit 1; }
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
@@ -237,7 +302,16 @@ tasks:
           path: regenerated/cobra-goldens.tgz
 
   - key: pflag
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
+        head -200 "$OUT/$LIB.diff"; exit 1; }
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
