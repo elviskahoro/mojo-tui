@@ -119,8 +119,6 @@ EXCLUDE_FILES = {
     # W5.15 (COB-261/262/263): the completion command's creation logic
     # is implemented, but these rows execute/complete against the
     # default completion command's shell generators.
-    "exec/minimal/completion_bash_explicit.json",
-    "exec/minimal/completion_word_is_arg.json",
 }
 
 # find golden directories and the fixture each implies.
