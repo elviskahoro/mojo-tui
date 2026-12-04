@@ -40,7 +40,7 @@ Deferred (listed in docs/decisions/w5-12-cobra-core.md): exec/simple/**
   exec/groups*/help/**/usage/**/misc/**/scripts/**/docs/** (W5.14/15/17).
 """
 
-from std.collections import List
+from std.collections import Dict, List
 from std.memory import ArcPointer
 from std.testing import TestSuite, assert_equal, assert_true
 
@@ -82,6 +82,7 @@ from tui.pflag import (
     ParseErrorsAllowlist,
     UnknownFlagsHandling,
 )
+from tui.gocompat import parse_duration
 from tui.pflag.values import fv_string, fv_type_name, go_quote
 
 from w512_cobra_data import (
@@ -222,6 +223,38 @@ def _fx_define_flag(mut tree: CommandTree[NoState], id: CommandId, fl: FxFlag) r
             _ = tree.persistent_flags(id)[].int(fl.name, v, fl.usage, fl.short)
         else:
             _ = tree.flags(id)[].int(fl.name, v, fl.usage, fl.short)
+    elif fl.kind == "float64":
+        var fv = atof(fl.default) if fl.default != "" else 0.0
+        if fl.persistent:
+            _ = tree.persistent_flags(id)[].float64(fl.name, fv, fl.usage, fl.short)
+        else:
+            _ = tree.flags(id)[].float64(fl.name, fv, fl.usage, fl.short)
+    elif fl.kind == "duration":
+        var dd = parse_duration(fl.default if fl.default != "" else "0s")
+        if fl.persistent:
+            _ = tree.persistent_flags(id)[].duration(fl.name, dd[0], fl.usage, fl.short)
+        else:
+            _ = tree.flags(id)[].duration(fl.name, dd[0], fl.usage, fl.short)
+    elif fl.kind == "stringSlice" or fl.kind == "stringArray":
+        var sv = List[String]()
+        if fl.default != "":
+            for part in fl.default.split(","):
+                sv.append(String(part))
+        var fs = tree.persistent_flags(id) if fl.persistent else tree.flags(id)
+        if fl.kind == "stringSlice":
+            _ = fs[].string_slice(fl.name, sv, fl.usage, fl.short)
+        else:
+            _ = fs[].string_array(fl.name, sv, fl.usage, fl.short)
+    elif fl.kind == "intSlice":
+        var iv = List[Int]()
+        if fl.default != "":
+            for part in fl.default.split(","):
+                iv.append(atol(String(part)))
+        var fs2 = tree.persistent_flags(id) if fl.persistent else tree.flags(id)
+        _ = fs2[].int_slice(fl.name, iv, fl.usage, fl.short)
+    elif fl.kind == "stringToString":
+        var fs3 = tree.persistent_flags(id) if fl.persistent else tree.flags(id)
+        _ = fs3[].string_to_string(fl.name, Dict[String, String](), fl.usage, fl.short)
     else:
         raise Error("unsupported flag kind in fixture data: " + fl.kind)
     if fl.has_no_opt:

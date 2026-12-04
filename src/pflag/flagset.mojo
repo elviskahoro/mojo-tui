@@ -2055,7 +2055,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[Int]]:
-        return self.add[KIntSlice](name, default_value, usage, short)
+        return self.add[KIntSlice](name, default_value.copy(), usage, short)
 
     def int_slice_var(
         mut self,
@@ -2226,7 +2226,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[String]]:
-        return self.add[KStringSlice](name, default_value, usage, short)
+        return self.add[KStringSlice](name, default_value.copy(), usage, short)
 
     def string_slice_var(
         mut self,
@@ -2245,7 +2245,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[String]]:
-        return self.add[KStringArray](name, default_value, usage, short)
+        return self.add[KStringArray](name, default_value.copy(), usage, short)
 
     def string_array_var(
         mut self,

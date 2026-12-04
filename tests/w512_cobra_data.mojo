@@ -133,7 +133,8 @@ struct FindCase(Copyable, Movable):
 def w512_fixtures() -> List[Fixture]:
     var out = List[Fixture]()
     out.append(
-        Fixture("allowlist",
+        Fixture(
+            "allowlist",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -172,8 +173,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "child",
@@ -210,8 +210,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "sibling",
@@ -248,13 +247,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("case-insensitive",
+        Fixture(
+            "case-insensitive",
             FxConfig(False, True, True, False),
             [
                 FxNode(
@@ -293,8 +292,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "child",
@@ -331,8 +329,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     1,
                     "GrandChild",
@@ -369,13 +366,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("case-sensitive",
+        Fixture(
+            "case-sensitive",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -414,8 +411,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "child",
@@ -452,8 +448,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     1,
                     "GrandChild",
@@ -490,13 +485,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("deprecated",
+        Fixture(
+            "deprecated",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -534,11 +529,51 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("old", "", "string", "", "old flag", "", False, False, False, "use --new", "", False),
-        FxFlag("new", "", "string", "", "new flag", "", False, False, False, "", "", False),
-        FxFlag("both", "b", "bool", "false", "short deprecated", "", False, False, False, "", "use --both", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "old",
+                            "",
+                            "string",
+                            "",
+                            "old flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "use --new",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "new",
+                            "",
+                            "string",
+                            "",
+                            "new flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "both",
+                            "b",
+                            "bool",
+                            "false",
+                            "short deprecated",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "use --both",
+                            False,
+                        ),
+                    ],
+                ),
                 FxNode(
                     0,
                     "olds",
@@ -575,8 +610,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "news",
@@ -613,13 +647,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("disable-flag-parsing",
+        Fixture(
+            "disable-flag-parsing",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -657,10 +691,37 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("req", "", "string", "", "required persistent", "", False, True, False, "", "", True),
-        FxFlag("pv", "", "bool", "false", "", "", False, True, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "req",
+                            "",
+                            "string",
+                            "",
+                            "required persistent",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            True,
+                        ),
+                        FxFlag(
+                            "pv",
+                            "",
+                            "bool",
+                            "false",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                ),
                 FxNode(
                     0,
                     "raw",
@@ -697,13 +758,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("empty-use",
+        Fixture(
+            "empty-use",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -742,8 +803,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "sub",
@@ -780,13 +840,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("errprefix",
+        Fixture(
+            "errprefix",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -825,8 +885,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "sub",
@@ -863,8 +922,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "plain",
@@ -901,13 +959,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("find",
+        Fixture(
+            "find",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -945,10 +1003,37 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("foo", "f", "string", "", "", "", False, True, False, "", "", False),
-        FxFlag("bar", "b", "string", "something", "", "", False, True, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "foo",
+                            "f",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "bar",
+                            "b",
+                            "string",
+                            "something",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                ),
                 FxNode(
                     0,
                     "child",
@@ -985,13 +1070,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("flagerror",
+        Fixture(
+            "flagerror",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -1029,14 +1114,29 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("help", "", "bool", "false", "help for c", "", False, False, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "help",
+                            "",
+                            "bool",
+                            "false",
+                            "help for c",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                ),
             ],
         )
     )
     out.append(
-        Fixture("groups-wrong",
+        Fixture(
+            "groups-wrong",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -1075,8 +1175,7 @@ def w512_fixtures() -> List[Fixture]:
                     ["g1"],
                     ["G1"],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "a",
@@ -1113,13 +1212,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("groups-wrong-completion",
+        Fixture(
+            "groups-wrong-completion",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -1158,8 +1257,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "a",
@@ -1196,13 +1294,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("groups-wrong-help",
+        Fixture(
+            "groups-wrong-help",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -1241,8 +1339,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "a",
@@ -1279,13 +1376,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("groups-wrong-nested",
+        Fixture(
+            "groups-wrong-nested",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -1324,8 +1421,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "a",
@@ -1362,8 +1458,7 @@ def w512_fixtures() -> List[Fixture]:
                     ["g1"],
                     ["G1"],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     1,
                     "b",
@@ -1400,13 +1495,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("help-topics",
+        Fixture(
+            "help-topics",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -1445,8 +1540,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "topic",
@@ -1483,8 +1577,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "group",
@@ -1521,8 +1614,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     2,
                     "leaf",
@@ -1559,8 +1651,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "cmd",
@@ -1597,13 +1688,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("hooks",
+        Fixture(
+            "hooks",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -1642,8 +1733,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "child",
@@ -1680,8 +1770,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     1,
                     "grandchild",
@@ -1718,8 +1807,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "fail",
@@ -1756,8 +1844,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "runfail",
@@ -1794,8 +1881,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "args",
@@ -1832,13 +1918,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("hooks-traverse",
+        Fixture(
+            "hooks-traverse",
             FxConfig(False, True, False, True),
             [
                 FxNode(
@@ -1877,8 +1963,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "child",
@@ -1915,8 +2000,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     1,
                     "grandchild",
@@ -1953,8 +2037,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "fail",
@@ -1991,8 +2074,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "runfail",
@@ -2029,8 +2111,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "args",
@@ -2067,13 +2148,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("minimal",
+        Fixture(
+            "minimal",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -2112,13 +2193,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("nested",
+        Fixture(
+            "nested",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -2156,12 +2237,65 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("verbose", "v", "bool", "false", "verbose output", "", False, True, False, "", "", False),
-        FxFlag("config", "c", "string", "", "config `file`", "", False, True, False, "", "", False),
-        FxFlag("bar", "", "bool", "false", "parent bar usage", "", False, True, False, "", "", False),
-        FxFlag("local", "l", "string", "", "root-only local flag", "", False, False, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "verbose",
+                            "v",
+                            "bool",
+                            "false",
+                            "verbose output",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "config",
+                            "c",
+                            "string",
+                            "",
+                            "config `file`",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "bar",
+                            "",
+                            "bool",
+                            "false",
+                            "parent bar usage",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "local",
+                            "l",
+                            "string",
+                            "",
+                            "root-only local flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                ),
                 FxNode(
                     0,
                     "parent",
@@ -2197,10 +2331,37 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("pflag", "p", "int", "1", "parent persistent", "", False, True, False, "", "", False),
-        FxFlag("foo", "", "bool", "false", "parent foo usage", "", False, False, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "pflag",
+                            "p",
+                            "int",
+                            "1",
+                            "parent persistent",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "foo",
+                            "",
+                            "bool",
+                            "false",
+                            "parent foo usage",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                ),
                 FxNode(
                     1,
                     "child [file]",
@@ -2236,11 +2397,51 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("baz", "", "bool", "false", "child baz usage", "", False, False, False, "", "", False),
-        FxFlag("foo", "", "bool", "false", "child foo usage", "", False, False, False, "", "", False),
-        FxFlag("config", "", "string", "child.yaml", "shadows root config", "", False, False, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "baz",
+                            "",
+                            "bool",
+                            "false",
+                            "child baz usage",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "foo",
+                            "",
+                            "bool",
+                            "false",
+                            "child foo usage",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "config",
+                            "",
+                            "string",
+                            "child.yaml",
+                            "shadows root config",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                ),
                 FxNode(
                     0,
                     "other",
@@ -2277,13 +2478,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("noopt",
+        Fixture(
+            "noopt",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -2321,10 +2522,37 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("color", "c", "string", "auto", "colour mode", "always", True, True, False, "", "", False),
-        FxFlag("quiet", "q", "bool", "false", "quiet", "", False, True, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "color",
+                            "c",
+                            "string",
+                            "auto",
+                            "colour mode",
+                            "always",
+                            True,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "quiet",
+                            "q",
+                            "bool",
+                            "false",
+                            "quiet",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                ),
                 FxNode(
                     0,
                     "sub",
@@ -2361,8 +2589,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "always",
@@ -2399,13 +2626,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("plugin",
+        Fixture(
+            "plugin",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -2444,8 +2671,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "sub [arg]",
@@ -2482,13 +2708,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("plugin-empty-display",
+        Fixture(
+            "plugin-empty-display",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -2527,13 +2753,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("prefix",
+        Fixture(
+            "prefix",
             FxConfig(True, True, False, False),
             [
                 FxNode(
@@ -2572,8 +2798,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "aCmd",
@@ -2610,8 +2835,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "echo",
@@ -2648,8 +2872,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "status",
@@ -2686,8 +2909,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "start",
@@ -2724,13 +2946,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("required",
+        Fixture(
+            "required",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -2768,12 +2990,65 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("foo2", "", "string", "", "", "", False, True, False, "", "", True),
-        FxFlag("foo1", "", "string", "", "", "", False, True, False, "", "", True),
-        FxFlag("bar2", "", "string", "", "", "", False, False, False, "", "", True),
-        FxFlag("bar1", "", "string", "", "", "", False, False, False, "", "", True)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "foo2",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            True,
+                        ),
+                        FxFlag(
+                            "foo1",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            True,
+                        ),
+                        FxFlag(
+                            "bar2",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            True,
+                        ),
+                        FxFlag(
+                            "bar1",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            True,
+                        ),
+                    ],
+                ),
                 FxNode(
                     0,
                     "child",
@@ -2810,8 +3085,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "raw",
@@ -2848,13 +3122,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("silence",
+        Fixture(
+            "silence",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -2893,8 +3167,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "sub",
@@ -2931,13 +3204,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("silence-usage",
+        Fixture(
+            "silence-usage",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -2976,8 +3249,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "sub",
@@ -3014,8 +3286,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "quiet",
@@ -3052,8 +3323,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "loud",
@@ -3090,13 +3360,362 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("sorting",
+        Fixture(
+            "simple",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "simple",
+                    "A simple command",
+                    "A simple command.\n\nIt has a long description.",
+                    "  simple --string1 x\n  simple -b=false",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "string1",
+                            "",
+                            "string",
+                            "default-value",
+                            "a string flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "string2",
+                            "",
+                            "string",
+                            "",
+                            "a string flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "string3",
+                            "s",
+                            "string",
+                            "",
+                            "a string flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "int1",
+                            "",
+                            "int",
+                            "0",
+                            "an int flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "int2",
+                            "",
+                            "int",
+                            "10",
+                            "an int flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "int3",
+                            "i",
+                            "int",
+                            "10",
+                            "an int flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "float1",
+                            "",
+                            "float64",
+                            "0",
+                            "a float flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "float3",
+                            "f",
+                            "float64",
+                            "10",
+                            "a float flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "bool1",
+                            "",
+                            "bool",
+                            "false",
+                            "a bool flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "bool2",
+                            "",
+                            "bool",
+                            "true",
+                            "a bool flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "bool3",
+                            "b",
+                            "bool",
+                            "true",
+                            "a bool flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "hidden",
+                            "z",
+                            "bool",
+                            "true",
+                            "a bool flag",
+                            "",
+                            False,
+                            False,
+                            True,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "dur",
+                            "d",
+                            "duration",
+                            "1m30s",
+                            "a duration flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "tags",
+                            "t",
+                            "stringSlice",
+                            "a,b",
+                            "a string slice flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "arr",
+                            "",
+                            "stringArray",
+                            "",
+                            "a string array flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "ints",
+                            "",
+                            "intSlice",
+                            "1,2",
+                            "an int slice flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "labels",
+                            "",
+                            "stringToString",
+                            "",
+                            "a map flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "verbose",
+                            "v",
+                            "count",
+                            "0",
+                            "a count flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "color",
+                            "",
+                            "string",
+                            "auto",
+                            "when to use `color`",
+                            "always",
+                            True,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                ),
+                FxNode(
+                    0,
+                    "man",
+                    "Generates manpages",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("no_args", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "sorting",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -3135,8 +3754,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "middle",
@@ -3173,8 +3791,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "Zeta",
@@ -3211,8 +3828,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "alpha",
@@ -3249,8 +3865,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "beta",
@@ -3287,13 +3902,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("sorting-disabled",
+        Fixture(
+            "sorting-disabled",
             FxConfig(False, False, False, False),
             [
                 FxNode(
@@ -3332,8 +3947,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "middle",
@@ -3370,8 +3984,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "Zeta",
@@ -3408,8 +4021,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "alpha",
@@ -3446,8 +4058,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "beta",
@@ -3484,13 +4095,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("stripflags",
+        Fixture(
+            "stripflags",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -3528,12 +4139,65 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("persist", "p", "bool", "false", "", "", False, True, False, "", "", False),
-        FxFlag("int", "i", "int", "-1", "", "", False, False, False, "", "", False),
-        FxFlag("str", "s", "string", "", "", "", False, False, False, "", "", False),
-        FxFlag("bool", "b", "bool", "false", "", "", False, False, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "persist",
+                            "p",
+                            "bool",
+                            "false",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "int",
+                            "i",
+                            "int",
+                            "-1",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "str",
+                            "s",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "bool",
+                            "b",
+                            "bool",
+                            "false",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                ),
                 FxNode(
                     0,
                     "echo",
@@ -3570,8 +4234,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "bar",
@@ -3608,8 +4271,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "baz",
@@ -3646,8 +4308,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "blah",
@@ -3684,8 +4345,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "foo",
@@ -3722,13 +4382,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("suggest",
+        Fixture(
+            "suggest",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -3767,8 +4427,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "times",
@@ -3805,13 +4464,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("suggest-disabled",
+        Fixture(
+            "suggest-disabled",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -3850,8 +4509,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "times",
@@ -3888,13 +4546,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("suggest-distance",
+        Fixture(
+            "suggest-distance",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -3933,8 +4591,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "times",
@@ -3971,8 +4628,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "status",
@@ -4009,8 +4665,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "secret",
@@ -4047,8 +4702,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "old",
@@ -4085,8 +4739,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "topic",
@@ -4123,13 +4776,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("suggest-duplicate",
+        Fixture(
+            "suggest-duplicate",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -4168,8 +4821,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "times",
@@ -4206,13 +4858,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("traverse",
+        Fixture(
+            "traverse",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -4250,10 +4902,37 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("str", "s", "string", "", "", "", False, False, False, "", "", False),
-        FxFlag("flag", "f", "bool", "false", "", "", False, False, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "str",
+                            "s",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "flag",
+                            "f",
+                            "bool",
+                            "false",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                ),
                 FxNode(
                     0,
                     "child",
@@ -4289,9 +4968,23 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("int", "i", "int", "0", "", "", False, False, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "int",
+                            "i",
+                            "int",
+                            "0",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                ),
                 FxNode(
                     1,
                     "grand",
@@ -4328,13 +5021,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("unicode",
+        Fixture(
+            "unicode",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -4373,8 +5066,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "日本",
@@ -4411,8 +5103,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "ab",
@@ -4449,8 +5140,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "ñandú",
@@ -4487,8 +5177,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "über",
@@ -4525,13 +5214,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("unknownflag",
+        Fixture(
+            "unknownflag",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -4569,9 +5258,23 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("namespace", "", "string", "", "a string flag", "", False, True, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "namespace",
+                            "",
+                            "string",
+                            "",
+                            "a string flag",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                ),
                 FxNode(
                     0,
                     "child",
@@ -4607,14 +5310,29 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("bar", "", "bool", "false", "a boolean flag", "", False, False, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "bar",
+                            "",
+                            "bool",
+                            "false",
+                            "a boolean flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                ),
             ],
         )
     )
     out.append(
-        Fixture("valid-args",
+        Fixture(
+            "valid-args",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -4653,13 +5371,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("version",
+        Fixture(
+            "version",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -4698,8 +5416,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "sub",
@@ -4736,8 +5453,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
                 FxNode(
                     0,
                     "vsub",
@@ -4774,13 +5490,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("version-empty-name",
+        Fixture(
+            "version-empty-name",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -4819,59 +5535,13 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                )
-                ,
+                ),
             ],
         )
     )
     out.append(
-        Fixture("version-nonbool",
-            FxConfig(False, True, False, False),
-            [
-                FxNode(
-                    -1,
-                    "root",
-                    "",
-                    "",
-                    "",
-                    "1.0.0",
-                    "",
-                    "",
-                    False,
-                    "",
-                    "",
-                    "",
-                    "",
-                    "",
-                    True,
-                    False,
-                    "",
-                    "",
-                    "",
-                    False,
-                    False,
-                    False,
-                    False,
-                    False,
-                    False,
-                    0,
-                    False,
-                    FxArgsSpec("", 0, 0),
-                    [],
-                    [],
-                    [],
-                    [],
-                    [],
-                    [],
-                    [FxFlag("version", "", "string", "", "string version flag", "", False, False, False, "", "", False),
-        FxFlag("help", "", "string", "", "string help flag", "", False, False, False, "", "", False)],
-                )
-                ,
-            ],
-        )
-    )
-    out.append(
-        Fixture("version-short-taken",
+        Fixture(
+            "version-nonbool",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -4909,14 +5579,43 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("verbose", "v", "bool", "false", "verbose", "", False, False, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "version",
+                            "",
+                            "string",
+                            "",
+                            "string version flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "help",
+                            "",
+                            "string",
+                            "",
+                            "string help flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                ),
             ],
         )
     )
     out.append(
-        Fixture("version-user-flag",
+        Fixture(
+            "version-short-taken",
             FxConfig(False, True, False, False),
             [
                 FxNode(
@@ -4954,9 +5653,83 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
-                    [FxFlag("version", "", "bool", "false", "user version flag", "", False, False, False, "", "", False)],
-                )
-                ,
+                    [
+                        FxFlag(
+                            "verbose",
+                            "v",
+                            "bool",
+                            "false",
+                            "verbose",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "version-user-flag",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "root",
+                    "",
+                    "",
+                    "",
+                    "1.0.0",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "version",
+                            "",
+                            "bool",
+                            "false",
+                            "user version flag",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                ),
             ],
         )
     )
@@ -4965,6 +5738,836 @@ def w512_fixtures() -> List[Fixture]:
 
 def w512_exec_cases() -> List[ExecCase]:
     var out = List[ExecCase]()
+    out.append(
+        ExecCase(
+            "exec/simple/bad_bool.json",
+            25,
+            ["--bool1=maybe"],
+            (
+                "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple"
+                " --string1 x\n  simple -b=false\n\nAvailable Commands:\n  completion "
+                " Generate the autocompletion script for the specified shell\n  help   "
+                "     Help about any command\n\nFlags:\n      --arr stringArray        "
+                "  a string array flag\n      --bool1[=true|false]       a bool flag\n "
+                "     --bool2[=true|false]       a bool flag (default true)\n  -b,"
+                " --bool3[=true|false]       a bool flag (default true)\n      --color"
+                ' color[="always"]   when to use color (default "auto")\n  -d, --dur'
+                " duration             a duration flag (default 1m30s)\n      --float1"
+                " float             a float flag\n  -f, --float3 float             a"
+                " float flag (default 10)\n  -h, --help[=true|false]        help for"
+                " simple\n      --int1 int                 an int flag\n      --int2"
+                " int                 an int flag (default 10)\n  -i, --int3 int       "
+                "          an int flag (default 10)\n      --ints ints               "
+                " an int slice flag (default [1,2])\n      --labels stringToString    a"
+                " map flag (default [])\n      --string1 string           a string flag"
+                ' (default "default-value")\n      --string2 string           a string'
+                " flag\n  -s, --string3 string           a string flag\n  -t, --tags"
+                " strings             a string slice flag (default [a,b])\n  -v,"
+                ' --verbose count            a count flag\n\nUse "simple [command]'
+                ' --help" for more information about a command.\n\n'
+            ),
+            (
+                'Error: invalid argument "maybe" for "--bool1" flag: must be true or'
+                " false\n"
+            ),
+            'invalid argument "maybe" for "--bool1" flag: must be true or false',
+            True,
+            "",
+            "simple",
+            True,
+            [],
+            ["COB-047", "COB-206"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/bad_int.json",
+            25,
+            ["--int1", "abc"],
+            (
+                "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple"
+                " --string1 x\n  simple -b=false\n\nAvailable Commands:\n  completion "
+                " Generate the autocompletion script for the specified shell\n  help   "
+                "     Help about any command\n\nFlags:\n      --arr stringArray        "
+                "  a string array flag\n      --bool1[=true|false]       a bool flag\n "
+                "     --bool2[=true|false]       a bool flag (default true)\n  -b,"
+                " --bool3[=true|false]       a bool flag (default true)\n      --color"
+                ' color[="always"]   when to use color (default "auto")\n  -d, --dur'
+                " duration             a duration flag (default 1m30s)\n      --float1"
+                " float             a float flag\n  -f, --float3 float             a"
+                " float flag (default 10)\n  -h, --help[=true|false]        help for"
+                " simple\n      --int1 int                 an int flag\n      --int2"
+                " int                 an int flag (default 10)\n  -i, --int3 int       "
+                "          an int flag (default 10)\n      --ints ints               "
+                " an int slice flag (default [1,2])\n      --labels stringToString    a"
+                " map flag (default [])\n      --string1 string           a string flag"
+                ' (default "default-value")\n      --string2 string           a string'
+                " flag\n  -s, --string3 string           a string flag\n  -t, --tags"
+                " strings             a string slice flag (default [a,b])\n  -v,"
+                ' --verbose count            a count flag\n\nUse "simple [command]'
+                ' --help" for more information about a command.\n\n'
+            ),
+            'Error: invalid argument "abc" for "--int1" flag: must be an integer\n',
+            'invalid argument "abc" for "--int1" flag: must be an integer',
+            True,
+            "",
+            "simple",
+            True,
+            [],
+            ["COB-047", "COB-206"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/completion_bash_help.json",
+            25,
+            ["completion", "bash", "--help"],
+            (
+                "Generate the autocompletion script for the bash shell.\n\nThis script"
+                " depends on the 'bash-completion' package.\nIf it is not installed"
+                " already, you can install it via your OS's package manager.\n\nTo load"
+                " completions in your current shell session:\n\n\tsource <(simple"
+                " completion bash)\n\nTo load completions for every new session,"
+                " execute once:\n\n#### Linux:\n\n\tsimple completion bash >"
+                " /etc/bash_completion.d/simple\n\n#### macOS:\n\n\tsimple completion"
+                " bash > $(brew --prefix)/etc/bash_completion.d/simple\n\nYou will need"
+                " to start a new shell for this setup to take effect.\n\nUsage:\n "
+                " simple completion bash\n\nFlags:\n  -h, --help[=true|false]          "
+                "    help for bash\n      --no-descriptions[=true|false]   disable"
+                " completion descriptions\n"
+            ),
+            "",
+            "",
+            False,
+            "",
+            "simple completion bash",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-263"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/completion_extra_arg.json",
+            25,
+            ["completion", "bash", "extra"],
+            (
+                "Usage:\n  simple completion bash\n\nFlags:\n  -h, --help[=true|false] "
+                "             help for bash\n      --no-descriptions[=true|false]  "
+                " disable completion descriptions\n\n"
+            ),
+            'Error: unknown command "extra" for "simple completion bash"\n',
+            'unknown command "extra" for "simple completion bash"',
+            True,
+            "",
+            "simple completion bash",
+            True,
+            [],
+            ["COB-262"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/completion_fish_help.json",
+            25,
+            ["completion", "fish", "--help"],
+            (
+                "Generate the autocompletion script for the fish shell.\n\nTo load"
+                " completions in your current shell session:\n\n\tsimple completion"
+                " fish | source\n\nTo load completions for every new session, execute"
+                " once:\n\n\tsimple completion fish >"
+                " ~/.config/fish/completions/simple.fish\n\nYou will need to start a"
+                " new shell for this setup to take effect.\n\nUsage:\n  simple"
+                " completion fish [flags]\n\nFlags:\n  -h, --help[=true|false]         "
+                "     help for fish\n      --no-descriptions[=true|false]   disable"
+                " completion descriptions\n"
+            ),
+            "",
+            "",
+            False,
+            "",
+            "simple completion fish",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-263"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/completion_help.json",
+            25,
+            ["completion", "--help"],
+            (
+                "Generate the autocompletion script for simple for the specified"
+                " shell.\nSee each sub-command's help for details on how to use the"
+                " generated script.\n\nUsage:\n  simple completion"
+                " [command]\n\nAvailable Commands:\n  bash        Generate the"
+                " autocompletion script for bash\n  fish        Generate the"
+                " autocompletion script for fish\n  powershell  Generate the"
+                " autocompletion script for powershell\n  zsh         Generate the"
+                " autocompletion script for zsh\n\nFlags:\n  -h, --help[=true|false]  "
+                ' help for completion\n\nUse "simple completion [command] --help" for'
+                " more information about a command.\n"
+            ),
+            "",
+            "",
+            False,
+            "",
+            "simple completion",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-262", "COB-263"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/completion_noargs.json",
+            25,
+            ["completion"],
+            (
+                "Generate the autocompletion script for simple for the specified"
+                " shell.\nSee each sub-command's help for details on how to use the"
+                " generated script.\n\nUsage:\n  simple completion"
+                " [command]\n\nAvailable Commands:\n  bash        Generate the"
+                " autocompletion script for bash\n  fish        Generate the"
+                " autocompletion script for fish\n  powershell  Generate the"
+                " autocompletion script for powershell\n  zsh         Generate the"
+                " autocompletion script for zsh\n\nFlags:\n  -h, --help[=true|false]  "
+                ' help for completion\n\nUse "simple completion [command] --help" for'
+                " more information about a command.\n"
+            ),
+            "",
+            "",
+            False,
+            "",
+            "simple completion",
+            True,
+            [],
+            ["COB-262"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/completion_powershell_help.json",
+            25,
+            ["completion", "powershell", "--help"],
+            (
+                "Generate the autocompletion script for powershell.\n\nTo load"
+                " completions in your current shell session:\n\n\tsimple completion"
+                " powershell | Out-String | Invoke-Expression\n\nTo load completions"
+                " for every new session, add the output of the above command\nto your"
+                " powershell profile.\n\nUsage:\n  simple completion powershell"
+                " [flags]\n\nFlags:\n  -h, --help[=true|false]              help for"
+                " powershell\n      --no-descriptions[=true|false]   disable completion"
+                " descriptions\n"
+            ),
+            "",
+            "",
+            False,
+            "",
+            "simple completion powershell",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-263"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/completion_zsh_help.json",
+            25,
+            ["completion", "zsh", "--help"],
+            (
+                "Generate the autocompletion script for the zsh shell.\n\nIf shell"
+                " completion is not already enabled in your environment you will"
+                " need\nto enable it.  You can execute the following once:\n\n\techo"
+                ' "autoload -U compinit; compinit" >> ~/.zshrc\n\nTo load completions'
+                " in your current shell session:\n\n\tsource <(simple completion"
+                " zsh)\n\nTo load completions for every new session, execute"
+                " once:\n\n#### Linux:\n\n\tsimple completion zsh >"
+                ' "${fpath[1]}/_simple"\n\n#### macOS:\n\n\tsimple completion zsh >'
+                " $(brew --prefix)/share/zsh/site-functions/_simple\n\nYou will need to"
+                " start a new shell for this setup to take effect.\n\nUsage:\n  simple"
+                " completion zsh [flags]\n\nFlags:\n  -h, --help[=true|false]          "
+                "    help for zsh\n      --no-descriptions[=true|false]   disable"
+                " completion descriptions\n"
+            ),
+            "",
+            "",
+            False,
+            "",
+            "simple completion zsh",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-263"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/double_dash.json",
+            25,
+            ["--", "--bool1", "x"],
+            'run: simple args=["--bool1","x"]\n',
+            "",
+            "",
+            False,
+            "",
+            "simple",
+            True,
+            [],
+            ["COB-087", "COB-115"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/empty_arg.json",
+            25,
+            [""],
+            'run: simple args=[""]\n',
+            "",
+            "",
+            False,
+            "",
+            "simple",
+            True,
+            [],
+            ["COB-068"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/flags_all.json",
+            25,
+            [
+                "--string1=x",
+                "-s",
+                "y",
+                "--int1",
+                "3",
+                "-i5",
+                "--float1=1.5",
+                "-f",
+                "2",
+                "--bool1",
+                "-b=false",
+                "-d",
+                "2s",
+                "-t",
+                "x,y",
+                "--tags=z",
+                "--arr",
+                "a,b",
+                "--arr",
+                "c",
+                "--ints=3,4",
+                "--labels",
+                "k=v",
+                "-vvv",
+                "pos1",
+                "pos2",
+            ],
+            "",
+            (
+                'Error: unknown command "pos1" for "simple"\nRun \'simple --help\' for'
+                " usage.\n"
+            ),
+            'unknown command "pos1" for "simple"',
+            True,
+            "",
+            "simple",
+            True,
+            [],
+            ["COB-065", "COB-087"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/help_cmd.json",
+            25,
+            ["help"],
+            (
+                "A simple command.\n\nIt has a long description.\n\nUsage:\n  simple"
+                " [flags]\n  simple [command]\n\nExamples:\n  simple --string1 x\n "
+                " simple -b=false\n\nAvailable Commands:\n  completion  Generate the"
+                " autocompletion script for the specified shell\n  help        Help"
+                " about any command\n\nFlags:\n      --arr stringArray          a"
+                " string array flag\n      --bool1[=true|false]       a bool flag\n    "
+                "  --bool2[=true|false]       a bool flag (default true)\n  -b,"
+                " --bool3[=true|false]       a bool flag (default true)\n      --color"
+                ' color[="always"]   when to use color (default "auto")\n  -d, --dur'
+                " duration             a duration flag (default 1m30s)\n      --float1"
+                " float             a float flag\n  -f, --float3 float             a"
+                " float flag (default 10)\n  -h, --help[=true|false]        help for"
+                " simple\n      --int1 int                 an int flag\n      --int2"
+                " int                 an int flag (default 10)\n  -i, --int3 int       "
+                "          an int flag (default 10)\n      --ints ints               "
+                " an int slice flag (default [1,2])\n      --labels stringToString    a"
+                " map flag (default [])\n      --string1 string           a string flag"
+                ' (default "default-value")\n      --string2 string           a string'
+                " flag\n  -s, --string3 string           a string flag\n  -t, --tags"
+                " strings             a string slice flag (default [a,b])\n  -v,"
+                ' --verbose count            a count flag\n\nUse "simple [command]'
+                ' --help" for more information about a command.\n'
+            ),
+            "",
+            "",
+            False,
+            "",
+            "simple help",
+            True,
+            [],
+            ["COB-247", "COB-252"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/help_flag.json",
+            25,
+            ["--help"],
+            (
+                "A simple command.\n\nIt has a long description.\n\nUsage:\n  simple"
+                " [flags]\n  simple [command]\n\nExamples:\n  simple --string1 x\n "
+                " simple -b=false\n\nAvailable Commands:\n  completion  Generate the"
+                " autocompletion script for the specified shell\n  help        Help"
+                " about any command\n\nFlags:\n      --arr stringArray          a"
+                " string array flag\n      --bool1[=true|false]       a bool flag\n    "
+                "  --bool2[=true|false]       a bool flag (default true)\n  -b,"
+                " --bool3[=true|false]       a bool flag (default true)\n      --color"
+                ' color[="always"]   when to use color (default "auto")\n  -d, --dur'
+                " duration             a duration flag (default 1m30s)\n      --float1"
+                " float             a float flag\n  -f, --float3 float             a"
+                " float flag (default 10)\n  -h, --help[=true|false]        help for"
+                " simple\n      --int1 int                 an int flag\n      --int2"
+                " int                 an int flag (default 10)\n  -i, --int3 int       "
+                "          an int flag (default 10)\n      --ints ints               "
+                " an int slice flag (default [1,2])\n      --labels stringToString    a"
+                " map flag (default [])\n      --string1 string           a string flag"
+                ' (default "default-value")\n      --string2 string           a string'
+                " flag\n  -s, --string3 string           a string flag\n  -t, --tags"
+                " strings             a string slice flag (default [a,b])\n  -v,"
+                ' --verbose count            a count flag\n\nUse "simple [command]'
+                ' --help" for more information about a command.\n'
+            ),
+            "",
+            "",
+            False,
+            "",
+            "simple",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-083", "COB-173", "COB-174"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/help_short.json",
+            25,
+            ["-h"],
+            (
+                "A simple command.\n\nIt has a long description.\n\nUsage:\n  simple"
+                " [flags]\n  simple [command]\n\nExamples:\n  simple --string1 x\n "
+                " simple -b=false\n\nAvailable Commands:\n  completion  Generate the"
+                " autocompletion script for the specified shell\n  help        Help"
+                " about any command\n\nFlags:\n      --arr stringArray          a"
+                " string array flag\n      --bool1[=true|false]       a bool flag\n    "
+                "  --bool2[=true|false]       a bool flag (default true)\n  -b,"
+                " --bool3[=true|false]       a bool flag (default true)\n      --color"
+                ' color[="always"]   when to use color (default "auto")\n  -d, --dur'
+                " duration             a duration flag (default 1m30s)\n      --float1"
+                " float             a float flag\n  -f, --float3 float             a"
+                " float flag (default 10)\n  -h, --help[=true|false]        help for"
+                " simple\n      --int1 int                 an int flag\n      --int2"
+                " int                 an int flag (default 10)\n  -i, --int3 int       "
+                "          an int flag (default 10)\n      --ints ints               "
+                " an int slice flag (default [1,2])\n      --labels stringToString    a"
+                " map flag (default [])\n      --string1 string           a string flag"
+                ' (default "default-value")\n      --string2 string           a string'
+                " flag\n  -s, --string3 string           a string flag\n  -t, --tags"
+                " strings             a string slice flag (default [a,b])\n  -v,"
+                ' --verbose count            a count flag\n\nUse "simple [command]'
+                ' --help" for more information about a command.\n'
+            ),
+            "",
+            "",
+            False,
+            "",
+            "simple",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-083"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/help_unknown_topic.json",
+            25,
+            ["help", "nope"],
+            (
+                "Unknown help topic [`nope`]\nUsage:\n  simple [flags]\n  simple"
+                " [command]\n\nExamples:\n  simple --string1 x\n  simple"
+                " -b=false\n\nAvailable Commands:\n  completion  Generate the"
+                " autocompletion script for the specified shell\n  help        Help"
+                " about any command\n\nFlags:\n      --arr stringArray          a"
+                " string array flag\n      --bool1[=true|false]       a bool flag\n    "
+                "  --bool2[=true|false]       a bool flag (default true)\n  -b,"
+                " --bool3[=true|false]       a bool flag (default true)\n      --color"
+                ' color[="always"]   when to use color (default "auto")\n  -d, --dur'
+                " duration             a duration flag (default 1m30s)\n      --float1"
+                " float             a float flag\n  -f, --float3 float             a"
+                " float flag (default 10)\n      --int1 int                 an int"
+                " flag\n      --int2 int                 an int flag (default 10)\n "
+                " -i, --int3 int                 an int flag (default 10)\n      --ints"
+                " ints                an int slice flag (default [1,2])\n      --labels"
+                " stringToString    a map flag (default [])\n      --string1 string    "
+                '       a string flag (default "default-value")\n      --string2 string'
+                "           a string flag\n  -s, --string3 string           a string"
+                " flag\n  -t, --tags strings             a string slice flag (default"
+                ' [a,b])\n  -v, --verbose count            a count flag\n\nUse "simple'
+                ' [command] --help" for more information about a command.\n'
+            ),
+            "",
+            "",
+            False,
+            "",
+            "simple help",
+            True,
+            [],
+            ["COB-247"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/help_unknown_topic_backquote.json",
+            25,
+            ["help", "a`b", "c d"],
+            (
+                'Unknown help topic ["a`b" `c d`]\nUsage:\n  simple [flags]\n  simple'
+                " [command]\n\nExamples:\n  simple --string1 x\n  simple"
+                " -b=false\n\nAvailable Commands:\n  completion  Generate the"
+                " autocompletion script for the specified shell\n  help        Help"
+                " about any command\n\nFlags:\n      --arr stringArray          a"
+                " string array flag\n      --bool1[=true|false]       a bool flag\n    "
+                "  --bool2[=true|false]       a bool flag (default true)\n  -b,"
+                " --bool3[=true|false]       a bool flag (default true)\n      --color"
+                ' color[="always"]   when to use color (default "auto")\n  -d, --dur'
+                " duration             a duration flag (default 1m30s)\n      --float1"
+                " float             a float flag\n  -f, --float3 float             a"
+                " float flag (default 10)\n      --int1 int                 an int"
+                " flag\n      --int2 int                 an int flag (default 10)\n "
+                " -i, --int3 int                 an int flag (default 10)\n      --ints"
+                " ints                an int slice flag (default [1,2])\n      --labels"
+                " stringToString    a map flag (default [])\n      --string1 string    "
+                '       a string flag (default "default-value")\n      --string2 string'
+                "           a string flag\n  -s, --string3 string           a string"
+                " flag\n  -t, --tags strings             a string slice flag (default"
+                ' [a,b])\n  -v, --verbose count            a count flag\n\nUse "simple'
+                ' [command] --help" for more information about a command.\n'
+            ),
+            "",
+            "",
+            False,
+            "",
+            "simple help",
+            True,
+            [],
+            ["COB-247"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/man_extra_arg.json",
+            25,
+            ["man", "x"],
+            (
+                "Usage:\n  simple man [flags]\n\nFlags:\n  -h, --help[=true|false]  "
+                " help for man\n\n"
+            ),
+            'Error: unknown command "x" for "simple man"\n',
+            'unknown command "x" for "simple man"',
+            True,
+            "",
+            "simple man",
+            True,
+            [],
+            ["COB-132"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/man_hidden_runs.json",
+            25,
+            ["man"],
+            "run: simple man args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "simple man",
+            True,
+            [],
+            ["COB-028"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/missing_value.json",
+            25,
+            ["--string1"],
+            (
+                "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple"
+                " --string1 x\n  simple -b=false\n\nAvailable Commands:\n  completion "
+                " Generate the autocompletion script for the specified shell\n  help   "
+                "     Help about any command\n\nFlags:\n      --arr stringArray        "
+                "  a string array flag\n      --bool1[=true|false]       a bool flag\n "
+                "     --bool2[=true|false]       a bool flag (default true)\n  -b,"
+                " --bool3[=true|false]       a bool flag (default true)\n      --color"
+                ' color[="always"]   when to use color (default "auto")\n  -d, --dur'
+                " duration             a duration flag (default 1m30s)\n      --float1"
+                " float             a float flag\n  -f, --float3 float             a"
+                " float flag (default 10)\n  -h, --help[=true|false]        help for"
+                " simple\n      --int1 int                 an int flag\n      --int2"
+                " int                 an int flag (default 10)\n  -i, --int3 int       "
+                "          an int flag (default 10)\n      --ints ints               "
+                " an int slice flag (default [1,2])\n      --labels stringToString    a"
+                " map flag (default [])\n      --string1 string           a string flag"
+                ' (default "default-value")\n      --string2 string           a string'
+                " flag\n  -s, --string3 string           a string flag\n  -t, --tags"
+                " strings             a string slice flag (default [a,b])\n  -v,"
+                ' --verbose count            a count flag\n\nUse "simple [command]'
+                ' --help" for more information about a command.\n\n'
+            ),
+            "Error: flag needs an argument: --string1\n",
+            "flag needs an argument: --string1",
+            True,
+            "",
+            "simple",
+            True,
+            [],
+            ["COB-047", "COB-206"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/no_args.json",
+            25,
+            [],
+            "run: simple args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "simple",
+            True,
+            [],
+            ["COB-045", "COB-087"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/noopt_color_alone.json",
+            25,
+            ["--color"],
+            "run: simple args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "simple",
+            True,
+            [ChangedFlag("color", "string", "always")],
+            ["COB-087"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/noopt_color_space.json",
+            25,
+            ["--color", "never"],
+            "",
+            (
+                'Error: unknown command "never" for "simple"\nRun \'simple --help\' for'
+                " usage.\n"
+            ),
+            'unknown command "never" for "simple"',
+            True,
+            "",
+            "simple",
+            True,
+            [],
+            ["COB-087"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/noopt_color_value.json",
+            25,
+            ["--color=never", "file"],
+            "",
+            (
+                'Error: unknown command "file" for "simple"\nRun \'simple --help\' for'
+                " usage.\n"
+            ),
+            'unknown command "file" for "simple"',
+            True,
+            "",
+            "simple",
+            True,
+            [],
+            ["COB-087"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/repeat_help.json",
+            25,
+            ["--help"],
+            (
+                "A simple command.\n\nIt has a long description.\n\nUsage:\n  simple"
+                " [flags]\n  simple [command]\n\nExamples:\n  simple --string1 x\n "
+                " simple -b=false\n\nAvailable Commands:\n  completion  Generate the"
+                " autocompletion script for the specified shell\n  help        Help"
+                " about any command\n\nFlags:\n      --arr stringArray          a"
+                " string array flag\n      --bool1[=true|false]       a bool flag\n    "
+                "  --bool2[=true|false]       a bool flag (default true)\n  -b,"
+                " --bool3[=true|false]       a bool flag (default true)\n      --color"
+                ' color[="always"]   when to use color (default "auto")\n  -d, --dur'
+                " duration             a duration flag (default 1m30s)\n      --float1"
+                " float             a float flag\n  -f, --float3 float             a"
+                " float flag (default 10)\n  -h, --help[=true|false]        help for"
+                " simple\n      --int1 int                 an int flag\n      --int2"
+                " int                 an int flag (default 10)\n  -i, --int3 int       "
+                "          an int flag (default 10)\n      --ints ints               "
+                " an int slice flag (default [1,2])\n      --labels stringToString    a"
+                " map flag (default [])\n      --string1 string           a string flag"
+                ' (default "default-value")\n      --string2 string           a string'
+                " flag\n  -s, --string3 string           a string flag\n  -t, --tags"
+                " strings             a string slice flag (default [a,b])\n  -v,"
+                ' --verbose count            a count flag\n\nUse "simple [command]'
+                ' --help" for more information about a command.\n'
+            ),
+            "",
+            "",
+            False,
+            "",
+            "simple",
+            True,
+            [ChangedFlag("help", "bool", "true")],
+            ["COB-049"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/unknown_flag.json",
+            25,
+            ["--nope"],
+            (
+                "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple"
+                " --string1 x\n  simple -b=false\n\nAvailable Commands:\n  completion "
+                " Generate the autocompletion script for the specified shell\n  help   "
+                "     Help about any command\n\nFlags:\n      --arr stringArray        "
+                "  a string array flag\n      --bool1[=true|false]       a bool flag\n "
+                "     --bool2[=true|false]       a bool flag (default true)\n  -b,"
+                " --bool3[=true|false]       a bool flag (default true)\n      --color"
+                ' color[="always"]   when to use color (default "auto")\n  -d, --dur'
+                " duration             a duration flag (default 1m30s)\n      --float1"
+                " float             a float flag\n  -f, --float3 float             a"
+                " float flag (default 10)\n  -h, --help[=true|false]        help for"
+                " simple\n      --int1 int                 an int flag\n      --int2"
+                " int                 an int flag (default 10)\n  -i, --int3 int       "
+                "          an int flag (default 10)\n      --ints ints               "
+                " an int slice flag (default [1,2])\n      --labels stringToString    a"
+                " map flag (default [])\n      --string1 string           a string flag"
+                ' (default "default-value")\n      --string2 string           a string'
+                " flag\n  -s, --string3 string           a string flag\n  -t, --tags"
+                " strings             a string slice flag (default [a,b])\n  -v,"
+                ' --verbose count            a count flag\n\nUse "simple [command]'
+                ' --help" for more information about a command.\n\n'
+            ),
+            "Error: unknown flag: --nope\n",
+            "unknown flag: --nope",
+            True,
+            "",
+            "simple",
+            True,
+            [],
+            ["COB-047", "COB-206"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/unknown_shorthand.json",
+            25,
+            ["-x"],
+            (
+                "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple"
+                " --string1 x\n  simple -b=false\n\nAvailable Commands:\n  completion "
+                " Generate the autocompletion script for the specified shell\n  help   "
+                "     Help about any command\n\nFlags:\n      --arr stringArray        "
+                "  a string array flag\n      --bool1[=true|false]       a bool flag\n "
+                "     --bool2[=true|false]       a bool flag (default true)\n  -b,"
+                " --bool3[=true|false]       a bool flag (default true)\n      --color"
+                ' color[="always"]   when to use color (default "auto")\n  -d, --dur'
+                " duration             a duration flag (default 1m30s)\n      --float1"
+                " float             a float flag\n  -f, --float3 float             a"
+                " float flag (default 10)\n  -h, --help[=true|false]        help for"
+                " simple\n      --int1 int                 an int flag\n      --int2"
+                " int                 an int flag (default 10)\n  -i, --int3 int       "
+                "          an int flag (default 10)\n      --ints ints               "
+                " an int slice flag (default [1,2])\n      --labels stringToString    a"
+                " map flag (default [])\n      --string1 string           a string flag"
+                ' (default "default-value")\n      --string2 string           a string'
+                " flag\n  -s, --string3 string           a string flag\n  -t, --tags"
+                " strings             a string slice flag (default [a,b])\n  -v,"
+                ' --verbose count            a count flag\n\nUse "simple [command]'
+                ' --help" for more information about a command.\n\n'
+            ),
+            "Error: unknown shorthand flag: 'x' in -x\n",
+            "unknown shorthand flag: 'x' in -x",
+            True,
+            "",
+            "simple",
+            True,
+            [],
+            ["COB-047", "COB-206"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/version_no_version.json",
+            25,
+            ["--version"],
+            (
+                "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple"
+                " --string1 x\n  simple -b=false\n\nAvailable Commands:\n  completion "
+                " Generate the autocompletion script for the specified shell\n  help   "
+                "     Help about any command\n\nFlags:\n      --arr stringArray        "
+                "  a string array flag\n      --bool1[=true|false]       a bool flag\n "
+                "     --bool2[=true|false]       a bool flag (default true)\n  -b,"
+                " --bool3[=true|false]       a bool flag (default true)\n      --color"
+                ' color[="always"]   when to use color (default "auto")\n  -d, --dur'
+                " duration             a duration flag (default 1m30s)\n      --float1"
+                " float             a float flag\n  -f, --float3 float             a"
+                " float flag (default 10)\n  -h, --help[=true|false]        help for"
+                " simple\n      --int1 int                 an int flag\n      --int2"
+                " int                 an int flag (default 10)\n  -i, --int3 int       "
+                "          an int flag (default 10)\n      --ints ints               "
+                " an int slice flag (default [1,2])\n      --labels stringToString    a"
+                " map flag (default [])\n      --string1 string           a string flag"
+                ' (default "default-value")\n      --string2 string           a string'
+                " flag\n  -s, --string3 string           a string flag\n  -t, --tags"
+                " strings             a string slice flag (default [a,b])\n  -v,"
+                ' --verbose count            a count flag\n\nUse "simple [command]'
+                ' --help" for more information about a command.\n\n'
+            ),
+            "Error: unknown flag: --version\n",
+            "unknown flag: --version",
+            True,
+            "",
+            "simple",
+            True,
+            [],
+            ["COB-111"],
+        )
+    )
     out.append(
         ExecCase(
             "exec/allowlist/child_unknown_ok.json",
@@ -4986,7 +6589,13 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/allowlist/root_unknown_err.json",
             0,
             ["--unknown"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sibling     \n\nFlags:\n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " child       \n  completion  Generate the autocompletion script for"
+                " the specified shell\n  help        Help about any command\n  sibling "
+                '    \n\nFlags:\n  -h, --help[=true|false]   help for root\n\nUse "root'
+                ' [command] --help" for more information about a command.\n\n'
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
@@ -5002,7 +6611,10 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/allowlist/sibling_unknown_err.json",
             0,
             ["sibling", "--unknown"],
-            "Usage:\n  root sibling [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sibling\n\n",
+            (
+                "Usage:\n  root sibling [flags]\n\nFlags:\n  -h, --help[=true|false]  "
+                " help for sibling\n\n"
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
@@ -5051,8 +6663,11 @@ def w512_exec_cases() -> List[ExecCase]:
             1,
             ["chİld"],
             "",
-            "Error: unknown command \"chİld\" for \"root\"\n\nDid you mean this?\n\tchild\n\nRun 'root --help' for usage.\n",
-            "unknown command \"chİld\" for \"root\"\n\nDid you mean this?\n\tchild\n",
+            (
+                'Error: unknown command "chİld" for "root"\n\nDid you mean'
+                " this?\n\tchild\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "chİld" for "root"\n\nDid you mean this?\n\tchild\n',
             True,
             "",
             "root",
@@ -5082,7 +6697,7 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/case-sensitive/grand.json",
             2,
             ["child", "grandchild"],
-            "run: root child args=[\"grandchild\"]\n",
+            'run: root child args=["grandchild"]\n',
             "",
             "",
             False,
@@ -5099,8 +6714,11 @@ def w512_exec_cases() -> List[ExecCase]:
             2,
             ["CHILD"],
             "",
-            "Error: unknown command \"CHILD\" for \"root\"\n\nDid you mean this?\n\tchild\n\nRun 'root --help' for usage.\n",
-            "unknown command \"CHILD\" for \"root\"\n\nDid you mean this?\n\tchild\n",
+            (
+                'Error: unknown command "CHILD" for "root"\n\nDid you mean'
+                " this?\n\tchild\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "CHILD" for "root"\n\nDid you mean this?\n\tchild\n',
             True,
             "",
             "root",
@@ -5114,7 +6732,10 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/deprecated/deprecated_cmd.json",
             3,
             ["olds", "x"],
-            "Command \"olds\" is deprecated, use news instead\nrun: root olds args=[\"x\"]\n",
+            (
+                'Command "olds" is deprecated, use news instead\nrun: root olds'
+                ' args=["x"]\n'
+            ),
             "",
             "",
             False,
@@ -5162,7 +6783,15 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/deprecated/help.json",
             3,
             ["--help"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  news        New sub\n\nFlags:\n      --both[=true|false]   short deprecated\n  -h, --help[=true|false]   help for root\n      --new string          new flag\n\nUse \"root [command] --help\" for more information about a command.\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " completion  Generate the autocompletion script for the specified"
+                " shell\n  help        Help about any command\n  news        New"
+                " sub\n\nFlags:\n      --both[=true|false]   short deprecated\n  -h,"
+                " --help[=true|false]   help for root\n      --new string          new"
+                ' flag\n\nUse "root [command] --help" for more information about a'
+                " command.\n"
+            ),
             "",
             "",
             False,
@@ -5178,7 +6807,7 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/disable-flag-parsing/raw_help_passthrough.json",
             4,
             ["raw", "--help"],
-            "run: root raw args=[\"--help\"]\n",
+            'run: root raw args=["--help"]\n',
             "",
             "",
             False,
@@ -5194,7 +6823,7 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/disable-flag-parsing/raw_passthrough.json",
             4,
             ["raw", "-v", "-race", "-file", "foo.go"],
-            "run: root raw args=[\"-v\",\"-race\",\"-file\",\"foo.go\"]\n",
+            'run: root raw args=["-v","-race","-file","foo.go"]\n',
             "",
             "",
             False,
@@ -5211,8 +6840,8 @@ def w512_exec_cases() -> List[ExecCase]:
             4,
             ["x"],
             "",
-            "Error: unknown command \"x\" for \"root\"\nRun 'root --help' for usage.\n",
-            "unknown command \"x\" for \"root\"",
+            'Error: unknown command "x" for "root"\nRun \'root --help\' for usage.\n',
+            'unknown command "x" for "root"',
             True,
             "",
             "root",
@@ -5226,7 +6855,13 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/empty-use/help.json",
             5,
             ["--help"],
-            "Usage:\n   [flags]\n   [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sub         Sub\n\nFlags:\n  -h, --help[=true|false]   help for this command\n\nUse \" [command] --help\" for more information about a command.\n",
+            (
+                "Usage:\n   [flags]\n   [command]\n\nAvailable Commands:\n  completion "
+                " Generate the autocompletion script for the specified shell\n  help   "
+                "     Help about any command\n  sub         Sub\n\nFlags:\n  -h,"
+                ' --help[=true|false]   help for this command\n\nUse " [command]'
+                ' --help" for more information about a command.\n'
+            ),
             "",
             "",
             False,
@@ -5242,7 +6877,10 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/empty-use/sub_help.json",
             5,
             ["sub", "--help"],
-            "Sub\n\nUsage:\n   sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n",
+            (
+                "Sub\n\nUsage:\n   sub [flags]\n\nFlags:\n  -h, --help[=true|false]  "
+                " help for sub\n"
+            ),
             "",
             "",
             False,
@@ -5259,8 +6897,8 @@ def w512_exec_cases() -> List[ExecCase]:
             5,
             ["x"],
             "",
-            "Error: unknown command \"x\" for \"\"\nRun ' --help' for usage.\n",
-            "unknown command \"x\" for \"\"",
+            'Error: unknown command "x" for ""\nRun \' --help\' for usage.\n',
+            'unknown command "x" for ""',
             True,
             "",
             "",
@@ -5274,7 +6912,10 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/errprefix/plain.json",
             6,
             ["plain", "--unknown-flag"],
-            "Usage:\n  root plain [flags]\n\nFlags:\n  -h, --help[=true|false]   help for plain\n\n",
+            (
+                "Usage:\n  root plain [flags]\n\nFlags:\n  -h, --help[=true|false]  "
+                " help for plain\n\n"
+            ),
             "root error prefix: unknown flag: --unknown-flag\n",
             "unknown flag: --unknown-flag",
             True,
@@ -5290,7 +6931,13 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/errprefix/root.json",
             6,
             ["--unknown-flag"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  plain       \n  sub         \n\nFlags:\n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " completion  Generate the autocompletion script for the specified"
+                " shell\n  help        Help about any command\n  plain       \n  sub   "
+                "      \n\nFlags:\n  -h, --help[=true|false]   help for root\n\nUse"
+                ' "root [command] --help" for more information about a command.\n\n'
+            ),
             "root error prefix: unknown flag: --unknown-flag\n",
             "unknown flag: --unknown-flag",
             True,
@@ -5306,7 +6953,10 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/errprefix/sub.json",
             6,
             ["sub", "--unknown-flag"],
-            "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n\n",
+            (
+                "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help"
+                " for sub\n\n"
+            ),
             "sub error prefix: unknown flag: --unknown-flag\n",
             "unknown flag: --unknown-flag",
             True,
@@ -5323,8 +6973,11 @@ def w512_exec_cases() -> List[ExecCase]:
             6,
             ["nope"],
             "",
-            "root error prefix: unknown command \"nope\" for \"root\"\nRun 'root --help' for usage.\n",
-            "unknown command \"nope\" for \"root\"",
+            (
+                'root error prefix: unknown command "nope" for "root"\nRun \'root'
+                " --help' for usage.\n"
+            ),
+            'unknown command "nope" for "root"',
             True,
             "",
             "root",
@@ -5450,7 +7103,12 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/help-topics/group.json",
             13,
             ["group"],
-            "Non-runnable parent\n\nUsage:\n  root group [command]\n\nAvailable Commands:\n  leaf        Leaf\n\nFlags:\n  -h, --help[=true|false]   help for group\n\nUse \"root group [command] --help\" for more information about a command.\n",
+            (
+                "Non-runnable parent\n\nUsage:\n  root group [command]\n\nAvailable"
+                " Commands:\n  leaf        Leaf\n\nFlags:\n  -h, --help[=true|false]  "
+                ' help for group\n\nUse "root group [command] --help" for more'
+                " information about a command.\n"
+            ),
             "",
             "",
             False,
@@ -5466,7 +7124,12 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/help-topics/group_args.json",
             13,
             ["group", "x"],
-            "Non-runnable parent\n\nUsage:\n  root group [command]\n\nAvailable Commands:\n  leaf        Leaf\n\nFlags:\n  -h, --help[=true|false]   help for group\n\nUse \"root group [command] --help\" for more information about a command.\n",
+            (
+                "Non-runnable parent\n\nUsage:\n  root group [command]\n\nAvailable"
+                " Commands:\n  leaf        Leaf\n\nFlags:\n  -h, --help[=true|false]  "
+                ' help for group\n\nUse "root group [command] --help" for more'
+                " information about a command.\n"
+            ),
             "",
             "",
             False,
@@ -5482,7 +7145,15 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/help-topics/help.json",
             13,
             ["--help"],
-            "Root\n\nUsage:\n  root [command]\n\nAvailable Commands:\n  cmd         Runnable\n  completion  Generate the autocompletion script for the specified shell\n  group       Non-runnable parent\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n\nAdditional help topics:\n  root topic      A help topic\n\nUse \"root [command] --help\" for more information about a command.\n",
+            (
+                "Root\n\nUsage:\n  root [command]\n\nAvailable Commands:\n  cmd        "
+                " Runnable\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  group       Non-runnable parent\n  help       "
+                " Help about any command\n\nFlags:\n  -h, --help[=true|false]   help"
+                " for root\n\nAdditional help topics:\n  root topic      A help"
+                ' topic\n\nUse "root [command] --help" for more information about a'
+                " command.\n"
+            ),
             "",
             "",
             False,
@@ -5515,8 +7186,8 @@ def w512_exec_cases() -> List[ExecCase]:
             13,
             ["x"],
             "",
-            "Error: unknown command \"x\" for \"root\"\nRun 'root --help' for usage.\n",
-            "unknown command \"x\" for \"root\"",
+            'Error: unknown command "x" for "root"\nRun \'root --help\' for usage.\n',
+            'unknown command "x" for "root"',
             True,
             "",
             "root",
@@ -5530,7 +7201,15 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/help-topics/root_no_run.json",
             13,
             [],
-            "Root\n\nUsage:\n  root [command]\n\nAvailable Commands:\n  cmd         Runnable\n  completion  Generate the autocompletion script for the specified shell\n  group       Non-runnable parent\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n\nAdditional help topics:\n  root topic      A help topic\n\nUse \"root [command] --help\" for more information about a command.\n",
+            (
+                "Root\n\nUsage:\n  root [command]\n\nAvailable Commands:\n  cmd        "
+                " Runnable\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  group       Non-runnable parent\n  help       "
+                " Help about any command\n\nFlags:\n  -h, --help[=true|false]   help"
+                " for root\n\nAdditional help topics:\n  root topic      A help"
+                ' topic\n\nUse "root [command] --help" for more information about a'
+                " command.\n"
+            ),
             "",
             "",
             False,
@@ -5562,7 +7241,14 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/hooks-traverse/child.json",
             15,
             ["child", "one", "two"],
-            "persistent_pre_run: root child args=[\"one\",\"two\"]\npersistent_pre_run: root child args=[\"one\",\"two\"]\npre_run: root child args=[\"one\",\"two\"]\nrun: root child args=[\"one\",\"two\"]\npost_run: root child args=[\"one\",\"two\"]\npersistent_post_run: root child args=[\"one\",\"two\"]\npersistent_post_run: root child args=[\"one\",\"two\"]\n",
+            (
+                'persistent_pre_run: root child args=["one","two"]\npersistent_pre_run:'
+                ' root child args=["one","two"]\npre_run: root child'
+                ' args=["one","two"]\nrun: root child args=["one","two"]\npost_run:'
+                ' root child args=["one","two"]\npersistent_post_run: root child'
+                ' args=["one","two"]\npersistent_post_run: root child'
+                ' args=["one","two"]\n'
+            ),
             "",
             "",
             False,
@@ -5578,7 +7264,13 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/hooks-traverse/grandchild.json",
             15,
             ["child", "grandchild", "x"],
-            "persistent_pre_run: root child grandchild args=[\"x\"]\npersistent_pre_run: root child grandchild args=[\"x\"]\nrun: root child grandchild args=[\"x\"]\npersistent_post_run: root child grandchild args=[\"x\"]\npersistent_post_run: root child grandchild args=[\"x\"]\n",
+            (
+                "persistent_pre_run: root child grandchild"
+                ' args=["x"]\npersistent_pre_run: root child grandchild'
+                ' args=["x"]\nrun: root child grandchild'
+                ' args=["x"]\npersistent_post_run: root child grandchild'
+                ' args=["x"]\npersistent_post_run: root child grandchild args=["x"]\n'
+            ),
             "",
             "",
             False,
@@ -5594,7 +7286,10 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/hooks/args_error_no_hooks.json",
             14,
             ["args"],
-            "Usage:\n  root args [flags]\n\nFlags:\n  -h, --help[=true|false]   help for args\n\n",
+            (
+                "Usage:\n  root args [flags]\n\nFlags:\n  -h, --help[=true|false]  "
+                " help for args\n\n"
+            ),
             "Error: accepts 1 arg(s), received 0\n",
             "accepts 1 arg(s), received 0",
             True,
@@ -5610,7 +7305,12 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/hooks/child.json",
             14,
             ["child", "one", "two"],
-            "persistent_pre_run: root child args=[\"one\",\"two\"]\npre_run: root child args=[\"one\",\"two\"]\nrun: root child args=[\"one\",\"two\"]\npost_run: root child args=[\"one\",\"two\"]\npersistent_post_run: root child args=[\"one\",\"two\"]\n",
+            (
+                'persistent_pre_run: root child args=["one","two"]\npre_run: root child'
+                ' args=["one","two"]\nrun: root child args=["one","two"]\npost_run:'
+                ' root child args=["one","two"]\npersistent_post_run: root child'
+                ' args=["one","two"]\n'
+            ),
             "",
             "",
             False,
@@ -5626,7 +7326,11 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/hooks/grandchild_inherits.json",
             14,
             ["child", "grandchild", "x"],
-            "persistent_pre_run: root child grandchild args=[\"x\"]\nrun: root child grandchild args=[\"x\"]\npersistent_post_run: root child grandchild args=[\"x\"]\n",
+            (
+                'persistent_pre_run: root child grandchild args=["x"]\nrun: root child'
+                ' grandchild args=["x"]\npersistent_post_run: root child grandchild'
+                ' args=["x"]\n'
+            ),
             "",
             "",
             False,
@@ -5642,7 +7346,11 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/hooks/pre_run_error.json",
             14,
             ["fail"],
-            "persistent_pre_run: root fail args=[]\npre_run: root fail args=[]\nUsage:\n  root fail [flags]\n\nFlags:\n  -h, --help[=true|false]   help for fail\n\n",
+            (
+                "persistent_pre_run: root fail args=[]\npre_run: root fail"
+                " args=[]\nUsage:\n  root fail [flags]\n\nFlags:\n  -h,"
+                " --help[=true|false]   help for fail\n\n"
+            ),
             "Error: pre-run failed\n",
             "pre-run failed",
             True,
@@ -5659,8 +7367,8 @@ def w512_exec_cases() -> List[ExecCase]:
             14,
             ["one", "two"],
             "",
-            "Error: unknown command \"one\" for \"root\"\nRun 'root --help' for usage.\n",
-            "unknown command \"one\" for \"root\"",
+            'Error: unknown command "one" for "root"\nRun \'root --help\' for usage.\n',
+            'unknown command "one" for "root"',
             True,
             "",
             "root",
@@ -5674,7 +7382,11 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/hooks/run_error.json",
             14,
             ["runfail"],
-            "persistent_pre_run: root runfail args=[]\npre_run: root runfail args=[]\nrun: root runfail args=[]\nUsage:\n  root runfail [flags]\n\nFlags:\n  -h, --help[=true|false]   help for runfail\n\n",
+            (
+                "persistent_pre_run: root runfail args=[]\npre_run: root runfail"
+                " args=[]\nrun: root runfail args=[]\nUsage:\n  root runfail"
+                " [flags]\n\nFlags:\n  -h, --help[=true|false]   help for runfail\n\n"
+            ),
             "Error: run failed\n",
             "run failed",
             True,
@@ -5690,7 +7402,7 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/minimal/args.json",
             16,
             ["a", "b"],
-            "run: min args=[\"a\",\"b\"]\n",
+            'run: min args=["a","b"]\n',
             "",
             "",
             False,
@@ -5706,7 +7418,10 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/minimal/help.json",
             16,
             ["--help"],
-            "Usage:\n  min [flags]\n\nFlags:\n  -h, --help[=true|false]   help for min\n",
+            (
+                "Usage:\n  min [flags]\n\nFlags:\n  -h, --help[=true|false]   help for"
+                " min\n"
+            ),
             "",
             "",
             False,
@@ -5722,7 +7437,7 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/minimal/help_word_is_arg.json",
             16,
             ["help"],
-            "run: min args=[\"help\"]\n",
+            'run: min args=["help"]\n',
             "",
             "",
             False,
@@ -5738,7 +7453,7 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/nested/alias.json",
             17,
             ["oth", "x"],
-            "run: root other args=[\"x\"]\n",
+            'run: root other args=["x"]\n',
             "",
             "",
             False,
@@ -5770,7 +7485,7 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/nested/child_arg_accepted.json",
             17,
             ["parent", "child", "a", "b"],
-            "run: root parent child args=[\"a\",\"b\"]\n",
+            'run: root parent child args=["a","b"]\n',
             "",
             "",
             False,
@@ -5786,14 +7501,18 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/nested/child_flags.json",
             17,
             ["-v", "parent", "-p", "3", "child", "--baz", "f1"],
-            "run: root parent child args=[\"f1\"]\n",
+            'run: root parent child args=["f1"]\n',
             "",
             "",
             False,
             "",
             "root parent child",
             True,
-            [ChangedFlag("baz", "bool", "true"), ChangedFlag("pflag", "int", "3"), ChangedFlag("verbose", "bool", "true")],
+            [
+                ChangedFlag("baz", "bool", "true"),
+                ChangedFlag("pflag", "int", "3"),
+                ChangedFlag("verbose", "bool", "true"),
+            ],
             ["COB-065", "COB-116"],
         )
     )
@@ -5802,7 +7521,7 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/nested/double_dash.json",
             17,
             ["parent", "child", "--", "-v", "x"],
-            "run: root parent child args=[\"-v\",\"x\"]\n",
+            'run: root parent child args=["-v","x"]\n',
             "",
             "",
             False,
@@ -5834,7 +7553,15 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/nested/help_child.json",
             17,
             ["help", "parent", "child"],
-            "Child command\n\nUsage:\n  root parent child [file] [flags]\n\nFlags:\n      --baz[=true|false]    child baz usage\n      --config string       shadows root config (default \"child.yaml\")\n      --foo[=true|false]    child foo usage\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -p, --pflag int              parent persistent (default 1)\n  -v, --verbose[=true|false]   verbose output\n",
+            (
+                "Child command\n\nUsage:\n  root parent child [file]"
+                " [flags]\n\nFlags:\n      --baz[=true|false]    child baz usage\n     "
+                ' --config string       shadows root config (default "child.yaml")\n   '
+                "   --foo[=true|false]    child foo usage\n  -h, --help[=true|false]  "
+                " help for child\n\nGlobal Flags:\n      --bar[=true|false]      "
+                " parent bar usage\n  -p, --pflag int              parent persistent"
+                " (default 1)\n  -v, --verbose[=true|false]   verbose output\n"
+            ),
             "",
             "",
             False,
@@ -5850,7 +7577,15 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/nested/help_child_flag.json",
             17,
             ["parent", "child", "--help"],
-            "Child command\n\nUsage:\n  root parent child [file] [flags]\n\nFlags:\n      --baz[=true|false]    child baz usage\n      --config string       shadows root config (default \"child.yaml\")\n      --foo[=true|false]    child foo usage\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -p, --pflag int              parent persistent (default 1)\n  -v, --verbose[=true|false]   verbose output\n",
+            (
+                "Child command\n\nUsage:\n  root parent child [file]"
+                " [flags]\n\nFlags:\n      --baz[=true|false]    child baz usage\n     "
+                ' --config string       shadows root config (default "child.yaml")\n   '
+                "   --foo[=true|false]    child foo usage\n  -h, --help[=true|false]  "
+                " help for child\n\nGlobal Flags:\n      --bar[=true|false]      "
+                " parent bar usage\n  -p, --pflag int              parent persistent"
+                " (default 1)\n  -v, --verbose[=true|false]   verbose output\n"
+            ),
             "",
             "",
             False,
@@ -5866,7 +7601,17 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/nested/help_nested_unknown.json",
             17,
             ["help", "parent", "nope"],
-            "Parent command\n\nUsage:\n  root parent [flags]\n  root parent [command]\n\nAvailable Commands:\n  child       Child command\n\nFlags:\n      --foo[=true|false]    parent foo usage\n  -h, --help[=true|false]   help for parent\n  -p, --pflag int           parent persistent (default 1)\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -c, --config file            config file\n  -v, --verbose[=true|false]   verbose output\n\nUse \"root parent [command] --help\" for more information about a command.\n",
+            (
+                "Parent command\n\nUsage:\n  root parent [flags]\n  root parent"
+                " [command]\n\nAvailable Commands:\n  child       Child"
+                " command\n\nFlags:\n      --foo[=true|false]    parent foo usage\n "
+                " -h, --help[=true|false]   help for parent\n  -p, --pflag int         "
+                "  parent persistent (default 1)\n\nGlobal Flags:\n     "
+                " --bar[=true|false]       parent bar usage\n  -c, --config file       "
+                "     config file\n  -v, --verbose[=true|false]   verbose output\n\nUse"
+                ' "root parent [command] --help" for more information about a'
+                " command.\n"
+            ),
             "",
             "",
             False,
@@ -5882,7 +7627,15 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/nested/parent_local_unknown_to_child.json",
             17,
             ["parent", "child", "--foo", "--local", "x"],
-            "Usage:\n  root parent child [file] [flags]\n\nFlags:\n      --baz[=true|false]    child baz usage\n      --config string       shadows root config (default \"child.yaml\")\n      --foo[=true|false]    child foo usage\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -p, --pflag int              parent persistent (default 1)\n  -v, --verbose[=true|false]   verbose output\n\n",
+            (
+                "Usage:\n  root parent child [file] [flags]\n\nFlags:\n     "
+                " --baz[=true|false]    child baz usage\n      --config string      "
+                ' shadows root config (default "child.yaml")\n      --foo[=true|false] '
+                "   child foo usage\n  -h, --help[=true|false]   help for"
+                " child\n\nGlobal Flags:\n      --bar[=true|false]       parent bar"
+                " usage\n  -p, --pflag int              parent persistent (default 1)\n"
+                "  -v, --verbose[=true|false]   verbose output\n\n"
+            ),
             "Error: unknown flag: --local\n",
             "unknown flag: --local",
             True,
@@ -5898,7 +7651,7 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/nested/parent_unknown_word.json",
             17,
             ["parent", "nope"],
-            "run: root parent args=[\"nope\"]\n",
+            'run: root parent args=["nope"]\n',
             "",
             "",
             False,
@@ -5914,7 +7667,7 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/nested/persistent_after_positional.json",
             17,
             ["parent", "child", "f1", "--verbose"],
-            "run: root parent child args=[\"f1\"]\n",
+            'run: root parent child args=["f1"]\n',
             "",
             "",
             False,
@@ -5930,7 +7683,15 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/nested/root_local_unknown_to_child.json",
             17,
             ["-l", "x", "parent", "child"],
-            "Usage:\n  root parent child [file] [flags]\n\nFlags:\n      --baz[=true|false]    child baz usage\n      --config string       shadows root config (default \"child.yaml\")\n      --foo[=true|false]    child foo usage\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --bar[=true|false]       parent bar usage\n  -p, --pflag int              parent persistent (default 1)\n  -v, --verbose[=true|false]   verbose output\n\n",
+            (
+                "Usage:\n  root parent child [file] [flags]\n\nFlags:\n     "
+                " --baz[=true|false]    child baz usage\n      --config string      "
+                ' shadows root config (default "child.yaml")\n      --foo[=true|false] '
+                "   child foo usage\n  -h, --help[=true|false]   help for"
+                " child\n\nGlobal Flags:\n      --bar[=true|false]       parent bar"
+                " usage\n  -p, --pflag int              parent persistent (default 1)\n"
+                "  -v, --verbose[=true|false]   verbose output\n\n"
+            ),
             "Error: unknown shorthand flag: 'l' in -l\n",
             "unknown shorthand flag: 'l' in -l",
             True,
@@ -5963,8 +7724,11 @@ def w512_exec_cases() -> List[ExecCase]:
             17,
             ["nope"],
             "",
-            "Error: unknown command \"nope\" for \"root\"\nRun 'root --help' for usage.\n",
-            "unknown command \"nope\" for \"root\"",
+            (
+                'Error: unknown command "nope" for "root"\nRun \'root --help\' for'
+                " usage.\n"
+            ),
+            'unknown command "nope" for "root"',
             True,
             "",
             "root",
@@ -6042,7 +7806,10 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/plugin-empty-display/help.json",
             20,
             ["--help"],
-            "Usage:\n   [flags]\n\nFlags:\n  -h, --help[=true|false]      help for this command\n  -v, --version[=true|false]   version for\n",
+            (
+                "Usage:\n   [flags]\n\nFlags:\n  -h, --help[=true|false]      help for"
+                " this command\n  -v, --version[=true|false]   version for\n"
+            ),
             "",
             "",
             False,
@@ -6058,7 +7825,15 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/plugin/help.json",
             19,
             ["--help"],
-            "Usage:\n  kubectl plugin [flags]\n  kubectl plugin [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sub         Sub command\n\nFlags:\n  -h, --help[=true|false]      help for kubectl plugin\n  -v, --version[=true|false]   version for kubectl plugin\n\nUse \"kubectl plugin [command] --help\" for more information about a command.\n",
+            (
+                "Usage:\n  kubectl plugin [flags]\n  kubectl plugin"
+                " [command]\n\nAvailable Commands:\n  completion  Generate the"
+                " autocompletion script for the specified shell\n  help        Help"
+                " about any command\n  sub         Sub command\n\nFlags:\n  -h,"
+                " --help[=true|false]      help for kubectl plugin\n  -v,"
+                ' --version[=true|false]   version for kubectl plugin\n\nUse "kubectl'
+                ' plugin [command] --help" for more information about a command.\n'
+            ),
             "",
             "",
             False,
@@ -6074,7 +7849,12 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/plugin/help_help.json",
             19,
             ["help", "help"],
-            "Help provides help for any command in the application.\nSimply type kubectl plugin help [path to command] for full details.\n\nUsage:\n  kubectl plugin help [command] [flags]\n\nFlags:\n  -h, --help[=true|false]   help for help\n",
+            (
+                "Help provides help for any command in the application.\nSimply type"
+                " kubectl plugin help [path to command] for full details.\n\nUsage:\n "
+                " kubectl plugin help [command] [flags]\n\nFlags:\n  -h,"
+                " --help[=true|false]   help for help\n"
+            ),
             "",
             "",
             False,
@@ -6090,7 +7870,10 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/plugin/sub_help.json",
             19,
             ["sub", "--help"],
-            "Sub command\n\nUsage:\n  kubectl plugin sub [arg] [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n",
+            (
+                "Sub command\n\nUsage:\n  kubectl plugin sub [arg] [flags]\n\nFlags:\n "
+                " -h, --help[=true|false]   help for sub\n"
+            ),
             "",
             "",
             False,
@@ -6106,9 +7889,17 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/plugin/unknown.json",
             19,
             ["nope"],
-            "Usage:\n  kubectl plugin [flags]\n  kubectl plugin [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sub         Sub command\n\nFlags:\n  -h, --help[=true|false]      help for kubectl plugin\n  -v, --version[=true|false]   version for kubectl plugin\n\nUse \"kubectl plugin [command] --help\" for more information about a command.\n\n",
-            "Error: unknown command \"nope\" for \"kubectl plugin\"\n",
-            "unknown command \"nope\" for \"kubectl plugin\"",
+            (
+                "Usage:\n  kubectl plugin [flags]\n  kubectl plugin"
+                " [command]\n\nAvailable Commands:\n  completion  Generate the"
+                " autocompletion script for the specified shell\n  help        Help"
+                " about any command\n  sub         Sub command\n\nFlags:\n  -h,"
+                " --help[=true|false]      help for kubectl plugin\n  -v,"
+                ' --version[=true|false]   version for kubectl plugin\n\nUse "kubectl'
+                ' plugin [command] --help" for more information about a command.\n\n'
+            ),
+            'Error: unknown command "nope" for "kubectl plugin"\n',
+            'unknown command "nope" for "kubectl plugin"',
             True,
             "",
             "kubectl plugin",
@@ -6155,8 +7946,14 @@ def w512_exec_cases() -> List[ExecCase]:
             21,
             ["st"],
             "",
-            "Error: unknown command \"st\" for \"root\"\n\nDid you mean this?\n\tstatus\n\tstart\n\nRun 'root --help' for usage.\n",
-            "unknown command \"st\" for \"root\"\n\nDid you mean this?\n\tstatus\n\tstart\n",
+            (
+                'Error: unknown command "st" for "root"\n\nDid you mean'
+                " this?\n\tstatus\n\tstart\n\nRun 'root --help' for usage.\n"
+            ),
+            (
+                'unknown command "st" for "root"\n\nDid you mean'
+                " this?\n\tstatus\n\tstart\n"
+            ),
             True,
             "",
             "root",
@@ -6171,8 +7968,11 @@ def w512_exec_cases() -> List[ExecCase]:
             21,
             ["ACM"],
             "",
-            "Error: unknown command \"ACM\" for \"root\"\n\nDid you mean this?\n\taCmd\n\nRun 'root --help' for usage.\n",
-            "unknown command \"ACM\" for \"root\"\n\nDid you mean this?\n\taCmd\n",
+            (
+                'Error: unknown command "ACM" for "root"\n\nDid you mean'
+                " this?\n\taCmd\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "ACM" for "root"\n\nDid you mean this?\n\taCmd\n',
             True,
             "",
             "root",
@@ -6225,7 +8025,12 @@ def w512_exec_cases() -> List[ExecCase]:
             "",
             "root",
             True,
-            [ChangedFlag("bar1", "string", "x"), ChangedFlag("bar2", "string", "x"), ChangedFlag("foo1", "string", "x"), ChangedFlag("foo2", "string", "x")],
+            [
+                ChangedFlag("bar1", "string", "x"),
+                ChangedFlag("bar2", "string", "x"),
+                ChangedFlag("foo1", "string", "x"),
+                ChangedFlag("foo2", "string", "x"),
+            ],
             ["COB-150"],
         )
     )
@@ -6234,9 +8039,13 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/required/child_missing_persistent.json",
             22,
             ["child"],
-            "Usage:\n  root child [flags]\n\nFlags:\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --foo1 string   \n      --foo2 string\n\n",
-            "Error: required flag(s) \"foo1\", \"foo2\" not set\n",
-            "required flag(s) \"foo1\", \"foo2\" not set",
+            (
+                "Usage:\n  root child [flags]\n\nFlags:\n  -h, --help[=true|false]  "
+                " help for child\n\nGlobal Flags:\n      --foo1 string   \n      --foo2"
+                " string\n\n"
+            ),
+            'Error: required flag(s) "foo1", "foo2" not set\n',
+            'required flag(s) "foo1", "foo2" not set',
             True,
             "",
             "root child",
@@ -6250,7 +8059,15 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/required/help_skips_required.json",
             22,
             ["--help"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  raw         \n\nFlags:\n      --bar1 string         \n      --bar2 string         \n      --foo1 string         \n      --foo2 string         \n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " child       \n  completion  Generate the autocompletion script for"
+                " the specified shell\n  help        Help about any command\n  raw     "
+                "    \n\nFlags:\n      --bar1 string         \n      --bar2 string     "
+                "    \n      --foo1 string         \n      --foo2 string         \n "
+                ' -h, --help[=true|false]   help for root\n\nUse "root [command]'
+                ' --help" for more information about a command.\n'
+            ),
             "",
             "",
             False,
@@ -6266,9 +8083,17 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/required/missing_all.json",
             22,
             [],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  raw         \n\nFlags:\n      --bar1 string         \n      --bar2 string         \n      --foo1 string         \n      --foo2 string         \n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n\n",
-            "Error: required flag(s) \"bar1\", \"bar2\", \"foo1\", \"foo2\" not set\n",
-            "required flag(s) \"bar1\", \"bar2\", \"foo1\", \"foo2\" not set",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " child       \n  completion  Generate the autocompletion script for"
+                " the specified shell\n  help        Help about any command\n  raw     "
+                "    \n\nFlags:\n      --bar1 string         \n      --bar2 string     "
+                "    \n      --foo1 string         \n      --foo2 string         \n "
+                ' -h, --help[=true|false]   help for root\n\nUse "root [command]'
+                ' --help" for more information about a command.\n\n'
+            ),
+            'Error: required flag(s) "bar1", "bar2", "foo1", "foo2" not set\n',
+            'required flag(s) "bar1", "bar2", "foo1", "foo2" not set',
             True,
             "",
             "root",
@@ -6282,9 +8107,17 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/required/missing_some.json",
             22,
             ["--foo1", "x", "--bar2=y"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  raw         \n\nFlags:\n      --bar1 string         \n      --bar2 string         \n      --foo1 string         \n      --foo2 string         \n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n\n",
-            "Error: required flag(s) \"bar1\", \"foo2\" not set\n",
-            "required flag(s) \"bar1\", \"foo2\" not set",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " child       \n  completion  Generate the autocompletion script for"
+                " the specified shell\n  help        Help about any command\n  raw     "
+                "    \n\nFlags:\n      --bar1 string         \n      --bar2 string     "
+                "    \n      --foo1 string         \n      --foo2 string         \n "
+                ' -h, --help[=true|false]   help for root\n\nUse "root [command]'
+                ' --help" for more information about a command.\n\n'
+            ),
+            'Error: required flag(s) "bar1", "foo2" not set\n',
+            'required flag(s) "bar1", "foo2" not set',
             True,
             "",
             "root",
@@ -6298,7 +8131,7 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/required/raw_child_skips.json",
             22,
             ["raw", "--x"],
-            "run: root raw args=[\"--x\"]\n",
+            'run: root raw args=["--x"]\n',
             "",
             "",
             False,
@@ -6314,7 +8147,10 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/silence-usage/loud.json",
             24,
             ["loud"],
-            "run: root loud args=[]\nUsage:\n  root loud [flags]\n\nFlags:\n  -h, --help[=true|false]   help for loud\n\n",
+            (
+                "run: root loud args=[]\nUsage:\n  root loud [flags]\n\nFlags:\n  -h,"
+                " --help[=true|false]   help for loud\n\n"
+            ),
             "Error: boom\n",
             "boom",
             True,
@@ -6330,7 +8166,10 @@ def w512_exec_cases() -> List[ExecCase]:
             "exec/silence-usage/quiet.json",
             24,
             ["quiet"],
-            "run: root quiet args=[]\nUsage:\n  root quiet [flags]\n\nFlags:\n  -h, --help[=true|false]   help for quiet\n\n",
+            (
+                "run: root quiet args=[]\nUsage:\n  root quiet [flags]\n\nFlags:\n  -h,"
+                " --help[=true|false]   help for quiet\n\n"
+            ),
             "",
             "boom",
             True,
@@ -6380,7 +8219,7 @@ def w512_exec_cases() -> List[ExecCase]:
             ["nope"],
             "",
             "",
-            "unknown command \"nope\" for \"root\"",
+            'unknown command "nope" for "root"',
             True,
             "",
             "root",
@@ -6392,9 +8231,16 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/sorting-disabled/help.json",
-            26,
+            27,
             ["--help"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  middle      m\n  Zeta        Z\n  alpha       a\n  beta        b\n  help        Help about any command\n  completion  Generate the autocompletion script for the specified shell\n\nFlags:\n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " middle      m\n  Zeta        Z\n  alpha       a\n  beta        b\n "
+                " help        Help about any command\n  completion  Generate the"
+                " autocompletion script for the specified shell\n\nFlags:\n  -h,"
+                ' --help[=true|false]   help for root\n\nUse "root [command] --help"'
+                " for more information about a command.\n"
+            ),
             "",
             "",
             False,
@@ -6408,9 +8254,16 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/sorting/help.json",
-            25,
+            26,
             ["--help"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  Zeta        Z\n  alpha       a\n  beta        b\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  middle      m\n\nFlags:\n  -h, --help[=true|false]   help for root\n\nUse \"root [command] --help\" for more information about a command.\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " Zeta        Z\n  alpha       a\n  beta        b\n  completion "
+                " Generate the autocompletion script for the specified shell\n  help   "
+                "     Help about any command\n  middle      m\n\nFlags:\n  -h,"
+                ' --help[=true|false]   help for root\n\nUse "root [command] --help"'
+                " for more information about a command.\n"
+            ),
             "",
             "",
             False,
@@ -6424,11 +8277,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-disabled/typo_time.json",
-            29,
+            30,
             ["time"],
             "",
-            "Error: unknown command \"time\" for \"root\"\nRun 'root --help' for usage.\n",
-            "unknown command \"time\" for \"root\"",
+            (
+                'Error: unknown command "time" for "root"\nRun \'root --help\' for'
+                " usage.\n"
+            ),
+            'unknown command "time" for "root"',
             True,
             "",
             "root",
@@ -6440,11 +8296,11 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-distance/deprecated_not_suggested.json",
-            30,
+            31,
             ["olf"],
             "",
-            "Error: unknown command \"olf\" for \"root\"\nRun 'root --help' for usage.\n",
-            "unknown command \"olf\" for \"root\"",
+            'Error: unknown command "olf" for "root"\nRun \'root --help\' for usage.\n',
+            'unknown command "olf" for "root"',
             True,
             "",
             "root",
@@ -6456,11 +8312,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-distance/help_not_suggested.json",
-            30,
+            31,
             ["hepl"],
             "",
-            "Error: unknown command \"hepl\" for \"root\"\nRun 'root --help' for usage.\n",
-            "unknown command \"hepl\" for \"root\"",
+            (
+                'Error: unknown command "hepl" for "root"\nRun \'root --help\' for'
+                " usage.\n"
+            ),
+            'unknown command "hepl" for "root"',
             True,
             "",
             "root",
@@ -6472,11 +8331,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-distance/hidden_not_suggested.json",
-            30,
+            31,
             ["secrt"],
             "",
-            "Error: unknown command \"secrt\" for \"root\"\nRun 'root --help' for usage.\n",
-            "unknown command \"secrt\" for \"root\"",
+            (
+                'Error: unknown command "secrt" for "root"\nRun \'root --help\' for'
+                " usage.\n"
+            ),
+            'unknown command "secrt" for "root"',
             True,
             "",
             "root",
@@ -6488,11 +8350,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-distance/topic_suggested.json",
-            30,
+            31,
             ["topik"],
             "",
-            "Error: unknown command \"topik\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
-            "unknown command \"topik\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            (
+                'Error: unknown command "topik" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "topik" for "root"\n\nDid you mean this?\n\ttimes\n',
             True,
             "",
             "root",
@@ -6504,11 +8369,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-distance/typo_s.json",
-            30,
+            31,
             ["s"],
             "",
-            "Error: unknown command \"s\" for \"root\"\n\nDid you mean this?\n\ttimes\n\tstatus\n\nRun 'root --help' for usage.\n",
-            "unknown command \"s\" for \"root\"\n\nDid you mean this?\n\ttimes\n\tstatus\n",
+            (
+                'Error: unknown command "s" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\tstatus\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "s" for "root"\n\nDid you mean this?\n\ttimes\n\tstatus\n',
             True,
             "",
             "root",
@@ -6520,11 +8388,17 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-distance/typo_xxxxx.json",
-            30,
+            31,
             ["stattimes"],
             "",
-            "Error: unknown command \"stattimes\" for \"root\"\n\nDid you mean this?\n\ttimes\n\tstatus\n\nRun 'root --help' for usage.\n",
-            "unknown command \"stattimes\" for \"root\"\n\nDid you mean this?\n\ttimes\n\tstatus\n",
+            (
+                'Error: unknown command "stattimes" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\tstatus\n\nRun 'root --help' for usage.\n"
+            ),
+            (
+                'unknown command "stattimes" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\tstatus\n"
+            ),
             True,
             "",
             "root",
@@ -6536,11 +8410,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_TIMES.json",
-            28,
+            29,
             ["TIMES"],
             "",
-            "Error: unknown command \"TIMES\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
-            "unknown command \"TIMES\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            (
+                'Error: unknown command "TIMES" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "TIMES" for "root"\n\nDid you mean this?\n\ttimes\n',
             True,
             "",
             "root",
@@ -6552,11 +8429,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_counts.json",
-            28,
+            29,
             ["counts"],
             "",
-            "Error: unknown command \"counts\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
-            "unknown command \"counts\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            (
+                'Error: unknown command "counts" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "counts" for "root"\n\nDid you mean this?\n\ttimes\n',
             True,
             "",
             "root",
@@ -6568,11 +8448,11 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_foo.json",
-            28,
+            29,
             ["foo"],
             "",
-            "Error: unknown command \"foo\" for \"root\"\nRun 'root --help' for usage.\n",
-            "unknown command \"foo\" for \"root\"",
+            'Error: unknown command "foo" for "root"\nRun \'root --help\' for usage.\n',
+            'unknown command "foo" for "root"',
             True,
             "",
             "root",
@@ -6584,11 +8464,11 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_ri.json",
-            28,
+            29,
             ["ri"],
             "",
-            "Error: unknown command \"ri\" for \"root\"\nRun 'root --help' for usage.\n",
-            "unknown command \"ri\" for \"root\"",
+            'Error: unknown command "ri" for "root"\nRun \'root --help\' for usage.\n',
+            'unknown command "ri" for "root"',
             True,
             "",
             "root",
@@ -6600,11 +8480,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_rimes.json",
-            28,
+            29,
             ["rimes"],
             "",
-            "Error: unknown command \"rimes\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
-            "unknown command \"rimes\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            (
+                'Error: unknown command "rimes" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "rimes" for "root"\n\nDid you mean this?\n\ttimes\n',
             True,
             "",
             "root",
@@ -6616,11 +8499,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_t.json",
-            28,
+            29,
             ["t"],
             "",
-            "Error: unknown command \"t\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
-            "unknown command \"t\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            (
+                'Error: unknown command "t" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "t" for "root"\n\nDid you mean this?\n\ttimes\n',
             True,
             "",
             "root",
@@ -6632,11 +8518,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_ti.json",
-            28,
+            29,
             ["ti"],
             "",
-            "Error: unknown command \"ti\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
-            "unknown command \"ti\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            (
+                'Error: unknown command "ti" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "ti" for "root"\n\nDid you mean this?\n\ttimes\n',
             True,
             "",
             "root",
@@ -6648,11 +8537,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_tiems.json",
-            28,
+            29,
             ["tiems"],
             "",
-            "Error: unknown command \"tiems\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
-            "unknown command \"tiems\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            (
+                'Error: unknown command "tiems" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "tiems" for "root"\n\nDid you mean this?\n\ttimes\n',
             True,
             "",
             "root",
@@ -6664,11 +8556,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_time.json",
-            28,
+            29,
             ["time"],
             "",
-            "Error: unknown command \"time\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
-            "unknown command \"time\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            (
+                'Error: unknown command "time" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "time" for "root"\n\nDid you mean this?\n\ttimes\n',
             True,
             "",
             "root",
@@ -6680,11 +8575,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_timeS.json",
-            28,
+            29,
             ["timeS"],
             "",
-            "Error: unknown command \"timeS\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
-            "unknown command \"timeS\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            (
+                'Error: unknown command "timeS" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "timeS" for "root"\n\nDid you mean this?\n\ttimes\n',
             True,
             "",
             "root",
@@ -6696,11 +8594,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_timely.json",
-            28,
+            29,
             ["timely"],
             "",
-            "Error: unknown command \"timely\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
-            "unknown command \"timely\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            (
+                'Error: unknown command "timely" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "timely" for "root"\n\nDid you mean this?\n\ttimes\n',
             True,
             "",
             "root",
@@ -6712,11 +8613,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_timezone.json",
-            28,
+            29,
             ["timezone"],
             "",
-            "Error: unknown command \"timezone\" for \"root\"\nRun 'root --help' for usage.\n",
-            "unknown command \"timezone\" for \"root\"",
+            (
+                'Error: unknown command "timezone" for "root"\nRun \'root --help\' for'
+                " usage.\n"
+            ),
+            'unknown command "timezone" for "root"',
             True,
             "",
             "root",
@@ -6728,11 +8632,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_tims.json",
-            28,
+            29,
             ["tims"],
             "",
-            "Error: unknown command \"tims\" for \"root\"\n\nDid you mean this?\n\ttimes\n\nRun 'root --help' for usage.\n",
-            "unknown command \"tims\" for \"root\"\n\nDid you mean this?\n\ttimes\n",
+            (
+                'Error: unknown command "tims" for "root"\n\nDid you mean'
+                " this?\n\ttimes\n\nRun 'root --help' for usage.\n"
+            ),
+            'unknown command "tims" for "root"\n\nDid you mean this?\n\ttimes\n',
             True,
             "",
             "root",
@@ -6744,9 +8651,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/bad_child_flag.json",
-            32,
+            33,
             ["child", "--nope"],
-            "Usage:\n  root child [flags]\n  root child [command]\n\nAvailable Commands:\n  grand       \n\nFlags:\n  -h, --help[=true|false]   help for child\n  -i, --int int\n\nUse \"root child [command] --help\" for more information about a command.\n\n",
+            (
+                "Usage:\n  root child [flags]\n  root child [command]\n\nAvailable"
+                " Commands:\n  grand       \n\nFlags:\n  -h, --help[=true|false]   help"
+                ' for child\n  -i, --int int\n\nUse "root child [command] --help" for'
+                " more information about a command.\n\n"
+            ),
             "Error: unknown flag: --nope\n",
             "unknown flag: --nope",
             True,
@@ -6760,9 +8672,16 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/bad_parent_flag.json",
-            32,
+            33,
             ["--nope", "child"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n\nFlags:\n  -f, --flag[=true|false]   \n  -h, --help[=true|false]   help for root\n  -s, --str string\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " child       \n  completion  Generate the autocompletion script for"
+                " the specified shell\n  help        Help about any command\n\nFlags:\n"
+                "  -f, --flag[=true|false]   \n  -h, --help[=true|false]   help for"
+                ' root\n  -s, --str string\n\nUse "root [command] --help" for more'
+                " information about a command.\n\n"
+            ),
             "Error: unknown flag: --nope\n",
             "unknown flag: --nope",
             True,
@@ -6776,9 +8695,9 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/no_parent_flags.json",
-            32,
+            33,
             ["child", "x"],
-            "run: root child args=[\"x\"]\n",
+            'run: root child args=["x"]\n',
             "",
             "",
             False,
@@ -6792,7 +8711,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/parent_flags.json",
-            32,
+            33,
             ["--str", "ok", "child", "-i", "3"],
             "run: root child args=[]\n",
             "",
@@ -6808,7 +8727,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/two_subcommands.json",
-            32,
+            33,
             ["-f", "child", "grand"],
             "run: root child grand args=[]\n",
             "",
@@ -6824,9 +8743,16 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case01.json",
-            34,
+            35,
             ["--namespace", "foo", "--unknown", "child", "--bar"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n      --namespace string    a string flag\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " child       \n  completion  Generate the autocompletion script for"
+                " the specified shell\n  help        Help about any command\n\nFlags:\n"
+                "  -h, --help[=true|false]   help for root\n      --namespace string   "
+                ' a string flag\n\nUse "root [command] --help" for more information'
+                " about a command.\n\n"
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
@@ -6840,9 +8766,13 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case02.json",
-            34,
+            35,
             ["--namespace", "foo", "child", "--unknown", "--bar"],
-            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            (
+                "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
+                " boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal"
+                " Flags:\n      --namespace string   a string flag\n\n"
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
@@ -6856,25 +8786,36 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case03.json",
-            34,
+            35,
             ["--namespace", "foo", "child", "--bar", "--unknown"],
-            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            (
+                "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
+                " boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal"
+                " Flags:\n      --namespace string   a string flag\n\n"
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
             "",
             "root child",
             True,
-            [ChangedFlag("bar", "bool", "true"), ChangedFlag("namespace", "string", "foo")],
+            [
+                ChangedFlag("bar", "bool", "true"),
+                ChangedFlag("namespace", "string", "foo"),
+            ],
             ["COB-075"],
         )
     )
     out.append(
         ExecCase(
             "exec/unknownflag/case04.json",
-            34,
+            35,
             ["--unknown", "--namespace=foo", "child", "--bar"],
-            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            (
+                "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
+                " boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal"
+                " Flags:\n      --namespace string   a string flag\n\n"
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
@@ -6888,9 +8829,16 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case05.json",
-            34,
+            35,
             ["--namespace=foo", "--unknown", "child", "--bar"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n      --namespace string    a string flag\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " child       \n  completion  Generate the autocompletion script for"
+                " the specified shell\n  help        Help about any command\n\nFlags:\n"
+                "  -h, --help[=true|false]   help for root\n      --namespace string   "
+                ' a string flag\n\nUse "root [command] --help" for more information'
+                " about a command.\n\n"
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
@@ -6904,9 +8852,13 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case06.json",
-            34,
+            35,
             ["--namespace=foo", "child", "--unknown", "--bar"],
-            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            (
+                "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
+                " boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal"
+                " Flags:\n      --namespace string   a string flag\n\n"
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
@@ -6920,25 +8872,36 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case07.json",
-            34,
+            35,
             ["--namespace=foo", "child", "--bar", "--unknown"],
-            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            (
+                "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
+                " boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal"
+                " Flags:\n      --namespace string   a string flag\n\n"
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
             "",
             "root child",
             True,
-            [ChangedFlag("bar", "bool", "true"), ChangedFlag("namespace", "string", "foo")],
+            [
+                ChangedFlag("bar", "bool", "true"),
+                ChangedFlag("namespace", "string", "foo"),
+            ],
             ["COB-075"],
         )
     )
     out.append(
         ExecCase(
             "exec/unknownflag/case08.json",
-            34,
+            35,
             ["--unknown", "--namespace=foo", "child", "--bar=true"],
-            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            (
+                "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
+                " boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal"
+                " Flags:\n      --namespace string   a string flag\n\n"
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
@@ -6952,9 +8915,16 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case09.json",
-            34,
+            35,
             ["--namespace=foo", "--unknown", "child", "--bar=true"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n      --namespace string    a string flag\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " child       \n  completion  Generate the autocompletion script for"
+                " the specified shell\n  help        Help about any command\n\nFlags:\n"
+                "  -h, --help[=true|false]   help for root\n      --namespace string   "
+                ' a string flag\n\nUse "root [command] --help" for more information'
+                " about a command.\n\n"
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
@@ -6968,9 +8938,13 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case10.json",
-            34,
+            35,
             ["--namespace=foo", "child", "--unknown", "--bar=true"],
-            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            (
+                "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
+                " boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal"
+                " Flags:\n      --namespace string   a string flag\n\n"
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
@@ -6984,25 +8958,39 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case11.json",
-            34,
+            35,
             ["--namespace=foo", "child", "--bar=true", "--unknown"],
-            "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal Flags:\n      --namespace string   a string flag\n\n",
+            (
+                "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
+                " boolean flag\n  -h, --help[=true|false]   help for child\n\nGlobal"
+                " Flags:\n      --namespace string   a string flag\n\n"
+            ),
             "Error: unknown flag: --unknown\n",
             "unknown flag: --unknown",
             True,
             "",
             "root child",
             True,
-            [ChangedFlag("bar", "bool", "true"), ChangedFlag("namespace", "string", "foo")],
+            [
+                ChangedFlag("bar", "bool", "true"),
+                ChangedFlag("namespace", "string", "foo"),
+            ],
             ["COB-075"],
         )
     )
     out.append(
         ExecCase(
             "exec/unknownflag/version_before_sub_no_version.json",
-            34,
+            35,
             ["--version", "child"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  child       \n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n\nFlags:\n  -h, --help[=true|false]   help for root\n      --namespace string    a string flag\n\nUse \"root [command] --help\" for more information about a command.\n\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " child       \n  completion  Generate the autocompletion script for"
+                " the specified shell\n  help        Help about any command\n\nFlags:\n"
+                "  -h, --help[=true|false]   help for root\n      --namespace string   "
+                ' a string flag\n\nUse "root [command] --help" for more information'
+                " about a command.\n\n"
+            ),
             "Error: unknown flag: --version\n",
             "unknown flag: --version",
             True,
@@ -7016,11 +9004,14 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/valid-args/alias_invalid.json",
-            35,
+            36,
             ["po"],
-            "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]   help for root\n\n",
-            "Error: invalid argument \"po\" for \"root\"\n",
-            "invalid argument \"po\" for \"root\"",
+            (
+                "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]   help for"
+                " root\n\n"
+            ),
+            'Error: invalid argument "po" for "root"\n',
+            'invalid argument "po" for "root"',
             True,
             "",
             "root",
@@ -7032,9 +9023,9 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/valid-args/valid.json",
-            35,
+            36,
             ["pod"],
-            "run: root args=[\"pod\"]\n",
+            'run: root args=["pod"]\n',
             "",
             "",
             False,
@@ -7048,9 +9039,13 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-empty-name/help.json",
-            37,
+            38,
             ["--help"],
-            "Usage:\n   [flags]\n\nFlags:\n  -h, --help[=true|false]      help for this command\n  -v, --version[=true|false]   version for this command\n",
+            (
+                "Usage:\n   [flags]\n\nFlags:\n  -h, --help[=true|false]      help for"
+                " this command\n  -v, --version[=true|false]   version for this"
+                " command\n"
+            ),
             "",
             "",
             False,
@@ -7064,9 +9059,13 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-nonbool/help.json",
-            38,
+            39,
             ["--help", "x"],
-            "\"help\" flag declared as non-bool. Please correct your code\nUsage:\n  root [flags]\n\nFlags:\n      --help string      string help flag\n      --version string   string version flag\n\n",
+            (
+                '"help" flag declared as non-bool. Please correct your code\nUsage:\n '
+                " root [flags]\n\nFlags:\n      --help string      string help flag\n  "
+                "    --version string   string version flag\n\n"
+            ),
             "Error: trying to get bool value of flag of type string\n",
             "trying to get bool value of flag of type string",
             True,
@@ -7080,9 +9079,13 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-nonbool/run.json",
-            38,
+            39,
             ["a"],
-            "\"help\" flag declared as non-bool. Please correct your code\nUsage:\n  root [flags]\n\nFlags:\n      --help string      string help flag\n      --version string   string version flag\n\n",
+            (
+                '"help" flag declared as non-bool. Please correct your code\nUsage:\n '
+                " root [flags]\n\nFlags:\n      --help string      string help flag\n  "
+                "    --version string   string version flag\n\n"
+            ),
             "Error: trying to get bool value of flag of type string\n",
             "trying to get bool value of flag of type string",
             True,
@@ -7096,9 +9099,13 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-nonbool/version.json",
-            38,
+            39,
             ["--version", "x"],
-            "\"help\" flag declared as non-bool. Please correct your code\nUsage:\n  root [flags]\n\nFlags:\n      --help string      string help flag\n      --version string   string version flag\n\n",
+            (
+                '"help" flag declared as non-bool. Please correct your code\nUsage:\n '
+                " root [flags]\n\nFlags:\n      --help string      string help flag\n  "
+                "    --version string   string version flag\n\n"
+            ),
             "Error: trying to get bool value of flag of type string\n",
             "trying to get bool value of flag of type string",
             True,
@@ -7112,9 +9119,13 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-short-taken/help.json",
-            39,
+            40,
             ["--help"],
-            "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help for root\n  -v, --verbose[=true|false]   verbose\n      --version[=true|false]   version for root\n",
+            (
+                "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help"
+                " for root\n  -v, --verbose[=true|false]   verbose\n     "
+                " --version[=true|false]   version for root\n"
+            ),
             "",
             "",
             False,
@@ -7128,7 +9139,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-short-taken/long.json",
-            39,
+            40,
             ["--version"],
             "root version 1.0.0\n",
             "",
@@ -7144,7 +9155,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-short-taken/short_is_verbose.json",
-            39,
+            40,
             ["-v"],
             "run: root args=[]\n",
             "",
@@ -7160,9 +9171,12 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-user-flag/help.json",
-            40,
+            41,
             ["--help"],
-            "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help for root\n      --version[=true|false]   user version flag\n",
+            (
+                "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help"
+                " for root\n      --version[=true|false]   user version flag\n"
+            ),
             "",
             "",
             False,
@@ -7176,7 +9190,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-user-flag/long.json",
-            40,
+            41,
             ["--version"],
             "root version 1.0.0\n",
             "",
@@ -7192,9 +9206,12 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-user-flag/short.json",
-            40,
+            41,
             ["-v"],
-            "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help for root\n      --version[=true|false]   user version flag\n\n",
+            (
+                "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help"
+                " for root\n      --version[=true|false]   user version flag\n\n"
+            ),
             "Error: unknown shorthand flag: 'v' in -v\n",
             "unknown shorthand flag: 'v' in -v",
             True,
@@ -7208,9 +9225,16 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/help.json",
-            36,
+            37,
             ["--help"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sub         \n  vsub        \n\nFlags:\n  -h, --help[=true|false]      help for root\n  -v, --version[=true|false]   version for root\n\nUse \"root [command] --help\" for more information about a command.\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " completion  Generate the autocompletion script for the specified"
+                " shell\n  help        Help about any command\n  sub         \n  vsub  "
+                "      \n\nFlags:\n  -h, --help[=true|false]      help for root\n  -v,"
+                ' --version[=true|false]   version for root\n\nUse "root [command]'
+                ' --help" for more information about a command.\n'
+            ),
             "",
             "",
             False,
@@ -7224,9 +9248,16 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/help_cmd.json",
-            36,
+            37,
             ["help"],
-            "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  sub         \n  vsub        \n\nFlags:\n  -h, --help[=true|false]      help for root\n  -v, --version[=true|false]   version for root\n\nUse \"root [command] --help\" for more information about a command.\n",
+            (
+                "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
+                " completion  Generate the autocompletion script for the specified"
+                " shell\n  help        Help about any command\n  sub         \n  vsub  "
+                "      \n\nFlags:\n  -h, --help[=true|false]      help for root\n  -v,"
+                ' --version[=true|false]   version for root\n\nUse "root [command]'
+                ' --help" for more information about a command.\n'
+            ),
             "",
             "",
             False,
@@ -7240,7 +9271,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/long.json",
-            36,
+            37,
             ["--version"],
             "root version 1.0.0\n",
             "",
@@ -7256,7 +9287,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/short.json",
-            36,
+            37,
             ["-v"],
             "root version 1.0.0\n",
             "",
@@ -7272,7 +9303,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/short_version_before_sub.json",
-            36,
+            37,
             ["-v", "sub"],
             "root version 1.0.0\n",
             "",
@@ -7288,9 +9319,12 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/sub_short_version_unknown.json",
-            36,
+            37,
             ["sub", "-v"],
-            "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n\n",
+            (
+                "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help"
+                " for sub\n\n"
+            ),
             "Error: unknown shorthand flag: 'v' in -v\n",
             "unknown shorthand flag: 'v' in -v",
             True,
@@ -7304,9 +9338,12 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/sub_version_unknown.json",
-            36,
+            37,
             ["sub", "--version"],
-            "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help for sub\n\n",
+            (
+                "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help"
+                " for sub\n\n"
+            ),
             "Error: unknown flag: --version\n",
             "unknown flag: --version",
             True,
@@ -7320,9 +9357,12 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/vsub_help.json",
-            36,
+            37,
             ["vsub", "--help"],
-            "Usage:\n  root vsub [flags]\n\nFlags:\n  -h, --help[=true|false]      help for vsub\n  -v, --version[=true|false]   version for vsub\n",
+            (
+                "Usage:\n  root vsub [flags]\n\nFlags:\n  -h, --help[=true|false]     "
+                " help for vsub\n  -v, --version[=true|false]   version for vsub\n"
+            ),
             "",
             "",
             False,
@@ -7336,7 +9376,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/vsub_version.json",
-            36,
+            37,
             ["vsub", "--version"],
             "vsub version 2.0\n",
             "",
@@ -7352,7 +9392,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/with_arg.json",
-            36,
+            37,
             ["--version", "arg1"],
             "root version 1.0.0\n",
             "",
@@ -7573,7 +9613,7 @@ def w512_find_cases() -> List[FindCase]:
             ["--config", "parent", "child"],
             "root",
             ["--config", "parent", "child"],
-            "unknown command \"child\" for \"root\"",
+            'unknown command "child" for "root"',
             True,
             ["COB-060", "COB-062"],
         )
@@ -7612,7 +9652,7 @@ def w512_find_cases() -> List[FindCase]:
             ["nope"],
             "root",
             ["nope"],
-            "unknown command \"nope\" for \"root\"",
+            'unknown command "nope" for "root"',
             True,
             ["COB-062", "COB-063", "COB-131"],
         )
@@ -7664,7 +9704,7 @@ def w512_find_cases() -> List[FindCase]:
             ["--unknown", "parent", "child"],
             "root",
             ["--unknown", "parent", "child"],
-            "unknown command \"child\" for \"root\"",
+            'unknown command "child" for "root"',
             True,
             ["COB-060", "COB-075"],
         )
@@ -7802,7 +9842,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_01.json",
-            27,
+            28,
             False,
             ["foo", "bar"],
             "c foo",
@@ -7815,7 +9855,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_02.json",
-            27,
+            28,
             False,
             ["foo", "--str", "-s"],
             "c foo",
@@ -7828,7 +9868,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_03.json",
-            27,
+            28,
             False,
             ["-s", "foo", "--str", "bar"],
             "c",
@@ -7841,7 +9881,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_04.json",
-            27,
+            28,
             False,
             ["-i10", "echo"],
             "c echo",
@@ -7854,7 +9894,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_05.json",
-            27,
+            28,
             False,
             ["-i=10", "echo"],
             "c echo",
@@ -7867,7 +9907,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_06.json",
-            27,
+            28,
             False,
             ["--int=100", "echo"],
             "c echo",
@@ -7880,7 +9920,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_07.json",
-            27,
+            28,
             False,
             ["-ib", "echo", "-sfoo", "baz"],
             "c echo",
@@ -7893,7 +9933,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_08.json",
-            27,
+            28,
             False,
             ["-i=baz", "bar", "-i", "foo", "blah"],
             "c bar",
@@ -7906,7 +9946,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_09.json",
-            27,
+            28,
             False,
             ["--int=baz", "-sbar", "-i", "foo", "blah"],
             "c blah",
@@ -7919,7 +9959,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_10.json",
-            27,
+            28,
             False,
             ["--bool", "bar", "-i", "foo", "blah"],
             "c bar",
@@ -7932,7 +9972,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_11.json",
-            27,
+            28,
             False,
             ["-b", "bar", "-i", "foo", "blah"],
             "c bar",
@@ -7945,7 +9985,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_12.json",
-            27,
+            28,
             False,
             ["--persist", "bar"],
             "c bar",
@@ -7958,7 +9998,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_13.json",
-            27,
+            28,
             False,
             ["-p", "bar"],
             "c bar",
@@ -7971,7 +10011,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_14.json",
-            27,
+            28,
             False,
             ["-s", "echo"],
             "c",
@@ -7984,7 +10024,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_15.json",
-            27,
+            28,
             False,
             ["-s"],
             "c",
@@ -7997,7 +10037,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_16.json",
-            27,
+            28,
             False,
             ["--str", "echo", "bar"],
             "c bar",
@@ -8018,571 +10058,601 @@ def w512_exec_cases_for(req: String) -> List[ExecCase]:
     # (req, exact case source paths), generated:
     if req == "COB-003":
         for c in all:
-            if (
-                c.source == "exec/valid-args/valid.json"
-            ):
+            if c.source == "exec/valid-args/valid.json":
                 out.append(c.copy())
     if req == "COB-005":
         for c in all:
-            if (
-                c.source == "exec/allowlist/child_unknown_ok.json"
-            ):
+            if c.source == "exec/allowlist/child_unknown_ok.json":
                 out.append(c.copy())
     if req == "COB-006":
         for c in all:
             if (
-                c.source == "exec/allowlist/child_unknown_ok.json" or
-                c.source == "exec/allowlist/root_unknown_err.json" or
-                c.source == "exec/allowlist/sibling_unknown_err.json"
+                c.source == "exec/allowlist/child_unknown_ok.json"
+                or c.source == "exec/allowlist/root_unknown_err.json"
+                or c.source == "exec/allowlist/sibling_unknown_err.json"
             ):
                 out.append(c.copy())
     if req == "COB-021":
         for c in all:
-            if (
-                c.source == "exec/empty-use/help.json"
-            ):
+            if c.source == "exec/empty-use/help.json":
                 out.append(c.copy())
     if req == "COB-024":
         for c in all:
             if (
-                c.source == "exec/sorting-disabled/help.json" or
-                c.source == "exec/sorting/help.json"
+                c.source == "exec/sorting-disabled/help.json"
+                or c.source == "exec/sorting/help.json"
             ):
+                out.append(c.copy())
+    if req == "COB-028":
+        for c in all:
+            if c.source == "exec/simple/man_hidden_runs.json":
                 out.append(c.copy())
     if req == "COB-031":
         for c in all:
-            if (
-                c.source == "exec/plugin-empty-display/help.json"
-            ):
+            if c.source == "exec/plugin-empty-display/help.json":
                 out.append(c.copy())
     if req == "COB-032":
         for c in all:
-            if (
-                c.source == "exec/empty-use/sub_help.json"
-            ):
+            if c.source == "exec/empty-use/sub_help.json":
                 out.append(c.copy())
     if req == "COB-034":
         for c in all:
             if (
-                c.source == "exec/plugin/help.json" or
-                c.source == "exec/plugin/help_help.json" or
-                c.source == "exec/plugin/sub_help.json"
+                c.source == "exec/plugin/help.json"
+                or c.source == "exec/plugin/help_help.json"
+                or c.source == "exec/plugin/sub_help.json"
             ):
                 out.append(c.copy())
     if req == "COB-044":
         for c in all:
             if (
-                c.source == "exec/errprefix/unknown_cmd.json" or
-                c.source == "exec/nested/unknown_root_word.json" or
-                c.source == "exec/plugin/unknown.json"
+                c.source == "exec/errprefix/unknown_cmd.json"
+                or c.source == "exec/nested/unknown_root_word.json"
+                or c.source == "exec/plugin/unknown.json"
             ):
+                out.append(c.copy())
+    if req == "COB-045":
+        for c in all:
+            if c.source == "exec/simple/no_args.json":
                 out.append(c.copy())
     if req == "COB-047":
         for c in all:
             if (
-                c.source == "exec/hooks/pre_run_error.json" or
-                c.source == "exec/hooks/run_error.json" or
-                c.source == "exec/silence-usage/loud.json" or
-                c.source == "exec/silence-usage/quiet.json" or
-                c.source == "exec/silence-usage/sub.json" or
-                c.source == "exec/silence/run_error.json"
+                c.source == "exec/simple/bad_bool.json"
+                or c.source == "exec/simple/bad_int.json"
+                or c.source == "exec/simple/missing_value.json"
+                or c.source == "exec/simple/unknown_flag.json"
+                or c.source == "exec/simple/unknown_shorthand.json"
+                or c.source == "exec/hooks/pre_run_error.json"
+                or c.source == "exec/hooks/run_error.json"
+                or c.source == "exec/silence-usage/loud.json"
+                or c.source == "exec/silence-usage/quiet.json"
+                or c.source == "exec/silence-usage/sub.json"
+                or c.source == "exec/silence/run_error.json"
             ):
                 out.append(c.copy())
     if req == "COB-048":
         for c in all:
-            if (
-                c.source == "exec/silence/unknown.json"
-            ):
+            if c.source == "exec/silence/unknown.json":
+                out.append(c.copy())
+    if req == "COB-049":
+        for c in all:
+            if c.source == "exec/simple/repeat_help.json":
                 out.append(c.copy())
     if req == "COB-050":
         for c in all:
             if (
-                c.source == "exec/groups-wrong/exec.json" or
-                c.source == "exec/groups-wrong-completion/exec.json" or
-                c.source == "exec/groups-wrong-help/exec.json" or
-                c.source == "exec/groups-wrong-nested/exec.json"
+                c.source == "exec/groups-wrong/exec.json"
+                or c.source == "exec/groups-wrong-completion/exec.json"
+                or c.source == "exec/groups-wrong-help/exec.json"
+                or c.source == "exec/groups-wrong-nested/exec.json"
             ):
                 out.append(c.copy())
     if req == "COB-060":
         for c in all:
             if (
-                c.source == "exec/noopt/long_noopt_then_word.json" or
-                c.source == "exec/noopt/short_bool_then_word.json" or
-                c.source == "exec/noopt/short_noopt_equals.json" or
-                c.source == "exec/noopt/short_noopt_last.json"
+                c.source == "exec/noopt/long_noopt_then_word.json"
+                or c.source == "exec/noopt/short_bool_then_word.json"
+                or c.source == "exec/noopt/short_noopt_equals.json"
+                or c.source == "exec/noopt/short_noopt_last.json"
             ):
                 out.append(c.copy())
     if req == "COB-064":
         for c in all:
             if (
-                c.source == "exec/nested/alias.json" or
-                c.source == "exec/nested/alias_short.json" or
-                c.source == "exec/prefix/alias_prefix.json" or
-                c.source == "exec/prefix/ambiguous.json" or
-                c.source == "exec/prefix/prefix_a.json" or
-                c.source == "exec/prefix/unique_sta_r.json"
+                c.source == "exec/nested/alias.json"
+                or c.source == "exec/nested/alias_short.json"
+                or c.source == "exec/prefix/alias_prefix.json"
+                or c.source == "exec/prefix/ambiguous.json"
+                or c.source == "exec/prefix/prefix_a.json"
+                or c.source == "exec/prefix/unique_sta_r.json"
             ):
                 out.append(c.copy())
     if req == "COB-065":
         for c in all:
             if (
-                c.source == "exec/nested/child_flags.json" or
-                c.source == "exec/nested/flags_before_command.json"
+                c.source == "exec/simple/flags_all.json"
+                or c.source == "exec/nested/child_flags.json"
+                or c.source == "exec/nested/flags_before_command.json"
             ):
                 out.append(c.copy())
     if req == "COB-066":
         for c in all:
             if (
-                c.source == "exec/nested/parent_local_unknown_to_child.json" or
-                c.source == "exec/nested/root_local_unknown_to_child.json"
+                c.source == "exec/nested/parent_local_unknown_to_child.json"
+                or c.source == "exec/nested/root_local_unknown_to_child.json"
             ):
+                out.append(c.copy())
+    if req == "COB-068":
+        for c in all:
+            if c.source == "exec/simple/empty_arg.json":
                 out.append(c.copy())
     if req == "COB-069":
         for c in all:
-            if (
-                c.source == "exec/traverse/parent_flags.json"
-            ):
+            if c.source == "exec/traverse/parent_flags.json":
                 out.append(c.copy())
     if req == "COB-070":
         for c in all:
             if (
-                c.source == "exec/traverse/bad_child_flag.json" or
-                c.source == "exec/traverse/bad_parent_flag.json" or
-                c.source == "exec/traverse/no_parent_flags.json" or
-                c.source == "exec/traverse/parent_flags.json" or
-                c.source == "exec/traverse/two_subcommands.json"
+                c.source == "exec/traverse/bad_child_flag.json"
+                or c.source == "exec/traverse/bad_parent_flag.json"
+                or c.source == "exec/traverse/no_parent_flags.json"
+                or c.source == "exec/traverse/parent_flags.json"
+                or c.source == "exec/traverse/two_subcommands.json"
             ):
                 out.append(c.copy())
     if req == "COB-072":
         for c in all:
             if (
-                c.source == "exec/case-insensitive/alias_mixed.json" or
-                c.source == "exec/case-insensitive/grand.json" or
-                c.source == "exec/case-insensitive/unicode_fold.json" or
-                c.source == "exec/case-insensitive/upper.json" or
-                c.source == "exec/case-sensitive/grand.json" or
-                c.source == "exec/case-sensitive/upper.json" or
-                c.source == "exec/prefix/case_sensitive_prefix.json"
+                c.source == "exec/case-insensitive/alias_mixed.json"
+                or c.source == "exec/case-insensitive/grand.json"
+                or c.source == "exec/case-insensitive/unicode_fold.json"
+                or c.source == "exec/case-insensitive/upper.json"
+                or c.source == "exec/case-sensitive/grand.json"
+                or c.source == "exec/case-sensitive/upper.json"
+                or c.source == "exec/prefix/case_sensitive_prefix.json"
             ):
                 out.append(c.copy())
     if req == "COB-073":
         for c in all:
             if (
-                c.source == "exec/prefix/alias_prefix.json" or
-                c.source == "exec/prefix/prefix_a.json"
+                c.source == "exec/prefix/alias_prefix.json"
+                or c.source == "exec/prefix/prefix_a.json"
             ):
                 out.append(c.copy())
     if req == "COB-074":
         for c in all:
-            if (
-                c.source == "exec/nested/alias.json"
-            ):
+            if c.source == "exec/nested/alias.json":
                 out.append(c.copy())
     if req == "COB-075":
         for c in all:
             if (
-                c.source == "exec/unknownflag/case01.json" or
-                c.source == "exec/unknownflag/case02.json" or
-                c.source == "exec/unknownflag/case03.json" or
-                c.source == "exec/unknownflag/case04.json" or
-                c.source == "exec/unknownflag/case05.json" or
-                c.source == "exec/unknownflag/case06.json" or
-                c.source == "exec/unknownflag/case07.json" or
-                c.source == "exec/unknownflag/case08.json" or
-                c.source == "exec/unknownflag/case09.json" or
-                c.source == "exec/unknownflag/case10.json" or
-                c.source == "exec/unknownflag/case11.json" or
-                c.source == "exec/version/short_version_before_sub.json"
+                c.source == "exec/unknownflag/case01.json"
+                or c.source == "exec/unknownflag/case02.json"
+                or c.source == "exec/unknownflag/case03.json"
+                or c.source == "exec/unknownflag/case04.json"
+                or c.source == "exec/unknownflag/case05.json"
+                or c.source == "exec/unknownflag/case06.json"
+                or c.source == "exec/unknownflag/case07.json"
+                or c.source == "exec/unknownflag/case08.json"
+                or c.source == "exec/unknownflag/case09.json"
+                or c.source == "exec/unknownflag/case10.json"
+                or c.source == "exec/unknownflag/case11.json"
+                or c.source == "exec/version/short_version_before_sub.json"
             ):
                 out.append(c.copy())
     if req == "COB-080":
         for c in all:
-            if (
-                c.source == "exec/deprecated/deprecated_cmd.json"
-            ):
+            if c.source == "exec/deprecated/deprecated_cmd.json":
                 out.append(c.copy())
     if req == "COB-082":
         for c in all:
-            if (
-                c.source == "exec/flagerror/unknown.json"
-            ):
+            if c.source == "exec/flagerror/unknown.json":
                 out.append(c.copy())
     if req == "COB-083":
         for c in all:
             if (
-                c.source == "exec/required/help_skips_required.json" or
-                c.source == "exec/version-nonbool/help.json" or
-                c.source == "exec/version-nonbool/run.json"
+                c.source == "exec/simple/help_flag.json"
+                or c.source == "exec/simple/help_short.json"
+                or c.source == "exec/required/help_skips_required.json"
+                or c.source == "exec/version-nonbool/help.json"
+                or c.source == "exec/version-nonbool/run.json"
             ):
                 out.append(c.copy())
     if req == "COB-084":
         for c in all:
             if (
-                c.source == "exec/version-nonbool/version.json" or
-                c.source == "exec/version-user-flag/long.json" or
-                c.source == "exec/version/long.json" or
-                c.source == "exec/version/short.json" or
-                c.source == "exec/version/with_arg.json"
+                c.source == "exec/version-nonbool/version.json"
+                or c.source == "exec/version-user-flag/long.json"
+                or c.source == "exec/version/long.json"
+                or c.source == "exec/version/short.json"
+                or c.source == "exec/version/with_arg.json"
             ):
                 out.append(c.copy())
     if req == "COB-085":
         for c in all:
             if (
-                c.source == "exec/help-topics/group.json" or
-                c.source == "exec/help-topics/group_args.json" or
-                c.source == "exec/help-topics/root_args_no_run.json" or
-                c.source == "exec/help-topics/root_no_run.json" or
-                c.source == "exec/help-topics/topic.json"
+                c.source == "exec/help-topics/group.json"
+                or c.source == "exec/help-topics/group_args.json"
+                or c.source == "exec/help-topics/root_args_no_run.json"
+                or c.source == "exec/help-topics/root_no_run.json"
+                or c.source == "exec/help-topics/topic.json"
             ):
                 out.append(c.copy())
     if req == "COB-087":
         for c in all:
             if (
-                c.source == "exec/disable-flag-parsing/raw_help_passthrough.json" or
-                c.source == "exec/disable-flag-parsing/raw_passthrough.json" or
-                c.source == "exec/nested/double_dash.json"
+                c.source == "exec/simple/double_dash.json"
+                or c.source == "exec/simple/flags_all.json"
+                or c.source == "exec/simple/no_args.json"
+                or c.source == "exec/simple/noopt_color_alone.json"
+                or c.source == "exec/simple/noopt_color_space.json"
+                or c.source == "exec/simple/noopt_color_value.json"
+                or c.source == "exec/disable-flag-parsing/raw_help_passthrough.json"
+                or c.source == "exec/disable-flag-parsing/raw_passthrough.json"
+                or c.source == "exec/nested/double_dash.json"
             ):
                 out.append(c.copy())
     if req == "COB-088":
         for c in all:
-            if (
-                c.source == "exec/hooks/args_error_no_hooks.json"
-            ):
+            if c.source == "exec/hooks/args_error_no_hooks.json":
                 out.append(c.copy())
     if req == "COB-089":
         for c in all:
             if (
-                c.source == "exec/hooks/child.json" or
-                c.source == "exec/hooks/grandchild_inherits.json" or
-                c.source == "exec/hooks/root.json"
+                c.source == "exec/hooks/child.json"
+                or c.source == "exec/hooks/grandchild_inherits.json"
+                or c.source == "exec/hooks/root.json"
             ):
                 out.append(c.copy())
     if req == "COB-090":
         for c in all:
             if (
-                c.source == "exec/hooks-traverse/child.json" or
-                c.source == "exec/hooks-traverse/grandchild.json"
+                c.source == "exec/hooks-traverse/child.json"
+                or c.source == "exec/hooks-traverse/grandchild.json"
             ):
                 out.append(c.copy())
     if req == "COB-091":
         for c in all:
-            if (
-                c.source == "exec/hooks/root.json"
-            ):
+            if c.source == "exec/hooks/root.json":
                 out.append(c.copy())
     if req == "COB-093":
         for c in all:
             if (
-                c.source == "exec/hooks/pre_run_error.json" or
-                c.source == "exec/hooks/root.json" or
-                c.source == "exec/hooks/run_error.json"
+                c.source == "exec/hooks/pre_run_error.json"
+                or c.source == "exec/hooks/root.json"
+                or c.source == "exec/hooks/run_error.json"
             ):
                 out.append(c.copy())
     if req == "COB-094":
         for c in all:
             if (
-                c.source == "exec/hooks-traverse/child.json" or
-                c.source == "exec/hooks-traverse/grandchild.json" or
-                c.source == "exec/hooks/child.json" or
-                c.source == "exec/hooks/grandchild_inherits.json" or
-                c.source == "exec/hooks/root.json"
+                c.source == "exec/hooks-traverse/child.json"
+                or c.source == "exec/hooks-traverse/grandchild.json"
+                or c.source == "exec/hooks/child.json"
+                or c.source == "exec/hooks/grandchild_inherits.json"
+                or c.source == "exec/hooks/root.json"
             ):
                 out.append(c.copy())
     if req == "COB-095":
         for c in all:
             if (
-                c.source == "exec/hooks/child.json" or
-                c.source == "exec/hooks/root.json"
+                c.source == "exec/hooks/child.json"
+                or c.source == "exec/hooks/root.json"
             ):
                 out.append(c.copy())
     if req == "COB-101":
         for c in all:
-            if (
-                c.source == "exec/nested/shadowed_config.json"
-            ):
+            if c.source == "exec/nested/shadowed_config.json":
                 out.append(c.copy())
     if req == "COB-103":
         for c in all:
-            if (
-                c.source == "exec/nested/shadowed_config.json"
-            ):
+            if c.source == "exec/nested/shadowed_config.json":
                 out.append(c.copy())
     if req == "COB-104":
         for c in all:
-            if (
-                c.source == "exec/deprecated/help.json"
-            ):
+            if c.source == "exec/deprecated/help.json":
                 out.append(c.copy())
     if req == "COB-106":
         for c in all:
             if (
-                c.source == "exec/deprecated/deprecated_flag.json" or
-                c.source == "exec/deprecated/deprecated_shorthand.json"
+                c.source == "exec/deprecated/deprecated_flag.json"
+                or c.source == "exec/deprecated/deprecated_shorthand.json"
             ):
                 out.append(c.copy())
     if req == "COB-107":
         for c in all:
             if (
-                c.source == "exec/empty-use/help.json" or
-                c.source == "exec/plugin-empty-display/help.json" or
-                c.source == "exec/version-empty-name/help.json"
+                c.source == "exec/empty-use/help.json"
+                or c.source == "exec/plugin-empty-display/help.json"
+                or c.source == "exec/version-empty-name/help.json"
             ):
                 out.append(c.copy())
     if req == "COB-109":
         for c in all:
             if (
-                c.source == "exec/version-empty-name/help.json" or
-                c.source == "exec/version-short-taken/help.json" or
-                c.source == "exec/version-short-taken/long.json" or
-                c.source == "exec/version-short-taken/short_is_verbose.json" or
-                c.source == "exec/version-user-flag/help.json" or
-                c.source == "exec/version-user-flag/short.json" or
-                c.source == "exec/version/short.json" or
-                c.source == "exec/version/vsub_help.json" or
-                c.source == "exec/version/vsub_version.json"
+                c.source == "exec/version-empty-name/help.json"
+                or c.source == "exec/version-short-taken/help.json"
+                or c.source == "exec/version-short-taken/long.json"
+                or c.source == "exec/version-short-taken/short_is_verbose.json"
+                or c.source == "exec/version-user-flag/help.json"
+                or c.source == "exec/version-user-flag/short.json"
+                or c.source == "exec/version/short.json"
+                or c.source == "exec/version/vsub_help.json"
+                or c.source == "exec/version/vsub_version.json"
             ):
                 out.append(c.copy())
     if req == "COB-110":
         for c in all:
             if (
-                c.source == "exec/version/sub_short_version_unknown.json" or
-                c.source == "exec/version/sub_version_unknown.json"
+                c.source == "exec/version/sub_short_version_unknown.json"
+                or c.source == "exec/version/sub_version_unknown.json"
             ):
                 out.append(c.copy())
     if req == "COB-111":
         for c in all:
             if (
-                c.source == "exec/unknownflag/version_before_sub_no_version.json"
+                c.source == "exec/simple/version_no_version.json"
+                or c.source == "exec/unknownflag/version_before_sub_no_version.json"
             ):
                 out.append(c.copy())
     if req == "COB-112":
         for c in all:
             if (
-                c.source == "exec/flagerror/long_help.json" or
-                c.source == "exec/flagerror/short_help_undefined.json"
+                c.source == "exec/flagerror/long_help.json"
+                or c.source == "exec/flagerror/short_help_undefined.json"
             ):
                 out.append(c.copy())
     if req == "COB-115":
         for c in all:
             if (
-                c.source == "exec/nested/double_dash.json"
+                c.source == "exec/simple/double_dash.json"
+                or c.source == "exec/nested/double_dash.json"
             ):
                 out.append(c.copy())
     if req == "COB-116":
         for c in all:
             if (
-                c.source == "exec/nested/child_flags.json" or
-                c.source == "exec/nested/persistent_after_positional.json"
+                c.source == "exec/nested/child_flags.json"
+                or c.source == "exec/nested/persistent_after_positional.json"
             ):
                 out.append(c.copy())
     if req == "COB-118":
         for c in all:
             if (
-                c.source == "exec/disable-flag-parsing/raw_passthrough.json" or
-                c.source == "exec/required/raw_child_skips.json"
+                c.source == "exec/disable-flag-parsing/raw_passthrough.json"
+                or c.source == "exec/required/raw_child_skips.json"
             ):
                 out.append(c.copy())
     if req == "COB-131":
         for c in all:
             if (
-                c.source == "exec/empty-use/unknown.json" or
-                c.source == "exec/help-topics/root_args_no_run.json" or
-                c.source == "exec/minimal/args.json" or
-                c.source == "exec/nested/child_arg_accepted.json" or
-                c.source == "exec/nested/parent_unknown_word.json" or
-                c.source == "exec/nested/unknown_root_word.json"
+                c.source == "exec/empty-use/unknown.json"
+                or c.source == "exec/help-topics/root_args_no_run.json"
+                or c.source == "exec/minimal/args.json"
+                or c.source == "exec/nested/child_arg_accepted.json"
+                or c.source == "exec/nested/parent_unknown_word.json"
+                or c.source == "exec/nested/unknown_root_word.json"
             ):
+                out.append(c.copy())
+    if req == "COB-132":
+        for c in all:
+            if c.source == "exec/simple/man_extra_arg.json":
                 out.append(c.copy())
     if req == "COB-133":
         for c in all:
             if (
-                c.source == "exec/valid-args/alias_invalid.json" or
-                c.source == "exec/valid-args/valid.json"
+                c.source == "exec/valid-args/alias_invalid.json"
+                or c.source == "exec/valid-args/valid.json"
             ):
                 out.append(c.copy())
     if req == "COB-137":
         for c in all:
-            if (
-                c.source == "exec/hooks/args_error_no_hooks.json"
-            ):
+            if c.source == "exec/hooks/args_error_no_hooks.json":
                 out.append(c.copy())
     if req == "COB-150":
         for c in all:
             if (
-                c.source == "exec/disable-flag-parsing/root_missing_required.json" or
-                c.source == "exec/required/all_set.json" or
-                c.source == "exec/required/child_missing_persistent.json" or
-                c.source == "exec/required/missing_all.json" or
-                c.source == "exec/required/missing_some.json"
+                c.source == "exec/disable-flag-parsing/root_missing_required.json"
+                or c.source == "exec/required/all_set.json"
+                or c.source == "exec/required/child_missing_persistent.json"
+                or c.source == "exec/required/missing_all.json"
+                or c.source == "exec/required/missing_some.json"
             ):
                 out.append(c.copy())
     if req == "COB-173":
         for c in all:
             if (
-                c.source == "exec/help-topics/help_topic.json"
+                c.source == "exec/simple/help_flag.json"
+                or c.source == "exec/help-topics/help_topic.json"
             ):
+                out.append(c.copy())
+    if req == "COB-174":
+        for c in all:
+            if c.source == "exec/simple/help_flag.json":
                 out.append(c.copy())
     if req == "COB-176":
         for c in all:
             if (
-                c.source == "exec/help-topics/help.json" or
-                c.source == "exec/help-topics/root_no_run.json"
+                c.source == "exec/help-topics/help.json"
+                or c.source == "exec/help-topics/root_no_run.json"
             ):
                 out.append(c.copy())
     if req == "COB-177":
         for c in all:
-            if (
-                c.source == "exec/nested/help_child_flag.json"
-            ):
+            if c.source == "exec/nested/help_child_flag.json":
                 out.append(c.copy())
     if req == "COB-181":
         for c in all:
-            if (
-                c.source == "exec/plugin/version.json"
-            ):
+            if c.source == "exec/plugin/version.json":
                 out.append(c.copy())
     if req == "COB-188":
         for c in all:
             if (
-                c.source == "exec/version/help.json" or
-                c.source == "exec/version/help_cmd.json"
+                c.source == "exec/version/help.json"
+                or c.source == "exec/version/help_cmd.json"
             ):
                 out.append(c.copy())
     if req == "COB-189":
         for c in all:
-            if (
-                c.source == "exec/silence-usage/loud.json"
-            ):
+            if c.source == "exec/silence-usage/loud.json":
                 out.append(c.copy())
     if req == "COB-190":
         for c in all:
-            if (
-                c.source == "exec/version/long.json"
-            ):
+            if c.source == "exec/version/long.json":
                 out.append(c.copy())
     if req == "COB-204":
         for c in all:
             if (
-                c.source == "exec/errprefix/plain.json" or
-                c.source == "exec/errprefix/root.json" or
-                c.source == "exec/errprefix/sub.json" or
-                c.source == "exec/errprefix/unknown_cmd.json"
+                c.source == "exec/errprefix/plain.json"
+                or c.source == "exec/errprefix/root.json"
+                or c.source == "exec/errprefix/sub.json"
+                or c.source == "exec/errprefix/unknown_cmd.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-206":
+        for c in all:
+            if (
+                c.source == "exec/simple/bad_bool.json"
+                or c.source == "exec/simple/bad_int.json"
+                or c.source == "exec/simple/missing_value.json"
+                or c.source == "exec/simple/unknown_flag.json"
+                or c.source == "exec/simple/unknown_shorthand.json"
             ):
                 out.append(c.copy())
     if req == "COB-220":
         for c in all:
             if (
-                c.source == "exec/suggest/typo_TIMES.json" or
-                c.source == "exec/suggest/typo_counts.json" or
-                c.source == "exec/suggest/typo_foo.json" or
-                c.source == "exec/suggest/typo_ri.json" or
-                c.source == "exec/suggest/typo_rimes.json" or
-                c.source == "exec/suggest/typo_t.json" or
-                c.source == "exec/suggest/typo_ti.json" or
-                c.source == "exec/suggest/typo_tiems.json" or
-                c.source == "exec/suggest/typo_time.json" or
-                c.source == "exec/suggest/typo_timeS.json" or
-                c.source == "exec/suggest/typo_timely.json" or
-                c.source == "exec/suggest/typo_timezone.json" or
-                c.source == "exec/suggest/typo_tims.json"
+                c.source == "exec/suggest/typo_TIMES.json"
+                or c.source == "exec/suggest/typo_counts.json"
+                or c.source == "exec/suggest/typo_foo.json"
+                or c.source == "exec/suggest/typo_ri.json"
+                or c.source == "exec/suggest/typo_rimes.json"
+                or c.source == "exec/suggest/typo_t.json"
+                or c.source == "exec/suggest/typo_ti.json"
+                or c.source == "exec/suggest/typo_tiems.json"
+                or c.source == "exec/suggest/typo_time.json"
+                or c.source == "exec/suggest/typo_timeS.json"
+                or c.source == "exec/suggest/typo_timely.json"
+                or c.source == "exec/suggest/typo_timezone.json"
+                or c.source == "exec/suggest/typo_tims.json"
             ):
                 out.append(c.copy())
     if req == "COB-221":
         for c in all:
             if (
-                c.source == "exec/suggest-distance/topic_suggested.json" or
-                c.source == "exec/suggest-distance/typo_s.json" or
-                c.source == "exec/suggest-distance/typo_xxxxx.json" or
-                c.source == "exec/suggest/typo_TIMES.json" or
-                c.source == "exec/suggest/typo_counts.json" or
-                c.source == "exec/suggest/typo_foo.json" or
-                c.source == "exec/suggest/typo_ri.json" or
-                c.source == "exec/suggest/typo_rimes.json" or
-                c.source == "exec/suggest/typo_t.json" or
-                c.source == "exec/suggest/typo_ti.json" or
-                c.source == "exec/suggest/typo_tiems.json" or
-                c.source == "exec/suggest/typo_time.json" or
-                c.source == "exec/suggest/typo_timeS.json" or
-                c.source == "exec/suggest/typo_timely.json" or
-                c.source == "exec/suggest/typo_timezone.json" or
-                c.source == "exec/suggest/typo_tims.json"
+                c.source == "exec/suggest-distance/topic_suggested.json"
+                or c.source == "exec/suggest-distance/typo_s.json"
+                or c.source == "exec/suggest-distance/typo_xxxxx.json"
+                or c.source == "exec/suggest/typo_TIMES.json"
+                or c.source == "exec/suggest/typo_counts.json"
+                or c.source == "exec/suggest/typo_foo.json"
+                or c.source == "exec/suggest/typo_ri.json"
+                or c.source == "exec/suggest/typo_rimes.json"
+                or c.source == "exec/suggest/typo_t.json"
+                or c.source == "exec/suggest/typo_ti.json"
+                or c.source == "exec/suggest/typo_tiems.json"
+                or c.source == "exec/suggest/typo_time.json"
+                or c.source == "exec/suggest/typo_timeS.json"
+                or c.source == "exec/suggest/typo_timely.json"
+                or c.source == "exec/suggest/typo_timezone.json"
+                or c.source == "exec/suggest/typo_tims.json"
             ):
                 out.append(c.copy())
     if req == "COB-222":
         for c in all:
             if (
-                c.source == "exec/suggest-disabled/typo_time.json" or
-                c.source == "exec/suggest-distance/typo_xxxxx.json" or
-                c.source == "exec/suggest/typo_TIMES.json" or
-                c.source == "exec/suggest/typo_counts.json" or
-                c.source == "exec/suggest/typo_foo.json" or
-                c.source == "exec/suggest/typo_ri.json" or
-                c.source == "exec/suggest/typo_rimes.json" or
-                c.source == "exec/suggest/typo_t.json" or
-                c.source == "exec/suggest/typo_ti.json" or
-                c.source == "exec/suggest/typo_tiems.json" or
-                c.source == "exec/suggest/typo_time.json" or
-                c.source == "exec/suggest/typo_timeS.json" or
-                c.source == "exec/suggest/typo_timely.json" or
-                c.source == "exec/suggest/typo_timezone.json" or
-                c.source == "exec/suggest/typo_tims.json"
+                c.source == "exec/suggest-disabled/typo_time.json"
+                or c.source == "exec/suggest-distance/typo_xxxxx.json"
+                or c.source == "exec/suggest/typo_TIMES.json"
+                or c.source == "exec/suggest/typo_counts.json"
+                or c.source == "exec/suggest/typo_foo.json"
+                or c.source == "exec/suggest/typo_ri.json"
+                or c.source == "exec/suggest/typo_rimes.json"
+                or c.source == "exec/suggest/typo_t.json"
+                or c.source == "exec/suggest/typo_ti.json"
+                or c.source == "exec/suggest/typo_tiems.json"
+                or c.source == "exec/suggest/typo_time.json"
+                or c.source == "exec/suggest/typo_timeS.json"
+                or c.source == "exec/suggest/typo_timely.json"
+                or c.source == "exec/suggest/typo_timezone.json"
+                or c.source == "exec/suggest/typo_tims.json"
             ):
                 out.append(c.copy())
     if req == "COB-223":
         for c in all:
             if (
-                c.source == "exec/suggest/typo_TIMES.json" or
-                c.source == "exec/suggest/typo_counts.json" or
-                c.source == "exec/suggest/typo_foo.json" or
-                c.source == "exec/suggest/typo_ri.json" or
-                c.source == "exec/suggest/typo_rimes.json" or
-                c.source == "exec/suggest/typo_t.json" or
-                c.source == "exec/suggest/typo_ti.json" or
-                c.source == "exec/suggest/typo_tiems.json" or
-                c.source == "exec/suggest/typo_time.json" or
-                c.source == "exec/suggest/typo_timeS.json" or
-                c.source == "exec/suggest/typo_timely.json" or
-                c.source == "exec/suggest/typo_timezone.json" or
-                c.source == "exec/suggest/typo_tims.json"
+                c.source == "exec/suggest/typo_TIMES.json"
+                or c.source == "exec/suggest/typo_counts.json"
+                or c.source == "exec/suggest/typo_foo.json"
+                or c.source == "exec/suggest/typo_ri.json"
+                or c.source == "exec/suggest/typo_rimes.json"
+                or c.source == "exec/suggest/typo_t.json"
+                or c.source == "exec/suggest/typo_ti.json"
+                or c.source == "exec/suggest/typo_tiems.json"
+                or c.source == "exec/suggest/typo_time.json"
+                or c.source == "exec/suggest/typo_timeS.json"
+                or c.source == "exec/suggest/typo_timely.json"
+                or c.source == "exec/suggest/typo_timezone.json"
+                or c.source == "exec/suggest/typo_tims.json"
             ):
                 out.append(c.copy())
     if req == "COB-224":
         for c in all:
             if (
-                c.source == "exec/suggest-distance/deprecated_not_suggested.json" or
-                c.source == "exec/suggest-distance/help_not_suggested.json" or
-                c.source == "exec/suggest-distance/hidden_not_suggested.json"
+                c.source == "exec/suggest-distance/deprecated_not_suggested.json"
+                or c.source == "exec/suggest-distance/help_not_suggested.json"
+                or c.source == "exec/suggest-distance/hidden_not_suggested.json"
             ):
                 out.append(c.copy())
     if req == "COB-245":
         for c in all:
             if (
-                c.source == "exec/minimal/help.json" or
-                c.source == "exec/minimal/help_word_is_arg.json"
+                c.source == "exec/minimal/help.json"
+                or c.source == "exec/minimal/help_word_is_arg.json"
             ):
                 out.append(c.copy())
     if req == "COB-246":
         for c in all:
-            if (
-                c.source == "exec/plugin/help_help.json"
-            ):
+            if c.source == "exec/plugin/help_help.json":
                 out.append(c.copy())
     if req == "COB-247":
         for c in all:
             if (
-                c.source == "exec/nested/help_child.json"
+                c.source == "exec/simple/help_cmd.json"
+                or c.source == "exec/simple/help_unknown_topic.json"
+                or c.source == "exec/simple/help_unknown_topic_backquote.json"
+                or c.source == "exec/nested/help_child.json"
             ):
                 out.append(c.copy())
     if req == "COB-248":
         for c in all:
-            if (
-                c.source == "exec/nested/help_nested_unknown.json"
-            ):
+            if c.source == "exec/nested/help_nested_unknown.json":
                 out.append(c.copy())
     if req == "COB-251":
         for c in all:
+            if c.source == "exec/nested/help_child.json":
+                out.append(c.copy())
+    if req == "COB-252":
+        for c in all:
+            if c.source == "exec/simple/help_cmd.json":
+                out.append(c.copy())
+    if req == "COB-262":
+        for c in all:
             if (
-                c.source == "exec/nested/help_child.json"
+                c.source == "exec/simple/completion_extra_arg.json"
+                or c.source == "exec/simple/completion_help.json"
+                or c.source == "exec/simple/completion_noargs.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-263":
+        for c in all:
+            if (
+                c.source == "exec/simple/completion_bash_help.json"
+                or c.source == "exec/simple/completion_fish_help.json"
+                or c.source == "exec/simple/completion_help.json"
+                or c.source == "exec/simple/completion_powershell_help.json"
+                or c.source == "exec/simple/completion_zsh_help.json"
             ):
                 out.append(c.copy())
     return out^
@@ -8596,141 +10666,133 @@ def w512_find_cases_for(req: String) -> List[FindCase]:
     if req == "COB-060":
         for c in all:
             if (
-                c.source == "find/nested/find_02.json" or
-                c.source == "find/nested/find_03.json" or
-                c.source == "find/nested/find_04.json" or
-                c.source == "find/nested/find_05.json" or
-                c.source == "find/nested/find_10.json" or
-                c.source == "find/noopt/find_03.json" or
-                c.source == "find/noopt/find_04.json" or
-                c.source == "find/stripflags/find_01.json" or
-                c.source == "find/stripflags/find_02.json" or
-                c.source == "find/stripflags/find_03.json" or
-                c.source == "find/stripflags/find_04.json" or
-                c.source == "find/stripflags/find_05.json" or
-                c.source == "find/stripflags/find_06.json" or
-                c.source == "find/stripflags/find_07.json" or
-                c.source == "find/stripflags/find_08.json" or
-                c.source == "find/stripflags/find_09.json" or
-                c.source == "find/stripflags/find_10.json" or
-                c.source == "find/stripflags/find_11.json" or
-                c.source == "find/stripflags/find_12.json" or
-                c.source == "find/stripflags/find_13.json" or
-                c.source == "find/stripflags/find_14.json" or
-                c.source == "find/stripflags/find_15.json" or
-                c.source == "find/stripflags/find_16.json"
+                c.source == "find/nested/find_02.json"
+                or c.source == "find/nested/find_03.json"
+                or c.source == "find/nested/find_04.json"
+                or c.source == "find/nested/find_05.json"
+                or c.source == "find/nested/find_10.json"
+                or c.source == "find/noopt/find_03.json"
+                or c.source == "find/noopt/find_04.json"
+                or c.source == "find/stripflags/find_01.json"
+                or c.source == "find/stripflags/find_02.json"
+                or c.source == "find/stripflags/find_03.json"
+                or c.source == "find/stripflags/find_04.json"
+                or c.source == "find/stripflags/find_05.json"
+                or c.source == "find/stripflags/find_06.json"
+                or c.source == "find/stripflags/find_07.json"
+                or c.source == "find/stripflags/find_08.json"
+                or c.source == "find/stripflags/find_09.json"
+                or c.source == "find/stripflags/find_10.json"
+                or c.source == "find/stripflags/find_11.json"
+                or c.source == "find/stripflags/find_12.json"
+                or c.source == "find/stripflags/find_13.json"
+                or c.source == "find/stripflags/find_14.json"
+                or c.source == "find/stripflags/find_15.json"
+                or c.source == "find/stripflags/find_16.json"
             ):
                 out.append(c.copy())
     if req == "COB-061":
         for c in all:
             if (
-                c.source == "find/stripflags/find_01.json" or
-                c.source == "find/stripflags/find_02.json" or
-                c.source == "find/stripflags/find_03.json" or
-                c.source == "find/stripflags/find_04.json" or
-                c.source == "find/stripflags/find_05.json" or
-                c.source == "find/stripflags/find_06.json" or
-                c.source == "find/stripflags/find_07.json" or
-                c.source == "find/stripflags/find_08.json" or
-                c.source == "find/stripflags/find_09.json" or
-                c.source == "find/stripflags/find_10.json" or
-                c.source == "find/stripflags/find_11.json" or
-                c.source == "find/stripflags/find_12.json" or
-                c.source == "find/stripflags/find_13.json" or
-                c.source == "find/stripflags/find_14.json" or
-                c.source == "find/stripflags/find_15.json" or
-                c.source == "find/stripflags/find_16.json"
+                c.source == "find/stripflags/find_01.json"
+                or c.source == "find/stripflags/find_02.json"
+                or c.source == "find/stripflags/find_03.json"
+                or c.source == "find/stripflags/find_04.json"
+                or c.source == "find/stripflags/find_05.json"
+                or c.source == "find/stripflags/find_06.json"
+                or c.source == "find/stripflags/find_07.json"
+                or c.source == "find/stripflags/find_08.json"
+                or c.source == "find/stripflags/find_09.json"
+                or c.source == "find/stripflags/find_10.json"
+                or c.source == "find/stripflags/find_11.json"
+                or c.source == "find/stripflags/find_12.json"
+                or c.source == "find/stripflags/find_13.json"
+                or c.source == "find/stripflags/find_14.json"
+                or c.source == "find/stripflags/find_15.json"
+                or c.source == "find/stripflags/find_16.json"
             ):
                 out.append(c.copy())
     if req == "COB-062":
         for c in all:
             if (
-                c.source == "find/find/find_01.json" or
-                c.source == "find/find/find_02.json" or
-                c.source == "find/find/find_03.json" or
-                c.source == "find/find/find_04.json" or
-                c.source == "find/find/find_05.json" or
-                c.source == "find/find/find_06.json" or
-                c.source == "find/find/find_07.json" or
-                c.source == "find/find/find_08.json" or
-                c.source == "find/find/find_09.json" or
-                c.source == "find/find/find_10.json" or
-                c.source == "find/find/find_11.json" or
-                c.source == "find/find/find_12.json" or
-                c.source == "find/find/find_13.json" or
-                c.source == "find/nested/find_01.json" or
-                c.source == "find/nested/find_02.json" or
-                c.source == "find/nested/find_03.json" or
-                c.source == "find/nested/find_04.json" or
-                c.source == "find/nested/find_05.json" or
-                c.source == "find/nested/find_06.json" or
-                c.source == "find/nested/find_07.json" or
-                c.source == "find/stripflags/find_01.json" or
-                c.source == "find/stripflags/find_02.json" or
-                c.source == "find/stripflags/find_03.json" or
-                c.source == "find/stripflags/find_04.json" or
-                c.source == "find/stripflags/find_05.json" or
-                c.source == "find/stripflags/find_06.json" or
-                c.source == "find/stripflags/find_07.json" or
-                c.source == "find/stripflags/find_08.json" or
-                c.source == "find/stripflags/find_09.json" or
-                c.source == "find/stripflags/find_10.json" or
-                c.source == "find/stripflags/find_11.json" or
-                c.source == "find/stripflags/find_12.json" or
-                c.source == "find/stripflags/find_13.json" or
-                c.source == "find/stripflags/find_14.json" or
-                c.source == "find/stripflags/find_15.json" or
-                c.source == "find/stripflags/find_16.json"
+                c.source == "find/find/find_01.json"
+                or c.source == "find/find/find_02.json"
+                or c.source == "find/find/find_03.json"
+                or c.source == "find/find/find_04.json"
+                or c.source == "find/find/find_05.json"
+                or c.source == "find/find/find_06.json"
+                or c.source == "find/find/find_07.json"
+                or c.source == "find/find/find_08.json"
+                or c.source == "find/find/find_09.json"
+                or c.source == "find/find/find_10.json"
+                or c.source == "find/find/find_11.json"
+                or c.source == "find/find/find_12.json"
+                or c.source == "find/find/find_13.json"
+                or c.source == "find/nested/find_01.json"
+                or c.source == "find/nested/find_02.json"
+                or c.source == "find/nested/find_03.json"
+                or c.source == "find/nested/find_04.json"
+                or c.source == "find/nested/find_05.json"
+                or c.source == "find/nested/find_06.json"
+                or c.source == "find/nested/find_07.json"
+                or c.source == "find/stripflags/find_01.json"
+                or c.source == "find/stripflags/find_02.json"
+                or c.source == "find/stripflags/find_03.json"
+                or c.source == "find/stripflags/find_04.json"
+                or c.source == "find/stripflags/find_05.json"
+                or c.source == "find/stripflags/find_06.json"
+                or c.source == "find/stripflags/find_07.json"
+                or c.source == "find/stripflags/find_08.json"
+                or c.source == "find/stripflags/find_09.json"
+                or c.source == "find/stripflags/find_10.json"
+                or c.source == "find/stripflags/find_11.json"
+                or c.source == "find/stripflags/find_12.json"
+                or c.source == "find/stripflags/find_13.json"
+                or c.source == "find/stripflags/find_14.json"
+                or c.source == "find/stripflags/find_15.json"
+                or c.source == "find/stripflags/find_16.json"
             ):
                 out.append(c.copy())
     if req == "COB-063":
         for c in all:
-            if (
-                c.source == "find/nested/find_06.json"
-            ):
+            if c.source == "find/nested/find_06.json":
                 out.append(c.copy())
     if req == "COB-064":
         for c in all:
-            if (
-                c.source == "find/nested/find_08.json"
-            ):
+            if c.source == "find/nested/find_08.json":
                 out.append(c.copy())
     if req == "COB-068":
         for c in all:
-            if (
-                c.source == "find/nested/find_09.json"
-            ):
+            if c.source == "find/nested/find_09.json":
                 out.append(c.copy())
     if req == "COB-069":
         for c in all:
             if (
-                c.source == "find/nested/traverse_11.json" or
-                c.source == "find/nested/traverse_12.json" or
-                c.source == "find/nested/traverse_13.json" or
-                c.source == "find/nested/traverse_14.json" or
-                c.source == "find/nested/traverse_16.json" or
-                c.source == "find/noopt/traverse_05.json" or
-                c.source == "find/noopt/traverse_06.json"
+                c.source == "find/nested/traverse_11.json"
+                or c.source == "find/nested/traverse_12.json"
+                or c.source == "find/nested/traverse_13.json"
+                or c.source == "find/nested/traverse_14.json"
+                or c.source == "find/nested/traverse_16.json"
+                or c.source == "find/noopt/traverse_05.json"
+                or c.source == "find/noopt/traverse_06.json"
             ):
                 out.append(c.copy())
     if req == "COB-070":
         for c in all:
             if (
-                c.source == "find/nested/traverse_13.json" or
-                c.source == "find/nested/traverse_15.json"
+                c.source == "find/nested/traverse_13.json"
+                or c.source == "find/nested/traverse_15.json"
             ):
                 out.append(c.copy())
     if req == "COB-075":
         for c in all:
-            if (
-                c.source == "find/nested/find_10.json"
-            ):
+            if c.source == "find/nested/find_10.json":
                 out.append(c.copy())
     if req == "COB-131":
         for c in all:
             if (
-                c.source == "find/nested/find_06.json" or
-                c.source == "find/nested/find_07.json"
+                c.source == "find/nested/find_06.json"
+                or c.source == "find/nested/find_07.json"
             ):
                 out.append(c.copy())
     return out^
