@@ -272,3 +272,94 @@ def accessible_multiselect(
             continue
         selected[choice - 1] = not selected[choice - 1]
         out += "\n"
+
+
+comptime FIELD_NOTE = 0
+comptime FIELD_INPUT = 1
+comptime FIELD_TEXT = 2
+comptime FIELD_CONFIRM = 3
+comptime FIELD_SELECT = 4
+comptime FIELD_MULTISELECT = 5
+
+
+struct AccessibleField(Copyable, Movable):
+    """One field of an accessible run; results are written back in place
+    (the accessor stand-in, FORM-204)."""
+
+    var kind: Int
+    var title: String
+    var description: String
+    var keys: List[String]
+    var char_limit: Int
+    var limit: Int
+    var default_index: Int
+    var str_value: String
+    var bool_value: Bool
+    var index_value: Int
+    var selected: List[Bool]
+
+    def __init__(out self, kind: Int, title: String = ""):
+        self.kind = kind
+        self.title = title
+        self.description = String()
+        self.keys = List[String]()
+        self.char_limit = 0
+        self.limit = 0
+        self.default_index = -1
+        self.str_value = String()
+        self.bool_value = False
+        self.index_value = -1
+        self.selected = List[Bool]()
+
+
+def run_accessible_form(
+    mut out: String,
+    mut fields: List[AccessibleField],
+    stdin: String,
+    has_timeout: Bool = False,
+) -> String:
+    """FORM-202/203: every field of every group in order, a blank line after
+    each; hidden groups are still asked. Returns an error message ("" = ok);
+    a timeout fails before any prompt (FORM-022)."""
+    if has_timeout:
+        return "timeout is not supported in accessible mode"
+    var rd = LineReader(stdin)
+    for i in range(len(fields)):
+        var k = fields[i].kind
+        if k == FIELD_NOTE:
+            accessible_note(out, fields[i].title, fields[i].description)
+        elif k == FIELD_INPUT or k == FIELD_TEXT:
+            fields[i].str_value = accessible_input(
+                out,
+                rd,
+                fields[i].title,
+                fields[i].str_value,
+                fields[i].char_limit,
+            )
+        elif k == FIELD_CONFIRM:
+            fields[i].bool_value = accessible_confirm(
+                out, rd, fields[i].title, fields[i].bool_value
+            )
+        elif k == FIELD_SELECT:
+            fields[i].index_value = accessible_select(
+                out,
+                rd,
+                fields[i].title,
+                fields[i].keys,
+                fields[i].default_index,
+                List[String](),
+                "",
+            )
+        elif k == FIELD_MULTISELECT:
+            while len(fields[i].selected) < len(fields[i].keys):
+                fields[i].selected.append(False)
+            accessible_multiselect(
+                out,
+                rd,
+                fields[i].title,
+                fields[i].keys,
+                fields[i].selected,
+                fields[i].limit,
+            )
+        out += "\n"
+    return String()
