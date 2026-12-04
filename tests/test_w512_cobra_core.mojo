@@ -311,6 +311,18 @@ def _build_fixture(fx: Fixture) raises -> CommandTree[NoState]:
         var id = CommandId(i)
         for fl in node.flags:
             _fx_define_flag(tree, id, fl.copy())
+        for fg in node.flag_groups:
+            var bar = fg.find("|")
+            var fkind = String(fg[byte=0:bar])
+            var fnames = List[String]()
+            for nm in String(fg[byte = bar + 1 :]).split(" "):
+                fnames.append(String(nm))
+            if fkind == "required_together":
+                tree.mark_flags_required_together(id, fnames)
+            elif fkind == "one_required":
+                tree.mark_flags_one_required(id, fnames)
+            else:
+                tree.mark_flags_mutually_exclusive(id, fnames)
         if node.err_prefix != "":
             tree.set_err_prefix(id, node.err_prefix)
         if node.flag_error_format != "":
@@ -2309,6 +2321,33 @@ def test_COB_133_support_only_valid_args() raises:
 
 def test_COB_137_support_exact_count_message() raises:
     _run_exec_req("COB-137")
+
+
+def test_COB_152_157_flag_groups() raises:
+    """COB-152..157: required-together / one-required / mutually-exclusive
+    groups validate in order, groups sorted by string, first error wins."""
+    for req in ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"]:
+        _run_exec_req(req)
+
+
+def test_COB_152_unknown_flag_in_group() raises:
+    """COB-152: an unknown member raises the documented message."""
+    var tree = CommandTree[NoState](Command[NoState]("c")^, NoState())
+    _ = tree.flags(tree.root())[].string("a", "", "")
+    var names: List[String] = ["a", "zz"]
+    var failed = False
+    try:
+        tree.mark_flags_one_required(tree.root(), names)
+    except e:
+        failed = True
+        assert_equal(
+            String(e),
+            (
+                'Failed to find flag "zz" and mark it as being in a one-required flag'
+                " group"
+            ),
+        )
+    assert_true(failed)
 
 
 def test_COB_150_support_required_flags() raises:

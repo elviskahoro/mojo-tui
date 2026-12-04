@@ -54,6 +54,9 @@ from tui.pflag.values import fv_is_bool_flag, fv_string, fv_type_name
 from tui.cobra.args import ArgsRule, valid_arg_value
 from tui.cobra.support import (
     BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION,
+    MUTUALLY_EXCLUSIVE_ANNOTATION,
+    ONE_REQUIRED_ANNOTATION,
+    REQUIRED_IF_OTHERS_SET_ANNOTATION,
     cp_length,
     COMMAND_DISPLAY_NAME_ANNOTATION,
     FLAG_SET_BY_COBRA_ANNOTATION,
@@ -1384,10 +1387,122 @@ struct CommandTree[S: AppState](Movable):
             )
         return Optional[CobraError](None)
 
+    def _mark_group(
+        mut self,
+        id: CommandId,
+        names: List[String],
+        annotation: String,
+        what: String,
+    ) raises:
+        """COB-152: append the space-joined group to each flag's annotation."""
+        self.merge_persistent_flags(id)
+        var fs = self.flags(id)
+        var group = String(" ").join(names)
+        for n in names:
+            var found = fs[].lookup(n)
+            if found == None:
+                raise Error(
+                    'Failed to find flag "' + n + '" and mark it as being ' + what
+                )
+            var cur = found[][].annotations.get(annotation, List[String]())
+            cur.append(group)
+            _ = fs[].set_annotation(n, annotation, cur)
+
+    def mark_flags_required_together(
+        mut self, id: CommandId, names: List[String]
+    ) raises:
+        self._mark_group(
+            id,
+            names,
+            REQUIRED_IF_OTHERS_SET_ANNOTATION,
+            "required in a flag group",
+        )
+
+    def mark_flags_one_required(mut self, id: CommandId, names: List[String]) raises:
+        self._mark_group(
+            id, names, ONE_REQUIRED_ANNOTATION, "in a one-required flag group"
+        )
+
+    def mark_flags_mutually_exclusive(
+        mut self, id: CommandId, names: List[String]
+    ) raises:
+        self._mark_group(
+            id,
+            names,
+            MUTUALLY_EXCLUSIVE_ANNOTATION,
+            "in a mutually exclusive flag group",
+        )
+
     def validate_flag_groups(mut self, id: CommandId) raises -> Optional[CobraError]:
-        """COB-152..158 land with W5.13; no group can be marked yet, so
-        validation currently always succeeds."""
-        _ = id
+        """COB-153..156: required-together, then one-required, then
+        mutually-exclusive; groups sorted by their group string; the first
+        error wins. Skipped with DisableFlagParsing."""
+        var np = self.node(id)
+        if np[].cmd.disable_flag_parsing:
+            return Optional[CobraError](None)
+        var fs = self.flags(id)
+        var annotations = List[String]()
+        annotations.append(REQUIRED_IF_OTHERS_SET_ANNOTATION)
+        annotations.append(ONE_REQUIRED_ANNOTATION)
+        annotations.append(MUTUALLY_EXCLUSIVE_ANNOTATION)
+        for kind in range(3):
+            var groups = List[String]()
+            var status = Dict[String, Dict[String, Bool]]()
+            for fr in fs[].flags():
+                var gs = fr[].annotations.get(annotations[kind], List[String]())
+                for group in gs:
+                    if group not in status:
+                        var all_defined = True
+                        for fname in group.split(" "):
+                            if fs[].lookup(String(fname)) == None:
+                                all_defined = False
+                        if not all_defined:
+                            continue
+                        var m = Dict[String, Bool]()
+                        for fname in group.split(" "):
+                            m[String(fname)] = False
+                        status[group] = m^
+                        groups.append(group)
+                    status[group][fr[].name] = fr[].changed
+            _sort_strings(groups)
+            for group in groups:
+                var set_names = List[String]()
+                var unset_names = List[String]()
+                for e in status[group].items():
+                    if e.value:
+                        set_names.append(e.key)
+                    else:
+                        unset_names.append(e.key)
+                _sort_strings(set_names)
+                _sort_strings(unset_names)
+                var msg = String()
+                if kind == 0:
+                    if len(set_names) > 0 and len(unset_names) > 0:
+                        msg = (
+                            "if any flags in the group ["
+                            + group
+                            + "] are set they must all be set; missing ["
+                            + String(" ").join(unset_names)
+                            + "]"
+                        )
+                elif kind == 1:
+                    if len(set_names) == 0:
+                        msg = (
+                            "at least one of the flags in the group ["
+                            + group
+                            + "] is required"
+                        )
+                else:
+                    if len(set_names) > 1:
+                        msg = (
+                            "if any flags in the group ["
+                            + group
+                            + "] are set none of the others can be; ["
+                            + String(" ").join(set_names)
+                            + "] were all set"
+                        )
+                if msg != "":
+                    return Optional[CobraError](CobraError(ErrorKind.FLAG_GROUP, msg))
         return Optional[CobraError](None)
 
     # -- debug output (COB-039) ----------------------------------------------
@@ -2778,6 +2893,17 @@ def _levenshtein(s: String, t: String, ignore_case: Bool) -> Int:
             row[j] = best
             prev = cur
     return row[lb]
+
+
+def _sort_strings(mut v: List[String]):
+    """Insertion sort by byte order (Go's sort.Strings)."""
+    for i in range(1, len(v)):
+        var x = v[i]
+        var j = i - 1
+        while j >= 0 and v[j] > x:
+            v[j + 1] = v[j]
+            j -= 1
+        v[j + 1] = x
 
 
 def _go_quote_slice(args: List[String]) -> String:

@@ -77,6 +77,7 @@ struct FxNode(Copyable, Movable):
     var groups_ids: List[String]
     var groups_titles: List[String]
     var flags: List[FxFlag]
+    var flag_groups: List[String]
 
 
 @fieldwise_init
@@ -173,6 +174,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -210,6 +212,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -240,6 +243,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -292,6 +296,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -329,6 +334,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     1,
@@ -359,6 +365,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -411,6 +418,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -448,6 +456,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     1,
@@ -478,6 +487,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -573,6 +583,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         ),
                     ],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -610,6 +621,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -640,6 +652,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -721,6 +734,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         ),
                     ],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -751,6 +765,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -803,6 +818,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -833,6 +849,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -885,6 +902,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -922,6 +940,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -952,6 +971,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -1033,6 +1053,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         ),
                     ],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -1063,6 +1084,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -1130,6 +1152,4181 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         )
                     ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-all-set-ok",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["required_together|a b"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-conflicting-groups-unused",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["required_together|a b", "mutually_exclusive|a b"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-exclusive-not-satisfied",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["mutually_exclusive|a b c"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-exclusive-sorted-order",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    [
+                        "mutually_exclusive|a d",
+                        "mutually_exclusive|a b",
+                        "mutually_exclusive|a c",
+                    ],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-multiple-exclusive-first-error",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["mutually_exclusive|a b c", "mutually_exclusive|a d"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-multiple-one-required-first-error",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["one_required|a b", "one_required|d e"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-multiple-required-first-error",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["required_together|a b c", "required_together|a d"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-no-flags",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    [],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-one-required-not-satisfied",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["one_required|a b"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-one-required-sorted-order",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["one_required|d e", "one_required|a b", "one_required|f g"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-persistent-exclusive-fail",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    [
+                        "required_together|a e",
+                        "required_together|e f",
+                        "mutually_exclusive|f g",
+                    ],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-persistent-one-required-exclusive-fail",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["one_required|a b", "one_required|e f", "mutually_exclusive|e f"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-persistent-one-required-fail",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["one_required|a b", "one_required|e f", "mutually_exclusive|e f"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-persistent-required-fail",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    [
+                        "required_together|a e",
+                        "required_together|e f",
+                        "mutually_exclusive|f g",
+                    ],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-required-not-satisfied",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["required_together|a b c"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-required-sorted-order",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    [
+                        "required_together|a d",
+                        "required_together|a b",
+                        "required_together|a c",
+                    ],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-subcmd-group-ignored-when-flag-missing",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["required_together|a b"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-subcmd-inherited-one-required",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["one_required|e f"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-subcmd-inherited-required",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    ["required_together|e f"],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    [],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-subcmd-own-exclusive",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    [],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    ["mutually_exclusive|e subonly"],
+                ),
+            ],
+        )
+    )
+    out.append(
+        Fixture(
+            "flaggroups-subcmd-own-group",
+            FxConfig(False, True, False, False),
+            [
+                FxNode(
+                    -1,
+                    "testcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "a",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "b",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "c",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "d",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "e",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "f",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                        FxFlag(
+                            "g",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            True,
+                            False,
+                            "",
+                            "",
+                            False,
+                        ),
+                    ],
+                    [],
+                ),
+                FxNode(
+                    0,
+                    "subcmd",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    False,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    True,
+                    False,
+                    "",
+                    "",
+                    "",
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    0,
+                    False,
+                    FxArgsSpec("", 0, 0),
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    [
+                        FxFlag(
+                            "subonly",
+                            "",
+                            "string",
+                            "",
+                            "",
+                            "",
+                            False,
+                            False,
+                            False,
+                            "",
+                            "",
+                            False,
+                        )
+                    ],
+                    ["required_together|e subonly"],
                 ),
             ],
         )
@@ -1175,6 +5372,7 @@ def w512_fixtures() -> List[Fixture]:
                     ["g1"],
                     ["G1"],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -1205,6 +5403,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -1257,6 +5456,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -1287,6 +5487,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -1339,6 +5540,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -1369,6 +5571,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -1421,6 +5624,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -1458,6 +5662,7 @@ def w512_fixtures() -> List[Fixture]:
                     ["g1"],
                     ["G1"],
                     [],
+                    [],
                 ),
                 FxNode(
                     1,
@@ -1488,6 +5693,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -1540,6 +5746,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -1570,6 +5777,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -1614,6 +5822,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     2,
@@ -1651,6 +5860,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -1681,6 +5891,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -1733,6 +5944,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -1763,6 +5975,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -1807,6 +6020,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -1837,6 +6051,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -1881,6 +6096,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -1911,6 +6127,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("exact", 1, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -1963,6 +6180,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -1993,6 +6211,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -2037,6 +6256,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -2067,6 +6287,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -2111,6 +6332,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -2141,6 +6363,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("exact", 1, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -2186,6 +6409,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -2295,6 +6519,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         ),
                     ],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -2361,6 +6586,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         ),
                     ],
+                    [],
                 ),
                 FxNode(
                     1,
@@ -2441,6 +6667,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         ),
                     ],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -2472,6 +6699,7 @@ def w512_fixtures() -> List[Fixture]:
                     False,
                     FxArgsSpec("", 0, 0),
                     ["oth", "o"],
+                    [],
                     [],
                     [],
                     [],
@@ -2552,6 +6780,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         ),
                     ],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -2589,6 +6818,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -2619,6 +6849,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -2671,6 +6902,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -2701,6 +6933,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -2753,6 +6986,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
             ],
         )
@@ -2798,6 +7032,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -2828,6 +7063,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -2872,6 +7108,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -2909,6 +7146,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -2939,6 +7177,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -3048,6 +7287,7 @@ def w512_fixtures() -> List[Fixture]:
                             True,
                         ),
                     ],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -3085,6 +7325,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -3115,6 +7356,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -3167,6 +7409,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -3197,6 +7440,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -3249,6 +7493,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -3279,6 +7524,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -3323,6 +7569,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -3353,6 +7600,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -3672,6 +7920,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         ),
                     ],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -3702,6 +7951,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("no_args", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -3754,6 +8004,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -3784,6 +8035,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -3828,6 +8080,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -3865,6 +8118,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -3895,6 +8149,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -3947,6 +8202,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -3977,6 +8233,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -4021,6 +8278,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -4058,6 +8316,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -4088,6 +8347,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -4197,6 +8457,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         ),
                     ],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -4227,6 +8488,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -4271,6 +8533,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -4301,6 +8564,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -4345,6 +8609,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -4375,6 +8640,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -4427,6 +8693,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -4459,6 +8726,7 @@ def w512_fixtures() -> List[Fixture]:
                     FxArgsSpec("", 0, 0),
                     [],
                     ["counts"],
+                    [],
                     [],
                     [],
                     [],
@@ -4509,6 +8777,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -4541,6 +8810,7 @@ def w512_fixtures() -> List[Fixture]:
                     FxArgsSpec("", 0, 0),
                     [],
                     ["counts"],
+                    [],
                     [],
                     [],
                     [],
@@ -4591,6 +8861,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -4621,6 +8892,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -4665,6 +8937,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -4695,6 +8968,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -4739,6 +9013,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -4769,6 +9044,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -4821,6 +9097,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -4853,6 +9130,7 @@ def w512_fixtures() -> List[Fixture]:
                     FxArgsSpec("", 0, 0),
                     [],
                     ["tiems", "TIEMS"],
+                    [],
                     [],
                     [],
                     [],
@@ -4932,6 +9210,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         ),
                     ],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -4984,6 +9263,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         )
                     ],
+                    [],
                 ),
                 FxNode(
                     1,
@@ -5014,6 +9294,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -5066,6 +9347,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -5096,6 +9378,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -5140,6 +9423,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -5177,6 +9461,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -5207,6 +9492,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -5274,6 +9560,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         )
                     ],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -5326,6 +9613,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         )
                     ],
+                    [],
                 ),
             ],
         )
@@ -5368,6 +9656,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     ["pod\tA pod", "service\tA service", "node"],
                     ["po", "svc"],
+                    [],
                     [],
                     [],
                     [],
@@ -5416,6 +9705,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -5453,6 +9743,7 @@ def w512_fixtures() -> List[Fixture]:
                     [],
                     [],
                     [],
+                    [],
                 ),
                 FxNode(
                     0,
@@ -5483,6 +9774,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -5528,6 +9820,7 @@ def w512_fixtures() -> List[Fixture]:
                     0,
                     False,
                     FxArgsSpec("", 0, 0),
+                    [],
                     [],
                     [],
                     [],
@@ -5609,6 +9902,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         ),
                     ],
+                    [],
                 ),
             ],
         )
@@ -5669,6 +9963,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         )
                     ],
+                    [],
                 ),
             ],
         )
@@ -5729,6 +10024,7 @@ def w512_fixtures() -> List[Fixture]:
                             False,
                         )
                     ],
+                    [],
                 ),
             ],
         )
@@ -5740,8 +10036,577 @@ def w512_exec_cases() -> List[ExecCase]:
     var out = List[ExecCase]()
     out.append(
         ExecCase(
-            "exec/simple/bad_bool.json",
+            "exec/flaggroups-all-set-ok/exec.json",
+            9,
+            ["--a=x", "--b=y"],
+            "run: testcmd args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "testcmd",
+            True,
+            [ChangedFlag("a", "string", "x"), ChangedFlag("b", "string", "y")],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-conflicting-groups-unused/exec.json",
+            10,
+            [],
+            "run: testcmd args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "testcmd",
+            True,
+            [],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-exclusive-not-satisfied/exec.json",
+            11,
+            ["--a=foo", "--b=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            (
+                "Error: if any flags in the group [a b c] are set none of the others"
+                " can be; [a b] were all set\n"
+            ),
+            (
+                "if any flags in the group [a b c] are set none of the others can be;"
+                " [a b] were all set"
+            ),
+            True,
+            "",
+            "testcmd",
+            True,
+            [ChangedFlag("a", "string", "foo"), ChangedFlag("b", "string", "foo")],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-exclusive-sorted-order/exec.json",
+            12,
+            ["--a=foo", "--b=foo", "--c=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            (
+                "Error: if any flags in the group [a b] are set none of the others can"
+                " be; [a b] were all set\n"
+            ),
+            (
+                "if any flags in the group [a b] are set none of the others can be; [a"
+                " b] were all set"
+            ),
+            True,
+            "",
+            "testcmd",
+            True,
+            [
+                ChangedFlag("a", "string", "foo"),
+                ChangedFlag("b", "string", "foo"),
+                ChangedFlag("c", "string", "foo"),
+            ],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-multiple-exclusive-first-error/exec.json",
+            13,
+            ["--a=foo", "--c=foo", "--d=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            (
+                "Error: if any flags in the group [a b c] are set none of the others"
+                " can be; [a c] were all set\n"
+            ),
+            (
+                "if any flags in the group [a b c] are set none of the others can be;"
+                " [a c] were all set"
+            ),
+            True,
+            "",
+            "testcmd",
+            True,
+            [
+                ChangedFlag("a", "string", "foo"),
+                ChangedFlag("c", "string", "foo"),
+                ChangedFlag("d", "string", "foo"),
+            ],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-multiple-one-required-first-error/exec.json",
+            14,
+            ["--c=foo", "--f=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            "Error: at least one of the flags in the group [a b] is required\n",
+            "at least one of the flags in the group [a b] is required",
+            True,
+            "",
+            "testcmd",
+            True,
+            [ChangedFlag("c", "string", "foo"), ChangedFlag("f", "string", "foo")],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-multiple-required-first-error/exec.json",
+            15,
+            ["--c=foo", "--d=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            (
+                "Error: if any flags in the group [a b c] are set they must all be set;"
+                " missing [a b]\n"
+            ),
+            (
+                "if any flags in the group [a b c] are set they must all be set;"
+                " missing [a b]"
+            ),
+            True,
+            "",
+            "testcmd",
+            True,
+            [ChangedFlag("c", "string", "foo"), ChangedFlag("d", "string", "foo")],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-no-flags/exec.json",
+            16,
+            [],
+            "run: testcmd args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "testcmd",
+            True,
+            [],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-one-required-not-satisfied/exec.json",
+            17,
+            ["--c=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            "Error: at least one of the flags in the group [a b] is required\n",
+            "at least one of the flags in the group [a b] is required",
+            True,
+            "",
+            "testcmd",
+            True,
+            [ChangedFlag("c", "string", "foo")],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-one-required-sorted-order/exec.json",
+            18,
+            ["--c=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            "Error: at least one of the flags in the group [a b] is required\n",
+            "at least one of the flags in the group [a b] is required",
+            True,
+            "",
+            "testcmd",
+            True,
+            [ChangedFlag("c", "string", "foo")],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-persistent-exclusive-fail/exec.json",
+            19,
+            ["--a=foo", "--e=foo", "--f=foo", "--g=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            (
+                "Error: if any flags in the group [f g] are set none of the others can"
+                " be; [f g] were all set\n"
+            ),
+            (
+                "if any flags in the group [f g] are set none of the others can be; [f"
+                " g] were all set"
+            ),
+            True,
+            "",
+            "testcmd",
+            True,
+            [
+                ChangedFlag("a", "string", "foo"),
+                ChangedFlag("e", "string", "foo"),
+                ChangedFlag("f", "string", "foo"),
+                ChangedFlag("g", "string", "foo"),
+            ],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-persistent-one-required-exclusive-fail/exec.json",
+            20,
+            ["--a=foo", "--e=foo", "--f=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            (
+                "Error: if any flags in the group [e f] are set none of the others can"
+                " be; [e f] were all set\n"
+            ),
+            (
+                "if any flags in the group [e f] are set none of the others can be; [e"
+                " f] were all set"
+            ),
+            True,
+            "",
+            "testcmd",
+            True,
+            [
+                ChangedFlag("a", "string", "foo"),
+                ChangedFlag("e", "string", "foo"),
+                ChangedFlag("f", "string", "foo"),
+            ],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-persistent-one-required-fail/exec.json",
+            21,
+            ["--e=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            "Error: at least one of the flags in the group [a b] is required\n",
+            "at least one of the flags in the group [a b] is required",
+            True,
+            "",
+            "testcmd",
+            True,
+            [ChangedFlag("e", "string", "foo")],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-persistent-required-fail/exec.json",
+            22,
+            ["--a=foo", "--f=foo", "--g=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            (
+                "Error: if any flags in the group [a e] are set they must all be set;"
+                " missing [e]\n"
+            ),
+            "if any flags in the group [a e] are set they must all be set; missing [e]",
+            True,
+            "",
+            "testcmd",
+            True,
+            [
+                ChangedFlag("a", "string", "foo"),
+                ChangedFlag("f", "string", "foo"),
+                ChangedFlag("g", "string", "foo"),
+            ],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-required-not-satisfied/exec.json",
+            23,
+            ["--a=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            (
+                "Error: if any flags in the group [a b c] are set they must all be set;"
+                " missing [b c]\n"
+            ),
+            (
+                "if any flags in the group [a b c] are set they must all be set;"
+                " missing [b c]"
+            ),
+            True,
+            "",
+            "testcmd",
+            True,
+            [ChangedFlag("a", "string", "foo")],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-required-sorted-order/exec.json",
+            24,
+            ["--a=foo"],
+            (
+                "Usage:\n  testcmd [flags]\n  testcmd [command]\n\nAvailable"
+                " Commands:\n  completion  Generate the autocompletion script for the"
+                " specified shell\n  help        Help about any command\n  subcmd     "
+                " \n\nFlags:\n      --a string            \n      --b string           "
+                " \n      --c string            \n      --d string            \n     "
+                " --e string            \n      --f string            \n      --g"
+                " string            \n  -h, --help[=true|false]   help for"
+                ' testcmd\n\nUse "testcmd [command] --help" for more information about'
+                " a command.\n\n"
+            ),
+            (
+                "Error: if any flags in the group [a b] are set they must all be set;"
+                " missing [b]\n"
+            ),
+            "if any flags in the group [a b] are set they must all be set; missing [b]",
+            True,
+            "",
+            "testcmd",
+            True,
+            [ChangedFlag("a", "string", "foo")],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-subcmd-group-ignored-when-flag-missing/exec.json",
             25,
+            ["subcmd", "--e=foo"],
+            "run: testcmd subcmd args=[]\n",
+            "",
+            "",
+            False,
+            "",
+            "testcmd subcmd",
+            True,
+            [ChangedFlag("e", "string", "foo")],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-subcmd-inherited-one-required/exec.json",
+            26,
+            ["subcmd"],
+            (
+                "Usage:\n  testcmd subcmd [flags]\n\nFlags:\n  -h, --help[=true|false] "
+                "  help for subcmd\n      --subonly string\n\nGlobal Flags:\n      --e"
+                " string   \n      --f string   \n      --g string\n\n"
+            ),
+            "Error: at least one of the flags in the group [e f] is required\n",
+            "at least one of the flags in the group [e f] is required",
+            True,
+            "",
+            "testcmd subcmd",
+            True,
+            [],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-subcmd-inherited-required/exec.json",
+            27,
+            ["subcmd", "--e=foo"],
+            (
+                "Usage:\n  testcmd subcmd [flags]\n\nFlags:\n  -h, --help[=true|false] "
+                "  help for subcmd\n      --subonly string\n\nGlobal Flags:\n      --e"
+                " string   \n      --f string   \n      --g string\n\n"
+            ),
+            (
+                "Error: if any flags in the group [e f] are set they must all be set;"
+                " missing [f]\n"
+            ),
+            "if any flags in the group [e f] are set they must all be set; missing [f]",
+            True,
+            "",
+            "testcmd subcmd",
+            True,
+            [ChangedFlag("e", "string", "foo")],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-subcmd-own-exclusive/exec.json",
+            28,
+            ["subcmd", "--e=foo", "--subonly=bar"],
+            (
+                "Usage:\n  testcmd subcmd [flags]\n\nFlags:\n  -h, --help[=true|false] "
+                "  help for subcmd\n      --subonly string\n\nGlobal Flags:\n      --e"
+                " string   \n      --f string   \n      --g string\n\n"
+            ),
+            (
+                "Error: if any flags in the group [e subonly] are set none of the"
+                " others can be; [e subonly] were all set\n"
+            ),
+            (
+                "if any flags in the group [e subonly] are set none of the others can"
+                " be; [e subonly] were all set"
+            ),
+            True,
+            "",
+            "testcmd subcmd",
+            True,
+            [
+                ChangedFlag("e", "string", "foo"),
+                ChangedFlag("subonly", "string", "bar"),
+            ],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/flaggroups-subcmd-own-group/exec.json",
+            29,
+            ["subcmd", "--e=foo"],
+            (
+                "Usage:\n  testcmd subcmd [flags]\n\nFlags:\n  -h, --help[=true|false] "
+                "  help for subcmd\n      --subonly string\n\nGlobal Flags:\n      --e"
+                " string   \n      --f string   \n      --g string\n\n"
+            ),
+            (
+                "Error: if any flags in the group [e subonly] are set they must all be"
+                " set; missing [subonly]\n"
+            ),
+            (
+                "if any flags in the group [e subonly] are set they must all be set;"
+                " missing [subonly]"
+            ),
+            True,
+            "",
+            "testcmd subcmd",
+            True,
+            [ChangedFlag("e", "string", "foo")],
+            ["COB-152", "COB-153", "COB-154", "COB-155", "COB-156", "COB-157"],
+        )
+    )
+    out.append(
+        ExecCase(
+            "exec/simple/bad_bool.json",
+            46,
             ["--bool1=maybe"],
             (
                 "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple"
@@ -5782,7 +10647,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/bad_int.json",
-            25,
+            46,
             ["--int1", "abc"],
             (
                 "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple"
@@ -5820,7 +10685,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/completion_bash_help.json",
-            25,
+            46,
             ["completion", "bash", "--help"],
             (
                 "Generate the autocompletion script for the bash shell.\n\nThis script"
@@ -5849,7 +10714,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/completion_extra_arg.json",
-            25,
+            46,
             ["completion", "bash", "extra"],
             (
                 "Usage:\n  simple completion bash\n\nFlags:\n  -h, --help[=true|false] "
@@ -5869,7 +10734,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/completion_fish_help.json",
-            25,
+            46,
             ["completion", "fish", "--help"],
             (
                 "Generate the autocompletion script for the fish shell.\n\nTo load"
@@ -5895,7 +10760,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/completion_help.json",
-            25,
+            46,
             ["completion", "--help"],
             (
                 "Generate the autocompletion script for simple for the specified"
@@ -5922,7 +10787,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/completion_noargs.json",
-            25,
+            46,
             ["completion"],
             (
                 "Generate the autocompletion script for simple for the specified"
@@ -5949,7 +10814,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/completion_powershell_help.json",
-            25,
+            46,
             ["completion", "powershell", "--help"],
             (
                 "Generate the autocompletion script for powershell.\n\nTo load"
@@ -5974,7 +10839,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/completion_zsh_help.json",
-            25,
+            46,
             ["completion", "zsh", "--help"],
             (
                 "Generate the autocompletion script for the zsh shell.\n\nIf shell"
@@ -6004,7 +10869,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/double_dash.json",
-            25,
+            46,
             ["--", "--bool1", "x"],
             'run: simple args=["--bool1","x"]\n',
             "",
@@ -6020,7 +10885,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/empty_arg.json",
-            25,
+            46,
             [""],
             'run: simple args=[""]\n',
             "",
@@ -6036,7 +10901,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/flags_all.json",
-            25,
+            46,
             [
                 "--string1=x",
                 "-s",
@@ -6082,7 +10947,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/help_cmd.json",
-            25,
+            46,
             ["help"],
             (
                 "A simple command.\n\nIt has a long description.\n\nUsage:\n  simple"
@@ -6121,7 +10986,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/help_flag.json",
-            25,
+            46,
             ["--help"],
             (
                 "A simple command.\n\nIt has a long description.\n\nUsage:\n  simple"
@@ -6160,7 +11025,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/help_short.json",
-            25,
+            46,
             ["-h"],
             (
                 "A simple command.\n\nIt has a long description.\n\nUsage:\n  simple"
@@ -6199,7 +11064,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/help_unknown_topic.json",
-            25,
+            46,
             ["help", "nope"],
             (
                 "Unknown help topic [`nope`]\nUsage:\n  simple [flags]\n  simple"
@@ -6237,7 +11102,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/help_unknown_topic_backquote.json",
-            25,
+            46,
             ["help", "a`b", "c d"],
             (
                 'Unknown help topic ["a`b" `c d`]\nUsage:\n  simple [flags]\n  simple'
@@ -6275,7 +11140,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/man_extra_arg.json",
-            25,
+            46,
             ["man", "x"],
             (
                 "Usage:\n  simple man [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -6294,7 +11159,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/man_hidden_runs.json",
-            25,
+            46,
             ["man"],
             "run: simple man args=[]\n",
             "",
@@ -6310,7 +11175,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/missing_value.json",
-            25,
+            46,
             ["--string1"],
             (
                 "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple"
@@ -6348,7 +11213,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/no_args.json",
-            25,
+            46,
             [],
             "run: simple args=[]\n",
             "",
@@ -6364,7 +11229,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/noopt_color_alone.json",
-            25,
+            46,
             ["--color"],
             "run: simple args=[]\n",
             "",
@@ -6380,7 +11245,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/noopt_color_space.json",
-            25,
+            46,
             ["--color", "never"],
             "",
             (
@@ -6399,7 +11264,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/noopt_color_value.json",
-            25,
+            46,
             ["--color=never", "file"],
             "",
             (
@@ -6418,7 +11283,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/repeat_help.json",
-            25,
+            46,
             ["--help"],
             (
                 "A simple command.\n\nIt has a long description.\n\nUsage:\n  simple"
@@ -6457,7 +11322,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/unknown_flag.json",
-            25,
+            46,
             ["--nope"],
             (
                 "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple"
@@ -6495,7 +11360,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/unknown_shorthand.json",
-            25,
+            46,
             ["-x"],
             (
                 "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple"
@@ -6533,7 +11398,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/simple/version_no_version.json",
-            25,
+            46,
             ["--version"],
             (
                 "Usage:\n  simple [flags]\n  simple [command]\n\nExamples:\n  simple"
@@ -7037,7 +11902,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/groups-wrong/exec.json",
-            9,
+            30,
             ["a"],
             "",
             "",
@@ -7053,7 +11918,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/groups-wrong-completion/exec.json",
-            10,
+            31,
             ["a"],
             "",
             "",
@@ -7069,7 +11934,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/groups-wrong-help/exec.json",
-            11,
+            32,
             ["a"],
             "",
             "",
@@ -7085,7 +11950,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/groups-wrong-nested/exec.json",
-            12,
+            33,
             ["a"],
             "",
             "",
@@ -7101,7 +11966,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/help-topics/group.json",
-            13,
+            34,
             ["group"],
             (
                 "Non-runnable parent\n\nUsage:\n  root group [command]\n\nAvailable"
@@ -7122,7 +11987,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/help-topics/group_args.json",
-            13,
+            34,
             ["group", "x"],
             (
                 "Non-runnable parent\n\nUsage:\n  root group [command]\n\nAvailable"
@@ -7143,7 +12008,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/help-topics/help.json",
-            13,
+            34,
             ["--help"],
             (
                 "Root\n\nUsage:\n  root [command]\n\nAvailable Commands:\n  cmd        "
@@ -7167,7 +12032,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/help-topics/help_topic.json",
-            13,
+            34,
             ["help", "topic"],
             "Topic long text.\n\n",
             "",
@@ -7183,7 +12048,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/help-topics/root_args_no_run.json",
-            13,
+            34,
             ["x"],
             "",
             'Error: unknown command "x" for "root"\nRun \'root --help\' for usage.\n',
@@ -7199,7 +12064,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/help-topics/root_no_run.json",
-            13,
+            34,
             [],
             (
                 "Root\n\nUsage:\n  root [command]\n\nAvailable Commands:\n  cmd        "
@@ -7223,7 +12088,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/help-topics/topic.json",
-            13,
+            34,
             ["topic"],
             "Topic long text.\n\n",
             "",
@@ -7239,7 +12104,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/hooks-traverse/child.json",
-            15,
+            36,
             ["child", "one", "two"],
             (
                 'persistent_pre_run: root child args=["one","two"]\npersistent_pre_run:'
@@ -7262,7 +12127,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/hooks-traverse/grandchild.json",
-            15,
+            36,
             ["child", "grandchild", "x"],
             (
                 "persistent_pre_run: root child grandchild"
@@ -7284,7 +12149,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/hooks/args_error_no_hooks.json",
-            14,
+            35,
             ["args"],
             (
                 "Usage:\n  root args [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -7303,7 +12168,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/hooks/child.json",
-            14,
+            35,
             ["child", "one", "two"],
             (
                 'persistent_pre_run: root child args=["one","two"]\npre_run: root child'
@@ -7324,7 +12189,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/hooks/grandchild_inherits.json",
-            14,
+            35,
             ["child", "grandchild", "x"],
             (
                 'persistent_pre_run: root child grandchild args=["x"]\nrun: root child'
@@ -7344,7 +12209,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/hooks/pre_run_error.json",
-            14,
+            35,
             ["fail"],
             (
                 "persistent_pre_run: root fail args=[]\npre_run: root fail"
@@ -7364,7 +12229,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/hooks/root.json",
-            14,
+            35,
             ["one", "two"],
             "",
             'Error: unknown command "one" for "root"\nRun \'root --help\' for usage.\n',
@@ -7380,7 +12245,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/hooks/run_error.json",
-            14,
+            35,
             ["runfail"],
             (
                 "persistent_pre_run: root runfail args=[]\npre_run: root runfail"
@@ -7400,7 +12265,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/minimal/args.json",
-            16,
+            37,
             ["a", "b"],
             'run: min args=["a","b"]\n',
             "",
@@ -7416,7 +12281,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/minimal/help.json",
-            16,
+            37,
             ["--help"],
             (
                 "Usage:\n  min [flags]\n\nFlags:\n  -h, --help[=true|false]   help for"
@@ -7435,7 +12300,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/minimal/help_word_is_arg.json",
-            16,
+            37,
             ["help"],
             'run: min args=["help"]\n',
             "",
@@ -7451,7 +12316,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/alias.json",
-            17,
+            38,
             ["oth", "x"],
             'run: root other args=["x"]\n',
             "",
@@ -7467,7 +12332,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/alias_short.json",
-            17,
+            38,
             ["o"],
             "run: root other args=[]\n",
             "",
@@ -7483,7 +12348,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/child_arg_accepted.json",
-            17,
+            38,
             ["parent", "child", "a", "b"],
             'run: root parent child args=["a","b"]\n',
             "",
@@ -7499,7 +12364,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/child_flags.json",
-            17,
+            38,
             ["-v", "parent", "-p", "3", "child", "--baz", "f1"],
             'run: root parent child args=["f1"]\n',
             "",
@@ -7519,7 +12384,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/double_dash.json",
-            17,
+            38,
             ["parent", "child", "--", "-v", "x"],
             'run: root parent child args=["-v","x"]\n',
             "",
@@ -7535,7 +12400,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/flags_before_command.json",
-            17,
+            38,
             ["--config", "x.yaml", "parent", "child"],
             "run: root parent child args=[]\n",
             "",
@@ -7551,7 +12416,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/help_child.json",
-            17,
+            38,
             ["help", "parent", "child"],
             (
                 "Child command\n\nUsage:\n  root parent child [file]"
@@ -7575,7 +12440,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/help_child_flag.json",
-            17,
+            38,
             ["parent", "child", "--help"],
             (
                 "Child command\n\nUsage:\n  root parent child [file]"
@@ -7599,7 +12464,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/help_nested_unknown.json",
-            17,
+            38,
             ["help", "parent", "nope"],
             (
                 "Parent command\n\nUsage:\n  root parent [flags]\n  root parent"
@@ -7625,7 +12490,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/parent_local_unknown_to_child.json",
-            17,
+            38,
             ["parent", "child", "--foo", "--local", "x"],
             (
                 "Usage:\n  root parent child [file] [flags]\n\nFlags:\n     "
@@ -7649,7 +12514,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/parent_unknown_word.json",
-            17,
+            38,
             ["parent", "nope"],
             'run: root parent args=["nope"]\n',
             "",
@@ -7665,7 +12530,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/persistent_after_positional.json",
-            17,
+            38,
             ["parent", "child", "f1", "--verbose"],
             'run: root parent child args=["f1"]\n',
             "",
@@ -7681,7 +12546,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/root_local_unknown_to_child.json",
-            17,
+            38,
             ["-l", "x", "parent", "child"],
             (
                 "Usage:\n  root parent child [file] [flags]\n\nFlags:\n     "
@@ -7705,7 +12570,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/shadowed_config.json",
-            17,
+            38,
             ["parent", "child", "--config", "y"],
             "run: root parent child args=[]\n",
             "",
@@ -7721,7 +12586,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/nested/unknown_root_word.json",
-            17,
+            38,
             ["nope"],
             "",
             (
@@ -7740,7 +12605,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/noopt/long_noopt_then_word.json",
-            18,
+            39,
             ["--color", "sub"],
             "run: root sub args=[]\n",
             "",
@@ -7756,7 +12621,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/noopt/short_bool_then_word.json",
-            18,
+            39,
             ["-q", "sub"],
             "run: root sub args=[]\n",
             "",
@@ -7772,7 +12637,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/noopt/short_noopt_equals.json",
-            18,
+            39,
             ["-c=never", "sub"],
             "run: root sub args=[]\n",
             "",
@@ -7788,7 +12653,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/noopt/short_noopt_last.json",
-            18,
+            39,
             ["sub", "-c"],
             "run: root sub args=[]\n",
             "",
@@ -7804,7 +12669,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/plugin-empty-display/help.json",
-            20,
+            41,
             ["--help"],
             (
                 "Usage:\n   [flags]\n\nFlags:\n  -h, --help[=true|false]      help for"
@@ -7823,7 +12688,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/plugin/help.json",
-            19,
+            40,
             ["--help"],
             (
                 "Usage:\n  kubectl plugin [flags]\n  kubectl plugin"
@@ -7847,7 +12712,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/plugin/help_help.json",
-            19,
+            40,
             ["help", "help"],
             (
                 "Help provides help for any command in the application.\nSimply type"
@@ -7868,7 +12733,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/plugin/sub_help.json",
-            19,
+            40,
             ["sub", "--help"],
             (
                 "Sub command\n\nUsage:\n  kubectl plugin sub [arg] [flags]\n\nFlags:\n "
@@ -7887,7 +12752,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/plugin/unknown.json",
-            19,
+            40,
             ["nope"],
             (
                 "Usage:\n  kubectl plugin [flags]\n  kubectl plugin"
@@ -7911,7 +12776,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/plugin/version.json",
-            19,
+            40,
             ["--version"],
             "kubectl plugin version 1.0.0\n",
             "",
@@ -7927,7 +12792,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/prefix/alias_prefix.json",
-            21,
+            42,
             ["sa"],
             "run: root echo args=[]\n",
             "",
@@ -7943,7 +12808,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/prefix/ambiguous.json",
-            21,
+            42,
             ["st"],
             "",
             (
@@ -7965,7 +12830,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/prefix/case_sensitive_prefix.json",
-            21,
+            42,
             ["ACM"],
             "",
             (
@@ -7984,7 +12849,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/prefix/prefix_a.json",
-            21,
+            42,
             ["a"],
             "run: root aCmd args=[]\n",
             "",
@@ -8000,7 +12865,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/prefix/unique_sta_r.json",
-            21,
+            42,
             ["star"],
             "run: root start args=[]\n",
             "",
@@ -8016,7 +12881,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/required/all_set.json",
-            22,
+            43,
             ["--foo1", "x", "--foo2", "x", "--bar1", "x", "--bar2", "x"],
             "run: root args=[]\n",
             "",
@@ -8037,7 +12902,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/required/child_missing_persistent.json",
-            22,
+            43,
             ["child"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n  -h, --help[=true|false]  "
@@ -8057,7 +12922,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/required/help_skips_required.json",
-            22,
+            43,
             ["--help"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -8081,7 +12946,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/required/missing_all.json",
-            22,
+            43,
             [],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -8105,7 +12970,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/required/missing_some.json",
-            22,
+            43,
             ["--foo1", "x", "--bar2=y"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -8129,7 +12994,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/required/raw_child_skips.json",
-            22,
+            43,
             ["raw", "--x"],
             'run: root raw args=["--x"]\n',
             "",
@@ -8145,7 +13010,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/silence-usage/loud.json",
-            24,
+            45,
             ["loud"],
             (
                 "run: root loud args=[]\nUsage:\n  root loud [flags]\n\nFlags:\n  -h,"
@@ -8164,7 +13029,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/silence-usage/quiet.json",
-            24,
+            45,
             ["quiet"],
             (
                 "run: root quiet args=[]\nUsage:\n  root quiet [flags]\n\nFlags:\n  -h,"
@@ -8183,7 +13048,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/silence-usage/sub.json",
-            24,
+            45,
             ["sub"],
             "run: root sub args=[]\n",
             "Error: boom\n",
@@ -8199,7 +13064,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/silence/run_error.json",
-            23,
+            44,
             ["sub"],
             "run: root sub args=[]\n",
             "",
@@ -8215,7 +13080,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/silence/unknown.json",
-            23,
+            44,
             ["nope"],
             "",
             "",
@@ -8231,7 +13096,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/sorting-disabled/help.json",
-            27,
+            48,
             ["--help"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -8254,7 +13119,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/sorting/help.json",
-            26,
+            47,
             ["--help"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -8277,7 +13142,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-disabled/typo_time.json",
-            30,
+            51,
             ["time"],
             "",
             (
@@ -8296,7 +13161,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-distance/deprecated_not_suggested.json",
-            31,
+            52,
             ["olf"],
             "",
             'Error: unknown command "olf" for "root"\nRun \'root --help\' for usage.\n',
@@ -8312,7 +13177,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-distance/help_not_suggested.json",
-            31,
+            52,
             ["hepl"],
             "",
             (
@@ -8331,7 +13196,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-distance/hidden_not_suggested.json",
-            31,
+            52,
             ["secrt"],
             "",
             (
@@ -8350,7 +13215,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-distance/topic_suggested.json",
-            31,
+            52,
             ["topik"],
             "",
             (
@@ -8369,7 +13234,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-distance/typo_s.json",
-            31,
+            52,
             ["s"],
             "",
             (
@@ -8388,7 +13253,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest-distance/typo_xxxxx.json",
-            31,
+            52,
             ["stattimes"],
             "",
             (
@@ -8410,7 +13275,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_TIMES.json",
-            29,
+            50,
             ["TIMES"],
             "",
             (
@@ -8429,7 +13294,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_counts.json",
-            29,
+            50,
             ["counts"],
             "",
             (
@@ -8448,7 +13313,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_foo.json",
-            29,
+            50,
             ["foo"],
             "",
             'Error: unknown command "foo" for "root"\nRun \'root --help\' for usage.\n',
@@ -8464,7 +13329,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_ri.json",
-            29,
+            50,
             ["ri"],
             "",
             'Error: unknown command "ri" for "root"\nRun \'root --help\' for usage.\n',
@@ -8480,7 +13345,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_rimes.json",
-            29,
+            50,
             ["rimes"],
             "",
             (
@@ -8499,7 +13364,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_t.json",
-            29,
+            50,
             ["t"],
             "",
             (
@@ -8518,7 +13383,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_ti.json",
-            29,
+            50,
             ["ti"],
             "",
             (
@@ -8537,7 +13402,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_tiems.json",
-            29,
+            50,
             ["tiems"],
             "",
             (
@@ -8556,7 +13421,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_time.json",
-            29,
+            50,
             ["time"],
             "",
             (
@@ -8575,7 +13440,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_timeS.json",
-            29,
+            50,
             ["timeS"],
             "",
             (
@@ -8594,7 +13459,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_timely.json",
-            29,
+            50,
             ["timely"],
             "",
             (
@@ -8613,7 +13478,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_timezone.json",
-            29,
+            50,
             ["timezone"],
             "",
             (
@@ -8632,7 +13497,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/suggest/typo_tims.json",
-            29,
+            50,
             ["tims"],
             "",
             (
@@ -8651,7 +13516,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/bad_child_flag.json",
-            33,
+            54,
             ["child", "--nope"],
             (
                 "Usage:\n  root child [flags]\n  root child [command]\n\nAvailable"
@@ -8672,7 +13537,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/bad_parent_flag.json",
-            33,
+            54,
             ["--nope", "child"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -8695,7 +13560,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/no_parent_flags.json",
-            33,
+            54,
             ["child", "x"],
             'run: root child args=["x"]\n',
             "",
@@ -8711,7 +13576,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/parent_flags.json",
-            33,
+            54,
             ["--str", "ok", "child", "-i", "3"],
             "run: root child args=[]\n",
             "",
@@ -8727,7 +13592,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/traverse/two_subcommands.json",
-            33,
+            54,
             ["-f", "child", "grand"],
             "run: root child grand args=[]\n",
             "",
@@ -8743,7 +13608,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case01.json",
-            35,
+            56,
             ["--namespace", "foo", "--unknown", "child", "--bar"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -8766,7 +13631,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case02.json",
-            35,
+            56,
             ["--namespace", "foo", "child", "--unknown", "--bar"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -8786,7 +13651,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case03.json",
-            35,
+            56,
             ["--namespace", "foo", "child", "--bar", "--unknown"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -8809,7 +13674,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case04.json",
-            35,
+            56,
             ["--unknown", "--namespace=foo", "child", "--bar"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -8829,7 +13694,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case05.json",
-            35,
+            56,
             ["--namespace=foo", "--unknown", "child", "--bar"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -8852,7 +13717,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case06.json",
-            35,
+            56,
             ["--namespace=foo", "child", "--unknown", "--bar"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -8872,7 +13737,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case07.json",
-            35,
+            56,
             ["--namespace=foo", "child", "--bar", "--unknown"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -8895,7 +13760,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case08.json",
-            35,
+            56,
             ["--unknown", "--namespace=foo", "child", "--bar=true"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -8915,7 +13780,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case09.json",
-            35,
+            56,
             ["--namespace=foo", "--unknown", "child", "--bar=true"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -8938,7 +13803,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case10.json",
-            35,
+            56,
             ["--namespace=foo", "child", "--unknown", "--bar=true"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -8958,7 +13823,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/case11.json",
-            35,
+            56,
             ["--namespace=foo", "child", "--bar=true", "--unknown"],
             (
                 "Usage:\n  root child [flags]\n\nFlags:\n      --bar[=true|false]    a"
@@ -8981,7 +13846,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/unknownflag/version_before_sub_no_version.json",
-            35,
+            56,
             ["--version", "child"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -9004,7 +13869,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/valid-args/alias_invalid.json",
-            36,
+            57,
             ["po"],
             (
                 "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]   help for"
@@ -9023,7 +13888,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/valid-args/valid.json",
-            36,
+            57,
             ["pod"],
             'run: root args=["pod"]\n',
             "",
@@ -9039,7 +13904,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-empty-name/help.json",
-            38,
+            59,
             ["--help"],
             (
                 "Usage:\n   [flags]\n\nFlags:\n  -h, --help[=true|false]      help for"
@@ -9059,7 +13924,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-nonbool/help.json",
-            39,
+            60,
             ["--help", "x"],
             (
                 '"help" flag declared as non-bool. Please correct your code\nUsage:\n '
@@ -9079,7 +13944,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-nonbool/run.json",
-            39,
+            60,
             ["a"],
             (
                 '"help" flag declared as non-bool. Please correct your code\nUsage:\n '
@@ -9099,7 +13964,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-nonbool/version.json",
-            39,
+            60,
             ["--version", "x"],
             (
                 '"help" flag declared as non-bool. Please correct your code\nUsage:\n '
@@ -9119,7 +13984,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-short-taken/help.json",
-            40,
+            61,
             ["--help"],
             (
                 "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help"
@@ -9139,7 +14004,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-short-taken/long.json",
-            40,
+            61,
             ["--version"],
             "root version 1.0.0\n",
             "",
@@ -9155,7 +14020,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-short-taken/short_is_verbose.json",
-            40,
+            61,
             ["-v"],
             "run: root args=[]\n",
             "",
@@ -9171,7 +14036,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-user-flag/help.json",
-            41,
+            62,
             ["--help"],
             (
                 "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help"
@@ -9190,7 +14055,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-user-flag/long.json",
-            41,
+            62,
             ["--version"],
             "root version 1.0.0\n",
             "",
@@ -9206,7 +14071,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version-user-flag/short.json",
-            41,
+            62,
             ["-v"],
             (
                 "Usage:\n  root [flags]\n\nFlags:\n  -h, --help[=true|false]      help"
@@ -9225,7 +14090,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/help.json",
-            37,
+            58,
             ["--help"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -9248,7 +14113,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/help_cmd.json",
-            37,
+            58,
             ["help"],
             (
                 "Usage:\n  root [flags]\n  root [command]\n\nAvailable Commands:\n "
@@ -9271,7 +14136,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/long.json",
-            37,
+            58,
             ["--version"],
             "root version 1.0.0\n",
             "",
@@ -9287,7 +14152,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/short.json",
-            37,
+            58,
             ["-v"],
             "root version 1.0.0\n",
             "",
@@ -9303,7 +14168,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/short_version_before_sub.json",
-            37,
+            58,
             ["-v", "sub"],
             "root version 1.0.0\n",
             "",
@@ -9319,7 +14184,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/sub_short_version_unknown.json",
-            37,
+            58,
             ["sub", "-v"],
             (
                 "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help"
@@ -9338,7 +14203,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/sub_version_unknown.json",
-            37,
+            58,
             ["sub", "--version"],
             (
                 "Usage:\n  root sub [flags]\n\nFlags:\n  -h, --help[=true|false]   help"
@@ -9357,7 +14222,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/vsub_help.json",
-            37,
+            58,
             ["vsub", "--help"],
             (
                 "Usage:\n  root vsub [flags]\n\nFlags:\n  -h, --help[=true|false]     "
@@ -9376,7 +14241,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/vsub_version.json",
-            37,
+            58,
             ["vsub", "--version"],
             "vsub version 2.0\n",
             "",
@@ -9392,7 +14257,7 @@ def w512_exec_cases() -> List[ExecCase]:
     out.append(
         ExecCase(
             "exec/version/with_arg.json",
-            37,
+            58,
             ["--version", "arg1"],
             "root version 1.0.0\n",
             "",
@@ -9582,7 +14447,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/find_01.json",
-            17,
+            38,
             False,
             ["parent", "child"],
             "root parent child",
@@ -9595,7 +14460,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/find_02.json",
-            17,
+            38,
             False,
             ["-c", "x", "parent", "child", "y"],
             "root parent child",
@@ -9608,7 +14473,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/find_03.json",
-            17,
+            38,
             False,
             ["--config", "parent", "child"],
             "root",
@@ -9621,7 +14486,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/find_04.json",
-            17,
+            38,
             False,
             ["-v", "parent", "child"],
             "root parent child",
@@ -9634,7 +14499,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/find_05.json",
-            17,
+            38,
             False,
             ["parent", "--", "child"],
             "root parent",
@@ -9647,7 +14512,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/find_06.json",
-            17,
+            38,
             False,
             ["nope"],
             "root",
@@ -9660,7 +14525,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/find_07.json",
-            17,
+            38,
             False,
             ["parent", "nope"],
             "root parent",
@@ -9673,7 +14538,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/find_08.json",
-            17,
+            38,
             False,
             ["o", "parent"],
             "root other",
@@ -9686,7 +14551,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/find_09.json",
-            17,
+            38,
             False,
             ["", "parent"],
             "root parent",
@@ -9699,7 +14564,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/find_10.json",
-            17,
+            38,
             False,
             ["--unknown", "parent", "child"],
             "root",
@@ -9712,7 +14577,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/traverse_11.json",
-            17,
+            38,
             True,
             ["-v", "parent", "-p", "2", "child", "x"],
             "root",
@@ -9725,7 +14590,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/traverse_12.json",
-            17,
+            38,
             True,
             ["--config", "f", "parent", "child"],
             "root parent child",
@@ -9738,7 +14603,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/traverse_13.json",
-            17,
+            38,
             True,
             ["--nope", "parent"],
             "root",
@@ -9751,7 +14616,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/traverse_14.json",
-            17,
+            38,
             True,
             ["parent", "--foo", "child"],
             "root parent child",
@@ -9764,7 +14629,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/traverse_15.json",
-            17,
+            38,
             True,
             ["parent", "child", "--zzz"],
             "root parent child",
@@ -9777,7 +14642,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/nested/traverse_16.json",
-            17,
+            38,
             True,
             ["nope", "x"],
             "root",
@@ -9790,7 +14655,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/noopt/find_03.json",
-            18,
+            39,
             False,
             ["--color", "sub"],
             "root sub",
@@ -9803,7 +14668,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/noopt/find_04.json",
-            18,
+            39,
             False,
             ["-q", "sub"],
             "root sub",
@@ -9816,7 +14681,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/noopt/traverse_05.json",
-            18,
+            39,
             True,
             ["-c", "sub"],
             "root",
@@ -9829,7 +14694,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/noopt/traverse_06.json",
-            18,
+            39,
             True,
             ["--color", "sub"],
             "root",
@@ -9842,7 +14707,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_01.json",
-            28,
+            49,
             False,
             ["foo", "bar"],
             "c foo",
@@ -9855,7 +14720,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_02.json",
-            28,
+            49,
             False,
             ["foo", "--str", "-s"],
             "c foo",
@@ -9868,7 +14733,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_03.json",
-            28,
+            49,
             False,
             ["-s", "foo", "--str", "bar"],
             "c",
@@ -9881,7 +14746,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_04.json",
-            28,
+            49,
             False,
             ["-i10", "echo"],
             "c echo",
@@ -9894,7 +14759,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_05.json",
-            28,
+            49,
             False,
             ["-i=10", "echo"],
             "c echo",
@@ -9907,7 +14772,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_06.json",
-            28,
+            49,
             False,
             ["--int=100", "echo"],
             "c echo",
@@ -9920,7 +14785,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_07.json",
-            28,
+            49,
             False,
             ["-ib", "echo", "-sfoo", "baz"],
             "c echo",
@@ -9933,7 +14798,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_08.json",
-            28,
+            49,
             False,
             ["-i=baz", "bar", "-i", "foo", "blah"],
             "c bar",
@@ -9946,7 +14811,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_09.json",
-            28,
+            49,
             False,
             ["--int=baz", "-sbar", "-i", "foo", "blah"],
             "c blah",
@@ -9959,7 +14824,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_10.json",
-            28,
+            49,
             False,
             ["--bool", "bar", "-i", "foo", "blah"],
             "c bar",
@@ -9972,7 +14837,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_11.json",
-            28,
+            49,
             False,
             ["-b", "bar", "-i", "foo", "blah"],
             "c bar",
@@ -9985,7 +14850,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_12.json",
-            28,
+            49,
             False,
             ["--persist", "bar"],
             "c bar",
@@ -9998,7 +14863,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_13.json",
-            28,
+            49,
             False,
             ["-p", "bar"],
             "c bar",
@@ -10011,7 +14876,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_14.json",
-            28,
+            49,
             False,
             ["-s", "echo"],
             "c",
@@ -10024,7 +14889,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_15.json",
-            28,
+            49,
             False,
             ["-s"],
             "c",
@@ -10037,7 +14902,7 @@ def w512_find_cases() -> List[FindCase]:
     out.append(
         FindCase(
             "find/stripflags/find_16.json",
-            28,
+            49,
             False,
             ["--str", "echo", "bar"],
             "c bar",
@@ -10458,6 +15323,186 @@ def w512_exec_cases_for(req: String) -> List[ExecCase]:
                 or c.source == "exec/required/child_missing_persistent.json"
                 or c.source == "exec/required/missing_all.json"
                 or c.source == "exec/required/missing_some.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-152":
+        for c in all:
+            if (
+                c.source == "exec/flaggroups-all-set-ok/exec.json"
+                or c.source == "exec/flaggroups-conflicting-groups-unused/exec.json"
+                or c.source == "exec/flaggroups-exclusive-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-exclusive-sorted-order/exec.json"
+                or c.source
+                == "exec/flaggroups-multiple-exclusive-first-error/exec.json"
+                or c.source
+                == "exec/flaggroups-multiple-one-required-first-error/exec.json"
+                or c.source == "exec/flaggroups-multiple-required-first-error/exec.json"
+                or c.source == "exec/flaggroups-no-flags/exec.json"
+                or c.source == "exec/flaggroups-one-required-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-one-required-sorted-order/exec.json"
+                or c.source == "exec/flaggroups-persistent-exclusive-fail/exec.json"
+                or c.source
+                == "exec/flaggroups-persistent-one-required-exclusive-fail/exec.json"
+                or c.source == "exec/flaggroups-persistent-one-required-fail/exec.json"
+                or c.source == "exec/flaggroups-persistent-required-fail/exec.json"
+                or c.source == "exec/flaggroups-required-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-required-sorted-order/exec.json"
+                or c.source
+                == "exec/flaggroups-subcmd-group-ignored-when-flag-missing/exec.json"
+                or c.source == "exec/flaggroups-subcmd-inherited-one-required/exec.json"
+                or c.source == "exec/flaggroups-subcmd-inherited-required/exec.json"
+                or c.source == "exec/flaggroups-subcmd-own-exclusive/exec.json"
+                or c.source == "exec/flaggroups-subcmd-own-group/exec.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-153":
+        for c in all:
+            if (
+                c.source == "exec/flaggroups-all-set-ok/exec.json"
+                or c.source == "exec/flaggroups-conflicting-groups-unused/exec.json"
+                or c.source == "exec/flaggroups-exclusive-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-exclusive-sorted-order/exec.json"
+                or c.source
+                == "exec/flaggroups-multiple-exclusive-first-error/exec.json"
+                or c.source
+                == "exec/flaggroups-multiple-one-required-first-error/exec.json"
+                or c.source == "exec/flaggroups-multiple-required-first-error/exec.json"
+                or c.source == "exec/flaggroups-no-flags/exec.json"
+                or c.source == "exec/flaggroups-one-required-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-one-required-sorted-order/exec.json"
+                or c.source == "exec/flaggroups-persistent-exclusive-fail/exec.json"
+                or c.source
+                == "exec/flaggroups-persistent-one-required-exclusive-fail/exec.json"
+                or c.source == "exec/flaggroups-persistent-one-required-fail/exec.json"
+                or c.source == "exec/flaggroups-persistent-required-fail/exec.json"
+                or c.source == "exec/flaggroups-required-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-required-sorted-order/exec.json"
+                or c.source
+                == "exec/flaggroups-subcmd-group-ignored-when-flag-missing/exec.json"
+                or c.source == "exec/flaggroups-subcmd-inherited-one-required/exec.json"
+                or c.source == "exec/flaggroups-subcmd-inherited-required/exec.json"
+                or c.source == "exec/flaggroups-subcmd-own-exclusive/exec.json"
+                or c.source == "exec/flaggroups-subcmd-own-group/exec.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-154":
+        for c in all:
+            if (
+                c.source == "exec/flaggroups-all-set-ok/exec.json"
+                or c.source == "exec/flaggroups-conflicting-groups-unused/exec.json"
+                or c.source == "exec/flaggroups-exclusive-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-exclusive-sorted-order/exec.json"
+                or c.source
+                == "exec/flaggroups-multiple-exclusive-first-error/exec.json"
+                or c.source
+                == "exec/flaggroups-multiple-one-required-first-error/exec.json"
+                or c.source == "exec/flaggroups-multiple-required-first-error/exec.json"
+                or c.source == "exec/flaggroups-no-flags/exec.json"
+                or c.source == "exec/flaggroups-one-required-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-one-required-sorted-order/exec.json"
+                or c.source == "exec/flaggroups-persistent-exclusive-fail/exec.json"
+                or c.source
+                == "exec/flaggroups-persistent-one-required-exclusive-fail/exec.json"
+                or c.source == "exec/flaggroups-persistent-one-required-fail/exec.json"
+                or c.source == "exec/flaggroups-persistent-required-fail/exec.json"
+                or c.source == "exec/flaggroups-required-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-required-sorted-order/exec.json"
+                or c.source
+                == "exec/flaggroups-subcmd-group-ignored-when-flag-missing/exec.json"
+                or c.source == "exec/flaggroups-subcmd-inherited-one-required/exec.json"
+                or c.source == "exec/flaggroups-subcmd-inherited-required/exec.json"
+                or c.source == "exec/flaggroups-subcmd-own-exclusive/exec.json"
+                or c.source == "exec/flaggroups-subcmd-own-group/exec.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-155":
+        for c in all:
+            if (
+                c.source == "exec/flaggroups-all-set-ok/exec.json"
+                or c.source == "exec/flaggroups-conflicting-groups-unused/exec.json"
+                or c.source == "exec/flaggroups-exclusive-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-exclusive-sorted-order/exec.json"
+                or c.source
+                == "exec/flaggroups-multiple-exclusive-first-error/exec.json"
+                or c.source
+                == "exec/flaggroups-multiple-one-required-first-error/exec.json"
+                or c.source == "exec/flaggroups-multiple-required-first-error/exec.json"
+                or c.source == "exec/flaggroups-no-flags/exec.json"
+                or c.source == "exec/flaggroups-one-required-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-one-required-sorted-order/exec.json"
+                or c.source == "exec/flaggroups-persistent-exclusive-fail/exec.json"
+                or c.source
+                == "exec/flaggroups-persistent-one-required-exclusive-fail/exec.json"
+                or c.source == "exec/flaggroups-persistent-one-required-fail/exec.json"
+                or c.source == "exec/flaggroups-persistent-required-fail/exec.json"
+                or c.source == "exec/flaggroups-required-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-required-sorted-order/exec.json"
+                or c.source
+                == "exec/flaggroups-subcmd-group-ignored-when-flag-missing/exec.json"
+                or c.source == "exec/flaggroups-subcmd-inherited-one-required/exec.json"
+                or c.source == "exec/flaggroups-subcmd-inherited-required/exec.json"
+                or c.source == "exec/flaggroups-subcmd-own-exclusive/exec.json"
+                or c.source == "exec/flaggroups-subcmd-own-group/exec.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-156":
+        for c in all:
+            if (
+                c.source == "exec/flaggroups-all-set-ok/exec.json"
+                or c.source == "exec/flaggroups-conflicting-groups-unused/exec.json"
+                or c.source == "exec/flaggroups-exclusive-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-exclusive-sorted-order/exec.json"
+                or c.source
+                == "exec/flaggroups-multiple-exclusive-first-error/exec.json"
+                or c.source
+                == "exec/flaggroups-multiple-one-required-first-error/exec.json"
+                or c.source == "exec/flaggroups-multiple-required-first-error/exec.json"
+                or c.source == "exec/flaggroups-no-flags/exec.json"
+                or c.source == "exec/flaggroups-one-required-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-one-required-sorted-order/exec.json"
+                or c.source == "exec/flaggroups-persistent-exclusive-fail/exec.json"
+                or c.source
+                == "exec/flaggroups-persistent-one-required-exclusive-fail/exec.json"
+                or c.source == "exec/flaggroups-persistent-one-required-fail/exec.json"
+                or c.source == "exec/flaggroups-persistent-required-fail/exec.json"
+                or c.source == "exec/flaggroups-required-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-required-sorted-order/exec.json"
+                or c.source
+                == "exec/flaggroups-subcmd-group-ignored-when-flag-missing/exec.json"
+                or c.source == "exec/flaggroups-subcmd-inherited-one-required/exec.json"
+                or c.source == "exec/flaggroups-subcmd-inherited-required/exec.json"
+                or c.source == "exec/flaggroups-subcmd-own-exclusive/exec.json"
+                or c.source == "exec/flaggroups-subcmd-own-group/exec.json"
+            ):
+                out.append(c.copy())
+    if req == "COB-157":
+        for c in all:
+            if (
+                c.source == "exec/flaggroups-all-set-ok/exec.json"
+                or c.source == "exec/flaggroups-conflicting-groups-unused/exec.json"
+                or c.source == "exec/flaggroups-exclusive-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-exclusive-sorted-order/exec.json"
+                or c.source
+                == "exec/flaggroups-multiple-exclusive-first-error/exec.json"
+                or c.source
+                == "exec/flaggroups-multiple-one-required-first-error/exec.json"
+                or c.source == "exec/flaggroups-multiple-required-first-error/exec.json"
+                or c.source == "exec/flaggroups-no-flags/exec.json"
+                or c.source == "exec/flaggroups-one-required-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-one-required-sorted-order/exec.json"
+                or c.source == "exec/flaggroups-persistent-exclusive-fail/exec.json"
+                or c.source
+                == "exec/flaggroups-persistent-one-required-exclusive-fail/exec.json"
+                or c.source == "exec/flaggroups-persistent-one-required-fail/exec.json"
+                or c.source == "exec/flaggroups-persistent-required-fail/exec.json"
+                or c.source == "exec/flaggroups-required-not-satisfied/exec.json"
+                or c.source == "exec/flaggroups-required-sorted-order/exec.json"
+                or c.source
+                == "exec/flaggroups-subcmd-group-ignored-when-flag-missing/exec.json"
+                or c.source == "exec/flaggroups-subcmd-inherited-one-required/exec.json"
+                or c.source == "exec/flaggroups-subcmd-inherited-required/exec.json"
+                or c.source == "exec/flaggroups-subcmd-own-exclusive/exec.json"
+                or c.source == "exec/flaggroups-subcmd-own-group/exec.json"
             ):
                 out.append(c.copy())
     if req == "COB-173":
