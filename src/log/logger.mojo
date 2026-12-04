@@ -11,6 +11,7 @@ from std.ffi import c_int, external_call
 from std.memory import ArcPointer
 from std.reflection import call_location
 from std.sys import exit
+from tui.tea.ffi import wall_ns
 
 from tui.gocompat import GoTime, days_from_civil, go_time_format_rfc3339nano
 from tui.gocompat.gotime import go_time_is_zero
@@ -284,7 +285,15 @@ def split_location(loc: String) raises -> Tuple[String, Int]:
 
 
 def _stamp_now() -> GoTime:
-    return GoTime(1970, 1, 1, 0, 0, 0, 0, 0)
+    """The wall clock as UTC (CMP/LOG-160). Local time zones need a zone
+    database, which `GoTime` does not carry, so records are stamped in UTC."""
+    var ns = wall_ns()
+    var secs = ns // 1_000_000_000
+    var nanos = ns % 1_000_000_000
+    var days = secs // 86400
+    var rem = secs % 86400
+    var c = civil_from_days(days + 719162)  # days from 0001-01-01 to 1970-01-01
+    return GoTime(c[0], c[1], c[2], rem // 3600, (rem % 3600) // 60, rem % 60, nanos, 0)
 
 
 @fieldwise_init
