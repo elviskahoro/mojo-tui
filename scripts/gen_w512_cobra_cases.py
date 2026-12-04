@@ -44,6 +44,8 @@ GOLDEN = ROOT / "tests" / "goldens" / "cobra"
 # the W5.12 core implements; their formal ownership stays with
 # W5.13/W5.14 (docs/decisions/w5-12-cobra-core.md).
 EXEC_DIRS = [
+    "onlyvalid-suggest",
+    "validators",
     "flaggroups-all-set-ok",
     "flaggroups-conflicting-groups-unused",
     "flaggroups-exclusive-not-satisfied",
@@ -313,7 +315,7 @@ CONFIG_KEYS = {
     "enable_prefix_matching",
 }
 
-ARGS_KEYS = {"kind", "n", "min", "max", "rules"}
+ARGS_KEYS = {"kind", "n", "min", "max", "rules", "all"}
 
 
 def check_keys(where: str, got: set[str], allowed: set[str]) -> None:
@@ -481,6 +483,7 @@ def main() -> int:
     w('    var kind: String  # "" unset | no_args | arbitrary | only_valid | no_duplicates | minimum | maximum | exact | range | match_all | exact_valid')
     w("    var a: Int")
     w("    var b: Int")
+    w("    var all: List[String]  # match_all members kind:a:b")
     w("")
     w("")
     w("@fieldwise_init")
@@ -593,16 +596,20 @@ def main() -> int:
 
     def args_line(spec: dict | None) -> str:
         if spec is None:
-            return 'FxArgsSpec("", 0, 0)'
+            return 'FxArgsSpec("", 0, 0, [])'
         check_keys(f"args spec {spec.get('kind')}", set(spec), ARGS_KEYS)
         kind = spec["kind"]
-        if kind not in ("no_args", "arbitrary", "only_valid", "no_duplicates") and not any(
-            k in spec for k in ("n", "min", "max")
-        ):
+        simple = ("no_args", "arbitrary", "only_valid", "no_duplicates", "match_all")
+        if kind not in simple and not any(k in spec for k in ("n", "min", "max")):
             raise SystemExit(f"args spec kind not modeled: {spec}")
         a = spec.get("n", spec.get("min", 0))
         b = spec.get("max", 0)
-        return f"FxArgsSpec({moj_str(kind)}, {int(a)}, {int(b)})"
+        members = []
+        for m in spec.get("all", []):
+            ma = m.get("n", m.get("min", 0))
+            members.append(f"{m['kind']}:{int(ma)}:{int(m.get('max', 0))}")
+        mem = "[" + ", ".join(moj_str(x) for x in members) + "]"
+        return f"FxArgsSpec({moj_str(kind)}, {int(a)}, {int(b)}, {mem})"
 
     def list_str(items: list[str]) -> str:
         return "[" + ", ".join(moj_str(x) for x in items) + "]"

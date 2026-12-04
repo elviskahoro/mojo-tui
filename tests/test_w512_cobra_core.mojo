@@ -69,7 +69,7 @@ from tui.cobra import (
     TreeConfig,
     rpad,
 )
-from tui.cobra.args import ArgsRule, valid_arg_value
+from tui.cobra.args import ArgsRule, LeafRule, valid_arg_value
 from tui.cobra.support import (
     BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION,
     FLAG_SET_BY_COBRA_ANNOTATION,
@@ -131,14 +131,42 @@ def _fx_rule(spec: FxArgsSpec) raises -> Optional[ArgsRule]:
         return Optional[ArgsRule](ArgsRule.only_valid())
     if spec.kind == "no_duplicates":
         return Optional[ArgsRule](ArgsRule.no_duplicates())
-    if spec.kind == "minimum":
+    if spec.kind == "minimum" or spec.kind == "minimum_n":
         return Optional[ArgsRule](ArgsRule.minimum_n(spec.a))
-    if spec.kind == "maximum":
+    if spec.kind == "maximum" or spec.kind == "maximum_n":
         return Optional[ArgsRule](ArgsRule.maximum_n(spec.a))
     if spec.kind == "exact":
         return Optional[ArgsRule](ArgsRule.exact(spec.a))
+    if spec.kind == "exact_valid":
+        var ev = ArgsRule(ArgsRule.EXACT_VALID)
+        ev.a = spec.a
+        return Optional[ArgsRule](ev^)
     if spec.kind == "range":
         return Optional[ArgsRule](ArgsRule.range(spec.a, spec.b))
+    if spec.kind == "match_all":
+        var leaves = List[LeafRule]()
+        for m in spec.all:
+            var parts = m.split(":")
+            var lk = String(parts[0])
+            var la = atol(String(parts[1]))
+            var lb = atol(String(parts[2]))
+            if lk == "range":
+                leaves.append(ArgsRule.leaf(ArgsRule.RANGE, la, lb))
+            elif lk == "only_valid":
+                leaves.append(ArgsRule.leaf(ArgsRule.ONLY_VALID))
+            elif lk == "no_duplicates":
+                leaves.append(ArgsRule.leaf(ArgsRule.NO_DUPLICATES))
+            elif lk == "no_args":
+                leaves.append(ArgsRule.leaf(ArgsRule.NO_ARGS))
+            elif lk == "minimum_n":
+                leaves.append(ArgsRule.leaf(ArgsRule.MINIMUM_N, la))
+            elif lk == "maximum_n":
+                leaves.append(ArgsRule.leaf(ArgsRule.MAXIMUM_N, la))
+            elif lk == "exact":
+                leaves.append(ArgsRule.leaf(ArgsRule.EXACT, la))
+            else:
+                raise Error("unsupported match_all member: " + lk)
+        return Optional[ArgsRule](ArgsRule.match_all(leaves))
     raise Error("unsupported args kind in fixture data: " + spec.kind)
 
 

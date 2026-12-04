@@ -1662,15 +1662,27 @@ struct CommandTree[S: AppState](Movable):
                         return Optional[CobraError](
                             CobraError(
                                 ErrorKind.DUPLICATE_ARGUMENT,
-                                'duplicate argument "'
-                                + args[i]
-                                + '" for "'
-                                + path
-                                + '"',
+                                "duplicate argument "
+                                + go_quote(args[i])
+                                + " for "
+                                + go_quote(path),
                             )
                         )
             return Optional[CobraError](None)
         if r.kind == ArgsRule.ONLY_VALID:
+            return self._only_valid_args(id, args)
+        if r.kind == ArgsRule.EXACT_VALID:
+            # ExactValidArgs(n): ExactArgs(n) first, then OnlyValidArgs.
+            if len(args) != r.a:
+                return Optional[CobraError](
+                    CobraError(
+                        ErrorKind.ARG_COUNT,
+                        "accepts "
+                        + String(r.a)
+                        + " arg(s), received "
+                        + String(len(args)),
+                    )
+                )
             return self._only_valid_args(id, args)
         if r.kind == ArgsRule.MATCH_ALL:
             var saved = r.copy()
@@ -1708,11 +1720,10 @@ struct CommandTree[S: AppState](Movable):
                     return Optional[CobraError](
                         CobraError(
                             ErrorKind.INVALID_ARGUMENT,
-                            'invalid argument "'
-                            + a
-                            + '" for "'
-                            + path
-                            + '"'
+                            "invalid argument "
+                            + go_quote(a)
+                            + " for "
+                            + go_quote(path)
                             + self._find_suggestions(id, args[0]),
                         )
                     )
