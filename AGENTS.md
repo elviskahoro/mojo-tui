@@ -101,6 +101,12 @@ push to `main` and on pull requests. Validate config edits with
 `rwx lint .rwx/tui-landscape.yml`; validate changes with
 `rwx run .rwx/tui-landscape.yml --wait` (stage new files with `git add` first).
 
+### Fixing failing PR checks
+
+Do not wait for every check to finish: `pullfrog-approval` is slow. Fix and
+re-push until every other check passes (read failing task logs with
+`rwx logs`), and only then deal with `pullfrog-approval`.
+
 ## Working issues and labels
 
 Label hygiene decides what humans see: gh-dash hides issues labeled `status::*`
