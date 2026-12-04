@@ -115,8 +115,37 @@ struct LineInfo(Copyable, Movable):
     var char_offset: Int
 
 
+comptime PF_NONE = 0
+comptime PF_FIXED = 1
+comptime PF_FIRST_THEN_NUMBERED = 2
+
+
+struct PromptFunc(Copyable, Movable):
+    """CMP-TA-009 as data (docs/decisions/w0-3-stored-callbacks.md): a fixed
+    prompt, or `first` on display line 0 and `<n><suffix>` on later lines."""
+
+    var kind: Int
+    var first: String
+    var suffix: String
+
+    def __init__(out self):
+        self.kind = PF_NONE
+        self.first = String()
+        self.suffix = String()
+
+    def eval(self, display_line: Int) -> String:
+        if self.kind == PF_FIXED:
+            return self.first
+        if self.kind == PF_FIRST_THEN_NUMBERED:
+            if display_line == 0:
+                return self.first
+            return String(display_line) + self.suffix
+        return String()
+
+
 struct TextArea(Movable):
     var prompt: String
+    var prompt_func: PromptFunc
     var show_line_numbers: Bool
     var end_of_buffer: String
     var char_limit: Int
@@ -148,6 +177,7 @@ struct TextArea(Movable):
     def __init__(out self) raises:
         """CMP-TA-001."""
         self.prompt = "┃ "
+        self.prompt_func = PromptFunc()
         self.show_line_numbers = True
         self.end_of_buffer = " "
         self.char_limit = 0
@@ -211,7 +241,8 @@ struct TextArea(Movable):
         return self.max_height > 0 and len(self._value) >= self.max_height
 
     def set_width(mut self, w: Int):
-        self._prompt_width = cell_width(self.prompt)
+        if self.prompt_func.kind == PF_NONE:
+            self._prompt_width = cell_width(self.prompt)
         var reserved_inner = self._prompt_width
         if self.show_line_numbers:
             reserved_inner += self._digits(self.max_height) + 2
@@ -223,6 +254,21 @@ struct TextArea(Movable):
         self.viewport.set_width(input_width)
         self._width = input_width - reserved_inner
         self._recalc_height()
+
+    def set_prompt_func(mut self, prompt_width: Int, var f: PromptFunc):
+        """CMP-TA-009: takes effect on the next `set_width`."""
+        self.prompt_func = f^
+        self._prompt_width = prompt_width
+
+    def _prompt_view(self, display_line: Int) -> String:
+        if self.prompt_func.kind == PF_NONE:
+            return self.prompt
+        var p = self.prompt_func.eval(display_line)
+        var w = cell_width(p)
+        while w < self._prompt_width:
+            p = " " + p
+            w += 1
+        return p
 
     def set_height(mut self, h: Int):
         var x = h if h > 1 else 1
@@ -958,11 +1004,13 @@ struct TextArea(Movable):
     def _content(mut self) raises -> String:
         var out = String()
         var widest_ln = 0
+        var display_line = 0
         var li = self.line_info()
         for l in range(len(self._value)):
             var grid = wrap(self._value[l], self._width)
             for wl in range(len(grid)):
-                out += self.prompt
+                out += self._prompt_view(display_line)
+                display_line += 1
                 var ln = String()
                 if self.show_line_numbers:
                     if wl == 0:
@@ -997,7 +1045,8 @@ struct TextArea(Movable):
                     out += " "
                 out += "\n"
         for _ in range(self._height):
-            out += self.prompt
+            out += self._prompt_view(display_line)
+            display_line += 1
             var gap = self._width - cell_width(self.end_of_buffer) + widest_ln
             out += self.end_of_buffer
             for _ in range(gap if gap > 0 else 0):
@@ -1071,7 +1120,7 @@ struct TextArea(Movable):
         var out = String()
         for i in range(self._height):
             var has_text = i < len(plines)
-            out += self.prompt
+            out += self._prompt_view(i)
             if self.show_line_numbers:
                 if i == 0:
                     out += self._format_line_number("1")
