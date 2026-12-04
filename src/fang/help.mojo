@@ -1,0 +1,168 @@
+"""tui.fang.help: the plain-profile help page (CLI-140..170 subset).
+
+Data-driven: the caller (the cobra adapter, later) fills a `HelpModel`.
+Implemented: description, USAGE codeblock, COMMANDS (default group and
+user groups), FLAGS with shared column width, default suffix rules.
+Not yet: EXAMPLES, custom sections, multi-line descriptions, colour.
+"""
+
+from tui.fang.errors import title_first_word
+from tui.term.width import WidthTables, string_width
+
+
+struct CmdRow(Copyable, Movable):
+    var group_id: String
+    var key: String
+    var short: String
+
+    def __init__(out self, group_id: String, key: String, short: String):
+        self.group_id = group_id
+        self.key = key
+        self.short = short
+
+
+struct FlagRow(Copyable, Movable):
+    var name: String
+    var shorthand: String
+    var usage: String
+    var def_value: String
+
+    def __init__(
+        out self,
+        name: String,
+        shorthand: String,
+        usage: String,
+        def_value: String = "",
+    ):
+        self.name = name
+        self.shorthand = shorthand
+        self.usage = usage
+        self.def_value = def_value
+
+
+struct HelpModel(Copyable, Movable):
+    var description: String
+    var use: String  # full path + use args, e.g. "simple [args]"
+    var has_available_subs: Bool
+    var has_flags: Bool
+    var commands: List[CmdRow]
+    var group_ids: List[String]
+    var group_titles: List[String]
+    var flags: List[FlagRow]
+
+    def __init__(out self, use: String):
+        self.description = String()
+        self.use = use
+        self.has_available_subs = False
+        self.has_flags = False
+        self.commands = List[CmdRow]()
+        self.group_ids = List[String]()
+        self.group_titles = List[String]()
+        self.flags = List[FlagRow]()
+
+
+def usage_line(use: String, has_subs: Bool, has_flags: Bool) -> String:
+    """CLI-144/145: normalise the use string into the usage line."""
+    var had_command = False
+    var had_args = False
+    var had_flags = False
+    var words = List[String]()
+    var others = List[String]()
+    var bracket = String()
+    for w in use.split(" "):
+        var word = String(w)
+        if word == "":
+            continue
+        if word == "[command]":
+            had_command = True
+        elif word == "[args]":
+            had_args = True
+        elif word == "[flags]" or word == "[--flags]":
+            had_flags = True
+        elif word.startswith("["):
+            others.append(word)
+        elif len(others) > 0:
+            others.append(word)
+        else:
+            words.append(word)
+    var out = String(" ").join(words)
+    if had_command or has_subs:
+        out += " [command]"
+    if had_args:
+        out += " [args]"
+    if len(others) > 0:
+        out += " " + String(" ").join(others)
+    if had_flags or has_flags:
+        out += " [--flags]"
+    return out
+
+
+def _spaces(n: Int) -> String:
+    return String(" ") * (n if n > 0 else 0)
+
+
+def _title(name: String) -> String:
+    var t = name.upper()
+    var n = t.count_codepoints() + 4
+    return _spaces(n) + "\n  " + t + "  \n" + _spaces(n) + "\n"
+
+
+def _flag_desc(f: FlagRow) -> String:
+    var desc = title_first_word(f.usage)
+    var d = f.def_value
+    if d != "" and d != "false" and d != "0" and d != "[]":
+        desc += " (" + d + ")"
+    return desc
+
+
+def _flag_key(f: FlagRow) -> String:
+    if f.shorthand != "":
+        return "-" + f.shorthand + " --" + f.name
+    return "--" + f.name
+
+
+def _row(key: String, desc: String, space: Int, t: WidthTables) -> String:
+    return "    " + key + _spaces(space - string_width(t, key)) + desc + "\n"
+
+
+def render_help(m: HelpModel, width: Int) -> String:
+    var t = WidthTables()
+    var out = String()
+    if m.description != "":
+        out += "\n"
+        for raw in m.description.split("\n"):
+            var ln = "  " + String(raw)
+            out += ln + _spaces(width - string_width(t, ln)) + "\n"
+    # USAGE
+    var usage = usage_line(m.use, m.has_available_subs, m.has_flags)
+    out += _title("usage")
+    out += "    " + usage + "  \n"
+    # shared column width (CLI-165)
+    var space = 10
+    for c in m.commands:
+        space = max(space, string_width(t, c.key) + 2)
+    for f in m.flags:
+        space = max(space, string_width(t, _flag_key(f)) + 2)
+    # COMMANDS: default group then user groups
+    var ids = List[String]()
+    var titles = List[String]()
+    ids.append("")
+    titles.append("commands")
+    for i in range(len(m.group_ids)):
+        ids.append(m.group_ids[i])
+        titles.append(m.group_titles[i])
+    for g in range(len(ids)):
+        var rows = String()
+        var any = False
+        for c in m.commands:
+            if c.group_id == ids[g]:
+                any = True
+                rows += _row(c.key, title_first_word(c.short), space, t)
+        if any:
+            out += _title(titles[g]) + rows
+    if len(m.flags) > 0:
+        out += _title("flags")
+        for f in m.flags:
+            out += _row(_flag_key(f), _flag_desc(f), space, t)
+    out += "\n"
+    return out
