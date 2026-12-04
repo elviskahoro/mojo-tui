@@ -1,0 +1,82 @@
+"""FORM-154: accessible-mode transcripts against
+tests/goldens/huh/accessible/*.stripped.golden (inline copies)."""
+
+from std.testing import TestSuite, assert_equal, assert_true
+
+from tui.huh.accessible import (
+    LineReader,
+    accessible_confirm,
+    accessible_input,
+    accessible_multiselect,
+    accessible_note,
+    accessible_select,
+)
+
+
+def test_form_154_confirm_invalid_then_yes() raises:
+    """FORM-154: confirm re-prompts on invalid input."""
+    var out = String()
+    var rd = LineReader("maybe\nYES\n")
+    var v = accessible_confirm(out, rd, "Continue?", False)
+    assert_true(v)
+    assert_equal(
+        out,
+        "Continue? [y/N] invalid input. please try again\nContinue? [y/N] ",
+    )
+
+
+def test_form_154_select() raises:
+    """FORM-154: select by number without trailing newline."""
+    var out = String()
+    var rd = LineReader("2")
+    var keys: List[String] = ["a", "b"]
+    var i = accessible_select(out, rd, "", keys, -1, List[String](), "")
+    assert_equal(i, 1)
+    assert_equal(out, "Select: \n1. a\n2. b\nEnter a number between 1 and 2: ")
+
+
+def test_form_154_select_single_option() raises:
+    """FORM-154: single option wording and Invalid: must be 1."""
+    var out = String()
+    var rd = LineReader("\n1\n")
+    var keys: List[String] = ["a"]
+    var i = accessible_select(out, rd, "", keys, -1, List[String](), "")
+    assert_equal(i, 0)
+    assert_equal(
+        out,
+        (
+            "Select: \n1. a\nThere is only one option available; enter the number"
+            " 1:Invalid: must be 1\nThere is only one option available; enter the"
+            " number 1:"
+        ),
+    )
+
+
+def test_form_154_input_eof_and_limit() raises:
+    """FORM-154: EOF prints a newline; limits count bytes."""
+    var out = String()
+    var rd = LineReader("")
+    assert_equal(accessible_input(out, rd, "Never answered", ""), "")
+    assert_equal(out, "Never answered \n")
+    var o2 = String()
+    var r2 = LineReader("héllo\nhello\n")
+    assert_equal(accessible_input(o2, r2, "Word", "", 5), "hello")
+    assert_equal(o2, "Word Input cannot exceed 5 characters\nWord ")
+
+
+def test_form_154_note_and_multiselect() raises:
+    """FORM-154: note output and multiselect limit message."""
+    var o = String()
+    accessible_note(o, "Heads up", "")
+    assert_equal(o, "Heads up\n")
+    var out = String()
+    var rd = LineReader("1\n2\n1\n2\n0\n")
+    var keys: List[String] = ["Cheese", "Olives", "Peppers"]
+    var sel: List[Bool] = [False, False, False]
+    accessible_multiselect(out, rd, "Toppings", keys, sel, 1)
+    assert_true(sel[1] and not sel[0])
+    assert_true("You can't select more than 1 options.\n\n1. ✓ Cheese" in out)
+
+
+def main() raises:
+    TestSuite.discover_tests[__functions_in_module()]().run()
