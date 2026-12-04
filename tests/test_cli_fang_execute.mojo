@@ -5,6 +5,7 @@ from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.cobra import Command, CommandTree, NoState, Sink
 from tui.fang.execute import Settings, execute
+from tui.fang.help import HelpSection
 
 comptime G = "tests/goldens/fang/"
 
@@ -84,6 +85,30 @@ def test_cli_061_without_completions() raises:
     s.without_completions = True
     _ = _run(["--help"], s, o, e)
     assert_true(not ("completion" in o))
+
+
+def test_cli_196_custom_error_handler() raises:
+    """CLI-196/197: the template fully replaces the styled error."""
+    var o = String()
+    var e = String()
+    var s = Settings()
+    s.error_template = "Custom error handler: {error}"
+    assert_true(_run(["nope"], s, o, e))
+    assert_equal(e, _golden("w45/plain/custom_error_handler.golden"))
+
+
+def test_cli_168_sections_in_execute() raises:
+    """CLI-168: settings sections show on every help page."""
+    var o = String()
+    var e = String()
+    var s = Settings()
+    var sec = HelpSection("environment", "Variables override flags.")
+    sec.item_names.append("APP_DEBUG")
+    sec.item_descs.append("Enable debug mode")
+    s.sections.append(sec^)
+    _ = _run(["--help"], s, o, e)
+    assert_true("ENVIRONMENT" in o)
+    assert_true("APP_DEBUG" in o)
 
 
 def main() raises:
