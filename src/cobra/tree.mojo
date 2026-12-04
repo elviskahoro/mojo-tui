@@ -35,6 +35,7 @@ but executing its shell generators raises.
 
 from std.collections import Dict, List
 from std.memory import ArcPointer, Pointer
+from std.os import getenv
 from std.sys import argv
 
 from tui.pflag import (
@@ -248,6 +249,7 @@ struct Node[S: AppState](Movable):
     var iflags: Optional[ArcPointer[FlagSet]]
     var flag_error_buf: OutputBuffer
     var help_fn: String  # tag; "" = default renderer
+    var flag_comp: Dict[String, String]  # flag name -> completion tag (COB-296)
     var usage_fn: String
     var help_template: Optional[String]
     var usage_template: Optional[String]
@@ -282,6 +284,7 @@ struct Node[S: AppState](Movable):
         self.iflags = Optional[ArcPointer[FlagSet]](None)
         self.flag_error_buf = OutputBuffer()
         self.help_fn = ""
+        self.flag_comp = Dict[String, String]()
         self.usage_fn = ""
         self.help_template = Optional[String](None)
         self.usage_template = Optional[String](None)
@@ -2298,6 +2301,486 @@ struct CommandTree[S: AppState](Movable):
             return
         w.write(self.display_name(id) + " version " + np[].cmd.version + "\n")
 
+    # -- completion engine (COB-280..COB-297) --------------------------------
+
+    def register_flag_completion(
+        mut self, id: CommandId, name: String, tag: String
+    ) raises:
+        """COB-296: tags encode a completion source as
+        `kind|directive|v1\\x1fv2` (kinds: nofile, fixed, prefix, echo)."""
+        if self.flag(id, name) == None:
+            raise Error(
+                "RegisterFlagCompletionFunc: flag '" + name + "' does not exist"
+            )
+        var np = self.node(id)
+        if name in np[].flag_comp:
+            raise Error(
+                "RegisterFlagCompletionFunc: flag '" + name + "' already registered"
+            )
+        np[].flag_comp[name] = tag
+
+    def _flag_completion_tag(mut self, id: CommandId, name: String) raises -> String:
+        var cur = id
+        while True:
+            var np = self.node(cur)
+            if name in np[].flag_comp:
+                return np[].flag_comp[name]
+            if np[].parent.is_none():
+                return String()
+            cur = np[].parent
+
+    def _comp_default_directive(mut self, id: CommandId) -> Int:
+        var cur = id
+        while True:
+            var np = self.node(cur)
+            if np[].cmd.completion_options.has_default_directive:
+                return np[].cmd.completion_options.default_directive
+            if np[].parent.is_none():
+                return 0
+            cur = np[].parent
+
+    def _env_config(mut self, id: CommandId, suffix: String) raises -> String:
+        """COB-322."""
+        var root = self.root_of(id)
+        var name = self.name(root).upper() + "_" + suffix
+        var cleaned = String()
+        for cp in name.codepoint_slices():
+            var c = Int(ord(cp))
+            if (c >= 65 and c <= 90) or (c >= 48 and c <= 57) or c == 95:
+                cleaned += cp
+            else:
+                cleaned += "_"
+        var v = getenv(cleaned)
+        if v == "":
+            v = getenv("COBRA_" + suffix)
+        return v
+
+    def _active_help_disabled(mut self, id: CommandId) raises -> Bool:
+        """COB-321."""
+        if getenv("COBRA_ACTIVE_HELP") == "0":
+            return True
+        return self._env_config(id, "ACTIVE_HELP") == "0"
+
+    def _flag_candidate(self, fr: FlagRef, to_complete: String) -> List[String]:
+        """`--name\tusage` then `-x\tusage` when they match the prefix."""
+        var out = List[String]()
+        var long_form = "--" + fr[].name
+        if long_form.startswith(to_complete):
+            out.append(long_form + "\t" + fr[].usage)
+        if fr[].shorthand != "":
+            var short_form = "-" + fr[].shorthand
+            if short_form.startswith(to_complete):
+                out.append(short_form + "\t" + fr[].usage)
+        return out^
+
+    def _comp_source(
+        self, tag: String, args: List[String], to_complete: String
+    ) raises -> Tuple[List[String], Int]:
+        var out = List[String]()
+        if tag == "":
+            return (out^, 0)
+        var parts = tag.split("|", 2)
+        var kind = String(parts[0])
+        var directive = atol(String(parts[1]))
+        var values = List[String]()
+        if len(parts) > 2 and String(parts[2]) != "":
+            for v in String(parts[2]).split("\x1f"):
+                values.append(String(v))
+        if kind == "nofile":
+            return (out^, 4)
+        if kind == "fixed":
+            return (values^, directive)
+        if kind == "prefix":
+            for v in values:
+                var val = String(v.split("\t")[0])
+                if val.startswith(to_complete):
+                    out.append(v)
+            return (out^, directive)
+        # echo
+        var js = String("[")
+        for i in range(len(args)):
+            if i > 0:
+                js += ","
+            js += '"' + args[i] + '"'
+        js += "]"
+        out.append("args=" + js + ' to_complete="' + to_complete + '"')
+        return (out^, directive)
+
+    def _complete_candidates(
+        mut self, id: CommandId, args_in: List[String], to_complete_in: String
+    ) raises -> CompleteResult:
+        """COB-281..291 (getCompletions)."""
+        var res = CompleteResult()
+        var args = args_in.copy()
+        var to_complete = to_complete_in
+        var root = self.root_of(id)
+        # COB-281: resolve the final command.
+        var search_args = args.copy()
+        var rp = self.node(root)
+        var fr = FindResult(root, args.copy(), Optional[CobraError](None))
+        if rp[].cmd.traverse_children:
+            fr = self.traverse(root, search_args^)
+        else:
+            if len(rp[].children) == 1 and self.name(rp[].children[0]) == "__complete":
+                var saved = rp[].children.copy()
+                var saved_child = rp[].children[0]
+                rp[].children = List[CommandId]()
+                fr = self.find(root, search_args^)
+                rp[].children = saved^
+                # RemoveCommand clears the parent link (COB-281): the
+                # __complete command then reports its bare name.
+                self.node(saved_child)[].parent = CommandId.none()
+            else:
+                fr = self.find(root, search_args^)
+        if fr.error != None or fr.command.is_none():
+            res.error = "unable to find a command for arguments: " + _go_list(args)
+            res.directive = 0
+            res.command = root
+            return res^
+        var fc = fr.command
+        res.command = fc
+        args = fr.args.copy()
+        var fcp = self.node(fc)
+        if not fcp[].cmd.disable_flag_parsing:
+            self.init_default_help_flag(fc)
+            self.init_default_version_flag(fc)
+        # COB-283: flag-value detection.
+        var flag_name = String()
+        var flag_found = False
+        var flag_value_completion = False
+        var flag_completion = True
+        var orig_args = args.copy()
+        var is_flag_name_completion = False
+        if not fcp[].cmd.disable_flag_parsing:
+            if to_complete.startswith("-") and "=" in to_complete:
+                var eq = to_complete.find("=")
+                var head = String(to_complete[byte=0:eq])
+                var tail = String(to_complete[byte = eq + 1 :])
+                if head.startswith("--"):
+                    flag_name = String(head[byte=2:])
+                else:
+                    flag_name = String(head[byte = head.byte_length() - 1 :])
+                to_complete = tail
+                flag_value_completion = True
+            elif to_complete.startswith("-"):
+                pass
+            elif len(args) > 0 and _is_flag_word(args[len(args) - 1]):
+                var prev = args[len(args) - 1]
+                if not ("=" in prev):
+                    if prev.startswith("--"):
+                        flag_name = String(prev[byte=2:])
+                    else:
+                        flag_name = String(prev[byte = prev.byte_length() - 1 :])
+                    flag_value_completion = True
+                    var trimmed = List[String]()
+                    for i in range(len(args) - 1):
+                        trimmed.append(args[i])
+                    args = trimmed^
+            if flag_value_completion:
+                var f = Optional[FlagRef](None)
+                if flag_name.byte_length() == 1 and not to_complete_in.startswith("--"):
+                    f = self.flags(fc)[].shorthand_lookup(flag_name)
+                    if f == None:
+                        f = self.inherited_flags(fc)[].shorthand_lookup(flag_name)
+                else:
+                    f = self.flag(fc, flag_name)
+                if f == None:
+                    # COB-284 reports this only when flag completion is on.
+                    res.unknown_flag_error = (
+                        "Subcommand '"
+                        + self.name(fc)
+                        + "' does not support flag '"
+                        + flag_name
+                        + "'"
+                    )
+                    flag_value_completion = False
+                    args = orig_args.copy()
+                else:
+                    flag_found = True
+                    flag_name = f.value()[].name
+                    var no_opt = f.value()[].no_opt_def_val
+                    if no_opt != "" and not ("=" in to_complete_in):
+                        flag_value_completion = False
+                        flag_found = False
+                        args = orig_args.copy()
+        if to_complete.startswith("-") and not ("=" in to_complete):
+            if fcp[].cmd.disable_flag_parsing or not flag_value_completion:
+                is_flag_name_completion = True
+        # COB-284: interspersed detection.
+        var final_args = args.copy()
+        if not fcp[].cmd.disable_flag_parsing:
+            var with_dash = args.copy()
+            with_dash.append("--")
+            _ = self.flags(fc)[].parse(with_dash)
+            var n1 = self.flags(fc)[].n_arg()
+            var perr = self.flags(fc)[].parse(args)
+            if perr != None:
+                res.error = (
+                    "Error while parsing flags from args "
+                    + _go_list(args)
+                    + ": "
+                    + perr.value().message()
+                )
+                res.directive = 0
+                return res^
+            var n2 = self.flags(fc)[].n_arg()
+            if n1 > n2:
+                flag_completion = False
+            final_args = self.flags(fc)[].args()
+            if res.unknown_flag_error != "" and flag_completion:
+                res.error = res.unknown_flag_error
+                res.directive = 0
+                return res^
+        # COB-285.
+        if not fcp[].cmd.disable_flag_parsing:
+            var hf = self.flags(fc)[].lookup(HELP_FLAG_NAME)
+            if (
+                hf != None
+                and hf.value()[].changed
+                and FLAG_SET_BY_COBRA_ANNOTATION in hf.value()[].annotations
+            ):
+                res.directive = 4
+                return res^
+            var vf = self.flags(fc)[].lookup("version")
+            if (
+                vf != None
+                and vf.value()[].changed
+                and FLAG_SET_BY_COBRA_ANNOTATION in vf.value()[].annotations
+            ):
+                res.directive = 4
+                return res^
+        # COB-287: annotation-driven flag values.
+        if flag_value_completion and flag_found and flag_completion:
+            var ff = self.flag(fc, flag_name)
+            if ff != None:
+                var ann = ff.value()[].annotations.copy()
+                if "cobra_annotation_bash_completion_filename_extensions" in ann:
+                    var exts = ann[
+                        "cobra_annotation_bash_completion_filename_extensions"
+                    ].copy()
+                    if len(exts) > 0:
+                        res.candidates = exts^
+                        res.directive = 8
+                        return res^
+                if "cobra_annotation_bash_completion_subdirs_in_dir" in ann:
+                    var dirs = ann[
+                        "cobra_annotation_bash_completion_subdirs_in_dir"
+                    ].copy()
+                    if len(dirs) == 1:
+                        res.candidates.append(dirs[0])
+                    res.directive = 16
+                    return res^
+        # COB-288 (with COB-158 first): flag-name completion.
+        if not fcp[].cmd.disable_flag_parsing:
+            self._enforce_groups_for_completion(fc)
+        if is_flag_name_completion and flag_completion:
+            var cands = List[String]()
+            var added_required = False
+            for fr2 in self.inherited_flags(fc)[].flags():
+                if self._flag_is_required(fr2) and not fr2[].changed:
+                    cands.extend(self._flag_candidate(fr2, to_complete))
+            for fr2 in self.local_flags(fc)[].flags():
+                if self._flag_is_required(fr2) and not fr2[].changed:
+                    cands.extend(self._flag_candidate(fr2, to_complete))
+            if len(cands) == 0:
+                for fr2 in self.inherited_flags(fc)[].flags():
+                    if self._flag_listable(fr2):
+                        cands.extend(self._flag_candidate(fr2, to_complete))
+                for fr2 in self.local_flags(fc)[].flags():
+                    if self._flag_listable(fr2):
+                        cands.extend(self._flag_candidate(fr2, to_complete))
+            res.candidates = cands.copy()
+            res.directive = 4
+            if len(cands) == 1 and cands[0].split("\t")[0].endswith("="):
+                res.directive = 2
+            if not fcp[].cmd.disable_flag_parsing:
+                return res^
+        # COB-289.
+        res.directive = self._comp_default_directive(fc)
+        if not flag_value_completion:
+            var local_changed = False
+            if not self.node(root)[].cmd.traverse_children:
+                for lf in self.local_non_persistent_flags(fc)[].flags():
+                    if lf[].changed:
+                        local_changed = True
+            if len(final_args) == 0 and not local_changed:
+                var any_child = False
+                for cid in self.commands(fc):
+                    var cp = self.node(cid)
+                    if self.is_available_command(cid) or fcp[].help_command == cid:
+                        any_child = True
+                        var nm = self.name(cid)
+                        if nm.startswith(to_complete):
+                            res.candidates.append(nm + "\t" + cp[].cmd.short)
+                if any_child:
+                    res.directive = 4
+            for fr3 in self.inherited_flags(fc)[].flags():
+                if self._flag_is_required(fr3) and not fr3[].changed:
+                    res.candidates.extend(self._flag_candidate(fr3, to_complete))
+            for fr3 in self.local_flags(fc)[].flags():
+                if self._flag_is_required(fr3) and not fr3[].changed:
+                    res.candidates.extend(self._flag_candidate(fr3, to_complete))
+            if len(fcp[].cmd.valid_args) > 0:
+                if len(final_args) == 0:
+                    for v in fcp[].cmd.valid_args:
+                        if valid_arg_value(v).startswith(to_complete):
+                            res.candidates.append(v)
+                    res.directive = 4
+                    if len(res.candidates) == 0:
+                        for a in fcp[].cmd.arg_aliases:
+                            if a.startswith(to_complete):
+                                res.candidates.append(a)
+                return res^
+        # COB-250: the help command completes command names.
+        if self.has_parent(fc) and self.node(self.parent(fc))[].help_command == fc:
+            var hres = self._complete_help_args(fc, final_args, to_complete)
+            res.candidates = hres.copy()
+            res.directive = 4
+            return res^
+        # COB-291: the registered source.
+        var tag = String()
+        if flag_value_completion and flag_found and flag_completion:
+            tag = self._flag_completion_tag(fc, flag_name)
+        else:
+            tag = fcp[].cmd.valid_args_function
+        if tag != "":
+            var got = self._comp_source(tag, final_args, to_complete)
+            res.candidates.extend(got[0].copy())
+            res.directive = got[1]
+        return res^
+
+    def _complete_help_args(
+        mut self, hc: CommandId, args: List[String], to_complete: String
+    ) raises -> List[String]:
+        var out = List[String]()
+        var root = self.root_of(hc)
+        var fr = self.find(root, args.copy())
+        if fr.error != None or fr.command.is_none():
+            return out^
+        var target = fr.command
+        var tp = self.node(target)
+        for cid in self.commands(target):
+            var cp = self.node(cid)
+            if self.is_available_command(cid) or tp[].help_command == cid:
+                var nm = self.name(cid)
+                if nm.startswith(to_complete):
+                    out.append(nm + "\t" + cp[].cmd.short)
+        return out^
+
+    def _enforce_groups_for_completion(mut self, fc: CommandId) raises:
+        """COB-158: required-together set -> all required; one-required
+        none set -> all required; mutually-exclusive set -> others hidden."""
+        var fs = self.flags(fc)
+        var kinds = List[String]()
+        kinds.append(REQUIRED_IF_OTHERS_SET_ANNOTATION)
+        kinds.append(ONE_REQUIRED_ANNOTATION)
+        kinds.append(MUTUALLY_EXCLUSIVE_ANNOTATION)
+        for kind in range(3):
+            var seen = List[String]()
+            for fr in fs[].flags():
+                var gs = fr[].annotations.get(kinds[kind], List[String]())
+                for group in gs:
+                    var dup = False
+                    for sg in seen:
+                        if sg == group:
+                            dup = True
+                    if dup:
+                        continue
+                    var names = List[String]()
+                    for n in group.split(" "):
+                        names.append(String(n))
+                    var all_defined = True
+                    var any_set = False
+                    for n in names:
+                        var f = fs[].lookup(n)
+                        if f == None:
+                            all_defined = False
+                        elif f.value()[].changed:
+                            any_set = True
+                    if not all_defined:
+                        continue
+                    seen.append(group)
+                    if kind == 0 and any_set:
+                        for n in names:
+                            _ = fs[].set_annotation(
+                                n,
+                                BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION,
+                                [String("true")],
+                            )
+                    elif kind == 1 and not any_set:
+                        for n in names:
+                            _ = fs[].set_annotation(
+                                n,
+                                BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION,
+                                [String("true")],
+                            )
+                    elif kind == 2:
+                        for n in names:
+                            var f2 = fs[].lookup(n)
+                            if f2 != None and f2.value()[].changed:
+                                for m in names:
+                                    if m != n:
+                                        var f3 = fs[].lookup(m)
+                                        if f3 != None:
+                                            f3.value()[].hidden = True
+
+    def _flag_is_required(self, fr: FlagRef) raises -> Bool:
+        if BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION in fr[].annotations:
+            var v = fr[].annotations[BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION].copy()
+            return len(v) > 0 and v[0] == "true"
+        return False
+
+    def _flag_listable(self, fr: FlagRef) -> Bool:
+        """COB-288: not hidden/deprecated, and unchanged or multi-valued."""
+        if fr[].hidden or fr[].deprecated != "":
+            return False
+        if not fr[].changed:
+            return True
+        var t = fv_type_name(fr[].value)
+        return "Slice" in t or "Array" in t or t.startswith("stringTo") or "slice" in t
+
+    def _run_complete(mut self, id: CommandId, args_in: List[String]) raises:
+        """COB-292/293: the `__complete` command body."""
+        var args = args_in.copy()
+        var to_complete = args[len(args) - 1]
+        var rest = List[String]()
+        for i in range(len(args) - 1):
+            rest.append(args[i])
+        var res = self._complete_candidates(id, rest, to_complete)
+        var fc = res.command
+        if fc.is_none():
+            fc = id
+        var w = self.out_or_stdout(fc)
+        var no_desc = self.called_as(id) == "__completeNoDesc"
+        if self._env_config(fc, "COMPLETION_DESCRIPTIONS") != "":
+            var dv = self._env_config(fc, "COMPLETION_DESCRIPTIONS")
+            if (
+                dv == "0"
+                or dv == "f"
+                or dv == "F"
+                or dv == "false"
+                or dv == "FALSE"
+                or dv == "False"
+            ):
+                no_desc = True
+        var ah_off = self._active_help_disabled(fc)
+        for c in res.candidates:
+            if ah_off and c.startswith("_activeHelp_ "):
+                continue
+            var line = c
+            if no_desc:
+                var l1 = String(line.split("\t")[0])
+                line = l1
+            var l2 = String(line.split("\n")[0])
+            w.write(String(l2.strip()) + "\n")
+        w.write(":" + String(res.directive) + "\n")
+        if res.error != "":
+            print("[Debug] [Error] " + res.error)
+        var ew = self.err_or_stderr(fc)
+        ew.write(
+            "Completion ended with directive: " + _directive_names(res.directive) + "\n"
+        )
+
     # -- default commands (COB-042 steps 3/5/6, COB-049) ----------------------
 
     def init_default_help_cmd(mut self, id: CommandId) raises:
@@ -2348,6 +2831,7 @@ struct CommandTree[S: AppState](Movable):
             " how to use the generated script.\n"
         )
         comp.args = Optional[ArgsRule](ArgsRule.no_args())
+        comp.valid_args_function = "nofile|4|"
         comp.hidden = np[].cmd.completion_options.hidden_default_cmd
         comp.group_id = np[].completion_command_group_id
         var comp_id = self.add_command(id, comp^)
@@ -2379,6 +2863,7 @@ struct CommandTree[S: AppState](Movable):
             sub.short = "Generate the autocompletion script for " + shell
             sub.hooks.run = BUILTIN_COMPLETION_RUN
             sub.args = Optional[ArgsRule](ArgsRule.no_args())
+            sub.valid_args_function = "nofile|4|"
             sub.disable_flags_in_use_line = True
             var sub_id = self.add_command(comp_id, sub^)
             if have_no_desc:
@@ -2797,9 +3282,7 @@ struct CommandTree[S: AppState](Movable):
                     " (COB-260..COB-268)"
                 )
             elif run_tag == BUILTIN_COMPLETE_RUN:
-                raise Error(
-                    "cobra: the __complete engine lands with W5.15 (COB-280..COB-300)"
-                )
+                self._run_complete(id, inv.args())
             else:
                 try:
                     hook_fn(SLOT_RUN, run_tag, inv)
@@ -2954,6 +3437,53 @@ def _levenshtein(s: String, t: String, ignore_case: Bool) -> Int:
             row[j] = best
             prev = cur
     return row[lb]
+
+
+struct CompleteResult(Copyable, Movable):
+    var candidates: List[String]
+    var directive: Int
+    var error: String
+    var unknown_flag_error: String
+    var command: CommandId
+
+    def __init__(out self):
+        self.candidates = List[String]()
+        self.directive = 0
+        self.error = String()
+        self.unknown_flag_error = String()
+        self.command = CommandId.none()
+
+
+def _go_list(args: List[String]) -> String:
+    """Go `%v` of a []string."""
+    return "[" + String(" ").join(args) + "]"
+
+
+def _is_flag_word(arg: String) -> Bool:
+    """cobra isFlagArg for completion: `-x...` or `--x...`."""
+    return arg.startswith("-") and arg != "-" and arg != "--"
+
+
+def _directive_names(d: Int) -> String:
+    """COB-292."""
+    if d >= 64:
+        return "ERROR: unexpected ShellCompDirective value: " + String(d)
+    if d == 0:
+        return "ShellCompDirectiveDefault"
+    var names = List[String]()
+    if d & 1:
+        names.append("ShellCompDirectiveError")
+    if d & 2:
+        names.append("ShellCompDirectiveNoSpace")
+    if d & 4:
+        names.append("ShellCompDirectiveNoFileComp")
+    if d & 8:
+        names.append("ShellCompDirectiveFilterFileExt")
+    if d & 16:
+        names.append("ShellCompDirectiveFilterDirs")
+    if d & 32:
+        names.append("ShellCompDirectiveKeepOrder")
+    return String(", ").join(names)
 
 
 def _sort_strings(mut v: List[String]):

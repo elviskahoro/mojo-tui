@@ -296,6 +296,8 @@ COMMAND_KEYS = {
     "version_template",
     "flags",
     "flag_groups",
+    "valid_args_function",
+    "completion_options",
     "commands",
 }
 
@@ -311,6 +313,10 @@ FLAG_KEYS = {
     "shorthand_deprecated",
     "no_opt_def_val",
     "required",
+    "completion",
+    "filename_exts",
+    "filename_any",
+    "dirname",
 }
 
 CONFIG_KEYS = {
@@ -410,6 +416,32 @@ def main() -> int:
                     "panic": data.get("panic"),
                     "command_path": data["command_path"],
                     "changed": data["changed_flags"],
+                    "env": data.get("env", {}),
+                }
+            )
+
+    for sub in sorted(p.name for p in (GOLDEN / "complete").iterdir() if p.is_dir()):
+        for rel in list_golden_dir("complete/" + sub):
+            row = manifest.get(rel, [])
+            data = json.loads(read_golden(rel))
+            load_fixture(data["fixture"])
+            if "DEVIATION" in row:
+                skipped.append((rel, "DEVIATION (hand-written fixed test)"))
+                continue
+            ids = [i for i in row if i.startswith("COB-")]
+            exec_cases.append(
+                {
+                    "source": rel,
+                    "fixture": data["fixture"],
+                    "ids": ids,
+                    "argv": data["argv"],
+                    "out": data["out"],
+                    "err": data["err"],
+                    "error": data["error"],
+                    "panic": data.get("panic"),
+                    "command_path": data["command_path"],
+                    "changed": data["changed_flags"],
+                    "env": data.get("env", {}),
                 }
             )
 
@@ -481,6 +513,10 @@ def main() -> int:
     w("    var deprecated: String")
     w("    var shorthand_deprecated: String")
     w("    var required: Bool")
+    w("    var completion: String  # kind|directive|v1\\x1fv2")
+    w("    var exts: List[String]")
+    w("    var has_exts: Bool")
+    w("    var dirname: Bool")
     w("")
     w("")
     w("@fieldwise_init")
@@ -529,6 +565,8 @@ def main() -> int:
     w("    var groups_titles: List[String]")
     w("    var flags: List[FxFlag]")
     w("    var flag_groups: List[String]")
+    w("    var valid_args_fn: String")
+    w("    var comp_opts: List[String]  # key=value")
     w("    var templates: List[String]  # help|usage|version, \"\" when unset")
     w("")
     w("")
@@ -568,6 +606,7 @@ def main() -> int:
     w("    var has_path: Bool")
     w("    var changed: List[ChangedFlag]")
     w("    var ids: List[String]")
+    w("    var env: List[String]  # KEY=VALUE")
     w("")
     w("")
     w("@fieldwise_init")
@@ -584,6 +623,13 @@ def main() -> int:
     w("")
     w("")
 
+    def comp_tag(c: dict | None) -> str:
+        if not c:
+            return ""
+        return f"{c['kind']}|{int(c.get('directive', 0))}|" + "\x1f".join(
+            c.get("values", [])
+        )
+
     def flag_line(fl: dict) -> str:
         kind = fl["type"]
         default = fl.get("default", ZERO_DEFAULT[kind])
@@ -597,7 +643,11 @@ def main() -> int:
             f"{'True' if fl.get('hidden', False) else 'False'}, "
             f"{moj_str(fl.get('deprecated', ''))}, "
             f"{moj_str(fl.get('shorthand_deprecated', ''))}, "
-            f"{'True' if fl.get('required', False) else 'False'})"
+            f"{'True' if fl.get('required', False) else 'False'}, "
+            f"{moj_str(comp_tag(fl.get('completion')))}, "
+            f"{list_str(fl.get('filename_exts', []))}, "
+            f"{'True' if (fl.get('filename_exts') or fl.get('filename_any')) else 'False'}, "
+            f"{'True' if fl.get('dirname', False) else 'False'})"
         )
 
     def args_line(spec: dict | None) -> str:
@@ -683,6 +733,10 @@ def main() -> int:
             node.get("usage_template", ""),
             node.get("version_template", ""),
         ]
+        opts = node.get("completion_options", {})
+        copts = [f"{k}={int(v)}" for k, v in sorted(opts.items())]
+        out.append(f"    {moj_str(comp_tag(node.get('valid_args_function')))},")
+        out.append(f"    {list_str(copts)},")
         out.append(f"    {list_str(tpls)},")
         out.append(")")
         return out
@@ -736,6 +790,7 @@ def main() -> int:
         w(f"            {'True' if c['command_path'] is not None else 'False'},")
         w(f"            [{changed}],")
         w(f"            {list_str(c['ids'])},")
+        w(f"            {list_str([f'{k}={v}' for k, v in sorted(c['env'].items())])},")
         w("        )")
         w("    )")
     w("    return out^")
