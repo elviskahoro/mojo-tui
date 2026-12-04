@@ -4,7 +4,14 @@ from std.testing import TestSuite, assert_equal
 
 from tui.cobra import Command, CommandId, CommandTree, Group, NoState
 from tui.fang.adapter import help_model
-from tui.fang.help import CmdRow, FlagRow, HelpModel, render_help, usage_line
+from tui.fang.help import (
+    CmdRow,
+    FlagRow,
+    HelpModel,
+    HelpSection,
+    render_help,
+    usage_line,
+)
 
 comptime G = "tests/goldens/fang/w45/plain/"
 
@@ -241,6 +248,23 @@ def test_cli_161_166_multiline_flag() raises:
     assert_equal(
         render_help(m, 45), _golden("with_multiline_flag_descriptions/help.golden")
     )
+
+
+def test_cli_168_169_sections() raises:
+    """CLI-168/169: a custom section with items and text."""
+    var m = _base("simple", "Short help", True)
+    m.flags = List[FlagRow]()
+    m.flags.append(FlagRow("help", "h", "help for simple"))
+    m.flags.append(FlagRow("verbose-output", "", "Print more output"))
+    m.flags.append(FlagRow("version", "v", "version for simple"))
+    var sec = HelpSection("environment", "Variables override flags.")
+    sec.item_names.append("APP_DEBUG")
+    sec.item_descs.append("Enable debug mode")
+    sec.item_names.append("APP_LOG_LEVEL")
+    sec.item_descs.append("Set the log level")
+    m.sections.append(sec^)
+    m.sections.append(HelpSection("empty"))
+    assert_equal(render_help(m, 45), _golden("with_help_sections.golden"))
 
 
 def main() raises:
