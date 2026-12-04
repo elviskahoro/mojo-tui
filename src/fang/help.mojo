@@ -49,6 +49,7 @@ struct HelpModel(Copyable, Movable):
     var group_ids: List[String]
     var group_titles: List[String]
     var flags: List[FlagRow]
+    var examples: String
 
     def __init__(out self, use: String):
         self.description = String()
@@ -59,6 +60,7 @@ struct HelpModel(Copyable, Movable):
         self.group_ids = List[String]()
         self.group_titles = List[String]()
         self.flags = List[FlagRow]()
+        self.examples = String()
 
 
 def usage_line(use: String, has_subs: Bool, has_flags: Bool) -> String:
@@ -125,6 +127,58 @@ def _row(key: String, desc: String, space: Int, t: WidthTables) -> String:
     return "    " + key + _spaces(space - string_width(t, key)) + desc + "\n"
 
 
+def _trim(s: String) -> String:
+    return String(s.strip())
+
+
+def example_lines(example: String) -> List[String]:
+    """CLI-152/153: trimmed lines, empty first/last dropped, the line after a
+    trailing `\\` or `|` indented by two spaces."""
+    var raw = List[String]()
+    for l in example.split("\n"):
+        raw.append(_trim(String(l)))
+    if len(raw) > 0 and raw[0] == "":
+        var rest = List[String]()
+        for i in range(1, len(raw)):
+            rest.append(raw[i])
+        raw = rest^
+    if len(raw) > 0 and raw[len(raw) - 1] == "":
+        _ = raw.pop()
+    var out = List[String]()
+    var prev = String()
+    for i in range(len(raw)):
+        var l = raw[i]
+        if (
+            i > 0
+            and prev.byte_length() > 1
+            and (prev.endswith("\\") or prev.endswith("|"))
+        ):
+            l = "  " + l
+        out.append(l)
+        prev = raw[i]
+    return out^
+
+
+def _fit(s: String, width: Int, t: WidthTables) -> String:
+    """Truncate to `width` cells with `…` as the tail (CLI-151), pad right."""
+    var w = string_width(t, s)
+    if w <= width:
+        return s + _spaces(width - w)
+    var out = String()
+    var used = 0
+    for cp in s.codepoint_slices():
+        var cw = string_width(t, String(cp))
+        if used + cw > width - 1:
+            break
+        out += cp
+        used += cw
+    return out + "…" + _spaces(width - used - 1)
+
+
+def _block_line(content: String, cw: Int, t: WidthTables) -> String:
+    return "    " + _fit(content, cw, t) + "  \n"
+
+
 def render_help(m: HelpModel, width: Int) -> String:
     var t = WidthTables()
     var out = String()
@@ -133,10 +187,19 @@ def render_help(m: HelpModel, width: Int) -> String:
         for raw in m.description.split("\n"):
             var ln = "  " + String(raw)
             out += ln + _spaces(width - string_width(t, ln)) + "\n"
-    # USAGE
+    # USAGE (+ EXAMPLES): one shared block width (CLI-147/150)
     var usage = usage_line(m.use, m.has_available_subs, m.has_flags)
+    var ex = example_lines(m.examples) if m.examples != "" else List[String]()
+    var max_w = string_width(t, usage)
+    for l in ex:
+        max_w = max(max_w, string_width(t, l))
+    var cw = min(width - 8, max_w)
     out += _title("usage")
-    out += "    " + usage + "  \n"
+    out += _block_line(usage, cw, t)
+    if len(ex) > 0:
+        out += _title("examples")
+        for l in ex:
+            out += _block_line(l, cw, t)
     # shared column width (CLI-165)
     var space = 10
     for c in m.commands:

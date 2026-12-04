@@ -82,5 +82,72 @@ def test_cli_144_usage_line() raises:
     )
 
 
+comptime EXAMPLE = """
+# Run it:
+example
+
+# Run it with some arguments:
+FOO=bar ZAZ="quoted value" example --name=Carlos -a -s Becker -a
+
+# Run a subcommand with an argument:
+example sub --async --name=xyz --async arguments
+
+# Run with a quoted string:
+example sub "quoted string"
+
+# Mix and match:
+example sub "multi-word quoted string" --name "another quoted string" -a
+
+# Multi-line:
+ENV_A=0 ENV_B=0 ENV_C=0 \\
+  CERT_FILE=/path/to/chain.pem KEY_FILE=/path/to/key.pem \\
+  example sub "quoted argument"
+
+# Run a subcommand's subcommand with an argument:
+example sub another args --async
+
+# Pipe example:
+echo "foo" | example > bar.txt
+
+# Redirects:
+example < in.txt > out.txt
+example 2>&1 1>/dev/null
+example 1>&2 2>/dev/null
+
+# And / Or:
+foo || example
+example && foo
+
+# Another pipe example:
+echo 'foo' |
+  example sub |
+  cat -
+			"""
+
+
+def test_cli_147_153_examples() raises:
+    """CLI-147/150..153: shared block width, truncation, continuation indent."""
+    var m = HelpModel("example")
+    m.description = "Short help"
+    m.has_available_subs = True
+    m.has_flags = True
+    m.examples = EXAMPLE
+    m.commands.append(
+        CmdRow(
+            "",
+            "completion [command]",
+            "Generate the autocompletion script for the specified shell",
+        )
+    )
+    m.commands.append(CmdRow("", "help [command]", "Help about any command"))
+    m.commands.append(CmdRow("", "sub", "a sub command"))
+    m.flags.append(FlagRow("async", "a", "async?"))
+    m.flags.append(FlagRow("help", "h", "help for example"))
+    m.flags.append(FlagRow("name", "", "the name"))
+    m.flags.append(FlagRow("surname", "s", "the surname"))
+    m.flags.append(FlagRow("version", "v", "version for example"))
+    assert_equal(render_help(m, 45), _golden("with_examples/help.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
