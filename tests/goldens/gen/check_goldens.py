@@ -18,6 +18,10 @@ def files_under(root: Path) -> dict[str, Path]:
     }
 
 
+def _lines(data: bytes) -> list[str]:
+    return data.decode("utf-8", errors="replace").splitlines(keepends=True)
+
+
 def main() -> int:
     if len(sys.argv) != USAGE_ARGS:
         print("usage: check_goldens.py EXPECTED GENERATED", file=sys.stderr)
@@ -58,16 +62,8 @@ def main() -> int:
             generated_bytes = generated_path.read_bytes()
             if expected_bytes != generated_bytes:
                 print(f"golden differs: {name}")
-                expected_text = expected_bytes.decode(
-                    "utf-8", errors="replace",
-                ).splitlines(
-                    keepends=True,
-                )
-                generated_text = generated_bytes.decode(
-                    "utf-8", errors="replace",
-                ).splitlines(
-                    keepends=True,
-                )
+                expected_text = _lines(expected_bytes)
+                generated_text = _lines(generated_bytes)
                 sys.stdout.writelines(
                     difflib.unified_diff(
                         expected_text,
