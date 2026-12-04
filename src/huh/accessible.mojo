@@ -68,7 +68,7 @@ struct Check(Copyable, Movable):
     def error(self, input: String) -> String:
         """Empty string when `input` is valid, otherwise the message."""
         if self.kind == CHECK_LIMIT:
-            if self.limit > 0 and input.byte_length() > self.limit:
+            if self.limit > 0 and input.count_codepoints() > self.limit:
                 return "Input cannot exceed " + String(self.limit) + " characters"
             for r in self.reject:
                 if r == input:
