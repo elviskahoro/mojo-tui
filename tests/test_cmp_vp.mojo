@@ -5,11 +5,15 @@ and view, step by step against tests/goldens/bubbles/viewport
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles import Viewport
+from tui.bubbles.viewport import GUTTER_NUMBERED, LS_ALTERNATING
+from tui.style import Style, color
 
 from tests.bubbles_viewport_data import (
     horizontal_wide_chars_steps,
     scroll_keys_mouse_steps,
     set_content_rows,
+    softwrap_gutter_steps,
+    style_line_func_golden,
     zero_sizes_rows,
 )
 
@@ -157,6 +161,38 @@ def test_cmp_vp_set_content() raises:
     assert_equal(v.get_content(), rows[3])
     assert_equal(String(v.total_line_count()), rows[4])
     assert_equal(v.view(), rows[5])
+
+
+def test_cmp_vp_softwrap_gutter() raises:
+    """CMP-VP-005, 011, 014, 018, 020, 025: numbered gutter with soft-wrap
+    markers; the gutter width comes from the zero context."""
+    var rows = softwrap_gutter_steps()
+    var v = Viewport(16, 6)
+    v.soft_wrap = True
+    v.left_gutter.kind = GUTTER_NUMBERED
+    v.set_content("The quick brown fox jumps over the lazy dog.\n\n世界世界世界世界世界世界\nend")
+    check_step(rows, 0, v)
+    for i in range(4):
+        v.update_key("j")
+        check_step(rows, i + 1, v)
+    v.set_x_offset(3)
+    check_step(rows, 5, v)
+
+
+def test_cmp_vp_style_line_func() raises:
+    """CMP-VP-016: alternating per-line styles by absolute index."""
+    var v = Viewport(16, 5)
+    v.style_line_func.kind = LS_ALTERNATING
+    v.style_line_func.even = Style().foreground(color("#5ad4e6"))
+    v.style_line_func.odd = Style().background(color("#222222"))
+    var body = String()
+    for i in range(1, 9):
+        if i > 1:
+            body += "\n"
+        body += "row " + String(i)
+    v.set_content(body)
+    v.scroll_down(1)
+    assert_equal(v.view(), style_line_func_golden()[0])
 
 
 def main() raises:
