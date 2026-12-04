@@ -53,15 +53,19 @@ def test_form_154_select_single_option() raises:
 
 
 def test_form_154_input_eof_and_limit() raises:
-    """FORM-154: EOF prints a newline; limits count bytes."""
+    """FORM-154: EOF prints a newline; limits count runes (D6, FORM-177)."""
     var out = String()
     var rd = LineReader("")
     assert_equal(accessible_input(out, rd, "Never answered", ""), "")
     assert_equal(out, "Never answered \n")
     var o2 = String()
     var r2 = LineReader("héllo\nhello\n")
-    assert_equal(accessible_input(o2, r2, "Word", "", 5), "hello")
-    assert_equal(o2, "Word Input cannot exceed 5 characters\nWord ")
+    assert_equal(accessible_input(o2, r2, "Word", "", 5), "héllo")
+    assert_equal(o2, "Word ")
+    var o3 = String()
+    var r3 = LineReader("toolong\nok\n")
+    assert_equal(accessible_input(o3, r3, "Word", "", 5), "ok")
+    assert_equal(o3, "Word Input cannot exceed 5 characters\nWord ")
 
 
 def test_form_154_note_and_multiselect() raises:
