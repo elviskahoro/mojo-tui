@@ -1950,6 +1950,8 @@ struct CommandTree[S: AppState](Movable):
         np[].out = Optional[Sink](bb)
         np[].err = Optional[Sink](bb)
         # The default renderer (no generic callback needed for defaults).
+        # cobra's usage func merges persistent flags first (COB-174).
+        self.merge_persistent_flags(id)
         var err = self._default_usage(id, bb)
         np[].out = saved_out
         np[].err = saved_err
