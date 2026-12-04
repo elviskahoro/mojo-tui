@@ -17,6 +17,11 @@ from tui.style.style import LEFT
 
 comptime NodeRef = Int
 
+comptime ENUM_DEFAULT = 0
+comptime ENUM_ROUNDED = 1
+comptime INDENT_DEFAULT = 0
+comptime INDENT_TWO_SPACES = 1
+
 
 struct _Node(Copyable, Movable):
     var value: String
@@ -54,6 +59,8 @@ struct Tree(Movable):
     var _y: Int  # selected pre-order index (CMP-TREE-005)
     var _w: Int
     var _h: Int
+    var enumerator: Int
+    var indenter: Int
     var open_character: String
     var closed_character: String
     var cursor_character: String
@@ -71,6 +78,8 @@ struct Tree(Movable):
         self._y = 0
         self._w = width
         self._h = height
+        self.enumerator = ENUM_DEFAULT
+        self.indenter = INDENT_DEFAULT
         self.open_character = "▼"
         self.closed_character = "▶"
         self.cursor_character = "→"
@@ -335,6 +344,17 @@ struct Tree(Movable):
             # Upstream only flips ShowAll: the viewport keeps the height it
             # was sized with, so the view grows by the extra help rows.
             self.help.show_all = not self.help.show_all
+
+    def set_enumerator(mut self, kind: Int):
+        """CMP-TREE-007/021 as data (docs/decisions/w0-3-stored-callbacks.md).
+        Upstream's `Model.Enumerator` does not change the rendered nodes (the
+        `rounded_enumerator_custom_indenter` golden is identical to the
+        default render), so the kind is stored and rendering is unchanged."""
+        self.enumerator = kind
+
+    def set_indenter(mut self, kind: Int):
+        """See `set_enumerator`."""
+        self.indenter = kind
 
     def set_show_help(mut self, v: Bool) raises:
         self.show_help = v
