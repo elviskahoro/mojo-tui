@@ -4,7 +4,8 @@ against tests/goldens/bubbles/textarea (charmbracelet/bubbles@1deada9, D16)."""
 
 from std.testing import TestSuite, assert_equal, assert_true
 
-from tui.bubbles import TextArea, wrap_text
+from tui.bubbles import PromptFunc, TextArea, wrap_text
+from tui.bubbles.textarea import PF_FIRST_THEN_NUMBERED
 from tui.bubbles.textinput import runes_of
 from tui.term.seq import strip
 
@@ -249,6 +250,26 @@ def test_cmp_ta_real_cursor() raises:
     var u = TextArea()
     u.set_virtual_cursor(False)
     assert_true(u.cursor_position() is None, "unfocused")
+
+
+def test_cmp_ta_prompt_func() raises:
+    """CMP-TA-009: a per-display-line prompt left-padded to its width."""
+    var t = TextArea()
+    t.focus()
+    t.set_width(24)
+    t.set_height(4)
+    var f = PromptFunc()
+    f.kind = PF_FIRST_THEN_NUMBERED
+    f.first = "> "
+    f.suffix = "."
+    t.set_prompt_func(4, f^)
+    t.set_width(24)
+    t.set_value("a\nb\nc")
+    var want = String(
+        "  >   1 a               \n  1.  2 b               \n  2.  3 c               \n"
+        "  3.                    "
+    )
+    assert_equal(strip(t.view()), want)
 
 
 def main() raises:

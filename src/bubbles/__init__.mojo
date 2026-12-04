@@ -66,7 +66,12 @@ from tui.bubbles.textinput import (
     Validator,
 )
 from tui.bubbles.tree import Tree
-from tui.bubbles.textarea import LineInfo, TextArea, wrap as wrap_text
+from tui.bubbles.textarea import (
+    LineInfo,
+    PromptFunc,
+    TextArea,
+    wrap as wrap_text,
+)
 from tui.bubbles.filepicker import Entry as FileEntry, Filepicker, humanize_bytes
 from tui.bubbles.fuzzy import find as fuzzy_find, find_no_sort as fuzzy_find_no_sort
 from tui.bubbles.list import DefaultDelegate, List_ as ListModel, ListItem
