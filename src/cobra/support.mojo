@@ -21,6 +21,9 @@ from tui.pflag.values import go_quote
 
 comptime COMMAND_DISPLAY_NAME_ANNOTATION = "cobra_annotation_command_display_name"
 comptime FLAG_SET_BY_COBRA_ANNOTATION = "cobra_annotation_flag_set_by_cobra"
+comptime REQUIRED_IF_OTHERS_SET_ANNOTATION = "cobra_annotation_required_if_others_set"
+comptime ONE_REQUIRED_ANNOTATION = "cobra_annotation_one_required"
+comptime MUTUALLY_EXCLUSIVE_ANNOTATION = "cobra_annotation_mutually_exclusive"
 comptime BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION = (
     "cobra_annotation_bash_completion_one_required_flag"
 )

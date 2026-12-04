@@ -44,6 +44,27 @@ GOLDEN = ROOT / "tests" / "goldens" / "cobra"
 # the W5.12 core implements; their formal ownership stays with
 # W5.13/W5.14 (docs/decisions/w5-12-cobra-core.md).
 EXEC_DIRS = [
+    "flaggroups-all-set-ok",
+    "flaggroups-conflicting-groups-unused",
+    "flaggroups-exclusive-not-satisfied",
+    "flaggroups-exclusive-sorted-order",
+    "flaggroups-multiple-exclusive-first-error",
+    "flaggroups-multiple-one-required-first-error",
+    "flaggroups-multiple-required-first-error",
+    "flaggroups-no-flags",
+    "flaggroups-one-required-not-satisfied",
+    "flaggroups-one-required-sorted-order",
+    "flaggroups-persistent-exclusive-fail",
+    "flaggroups-persistent-one-required-exclusive-fail",
+    "flaggroups-persistent-one-required-fail",
+    "flaggroups-persistent-required-fail",
+    "flaggroups-required-not-satisfied",
+    "flaggroups-required-sorted-order",
+    "flaggroups-subcmd-group-ignored-when-flag-missing",
+    "flaggroups-subcmd-inherited-one-required",
+    "flaggroups-subcmd-inherited-required",
+    "flaggroups-subcmd-own-exclusive",
+    "flaggroups-subcmd-own-group",
     "simple",
     "allowlist",
     "case-insensitive",
@@ -267,6 +288,7 @@ COMMAND_KEYS = {
     "bash_completion_function",
     "groups",
     "flags",
+    "flag_groups",
     "commands",
 }
 
@@ -498,6 +520,7 @@ def main() -> int:
     w("    var groups_ids: List[String]")
     w("    var groups_titles: List[String]")
     w("    var flags: List[FxFlag]")
+    w("    var flag_groups: List[String]")
     w("")
     w("")
     w("@fieldwise_init")
@@ -638,6 +661,10 @@ def main() -> int:
         fls = [flag_line(fl) for fl in node.get("flags", [])]
         joined = ",\n        ".join(fls) if fls else ""
         out.append(f"    [{joined}],")
+        fgs = [
+            g["kind"] + "|" + " ".join(g["flags"]) for g in node.get("flag_groups", [])
+        ]
+        out.append(f"    {list_str(fgs)},")
         out.append(")")
         return out
 
