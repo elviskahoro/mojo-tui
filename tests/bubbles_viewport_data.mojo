@@ -498,6 +498,95 @@ def horizontal_wide_chars_steps() -> List[String]:
     return o^
 
 
+def softwrap_gutter_steps() -> List[String]:
+    var o = List[String]()
+    o.append("softwrap+gutter initial")
+    o.append("0")
+    o.append("0")
+    o.append("1")
+    o.append("0")
+    o.append("0")
+    o.append("0")
+    o.append("0")
+    o.append("9")
+    o.append("6")
+    o.append(
+        "  1 │ The quick \nb               \n   ┆ rown fox ju\n   ┆ mps over th\n   ┆ e"
+        " lazy dog.\n  2 │           \n  3 │ 世界世界世"
+    )
+    o.append("key j")
+    o.append("1")
+    o.append("0")
+    o.append("0")
+    o.append("0")
+    o.append("0")
+    o.append("0.3333333333333333")
+    o.append("0")
+    o.append("9")
+    o.append("6")
+    o.append(
+        "   ┆ rown fox ju\n   ┆ mps over th\n   ┆ e lazy dog.\n  2 │           \n  3 │"
+        " 世界世界世\n   ┆            \n界世界世界世    "
+    )
+    o.append("key j")
+    o.append("2")
+    o.append("0")
+    o.append("0")
+    o.append("0")
+    o.append("0")
+    o.append("0.6666666666666666")
+    o.append("0")
+    o.append("9")
+    o.append("6")
+    o.append(
+        "   ┆ mps over th\n   ┆ e lazy dog.\n  2 │           \n  3 │ 世界世界世\n   ┆       "
+        "     \n界世界世界世    \n   ┆ 界         "
+    )
+    o.append("key j")
+    o.append("3")
+    o.append("0")
+    o.append("0")
+    o.append("1")
+    o.append("0")
+    o.append("1")
+    o.append("0")
+    o.append("9")
+    o.append("6")
+    o.append(
+        "   ┆ e lazy dog.\n  2 │           \n  3 │ 世界世界世\n   ┆            \n界世界世界世   "
+        " \n   ┆ 界         \n  4 │ end       "
+    )
+    o.append("key j")
+    o.append("3")
+    o.append("0")
+    o.append("0")
+    o.append("1")
+    o.append("0")
+    o.append("1")
+    o.append("0")
+    o.append("9")
+    o.append("6")
+    o.append(
+        "   ┆ e lazy dog.\n  2 │           \n  3 │ 世界世界世\n   ┆            \n界世界世界世   "
+        " \n   ┆ 界         \n  4 │ end       "
+    )
+    o.append("SetXOffset(3) ignored under soft wrap")
+    o.append("3")
+    o.append("0")
+    o.append("0")
+    o.append("1")
+    o.append("0")
+    o.append("1")
+    o.append("0")
+    o.append("9")
+    o.append("6")
+    o.append(
+        "   ┆ e lazy dog.\n  2 │           \n  3 │ 世界世界世\n   ┆            \n界世界世界世   "
+        " \n   ┆ 界         \n  4 │ end       "
+    )
+    return o^
+
+
 def zero_sizes_rows() -> List[String]:
     var o = List[String]()
     o.append("0")
@@ -561,4 +650,14 @@ def set_content_rows() -> List[String]:
     o.append("")
     o.append("0")
     o.append("          \n          \n          \n          ")
+    return o^
+
+
+def style_line_func_golden() -> List[String]:
+    var o = List[String]()
+    o.append(
+        "\x1b[48;2;34;34;34mrow 2\x1b[m           \n\x1b[38;2;90;212;230mrow 3\x1b[m   "
+        "        \n\x1b[48;2;34;34;34mrow 4\x1b[m           \n\x1b[38;2;90;212;230mrow"
+        " 5\x1b[m           \n\x1b[48;2;34;34;34mrow 6\x1b[m           "
+    )
     return o^

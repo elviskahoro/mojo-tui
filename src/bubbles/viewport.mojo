@@ -26,6 +26,63 @@ def _split_lines(s: String) -> List[String]:
     return out^
 
 
+comptime GUTTER_NONE = 0
+comptime GUTTER_NUMBERED = 1
+
+
+struct GutterFunc(Copyable, Movable):
+    """CMP-VP-020 as data (docs/decisions/w0-3-stored-callbacks.md): either no
+    gutter or numbered lines (`%<w>d<sep>`), a marker for soft-wrapped
+    continuation rows and a marker for rows past the last line."""
+
+    var kind: Int
+    var number_width: Int
+    var sep: String
+    var soft: String
+    var past_end: String
+
+    def __init__(out self):
+        self.kind = GUTTER_NONE
+        self.number_width = 3
+        self.sep = " │ "
+        self.soft = "   ┆ "
+        self.past_end = "   ~ "
+
+    def eval(self, index: Int, total: Int, soft: Bool) -> String:
+        if self.kind == GUTTER_NONE:
+            return String()
+        if soft:
+            return self.soft
+        if index >= total:
+            return self.past_end
+        var n = String(index + 1)
+        while n.byte_length() < self.number_width:
+            n = " " + n
+        return n + self.sep
+
+
+comptime LS_NONE = 0
+comptime LS_ALTERNATING = 1
+
+
+struct LineStyleFunc(Copyable, Movable):
+    """CMP-VP-016 as data: styles chosen by the absolute line index."""
+
+    var kind: Int
+    var even: Style
+    var odd: Style
+
+    def __init__(out self):
+        self.kind = LS_NONE
+        self.even = Style()
+        self.odd = Style()
+
+    def style_for(self, index: Int) -> Style:
+        if index % 2 == 0:
+            return self.even.copy()
+        return self.odd.copy()
+
+
 struct Viewport(Movable):
     """One viewport (CMP-VP-001)."""
 
@@ -40,6 +97,8 @@ struct Viewport(Movable):
     var mouse_wheel_enabled: Bool
     var mouse_wheel_delta: Int
     var _horizontal_step: Int
+    var left_gutter: GutterFunc
+    var style_line_func: LineStyleFunc
 
     def __init__(out self, width: Int = 0, height: Int = 0):
         self._width = width
@@ -53,6 +112,8 @@ struct Viewport(Movable):
         self.mouse_wheel_enabled = True
         self.mouse_wheel_delta = DEFAULT_WHEEL_DELTA
         self._horizontal_step = DEFAULT_HORIZONTAL_STEP
+        self.left_gutter = GutterFunc()
+        self.style_line_func = LineStyleFunc()
 
     # -- sizing (CMP-VP-004, CMP-VP-005) -----------------------------------
 
@@ -69,7 +130,10 @@ struct Viewport(Movable):
         self._height = h
 
     def _max_width(self) -> Int:
-        return self._width if self._width > 0 else 0
+        """CMP-VP-005: the gutter width comes from the zero-value context, so
+        a numbered gutter reserves its past-the-end marker's width."""
+        var w = self._width - cell_width(self.left_gutter.eval(0, 0, False))
+        return w if w > 0 else 0
 
     def _max_height(self) -> Int:
         return self._height if self._height > 0 else 0
@@ -99,7 +163,7 @@ struct Viewport(Movable):
             if w > self._longest:
                 self._longest = w
         if self.y_offset > self.max_y_offset():
-            _ = self.goto_bottom()
+            self.set_y_offset(self.max_y_offset())
 
     def get_content(self) -> String:
         return "\n".join(self._lines)
@@ -147,51 +211,69 @@ struct Viewport(Movable):
 
     # -- visible lines (CMP-VP-015 .. CMP-VP-019) --------------------------------
 
-    def visible_lines(self) -> List[String]:
+    def _gutter(self, lines: List[String], total: Int, ridx: Int) -> List[String]:
+        if self.left_gutter.kind == GUTTER_NONE:
+            return lines.copy()
         var out = List[String]()
+        for i in range(len(lines)):
+            out.append(self.left_gutter.eval(i + ridx, total, False) + lines[i])
+        return out^
+
+    def visible_lines(self) raises -> List[String]:
         var mh = self._max_height()
         var mw = self._max_width()
         if mh == 0 or mw == 0:
-            return out^
+            return List[String]()
+        var total = self.total_line_count()
         var first = self._first_visible()
         var ridx = first[0]
         var voffset = first[1]
-        var end = ridx + mh
-        if end > len(self._lines):
-            end = len(self._lines)
-        if end < ridx:
-            end = ridx
-        var t = WidthTables()
-        var picked = List[String]()
-        for i in range(ridx, end):
-            picked.append(self._lines[i])
-        if self.x_offset == 0 and self._longest <= mw:
-            out = picked^
-        elif self.soft_wrap:
-            var pieces = List[String]()
-            for line in picked:
-                var w = cell_width(line)
-                if w <= mw:
-                    pieces.append(line)
-                else:
-                    var k = 0
-                    while k * mw < w:
-                        pieces.append(_cut(t, line, k * mw, (k + 1) * mw))
-                        k += 1
-            var stop = voffset + mh
-            if stop > len(pieces):
-                stop = len(pieces)
-            for i in range(voffset, stop):
-                out.append(pieces[i])
-        else:
-            for line in picked:
-                out.append(_cut(t, line, self.x_offset, self.x_offset + mw))
+        var lines = List[String]()
+        if total > 0:
+            var end = ridx + mh
+            if end > len(self._lines):
+                end = len(self._lines)
+            if end < ridx:
+                end = ridx
+            for i in range(ridx, end):
+                var line = self._lines[i]
+                if self.style_line_func.kind != LS_NONE:
+                    line = self.style_line_func.style_for(i).render(line)
+                lines.append(line)
         if self.fill_height:
-            while len(out) < mh:
-                out.append(String())
-        return out^
+            while len(lines) < mh:
+                lines.append(String())
+        if self.x_offset == 0 and self._longest <= mw:
+            return self._gutter(lines, total, ridx)
+        var t = WidthTables()
+        if self.soft_wrap:
+            var wrapped = List[String]()
+            for i in range(len(lines)):
+                var line = lines[i]
+                var lw = cell_width(line)
+                if lw <= mw:
+                    wrapped.append(self.left_gutter.eval(i + ridx, total, False) + line)
+                    continue
+                var idx = 0
+                while lw > idx:
+                    var piece = _cut(t, line, idx, mw + idx)
+                    wrapped.append(
+                        self.left_gutter.eval(i + ridx, total, idx > 0) + piece
+                    )
+                    idx += mw
+            var stop = voffset + mh
+            if stop > len(wrapped):
+                stop = len(wrapped)
+            var out = List[String]()
+            for i in range(voffset, stop):
+                out.append(wrapped[i])
+            return out^
+        var cut = List[String]()
+        for line in lines:
+            cut.append(_cut(t, line, self.x_offset, self.x_offset + mw))
+        return self._gutter(cut, total, ridx)
 
-    def visible_line_count(self) -> Int:
+    def visible_line_count(self) raises -> Int:
         return len(self.visible_lines())
 
     # -- scrolling (CMP-VP-021 .. CMP-VP-026) -------------------------------------
@@ -235,13 +317,13 @@ struct Viewport(Movable):
         if not self.at_top():
             self.scroll_up(self._height // 2)
 
-    def goto_top(mut self) -> List[String]:
+    def goto_top(mut self) raises -> List[String]:
         if self.at_top():
             return List[String]()
         self.set_y_offset(0)
         return self.visible_lines()
 
-    def goto_bottom(mut self) -> List[String]:
+    def goto_bottom(mut self) raises -> List[String]:
         self.set_y_offset(self.max_y_offset())
         return self.visible_lines()
 

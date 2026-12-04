@@ -68,7 +68,7 @@ def main() -> None:
         "",
         "",
     ]
-    for name in ("scroll_keys_mouse", "horizontal_wide_chars"):
+    for name in ("scroll_keys_mouse", "horizontal_wide_chars", "softwrap_gutter"):
         values = []
         for step in load(name):
             for field in STEP_FIELDS:
@@ -102,6 +102,8 @@ def main() -> None:
             ],
         ),
     )
+    style = (VIEWPORT / "style_line_func.golden").read_text(encoding="utf-8")
+    lines.extend(func("style_line_func_golden", [style]))
     (ROOT / "tests" / "bubbles_viewport_data.mojo").write_text("\n".join(lines))
 
 
