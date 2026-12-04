@@ -40,6 +40,21 @@ struct FlagRow(Copyable, Movable):
         self.def_value = def_value
 
 
+struct HelpSection(Copyable, Movable):
+    """CLI-168: a custom section: title, name/description items, text."""
+
+    var title: String
+    var item_names: List[String]
+    var item_descs: List[String]
+    var text: String
+
+    def __init__(out self, title: String, text: String = ""):
+        self.title = title
+        self.item_names = List[String]()
+        self.item_descs = List[String]()
+        self.text = text
+
+
 struct HelpModel(Copyable, Movable):
     var description: String
     var use: String  # full path + use args, e.g. "simple [args]"
@@ -50,6 +65,7 @@ struct HelpModel(Copyable, Movable):
     var group_titles: List[String]
     var flags: List[FlagRow]
     var examples: String
+    var sections: List[HelpSection]
 
     def __init__(out self, use: String):
         self.description = String()
@@ -61,6 +77,7 @@ struct HelpModel(Copyable, Movable):
         self.group_titles = List[String]()
         self.flags = List[FlagRow]()
         self.examples = String()
+        self.sections = List[HelpSection]()
 
 
 def usage_line(use: String, has_subs: Bool, has_flags: Bool) -> String:
@@ -222,6 +239,9 @@ def render_help(m: HelpModel, width: Int) -> String:
         space = max(space, string_width(t, c.key) + 2)
     for f in m.flags:
         space = max(space, string_width(t, _flag_key(f)) + 2)
+    for sec in m.sections:
+        for nm in sec.item_names:
+            space = max(space, string_width(t, nm) + 2)
     # COMMANDS: default group then user groups
     var ids = List[String]()
     var titles = List[String]()
@@ -243,5 +263,14 @@ def render_help(m: HelpModel, width: Int) -> String:
         out += _title("flags")
         for f in m.flags:
             out += _row(_flag_key(f), _flag_desc(f), space, t)
+    for sec in m.sections:
+        if len(sec.item_names) == 0 and sec.text == "":
+            continue
+        out += _title(sec.title)
+        for i in range(len(sec.item_names)):
+            out += _row(sec.item_names[i], sec.item_descs[i], space, t)
+        if sec.text != "":
+            var ln = "    " + sec.text
+            out += ln + _spaces(width - string_width(t, ln)) + "\n"
     out += "\n"
     return out
