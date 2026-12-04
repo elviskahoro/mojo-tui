@@ -1,0 +1,47 @@
+"""tui.fang.adapter: build a fang `HelpModel` from a cobra command (CLI-142,
+144, 146, 156..160, 170)."""
+
+from tui.cobra import AppState, CommandId, CommandTree
+from tui.fang.help import CmdRow, FlagRow, HelpModel, usage_line
+
+
+def _use_tail(use: String) -> String:
+    """The use string without its first word (the name)."""
+    var parts = use.split(" ", 1)
+    if len(parts) < 2:
+        return String()
+    return String(parts[1])
+
+
+def help_model[
+    S: AppState
+](mut tree: CommandTree[S], id: CommandId) raises -> HelpModel:
+    """The help page data for `id`. Call after the default help/version
+    flags and the help/completion commands exist (fang's execute adds them)."""
+    var np = tree.node(id)
+    var use = tree.command_path(id)
+    var tail = _use_tail(np[].cmd.use)
+    if tail != "":
+        use += " " + tail
+    var m = HelpModel(use)
+    m.description = np[].cmd.long if np[].cmd.long != "" else np[].cmd.short
+    m.has_available_subs = tree.has_available_sub_commands(id)
+    m.examples = np[].cmd.example
+    for g in tree.groups(id):
+        m.group_ids.append(g.id)
+        m.group_titles.append(g.title)
+    for cid in tree.commands(id):
+        var cp = tree.node(cid)
+        if cp[].cmd.hidden:
+            continue
+        var key = usage_line(cp[].cmd.use, tree.has_available_sub_commands(cid), False)
+        m.commands.append(CmdRow(cp[].cmd.group_id, key, cp[].cmd.short))
+    tree.merge_persistent_flags(id)
+    var rows = List[FlagRow]()
+    for fr in tree.flags(id)[].flags():
+        if fr[].hidden:
+            continue
+        rows.append(FlagRow(fr[].name, fr[].shorthand, fr[].usage, fr[].def_value))
+    m.flags = rows^
+    m.has_flags = len(m.flags) > 0
+    return m^
