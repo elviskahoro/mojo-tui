@@ -10,6 +10,13 @@ from tui.huh.accessible import (
     accessible_multiselect,
     accessible_note,
     accessible_select,
+    AccessibleField,
+    run_accessible_form,
+    FIELD_NOTE,
+    FIELD_INPUT,
+    FIELD_SELECT,
+    FIELD_MULTISELECT,
+    FIELD_CONFIRM,
 )
 
 
@@ -80,6 +87,46 @@ def test_form_154_note_and_multiselect() raises:
     accessible_multiselect(out, rd, "Toppings", keys, sel, 1)
     assert_true(sel[1] and not sel[0])
     assert_true("You can't select more than 1 options.\n\n1. ✓ Cheese" in out)
+
+
+def test_form_202_multi_group() raises:
+    """FORM-202/204: every field in order, blank line after each."""
+    var fs = List[AccessibleField]()
+    var n = AccessibleField(FIELD_NOTE, "Welcome")
+    n.description = "Accessible mode asks every field."
+    fs.append(n^)
+    fs.append(AccessibleField(FIELD_INPUT, "Name"))
+    var c = AccessibleField(FIELD_SELECT, "Color")
+    c.keys = ["Red", "Blue"]
+    fs.append(c^)
+    var t = AccessibleField(FIELD_MULTISELECT, "Toppings")
+    t.keys = ["Cheese", "Olives"]
+    t.limit = 2
+    fs.append(t^)
+    fs.append(AccessibleField(FIELD_CONFIRM, "Done?"))
+    var out = String()
+    var err = run_accessible_form(out, fs, "Ada\n2\n1\n0\ny\n")
+    assert_equal(err, "")
+    assert_equal(fs[1].str_value, "Ada")
+    assert_equal(fs[2].index_value, 1)
+    assert_true(fs[3].selected[0] and not fs[3].selected[1])
+    assert_true(fs[4].bool_value)
+    assert_true(
+        out.startswith(
+            "Welcome\nAccessible mode asks every field.\n\nName \nColor \n1. Red\n"
+        )
+    )
+    assert_true(out.endswith("Done? [y/N] \n"))
+
+
+def test_form_022_timeout_unsupported() raises:
+    """FORM-022: a timeout errors before any prompt."""
+    var out = String()
+    var fs = List[AccessibleField]()
+    fs.append(AccessibleField(FIELD_INPUT, "x"))
+    var err = run_accessible_form(out, fs, "", True)
+    assert_equal(err, "timeout is not supported in accessible mode")
+    assert_equal(out, "")
 
 
 def main() raises:
