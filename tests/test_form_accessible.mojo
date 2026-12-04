@@ -10,6 +10,7 @@ from tui.huh.accessible import (
     accessible_multiselect,
     accessible_note,
     accessible_select,
+    accessible_filepicker,
     AccessibleField,
     run_accessible_form,
     FIELD_NOTE,
@@ -127,6 +128,41 @@ def test_form_022_timeout_unsupported() raises:
     var err = run_accessible_form(out, fs, "", True)
     assert_equal(err, "timeout is not supported in accessible mode")
     assert_equal(out, "")
+
+
+def test_form_172_filepicker() raises:
+    """FORM-172: open check, allowed types, then user validator; EOF keeps
+    the default."""
+    var none = List[String]()
+    var o1 = String()
+    var r1 = LineReader("nope.txt\npixi.toml\n")
+    assert_equal(
+        accessible_filepicker(o1, r1, "File:", "", none, none, ""), "pixi.toml"
+    )
+    assert_equal(o1, "File: not a file\nFile: ")
+    var o2 = String()
+    var r2 = LineReader("pixi.toml\nsrc/huh/accessible.mojo\n")
+    var types: List[String] = [".mojo"]
+    assert_equal(
+        accessible_filepicker(o2, r2, "", "", types, none, ""),
+        "src/huh/accessible.mojo",
+    )
+    assert_equal(o2, "Choose a file: cannot select: pixi.toml\nChoose a file: ")
+    var o3 = String()
+    var r3 = LineReader("\n")
+    assert_equal(
+        accessible_filepicker(o3, r3, "", "pixi.toml", none, none, ""),
+        "pixi.toml",
+    )
+    assert_equal(o3, "Choose a file: not a file\nChoose a file: \n")
+    var o4 = String()
+    var r4 = LineReader("pixi.toml\nsrc/huh/accessible.mojo\n")
+    var bad: List[String] = ["pixi.toml"]
+    assert_equal(
+        accessible_filepicker(o4, r4, "", "", none, bad, "only mojo"),
+        "src/huh/accessible.mojo",
+    )
+    assert_equal(o4, "Choose a file: only mojo\nChoose a file: ")
 
 
 def main() raises:

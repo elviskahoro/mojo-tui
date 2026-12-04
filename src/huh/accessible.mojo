@@ -5,6 +5,9 @@ style-stripped transcript; the reader models bufio.Scanner line splitting.
 """
 
 
+from std.os.path import exists
+
+
 struct LineReader(Copyable, Movable):
     var lines: List[String]
     var pos: Int
@@ -43,6 +46,7 @@ comptime CHECK_NONE = 0
 comptime CHECK_LIMIT = 1
 comptime CHECK_INT = 2
 comptime CHECK_BOOL = 3
+comptime CHECK_FILE = 4
 
 
 struct Check(Copyable, Movable):
@@ -55,6 +59,7 @@ struct Check(Copyable, Movable):
     var has_default: Bool
     var reject: List[String]
     var reject_message: String
+    var allowed_types: List[String]
 
     def __init__(out self, kind: Int = CHECK_NONE):
         self.kind = kind
@@ -64,9 +69,28 @@ struct Check(Copyable, Movable):
         self.has_default = False
         self.reject = List[String]()
         self.reject_message = String()
+        self.allowed_types = List[String]()
+
+    def _file_error(self, input: String) -> String:
+        """FORM-172: opens, then allowed types, then the user validator."""
+        if input.byte_length() == 0 or not exists(input):
+            return "not a file"
+        var ok = len(self.allowed_types) == 0
+        for ext in self.allowed_types:
+            if input.endswith(ext):
+                ok = True
+                break
+        if not ok:
+            return "cannot select: " + input
+        for r in self.reject:
+            if r == input:
+                return self.reject_message
+        return String()
 
     def error(self, input: String) -> String:
         """Empty string when `input` is valid, otherwise the message."""
+        if self.kind == CHECK_FILE:
+            return self._file_error(input)
         if self.kind == CHECK_LIMIT:
             if self.limit > 0 and input.count_codepoints() > self.limit:
                 return "Input cannot exceed " + String(self.limit) + " characters"
@@ -363,3 +387,22 @@ def run_accessible_form(
             )
         out += "\n"
     return String()
+
+
+def accessible_filepicker(
+    mut out: String,
+    mut rd: LineReader,
+    title: String,
+    default: String,
+    allowed_types: List[String],
+    reject: List[String],
+    reject_message: String,
+) -> String:
+    var t = title
+    if t.byte_length() == 0:
+        t = "Choose a file:"
+    var c = Check(CHECK_FILE)
+    c.allowed_types = allowed_types.copy()
+    c.reject = reject.copy()
+    c.reject_message = reject_message
+    return prompt_string(out, rd, t + " ", default, c)
