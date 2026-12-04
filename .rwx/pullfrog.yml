@@ -44,7 +44,6 @@ tasks:
     cache: false
     with:
       repository: https://github.com/elviskahoro/tui.git
-      github-token: ${{ github.token }}
       ref: ${{ init.ref }}
       submodules: false
       preserve-git-dir: true

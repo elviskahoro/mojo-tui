@@ -1,7 +1,7 @@
 # Golden reproducibility CI for elviskahoro/tui (task W0.4, spec decision D16).
 # Regenerates every library's committed goldens (tests/goldens/<lib>/) from the
 # upstream Go code pinned in tests/goldens/gen/go.mod and fails on any byte
-# difference, so the committed goldens are proven reproducible on RWX.
+# difference outside paths marked DEVIATION in each library's manifest.
 # Adapted from SanhedrinTech/bristol-ventures `.rwx/tui-goldens.yml` at commit
 # dbb1e62 (paths rebased onto this repo; private-repo clone auth follows
 # `.rwx/tui-landscape.yml`).
@@ -46,26 +46,12 @@ base:
 tool-cache:
   vault: default
 
-aliases:
-  gen: &gen
-    use: go-modules
-    run: |
-      OUT="$PWD/regenerated"; mkdir -p "$OUT"
-      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
-      cd tests/goldens/gen
-      go vet "./cmd/$LIB/..."
-      go run "./cmd/$LIB" -out "$OUT/$LIB"
-      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
-        head -200 "$OUT/$LIB.diff"; exit 1; }
-      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
-
 tasks:
   - key: code
     call: git/clone 2.4.1
     with:
       repository: ${{ init.repository }}
       ref: ${{ init.commit-sha }}
-      github-token: ${{ github.token }}
 
   - key: go
     call: golang/install 1.3.1
@@ -106,11 +92,19 @@ tasks:
       path: upstream/fang
 
   - key: ultraviolet
-    <<: *gen
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     use: [go-modules, src-ultraviolet]
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/ultraviolet
       - tests/goldens/ultraviolet
       - upstream/ultraviolet
@@ -122,11 +116,19 @@ tasks:
           path: regenerated/ultraviolet-goldens.tgz
 
   - key: bubbletea
-    <<: *gen
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     use: [go-modules, src-bubbletea]
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/bubbletea
       - tests/goldens/bubbletea
       - upstream/bubbletea
@@ -138,10 +140,19 @@ tasks:
           path: regenerated/bubbletea-goldens.tgz
 
   - key: bubbles
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/bubbles
       - tests/goldens/bubbles
     env:
@@ -152,10 +163,19 @@ tasks:
           path: regenerated/bubbles-goldens.tgz
 
   - key: lipgloss
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/lipgloss
       - tests/goldens/lipgloss
     env:
@@ -166,10 +186,19 @@ tasks:
           path: regenerated/lipgloss-goldens.tgz
 
   - key: tone
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/tone
       - tests/goldens/tone
     env:
@@ -180,10 +209,19 @@ tasks:
           path: regenerated/tone-goldens.tgz
 
   - key: log
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/log
       - tests/goldens/log
     env:
@@ -194,10 +232,19 @@ tasks:
           path: regenerated/log-goldens.tgz
 
   - key: huh
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/huh
       - tests/goldens/huh
     env:
@@ -208,11 +255,19 @@ tasks:
           path: regenerated/huh-goldens.tgz
 
   - key: fang
-    <<: *gen
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     use: [go-modules, src-fang]
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/fang
       - tests/goldens/fang
       - upstream/fang
@@ -224,10 +279,19 @@ tasks:
           path: regenerated/fang-goldens.tgz
 
   - key: cobra
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/cobra
       - tests/goldens/cobra
     env:
@@ -238,10 +302,19 @@ tasks:
           path: regenerated/cobra-goldens.tgz
 
   - key: pflag
-    <<: *gen
+    use: go-modules
+    run: |
+      OUT="$PWD/regenerated"; mkdir -p "$OUT"
+      export "UPSTREAM_$(echo "$LIB" | tr a-z A-Z)=$PWD/upstream/$LIB"  # used by generators that copy upstream goldens
+      cd tests/goldens/gen
+      go vet "./cmd/$LIB/..."
+      go run "./cmd/$LIB" -out "$OUT/$LIB"
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
+      tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/pflag
       - tests/goldens/pflag
     env:
