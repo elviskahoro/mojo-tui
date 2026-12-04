@@ -53,6 +53,12 @@ from tui.pflag.flagset import Flag
 from tui.pflag.values import fv_is_bool_flag, fv_string, fv_type_name
 
 from tui.cobra.args import ArgsRule, valid_arg_value
+from tui.cobra.scripts import (
+    gen_bash_completion_v2,
+    gen_fish_completion,
+    gen_powershell_completion,
+    gen_zsh_completion,
+)
 from tui.cobra.template import render as render_template
 from tui.cobra.support import (
     BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION,
@@ -2724,6 +2730,28 @@ struct CommandTree[S: AppState](Movable):
                                         if f3 != None:
                                             f3.value()[].hidden = True
 
+    def _run_completion_script(mut self, id: CommandId) raises:
+        """COB-265: write the shell script to out_or_stdout; descriptions
+        are on unless disabled or the `no-descriptions` flag is set."""
+        var root = self.root_of(id)
+        var include_desc = not self.node(
+            root
+        )[].cmd.completion_options.disable_descriptions
+        var nd = self.flags(id)[].lookup("no-descriptions")
+        if nd != None and fv_string(nd.value()[].value) == "true":
+            include_desc = False
+        var name = self.name(root)
+        var shell = self.name(id)
+        var w = self.out_or_stdout(id)
+        if shell == "bash":
+            w.write(gen_bash_completion_v2(name, include_desc))
+        elif shell == "zsh":
+            w.write(gen_zsh_completion(name, include_desc))
+        elif shell == "fish":
+            w.write(gen_fish_completion(name, include_desc))
+        elif shell == "powershell":
+            w.write(gen_powershell_completion(name, include_desc))
+
     def _flag_is_required(self, fr: FlagRef) raises -> Bool:
         if BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION in fr[].annotations:
             var v = fr[].annotations[BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION].copy()
@@ -3277,10 +3305,7 @@ struct CommandTree[S: AppState](Movable):
             if run_tag == BUILTIN_HELP_RUN:
                 self._run_help_command[hook_fn](id, inv)
             elif run_tag == BUILTIN_COMPLETION_RUN:
-                raise Error(
-                    "cobra: completion script generation lands with W5.15"
-                    " (COB-260..COB-268)"
-                )
+                self._run_completion_script(id)
             elif run_tag == BUILTIN_COMPLETE_RUN:
                 self._run_complete(id, inv.args())
             else:
