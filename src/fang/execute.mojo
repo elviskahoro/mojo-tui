@@ -18,14 +18,17 @@ from tui.cobra import (
     ExecResult,
     Invocation,
     SLOT_HELP,
+    SLOT_RUN,
 )
 from tui.cobra.args import ArgsRule
 from tui.fang.adapter import help_model
 from tui.fang.core import resolve_version
 from tui.fang.errors import render_error
 from tui.fang.help import render_help
+from tui.fang.man import render_man
 
 comptime HELP_TAG_PREFIX = "fang:"
+comptime MAN_TAG_PREFIX = "fangman:"
 comptime DEFAULT_WIDTH = 120
 
 
@@ -62,6 +65,9 @@ def fang_width() -> Int:
 def _help_hook[S: AppState](slot: Int, tag: String, mut inv: Invocation[S]) raises:
     if slot == SLOT_HELP and tag.startswith(HELP_TAG_PREFIX):
         inv.out().write(String(tag[byte = HELP_TAG_PREFIX.byte_length() :]))
+    elif slot == SLOT_RUN and tag.startswith(MAN_TAG_PREFIX):
+        # CLI-041: the page goes to the process stdout, not the command writer.
+        print(String(tag[byte = MAN_TAG_PREFIX.byte_length() :]), end="")
 
 
 def _no_flag_err[
@@ -116,6 +122,13 @@ def execute[
         tree.set_help_fn_tag(
             id, HELP_TAG_PREFIX + render_help(help_model(tree, id), width)
         )
+    # The man page text is fixed at setup time; the date is a placeholder
+    # (upstream uses time.Now()).
+    var man_id = tree.commands(root)[0]
+    for cid in tree.commands(root):
+        if tree.name(cid) == "man":
+            man_id = cid
+    tree.node(man_id)[].cmd.hooks.run = MAN_TAG_PREFIX + render_man(tree)
     var res = tree.execute_c[_help_hook[S], _no_flag_err[S], _no_init_fin[S]]()
     if res.error != None:
         var w = tree.err_or_stderr(root)
