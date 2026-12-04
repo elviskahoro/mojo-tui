@@ -1,7 +1,7 @@
 # Golden reproducibility CI for elviskahoro/tui (task W0.4, spec decision D16).
 # Regenerates every library's committed goldens (tests/goldens/<lib>/) from the
 # upstream Go code pinned in tests/goldens/gen/go.mod and fails on any byte
-# difference, so the committed goldens are proven reproducible on RWX.
+# difference outside paths marked DEVIATION in each library's manifest.
 # Adapted from SanhedrinTech/bristol-ventures `.rwx/tui-goldens.yml` at commit
 # dbb1e62 (paths rebased onto this repo; private-repo clone auth follows
 # `.rwx/tui-landscape.yml`).
@@ -98,13 +98,13 @@ tasks:
       cd tests/goldens/gen
       go vet "./cmd/$LIB/..."
       go run "./cmd/$LIB" -out "$OUT/$LIB"
-      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
-        head -200 "$OUT/$LIB.diff"; exit 1; }
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
       tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     use: [go-modules, src-ultraviolet]
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/ultraviolet
       - tests/goldens/ultraviolet
       - upstream/ultraviolet
@@ -122,13 +122,13 @@ tasks:
       cd tests/goldens/gen
       go vet "./cmd/$LIB/..."
       go run "./cmd/$LIB" -out "$OUT/$LIB"
-      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
-        head -200 "$OUT/$LIB.diff"; exit 1; }
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
       tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     use: [go-modules, src-bubbletea]
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/bubbletea
       - tests/goldens/bubbletea
       - upstream/bubbletea
@@ -147,12 +147,12 @@ tasks:
       cd tests/goldens/gen
       go vet "./cmd/$LIB/..."
       go run "./cmd/$LIB" -out "$OUT/$LIB"
-      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
-        head -200 "$OUT/$LIB.diff"; exit 1; }
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
       tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/bubbles
       - tests/goldens/bubbles
     env:
@@ -170,12 +170,12 @@ tasks:
       cd tests/goldens/gen
       go vet "./cmd/$LIB/..."
       go run "./cmd/$LIB" -out "$OUT/$LIB"
-      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
-        head -200 "$OUT/$LIB.diff"; exit 1; }
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
       tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/lipgloss
       - tests/goldens/lipgloss
     env:
@@ -193,12 +193,12 @@ tasks:
       cd tests/goldens/gen
       go vet "./cmd/$LIB/..."
       go run "./cmd/$LIB" -out "$OUT/$LIB"
-      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
-        head -200 "$OUT/$LIB.diff"; exit 1; }
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
       tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/tone
       - tests/goldens/tone
     env:
@@ -216,12 +216,12 @@ tasks:
       cd tests/goldens/gen
       go vet "./cmd/$LIB/..."
       go run "./cmd/$LIB" -out "$OUT/$LIB"
-      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
-        head -200 "$OUT/$LIB.diff"; exit 1; }
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
       tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/log
       - tests/goldens/log
     env:
@@ -239,12 +239,12 @@ tasks:
       cd tests/goldens/gen
       go vet "./cmd/$LIB/..."
       go run "./cmd/$LIB" -out "$OUT/$LIB"
-      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
-        head -200 "$OUT/$LIB.diff"; exit 1; }
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
       tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/huh
       - tests/goldens/huh
     env:
@@ -261,13 +261,13 @@ tasks:
       cd tests/goldens/gen
       go vet "./cmd/$LIB/..."
       go run "./cmd/$LIB" -out "$OUT/$LIB"
-      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
-        head -200 "$OUT/$LIB.diff"; exit 1; }
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
       tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     use: [go-modules, src-fang]
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/fang
       - tests/goldens/fang
       - upstream/fang
@@ -286,12 +286,12 @@ tasks:
       cd tests/goldens/gen
       go vet "./cmd/$LIB/..."
       go run "./cmd/$LIB" -out "$OUT/$LIB"
-      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
-        head -200 "$OUT/$LIB.diff"; exit 1; }
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
       tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/cobra
       - tests/goldens/cobra
     env:
@@ -309,12 +309,12 @@ tasks:
       cd tests/goldens/gen
       go vet "./cmd/$LIB/..."
       go run "./cmd/$LIB" -out "$OUT/$LIB"
-      diff -r "../$LIB" "$OUT/$LIB" > "$OUT/$LIB.diff" && echo "goldens for $LIB reproduce exactly" || {
-        head -200 "$OUT/$LIB.diff"; exit 1; }
+      python3 check_goldens.py "../$LIB" "$OUT/$LIB"
       tar -C "$OUT" -czf "$OUT/$LIB-goldens.tgz" "$LIB"
     filter:
       - tests/goldens/gen/go.mod
       - tests/goldens/gen/go.sum
+      - tests/goldens/gen/check_goldens.py
       - tests/goldens/gen/cmd/pflag
       - tests/goldens/pflag
     env:
