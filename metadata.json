@@ -1,0 +1,41 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M8ZF1815991ECMRS4HN9EHM1",
+  "strategy": "manual-commit",
+  "branch": "w4-4/progress-colorfunc",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "src/bubbles/progress.mojo",
+    "tests/test_cmp_prg.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 893086,
+    "cache_read_tokens": 4511948,
+    "output_tokens": 4761,
+    "api_call_count": 6
+  },
+  "redaction": {
+    "replacements": 42,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 14,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 22,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
