@@ -2,6 +2,8 @@
 
 from std.testing import TestSuite, assert_equal
 
+from tui.cobra import Command, CommandId, CommandTree, Group, NoState
+from tui.fang.adapter import help_model
 from tui.fang.help import CmdRow, FlagRow, HelpModel, render_help, usage_line
 
 comptime G = "tests/goldens/fang/w45/plain/"
@@ -147,6 +149,69 @@ def test_cli_147_153_examples() raises:
     m.flags.append(FlagRow("surname", "s", "the surname"))
     m.flags.append(FlagRow("version", "v", "version for example"))
     assert_equal(render_help(m, 45), _golden("with_examples/help.golden"))
+
+
+def _fang_tree(mut tree: CommandTree[NoState]) raises:
+    """What fang's execute adds before rendering help."""
+    var root = tree.root()
+    tree.node(root)[].cmd.version = "dev"
+    tree.init_default_completion_cmd(root, List[String]())
+    tree.init_default_help_cmd(root)
+    for i in range(len(tree.nodes)):
+        tree.init_default_help_flag(CommandId(i))
+    tree.init_default_version_flag(root)
+
+
+def test_cli_156_170_subcommands() raises:
+    """CLI-146/156/170: help for root, sub1 and sub2 from a real tree."""
+    var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var root = tree.root()
+    tree.node(root)[].cmd.short = "Short help"
+    var sub1 = Command[NoState]("sub1")
+    sub1.short = "a sub command"
+    sub1.example = "simple sub1 some args"
+    var s1 = tree.add_command(root, sub1^)
+    var sub2 = Command[NoState]("sub2 [args]")
+    sub2.short = "yet another sub command"
+    sub2.example = "simple sub1 sub2 args --help"
+    var s2 = tree.add_command(s1, sub2^)
+    _fang_tree(tree)
+    assert_equal(
+        render_help(help_model(tree, root), 45),
+        _golden("with_subcommands/help.golden"),
+    )
+    assert_equal(
+        render_help(help_model(tree, s1), 45),
+        _golden("with_subcommands/help-sub.golden"),
+    )
+    assert_equal(
+        render_help(help_model(tree, s2), 45),
+        _golden("with_subcommands/help-sub-sub.golden"),
+    )
+
+
+def test_cli_158_command_groups() raises:
+    """CLI-158: default group first, then user groups with uppercased titles."""
+    var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var root = tree.root()
+    tree.node(root)[].cmd.short = "Short help"
+    tree.add_group(root, Group("1", "First group"), Group("2", "Second group"))
+    var a = Command[NoState]("sub-cmd")
+    a.short = "a sub command"
+    _ = tree.add_command(root, a^)
+    var b = Command[NoState]("sub-cmd-2")
+    b.short = "a sub command"
+    b.group_id = "1"
+    _ = tree.add_command(root, b^)
+    var c = Command[NoState]("sub-cmd-3")
+    c.short = "a sub command"
+    c.group_id = "2"
+    _ = tree.add_command(root, c^)
+    _fang_tree(tree)
+    assert_equal(
+        render_help(help_model(tree, root), 45),
+        _golden("with_command_groups/help.golden"),
+    )
 
 
 def main() raises:
