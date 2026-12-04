@@ -1,0 +1,29 @@
+add this to agents.md and claude.md (which should be a symlink):
+dont wait for all the checks to run, because pullfrog takes forever. make sure all checks pass before fixing pullfrog
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+<task-notification>
+<task-id>b0gjznnhq</task-id>
+<tool-use-id>toolu_01JPq1ZqDneeZw3EFxqyy2rQ</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/d9892102-2851-4a38-a97b-4bc868e50ade/tasks/b0gjznnhq.output</output-file>
+<status>completed</status>
+<summary>Monitor "lint-related checks on PR 143" stream ended</summary>
+<event>RWX: goldens pass
+RWX: lint pass
+RWX: pytest pass
+RWX: tach-external pass
+RWX: trunk-check-all-tasks pass</event>
+</task-notification>
+
+---
+
+rebase on main and then fix failing checks + commit and push!
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
