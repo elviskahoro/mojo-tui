@@ -133,13 +133,21 @@ def _define_flag(mut fs: FlagSet, fl: CaseFlag) raises:
     elif fl.kind == "int":
         _ = fs.int(fl.name, go_parse_int(fl.default, 64), fl.usage, fl.short)
     elif fl.kind == "int8":
-        _ = fs.int8(fl.name, Int8(go_parse_int(fl.default, 8)), fl.usage, fl.short)
+        _ = fs.int8(
+            fl.name, Int8(go_parse_int(fl.default, 8)), fl.usage, fl.short
+        )
     elif fl.kind == "int16":
-        _ = fs.int16(fl.name, Int16(go_parse_int(fl.default, 16)), fl.usage, fl.short)
+        _ = fs.int16(
+            fl.name, Int16(go_parse_int(fl.default, 16)), fl.usage, fl.short
+        )
     elif fl.kind == "int32":
-        _ = fs.int32(fl.name, Int32(go_parse_int(fl.default, 32)), fl.usage, fl.short)
+        _ = fs.int32(
+            fl.name, Int32(go_parse_int(fl.default, 32)), fl.usage, fl.short
+        )
     elif fl.kind == "int64":
-        _ = fs.int64(fl.name, Int64(go_parse_int(fl.default, 64)), fl.usage, fl.short)
+        _ = fs.int64(
+            fl.name, Int64(go_parse_int(fl.default, 64)), fl.usage, fl.short
+        )
     elif fl.kind == "uint":
         _ = fs.uint(fl.name, UInt(go_parse_uint(fl.default, 64)), fl.usage, fl.short)
     elif fl.kind == "uint8":
@@ -201,10 +209,7 @@ def _join_args(items: List[String]) raises -> String:
 
 
 def _check_case(
-    c: ParseCase,
-    fs: FlagSet,
-    err: Optional[FlagError],
-    log: List[Tuple[String, String]],
+    c: ParseCase, fs: FlagSet, err: Optional[FlagError], log: List[Tuple[String, String]]
 ) raises:
     var ctx = c.source
     if c.has_error:
@@ -221,12 +226,7 @@ def _check_case(
         if c.error.has_specified_name:
             _want(err[].name, c.error.specified_name, "specified_name", ctx)
         if c.error.has_specified_shorthands:
-            _want(
-                err[].specified_shorthands,
-                c.error.specified_shorthands,
-                "specified_shorthands",
-                ctx,
-            )
+            _want(err[].specified_shorthands, c.error.specified_shorthands, "specified_shorthands", ctx)
         if c.error.has_flag:
             if err[].flag == None:
                 raise Error(ctx + ": expected flag accessor")
@@ -243,12 +243,7 @@ def _check_case(
     _want(_output_of(fs), c.output, "output", ctx)
     _want(_join_args(fs.args()), _join_args(c.args_out), "args", ctx)
     _want(String(fs.n_arg()), String(len(c.args_out)), "n_arg", ctx)
-    _want(
-        String(fs.args_len_at_dash()),
-        String(c.args_len_at_dash),
-        "args_len_at_dash",
-        ctx,
-    )
+    _want(String(fs.args_len_at_dash()), String(c.args_len_at_dash), "args_len_at_dash", ctx)
     _want(String(fs.n_flag()), String(c.n_flag), "n_flag", ctx)
     for fe in c.flags_out:
         var maybe = fs.lookup(fe.name)
@@ -302,7 +297,6 @@ def _run_case(c: ParseCase) raises:
         _ = fs.parse(pre)
     var log = List[Tuple[String, String]]()
     if c.mode == "parse_all":
-
         @__parameter
         def record_cb(fr: FlagRef, value: String) raises:
             log.append((fr[].name, value))
@@ -571,6 +565,7 @@ def test_FLG_173_uints_via_parse() raises:
     _run_req("FLG-173")
 
 
+
 def test_FLG_175_string_values_via_parse() raises:
     _run_req("FLG-175")
 
@@ -579,8 +574,12 @@ def test_FLG_176_count_values_via_parse() raises:
     _run_req("FLG-176")
 
 
+
 def test_FLG_178_atomic_set_via_parse() raises:
     _run_req("FLG-178")
+
+
+
 
 
 def test_FLG_234_getters_before_parse() raises:
@@ -652,9 +651,7 @@ def test_FLG_097_apply_errors_reach_caller() raises:
     _ = fs.int("n", 0, "n usage")
     var err = fs.parse(["-b", "--n=x"])
     assert_true(err != None)
-    assert_equal(
-        err[].message(), 'invalid argument "x" for "--n" flag: must be an integer'
-    )
+    assert_equal(err[].message(), 'invalid argument "x" for "--n" flag: must be an integer')
     assert_equal(buf.text(), "")
     assert_equal(fs.changed("b"), True)
 
@@ -769,9 +766,7 @@ def test_FLG_144_error_accessors() raises:
     assert_equal(e1[].flag[][].name, "s")
     var e2 = fs.parse(["-n5x"])
     assert_true(e2 != None)
-    assert_equal(
-        e2[].message(), 'invalid argument "5x" for "-n, --n" flag: must be an integer'
-    )
+    assert_equal(e2[].message(), 'invalid argument "5x" for "-n, --n" flag: must be an integer')
     assert_equal(e2[].value, "5x")
     assert_equal(e2[].cause, "must be an integer")
     var e3 = fs.parse(["-bn"])
