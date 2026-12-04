@@ -18,7 +18,9 @@ struct CursorCase:
     var param: Int
     var out: String
 
-    def __init__(out self, name: String, shape: Int, blink: Bool, param: Int, expected: String):
+    def __init__(
+        out self, name: String, shape: Int, blink: Bool, param: Int, expected: String
+    ):
         self.name = name
         self.shape = shape
         self.blink = blink
@@ -36,7 +38,17 @@ struct ColorCase:
     var fg_out: String
     var cur_out: String
 
-    def __init__(out self, name: String, kind: Int, a: Int, b: Int, c: Int, bg: String, fg: String, cur: String):
+    def __init__(
+        out self,
+        name: String,
+        kind: Int,
+        a: Int,
+        b: Int,
+        c: Int,
+        bg: String,
+        fg: String,
+        cur: String,
+    ):
         self.name = name
         self.kind = kind
         self.a = a
@@ -82,7 +94,20 @@ struct StatusCase:
     var out: String
     var error: String  # non-empty: encode must raise with this message
 
-    def __init__(out self, name: String, state: String, id: String, app: String, kind: String, progress: Int, has_progress: Bool, title: String, message: String, expected: String, error: String):
+    def __init__(
+        out self,
+        name: String,
+        state: String,
+        id: String,
+        app: String,
+        kind: String,
+        progress: Int,
+        has_progress: Bool,
+        title: String,
+        message: String,
+        expected: String,
+        error: String,
+    ):
         self.name = name
         self.state = state
         self.id = id
@@ -99,23 +124,83 @@ struct StatusCase:
 def cursor_cases() -> List[CursorCase]:
     # 6 entries
     var cases = List[CursorCase](capacity=6)
-    cases.append(CursorCase("CursorShape.Encode block blink=true", 0, True, 1, "\x1b[1 q"))
-    cases.append(CursorCase("CursorShape.Encode block blink=false", 0, False, 2, "\x1b[2 q"))
-    cases.append(CursorCase("CursorShape.Encode underline blink=true", 1, True, 3, "\x1b[3 q"))
-    cases.append(CursorCase("CursorShape.Encode underline blink=false", 1, False, 4, "\x1b[4 q"))
-    cases.append(CursorCase("CursorShape.Encode bar blink=true", 2, True, 5, "\x1b[5 q"))
-    cases.append(CursorCase("CursorShape.Encode bar blink=false", 2, False, 6, "\x1b[6 q"))
+    cases.append(
+        CursorCase("CursorShape.Encode block blink=true", 0, True, 1, "\x1b[1 q")
+    )
+    cases.append(
+        CursorCase("CursorShape.Encode block blink=false", 0, False, 2, "\x1b[2 q")
+    )
+    cases.append(
+        CursorCase("CursorShape.Encode underline blink=true", 1, True, 3, "\x1b[3 q")
+    )
+    cases.append(
+        CursorCase("CursorShape.Encode underline blink=false", 1, False, 4, "\x1b[4 q")
+    )
+    cases.append(
+        CursorCase("CursorShape.Encode bar blink=true", 2, True, 5, "\x1b[5 q")
+    )
+    cases.append(
+        CursorCase("CursorShape.Encode bar blink=false", 2, False, 6, "\x1b[6 q")
+    )
     return cases^
 
 
 def color_cases() -> List[ColorCase]:
     # 5 entries
     var cases = List[ColorCase](capacity=5)
-    cases.append(ColorCase("rgb", 0, 34, 34, 34, "\x1b]11;#222222\x07", "\x1b]10;#222222\x07", "\x1b]12;#222222\x07"))
-    cases.append(ColorCase("ansi red", 1, 1, 0, 0, "\x1b]11;#800000\x07", "\x1b]10;#800000\x07", "\x1b]12;#800000\x07"))
-    cases.append(ColorCase("indexed 208", 2, 208, 0, 0, "\x1b]11;#ff8700\x07", "\x1b]10;#ff8700\x07", "\x1b]12;#ff8700\x07"))
-    cases.append(ColorCase("nil (reset)", 3, 0, 0, 0, "\x1b]111\x07", "\x1b]110\x07", "\x1b]112\x07"))
-    cases.append(ColorCase("rgba translucent", 0, 32, 64, 96, "\x1b]11;#204060\x07", "\x1b]10;#204060\x07", "\x1b]12;#204060\x07"))
+    cases.append(
+        ColorCase(
+            "rgb",
+            0,
+            34,
+            34,
+            34,
+            "\x1b]11;#222222\x07",
+            "\x1b]10;#222222\x07",
+            "\x1b]12;#222222\x07",
+        )
+    )
+    cases.append(
+        ColorCase(
+            "ansi red",
+            1,
+            1,
+            0,
+            0,
+            "\x1b]11;#800000\x07",
+            "\x1b]10;#800000\x07",
+            "\x1b]12;#800000\x07",
+        )
+    )
+    cases.append(
+        ColorCase(
+            "indexed 208",
+            2,
+            208,
+            0,
+            0,
+            "\x1b]11;#ff8700\x07",
+            "\x1b]10;#ff8700\x07",
+            "\x1b]12;#ff8700\x07",
+        )
+    )
+    cases.append(
+        ColorCase(
+            "nil (reset)", 3, 0, 0, 0, "\x1b]111\x07", "\x1b]110\x07", "\x1b]112\x07"
+        )
+    )
+    cases.append(
+        ColorCase(
+            "rgba translucent",
+            0,
+            32,
+            64,
+            96,
+            "\x1b]11;#204060\x07",
+            "\x1b]10;#204060\x07",
+            "\x1b]12;#204060\x07",
+        )
+    )
     return cases^
 
 
@@ -125,7 +210,9 @@ def title_cases() -> List[TitleCase]:
     cases.append(TitleCase("hello", "\x1b]2;hello\x07"))
     cases.append(TitleCase("", "\x1b]2;\x07"))
     cases.append(TitleCase("with\x07bel", "\x1b]2;with\x07bel\x07"))
-    cases.append(TitleCase("\xe6\x97\xa5\xe6\x9c\xac", "\x1b]2;\xe6\x97\xa5\xe6\x9c\xac\x07"))
+    cases.append(
+        TitleCase("\xe6\x97\xa5\xe6\x9c\xac", "\x1b]2;\xe6\x97\xa5\xe6\x9c\xac\x07")
+    )
     return cases^
 
 
@@ -164,12 +251,94 @@ def progress_cases() -> List[ProgressCase]:
 def status_cases() -> List[StatusCase]:
     # 8 entries
     var cases = List[StatusCase](capacity=8)
-    cases.append(StatusCase("nil", "", "", "", "", 0, False, "", "", "\x1b]7501;state=clear\x07", ""))
-    cases.append(StatusCase("idle", "idle", "", "", "", 0, False, "", "", "\x1b]7501;state=idle\x07", ""))
-    cases.append(StatusCase("working", "working", "", "demo", "", 40, True, "Build", "compiling", "\x1b]7501;state=working:progress=40:app=demo:title=QnVpbGQ=:msg=Y29tcGlsaW5n\x07", ""))
-    cases.append(StatusCase("blocked", "blocked", "job/1", "", "question", 0, False, "", "", "\x1b]7501;state=blocked:id=job/1:kind=question\x07", ""))
-    cases.append(StatusCase("done", "done", "", "", "", 0, False, "", "", "\x1b]7501;state=done\x07", ""))
-    cases.append(StatusCase("error", "error", "", "", "", 0, False, "", "boom; with=chars", "\x1b]7501;state=error:msg=Ym9vbTsgd2l0aD1jaGFycw==\x07", ""))
-    cases.append(StatusCase("clear", "clear", "job/1", "", "", 0, False, "", "", "\x1b]7501;state=clear:id=job/1\x07", ""))
-    cases.append(StatusCase("bogus", "bogus", "", "", "", 0, False, "", "", "", "invalid program status: state=\"bogus\" id=\"\""))
+    cases.append(
+        StatusCase(
+            "nil", "", "", "", "", 0, False, "", "", "\x1b]7501;state=clear\x07", ""
+        )
+    )
+    cases.append(
+        StatusCase(
+            "idle", "idle", "", "", "", 0, False, "", "", "\x1b]7501;state=idle\x07", ""
+        )
+    )
+    cases.append(
+        StatusCase(
+            "working",
+            "working",
+            "",
+            "demo",
+            "",
+            40,
+            True,
+            "Build",
+            "compiling",
+            "\x1b]7501;state=working:progress=40:app=demo:title=QnVpbGQ=:msg=Y29tcGlsaW5n\x07",
+            "",
+        )
+    )
+    cases.append(
+        StatusCase(
+            "blocked",
+            "blocked",
+            "job/1",
+            "",
+            "question",
+            0,
+            False,
+            "",
+            "",
+            "\x1b]7501;state=blocked:id=job/1:kind=question\x07",
+            "",
+        )
+    )
+    cases.append(
+        StatusCase(
+            "done", "done", "", "", "", 0, False, "", "", "\x1b]7501;state=done\x07", ""
+        )
+    )
+    cases.append(
+        StatusCase(
+            "error",
+            "error",
+            "",
+            "",
+            "",
+            0,
+            False,
+            "",
+            "boom; with=chars",
+            "\x1b]7501;state=error:msg=Ym9vbTsgd2l0aD1jaGFycw==\x07",
+            "",
+        )
+    )
+    cases.append(
+        StatusCase(
+            "clear",
+            "clear",
+            "job/1",
+            "",
+            "",
+            0,
+            False,
+            "",
+            "",
+            "\x1b]7501;state=clear:id=job/1\x07",
+            "",
+        )
+    )
+    cases.append(
+        StatusCase(
+            "bogus",
+            "bogus",
+            "",
+            "",
+            "",
+            0,
+            False,
+            "",
+            "",
+            "",
+            'invalid program status: state="bogus" id=""',
+        )
+    )
     return cases^

@@ -6,6 +6,7 @@ from std.collections import Dict
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles import Tree
+from tui.bubbles.tree import ENUM_ROUNDED, INDENT_TWO_SPACES
 from tui.term.seq import strip
 
 from tests.bubbles_tree_data import (
@@ -143,6 +144,16 @@ def test_cmp_tree_multiline_nodes() raises:
     for i in range(n):
         t.move(1)
         snap(t, rows, i + 1)
+
+
+def test_cmp_tree_enumerator_setters_do_not_change_render() raises:
+    """CMP-TREE-007, 021: upstream's model-level Enumerator/Indenter leave the
+    rendered tree unchanged (the golden equals the default layout)."""
+    var gs = load()
+    var t = charm(50, 14)
+    t.set_enumerator(ENUM_ROUNDED)
+    t.set_indenter(INDENT_TWO_SPACES)
+    is_view(t, "rounded_enumerator_custom_indenter", gs)
 
 
 def main() raises:

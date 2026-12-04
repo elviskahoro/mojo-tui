@@ -46,7 +46,16 @@ from std.sys import size_of
 from std.time import sleep
 from std.utils import Variant
 
-from tui.tea.cmd import Cmd, NoCmd, EmitCmd, TickCmd, EveryCmd, QuitCmd, GroupCmd, EndCmd
+from tui.tea.cmd import (
+    Cmd,
+    NoCmd,
+    EmitCmd,
+    TickCmd,
+    EveryCmd,
+    QuitCmd,
+    GroupCmd,
+    EndCmd,
+)
 from tui.tea.error import (
     RunError,
     RunResult,
