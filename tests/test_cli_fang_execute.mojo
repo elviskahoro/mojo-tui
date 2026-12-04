@@ -1,0 +1,90 @@
+"""CLI-001..009, 020..026: fang.execute over a cobra tree (plain profile)."""
+
+from std.os import setenv, unsetenv
+from std.testing import TestSuite, assert_equal, assert_true
+
+from tui.cobra import Command, CommandTree, NoState, Sink
+from tui.fang.execute import Settings, execute
+
+comptime G = "tests/goldens/fang/"
+
+
+def _golden(rel: String) raises -> String:
+    with open(String(G) + rel, "r") as f:
+        return f.read()
+
+
+def _run(
+    args: List[String], s: Settings, mut out: String, mut err: String
+) raises -> Bool:
+    _ = setenv("__FANG_TEST_WIDTH", "45", True)
+    var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var root = tree.root()
+    var ob = Sink.to_buffer()
+    var eb = Sink.to_buffer()
+    tree.set_out(root, ob)
+    tree.set_err(root, eb)
+    var res = execute(tree, args, s)
+    out = ob.text()
+    err = eb.text()
+    _ = unsetenv("__FANG_TEST_WIDTH")
+    return res != None
+
+
+def test_cli_020_021_version() raises:
+    """CLI-021..024: explicit, commit and no-version outputs."""
+    var o = String()
+    var e = String()
+    var s = Settings()
+    s.version = "v1.2.3"
+    _ = _run(["--version"], s, o, e)
+    assert_equal(o, _golden("version/explicit.golden"))
+    _ = _run(["-v"], s, o, e)
+    assert_equal(o, _golden("version/explicit-short-flag.golden"))
+    s.commit = "abcdef1"
+    _ = _run(["--version"], s, o, e)
+    assert_equal(o, _golden("version/commit-7.golden"))
+    s.commit = "aaabbb"
+    _ = _run(["--version"], s, o, e)
+    assert_equal(o, _golden("version/commit-6.golden"))
+    var s2 = Settings()
+    _ = _run(["--version"], s2, o, e)
+    assert_equal(o, _golden("version/no-version.golden"))
+
+
+def test_cli_005_help_and_errors() raises:
+    """CLI-005/007/191: styled help on --help, styled error on stderr."""
+    var o = String()
+    var e = String()
+    var s = Settings()
+    assert_true(not _run(["--help"], s, o, e))
+    assert_equal(o, _golden("w45/plain/simple/help.golden"))
+    assert_true(_run(["--nope-nope-nope"], s, o, e))
+    assert_equal(e, _golden("w45/plain/simple/error.golden"))
+    assert_equal(o, "")
+
+
+def test_cli_026_without_version() raises:
+    """CLI-026: --version is an unknown flag and help has no version row."""
+    var o = String()
+    var e = String()
+    var s = Settings()
+    s.without_version = True
+    assert_true(_run(["-v"], s, o, e))
+    assert_equal(e, _golden("version/without-version-short.golden"))
+    _ = _run(["--help"], s, o, e)
+    assert_equal(o, _golden("version/without-version-help.golden"))
+
+
+def test_cli_061_without_completions() raises:
+    """CLI-061: no completion command in help."""
+    var o = String()
+    var e = String()
+    var s = Settings()
+    s.without_completions = True
+    _ = _run(["--help"], s, o, e)
+    assert_true(not ("completion" in o))
+
+
+def main() raises:
+    TestSuite.discover_tests[__functions_in_module()]().run()
