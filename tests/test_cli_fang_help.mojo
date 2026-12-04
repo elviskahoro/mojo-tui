@@ -214,5 +214,34 @@ def test_cli_158_command_groups() raises:
     )
 
 
+def test_cli_161_166_multiline_flag() raises:
+    """CLI-125/161/162/166: multi-line usage, padded block, default suffix."""
+    var m = _base("multiline", "Test multiline flag descriptions", True)
+    m.flags = List[FlagRow]()
+    m.flags.append(
+        FlagRow(
+            "format",
+            "",
+            (
+                "Pretty-print the output using a Go template or one of the"
+                " following special values\n'table':            Print output in"
+                " table format with column headers (default)\n'table TEMPLATE':  "
+                " Print output in table format using the given Go"
+                " template\n'json':             Print in JSON"
+                " format\n'TEMPLATE':         Print output using the given Go"
+                " template.\nRefer to https://docs.docker.com/go/formatting/ for"
+                " more information about formatting output with templates"
+            ),
+            "table",
+        )
+    )
+    m.flags.append(FlagRow("help", "h", "help for multiline"))
+    m.flags.append(FlagRow("simple", "", "A simple single-line flag"))
+    m.flags.append(FlagRow("version", "v", "version for multiline"))
+    assert_equal(
+        render_help(m, 45), _golden("with_multiline_flag_descriptions/help.golden")
+    )
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
