@@ -1,0 +1,123 @@
+"""tui.fang.execute: fang's `execute` over a cobra tree (CLI-001..009, 020..026,
+060/061, 140).
+
+The styled help is rendered up front for every command and stored in the
+command's help tag (`fang:<text>`), because help hooks are plain tags (no
+stored closures). Errors go through `render_error` to the root's stderr.
+"""
+
+from std.memory import ArcPointer
+from std.os import getenv
+
+from tui.cobra import (
+    AppState,
+    CobraError,
+    Command,
+    CommandId,
+    CommandTree,
+    ExecResult,
+    Invocation,
+    SLOT_HELP,
+)
+from tui.cobra.args import ArgsRule
+from tui.fang.adapter import help_model
+from tui.fang.core import resolve_version
+from tui.fang.errors import render_error
+from tui.fang.help import render_help
+
+comptime HELP_TAG_PREFIX = "fang:"
+comptime DEFAULT_WIDTH = 120
+
+
+struct Settings(Copyable, Movable):
+    """CLI-001 defaults: version on, completions on."""
+
+    var version: String
+    var commit: String
+    var without_version: Bool
+    var without_completions: Bool
+    var build_version: String
+    var build_commit: String
+
+    def __init__(out self):
+        self.version = String()
+        self.commit = String()
+        self.without_version = False
+        self.without_completions = False
+        self.build_version = String()
+        self.build_commit = String()
+
+
+def fang_width() -> Int:
+    """CLI-140: `__FANG_TEST_WIDTH` (non-numeric -> 0), else 120."""
+    var v = getenv("__FANG_TEST_WIDTH")
+    if v == "":
+        return DEFAULT_WIDTH
+    try:
+        return atol(v)
+    except:
+        return 0
+
+
+def _help_hook[S: AppState](slot: Int, tag: String, mut inv: Invocation[S]) raises:
+    if slot == SLOT_HELP and tag.startswith(HELP_TAG_PREFIX):
+        inv.out().write(String(tag[byte = HELP_TAG_PREFIX.byte_length() :]))
+
+
+def _no_flag_err[
+    S: AppState
+](tag: String, inv: Invocation[S], err: CobraError) raises -> CobraError:
+    return err
+
+
+def _no_init_fin[S: AppState](tag: String, state: ArcPointer[S]) raises:
+    pass
+
+
+def execute[
+    S: AppState
+](mut tree: CommandTree[S], args: List[String], settings: Settings) raises -> Optional[
+    CobraError
+]:
+    """Run the tree like `fang.Execute`; returns the command error (after the
+    styled error has been written to the root's stderr)."""
+    var root = tree.root()
+    var np = tree.node(root)
+    np[].cmd.silence_usage = True
+    np[].cmd.silence_errors = True
+    if not settings.without_version:
+        np[].cmd.version = resolve_version(
+            settings.version,
+            settings.commit,
+            settings.build_version,
+            settings.build_commit,
+        )
+    if settings.without_completions:
+        np[].cmd.completion_options.disable_default_cmd = True
+    tree.set_args(root, args.copy())
+    # CLI-040: the hidden `man` command makes the root a parent, so `help`
+    # and `completion` exist (CLI-231). Its roff output is not ported yet.
+    var man = Command[S]("man")
+    man.short = "Generates manpages"
+    man.hidden = True
+    man.args = Optional[ArgsRule](ArgsRule.no_args())
+    man.disable_flags_in_use_line = True
+    _ = tree.add_command(root, man^)
+    var width = fang_width()
+    # What execute adds before running, so help can list it (CLI-005).
+    tree.init_default_completion_cmd(root, args)
+    tree.init_default_help_cmd(root)
+    for i in range(len(tree.nodes)):
+        var id = CommandId(i)
+        tree.init_default_help_flag(id)
+    tree.init_default_version_flag(root)
+    for i in range(len(tree.nodes)):
+        var id = CommandId(i)
+        tree.set_help_fn_tag(
+            id, HELP_TAG_PREFIX + render_help(help_model(tree, id), width)
+        )
+    var res = tree.execute_c[_help_hook[S], _no_flag_err[S], _no_init_fin[S]]()
+    if res.error != None:
+        var w = tree.err_or_stderr(root)
+        w.write(render_error(res.error.value().message, width))
+    return res.error
