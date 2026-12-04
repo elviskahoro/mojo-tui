@@ -21,6 +21,14 @@ export RWX_ACCESS_TOKEN="$(printenv "RWX_ACCESS_TOKEN_$OWNER" || printenv "RWC_A
 
 ## Sandbox first (default for running Mojo)
 
+**Never run builds, tests, or `mojo`/`pixi` locally. Always use the RWX
+sandbox.** Setup is already done (`.rwx/sandbox.yml`; created with
+`rwx sandbox init`, docs: https://www.rwx.com/docs/sandboxes). Do not
+re-create it; just export the token and run `rwx sandbox exec -- ...`.
+Keep the RWX agent skill current with `rwx skill status` / `rwx skill update`
+(it overwrites `.agents/skills/rwx/SKILL.md`; the "Repo specifics" section at
+the end of that file is ours, so re-add it if `--force` wipes it).
+
 Run builds and tests in the RWX sandbox (`.rwx/sandbox.yml`) rather than on
 the local machine: it is Linux like CI (catches Linux-only failures such as
 pty `EIO`, no controlling tty), has the pinned toolchain cached, 4 CPUs, and
