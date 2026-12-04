@@ -105,6 +105,38 @@ def format_percent(fmt: String, value: Float64) -> String:
     return out
 
 
+comptime CF_NONE = 0
+comptime CF_THRESHOLDS = 1
+
+
+struct ColorFunc(Copyable, Movable):
+    """CMP-PRG-014 as data (docs/decisions/w0-3-stored-callbacks.md): a
+    threshold ladder over either the current cell fraction or the total
+    fraction. `colors` has one more entry than `bounds`: the first colour
+    whose bound is `>=` the value wins, the last colour is the fallback."""
+
+    var kind: Int
+    var on_total: Bool
+    var bounds: List[Float64]
+    var colors: List[Color]
+
+    def __init__(out self):
+        self.kind = CF_NONE
+        self.on_total = False
+        self.bounds = List[Float64]()
+        self.colors = List[Color]()
+
+    def is_set(self) -> Bool:
+        return self.kind != CF_NONE
+
+    def at(self, total: Float64, current: Float64) -> Color:
+        var v = total if self.on_total else current
+        for i in range(len(self.bounds)):
+            if v <= self.bounds[i]:
+                return self.colors[i]
+        return self.colors[len(self.colors) - 1]
+
+
 struct Progress(Movable):
     """State of one progress bar (CMP-PRG-003)."""
 
@@ -118,6 +150,7 @@ struct Progress(Movable):
     var percentage_style: Style
     var blend: List[Color]
     var scale_blend: Bool
+    var color_func: ColorFunc
     var spring: Spring
     var _id: Int
     var _tag: Int
@@ -136,6 +169,7 @@ struct Progress(Movable):
         self.percentage_style = Style()
         self.blend = List[Color]()
         self.scale_blend = False
+        self.color_func = ColorFunc()
         self.spring = Spring(fps(FPS), DEFAULT_FREQUENCY, DEFAULT_DAMPING)
         self._id = next_component_id()
         self._tag = 0
@@ -158,8 +192,16 @@ struct Progress(Movable):
     def with_default_blend(mut self) raises:
         self.with_colors(color("#5A56E0"), color("#EE6FF8"))
 
+    def with_color_func(mut self, var f: ColorFunc):
+        """CMP-PRG-005: sets the function and clears the blend."""
+        self.color_func = f^
+        self.blend = List[Color]()
+
     def with_colors(mut self, *colors: Color) raises:
-        """0 colours: solid default; 1: solid; 2+: blend (CMP-PRG-004)."""
+        """0 colours: solid default; 1: solid; 2+: blend (CMP-PRG-004). A
+        previously set colour function is cleared only by 0 or 1 colours."""
+        if len(colors) <= 1:
+            self.color_func = ColorFunc()
         if len(colors) == 0:
             self.full_color = color("#7571F9")
             self.blend = List[Color]()
@@ -245,7 +287,20 @@ struct Progress(Movable):
         if fw < 0:
             fw = 0
         var out = String()
-        if len(self.blend) >= 2:
+        if self.color_func.is_set():
+            var half = self.full == HALF_BLOCK
+            var style = Style()
+            var half_perc = 0.5 / Float64(tw)
+            for i in range(fw):
+                var current = Float64(i) / Float64(tw)
+                style = style.foreground(self.color_func.at(percent, current))
+                if half:
+                    var nxt = current + half_perc
+                    if nxt > 1.0:
+                        nxt = 1.0
+                    style = style.background(self.color_func.at(percent, nxt))
+                out += style.copy().render(self.full)
+        elif len(self.blend) >= 2:
             var half = self.full == HALF_BLOCK
             var m = 2 if half else 1
             var n = fw if self.scale_blend else tw
