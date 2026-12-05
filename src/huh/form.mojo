@@ -109,6 +109,7 @@ struct FormField(Copyable, Movable):
     var spinner_frame: Int
     var echo_mode: Int  # 0 normal, 1 password, 2 none (FORM-085, 208)
     var height: Int  # select/multiselect field height (0 = natural)
+    var inline: Bool  # FORM-087: title, description and input on one row
     var suggestions: Bool  # input shows the accept-suggestion help (FORM-075)
 
     def __init__(out self, kind: Int, key: String):
@@ -137,6 +138,7 @@ struct FormField(Copyable, Movable):
         self.allowed_types = List[String]()
         self.reject_values = List[String]()
         self.suggestions = False
+        self.inline = False
         self.text = TextFieldState()
         self.select = SelectState(List[String]())
         self.multi = MultiSelectState(List[String](), List[Bool]())
@@ -543,13 +545,19 @@ struct Form(Movable):
             desc = wrap_bp(desc, inner)
         if f.kind == FF_INPUT:
             var shown = f.text.value if f.text.value != "" else f.placeholder
+            if f.text.value != "" and f.echo_mode == 1:  # FORM-085
+                shown = String()
+                for _ in range(f.text.value.count_codepoints()):
+                    shown += "*"
+            elif f.text.value != "" and f.echo_mode == 2:
+                shown = String()
             if f.text.value == "" and f.placeholder != "":
                 # Upstream pads a placeholder with a NUL per extra cell of
                 # its wide characters (textinput quirk, kept for parity).
                 var extra = cell_width(shown) - shown.count_codepoints()
                 for _ in range(extra):
                     shown += "\x00"
-            lines = input_lines(title, desc, f.prompt, shown)
+            lines = input_lines(title, desc, f.prompt, shown, f.inline)
         elif f.kind == FF_TEXT:
             lines = text_lines(
                 title, f.description, f.text.value, f.placeholder, f.rows

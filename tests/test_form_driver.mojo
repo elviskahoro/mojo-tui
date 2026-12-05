@@ -916,5 +916,32 @@ def test_edge_tiny_widths() raises:
         )
 
 
+def _typed_input(echo: Int, title: String, text: String) raises -> String:
+    var g = List[FormField]()
+    var f = FormField.input("k")
+    f.title = title
+    f.echo_mode = echo
+    g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var form = Form(gs^)
+    for cp in text.codepoint_slices():
+        form.key(String(cp))
+    return form.view()
+
+
+def test_form_085_echo_modes() raises:
+    """FORM-085: Password masks typed text, None hides it (goldens
+    password_bool / echo_none)."""
+    assert_equal(
+        _typed_input(1, "Password", "******"),
+        _golden("input/password_bool.stripped.golden"),
+    )
+    assert_equal(
+        _typed_input(2, "Hidden", "secret"),
+        _golden("input/echo_none.stripped.golden"),
+    )
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
