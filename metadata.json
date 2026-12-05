@@ -1,0 +1,41 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M92HFQQBKMCZNGV6FH40YGN5",
+  "strategy": "manual-commit",
+  "branch": "form-text-gaps",
+  "checkpoints_count": 6,
+  "files_touched": [
+    "src/huh/form.mojo",
+    "tests/test_form_driver.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 40,
+    "cache_creation_tokens": 12724,
+    "cache_read_tokens": 1971195,
+    "output_tokens": 5856,
+    "api_call_count": 20
+  },
+  "redaction": {
+    "replacements": 111,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 72,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 33,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
