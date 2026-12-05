@@ -1138,5 +1138,51 @@ def test_form_105_select_wraps_around() raises:
     assert_equal(f.view(), _golden("select/wrap_down_from_bottom.stripped.golden"))
 
 
+def _multi_form(limit: Int, min_selected: Int) -> Form:
+    var colors: List[String] = ["Red", "Green", "Blue", "Yellow", "Purple"]
+    var g = List[FormField]()
+    var f = FormField.multiple("k", colors)
+    f.title = "Colors"
+    f.multi.limit = limit
+    f.multi.min_selected = min_selected
+    f.err_text = "pick at least one"
+    g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    return Form(gs^)
+
+
+def test_form_131_135_multiselect_goldens() raises:
+    """FORM-131, 132, 135, 140, 144, 183: up clamps, toggles, ctrl+a selects
+    all / none (goldens basic_initial, up_clamps, two_toggled, select_all,
+    select_none)."""
+    var f = _multi_form(0, 0)
+    assert_equal(f.view(), _golden("multiselect/basic_initial.stripped.golden"))
+    f.key("up")
+    assert_equal(f.view(), _golden("multiselect/up_clamps.stripped.golden"))
+    for k in ["x", "down", "space", "down", "down"]:
+        f.key(String(k))
+    assert_equal(f.view(), _golden("multiselect/two_toggled.stripped.golden"))
+    f.key("ctrl+a")
+    assert_equal(f.view(), _golden("multiselect/select_all.stripped.golden"))
+    f.key("ctrl+a")
+    assert_equal(f.view(), _golden("multiselect/select_none.stripped.golden"))
+
+
+def test_form_132_137_multiselect_limit_and_validation() raises:
+    """FORM-132 limit refuses a third toggle; FORM-135 ctrl+a ignored with a
+    limit; FORM-137 enter with nothing selected shows the error (goldens
+    limit_2_refused, limit_ctrl_a_ignored, validation_error)."""
+    var f = _multi_form(2, 0)
+    for k in ["x", "down", "x", "down", "x"]:
+        f.key(String(k))
+    assert_equal(f.view(), _golden("multiselect/limit_2_refused.stripped.golden"))
+    f.key("ctrl+a")
+    assert_equal(f.view(), _golden("multiselect/limit_ctrl_a_ignored.stripped.golden"))
+    var g = _multi_form(0, 1)
+    g.key("enter")
+    assert_equal(g.view(), _golden("multiselect/validation_error.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

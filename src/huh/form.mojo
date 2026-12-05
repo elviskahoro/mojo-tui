@@ -819,6 +819,8 @@ struct Form(Movable):
             ctx.inline = focused.inline
             ctx.filter_set = focused.select.filter != ""
         ctx.has_limit = focused.kind == FF_MULTI and focused.multi.limit > 0
+        if focused.kind == FF_MULTI:
+            ctx.all_selected = focused.multi.count() == len(focused.multi.keys)
         var hk = HF_NOTE
         if focused.kind == FF_INPUT:
             hk = HF_INPUT
@@ -936,6 +938,9 @@ struct Form(Movable):
                 self.groups[gi][fi].multi.down()
             elif k == "space" or k == "x":
                 self.groups[gi][fi].multi.toggle()
+            elif k == "ctrl+a":
+                if self.groups[gi][fi].multi.limit == 0:  # FORM-135
+                    self.groups[gi][fi].multi.select_all_or_none()
             elif k == "enter" or k == "tab":
                 effect = 1 if self.groups[gi][fi].multi.next() == MS_NEXT_FIELD else 0
             elif k == "shift+tab":
