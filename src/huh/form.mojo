@@ -854,6 +854,9 @@ struct Form(Movable):
                 effect = (
                     2 if self.groups[gi][fi].text.key_prev() == TF_PREV_FIELD else 0
                 )
+            elif kind == FF_TEXT and (k == "alt+enter" or k == "ctrl+j"):
+                # FORM-097: the NewLine keys insert a line break.
+                _ = self.groups[gi][fi].text.type_text("\n")
             else:
                 _ = self.groups[gi][fi].text.type_text(k)
         elif kind == FF_FILE:

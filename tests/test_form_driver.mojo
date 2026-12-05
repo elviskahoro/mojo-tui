@@ -992,5 +992,35 @@ def test_form_086_char_limit_and_width() raises:
     assert_equal(form2.view(), _golden("input/width_20.stripped.golden"))
 
 
+def _text_form(title: String, limit: Int) -> Form:
+    var g = List[FormField]()
+    var f = FormField.textarea("k")
+    f.title = title
+    f.text.char_limit = limit
+    g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    return Form(gs^)
+
+
+def test_form_097_text_newline_keys_and_limit() raises:
+    """FORM-097, FORM-099: alt+enter and ctrl+j insert newlines; CharLimit
+    truncates (goldens multiline, charlimit_5)."""
+    var f = _text_form("Poem", 0)
+    for cp in String("roses are red").codepoint_slices():
+        f.key(String(cp))
+    f.key("alt+enter")
+    for cp in String("violets are blue").codepoint_slices():
+        f.key(String(cp))
+    f.key("ctrl+j")
+    for cp in String("end").codepoint_slices():
+        f.key(String(cp))
+    assert_equal(f.view(), _golden("text/multiline.stripped.golden"))
+    var g = _text_form("Five", 5)
+    for cp in String("abcdefgh").codepoint_slices():
+        g.key(String(cp))
+    assert_equal(g.view(), _golden("text/charlimit_5.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
