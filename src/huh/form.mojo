@@ -31,6 +31,7 @@ from tui.huh.screen import (
     select_lines,
     text_lines,
     wrap_bp,
+    wrap_spaces,
 )
 from tui.huh.validate import validate_min_length, validate_not_empty
 from tui.huh.accessible import (
@@ -613,12 +614,16 @@ struct Form(Movable):
             )
         elif f.kind == FF_CONFIRM:
             lines = confirm_lines(
-                f.title,
-                f.description,
+                title,
+                desc,
                 f.confirm.value,
                 f.confirm.affirmative,
                 f.confirm.negative,
             )
+            if inner > 0 and len(lines) > 0:
+                # A button row wider than the field wraps at its spaces.
+                var last = lines.pop()
+                lines.extend(wrap_spaces(last, inner))
         else:
             lines = note_lines(title, desc)
         # Wrapped titles/labels carry newlines: one row per line.
