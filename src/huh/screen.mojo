@@ -86,16 +86,32 @@ def input_lines(
     return out^
 
 
-def render_screen(fields: List[ViewField], footer: String, width: Int = 80) -> String:
+def render_screen(
+    fields: List[ViewField],
+    footer: String,
+    width: Int = 80,
+    header: String = "",
+) -> String:
+    """Group header (unpadded lines), fields, and the footer after one empty
+    line; an empty footer ends the output at the last field row."""
     var t = WidthTables()
-    var out = String()
+    var rows = List[String]()
     for i in range(len(fields)):
         if i > 0:
-            out += _spaces(width) + "\n"
+            rows.append(_spaces(width))
         var bar = "┃ " if fields[i].focused else "  "
         for ln in fields[i].lines:
-            out += bar + ln + _spaces(width - 2 - string_width(t, ln)) + "\n"
-    out += "\n" + footer
+            rows.append(bar + ln + _spaces(width - 2 - string_width(t, ln)))
+    var out = header
+    if header != "":
+        out += "\n"
+    out += String("\n").join(rows)
+    if footer != "":
+        out += "\n\n" + footer
+    elif out.endswith(" "):
+        # FORM-055: the last cell is not written (avoids a terminal scroll).
+        var trimmed = String(out[byte = 0 : out.byte_length() - 1])
+        out = trimmed^
     return out^
 
 
