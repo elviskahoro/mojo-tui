@@ -158,13 +158,14 @@ def _option_rows(
     multi: Bool,
     on_prefix: String = "✓ ",
     off_prefix: String = "• ",
+    cursor_text: String = "> ",
 ) -> List[String]:
     """FORM-114/115: cursor `> ` or spaces, then (multi) the `✓ `/`• ` prefix
     and the key; the list pads with blank rows to the total option count."""
     var out = List[String]()
     var end = len(filtered) if height <= 0 else min(len(filtered), offset + height)
     for i in range(offset, end):
-        var row = "> " if i == cursor else "  "
+        var row = cursor_text if i == cursor else "  "
         if multi:
             row += on_prefix if selected[filtered[i]] else off_prefix
         row += keys[filtered[i]]
@@ -211,6 +212,7 @@ def multiselect_lines(
     height: Int = 0,
     on_prefix: String = "✓ ",
     off_prefix: String = "• ",
+    cursor_text: String = "> ",
 ) -> List[String]:
     var out = List[String]()
     if filtering:
@@ -226,7 +228,16 @@ def multiselect_lines(
         h = max(1, len(keys) - len(out))
     out.extend(
         _option_rows(
-            keys, filtered, cursor, offset, h, selected, True, on_prefix, off_prefix
+            keys,
+            filtered,
+            cursor,
+            offset,
+            h,
+            selected,
+            True,
+            on_prefix,
+            off_prefix,
+            cursor_text,
         )
     )
     return out^
