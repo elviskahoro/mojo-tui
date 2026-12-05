@@ -61,13 +61,28 @@ struct MultiSelectState(Copyable, Movable):
                 o.append(i)
         return o^
 
+    def _opt_lines(self, i: Int) -> Int:
+        """Lines the i-th filtered option takes."""
+        return self.keys[self.filtered[i]].count("\n") + 1
+
+    def _line_start(self, i: Int) -> Int:
+        var n = 0
+        for j in range(i):
+            n += self._opt_lines(j)
+        return n
+
+    def _total_lines(self) -> Int:
+        return self._line_start(len(self.filtered))
+
     def _ensure_visible(mut self):
-        if self.height <= 0:
+        if self.height <= 0 or self.cursor >= len(self.filtered):
             return
-        if self.cursor < self.offset:
-            self.offset = self.cursor
-        elif self.cursor >= self.offset + self.height:
-            self.offset = self.cursor - self.height + 1
+        var start = self._line_start(self.cursor)
+        var rows = self._opt_lines(self.cursor)
+        if start < self.offset:
+            self.offset = start
+        elif start + rows > self.offset + self.height:
+            self.offset = start + rows - self.height
 
     def up(mut self, key: String = ""):
         """FORM-131: clamps; k is typed while filtering."""

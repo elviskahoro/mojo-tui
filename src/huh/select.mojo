@@ -41,19 +41,37 @@ struct SelectState(Copyable, Movable):
         self._update_value()
         self._ensure_visible()
 
+    def _opt_lines(self, i: Int) -> Int:
+        """Lines the i-th filtered option takes."""
+        return self.keys[self.filtered[i]].count("\n") + 1
+
+    def _line_start(self, i: Int) -> Int:
+        var n = 0
+        for j in range(i):
+            n += self._opt_lines(j)
+        return n
+
+    def _total_lines(self) -> Int:
+        return self._line_start(len(self.filtered))
+
     def _update_value(mut self):
         if self.selected >= 0 and self.selected < len(self.filtered):
             self.value = self.filtered[self.selected]
 
     def _ensure_visible(mut self):
-        """FORM-116: scroll the minimum needed."""
-        if self.selected < self.offset:
-            self.offset = self.selected
-        elif self.selected >= self.offset + self.height:
-            self.offset = self.selected - self.height + 1
+        """FORM-116: scroll the minimum needed to keep the cursor's line
+        range visible (options may span several lines)."""
+        if self.selected < 0 or self.selected >= len(self.filtered):
+            return
+        var start = self._line_start(self.selected)
+        var rows = self._opt_lines(self.selected)
+        if start < self.offset:
+            self.offset = start
+        elif start + rows > self.offset + self.height:
+            self.offset = start + rows - self.height
 
     def _max_offset(self) -> Int:
-        var m = len(self.keys) - self.height
+        var m = self._total_lines() - self.height
         if m < 0:
             return 0
         return m

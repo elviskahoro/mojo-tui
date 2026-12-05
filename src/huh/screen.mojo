@@ -158,14 +158,25 @@ def _option_rows(
 ) -> List[String]:
     """FORM-114/115: cursor `> ` or spaces, then (multi) the `✓ `/`• ` prefix
     and the key; the list pads with blank rows to the total option count."""
-    var out = List[String]()
-    var end = len(filtered) if height <= 0 else min(len(filtered), offset + height)
-    for i in range(offset, end):
-        var row = cursor_text if i == cursor else "  "
+    # Every option renders one or more lines; continuation lines of a
+    # multi-line key are indented under the first (FORM-114/220). The
+    # viewport (`offset`, `height`) counts lines.
+    var all = List[String]()
+    for i in range(len(filtered)):
+        var lead = cursor_text if i == cursor else "  "
+        var pad = _spaces(cell_width(cursor_text))
         if multi:
-            row += on_prefix if selected[filtered[i]] else off_prefix
-        row += keys[filtered[i]]
-        out.append(row)
+            var prefix = on_prefix if selected[filtered[i]] else off_prefix
+            lead += prefix
+            pad += _spaces(cell_width(prefix))
+        var first = True
+        for part in keys[filtered[i]].split("\n"):
+            all.append((lead if first else pad) + String(part))
+            first = False
+    var out = List[String]()
+    var end = len(all) if height <= 0 else min(len(all), offset + height)
+    for i in range(offset, end):
+        out.append(all[i])
     var total = len(keys) if height <= 0 else height
     while len(out) < total:
         out.append("")
