@@ -1125,5 +1125,18 @@ def test_form_119_inline_select_goldens() raises:
     assert_equal(g.view(), _golden("select/inline_no_matches.stripped.golden"))
 
 
+def test_form_105_select_wraps_around() raises:
+    """FORM-105, FORM-104, FORM-122: up on the first option wraps to the last
+    and down on the last wraps to the first (goldens basic_initial,
+    wrap_up_from_top, wrap_down_from_bottom)."""
+    var colors: List[String] = ["Red", "Green", "Blue", "Yellow", "Purple"]
+    var f = _select_form("Color", False, colors)
+    assert_equal(f.view(), _golden("select/basic_initial.stripped.golden"))
+    f.key("up")
+    assert_equal(f.view(), _golden("select/wrap_up_from_top.stripped.golden"))
+    f.key("down")
+    assert_equal(f.view(), _golden("select/wrap_down_from_bottom.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
