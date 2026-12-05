@@ -943,5 +943,28 @@ def test_form_085_echo_modes() raises:
     )
 
 
+def test_form_087_inline_input() raises:
+    """FORM-087, FORM-088: inline puts title, description and input on one
+    row (goldens inline_w40_empty / inline_w40_typed, width 40)."""
+    for typed in range(2):
+        var g = List[FormField]()
+        var f = FormField.input("k")
+        f.title = "Input "
+        f.prompt = ": "
+        f.description = "Description"
+        f.inline = True
+        g.append(f^)
+        var gs = List[List[FormField]]()
+        gs.append(g^)
+        var form = Form(gs^)
+        if typed == 1:
+            for cp in String("Huh").codepoint_slices():
+                form.key(String(cp))
+        var name = "input/inline_w40_empty.stripped.golden"
+        if typed == 1:
+            name = "input/inline_w40_typed.stripped.golden"
+        assert_equal(form.view(40), _golden(name))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
