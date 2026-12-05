@@ -1,0 +1,66 @@
+"""A form driven by key names: results, navigation, abort."""
+
+from std.testing import TestSuite, assert_equal, assert_true, assert_false
+
+from tui.huh.form import Form, FormField
+from tui.huh.nav import STATE_ABORTED, STATE_COMPLETED
+
+
+def _form() -> Form:
+    var g1 = List[FormField]()
+    var opts: List[String] = ["Soft", "Hard"]
+    g1.append(FormField.choose("shell", opts))
+    var tops: List[String] = ["Lettuce", "Corn", "Salsa"]
+    g1.append(FormField.multiple("toppings", tops))
+    var g2 = List[FormField]()
+    g2.append(FormField.input("name"))
+    g2.append(FormField.confirm_field("ok"))
+    var gs = List[List[FormField]]()
+    gs.append(g1^)
+    gs.append(g2^)
+    return Form(gs^)
+
+
+def test_form_013_full_run() raises:
+    """Select, multiselect, input and confirm through two groups."""
+    var f = _form()
+    f.key("down")
+    f.key("enter")
+    f.key("down")
+    f.key("space")
+    f.key("enter")  # leaves group 1
+    assert_equal(f.nav.index, 1)
+    f.key("A")
+    f.key("da")
+    f.key("enter")
+    f.key("y")
+    assert_true(f.done())
+    assert_equal(f.nav.state, STATE_COMPLETED)
+    assert_equal(f.nav.results.get_string("shell"), "Hard")
+    assert_equal(f.nav.results.get_string("toppings"), "Corn")
+    assert_equal(f.nav.results.get_string("name"), "Ada")
+    assert_equal(f.nav.results.get_string("ok"), "true")
+
+
+def test_form_back_does_not_store() raises:
+    """Moving back keeps earlier values but stores nothing new."""
+    var f = _form()
+    f.key("enter")
+    f.key("enter")
+    assert_equal(f.nav.index, 1)
+    f.key("shift+tab")
+    assert_equal(f.nav.index, 0)
+    assert_equal(f.nav.results.get_string("shell"), "Soft")
+
+
+def test_form_025_abort() raises:
+    """ctrl+c aborts and later keys are ignored."""
+    var f = _form()
+    f.key("ctrl+c")
+    assert_equal(f.nav.state, STATE_ABORTED)
+    f.key("enter")
+    assert_equal(f.nav.index, 0)
+
+
+def main() raises:
+    TestSuite.discover_tests[__functions_in_module()]().run()
