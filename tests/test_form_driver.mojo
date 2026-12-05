@@ -966,5 +966,31 @@ def test_form_087_inline_input() raises:
         assert_equal(form.view(40), _golden(name))
 
 
+def test_form_086_char_limit_and_width() raises:
+    """FORM-086, FORM-088: CharLimit truncates typing; a narrow form clips the
+    placeholder (goldens charlimit_5, width_20)."""
+    var g = List[FormField]()
+    var f = FormField.input("k")
+    f.title = "Code"
+    f.text.char_limit = 5
+    g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var form = Form(gs^)
+    for cp in String("abcdefgh").codepoint_slices():
+        form.key(String(cp))
+    assert_equal(form.view(), _golden("input/charlimit_5.stripped.golden"))
+    var g2 = List[FormField]()
+    var f2 = FormField.input("w")
+    f2.title = "Width"
+    f2.placeholder = "placeholder text that is quite long indeed"
+    g2.append(f2^)
+    var gs2 = List[List[FormField]]()
+    gs2.append(g2^)
+    var form2 = Form(gs2^)
+    form2.set_width(20)
+    assert_equal(form2.view(), _golden("input/width_20.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
