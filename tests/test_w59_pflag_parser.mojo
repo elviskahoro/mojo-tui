@@ -205,6 +205,18 @@ def _define_flag(mut fs: FlagSet, fl: CaseFlag) raises:
     elif fl.kind == "ipMask":
         _ = fs.add[KIPMask](fl.name, KIPMask.zero(), fl.usage, fl.short)
         _apply_default(fs, fl)
+    elif fl.kind == "tristate":
+        var allowed: List[String] = ["true", "false", "maybe"]
+        _ = fs.custom(
+            fl.name,
+            fl.default,
+            fl.usage,
+            fl.short,
+            allowed,
+            True,
+            "strconv.ParseBool: parsing {q}: invalid syntax",
+            "tristate",
+        )
     elif fl.kind == "stringSlice":
         _ = fs.add[KStringSlice](fl.name, KStringSlice.zero(), fl.usage, fl.short)
         _apply_default(fs, fl)

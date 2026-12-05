@@ -34808,6 +34808,401 @@ def w59_parse_cases() -> List[ParseCase]:
     )
     out.append(
         ParseCase(
+            "parse/upstream/tristate_explicit_false.json",
+            "tristate_explicit_false",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [
+                CaseFlag(
+                    "tristate",
+                    "tristate",
+                    "t",
+                    "false",
+                    "tristate value (true, maybe or false)",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                )
+            ],
+            [],
+            [],
+            ["--tristate=false"],
+            "",
+            ErrorExpect(
+                "",
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+            ),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("tristate", "false", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/tristate_explicit_maybe.json",
+            "tristate_explicit_maybe",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [
+                CaseFlag(
+                    "tristate",
+                    "tristate",
+                    "t",
+                    "false",
+                    "tristate value (true, maybe or false)",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                )
+            ],
+            [],
+            [],
+            ["--tristate=maybe"],
+            "",
+            ErrorExpect(
+                "",
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+            ),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("tristate", "maybe", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/tristate_explicit_nonsense.json",
+            "tristate_explicit_nonsense",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [
+                CaseFlag(
+                    "tristate",
+                    "tristate",
+                    "t",
+                    "false",
+                    "tristate value (true, maybe or false)",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                )
+            ],
+            [],
+            [],
+            ["--tristate=junk"],
+            "",
+            ErrorExpect(
+                "INVALID_VALUE",
+                (
+                    'invalid argument "junk" for "-t, --tristate" flag:'
+                    ' strconv.ParseBool: parsing "junk": invalid syntax'
+                ),
+                True,
+                "",
+                False,
+                "",
+                False,
+                "tristate",
+                True,
+                "junk",
+                True,
+                'strconv.ParseBool: parsing "junk": invalid syntax',
+                True,
+                "",
+                False,
+            ),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("tristate", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/tristate_explicit_true.json",
+            "tristate_explicit_true",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [
+                CaseFlag(
+                    "tristate",
+                    "tristate",
+                    "t",
+                    "false",
+                    "tristate value (true, maybe or false)",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                )
+            ],
+            [],
+            [],
+            ["--tristate=true"],
+            "",
+            ErrorExpect(
+                "",
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+            ),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("tristate", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/tristate_implicit_false.json",
+            "tristate_implicit_false",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [
+                CaseFlag(
+                    "tristate",
+                    "tristate",
+                    "t",
+                    "false",
+                    "tristate value (true, maybe or false)",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                )
+            ],
+            [],
+            [],
+            [],
+            "",
+            ErrorExpect(
+                "",
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+            ),
+            False,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("tristate", "false", "false", "true", False)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/tristate_implicit_true.json",
+            "tristate_implicit_true",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [
+                CaseFlag(
+                    "tristate",
+                    "tristate",
+                    "t",
+                    "false",
+                    "tristate value (true, maybe or false)",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                )
+            ],
+            [],
+            [],
+            ["--tristate"],
+            "",
+            ErrorExpect(
+                "",
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+            ),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("tristate", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/tristate_short_extra_argument.json",
+            "tristate_short_extra_argument",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [
+                CaseFlag(
+                    "tristate",
+                    "tristate",
+                    "t",
+                    "false",
+                    "tristate value (true, maybe or false)",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                )
+            ],
+            [],
+            [],
+            ["-t", "maybe"],
+            "",
+            ErrorExpect(
+                "",
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+            ),
+            False,
+            "",
+            ["maybe"],
+            -1,
+            1,
+            [FlagExpect("tristate", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
+            "parse/upstream/tristate_short_flag.json",
+            "tristate_short_flag",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [
+                CaseFlag(
+                    "tristate",
+                    "tristate",
+                    "t",
+                    "false",
+                    "tristate value (true, maybe or false)",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                )
+            ],
+            [],
+            [],
+            ["-t"],
+            "",
+            ErrorExpect(
+                "",
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+            ),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("tristate", "true", "false", "true", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
             "parse/upstream/word_sep_normalized_dash.json",
             "word_sep_normalized_dash",
             SetSpec("normalized", True, True, "error", "word_sep_dot", 1),
@@ -35072,6 +35467,10 @@ def w59_cases_for(req: String) -> List[ParseCase]:
                 or c.source == "parse/kinds/uint32/default_only.json"
                 or c.source == "parse/kinds/uint64/default_only.json"
             ):
+                out.append(c.copy())
+    if req == "FLG-027":
+        for c in all:
+            if c.source == "parse/upstream/tristate_implicit_true.json":
                 out.append(c.copy())
     if req == "FLG-042":
         for c in all:
@@ -35641,6 +36040,7 @@ def w59_cases_for(req: String) -> List[ParseCase]:
                 or c.source == "parse/short/string_required/next_text.json"
                 or c.source == "parse/short/string_required/next_value.json"
                 or c.source == "parse/upstream/bool_short_extra_argument.json"
+                or c.source == "parse/upstream/tristate_short_extra_argument.json"
             ):
                 out.append(c.copy())
     if req == "FLG-106":
@@ -36244,6 +36644,25 @@ def w59_cases_for(req: String) -> List[ParseCase]:
     if req == "FLG-152":
         for c in all:
             if c.source == "parse/upstream/test_parse_all_callback_error.json":
+                out.append(c.copy())
+    if req == "FLG-163":
+        for c in all:
+            if c.source == "parse/upstream/tristate_short_extra_argument.json":
+                out.append(c.copy())
+    if req == "FLG-164":
+        for c in all:
+            if c.source == "parse/upstream/tristate_explicit_nonsense.json":
+                out.append(c.copy())
+    if req == "FLG-165":
+        for c in all:
+            if (
+                c.source == "parse/upstream/tristate_explicit_false.json"
+                or c.source == "parse/upstream/tristate_explicit_maybe.json"
+                or c.source == "parse/upstream/tristate_explicit_true.json"
+                or c.source == "parse/upstream/tristate_implicit_false.json"
+                or c.source == "parse/upstream/tristate_implicit_true.json"
+                or c.source == "parse/upstream/tristate_short_flag.json"
+            ):
                 out.append(c.copy())
     if req == "FLG-170":
         for c in all:
