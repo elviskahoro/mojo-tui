@@ -15,7 +15,8 @@ from tui.huh.helpfooter import (
 
 
 def test_lone_fields() raises:
-    """A lone field shows Submit (first and last)."""
+    """A lone field shows Submit (first and last). Also FORM-089, FORM-098, FORM-122, FORM-144.
+    """
     assert_equal(help_footer(HF_NOTE, HelpCtx()), "enter submit")
     assert_equal(help_footer(HF_INPUT, HelpCtx()), "enter submit")
     assert_equal(

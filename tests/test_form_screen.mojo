@@ -46,7 +46,7 @@ def _one(var lines: List[String], kind: Int, ctx: HelpCtx) -> String:
 
 
 def test_confirm_screens() raises:
-    """confirm default / description / left alignment."""
+    """confirm default / description / left alignment. Also FORM-150."""
     assert_equal(
         _one(confirm_lines("Are you sure?", "", False), HF_CONFIRM, HelpCtx()),
         _golden("confirm/default.stripped.golden"),
@@ -85,7 +85,7 @@ def test_confirm_screens() raises:
 
 
 def test_input_screens() raises:
-    """input: lone focused, password-style, blurred first field."""
+    """input: lone focused, password-style, blurred first field. Also FORM-080."""
     assert_equal(
         _one(input_lines("", "", "> ", ""), HF_INPUT, HelpCtx()),
         _golden("input/default_focused.stripped.golden"),
@@ -108,7 +108,8 @@ def _colors() -> List[String]:
 
 
 def test_select_screens() raises:
-    """select: initial, cursor moved, filter active, blurred below an input."""
+    """select: initial, cursor moved, filter active, blurred below an input. Also FORM-114, FORM-115.
+    """
     var st = SelectState(_colors())
     assert_equal(
         _one(
@@ -157,7 +158,7 @@ def test_select_screens() raises:
 
 
 def test_multiselect_screen() raises:
-    """multiselect initial: nothing selected, cursor on the first row."""
+    """multiselect initial: nothing selected, cursor on the first row. Also FORM-143."""
     var keys = _colors()
     var filtered = List[Int]()
     for i in range(len(keys)):
@@ -176,7 +177,8 @@ def test_multiselect_screen() raises:
 
 
 def test_note_screens() raises:
-    """note: title only, description only, multi-line, Next, height."""
+    """note: title only, description only, multi-line, Next, height. Also FORM-157, FORM-158, FORM-159.
+    """
     assert_equal(
         _one(note_lines("Just a title", ""), HF_NOTE, HelpCtx()),
         _golden("note/title_only.stripped.golden"),
@@ -218,7 +220,8 @@ def test_error_footer_screen() raises:
 
 
 def test_text_screens() raises:
-    """text: empty, typed value, fixed rows, title/description/placeholder."""
+    """text: empty, typed value, fixed rows, title/description/placeholder. Also FORM-099.
+    """
     assert_equal(
         _one(text_lines("", "", ""), HF_TEXT, HelpCtx()),
         _golden("text/default_focused.stripped.golden"),
