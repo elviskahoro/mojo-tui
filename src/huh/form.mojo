@@ -9,6 +9,7 @@ resulting navigation. Values are exposed as strings (`Form.results`).
 
 from tui.huh.helpfooter import (
     HF_CONFIRM,
+    HF_FILE,
     HF_INPUT,
     HF_MULTI,
     HF_NOTE,
@@ -22,6 +23,7 @@ from tui.huh.screen import (
     ViewField,
     confirm_lines,
     error_footer,
+    filepicker_lines,
     input_lines,
     multiselect_lines,
     note_lines,
@@ -39,6 +41,7 @@ from tui.huh.accessible import (
     accessible_note,
     accessible_select,
 )
+from tui.huh.filepicker import FilePickerState
 from tui.huh.eval import Eval, hash_bindings
 from tui.huh.multiselect import (
     ConfirmState,
@@ -71,6 +74,7 @@ comptime FF_MULTI = 3
 comptime FF_CONFIRM = 4
 comptime FF_TEXT = 5
 comptime FF_FILE = 6
+comptime FILE_HEIGHT = 13
 
 
 struct FormField(Copyable, Movable):
@@ -95,6 +99,7 @@ struct FormField(Copyable, Movable):
     var eval_placeholder: Eval
     var dyn_options: List[String]  # option templates, `{name}` slots
     var eval_options: Eval
+    var fp: FilePickerState
     var allowed_types: List[String]  # filepicker extensions
     var reject_values: List[String]  # filepicker user validator (data)
     var echo_mode: Int  # 0 normal, 1 password, 2 none (FORM-085, 208)
@@ -121,6 +126,7 @@ struct FormField(Copyable, Movable):
         self.eval_options = Eval(4)
         self.height = 0
         self.echo_mode = 0
+        self.fp = FilePickerState.empty()
         self.allowed_types = List[String]()
         self.reject_values = List[String]()
         self.suggestions = False
@@ -504,6 +510,23 @@ struct Form(Movable):
             lines = text_lines(
                 title, f.description, f.text.value, f.placeholder, f.rows
             )
+        elif f.kind == FF_FILE:
+            if f.fp.picking:
+                lines = List[String]()
+                if f.title != "":
+                    lines.append(f.title)
+                if f.description != "" and not f.fp.touched:
+                    lines.append(f.description)
+                try:
+                    lines.extend(f.fp.rows())
+                except:
+                    pass
+                while len(lines) < FILE_HEIGHT:
+                    lines.append("")
+            else:
+                # The description row disappears once the picker was used.
+                var fdesc = String() if f.fp.touched else f.description
+                lines = filepicker_lines(f.title, fdesc, f.text.value)
         elif f.kind == FF_SELECT:
             lines = select_lines(
                 title,
@@ -653,6 +676,9 @@ struct Form(Movable):
         var h = 0
         for gi in range(len(self.groups)):
             h = max(h, self._raw_rows(gi, self.nav.groups[gi].index))
+            for f in self.groups[gi]:
+                if f.kind == FF_FILE:
+                    h = max(h, FILE_HEIGHT)  # the picker's own height
         return h
 
     def view(self, width: Int = 80, height: Int = 0) -> String:
@@ -663,9 +689,15 @@ struct Form(Movable):
         for i in range(len(self.groups[gi])):
             fields.append(self._field_view(self.groups[gi][i], i == fi))
         var focused = self.groups[gi][fi].copy()
+        var zoom = focused.kind == FF_FILE and focused.fp.picking
+        if zoom:
+            # Picking zooms the picker to the whole group (FORM-165).
+            fields = List[ViewField]()
+            fields.append(self._field_view(focused, True))
         var header = self.titles[gi]
         if self.descriptions[gi] != "":
             header += ("\n" if header != "" else "") + self.descriptions[gi]
+        var min_rows = 0 if zoom else self._group_height()
         var err = self._error_message(focused)
         if err != "":
             # FORM-052: with an error the help is hidden; the error only
@@ -690,6 +722,9 @@ struct Form(Movable):
             hk = HF_INPUT
         elif focused.kind == FF_TEXT:
             hk = HF_TEXT
+        elif focused.kind == FF_FILE:
+            hk = HF_FILE
+            ctx.picking = focused.fp.picking
         elif focused.kind == FF_SELECT:
             hk = HF_SELECT
         elif focused.kind == FF_MULTI:
@@ -697,7 +732,7 @@ struct Form(Movable):
         elif focused.kind == FF_CONFIRM:
             hk = HF_CONFIRM
         var hf = help_footer(hk, ctx, width) if self.show_help[gi] else String()
-        return render_screen(fields, hf, width, header, height, self._group_height())
+        return render_screen(fields, hf, width, header, height, min_rows)
 
     def done(self) -> Bool:
         return self.nav.state != STATE_NORMAL
@@ -732,6 +767,33 @@ struct Form(Movable):
                 )
             else:
                 _ = self.groups[gi][fi].text.type_text(k)
+        elif kind == FF_FILE:
+            if self.groups[gi][fi].fp.picking:
+                if k == "up":
+                    self.groups[gi][fi].fp.up()
+                elif k == "down":
+                    try:
+                        self.groups[gi][fi].fp.down()
+                    except:
+                        pass
+                elif k == "enter":
+                    try:
+                        if self.groups[gi][fi].fp.enter():
+                            self.groups[gi][fi].text.value = self.groups[gi][
+                                fi
+                            ].fp.selected
+                            effect = 1
+                    except:
+                        pass
+                elif k == "esc":
+                    self.groups[gi][fi].fp.esc()
+                    effect = 1
+            elif k == "enter":
+                self.groups[gi][fi].fp.open()
+            elif k == "tab":
+                effect = 1
+            elif k == "shift+tab":
+                effect = 2
         elif kind == FF_SELECT:
             if k == "up":
                 self.groups[gi][fi].select.up()

@@ -15,7 +15,7 @@ struct FileEntry(Copyable, Movable):
         self.mode = mode
 
 
-struct FilePickerState(Movable):
+struct FilePickerState(Copyable, Movable):
     var dirs: Dict[String, List[FileEntry]]
     var dir: String
     var cursor: Int
@@ -24,6 +24,7 @@ struct FilePickerState(Movable):
     var show_hidden: Bool
     var show_permissions: Bool
     var allowed_types: List[String]
+    var touched: Bool  # a key was handled after opening (hides the description)
 
     def __init__(out self, root: String, var dirs: Dict[String, List[FileEntry]]):
         self.dirs = dirs^
@@ -34,6 +35,11 @@ struct FilePickerState(Movable):
         self.show_hidden = False
         self.show_permissions = True
         self.allowed_types = List[String]()
+        self.touched = False
+
+    @staticmethod
+    def empty() -> FilePickerState:
+        return FilePickerState(".", Dict[String, List[FileEntry]]())
 
     def open(mut self):
         self.picking = True
@@ -64,11 +70,13 @@ struct FilePickerState(Movable):
         return order^
 
     def down(mut self) raises:
+        self.touched = True
         var n = len(self._listing())
         if self.cursor < n - 1:
             self.cursor += 1
 
     def up(mut self):
+        self.touched = True
         if self.cursor > 0:
             self.cursor -= 1
 
@@ -83,6 +91,7 @@ struct FilePickerState(Movable):
     def enter(mut self) raises -> Bool:
         """Open a directory or select a file; True when a file was selected
         (the field then closes and moves on)."""
+        self.touched = True
         var order = self._listing()
         if self.cursor >= len(order):
             return False
@@ -98,6 +107,7 @@ struct FilePickerState(Movable):
         return True
 
     def esc(mut self):
+        self.touched = True
         self.picking = False
 
     def rows(self) raises -> List[String]:
