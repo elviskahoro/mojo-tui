@@ -369,3 +369,69 @@ def wrap_bp(text: String, width: Int) -> String:
             line = rest
         out.append(String(line.rstrip(" ")))
     return String("\n").join(out)
+
+
+def wrap_spaces(text: String, width: Int) -> List[String]:
+    """Word wrap at space runs (leading spaces kept on the first line, a
+    run that ends a line dropped); overlong words are split by cells."""
+    var out = List[String]()
+    if width <= 0:
+        out.append(text)
+        return out^
+    # tokens: alternating space runs and words
+    var toks = List[String]()
+    var cur = String()
+    var in_space = False
+    var started = False
+    for cp in text.codepoint_slices():
+        var sp = cp == " "
+        if started and sp != in_space:
+            toks.append(cur)
+            cur = String()
+        cur += cp
+        in_space = sp
+        started = True
+    if cur != "":
+        toks.append(cur)
+    var line = String()
+    var lw = 0
+    for t in toks:
+        var tw = cell_width(String(t))
+        var is_space = t.startswith(" ")
+        if lw + tw <= width:
+            line += t
+            lw += tw
+            continue
+        if is_space:
+            # the run does not fit: end the line here, drop the run
+            out.append(String(line.rstrip(" ")))
+            line = String()
+            lw = 0
+            continue
+        if line != "":
+            out.append(String(line.rstrip(" ")))
+            line = String()
+            lw = 0
+        var rest = String(t)
+        while cell_width(rest) > width:
+            var head = String()
+            var hw = 0
+            var tail = String()
+            var done = False
+            for cp in rest.codepoint_slices():
+                var w1 = cell_width(String(cp))
+                if not done and hw + w1 <= width:
+                    head += cp
+                    hw += w1
+                else:
+                    done = True
+                    tail += cp
+            if head == "":
+                break
+            out.append(head)
+            rest = tail
+        line = rest
+        lw = cell_width(rest)
+    if line != "" or len(out) == 0:
+        out.append(String(line.rstrip(" ")))
+    return out^

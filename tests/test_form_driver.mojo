@@ -881,5 +881,34 @@ def f2_aborted() raises:
     assert_equal(f.view(), "")
 
 
+def _edge_widths_form(w: Int) -> Form:
+    var g = List[FormField]()
+    var name = FormField.input("n")
+    name.title = "Name"
+    g.append(name^)
+    var opts: List[String] = ["Alpha", "Beta"]
+    var pick = FormField.choose("p", opts)
+    pick.title = "Pick"
+    g.append(pick^)
+    var ok = FormField.confirm_field("c")
+    ok.title = "OK?"
+    g.append(ok^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.set_width(w)
+    return f^
+
+
+def test_edge_tiny_widths() raises:
+    """FORM-221: tiny widths must not crash (edge/width_*); the confirm
+    buttons wrap at their spaces."""
+    for w in [10, 5]:
+        var f = _edge_widths_form(w)
+        assert_equal(
+            f.view(), _golden("edge/width_" + String(w) + ".stripped.golden"), String(w)
+        )
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
