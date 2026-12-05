@@ -494,3 +494,27 @@ def comp_error(msg: String) raises:
 
 def comp_errorln(msg: String) raises:
     comp_debug("[Error] " + msg + "\n", True)
+
+
+# ---------------------------------------------------------------------------
+# check_err (COB-205)
+# ---------------------------------------------------------------------------
+
+
+def check_err_message(msg: String) -> String:
+    """COB-205: the line `check_err` prints; "" when there is no error."""
+    if msg == "":
+        return String()
+    return "Error: " + msg + "\n"
+
+
+def check_err(msg: String) raises:
+    """COB-205: print `Error: <msg>` to stderr and exit 1 when `msg` is
+    present. Library paths use `check_err_message` and raise instead, so
+    library-test mode never exits."""
+    if msg == "":
+        return
+    write_fd(2, check_err_message(msg))
+    from std.sys import exit
+
+    exit(1)

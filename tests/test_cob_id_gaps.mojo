@@ -3,7 +3,13 @@ fallbacks and flag completion registration errors."""
 
 from std.testing import TestSuite, assert_equal, assert_true
 
-from tui.cobra import help_template, usage_template, version_template
+from tui.cobra import (
+    check_err,
+    check_err_message,
+    help_template,
+    usage_template,
+    version_template,
+)
 from tui.cobra import (
     comp_debug_message,
     comp_debug_to,
@@ -203,6 +209,13 @@ def test_cob_178_default_templates() raises:
             " .Version}}\n"
         ),
     )
+
+
+def test_cob_205_check_err_message() raises:
+    """COB-205: Error: <msg> line; no message means no output and no exit."""
+    assert_equal(check_err_message("boom"), "Error: boom\n")
+    assert_equal(check_err_message(""), "")
+    check_err("")
 
 
 def main() raises:
