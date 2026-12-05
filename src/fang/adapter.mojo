@@ -2,6 +2,7 @@
 144, 146, 156..160, 170)."""
 
 from tui.cobra import AppState, CommandId, CommandTree
+from tui.cobra.support import FLAG_SET_BY_COBRA_ANNOTATION
 from tui.fang.help import CmdRow, FlagRow, HelpModel, usage_line
 
 
@@ -34,7 +35,18 @@ def help_model[
         var cp = tree.node(cid)
         if cp[].cmd.hidden:
             continue
-        var key = usage_line(cp[].cmd.use, tree.has_available_sub_commands(cid), False)
+        # CLI-156: `[--flags]` shows for commands that define local flags.
+        var has_local = False
+        tree.merge_persistent_flags(cid)
+        var inherited = tree.inherited_flags(cid)
+        for lf in tree.flags(cid)[].flags():
+            if FLAG_SET_BY_COBRA_ANNOTATION in lf[].annotations:
+                continue
+            if inherited[].lookup(lf[].name) == None:
+                has_local = True
+        var key = usage_line(
+            cp[].cmd.use, tree.has_available_sub_commands(cid), has_local
+        )
         m.commands.append(CmdRow(cp[].cmd.group_id, key, cp[].cmd.short))
     tree.merge_persistent_flags(id)
     var rows = List[FlagRow]()
