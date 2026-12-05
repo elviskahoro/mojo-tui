@@ -39,6 +39,19 @@ struct TextFieldState(Copyable, Movable):
     def validate(mut self):
         self.err = not self._valid()
 
+    def backspace(mut self) -> Int:
+        """Delete the last rune; any key clears the error (FORM-083)."""
+        self.err = False
+        var n = self.value.count_codepoints()
+        var keep = String()
+        var i = 0
+        for cp in self.value.codepoint_slices():
+            if i < n - 1:
+                keep += cp
+            i += 1
+        self.value = keep
+        return TF_NONE
+
     def type_text(mut self, s: String) -> Int:
         """A printable key: clears the error and edits the value."""
         self.err = False
