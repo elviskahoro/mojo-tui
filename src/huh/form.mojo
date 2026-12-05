@@ -152,7 +152,8 @@ struct Form(Movable):
         for g in groups:
             var skips = List[Bool]()
             for f in g:
-                skips.append(f.kind == FF_NOTE)
+                # FORM-045/157: a lone note is not skippable.
+                skips.append(f.kind == FF_NOTE and len(g) > 1)
             var ng = NavGroup(skips)
             for i in range(len(g)):
                 ng.keys[i] = g[i].key
