@@ -1,7 +1,8 @@
 """Embed the pflag usage goldens into tests/pflag_usage_data.mojo.
 
-Only the cases whose flag kinds the usage test can build directly (bool, int,
-string, stringToString) are embedded. Run: python3 -I tools/pflag/gen_usage_data.py
+Every case except those that need parsed arguments (print_defaults, covered by
+its own test) is embedded; each flag row has ten fields (the last two carry the
+explicit NoOptDefVal). Run: python3 -I tools/pflag/gen_usage_data.py
 """
 
 import json
@@ -9,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 USAGE = ROOT / "tests" / "goldens" / "pflag" / "usage"
-KINDS = {"bool", "int", "string", "stringToString"}
+SKIP = {"print_defaults"}
 ESCAPES = {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\t": "\\t", "\r": "\\r"}
 SPACE = 0x20
 DEL = 0x7F
@@ -33,9 +34,9 @@ def case_lines(path: Path) -> list[str]:
     """Rows: header, flags, then one (width, golden) pair per width."""
     data = json.loads(path.read_text(encoding="utf-8"))
     flags = data["input"]["flags"]
-    if not {f["kind"] for f in flags} <= KINDS:
-        return []
     name = data["input"]["name"]
+    if name in SKIP:
+        return []
     fields = [
         name,
         "1" if data["input"]["set"]["sort_flags"] else "0",
@@ -51,6 +52,8 @@ def case_lines(path: Path) -> list[str]:
             "1" if f.get("hidden") else "0",
             f.get("deprecated", ""),
             f.get("shorthand_deprecated", ""),
+            "1" if "no_opt_def_val" in f else "0",
+            f.get("no_opt_def_val", ""),
         ]
     fields.append(str(len(data["widths"])))
     for width in data["widths"]:
