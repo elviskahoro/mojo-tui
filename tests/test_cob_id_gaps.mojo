@@ -113,5 +113,35 @@ def test_cob_266_completion_group_id_stored() raises:
     assert_equal(t.node(t.root())[].completion_command_group_id, "g")
 
 
+def _runnable_tree() raises -> CommandTree[NoState]:
+    var r = Command[NoState]("app")
+    r.hooks.run = "x"
+    var t = CommandTree[NoState](r^, NoState())
+    var c1 = Command[NoState]("alpha")
+    c1.short = "first"
+    c1.hooks.run = "x"
+    _ = t.add_command(t.root(), c1^)
+    var c2 = Command[NoState]("be")
+    c2.short = "second"
+    c2.hooks.run = "x"
+    _ = t.add_command(t.root(), c2^)
+    return t^
+
+
+def test_cob_175_usage_available_commands() raises:
+    """COB-175: Available Commands pads names to the name padding; usage
+    alone adds no help flag, so no [flags] yet (the help flag is added at
+    help time, COB-187)."""
+    var t = _runnable_tree()
+    assert_equal(
+        t.usage_string(t.root()),
+        (
+            "Usage:\n  app\n  app [command]\n\nAvailable Commands:\n"
+            "  alpha       first\n  be          second\n\n"
+            'Use "app [command] --help" for more information about a command.\n'
+        ),
+    )
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
