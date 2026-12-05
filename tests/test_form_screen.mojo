@@ -2,6 +2,8 @@
 
 from std.testing import TestSuite, assert_equal
 
+from tui.huh.cellwidth import cell_width
+
 from tui.huh.helpfooter import (
     HF_CONFIRM,
     HF_INPUT,
@@ -235,6 +237,15 @@ def test_text_screens() raises:
         ),
         _golden("text/title_desc_placeholder.stripped.golden"),
     )
+
+
+def test_cell_width_fast_path_and_fallback() raises:
+    """ASCII and known single-cell symbols are counted directly; CJK falls
+    back to the width tables (2 cells each)."""
+    assert_equal(cell_width("hello"), 5)
+    assert_equal(cell_width("↑ up • ↓ down ✓"), 15)
+    assert_equal(cell_width("日本"), 4)
+    assert_equal(cell_width(""), 0)
 
 
 def main() raises:
