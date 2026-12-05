@@ -57,5 +57,24 @@ def test_cli_023_024_versions() raises:
     assert_equal(resolve_version("", "x", "v9", "1234567890"), "v9 (1234567)")
 
 
+def test_cli_100_scheme_has_17_slots() raises:
+    """CLI-100: the default colour scheme defines exactly 17 slots."""
+    assert_equal(len(default_color_scheme(True).names), 17)
+    assert_equal(len(default_color_scheme(False).names), 17)
+    assert_equal(len(ansi_color_scheme(True).names), 17)
+
+
+def test_cli_106_plain_goldens_have_no_escapes() raises:
+    """CLI-106: the non-TTY fang goldens contain zero escape bytes."""
+    var paths: List[String] = [
+        "tests/goldens/fang/w45/plain/simple/help.golden",
+        "tests/goldens/fang/w45/plain/simple/error.golden",
+        "tests/goldens/fang/version/without-version-help.golden",
+    ]
+    for p in paths:
+        with open(p, "r") as f:
+            assert_true(not ("\x1b" in f.read()))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
