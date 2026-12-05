@@ -454,6 +454,19 @@ struct Form(Movable):
             self.off_prefix = "[ ] "
         self.blurred_cursor = name != "base"
 
+    def set_height(mut self, h: Int):
+        """WithHeight: select fields get a viewport of the remaining rows
+        (the group footer takes one row beside the options)."""
+        for gi in range(len(self.groups)):
+            for fi in range(len(self.groups[gi])):
+                if self.groups[gi][fi].kind == FF_SELECT:
+                    var f = self.groups[gi][fi].copy()
+                    var head = (1 if f.title != "" else 0) + (
+                        1 if f.description != "" else 0
+                    )
+                    self.groups[gi][fi].height = h - 1
+                    self.groups[gi][fi].select.height = max(1, h - 1 - head)
+
     def set_width(mut self, w: Int):
         """WithWidth (FORM-007): fixes the width; resizes no longer apply."""
         if w > 0:
@@ -624,7 +637,7 @@ struct Form(Movable):
                 f.select.selected,
                 f.select.filtering,
                 f.select.filter,
-                0,
+                f.select.offset,
                 f.height,
                 f.inline,
             )
@@ -930,6 +943,14 @@ struct Form(Movable):
                 self.groups[gi][fi].select.clear_filter()
             elif k == "/" and not self.groups[gi][fi].select.filtering:
                 self.groups[gi][fi].select.start_filter()
+            elif k == "g" or k == "home":
+                self.groups[gi][fi].select.goto_top()
+            elif k == "G" or k == "end":
+                self.groups[gi][fi].select.goto_bottom()
+            elif k == "ctrl+d":
+                self.groups[gi][fi].select.half_page_down()
+            elif k == "ctrl+u":
+                self.groups[gi][fi].select.half_page_up()
             elif k == "up" or (inl and k == "left"):
                 self.groups[gi][fi].select.up()
             elif k == "down" or (inl and k == "right"):
