@@ -7,6 +7,8 @@ routes one key name ("enter", "tab", "shift+tab", "up", "down", "space",
 resulting navigation. Values are exposed as strings (`Form.results`).
 """
 
+from std.os import getenv
+
 from tui.huh.helpfooter import (
     HF_CONFIRM,
     HF_FILE,
@@ -227,6 +229,7 @@ struct Form(Movable):
     var hides: List[HideCondition]
     var titles: List[String]  # group titles
     var descriptions: List[String]
+    var accessible: Bool  # FORM-003: TERM=dumb turns accessible mode on
     var show_help: List[Bool]
     var show_errors: List[Bool]
     var on_prefix: String  # multiselect prefixes of the active theme
@@ -262,6 +265,12 @@ struct Form(Movable):
         self.blurred_cursor = True
         self.bindings = Dict[String, String]()
         self.binding_order = List[String]()
+        self.accessible = False
+        if getenv("TERM") == "dumb":  # FORM-003
+            self.width = 80
+            self.wrap_on = True
+            self.explicit_width = True
+            self.accessible = True
         for _ in range(len(groups)):
             self.hides.append(HideCondition())
             self.titles.append(String())

@@ -1,5 +1,6 @@
 """A form driven by key names: results, navigation, abort."""
 
+from std.os import setenv, unsetenv
 from std.testing import TestSuite, assert_equal, assert_true, assert_false
 
 from tui.huh.filepicker import FileEntry, FilePickerState
@@ -1490,6 +1491,17 @@ def test_form_130_preselect_after_options_keeps_cursor() raises:
     var pre: List[Bool] = [False, True, False, False, True]
     var g = _multi_with("Colors", five, pre)
     assert_equal(g.groups[0][0].multi.cursor, 1)
+
+
+def test_form_003_dumb_terminal() raises:
+    """FORM-003: TERM=dumb builds the form at width 80 in accessible mode."""
+    _ = setenv("TERM", "dumb", True)
+    var dumb = Form(List[List[FormField]]())
+    _ = setenv("TERM", "xterm-256color", True)
+    var normal = Form(List[List[FormField]]())
+    assert_true(dumb.accessible)
+    assert_equal(dumb.width, 80)
+    assert_false(normal.accessible)
 
 
 def main() raises:
