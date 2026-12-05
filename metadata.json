@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M921RNR8XBE69R3ZAAR51D94",
+  "strategy": "manual-commit",
+  "branch": "fang-wide-widths",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "src/fang/help.mojo",
+    "src/term/cellwidth.mojo",
+    "tests/test_cli_fang_help.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 5104,
+    "cache_read_tokens": 4253165,
+    "output_tokens": 3437,
+    "api_call_count": 6
+  },
+  "redaction": {
+    "replacements": 64,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 25,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 33,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
