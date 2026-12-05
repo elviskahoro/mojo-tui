@@ -354,5 +354,47 @@ def test_taco_journey_first_screens() raises:
     assert_equal(f.nav.results.get_string("discount"), "true")
 
 
+def _layout_form() -> Form:
+    var gs = List[List[FormField]]()
+    for i in range(1, 5):
+        var g = List[FormField]()
+        var inp = FormField.input("i" + String(i))
+        inp.title = "Group " + String(i) + " input"
+        inp.placeholder = "type here"
+        g.append(inp^)
+        var opts: List[String] = ["One", "Two"]
+        var sel = FormField.choose("s" + String(i), opts)
+        sel.title = "Group " + String(i) + " select"
+        g.append(sel^)
+        gs.append(g^)
+    var f = Form(gs^)
+    for i in range(4):
+        f.titles[i] = "Group " + String(i + 1)
+    return f^
+
+
+def test_columns_layout_goldens() raises:
+    """FORM-198: columns2 pages of groups, selected group's header/footer."""
+    var f = _layout_form()
+    assert_equal(
+        f.view_columns(2), _golden("layouts/columns2_01_group1.stripped.golden")
+    )
+    f.key("enter")
+    f.key("enter")
+    assert_equal(f.nav.index, 1)
+    assert_equal(
+        f.view_columns(2), _golden("layouts/columns2_03_group2.stripped.golden")
+    )
+    f.key("enter")
+    f.key("enter")
+    assert_equal(
+        f.view_columns(2), _golden("layouts/columns2_04_group3.stripped.golden")
+    )
+    var g = _layout_form()
+    assert_equal(
+        g.view_columns(3), _golden("layouts/columns3_01_group1.stripped.golden")
+    )
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
