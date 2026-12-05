@@ -3,6 +3,12 @@ fallbacks and flag completion registration errors."""
 
 from std.testing import TestSuite, assert_equal, assert_true
 
+from tui.cobra import (
+    comp_debug_message,
+    comp_debug_to,
+    comp_error_message,
+    completion_with_desc,
+)
 from tui.cobra import Command, CommandTree, Context, NoState, Sink
 
 
@@ -153,6 +159,22 @@ def test_cob_249_help_command_group_id() raises:
     var hid = t.node(t.root())[].help_command
     assert_equal(t.node(hid)[].cmd.group_id, "g1")
     assert_equal(t.node(hid)[].cmd.short, "Help about any command")
+
+
+def test_cob_297_300_completion_helpers() raises:
+    """COB-297: completion_with_desc joins with a tab; COB-300: debug and
+    error messages carry the [Debug] / [Error] prefixes and the debug file
+    is appended to."""
+    assert_equal(completion_with_desc("c", "d"), "c\td")
+    assert_equal(comp_debug_message("x"), "[Debug] x")
+    assert_equal(comp_error_message("x"), "[Debug] [Error] x")
+    var path = "/tmp/cob_300_debug.txt"
+    with open(path, "w") as f:
+        f.write("")
+    comp_debug_to(path, "one\n", False)
+    comp_debug_to(path, "two\n", False)
+    with open(path, "r") as f:
+        assert_equal(f.read(), "[Debug] one\n[Debug] two\n")
 
 
 def main() raises:

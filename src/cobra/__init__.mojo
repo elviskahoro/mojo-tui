@@ -29,6 +29,14 @@ from tui.cobra.support import (
     go_quote,
     rpad,
     trim_right_space,
+    comp_debug,
+    comp_debug_message,
+    comp_debug_to,
+    comp_debugln,
+    comp_error,
+    comp_error_message,
+    comp_errorln,
+    completion_with_desc,
 )
 from tui.cobra.tree import (
     BUILTIN_COMPLETION_RUN,
