@@ -97,3 +97,79 @@ def render_screen(fields: List[ViewField], footer: String, width: Int = 80) -> S
             out += bar + ln + _spaces(width - 2 - string_width(t, ln)) + "\n"
     out += "\n" + footer
     return out^
+
+
+def _option_rows(
+    keys: List[String],
+    filtered: List[Int],
+    cursor: Int,
+    offset: Int,
+    height: Int,
+    selected: List[Bool],
+    multi: Bool,
+) -> List[String]:
+    """FORM-114/115: cursor `> ` or spaces, then (multi) the `✓ `/`• ` prefix
+    and the key; the list pads with blank rows to the total option count."""
+    var out = List[String]()
+    var end = len(filtered) if height <= 0 else min(len(filtered), offset + height)
+    for i in range(offset, end):
+        var row = "> " if i == cursor else "  "
+        if multi:
+            row += "✓ " if selected[filtered[i]] else "• "
+        row += keys[filtered[i]]
+        out.append(row)
+    var total = len(keys) if height <= 0 else min(len(keys), height)
+    while len(out) < total:
+        out.append("")
+    return out^
+
+
+def select_lines(
+    title: String,
+    description: String,
+    keys: List[String],
+    filtered: List[Int],
+    cursor: Int,
+    filtering: Bool,
+    filter_text: String,
+    offset: Int = 0,
+    height: Int = 0,
+) -> List[String]:
+    var out = List[String]()
+    if filtering:
+        out.append("/" + filter_text)
+    elif title != "":
+        out.append(title)
+    if description != "":
+        out.append(description)
+    var none = List[Bool]()
+    out.extend(_option_rows(keys, filtered, cursor, offset, height, none, False))
+    return out^
+
+
+def multiselect_lines(
+    title: String,
+    description: String,
+    keys: List[String],
+    filtered: List[Int],
+    cursor: Int,
+    selected: List[Bool],
+    filtering: Bool,
+    filter_text: String,
+    offset: Int = 0,
+    height: Int = 0,
+) -> List[String]:
+    var out = List[String]()
+    if filtering:
+        out.append("/" + filter_text)
+    elif title != "":
+        out.append(title)
+    if description != "":
+        out.append(description)
+    # FORM-143: with no explicit height the viewport is the options view
+    # height minus the title and description rows (unlike Select).
+    var h = height
+    if h <= 0:
+        h = max(1, len(keys) - len(out))
+    out.extend(_option_rows(keys, filtered, cursor, offset, h, selected, True))
+    return out^
