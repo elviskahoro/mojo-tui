@@ -74,3 +74,22 @@ def gen_bash_completion(name: String) -> String:
     """COB-342 for a root command without flags, subcommands or custom
     completions (the `prog` goldens). Tree-driven functions are not ported."""
     return _render(bash_v1_template(), name, "__completeNoDesc")
+
+
+def mark_zsh_comp_positional_argument_file(
+    argument_position: Int, pattern: String = ""
+) -> String:
+    """COB-346: deprecated upstream no-op; returns success (empty error)."""
+    _ = argument_position
+    _ = pattern
+    return String()
+
+
+def mark_zsh_comp_positional_argument_words(
+    argument_position: Int, words: List[String]
+) raises -> String:
+    """COB-346: deprecated no-op; upstream panics only for position < 1,
+    which the no-op never checks (matching the Go stub)."""
+    _ = argument_position
+    _ = words
+    return String()

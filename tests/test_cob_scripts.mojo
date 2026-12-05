@@ -1,8 +1,10 @@
 """COB-340..COB-348: completion scripts against the cobra goldens."""
 
-from std.testing import TestSuite, assert_equal
+from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.cobra.scripts import (
+    mark_zsh_comp_positional_argument_file,
+    mark_zsh_comp_positional_argument_words,
     gen_bash_completion,
     gen_bash_completion_v2,
     gen_fish_completion,
@@ -151,6 +153,16 @@ def test_cob_344_bash_v1_traverse_children() raises:
     sub.hooks.run = "x"
     _ = t.add_command(root, sub^)
     assert_equal(gen_bash_completion_tree(t), _read("tree-bashv1-traverse.golden"))
+
+
+def test_cob_350_debug_file_variable_and_346_noops() raises:
+    """COB-350: every script reads BASH_COMP_DEBUG_FILE; COB-346: the
+    deprecated zsh helpers do nothing and report success."""
+    var names: List[String] = ["bash-v2", "zsh", "fish", "powershell", "bash-v1"]
+    for n in names:
+        assert_true("BASH_COMP_DEBUG_FILE" in _gen(String(n), "prog"), String(n))
+    assert_equal(mark_zsh_comp_positional_argument_file(1, "*.go"), "")
+    assert_equal(mark_zsh_comp_positional_argument_words(1, List[String]()), "")
 
 
 def main() raises:
