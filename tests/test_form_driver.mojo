@@ -1336,5 +1336,70 @@ def test_form_105_108_select_paging_goldens() raises:
             )
 
 
+def test_form_131_143_multiselect_paging_goldens() raises:
+    """FORM-131, 143: with a form height the MultiSelect pages like Select
+    (goldens multiselect/page_h5_*, page_h10_*)."""
+    var opts: List[String] = [
+        "Qux",
+        "Quux",
+        "Foo",
+        "Bar",
+        "Baz",
+        "Corge",
+        "Grault",
+        "Garply",
+        "Waldo",
+        "Fred",
+        "Plugh",
+        "Xyzzy",
+        "Thud",
+        "Norf",
+        "Blip",
+        "Flob",
+        "Zorp",
+        "Smurf",
+        "Bloop",
+        "Ping",
+    ]
+    var heights: List[Int] = [5, 10]
+    for h in heights:
+        var f = _multi_with("Choose", opts, List[Bool]())
+        f.set_height(h)
+        var keys: List[String] = [
+            "",
+            "G",
+            "g",
+            "ctrl+d",
+            "ctrl+u",
+            "ctrl+d",
+            "end",
+            "home",
+        ]
+        var counts: List[Int] = [0, 1, 1, 1, 10, 10, 1, 1]
+        var names: List[String] = [
+            "01_initial",
+            "02_G_bottom",
+            "03_g_top",
+            "04_ctrl_d",
+            "05_ctrl_u_x10",
+            "06_ctrl_d_x10",
+            "07_end",
+            "08_home",
+        ]
+        for i in range(len(keys)):
+            for _ in range(counts[i]):
+                f.key(keys[i])
+            assert_equal(
+                f.view(),
+                _golden(
+                    "multiselect/page_h"
+                    + String(h)
+                    + "_"
+                    + names[i]
+                    + ".stripped.golden"
+                ),
+            )
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
