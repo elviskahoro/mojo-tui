@@ -551,6 +551,19 @@ struct Form(Movable):
                     shown += "*"
             elif f.text.value != "" and f.echo_mode == 2:
                 shown = String()
+            if f.text.value == "" and f.placeholder != "" and self.width > 0:
+                # FORM-088: the input is w - frame - prompt - 1 wide plus
+                # the cursor cell; a longer placeholder is clipped.
+                var room = self.width - 2 - cell_width(f.prompt)
+                var clipped = String()
+                var used = 0
+                for cp in shown.codepoint_slices():
+                    var cw = cell_width(String(cp))
+                    if used + cw > room:
+                        break
+                    clipped += cp
+                    used += cw
+                shown = clipped
             if f.text.value == "" and f.placeholder != "":
                 # Upstream pads a placeholder with a NUL per extra cell of
                 # its wide characters (textinput quirk, kept for parity).
