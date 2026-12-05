@@ -646,5 +646,33 @@ def test_accessible_select_and_multiselect_validators() raises:
     assert_equal(f2.groups[0][0].value(), "y")
 
 
+def test_accessible_password_and_timeout_errors() raises:
+    """FORM-022/208: password echo modes need a tty; a timeout is refused
+    before any prompt."""
+    var g = List[FormField]()
+    var pw = FormField.input("pw")
+    pw.title = "Password"
+    pw.echo_mode = 1
+    g.append(pw^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    var out = String()
+    assert_equal(f.run_accessible("secret\n", out), "password asking needs a tty")
+    assert_equal(out, "")
+    assert_equal(f.groups[0][0].value(), "")
+    var h = List[FormField]()
+    h.append(FormField.input("x"))
+    var hs = List[List[FormField]]()
+    hs.append(h^)
+    var f2 = Form(hs^)
+    var out2 = String()
+    assert_equal(
+        f2.run_accessible("", out2, True),
+        "timeout is not supported in accessible mode",
+    )
+    assert_equal(out2, "")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
