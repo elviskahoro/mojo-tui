@@ -822,5 +822,33 @@ def test_window_size_and_wrap_goldens() raises:
     assert_equal(k.view(), _golden("edge/wrap_breakpoints_w16.stripped.golden"))
 
 
+def test_edge_unicode_goldens() raises:
+    """FORM-220: CJK, emoji and combining marks (edge/unicode_*)."""
+    var g = List[FormField]()
+    var opts: List[String] = ["日本語", "中文", "한국어", "emoji 🎉🚀", "cafe" + chr(0x301)]
+    var sel = FormField.choose("l", opts)
+    sel.title = "言語を選択"
+    g.append(sel^)
+    var inp = FormField.input("u")
+    inp.title = "Ünïcödé"
+    inp.placeholder = "名前"
+    g.append(inp^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.set_width(30)
+    assert_equal(f.view(), _golden("edge/unicode_select.stripped.golden"))
+    var n = List[FormField]()
+    var note = FormField.note()
+    note.title = "折り返しのテスト"
+    note.description = "これは非常に長い説明で、狭い幅で折り返されるはずです。emoji 🎉 も含みます。"
+    n.append(note^)
+    var ns = List[List[FormField]]()
+    ns.append(n^)
+    var g2 = Form(ns^)
+    g2.set_width(24)
+    assert_equal(g2.view(), _golden("edge/unicode_wrap_w24.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
