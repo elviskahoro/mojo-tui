@@ -278,7 +278,7 @@ struct Form(Movable):
             lines = note_lines(f.title, f.description)
         return ViewField(lines^, focused)
 
-    def view(self, width: Int = 80) -> String:
+    def view(self, width: Int = 80, height: Int = 0) -> String:
         """The plain screen of the current group (FORM-050..055 subset)."""
         var gi = self.nav.index
         var fi = self.nav.groups[gi].index
@@ -294,7 +294,7 @@ struct Form(Movable):
             # FORM-052: with an error the help is hidden; the error only
             # shows when show_errors is on.
             var msg = error_footer(err) if self.show_errors[gi] else String()
-            return render_screen(fields, msg, width, header)
+            return render_screen(fields, msg, width, header, height)
         var pos = self.nav.position(gi, fi)
         var ctx = HelpCtx(pos.is_first(), pos.is_last())
         ctx.filtering = (
@@ -311,7 +311,7 @@ struct Form(Movable):
         elif focused.kind == FF_CONFIRM:
             hk = HF_CONFIRM
         var hf = help_footer(hk, ctx, width) if self.show_help[gi] else String()
-        return render_screen(fields, hf, width, header)
+        return render_screen(fields, hf, width, header, height)
 
     def done(self) -> Bool:
         return self.nav.state != STATE_NORMAL

@@ -244,5 +244,22 @@ def test_skip_goldens() raises:
     assert_equal(f.view(25), _golden("navigation/skip_02_second.stripped.golden"))
 
 
+def test_scroll_goldens() raises:
+    """FORM-054: eight inputs in a 12-row window follow the focus."""
+    var g = List[FormField]()
+    for i in range(8):
+        var f = FormField.input("f" + String(i + 1))
+        f.title = "Field " + String(i + 1)
+        g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.nav.groups[0].index = 0
+    assert_equal(f.view(60, 12), _golden("navigation/scroll_01_top.stripped.golden"))
+    for _ in range(6):
+        f.key("enter")
+    assert_equal(f.view(60, 12), _golden("navigation/scroll_02_field7.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
