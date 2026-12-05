@@ -79,3 +79,48 @@ struct TextFieldState(Copyable, Movable):
         """FORM-084/100: store the value and validate it into `err`."""
         self.focused = False
         self.validate()
+
+
+# ---------------------------------------------------------------------------
+# External editor (FORM-094, FORM-095): the pure parts. Starting the process
+# and the temp-file round trip belong to the program loop.
+# ---------------------------------------------------------------------------
+
+comptime DEFAULT_EDITOR = "nano"
+comptime DEFAULT_EDITOR_EXTENSION = "md"
+
+
+def get_editor(editor_env: String) -> Tuple[String, List[String]]:
+    """`$EDITOR` split on whitespace: first word the command, the rest its
+    arguments; nano when unset or blank (huh getEditor)."""
+    var words = List[String]()
+    for w in editor_env.split():
+        words.append(String(w))
+    if len(words) == 0:
+        return (String(DEFAULT_EDITOR), List[String]())
+    var args = List[String]()
+    for i in range(1, len(words)):
+        args.append(words[i])
+    var cmd = words[0]
+    return (cmd, args^)
+
+
+def editor_file_pattern(extension: String) -> String:
+    """FORM-094/095: the temp file pattern `*.<ext>` with one leading `.`
+    stripped from the extension."""
+    var ext = extension
+    if extension.startswith("."):
+        var tail = String(extension[byte=1:])
+        ext = tail
+    return "*." + ext
+
+
+def editor_argv(cmd: String, args: List[String], path: String) -> List[String]:
+    """FORM-095: the process line: the command, its arguments, then the
+    temp file."""
+    var out = List[String]()
+    out.append(cmd)
+    for a in args:
+        out.append(a)
+    out.append(path)
+    return out^

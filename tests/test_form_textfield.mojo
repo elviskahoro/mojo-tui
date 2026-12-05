@@ -3,6 +3,9 @@
 from std.testing import TestSuite, assert_equal, assert_true, assert_false
 
 from tui.huh.textfield import (
+    editor_argv,
+    editor_file_pattern,
+    get_editor,
     TextFieldState,
     TF_INPUT,
     TF_TEXT,
@@ -66,6 +69,23 @@ def test_form_char_limit_counts_runes() raises:
     f.char_limit = 3
     _ = f.type_text("日本語です")
     assert_equal(f.value, "日本語")
+
+
+def test_form_094_095_editor_helpers() raises:
+    """FORM-094: $EDITOR words, nano by default, a leading `.` stripped from
+    the extension; FORM-095: the process line ends with the temp file."""
+    var e = get_editor("code -w --new")
+    assert_equal(e[0], "code")
+    assert_equal(len(e[1]), 2)
+    assert_equal(e[1][0], "-w")
+    var d = get_editor("")
+    assert_equal(d[0], "nano")
+    assert_equal(len(d[1]), 0)
+    assert_equal(editor_file_pattern(".md"), "*.md")
+    assert_equal(editor_file_pattern("txt"), "*.txt")
+    var argv = editor_argv("vim", e[1], "/tmp/x.md")
+    assert_equal(len(argv), 4)
+    assert_equal(argv[3], "/tmp/x.md")
 
 
 def main() raises:
