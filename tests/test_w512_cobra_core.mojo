@@ -2430,8 +2430,10 @@ def test_COB_152_unknown_flag_in_group() raises:
 
 
 def test_COB_280_292_complete_goldens() raises:
-    """COB-280..297: every complete/** golden runs through `__complete`;
-    failures are listed together (and must match COMPLETE_KNOWN_FAILURES)."""
+    """COB-280..297, COB-320..323: every complete/** golden runs through
+    `__complete` (active-help rows such as `_activeHelp_ choose a mode` in
+    second_mode_value included); failures are listed together (and must
+    match COMPLETE_KNOWN_FAILURES)."""
     var fxs = w512_fixtures()
     var failed = List[String]()
     var ran = 0
