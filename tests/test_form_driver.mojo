@@ -838,6 +838,12 @@ def test_edge_unicode_goldens() raises:
     var f = Form(gs^)
     f.set_width(30)
     assert_equal(f.view(), _golden("edge/unicode_select.stripped.golden"))
+    f.key("down")
+    f.key("down")
+    f.key("down")
+    f.key("enter")
+    f.key("e" + chr(0x301) + "té 日本")
+    assert_equal(f.view(), _golden("edge/unicode_input.stripped.golden"))
     var n = List[FormField]()
     var note = FormField.note()
     note.title = "折り返しのテスト"
