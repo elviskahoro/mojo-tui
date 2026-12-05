@@ -876,11 +876,18 @@ struct CommandTree[S: AppState](Movable):
         """COB-186 (W5.14): stored; executing it raises
         TEMPLATE_UNSUPPORTED until the template engine exists."""
         var np = self.node(id)
-        np[].help_template = Optional[String](template)
+        # COB-183: an empty template clears the custom one.
+        if template == "":
+            np[].help_template = Optional[String](None)
+        else:
+            np[].help_template = Optional[String](template)
 
     def set_usage_template(mut self, id: CommandId, template: String) raises:
         var np = self.node(id)
-        np[].usage_template = Optional[String](template)
+        if template == "":
+            np[].usage_template = Optional[String](None)
+        else:
+            np[].usage_template = Optional[String](template)
 
     def set_version_template(mut self, id: CommandId, template: String) raises:
         var np = self.node(id)
@@ -1288,15 +1295,19 @@ struct CommandTree[S: AppState](Movable):
         """COB-151 (support for COB-092/COB-118; formal tests in W5.13):
         annotate on the full set."""
         var fs = self.flags(id)
-        _ = fs[].set_annotation(
+        var err = fs[].set_annotation(
             name, BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION, [String("true")]
         )
+        if err != None:
+            raise Error(err.value().message())
 
     def mark_persistent_flag_required(mut self, id: CommandId, name: String) raises:
         var fs = self.persistent_flags(id)
-        _ = fs[].set_annotation(
+        var err = fs[].set_annotation(
             name, BASH_COMP_ONE_REQUIRED_FLAG_ANNOTATION, [String("true")]
         )
+        if err != None:
+            raise Error(err.value().message())
 
     # -- writers --------------------------------------------------------------
 

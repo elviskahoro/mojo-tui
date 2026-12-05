@@ -1,0 +1,74 @@
+"""COB-151, 183, 200, 296: required-flag errors, clearing templates, writer
+fallbacks and flag completion registration errors."""
+
+from std.testing import TestSuite, assert_equal, assert_true
+
+from tui.cobra import Command, CommandTree, NoState, Sink
+
+
+def _tree() raises -> CommandTree[NoState]:
+    return CommandTree[NoState](Command[NoState]("app")^, NoState())
+
+
+def test_cob_151_mark_required_unknown_flag() raises:
+    """COB-151: marking an unknown flag required returns pflag's error."""
+    var t = _tree()
+    _ = t.flags(t.root())[].string("known", "", "k")
+    t.mark_flag_required(t.root(), "known")
+    var failed = False
+    try:
+        t.mark_flag_required(t.root(), "nope")
+    except e:
+        failed = True
+        assert_true("nope" in String(e))
+    assert_true(failed)
+    failed = False
+    try:
+        t.mark_persistent_flag_required(t.root(), "nope")
+    except e:
+        failed = True
+    assert_true(failed)
+
+
+def test_cob_183_empty_template_clears() raises:
+    """COB-183: set_*_template("") falls back to the default rendering."""
+    var t = _tree()
+    t.node(t.root())[].cmd.short = "short text"
+    t.set_help_template(t.root(), "CUSTOM {{.Short}}")
+    t.set_help_template(t.root(), "")
+    assert_true(t.node(t.root())[].help_template == None)
+    t.set_usage_template(t.root(), "X")
+    t.set_usage_template(t.root(), "")
+    assert_true(t.node(t.root())[].usage_template == None)
+
+
+def test_cob_200_nearest_writer() raises:
+    """COB-200: out_or_stdout walks up to the nearest set writer."""
+    var t = _tree()
+    var child = t.add_command(t.root(), Command[NoState]("child")^)
+    var buf = Sink.to_buffer()
+    t.set_out(t.root(), buf)
+    t.out_or_stdout(child).write("hello")
+    assert_equal(buf.text(), "hello")
+
+
+def test_cob_296_flag_completion_registration() raises:
+    """COB-296: unknown flag and double registration messages."""
+    var t = _tree()
+    _ = t.flags(t.root())[].string("mode", "", "m")
+    t.register_flag_completion(t.root(), "mode", "fixed|0|a")
+    var msgs = List[String]()
+    try:
+        t.register_flag_completion(t.root(), "mode", "fixed|0|b")
+    except e:
+        msgs.append(String(e))
+    try:
+        t.register_flag_completion(t.root(), "nope", "fixed|0|b")
+    except e:
+        msgs.append(String(e))
+    assert_equal(msgs[0], "RegisterFlagCompletionFunc: flag 'mode' already registered")
+    assert_equal(msgs[1], "RegisterFlagCompletionFunc: flag 'nope' does not exist")
+
+
+def main() raises:
+    TestSuite.discover_tests[__functions_in_module()]().run()
