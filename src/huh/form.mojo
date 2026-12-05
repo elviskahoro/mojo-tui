@@ -459,6 +459,12 @@ struct Form(Movable):
         (the group footer takes one row beside the options)."""
         for gi in range(len(self.groups)):
             for fi in range(len(self.groups[gi])):
+                if self.groups[gi][fi].kind == FF_MULTI:
+                    var m = self.groups[gi][fi].copy()
+                    var mhead = (1 if m.title != "" else 0) + (
+                        1 if m.description != "" else 0
+                    )
+                    self.groups[gi][fi].multi.height = max(1, h - 1 - mhead)
                 if self.groups[gi][fi].kind == FF_SELECT:
                     var f = self.groups[gi][fi].copy()
                     var head = (1 if f.title != "" else 0) + (
@@ -654,8 +660,8 @@ struct Form(Movable):
                 f.multi.on,
                 f.multi.filtering,
                 f.multi.filter,
-                0,
-                0,
+                f.multi.offset,
+                f.multi.height,
                 self.on_prefix,
                 self.off_prefix,
                 "> " if (focused or self.blurred_cursor) else "  ",
@@ -990,6 +996,14 @@ struct Form(Movable):
                 self.groups[gi][fi].multi.filtering = True
             elif k == "space" or k == "x":
                 self.groups[gi][fi].multi.toggle()
+            elif k == "g" or k == "home":
+                self.groups[gi][fi].multi.goto_top()
+            elif k == "G" or k == "end":
+                self.groups[gi][fi].multi.goto_bottom()
+            elif k == "ctrl+d":
+                self.groups[gi][fi].multi.half_page_down()
+            elif k == "ctrl+u":
+                self.groups[gi][fi].multi.half_page_up()
             elif k == "ctrl+a":
                 if self.groups[gi][fi].multi.limit == 0:  # FORM-135
                     self.groups[gi][fi].multi.select_all_or_none()

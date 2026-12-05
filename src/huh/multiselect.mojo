@@ -20,6 +20,8 @@ struct MultiSelectState(Copyable, Movable):
     var filter: String
     var err: Bool
     var min_selected: Int  # validator as data: fail below this many
+    var offset: Int  # viewport y offset (FORM-131/143)
+    var height: Int  # option rows in the viewport; 0 = all
 
     def __init__(out self, keys: List[String], preselected: List[Bool]):
         """FORM-130: cursor starts on the first selected option."""
@@ -41,6 +43,8 @@ struct MultiSelectState(Copyable, Movable):
         self.filter = String()
         self.err = False
         self.min_selected = 0
+        self.offset = 0
+        self.height = 0
 
     def count(self) -> Int:
         var n = 0
@@ -57,16 +61,46 @@ struct MultiSelectState(Copyable, Movable):
                 o.append(i)
         return o^
 
+    def _ensure_visible(mut self):
+        if self.height <= 0:
+            return
+        if self.cursor < self.offset:
+            self.offset = self.cursor
+        elif self.cursor >= self.offset + self.height:
+            self.offset = self.cursor - self.height + 1
+
     def up(mut self, key: String = ""):
         """FORM-131: clamps; k is typed while filtering."""
         if self.filtering and key == "k":
             return
         self.cursor = max(self.cursor - 1, 0)
+        self._ensure_visible()
 
     def down(mut self, key: String = ""):
         if self.filtering and key == "j":
             return
         self.cursor = min(self.cursor + 1, len(self.filtered) - 1)
+        self._ensure_visible()
+
+    def goto_top(mut self):
+        if self.filtering:
+            return
+        self.cursor = 0
+        self.offset = 0
+
+    def goto_bottom(mut self):
+        if self.filtering:
+            return
+        self.cursor = max(len(self.filtered) - 1, 0)
+        self._ensure_visible()
+
+    def half_page_up(mut self):
+        self.cursor = max(self.cursor - self.height // 2, 0)
+        self._ensure_visible()
+
+    def half_page_down(mut self):
+        self.cursor = min(self.cursor + self.height // 2, len(self.filtered) - 1)
+        self._ensure_visible()
 
     def toggle(mut self):
         """FORM-132/133/134: not while filtering; limit refuses turning on."""
