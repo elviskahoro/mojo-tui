@@ -313,3 +313,57 @@ def filepicker_lines(title: String, description: String, value: String) -> List[
         out.append(description)
     out.append(value if value != "" else "No file selected.")
     return out^
+
+
+def _is_break(cp: String) -> Bool:
+    return cp == "," or cp == "." or cp == "-" or cp == ";" or cp == " "
+
+
+def wrap_bp(text: String, width: Int) -> String:
+    """FORM-058: greedy word wrap at the breakpoints `,.-; ` (the break stays
+    with the preceding chunk; a space at a line end is dropped). Returns the
+    lines joined with newlines."""
+    if width <= 0:
+        return text
+    var out = List[String]()
+    for raw in text.split("\n"):
+        var chunks = List[String]()
+        var cur = String()
+        for cp in String(raw).codepoint_slices():
+            cur += cp
+            if _is_break(String(cp)):
+                chunks.append(cur)
+                cur = String()
+        if cur != "":
+            chunks.append(cur)
+        var line = String()
+        for c in chunks:
+            var candidate = line + c
+            var cw = cell_width(String(candidate.rstrip(" ")))
+            if cw <= width:
+                line = candidate
+                continue
+            if line != "":
+                out.append(String(line.rstrip(" ")))
+                line = String()
+            var rest = String(c)
+            while cell_width(String(rest.rstrip(" "))) > width:
+                var head = String()
+                var hw = 0
+                var tail = String()
+                var done = False
+                for cp in rest.codepoint_slices():
+                    var w1 = cell_width(String(cp))
+                    if not done and hw + w1 <= width:
+                        head += cp
+                        hw += w1
+                    else:
+                        done = True
+                        tail += cp
+                if head == "":
+                    break
+                out.append(head)
+                rest = tail
+            line = rest
+        out.append(String(line.rstrip(" ")))
+    return String("\n").join(out)
