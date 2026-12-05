@@ -5,6 +5,8 @@ Pure data port of huh's Form/Group selectors. Commands become return codes
 set it right before navigating), and fields are reduced to their `skip` flag.
 """
 
+from tui.huh.results import Results
+
 comptime NAV_NONE = 0
 comptime NAV_NEXT_GROUP = 1
 comptime NAV_PREV_GROUP = 2
@@ -23,6 +25,8 @@ struct NavGroup(Copyable, Movable):
     var focused: Int  # field index last focused, -1 none
     var blur_count: Int
     var focus_count: Int
+    var keys: List[String]  # field keys (FORM-013)
+    var values: List[String]  # current field values (string stand-in)
 
     def __init__(out self, skips: List[Bool]):
         self.skips = skips.copy()
@@ -33,6 +37,11 @@ struct NavGroup(Copyable, Movable):
         self.focused = -1
         self.blur_count = 0
         self.focus_count = 0
+        self.keys = List[String]()
+        self.values = List[String]()
+        for _ in range(len(skips)):
+            self.keys.append(String())
+            self.values.append(String())
 
     def is_hidden(self) -> Bool:
         """FORM-038: no fields, or the hide flag."""
@@ -131,6 +140,7 @@ struct FormNav(Copyable, Movable):
     var state: Int
     var quitting: Bool
     var aborted: Bool
+    var results: Results
 
     def __init__(out self, var groups: List[NavGroup]):
         self.groups = groups^
@@ -138,6 +148,7 @@ struct FormNav(Copyable, Movable):
         self.state = STATE_NORMAL
         self.quitting = False
         self.aborted = False
+        self.results = Results()
 
     def init(mut self) -> Bool:
         """FORM-018/019. Returns True when a `nextGroup` must follow because
@@ -194,6 +205,13 @@ struct FormNav(Copyable, Movable):
         """FORM-017: group action, then the form reacts to the result."""
         if self.state != STATE_NORMAL or len(self.groups) == 0:
             return NAV_NONE
+        # FORM-013/014: nextField stores the focused field's value under its
+        # key (the empty key included); moving backwards never stores.
+        var gi = self.groups[self.index].index
+        if len(self.groups[self.index].skips) > 0:
+            self.results.set_string(
+                self.groups[self.index].keys[gi], self.groups[self.index].values[gi]
+            )
         var a = self.groups[self.index].next_field()
         if a == NAV_NEXT_GROUP:
             return self.next_group()
