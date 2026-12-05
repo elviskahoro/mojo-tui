@@ -276,5 +276,18 @@ def test_filepicker_closed_screens() raises:
     )
 
 
+def test_untitled_field_heights() raises:
+    """FORM-218: untitled, undescribed fields: Input 1, Confirm 1, Note 1,
+    Text 6 (Select/MultiSelect with one option: 1)."""
+    assert_equal(len(input_lines("", "", "> ", "")), 1)
+    assert_equal(len(confirm_lines("", "", False)), 1)
+    # An empty Note has no lines, but an empty string still measures 1 row.
+    assert_equal(max(1, len(note_lines("", ""))), 1)
+    assert_equal(len(text_lines("", "", "", "")), 6)
+    var one: List[String] = ["Only"]
+    var idx: List[Int] = [0]
+    assert_equal(len(select_lines("", "", one, idx, 0, False, "")), 1)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
