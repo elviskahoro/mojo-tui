@@ -75,6 +75,7 @@ struct FormField(Copyable, Movable):
     var placeholder: String
     var err_text: String  # message for select/multiselect/confirm validators
     var limit_hint: Int
+    var rows: Int  # text field rows
 
     def __init__(out self, kind: Int, key: String):
         self.kind = kind
@@ -85,6 +86,7 @@ struct FormField(Copyable, Movable):
         self.placeholder = String()
         self.err_text = String()
         self.limit_hint = 0
+        self.rows = 6
         self.text = TextFieldState()
         self.select = SelectState(List[String]())
         self.multi = MultiSelectState(List[String](), List[Bool]())
@@ -169,6 +171,7 @@ struct Form(Movable):
     var show_errors: List[Bool]
     var on_prefix: String  # multiselect prefixes of the active theme
     var off_prefix: String
+    var blurred_cursor: Bool  # multiselect cursor shown while blurred
 
     def __init__(out self, var groups: List[List[FormField]]):
         var ngs = List[NavGroup]()
@@ -188,6 +191,7 @@ struct Form(Movable):
         self.show_errors = List[Bool]()
         self.on_prefix = "✓ "
         self.off_prefix = "• "
+        self.blurred_cursor = True
         for _ in range(len(groups)):
             self.hides.append(HideCondition())
             self.titles.append(String())
@@ -200,14 +204,16 @@ struct Form(Movable):
         _ = self.nav.init()
 
     def set_theme(mut self, name: String):
-        """FORM-140: Charm/Catppuccin use `✓ `/`• `; Base, Dracula and Base16
-        use `[•] `/`[ ] `."""
-        if name == "charm" or name == "catppuccin":
+        """FORM-140 (from the themes goldens): only Charm uses `✓ `/`• `;
+        every other theme uses `[•] `/`[ ] `. Base hides the multiselect
+        cursor while the field is blurred."""
+        if name == "charm":
             self.on_prefix = "✓ "
             self.off_prefix = "• "
         else:
             self.on_prefix = "[•] "
             self.off_prefix = "[ ] "
+        self.blurred_cursor = name != "base"
 
     def set_hide(mut self, group: Int, cond: HideCondition):
         self.hides[group] = HideCondition(cond.key, cond.value, cond.negate)
@@ -283,7 +289,9 @@ struct Form(Movable):
             var shown = f.text.value if f.text.value != "" else f.placeholder
             lines = input_lines(title, f.description, f.prompt, shown)
         elif f.kind == FF_TEXT:
-            lines = text_lines(title, f.description, f.text.value, f.placeholder)
+            lines = text_lines(
+                title, f.description, f.text.value, f.placeholder, f.rows
+            )
         elif f.kind == FF_SELECT:
             lines = select_lines(
                 title,
@@ -308,6 +316,7 @@ struct Form(Movable):
                 0,
                 self.on_prefix,
                 self.off_prefix,
+                "> " if (focused or self.blurred_cursor) else "  ",
             )
         elif f.kind == FF_CONFIRM:
             lines = confirm_lines(

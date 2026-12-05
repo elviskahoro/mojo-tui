@@ -2,6 +2,7 @@
 
 from std.testing import TestSuite, assert_equal, assert_true, assert_false
 
+from tui.huh.select import SelectState
 from tui.huh.form import Form, FormField, HideCondition
 from tui.huh.nav import STATE_ABORTED, STATE_COMPLETED
 
@@ -436,7 +437,68 @@ def test_theme_multiselect_prefixes() raises:
     f.set_theme("dracula")
     assert_true("[•] Cheese" in f.view())
     f.set_theme("catppuccin")
-    assert_true("✓ Cheese" in f.view())
+    assert_true("[•] Cheese" in f.view())
+
+
+def _reference_form(theme: String) -> Form:
+    var g = List[FormField]()
+    var note = FormField.note()
+    note.title = "Theme preview"
+    note.description = "A reference form for every theme."
+    g.append(note^)
+    var name = FormField.input("name")
+    name.title = "Name"
+    name.description = "Your name."
+    name.placeholder = "Jane"
+    name.text.min_len = 1
+    g.append(name^)
+    var colors: List[String] = ["Red", "Green", "Blue"]
+    var color = FormField.choose("color", colors)
+    color.select = SelectState(colors, 1)
+    color.title = "Color"
+    g.append(color^)
+    var tops: List[String] = ["Cheese", "Olives", "Peppers"]
+    var top = FormField.multiple("toppings", tops)
+    top.title = "Toppings"
+    top.multi.on[0] = True
+    g.append(top^)
+    var notes = FormField.textarea("notes")
+    notes.title = "Notes"
+    notes.placeholder = "Anything else?"
+    notes.rows = 2
+    g.append(notes^)
+    var agree = FormField.confirm_field("agree")
+    agree.title = "Agree?"
+    g.append(agree^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.titles[0] = "Order"
+    f.descriptions[0] = "Fill in the details."
+    f.set_theme(theme)
+    return f^
+
+
+def test_themes_reference_form() raises:
+    """themes goldens 03..07: the reference form, charm and base, dark."""
+    for theme in ["charm", "base", "dracula", "catppuccin", "base16"]:
+        var f = _reference_form(theme)
+        var p = String("themes/") + theme + "_dark_"
+        f.key("enter")
+        assert_equal(f.view(60, 24), _golden(p + "03_input_error.stripped.golden"))
+        f.key("Jo")
+        f.key("enter")
+        assert_equal(f.view(60, 24), _golden(p + "04_select_focused.stripped.golden"))
+        f.key("enter")
+        f.key("down")
+        assert_equal(
+            f.view(60, 24), _golden(p + "05_multiselect_focused.stripped.golden")
+        )
+        f.key("enter")
+        f.key("hi")
+        assert_equal(f.view(60, 24), _golden(p + "06_text_focused.stripped.golden"))
+        f.key("tab")
+        assert_equal(f.view(60, 24), _golden(p + "07_confirm_focused.stripped.golden"))
 
 
 def main() raises:
