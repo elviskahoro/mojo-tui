@@ -744,6 +744,9 @@ struct Form(Movable):
 
     def view(self, width: Int = 0, height: Int = 0) -> String:
         """The plain screen of the current group (FORM-050..055 subset)."""
+        # FORM-028: nothing renders once the form is quitting or empty.
+        if self.nav.quitting or len(self.groups) == 0:
+            return String()
         var wd = self.width if width <= 0 else width
         var gi = self.nav.index
         var fi = self.nav.groups[gi].index

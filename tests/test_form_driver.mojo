@@ -850,5 +850,36 @@ def test_edge_unicode_goldens() raises:
     assert_equal(g2.view(), _golden("edge/unicode_wrap_w24.stripped.golden"))
 
 
+def test_empty_view_and_height_one() raises:
+    """FORM-028: a finished or empty form renders nothing; edge/height_1: a
+    one-row window leaves only the footer."""
+    var f = _three_inputs()
+    f.key("enter")
+    f.key("enter")
+    f.key("enter")
+    assert_true(f.done())
+    assert_equal(f.view(), "")
+    var empty = Form(List[List[FormField]]())
+    assert_equal(empty.view(), "")
+    var g = List[FormField]()
+    var a = FormField.input("a")
+    a.title = "Name"
+    g.append(a^)
+    var b = FormField.input("b")
+    b.title = "Other"
+    g.append(b^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var h = Form(gs^)
+    assert_equal(h.view(80, 1), _golden("edge/height_1.stripped.golden"))
+    f2_aborted()
+
+
+def f2_aborted() raises:
+    var f = _three_inputs()
+    f.key("ctrl+c")
+    assert_equal(f.view(), "")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
