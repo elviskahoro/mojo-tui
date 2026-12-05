@@ -83,6 +83,9 @@ struct FormField(Copyable, Movable):
     var eval_title: Eval
     var eval_desc: Eval
     var eval_placeholder: Eval
+    var dyn_options: List[String]  # option templates, `{name}` slots
+    var eval_options: Eval
+    var height: Int  # select/multiselect field height (0 = natural)
     var suggestions: Bool  # input shows the accept-suggestion help (FORM-075)
 
     def __init__(out self, kind: Int, key: String):
@@ -101,6 +104,9 @@ struct FormField(Copyable, Movable):
         self.eval_title = Eval(1)
         self.eval_desc = Eval(2)
         self.eval_placeholder = Eval(3)
+        self.dyn_options = List[String]()
+        self.eval_options = Eval(4)
+        self.height = 0
         self.suggestions = False
         self.text = TextFieldState()
         self.select = SelectState(List[String]())
@@ -250,6 +256,24 @@ struct Form(Movable):
                     self._refresh_one(gi, fi, 1, h)
                 if self.groups[gi][fi].dyn_placeholder != "":
                     self._refresh_one(gi, fi, 2, h)
+                if len(self.groups[gi][fi].dyn_options) > 0:
+                    self._refresh_options(gi, fi, h)
+
+    def _refresh_options(mut self, gi: Int, fi: Int, h: Int) raises:
+        """FORM-069..071: a recomputed option list is applied through the
+        same hash gate, then the field re-selects (set_options)."""
+        var joined = String()
+        var keys = List[String]()
+        for t in self.groups[gi][fi].dyn_options:
+            var e = self._expand(t)
+            keys.append(e)
+            joined += e + "\x1f"
+        self.groups[gi][fi].eval_options.set_fn()
+        if self.groups[gi][fi].eval_options.should_update(h):
+            if self.groups[gi][fi].eval_options.begin_update(h):
+                _ = self.groups[gi][fi].eval_options.apply(4, h, joined)
+            if self.groups[gi][fi].kind == FF_SELECT:
+                self.groups[gi][fi].select.set_options(keys)
 
     def _refresh_one(mut self, gi: Int, fi: Int, which: Int, h: Int) raises:
         var template = String()
@@ -377,6 +401,8 @@ struct Form(Movable):
                 f.select.selected,
                 f.select.filtering,
                 f.select.filter,
+                0,
+                f.height,
             )
         elif f.kind == FF_MULTI:
             lines = multiselect_lines(
