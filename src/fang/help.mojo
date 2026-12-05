@@ -6,7 +6,7 @@ user groups), FLAGS with shared column width, default suffix rules.
 Not yet: EXAMPLES, custom sections, multi-line descriptions, colour.
 """
 
-from tui.fang.errors import title_first_word
+from tui.fang.errors import _wrap_line, title_first_word
 from tui.term.cellwidth import cell_width
 
 
@@ -122,7 +122,7 @@ def _spaces(n: Int) -> String:
 
 def _title(name: String) -> String:
     var t = name.upper()
-    var n = t.count_codepoints() + 4
+    var n = cell_width(t) + 4
     return _spaces(n) + "\n  " + t + "  \n" + _spaces(n) + "\n"
 
 
@@ -217,8 +217,15 @@ def render_help(m: HelpModel, width: Int) -> String:
     if m.description != "":
         out += "\n"
         for raw in m.description.split("\n"):
-            var ln = "  " + String(raw)
-            out += ln + _spaces(width - cell_width(ln)) + "\n"
+            # CLI-142: wrapped to the page width minus the 2-cell margin.
+            var pieces = List[String]()
+            if width > 2:
+                pieces = _wrap_line(String(raw), width - 2)
+            else:
+                pieces.append(String(raw))
+            for piece in pieces:
+                var ln = "  " + piece
+                out += ln + _spaces(width - cell_width(ln)) + "\n"
     # USAGE (+ EXAMPLES): one shared block width (CLI-147/150)
     var usage = usage_line(m.use, m.has_available_subs, m.has_flags)
     var ex = example_lines(m.examples) if m.examples != "" else List[String]()

@@ -13,41 +13,65 @@ def _is_space(c: Int) -> Bool:
     return c == 32 or c == 9 or c == 10 or c == 13
 
 
+def _is_upper(c: Int) -> Bool:
+    return (c >= 65 and c <= 90) or (c >= 0xC0 and c <= 0xDE and c != 0xD7)
+
+
+def _is_lower(c: Int) -> Bool:
+    return (c >= 97 and c <= 122) or (c >= 0xE0 and c <= 0xFE and c != 0xF7)
+
+
+def _to_lower(c: Int) -> Int:
+    return c + 32 if _is_upper(c) else c
+
+
+def _to_upper(c: Int) -> Int:
+    return c - 32 if _is_lower(c) else c
+
+
 def title_first_word(s: String) -> String:
     """Title-case the first whitespace-delimited word: after every '-' and at
-    the first letter of each hyphen segment, upper-case it and lower-case the
-    rest of the segment (golden unit/title_first_word.json, ASCII subset)."""
-    var bytes = s.as_bytes()
-    var n = len(bytes)
-    var i = 0
-    while i < n and _is_space(Int(bytes[i])):
-        i += 1
-    var out = String(s[byte=0:i])
+    the first cased letter of each hyphen segment, upper-case it and
+    lower-case the rest of the segment. Cases ASCII and Latin-1 letters;
+    other scripts (CJK) pass through (Unicode tables are not ported)."""
+    var out = String()
+    var in_word = False
+    var done = False
     var seen_letter = False
-    while i < n and not _is_space(Int(bytes[i])):
-        var c = Int(bytes[i])
-        if c == 45:  # '-' starts a new segment
+    for cp in s.codepoint_slices():
+        var c = Int(ord(cp))
+        if done:
+            out += cp
+            continue
+        var space = c == 32 or c == 9 or c == 10 or c == 13
+        if not in_word:
+            if space:
+                out += cp
+            else:
+                in_word = True
+                out += _cased(c, False)  # the first rune may be a letter
+                if _is_upper(c) or _is_lower(c):
+                    seen_letter = True
+            continue
+        if space:
+            done = True
+            out += cp
+            continue
+        if c == 45:
             seen_letter = False
-            out += "-"
-        elif c >= 65 and c <= 90:
-            if seen_letter:
-                out += chr(c + 32)
-            else:
-                out += chr(c)
-                seen_letter = True
-        elif c >= 97 and c <= 122:
-            if seen_letter:
-                out += chr(c)
-            else:
-                out += chr(c - 32)
-                seen_letter = True
-        elif c >= 128:
-            return s  # non-ASCII word: unchanged (see module docstring)
+            out += cp
+        elif _is_upper(c) or _is_lower(c):
+            out += _cased(c, seen_letter)
+            seen_letter = True
         else:
-            out += chr(c)
-        i += 1
-    out += String(s[byte=i:])
-    return out
+            out += cp
+    return out^
+
+
+def _cased(c: Int, rest: Bool) -> String:
+    if _is_upper(c) or _is_lower(c):
+        return chr(_to_lower(c) if rest else _to_upper(c))
+    return chr(c)
 
 
 def _pieces(word: String) -> List[String]:

@@ -29,6 +29,9 @@ def test_title_first_word_ascii() raises:
     assert_equal(title_first_word("'quoted' word"), "'Quoted' word")
     assert_equal(title_first_word("a.b.c d"), "A.b.c d")
     assert_equal(title_first_word("- item"), "- item")
+    assert_equal(title_first_word("été chaud"), "Été chaud")
+    assert_equal(title_first_word("ÉTÉ CHAUD"), "Été CHAUD")
+    assert_equal(title_first_word("你好 世界"), "你好 世界")
     assert_equal(title_first_word(""), "")
 
 
