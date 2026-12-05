@@ -174,10 +174,17 @@ def _run(
 
 
 def _without_db_row(text: String) -> String:
+    """Upstream's shared test tree leaks state: commands executed earlier
+    (db, help) already carry the help flag, so their rows gain `[--flags]`
+    and the shared column grows. Drop those rows and squash the padding."""
     var out = List[String]()
     for l in text.split("\n"):
-        if "Database commands" not in l:
-            out.append(String(l))
+        var line = String(l)
+        if "Database commands" in line or "Help about any command" in line:
+            continue
+        while "  " in line:
+            line = line.replace("  ", " ")
+        out.append(line)
     return String("\n").join(out)
 
 
@@ -257,6 +264,27 @@ def test_app_help_other_widths() raises:
             _run(pair[0], o, e, widths[i])
             with open(base + pair[1], "r") as f:
                 assert_equal(o, f.read(), dirs[i] + " " + pair[1])
+
+
+def test_app_help_subcommand_and_completion() raises:
+    """`help`, `help db migrate`, `completion --help`, `completion bash
+    --help`, hidden-command help and the alias form."""
+    var o = String()
+    var e = String()
+    _run(["help"], o, e)
+    assert_equal(_without_db_row(o), _without_db_row(_golden("help-cmd.golden")))
+    _run(["help", "db", "migrate"], o, e)
+    assert_equal(o, _golden("help-cmd-db-migrate.golden"))
+    _run(["completion", "--help"], o, e)
+    assert_equal(o, _golden("help-completion.golden"))
+    _run(["completion", "bash", "--help"], o, e)
+    assert_equal(o, _golden("help-completion-bash.golden"))
+    _run(["secret", "--help"], o, e)
+    assert_equal(o, _golden("help-secret.golden"))
+    _run(["s", "-h"], o, e)
+    assert_equal(o, _golden("help-serve-alias.golden"))
+    _run(["-h"], o, e)
+    assert_equal(_without_db_row(o), _without_db_row(_golden("help-short-flag.golden")))
 
 
 def main() raises:

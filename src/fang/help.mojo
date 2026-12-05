@@ -216,7 +216,7 @@ def render_help(m: HelpModel, width: Int) -> String:
     var out = String()
     if m.description != "":
         out += "\n"
-        for raw in m.description.split("\n"):
+        for raw in m.description.replace("\t", "    ").split("\n"):
             # CLI-142: wrapped to the page width minus the 2-cell margin.
             var pieces = List[String]()
             if width > 2:
