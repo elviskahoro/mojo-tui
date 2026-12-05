@@ -417,5 +417,27 @@ def test_stack_and_grid_goldens() raises:
     assert_equal(f.view_grid(1, 3, 80).byte_length() > 0, True)
 
 
+def test_theme_multiselect_prefixes() raises:
+    """FORM-140: Charm `✓`/`•` vs Base `[•]`/`[ ]` (themes goldens)."""
+    var opts: List[String] = ["Cheese", "Olives", "Peppers"]
+    var g = List[FormField]()
+    var m = FormField.multiple("t", opts)
+    m.title = "Toppings"
+    m.multi.on[0] = True
+    g.append(m^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    assert_true("┃ > ✓ Cheese" in f.view())
+    assert_true("• Olives" in f.view())
+    f.set_theme("base")
+    assert_true("┃ > [•] Cheese" in f.view())
+    assert_true("[ ] Olives" in f.view())
+    f.set_theme("dracula")
+    assert_true("[•] Cheese" in f.view())
+    f.set_theme("catppuccin")
+    assert_true("✓ Cheese" in f.view())
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

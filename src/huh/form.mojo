@@ -167,6 +167,8 @@ struct Form(Movable):
     var descriptions: List[String]
     var show_help: List[Bool]
     var show_errors: List[Bool]
+    var on_prefix: String  # multiselect prefixes of the active theme
+    var off_prefix: String
 
     def __init__(out self, var groups: List[List[FormField]]):
         var ngs = List[NavGroup]()
@@ -184,6 +186,8 @@ struct Form(Movable):
         self.descriptions = List[String]()
         self.show_help = List[Bool]()
         self.show_errors = List[Bool]()
+        self.on_prefix = "✓ "
+        self.off_prefix = "• "
         for _ in range(len(groups)):
             self.hides.append(HideCondition())
             self.titles.append(String())
@@ -194,6 +198,16 @@ struct Form(Movable):
         self.nav = FormNav(ngs^)
         self._sync()
         _ = self.nav.init()
+
+    def set_theme(mut self, name: String):
+        """FORM-140: Charm/Catppuccin use `✓ `/`• `; Base, Dracula and Base16
+        use `[•] `/`[ ] `."""
+        if name == "charm" or name == "catppuccin":
+            self.on_prefix = "✓ "
+            self.off_prefix = "• "
+        else:
+            self.on_prefix = "[•] "
+            self.off_prefix = "[ ] "
 
     def set_hide(mut self, group: Int, cond: HideCondition):
         self.hides[group] = HideCondition(cond.key, cond.value, cond.negate)
@@ -290,6 +304,10 @@ struct Form(Movable):
                 f.multi.on,
                 f.multi.filtering,
                 f.multi.filter,
+                0,
+                0,
+                self.on_prefix,
+                self.off_prefix,
             )
         elif f.kind == FF_CONFIRM:
             lines = confirm_lines(
