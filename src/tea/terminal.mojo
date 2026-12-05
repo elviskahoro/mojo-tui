@@ -35,7 +35,7 @@ from std.memory import Pointer, stack_allocation
 from std.sys import CompilationTarget
 from std.time import perf_counter_ns
 
-from tui.gocompat.hexb64 import base64_std_encode
+from tui.gocompat.hexb64 import base64_std_encode, hex_encode_upper
 from tui.term.renderer import TerminalRenderer
 from tui.term.tty import (
     TermiosState,
@@ -785,3 +785,40 @@ def read_clipboard_seq() -> String:
 def read_primary_clipboard_seq() -> String:
     """RT-110: query the primary selection."""
     return _osc52("p", "?")
+
+
+# ---------------------------------------------------------------------------
+# Terminal queries (RT-111 .. RT-115); bytes from tests/goldens/bubbletea/query
+# ---------------------------------------------------------------------------
+
+
+def request_background_color_seq() -> String:
+    return "\x1b]11;?\x07"
+
+
+def request_foreground_color_seq() -> String:
+    return "\x1b]10;?\x07"
+
+
+def request_cursor_color_seq() -> String:
+    return "\x1b]12;?\x07"
+
+
+def request_cursor_position_seq() -> String:
+    """RT-112: DSR 6 (CPR)."""
+    return "\x1b[6n"
+
+
+def request_terminal_version_seq() -> String:
+    """RT-113: XTVERSION."""
+    return "\x1b[>q"
+
+
+def request_capability_seq(name: String) -> String:
+    """RT-114: XTGETTCAP with the hex-encoded capability name."""
+    return "\x1bP+q" + hex_encode_upper(List[UInt8](name.as_bytes())) + "\x1b\\"
+
+
+def request_program_status_support_seq() -> String:
+    """RT-115: the OSC 7501 support query."""
+    return "\x1b]7501;?\x07"
