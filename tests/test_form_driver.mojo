@@ -1458,5 +1458,13 @@ def test_form_120_141_inline_blur_and_untitled_filter() raises:
     )
 
 
+def test_form_020_empty_form_completes_at_init() raises:
+    """FORM-020: a form with no groups is Completed as soon as it starts."""
+    var form = Form(List[List[FormField]]())
+    _ = form.nav.init()
+    assert_true(form.done())
+    assert_equal(form.nav.state, STATE_COMPLETED)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
