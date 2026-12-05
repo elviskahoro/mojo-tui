@@ -463,6 +463,16 @@ struct Form(Movable):
             self.off_prefix = "[ ] "
         self.blurred_cursor = name != "base"
 
+    def set_show_help(mut self, v: Bool):
+        """WithShowHelp (FORM-008): passed to every group."""
+        for gi in range(len(self.show_help)):
+            self.show_help[gi] = v
+
+    def set_show_errors(mut self, v: Bool):
+        """WithShowErrors (FORM-008): passed to every group."""
+        for gi in range(len(self.show_errors)):
+            self.show_errors[gi] = v
+
     def set_height(mut self, h: Int):
         """WithHeight: select fields get a viewport of the remaining rows
         (the group footer takes one row beside the options)."""
