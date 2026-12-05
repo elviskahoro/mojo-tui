@@ -102,6 +102,8 @@ struct FormField(Copyable, Movable):
     var fp: FilePickerState
     var allowed_types: List[String]  # filepicker extensions
     var reject_values: List[String]  # filepicker user validator (data)
+    var loading_ms: Int  # >= 0 while options load: elapsed milliseconds
+    var spinner_frame: Int
     var echo_mode: Int  # 0 normal, 1 password, 2 none (FORM-085, 208)
     var height: Int  # select/multiselect field height (0 = natural)
     var suggestions: Bool  # input shows the accept-suggestion help (FORM-075)
@@ -125,6 +127,8 @@ struct FormField(Copyable, Movable):
         self.dyn_options = List[String]()
         self.eval_options = Eval(4)
         self.height = 0
+        self.loading_ms = -1
+        self.spinner_frame = 0
         self.echo_mode = 0
         self.fp = FilePickerState.empty()
         self.allowed_types = List[String]()
@@ -335,6 +339,12 @@ struct Form(Movable):
             out.append(self.groups[gi][fi].select.keys[r])
         return out^
 
+    def set_loading(mut self, group: Int, field: Int, elapsed_ms: Int, frame: Int):
+        """FORM-063/072/073: options are loading; the spinner shows once more
+        than 25 ms have passed. `elapsed_ms < 0` clears the state."""
+        self.groups[group][field].loading_ms = elapsed_ms
+        self.groups[group][field].spinner_frame = frame
+
     def run_accessible(
         mut self,
         stdin: String,
@@ -527,6 +537,15 @@ struct Form(Movable):
                 # The description row disappears once the picker was used.
                 var fdesc = String() if f.fp.touched else f.description
                 lines = filepicker_lines(f.title, fdesc, f.text.value)
+        elif (f.kind == FF_SELECT or f.kind == FF_MULTI) and f.loading_ms > 25:
+            # The `Line` spinner frames, then `Loading...`, height 10.
+            var frames: List[String] = ["|", "/", "-", "\\"]
+            lines = List[String]()
+            if title != "":
+                lines.append(title)
+            lines.append(frames[f.spinner_frame % 4] + " Loading...")
+            while len(lines) < 10:
+                lines.append("")
         elif f.kind == FF_SELECT:
             lines = select_lines(
                 title,

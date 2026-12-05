@@ -746,5 +746,34 @@ def test_filepicker_in_form_goldens() raises:
     assert_equal(g.view(), _golden("filepicker/esc_closes.stripped.golden"))
 
 
+def test_loading_spinner_goldens() raises:
+    """FORM-069, 072, 073: options still loading after > 25 ms show the Line
+    spinner and Loading...; before that the field renders as usual."""
+    var g = List[FormField]()
+    var opts: List[String] = ["a", "b"]
+    var sel = FormField.choose("s", opts)
+    sel.title = "Loading example"
+    g.append(sel^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.set_loading(0, 0, 10, 2)
+    assert_true("Loading..." not in f.view())
+    f.set_loading(0, 0, 40, 2)
+    assert_equal(f.view(), _golden("dynamic/loading_spinner.stripped.golden"))
+    var g2 = List[FormField]()
+    var mopts: List[String] = ["a", "b"]
+    var ms = FormField.multiple("m", mopts)
+    ms.title = "Loading multi"
+    g2.append(ms^)
+    var gs2 = List[List[FormField]]()
+    gs2.append(g2^)
+    var f2 = Form(gs2^)
+    f2.set_loading(0, 0, 40, 2)
+    assert_equal(
+        f2.view(), _golden("dynamic/loading_spinner_multiselect.stripped.golden")
+    )
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
