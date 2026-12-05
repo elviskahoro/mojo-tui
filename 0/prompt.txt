@@ -1,0 +1,16 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>b5g3vh2dp</task-id>
+<tool-use-id>toolu_01B6RTY9TGXtfLrd23mAXg1s</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/b5g3vh2dp.output</output-file>
+<status>completed</status>
+<summary>Background command "export OWNER=$(git remote get-url origin | sed -E 's#.*[:/]([^/]+)/[^/]+(\.git)?$#\1#' | tr a-z A-Z); export RWX_ACCESS_TOKEN="REDACTED"RWX_ACCESS_TOKEN_$OWNER" || printenv "RWC_ACCESS_TOKEN_$OWNER")"
+timeout 115 rwx sandbox exec -- bash -c 'for f in tests/test_form_screen.mojo tests/test_form_helpfooter.mojo tests/test_form_filepicker.mojo; do pixi run mojo run -I build -I . $f 2&gt;&amp;1 | grep -E "Summary|FAIL"; done' 2&gt;&amp;1 | tail -5; git add -A src tests &amp;&amp; (timeout 400 /tmp/ship.sh "huh: Select filtering and inline mode in the form (FORM-105, 110, 111, 113, 115, 119)" "huh: Select filtering and inline mode (FORM-110..119)" "Form.key handles / filter, typing, backspace and esc for Select; inline Select renders its one-row selector with No matches; filtered views keep their height. Tested against the filter_* and inline_* goldens. Part of the huh port." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
