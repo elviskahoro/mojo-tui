@@ -26,7 +26,7 @@ NAMES = {
     "progx3acolon": "prog:colon",
     "a-very-long-program-name-over-36-chars": "a-very-long-program-name-over-36-chars",
 }
-VARIANTS = ["bash-v2", "zsh", "fish", "powershell"]
+VARIANTS = ["bash-v2", "zsh", "fish", "powershell", "bash-v1"]
 ESC = {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\t": "\\t", "\r": "\\r"}
 
 
@@ -45,6 +45,7 @@ def render(tpl: str, name: str, compcmd: str) -> str:
     out = tpl.replace("\x01H", name.ljust(36))
     out = out.replace("\x01R", name).replace("\x01I", ident(name))
     out = out.replace("\x01U", upper(name)).replace("\x01C", compcmd)
+    out = out.replace("\x01F", name.replace(":", "__"))
     return out
 
 
@@ -92,6 +93,8 @@ def derive(variant: str) -> str:
                 line.append("\x01I")
             elif (gd, gc) == ("PROG_DASH", "PROG_COLON"):
                 line.append("\x01U")
+            elif (gd, gc) == ("prog-dash", "prog__colon"):
+                line.append("\x01F")
             else:
                 raise SystemExit(f"{variant}: unknown form {gd!r}/{gc!r} in {a!r}")
         out.append("".join(line))
@@ -124,23 +127,25 @@ def main() -> None:
             ("powershell", "__completeNoDesc"),
             ("powershell-desc", "__complete"),
         ],
+        "bash-v1": [("bash-v1", "__completeNoDesc")],
     }
     for variant in VARIANTS:
         tpl = derive(variant)
         # The compcmd line is the one that differs between desc variants.
         first, cmd = checks[variant][0]
-        other, ocmd = checks[variant][1]
         for key, name in NAMES.items():
             if render(tpl, name, cmd) != read(first, key):
                 raise SystemExit(f"{variant}/{key}: mismatch before compcmd")
-        a = read(first, "prog").split("\n")
-        b = read(other, "prog").split("\n")
-        diff = [i for i, (x, y) in enumerate(zip(a, b, strict=True)) if x != y]
-        if len(diff) != 1:
-            raise SystemExit(f"{variant}: {len(diff)} compcmd lines differ")
-        tl = tpl.split("\n")
-        tl[diff[0]] = tl[diff[0]].replace(cmd, "\x01C")
-        tpl = "\n".join(tl)
+        if len(checks[variant]) > 1:
+            other, ocmd = checks[variant][1]
+            a = read(first, "prog").split("\n")
+            b = read(other, "prog").split("\n")
+            diff = [i for i, (x, y) in enumerate(zip(a, b, strict=True)) if x != y]
+            if len(diff) != 1:
+                raise SystemExit(f"{variant}: {len(diff)} compcmd lines differ")
+            tl = tpl.split("\n")
+            tl[diff[0]] = tl[diff[0]].replace(cmd, "\x01C")
+            tpl = "\n".join(tl)
         for v, c in checks[variant]:
             for key, name in NAMES.items():
                 if render(tpl, name, c) != read(v, key):
@@ -161,7 +166,7 @@ def main() -> None:
     ]
     for variant in [
         "bash-v2", "bash-v2-nodesc", "zsh", "zsh-nodesc",
-        "fish", "fish-nodesc", "powershell", "powershell-desc",
+        "fish", "fish-nodesc", "powershell", "powershell-desc", "bash-v1",
     ]:
         for key in ("prog", "prog-dash"):
             row = (variant, NAMES[key], read(variant, key))

@@ -3,6 +3,7 @@
 from std.testing import TestSuite, assert_equal
 
 from tui.cobra.scripts import (
+    gen_bash_completion,
     gen_bash_completion_v2,
     gen_fish_completion,
     gen_powershell_completion,
@@ -13,6 +14,8 @@ from tests.cobra_script_data import script_goldens
 
 
 def _gen(variant: String, name: String) raises -> String:
+    if variant == "bash-v1":
+        return gen_bash_completion(name)
     if variant == "bash-v2":
         return gen_bash_completion_v2(name, True)
     if variant == "bash-v2-nodesc":

@@ -7,6 +7,7 @@ forms. Bash v1 (tree-driven) is not implemented yet.
 """
 
 from tui.cobra.script_templates import (
+    bash_v1_template,
     bash_v2_template,
     fish_template,
     powershell_template,
@@ -41,6 +42,7 @@ def _render(tpl: String, name: String, compcmd: String) -> String:
     out = out.replace("\x01R", name)
     out = out.replace("\x01I", _ident(name))
     out = out.replace("\x01U", _upper_ident(name))
+    out = out.replace("\x01F", name.replace(":", "__"))
     return out.replace("\x01C", compcmd)
 
 
@@ -66,3 +68,9 @@ def gen_fish_completion(name: String, include_desc: Bool) -> String:
 def gen_powershell_completion(name: String, include_desc: Bool) -> String:
     """COB-348."""
     return _render(powershell_template(), name, _compcmd(include_desc))
+
+
+def gen_bash_completion(name: String) -> String:
+    """COB-342 for a root command without flags, subcommands or custom
+    completions (the `prog` goldens). Tree-driven functions are not ported."""
+    return _render(bash_v1_template(), name, "__completeNoDesc")
