@@ -1,0 +1,19 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>buq9t9vkb</task-id>
+<tool-use-id>toolu_014F8wYtqwe7D7tQJLLC3dti</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/buq9t9vkb.output</output-file>
+<status>completed</status>
+<summary>Background command "git add -A src tests &amp;&amp; (timeout 590 /tmp/ship.sh "cobra: default usage/help/version template strings (COB-178)" "cobra: default template strings (COB-178)" "Adds usage_template(), help_template(), version_template() with the verbatim upstream text (generated from the spec block); ID-named test. Part of the cobra gaps." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
