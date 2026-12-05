@@ -1,7 +1,9 @@
-"""RT-109, RT-110: OSC 52 clipboard write and read sequences."""
+"""RT-108, RT-109, RT-110: keyboard-enhancement flags and OSC 52 clipboard
+sequences."""
 
-from std.testing import TestSuite, assert_equal
+from std.testing import TestSuite, assert_equal, assert_false, assert_true
 
+from tui.tea.messages import KeyboardEnhancementsMsg
 from tui.tea.terminal import (
     read_clipboard_seq,
     read_primary_clipboard_seq,
@@ -20,6 +22,19 @@ def test_rt_110_read_clipboard() raises:
     """RT-110: the query payload is `?`."""
     assert_equal(read_clipboard_seq(), "\x1b]52;c;?\x07")
     assert_equal(read_primary_clipboard_seq(), "\x1b]52;p;?\x07")
+
+
+def test_rt_108_keyboard_enhancements_flags() raises:
+    """RT-108: disambiguation is flags>0; 2/4/8/16 are the other four."""
+    var none = KeyboardEnhancementsMsg(0)
+    assert_false(none.supports_key_disambiguation())
+    var m = KeyboardEnhancementsMsg(1 | 2 | 8)
+    assert_true(m.supports_key_disambiguation())
+    assert_true(m.supports_event_types())
+    assert_false(m.supports_alternate_keys())
+    assert_true(m.supports_all_keys_as_escape_codes())
+    assert_false(m.supports_associated_text())
+    assert_true(KeyboardEnhancementsMsg(16).supports_associated_text())
 
 
 def main() raises:

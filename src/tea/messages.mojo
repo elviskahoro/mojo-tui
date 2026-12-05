@@ -89,6 +89,29 @@ struct ColorProfileMsg(Copyable, Movable):
 
 
 @fieldwise_init
+struct KeyboardEnhancementsMsg(Copyable, Movable):
+    """RT-108: the terminal's keyboard-enhancement flags (kitty bits
+    1/2/4/8/16)."""
+
+    var flags: Int
+
+    def supports_key_disambiguation(self) -> Bool:
+        return self.flags > 0
+
+    def supports_event_types(self) -> Bool:
+        return self.flags & 2 != 0
+
+    def supports_alternate_keys(self) -> Bool:
+        return self.flags & 4 != 0
+
+    def supports_all_keys_as_escape_codes(self) -> Bool:
+        return self.flags & 8 != 0
+
+    def supports_associated_text(self) -> Bool:
+        return self.flags & 16 != 0
+
+
+@fieldwise_init
 struct EnvMsg(Copyable, Movable):
     """The program environment, sent at startup (RT-007).
 
