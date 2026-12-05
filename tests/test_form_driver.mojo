@@ -261,5 +261,98 @@ def test_scroll_goldens() raises:
     assert_equal(f.view(60, 12), _golden("navigation/scroll_02_field7.stripped.golden"))
 
 
+def _taco() -> Form:
+    var g1 = List[FormField]()
+    var shell_opts: List[String] = ["Soft", "Hard"]
+    var shell = FormField.choose("shell", shell_opts)
+    shell.title = "Shell?"
+    shell.description = "Our tortillas are made fresh in-house every day."
+    shell.select.reject.append(1)
+    shell.err_text = "we're out of hard shells, sorry"
+    g1.append(shell^)
+    var base_opts: List[String] = ["Chicken", "Beef", "Fish", "Beans"]
+    var base = FormField.choose("base", base_opts)
+    base.title = "Base"
+    g1.append(base^)
+    var g2 = List[FormField]()
+    var tops: List[String] = [
+        "Lettuce",
+        "Tomatoes",
+        "Corn",
+        "Salsa",
+        "Sour Cream",
+        "Cheese",
+    ]
+    var top = FormField.multiple("toppings", tops)
+    top.title = "Toppings"
+    top.description = "Choose up to 4."
+    top.multi.on[0] = True
+    top.multi.on[1] = True
+    top.multi.limit = 4
+    top.multi.min_selected = 1
+    g2.append(top^)
+    var g3 = List[FormField]()
+    var name = FormField.input("name")
+    name.title = "What's your name?"
+    name.description = "For when your order is ready."
+    name.placeholder = "Margaret Thatcher"
+    g3.append(name^)
+    var ins = FormField.textarea("instructions")
+    ins.title = "Special Instructions"
+    ins.description = "Anything we should know?"
+    ins.placeholder = "Just put it in the mailbox please"
+    g3.append(ins^)
+    var disc = FormField.confirm_field("discount")
+    disc.title = "Would you like 15% off?"
+    disc.confirm.affirmative = "Yes!"
+    disc.confirm.negative = "No."
+    g3.append(disc^)
+    var gs = List[List[FormField]]()
+    gs.append(g1^)
+    gs.append(g2^)
+    gs.append(g3^)
+    return Form(gs^)
+
+
+def test_taco_journey_first_screens() raises:
+    """form/taco_01, 02, 03, 04: initial view, validation block, advance."""
+    var f = _taco()
+    assert_equal(f.view(), _golden("form/taco_01_initial.stripped.golden"))
+    f.key("down")
+    f.key("tab")
+    assert_equal(f.view(), _golden("form/taco_02_hard_shell_error.stripped.golden"))
+    f.key("up")
+    f.key("enter")
+    assert_equal(f.view(), _golden("form/taco_03_base_focused.stripped.golden"))
+    f.key("enter")
+    assert_equal(f.view(), _golden("form/taco_04_toppings.stripped.golden"))
+    f.key("down")
+    f.key("down")
+    assert_equal(f.view(), _golden("form/taco_05_toppings_cursor_corn.stripped.golden"))
+    f.key("x")
+    assert_equal(
+        f.view(), _golden("form/taco_06_toppings_corn_toggled.stripped.golden")
+    )
+    f.key("enter")
+    assert_equal(f.view(), _golden("form/taco_07_details.stripped.golden"))
+    f.key("Glen")
+    assert_equal(f.view(), _golden("form/taco_08_name_typed.stripped.golden"))
+    f.key("enter")
+    assert_equal(f.view(), _golden("form/taco_09_text_focused.stripped.golden"))
+    f.key("Ring twice")
+    f.key("tab")
+    assert_equal(f.view(), _golden("form/taco_10_confirm_focused.stripped.golden"))
+    f.key("left")
+    assert_equal(f.view(), _golden("form/taco_11_confirm_yes.stripped.golden"))
+    f.key("enter")
+    assert_true(f.done())
+    assert_equal(f.nav.results.get_string("shell"), "Soft")
+    assert_equal(f.nav.results.get_string("base"), "Chicken")
+    assert_equal(f.nav.results.get_string("toppings"), "Lettuce,Tomatoes,Corn")
+    assert_equal(f.nav.results.get_string("name"), "Glen")
+    assert_equal(f.nav.results.get_string("instructions"), "Ring twice")
+    assert_equal(f.nav.results.get_string("discount"), "true")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

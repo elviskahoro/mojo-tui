@@ -13,6 +13,7 @@ from tui.huh.helpfooter import (
     HF_MULTI,
     HF_NOTE,
     HF_SELECT,
+    HF_TEXT,
     HelpCtx,
     help_footer,
 )
@@ -25,6 +26,7 @@ from tui.huh.screen import (
     note_lines,
     render_screen,
     select_lines,
+    text_lines,
 )
 from tui.huh.validate import validate_min_length, validate_not_empty
 from tui.huh.multiselect import (
@@ -47,6 +49,7 @@ from tui.huh.select import (
 from tui.huh.textfield import (
     TF_NEXT_FIELD,
     TF_PREV_FIELD,
+    TF_TEXT,
     TextFieldState,
 )
 
@@ -55,6 +58,7 @@ comptime FF_INPUT = 1
 comptime FF_SELECT = 2
 comptime FF_MULTI = 3
 comptime FF_CONFIRM = 4
+comptime FF_TEXT = 5
 
 
 struct FormField(Copyable, Movable):
@@ -67,6 +71,9 @@ struct FormField(Copyable, Movable):
     var title: String
     var description: String
     var prompt: String
+    var placeholder: String
+    var err_text: String  # message for select/multiselect/confirm validators
+    var limit_hint: Int
 
     def __init__(out self, kind: Int, key: String):
         self.kind = kind
@@ -74,6 +81,9 @@ struct FormField(Copyable, Movable):
         self.title = String()
         self.description = String()
         self.prompt = "> "
+        self.placeholder = String()
+        self.err_text = String()
+        self.limit_hint = 0
         self.text = TextFieldState()
         self.select = SelectState(List[String]())
         self.multi = MultiSelectState(List[String](), List[Bool]())
@@ -82,6 +92,12 @@ struct FormField(Copyable, Movable):
     @staticmethod
     def input(key: String) -> FormField:
         return FormField(FF_INPUT, key)
+
+    @staticmethod
+    def textarea(key: String) -> FormField:
+        var f = FormField(FF_TEXT, key)
+        f.text = TextFieldState(TF_TEXT)
+        return f^
 
     @staticmethod
     def note() -> FormField:
@@ -104,7 +120,7 @@ struct FormField(Copyable, Movable):
         return FormField(FF_CONFIRM, key)
 
     def value(self) -> String:
-        if self.kind == FF_INPUT:
+        if self.kind == FF_INPUT or self.kind == FF_TEXT:
             return self.text.value
         if self.kind == FF_SELECT:
             if self.select.value >= 0:
@@ -204,7 +220,7 @@ struct Form(Movable):
                 self.nav.groups[gi].values[fi] = self.groups[gi][fi].value()
 
     def _field_err(self, f: FormField) -> Bool:
-        if f.kind == FF_INPUT:
+        if f.kind == FF_INPUT or f.kind == FF_TEXT:
             return f.text.err
         if f.kind == FF_SELECT:
             return f.select.err
@@ -235,19 +251,27 @@ struct Form(Movable):
         return out^
 
     def _error_message(self, f: FormField) -> String:
-        if f.kind == FF_INPUT and f.text.err:
+        if (f.kind == FF_INPUT or f.kind == FF_TEXT) and f.text.err:
             if f.text.min_len == 1:
                 return validate_not_empty("")
             return validate_min_length("", f.text.min_len)
+        if self._field_err(f):
+            return f.err_text
         return String()
 
     def _field_view(self, f: FormField, focused: Bool) -> ViewField:
         var lines = List[String]()
+        var title = f.title
+        if self._field_err(f) and f.kind != FF_INPUT:
+            title += " *"
         if f.kind == FF_INPUT:
-            lines = input_lines(f.title, f.description, f.prompt, f.text.value)
+            var shown = f.text.value if f.text.value != "" else f.placeholder
+            lines = input_lines(title, f.description, f.prompt, shown)
+        elif f.kind == FF_TEXT:
+            lines = text_lines(title, f.description, f.text.value, f.placeholder)
         elif f.kind == FF_SELECT:
             lines = select_lines(
-                f.title,
+                title,
                 f.description,
                 f.select.keys,
                 f.select.filtered,
@@ -257,7 +281,7 @@ struct Form(Movable):
             )
         elif f.kind == FF_MULTI:
             lines = multiselect_lines(
-                f.title,
+                title,
                 f.description,
                 f.multi.keys,
                 f.multi.filtered,
@@ -278,6 +302,22 @@ struct Form(Movable):
             lines = note_lines(f.title, f.description)
         return ViewField(lines^, focused)
 
+    def _raw_rows(self, gi: Int, fi: Int) -> Int:
+        """Content rows of group `gi` (fields plus blank separators)."""
+        var n = 0
+        for i in range(len(self.groups[gi])):
+            if i > 0:
+                n += 1
+            n += len(self._field_view(self.groups[gi][i], i == fi).lines)
+        return n
+
+    def _group_height(self) -> Int:
+        """FORM-030: every group is as tall as the tallest one."""
+        var h = 0
+        for gi in range(len(self.groups)):
+            h = max(h, self._raw_rows(gi, self.nav.groups[gi].index))
+        return h
+
     def view(self, width: Int = 80, height: Int = 0) -> String:
         """The plain screen of the current group (FORM-050..055 subset)."""
         var gi = self.nav.index
@@ -294,16 +334,24 @@ struct Form(Movable):
             # FORM-052: with an error the help is hidden; the error only
             # shows when show_errors is on.
             var msg = error_footer(err) if self.show_errors[gi] else String()
-            return render_screen(fields, msg, width, header, height)
+            return render_screen(
+                fields, msg, width, header, height, self._group_height()
+            )
         var pos = self.nav.position(gi, fi)
         var ctx = HelpCtx(pos.is_first(), pos.is_last())
         ctx.filtering = (
             focused.select.filtering if focused.kind
             == FF_SELECT else focused.multi.filtering
         )
+        if focused.kind == FF_CONFIRM:
+            ctx.yes = focused.confirm.affirmative
+            ctx.no = focused.confirm.negative
+        ctx.has_limit = focused.kind == FF_MULTI and focused.multi.limit > 0
         var hk = HF_NOTE
         if focused.kind == FF_INPUT:
             hk = HF_INPUT
+        elif focused.kind == FF_TEXT:
+            hk = HF_TEXT
         elif focused.kind == FF_SELECT:
             hk = HF_SELECT
         elif focused.kind == FF_MULTI:
@@ -311,7 +359,7 @@ struct Form(Movable):
         elif focused.kind == FF_CONFIRM:
             hk = HF_CONFIRM
         var hf = help_footer(hk, ctx, width) if self.show_help[gi] else String()
-        return render_screen(fields, hf, width, header, height)
+        return render_screen(fields, hf, width, header, height, self._group_height())
 
     def done(self) -> Bool:
         return self.nav.state != STATE_NORMAL
@@ -335,7 +383,7 @@ struct Form(Movable):
         var fi = self.nav.groups[gi].index
         var kind = self.groups[gi][fi].kind
         var effect = 0
-        if kind == FF_INPUT:
+        if kind == FF_INPUT or kind == FF_TEXT:
             if k == "enter" or k == "tab":
                 effect = (
                     1 if self.groups[gi][fi].text.key_next() == TF_NEXT_FIELD else 0
