@@ -250,6 +250,8 @@ def test_skip_goldens() raises:
     f.key("enter")
     assert_equal(f.nav.groups[0].index, 3)
     assert_equal(f.view(25), _golden("navigation/skip_02_second.stripped.golden"))
+    f.prev_field()
+    assert_equal(f.view(25), _golden("navigation/skip_03_first_again.stripped.golden"))
 
 
 def test_scroll_goldens() raises:
@@ -1730,6 +1732,52 @@ def test_form_019_035_040_hide_and_empty_group_goldens() raises:
     assert_equal(
         p.view(), _golden("navigation/prev_group_02_back_on_bar.stripped.golden")
     )
+
+
+def test_form_047_189_dynamic_help_and_skippable_note_goldens() raises:
+    """FORM-047: the help follows the field's position; FORM-156, FORM-189: a
+    Note between Inputs renders blurred (goldens dynamic_help_*,
+    note/skippable_between_inputs)."""
+    var g = List[FormField]()
+    for i in range(3):
+        var f = FormField.input("f" + String(i))
+        f.title = "Dynamic Help"
+        g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var h = Form(gs^)
+    assert_equal(h.view(), _golden("navigation/dynamic_help_first.stripped.golden"))
+    h.key("enter")
+    assert_equal(h.view(), _golden("navigation/dynamic_help_middle.stripped.golden"))
+    h.key("enter")
+    assert_equal(h.view(), _golden("navigation/dynamic_help_last.stripped.golden"))
+
+    var g2 = List[FormField]()
+    var before = FormField.input("b")
+    before.title = "Before"
+    g2.append(before^)
+    var note = FormField.note()
+    note.title = "Info"
+    note.description = "A note in the middle"
+    g2.append(note^)
+    var after = FormField.input("a")
+    after.title = "After"
+    g2.append(after^)
+    var gs2 = List[List[FormField]]()
+    gs2.append(g2^)
+    var n = Form(gs2^)
+    assert_equal(n.view(), _golden("note/skippable_between_inputs.stripped.golden"))
+
+
+def test_form_106_select_filter_types_jk() raises:
+    """FORM-106: j and k are typed into the filter while filtering (golden
+    select/filter_jk_typed)."""
+    var colors: List[String] = ["Red", "Green", "Blue", "Yellow", "Purple"]
+    var f = _select_form("Color", False, colors)
+    f.key("/")
+    f.key("j")
+    f.key("k")
+    assert_equal(f.view(), _golden("select/filter_jk_typed.stripped.golden"))
 
 
 def main() raises:
