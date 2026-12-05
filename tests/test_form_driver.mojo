@@ -140,5 +140,55 @@ def test_form_view_matches_goldens() raises:
     assert_equal(f2.view(), _golden("input/validation_error.stripped.golden"))
 
 
+def _three_inputs() -> Form:
+    var gs = List[List[FormField]]()
+    var names: List[String] = ["a", "b", "c"]
+    for i in range(3):
+        var g = List[FormField]()
+        var f = FormField.input(names[i])
+        f.title = "Group " + String(i + 1)
+        g.append(f^)
+        gs.append(g^)
+    return Form(gs^)
+
+
+def test_navigation_goldens() raises:
+    """navigation/second_group, back_to_first_group and results_map."""
+    var f = _three_inputs()
+    f.key("o")
+    f.key("ne")
+    f.key("enter")
+    assert_equal(f.nav.index, 1)
+    f.key("shift+tab")
+    assert_equal(f.nav.index, 0)
+    assert_equal(f.nav.results.get_string("a"), "one")
+    assert_false(f.nav.results.has("b"))
+    assert_false(f.nav.results.has("c"))
+    var g = _three_inputs()
+    g.key("enter")
+    g.key("enter")
+    g.key("enter")
+    assert_true(g.done())
+    var h = _three_inputs()
+    h.key("enter")
+    h.key("shift+tab")
+    assert_equal(h.view(), _golden("navigation/back_to_first_group.stripped.golden"))
+
+
+def test_lone_notes_are_shown() raises:
+    """FORM-045/157: a note alone in its group is not skipped."""
+    var gs = List[List[FormField]]()
+    for d in ["Foo", "Bar", "Baz"]:
+        var g = List[FormField]()
+        var n = FormField.note()
+        n.description = String(d)
+        g.append(n^)
+        gs.append(g^)
+    var f = Form(gs^)
+    f.key("enter")
+    f.key("enter")
+    assert_equal(f.view(), _golden("navigation/prev_group_01_on_baz.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
