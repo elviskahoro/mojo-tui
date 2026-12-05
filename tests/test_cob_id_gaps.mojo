@@ -3,6 +3,7 @@ fallbacks and flag completion registration errors."""
 
 from std.testing import TestSuite, assert_equal, assert_true
 
+from tui.cobra import help_template, usage_template, version_template
 from tui.cobra import (
     comp_debug_message,
     comp_debug_to,
@@ -175,6 +176,33 @@ def test_cob_297_300_completion_helpers() raises:
     comp_debug_to(path, "two\n", False)
     with open(path, "r") as f:
         assert_equal(f.read(), "[Debug] one\n[Debug] two\n")
+
+
+def test_cob_178_default_templates() raises:
+    """COB-178: the default template strings, verbatim."""
+    var u = usage_template()
+    assert_true(u.startswith("Usage:{{if .Runnable}}\n  {{.UseLine}}{{end}}"))
+    assert_true(
+        u.endswith(
+            'Use "{{.CommandPath}} [command] --help" for more information about a'
+            " command.{{end}}"
+        )
+    )
+    assert_equal(u.count("{{"), u.count("}}"))
+    assert_equal(
+        help_template(),
+        (
+            "{{with (or .Long .Short)}}{{. | trimTrailingWhitespaces}}\n\n{{end}}{{if"
+            " or .Runnable .HasSubCommands}}{{.UsageString}}{{end}}"
+        ),
+    )
+    assert_equal(
+        version_template(),
+        (
+            '{{with .DisplayName}}{{printf "%s " .}}{{end}}{{printf "version %s"'
+            " .Version}}\n"
+        ),
+    )
 
 
 def main() raises:
