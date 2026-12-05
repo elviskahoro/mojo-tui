@@ -267,5 +267,38 @@ def test_cli_168_169_sections() raises:
     assert_equal(render_help(m, 45), _golden("with_help_sections.golden"))
 
 
+def test_cli_171_wide_help() raises:
+    """CLI-171/120/123: CJK and accented text, wrapped description, Latin-1
+    title casing, a custom section."""
+    var m = HelpModel("wide")
+    m.description = (
+        "日本語のテキストと English text mixed together, long enough to wrap:"
+        " 漢字漢字漢字漢字漢字漢字漢字漢字漢字漢字."
+    )
+    m.has_available_subs = True
+    m.has_flags = True
+    m.examples = 'wide --名前 太郎\nwide list "引用された 文字列"\n# コメント 行\nété wide'
+    m.commands.append(
+        CmdRow(
+            "",
+            "completion [command]",
+            "Generate the autocompletion script for the specified shell",
+        )
+    )
+    m.commands.append(CmdRow("", "help [command]", "Help about any command"))
+    m.commands.append(CmdRow("", "list", "一覧を表示する"))
+    m.commands.append(CmdRow("", "show [名前]", "été: show one"))
+    m.flags.append(FlagRow("ascii", "", "ÉTÉ IS UPPER"))
+    m.flags.append(FlagRow("help", "h", "help for wide"))
+    m.flags.append(FlagRow("lang", "l", "été chaud: language", "日本語"))
+    m.flags.append(FlagRow("version", "v", "version for wide"))
+    m.flags.append(FlagRow("名前", "", "名前を指定します"))
+    var sec = HelpSection("環境変数")
+    sec.item_names.append("名前_ENV")
+    sec.item_descs.append("環境")
+    m.sections.append(sec^)
+    assert_equal(render_help(m, 45), _golden("wide/help.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
