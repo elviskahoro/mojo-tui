@@ -330,6 +330,9 @@ struct Form(Movable):
                         self.groups[gi][fi].title,
                         self.groups[gi][fi].text.value,
                         self.groups[gi][fi].text.char_limit,
+                        self.groups[gi][fi].text.min_len,
+                        self.groups[gi][fi].text.max_len,
+                        kind == FF_TEXT,
                     )
                 elif kind == FF_CONFIRM:
                     self.groups[gi][fi].confirm.value = accessible_confirm(
