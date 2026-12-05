@@ -35,5 +35,15 @@ def test_title_first_word_ascii() raises:
     assert_equal(title_first_word(""), "")
 
 
+def test_cli_121_122_124_title_first_word_whitespace() raises:
+    """CLI-121: whitespace is preserved; CLI-122: empty and whitespace-only
+    strings are unchanged; CLI-124: later letters of the word lowercase."""
+    assert_equal(title_first_word("\t\n  hello\tworld"), "\t\n  Hello\tworld")
+    assert_equal(title_first_word(""), "")
+    assert_equal(title_first_word("   \t\n"), "   \t\n")
+    assert_equal(title_first_word("hELLO there"), "Hello there")
+    assert_equal(title_first_word("don't stop"), "Don't stop")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
