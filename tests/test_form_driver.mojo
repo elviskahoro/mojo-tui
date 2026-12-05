@@ -480,25 +480,35 @@ def _reference_form(theme: String) -> Form:
 
 
 def test_themes_reference_form() raises:
-    """themes goldens 03..07: the reference form, charm and base, dark."""
+    """themes goldens 01..07, dark and light (stripped output is equal)."""
     for theme in ["charm", "base", "dracula", "catppuccin", "base16"]:
-        var f = _reference_form(theme)
-        var p = String("themes/") + theme + "_dark_"
-        f.key("enter")
-        assert_equal(f.view(60, 24), _golden(p + "03_input_error.stripped.golden"))
-        f.key("Jo")
-        f.key("enter")
-        assert_equal(f.view(60, 24), _golden(p + "04_select_focused.stripped.golden"))
-        f.key("enter")
-        f.key("down")
-        assert_equal(
-            f.view(60, 24), _golden(p + "05_multiselect_focused.stripped.golden")
-        )
-        f.key("enter")
-        f.key("hi")
-        assert_equal(f.view(60, 24), _golden(p + "06_text_focused.stripped.golden"))
-        f.key("tab")
-        assert_equal(f.view(60, 24), _golden(p + "07_confirm_focused.stripped.golden"))
+        for bg in ["dark", "light"]:
+            var f = _reference_form(theme)
+            var p = String("themes/") + theme + "_" + bg + "_"
+            assert_equal(f.view(60, 24), _golden(p + "01_note_focused.stripped.golden"))
+            f.key("enter")
+            assert_equal(
+                f.view(60, 24), _golden(p + "02_input_focused.stripped.golden")
+            )
+            f.key("enter")
+            assert_equal(f.view(60, 24), _golden(p + "03_input_error.stripped.golden"))
+            f.key("Jo")
+            f.key("enter")
+            assert_equal(
+                f.view(60, 24), _golden(p + "04_select_focused.stripped.golden")
+            )
+            f.key("enter")
+            f.key("down")
+            assert_equal(
+                f.view(60, 24), _golden(p + "05_multiselect_focused.stripped.golden")
+            )
+            f.key("enter")
+            f.key("hi")
+            assert_equal(f.view(60, 24), _golden(p + "06_text_focused.stripped.golden"))
+            f.key("tab")
+            assert_equal(
+                f.view(60, 24), _golden(p + "07_confirm_focused.stripped.golden")
+            )
 
 
 def main() raises:
