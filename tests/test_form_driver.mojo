@@ -5,7 +5,7 @@ from std.testing import TestSuite, assert_equal, assert_true, assert_false
 from tui.huh.filepicker import FileEntry, FilePickerState
 from tui.huh.multiselect import MultiSelectState
 from tui.huh.select import SelectState
-from tui.huh.form import Form, FormField, HideCondition
+from tui.huh.form import Form, FormField, HideCondition, run_result
 from tui.huh.nav import STATE_ABORTED, STATE_COMPLETED
 
 
@@ -1464,6 +1464,17 @@ def test_form_020_empty_form_completes_at_init() raises:
     _ = form.nav.init()
     assert_true(form.done())
     assert_equal(form.nav.state, STATE_COMPLETED)
+
+
+def test_form_024_026_run_result() raises:
+    """FORM-024: aborted/interrupted -> user aborted, killed -> timeout, any
+    other error is prefixed; FORM-026: abort beats a cancelled context."""
+    assert_equal(run_result(True, False, False, ""), "user aborted")
+    assert_equal(run_result(False, True, False, ""), "user aborted")
+    assert_equal(run_result(False, False, True, ""), "timeout")
+    assert_equal(run_result(True, False, True, ""), "user aborted")
+    assert_equal(run_result(False, False, False, "boom"), "huh: boom")
+    assert_equal(run_result(False, False, False, ""), "")
 
 
 def main() raises:

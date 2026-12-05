@@ -1032,3 +1032,20 @@ struct Form(Movable):
         self._sync_errors()
         self._go(effect)
         self._sync_errors()
+
+
+comptime ERR_USER_ABORTED = "user aborted"
+comptime ERR_TIMEOUT = "timeout"
+
+
+def run_result(aborted: Bool, interrupted: Bool, killed: Bool, err: String) -> String:
+    """FORM-024/026: the error text of a finished `run` ("" = success).
+    Abort wins over the context ending (FORM-026), which maps to Timeout;
+    any other error gets the `huh: ` prefix."""
+    if aborted or interrupted:
+        return ERR_USER_ABORTED
+    if killed:
+        return ERR_TIMEOUT
+    if err != "":
+        return "huh: " + err
+    return String()
