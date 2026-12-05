@@ -3,7 +3,7 @@ sequences."""
 
 from std.testing import TestSuite, assert_equal, assert_false, assert_true
 
-from tui.tea.messages import KeyboardEnhancementsMsg
+from tui.tea.messages import KeyboardEnhancementsMsg, profile_after_capability
 from tui.tea.terminal import (
     read_clipboard_seq,
     read_primary_clipboard_seq,
@@ -35,6 +35,14 @@ def test_rt_108_keyboard_enhancements_flags() raises:
     assert_true(m.supports_all_keys_as_escape_codes())
     assert_false(m.supports_associated_text())
     assert_true(KeyboardEnhancementsMsg(16).supports_associated_text())
+
+
+def test_rt_103_capability_upgrades_profile() raises:
+    """RT-103: RGB and Tc upgrade to TrueColor (5); others change nothing."""
+    assert_equal(profile_after_capability(3, "RGB"), 5)
+    assert_equal(profile_after_capability(4, "Tc"), 5)
+    assert_equal(profile_after_capability(5, "RGB"), 5)
+    assert_equal(profile_after_capability(3, "Su"), 3)
 
 
 def main() raises:
