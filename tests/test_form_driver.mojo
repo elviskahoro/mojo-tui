@@ -2,7 +2,7 @@
 
 from std.testing import TestSuite, assert_equal, assert_true, assert_false
 
-from tui.huh.form import Form, FormField
+from tui.huh.form import Form, FormField, HideCondition
 from tui.huh.nav import STATE_ABORTED, STATE_COMPLETED
 
 
@@ -60,6 +60,23 @@ def test_form_025_abort() raises:
     assert_equal(f.nav.state, STATE_ABORTED)
     f.key("enter")
     assert_equal(f.nav.index, 0)
+
+
+def test_form_038_039_hide_condition() raises:
+    """FORM-038/039: a group hidden by a live value is skipped; flipping
+    the value shows it again (evaluated at navigation time)."""
+    var f = _form()
+    f.set_hide(1, HideCondition("shell", "Soft"))
+    f.key("enter")  # shell = Soft (default), leaves the select
+    f.key("enter")  # multiselect -> next group hidden => completes
+    assert_true(f.done())
+    var g = _form()
+    g.set_hide(1, HideCondition("shell", "Soft"))
+    g.key("down")  # Hard
+    g.key("enter")
+    g.key("enter")
+    assert_false(g.done())
+    assert_equal(g.nav.index, 1)
 
 
 def main() raises:

@@ -94,9 +94,32 @@ struct FormField(Copyable, Movable):
         return String()
 
 
+struct HideCondition(Copyable, Movable):
+    """Hide funcs as data (FORM-038/039): hide the group while the live value
+    of field `key` equals (or, with `negate`, differs from) `value`."""
+
+    var key: String
+    var value: String
+    var negate: Bool
+    var active: Bool
+
+    def __init__(out self):
+        self.key = String()
+        self.value = String()
+        self.negate = False
+        self.active = False
+
+    def __init__(out self, key: String, value: String, negate: Bool = False):
+        self.key = key
+        self.value = value
+        self.negate = negate
+        self.active = True
+
+
 struct Form(Movable):
     var groups: List[List[FormField]]
     var nav: FormNav
+    var hides: List[HideCondition]
 
     def __init__(out self, var groups: List[List[FormField]]):
         var ngs = List[NavGroup]()
@@ -108,10 +131,32 @@ struct Form(Movable):
             for i in range(len(g)):
                 ng.keys[i] = g[i].key
             ngs.append(ng^)
+        self.hides = List[HideCondition]()
+        for _ in range(len(groups)):
+            self.hides.append(HideCondition())
         self.groups = groups^
         self.nav = FormNav(ngs^)
-        _ = self.nav.init()
         self._sync()
+        _ = self.nav.init()
+
+    def set_hide(mut self, group: Int, cond: HideCondition):
+        self.hides[group] = HideCondition(cond.key, cond.value, cond.negate)
+        self._refresh_hidden()
+
+    def _live_value(self, key: String) -> String:
+        for g in self.groups:
+            for f in g:
+                if f.key == key:
+                    return f.value()
+        return String()
+
+    def _refresh_hidden(mut self):
+        """FORM-039/049: evaluated lazily, right before navigating."""
+        for i in range(len(self.hides)):
+            if not self.hides[i].active:
+                continue
+            var same = self._live_value(self.hides[i].key) == self.hides[i].value
+            self.nav.groups[i].hidden = (not same) if self.hides[i].negate else same
 
     def _sync(mut self):
         """Copy field values into the navigation's value slots."""
@@ -125,6 +170,7 @@ struct Form(Movable):
     def _go(mut self, effect: Int):
         """effect: 1 next field, 2 prev field."""
         self._sync()
+        self._refresh_hidden()
         if effect == 1:
             _ = self.nav.next_field()
         elif effect == 2:
