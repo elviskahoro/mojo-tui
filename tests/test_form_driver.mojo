@@ -218,5 +218,31 @@ def test_group_options_goldens() raises:
     assert_equal(e.view(), _golden("navigation/show_errors_false.stripped.golden"))
 
 
+def _skip_form() -> Form:
+    var g = List[FormField]()
+    var a = FormField.input("a")
+    a.title = "First"
+    g.append(a^)
+    for _ in range(2):
+        var n = FormField.note()
+        n.title = "Skipped"
+        g.append(n^)
+    var b = FormField.input("b")
+    b.title = "Second"
+    g.append(b^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    return Form(gs^)
+
+
+def test_skip_goldens() raises:
+    """TestSkip: notes between inputs are skipped; narrow footer truncates."""
+    var f = _skip_form()
+    assert_equal(f.view(25), _golden("navigation/skip_01_first.stripped.golden"))
+    f.key("enter")
+    assert_equal(f.nav.groups[0].index, 3)
+    assert_equal(f.view(25), _golden("navigation/skip_02_second.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

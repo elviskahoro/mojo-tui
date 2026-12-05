@@ -7,6 +7,7 @@ enabled, and the enabled ones render as `key desc` joined with ` • `.
 """
 
 from tui.huh.keymap import KeyMap, new_default_keymap
+from tui.term.width import WidthTables, string_width
 
 comptime HF_NOTE = 0
 comptime HF_INPUT = 1
@@ -55,15 +56,28 @@ def _h(km: KeyMap, section: String, name: String, on: Bool) -> String:
     return h.key + " " + h.desc
 
 
-def _join(items: List[String]) -> String:
-    var out = List[String]()
+def _join(items: List[String], max_width: Int = 0) -> String:
+    """Join with ` • `; when `max_width > 0` stop before the item that would
+    overflow and append ` …` (bubbles help short view)."""
+    var t = WidthTables()
+    var out = String()
+    var total = 0
     for i in items:
-        if i != "":
-            out.append(i)
-    return String(" • ").join(out)
+        if i == "":
+            continue
+        var piece = (" • " if total > 0 else "") + i
+        var w = string_width(t, piece)
+        if max_width > 0 and total + w > max_width:
+            var tail = " …"
+            if total + string_width(t, tail) < max_width:
+                out += tail
+            break
+        out += piece
+        total += w
+    return out^
 
 
-def help_footer(kind: Int, ctx: HelpCtx) -> String:
+def help_footer(kind: Int, ctx: HelpCtx, width: Int = 0) -> String:
     var km = new_default_keymap()
     var prev = not ctx.first
     var nxt = not ctx.last
@@ -141,4 +155,4 @@ def help_footer(kind: Int, ctx: HelpCtx) -> String:
         items.append("y " + ctx.yes)
         if ctx.no != "":
             items.append("n " + ctx.no)
-    return _join(items)
+    return _join(items, width)

@@ -310,7 +310,7 @@ struct Form(Movable):
             hk = HF_MULTI
         elif focused.kind == FF_CONFIRM:
             hk = HF_CONFIRM
-        var hf = help_footer(hk, ctx) if self.show_help[gi] else String()
+        var hf = help_footer(hk, ctx, width) if self.show_help[gi] else String()
         return render_screen(fields, hf, width, header)
 
     def done(self) -> Bool:
