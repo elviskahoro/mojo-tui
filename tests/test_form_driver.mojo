@@ -1038,5 +1038,23 @@ def test_form_093_line_numbers_and_wrap() raises:
     assert_equal(w.view(), _golden("text/long_line_wrap.stripped.golden"))
 
 
+def test_form_081_092_preset_value_and_static_placeholder() raises:
+    """FORM-081: a bound accessor value is copied into the input; FORM-092:
+    a static placeholder shows only while the value is empty."""
+    var g = List[FormField]()
+    var f = FormField.input("k")
+    f.title = "First"
+    f.placeholder = "hint"
+    g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var form = Form(gs^)
+    assert_true("> hint" in form.view())
+    form.groups[0][0].text.value = "Bound value"
+    assert_true("> Bound value" in form.view())
+    assert_false("hint" in form.view())
+    assert_equal(form.groups[0][0].value(), "Bound value")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
