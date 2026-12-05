@@ -1056,5 +1056,16 @@ def test_form_081_092_preset_value_and_static_placeholder() raises:
     assert_equal(form.groups[0][0].value(), "Bound value")
 
 
+def test_form_015_016_028_empty_form() raises:
+    """FORM-015, FORM-016, FORM-028: a form with no groups has no errors,
+    renders nothing and ignores keys."""
+    var form = Form(List[List[FormField]]())
+    assert_equal(len(form.errors()), 0)
+    assert_equal(form.view(), "")
+    form.key("enter")
+    form.key("tab")
+    assert_equal(form.view(), "")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
