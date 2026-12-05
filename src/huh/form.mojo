@@ -7,6 +7,26 @@ routes one key name ("enter", "tab", "shift+tab", "up", "down", "space",
 resulting navigation. Values are exposed as strings (`Form.results`).
 """
 
+from tui.huh.helpfooter import (
+    HF_CONFIRM,
+    HF_INPUT,
+    HF_MULTI,
+    HF_NOTE,
+    HF_SELECT,
+    HelpCtx,
+    help_footer,
+)
+from tui.huh.screen import (
+    ViewField,
+    confirm_lines,
+    error_footer,
+    input_lines,
+    multiselect_lines,
+    note_lines,
+    render_screen,
+    select_lines,
+)
+from tui.huh.validate import validate_min_length, validate_not_empty
 from tui.huh.multiselect import (
     ConfirmState,
     MS_NEXT_FIELD,
@@ -44,10 +64,16 @@ struct FormField(Copyable, Movable):
     var select: SelectState
     var multi: MultiSelectState
     var confirm: ConfirmState
+    var title: String
+    var description: String
+    var prompt: String
 
     def __init__(out self, kind: Int, key: String):
         self.kind = kind
         self.key = key
+        self.title = String()
+        self.description = String()
+        self.prompt = "> "
         self.text = TextFieldState()
         self.select = SelectState(List[String]())
         self.multi = MultiSelectState(List[String](), List[Bool]())
@@ -194,6 +220,78 @@ struct Form(Movable):
             if self._field_err(g[fi]):
                 out.append(g[fi].key)
         return out^
+
+    def _error_message(self, f: FormField) -> String:
+        if f.kind == FF_INPUT and f.text.err:
+            if f.text.min_len == 1:
+                return validate_not_empty("")
+            return validate_min_length("", f.text.min_len)
+        return String()
+
+    def _field_view(self, f: FormField, focused: Bool) -> ViewField:
+        var lines = List[String]()
+        if f.kind == FF_INPUT:
+            lines = input_lines(f.title, f.description, f.prompt, f.text.value)
+        elif f.kind == FF_SELECT:
+            lines = select_lines(
+                f.title,
+                f.description,
+                f.select.keys,
+                f.select.filtered,
+                f.select.selected,
+                f.select.filtering,
+                f.select.filter,
+            )
+        elif f.kind == FF_MULTI:
+            lines = multiselect_lines(
+                f.title,
+                f.description,
+                f.multi.keys,
+                f.multi.filtered,
+                f.multi.cursor,
+                f.multi.on,
+                f.multi.filtering,
+                f.multi.filter,
+            )
+        elif f.kind == FF_CONFIRM:
+            lines = confirm_lines(
+                f.title,
+                f.description,
+                f.confirm.value,
+                f.confirm.affirmative,
+                f.confirm.negative,
+            )
+        else:
+            lines = note_lines(f.title, f.description)
+        return ViewField(lines^, focused)
+
+    def view(self, width: Int = 80) -> String:
+        """The plain screen of the current group (FORM-050..055 subset)."""
+        var gi = self.nav.index
+        var fi = self.nav.groups[gi].index
+        var fields = List[ViewField]()
+        for i in range(len(self.groups[gi])):
+            fields.append(self._field_view(self.groups[gi][i], i == fi))
+        var focused = self.groups[gi][fi].copy()
+        var err = self._error_message(focused)
+        if err != "":
+            return render_screen(fields, error_footer(err), width)
+        var pos = self.nav.position(gi, fi)
+        var ctx = HelpCtx(pos.is_first(), pos.is_last())
+        ctx.filtering = (
+            focused.select.filtering if focused.kind
+            == FF_SELECT else focused.multi.filtering
+        )
+        var hk = HF_NOTE
+        if focused.kind == FF_INPUT:
+            hk = HF_INPUT
+        elif focused.kind == FF_SELECT:
+            hk = HF_SELECT
+        elif focused.kind == FF_MULTI:
+            hk = HF_MULTI
+        elif focused.kind == FF_CONFIRM:
+            hk = HF_CONFIRM
+        return render_screen(fields, help_footer(hk, ctx), width)
 
     def done(self) -> Bool:
         return self.nav.state != STATE_NORMAL

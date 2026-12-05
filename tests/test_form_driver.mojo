@@ -104,5 +104,41 @@ def test_form_033_error_blocks_group() raises:
     assert_equal(f.nav.results.get_string("name"), "Ab")
 
 
+comptime G = "tests/goldens/huh/"
+
+
+def _golden(rel: String) raises -> String:
+    with open(String(G) + rel, "r") as f:
+        return f.read()
+
+
+def test_form_view_matches_goldens() raises:
+    """Form.view: blurred-then-focused inputs, validation footer."""
+    var g = List[FormField]()
+    var first = FormField.input("a")
+    first.title = "First"
+    g.append(first^)
+    var second = FormField.input("b")
+    second.title = "Second"
+    g.append(second^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    for c in "Bound value".codepoint_slices():
+        f.key(String(c))
+    f.key("enter")
+    assert_equal(f.view(), _golden("input/blurred_with_value.stripped.golden"))
+    var g2 = List[FormField]()
+    var name = FormField.input("name")
+    name.title = "Name"
+    name.text.min_len = 1
+    g2.append(name^)
+    var gs2 = List[List[FormField]]()
+    gs2.append(g2^)
+    var f2 = Form(gs2^)
+    f2.key("enter")
+    assert_equal(f2.view(), _golden("input/validation_error.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
