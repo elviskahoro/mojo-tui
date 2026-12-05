@@ -1,0 +1,99 @@
+"""tui.huh.screen: plain (stripped) rendering of a group of fields (FORM-050,
+053, 055, 114, 150 subset).
+
+Each field contributes lines; focused fields get the `┃ ` bar, blurred ones
+two spaces; lines pad to the form width, fields are separated by a blank
+row, and the help footer follows one empty line. Colour is not rendered.
+"""
+
+from tui.term.width import WidthTables, string_width
+
+comptime ALIGN_LEFT = 0
+comptime ALIGN_CENTER = 1
+comptime ALIGN_RIGHT = 2
+
+
+def _spaces(n: Int) -> String:
+    return String(" ") * (n if n > 0 else 0)
+
+
+struct ViewField(Copyable, Movable):
+    var lines: List[String]
+    var focused: Bool
+
+    def __init__(out self, var lines: List[String], focused: Bool):
+        self.lines = lines^
+        self.focused = focused
+
+
+def confirm_lines(
+    title: String,
+    description: String,
+    value: Bool,
+    affirmative: String = "Yes",
+    negative: String = "No",
+    align: Int = ALIGN_CENTER,
+) -> List[String]:
+    """FORM-150: title, description, blank, then the button row. Buttons are
+    `  label  ` plus a one-cell right margin; the row aligns within the widest
+    of the header lines and itself (the active choice looks the same when
+    stripped)."""
+    var t = WidthTables()
+    var out = List[String]()
+    var header_w = 0
+    if title != "":
+        out.append(title)
+        header_w = max(header_w, string_width(t, title))
+    if description != "":
+        out.append(description)
+        header_w = max(header_w, string_width(t, description))
+    var row = "  " + affirmative + "   "
+    if negative != "":
+        row += "  " + negative + "   "
+    var bw = string_width(t, row)
+    var rw = max(header_w, bw)
+    var pad = 0
+    if align == ALIGN_CENTER:
+        pad = (rw - bw) // 2
+    elif align == ALIGN_RIGHT:
+        pad = rw - bw
+    if title != "" or description != "":
+        out.append("")
+    out.append(_spaces(pad) + row)
+    return out^
+
+
+def input_lines(
+    title: String,
+    description: String,
+    prompt: String,
+    text: String,
+    inline: Bool = False,
+) -> List[String]:
+    """Title, description, then the prompt line (inline: one row)."""
+    var out = List[String]()
+    if inline:
+        var s = title
+        if description != "":
+            s += (" " if s != "" else "") + description
+        out.append(s + (" " if s != "" else "") + prompt + text)
+        return out^
+    if title != "":
+        out.append(title)
+    if description != "":
+        out.append(description)
+    out.append(prompt + text)
+    return out^
+
+
+def render_screen(fields: List[ViewField], footer: String, width: Int = 80) -> String:
+    var t = WidthTables()
+    var out = String()
+    for i in range(len(fields)):
+        if i > 0:
+            out += _spaces(width) + "\n"
+        var bar = "┃ " if fields[i].focused else "  "
+        for ln in fields[i].lines:
+            out += bar + ln + _spaces(width - 2 - string_width(t, ln)) + "\n"
+    out += "\n" + footer
+    return out^
