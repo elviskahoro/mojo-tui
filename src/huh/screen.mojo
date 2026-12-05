@@ -173,3 +173,34 @@ def multiselect_lines(
         h = max(1, len(keys) - len(out))
     out.extend(_option_rows(keys, filtered, cursor, offset, h, selected, True))
     return out^
+
+
+def note_lines(
+    title: String,
+    description: String,
+    next_label: String = "",
+    height: Int = 0,
+) -> List[String]:
+    """Note body: the title carries a one-row bottom margin, the description
+    is wrapped in newlines, the Next button is a padded label; `height` pads
+    with blank rows."""
+    var s = String()
+    if title != "":
+        s += title + "\n"
+    if description != "":
+        s += "\n" + description + "\n"
+    if next_label != "":
+        s += "\n  " + next_label
+    var out = List[String]()
+    for l in s.split("\n"):
+        out.append(String(l))
+    if title == "" and description == "" and next_label == "":
+        out = List[String]()
+    while height > 0 and len(out) < height:
+        out.append("")
+    return out^
+
+
+def error_footer(message: String) -> String:
+    """FORM-052: errors replace the help line (` * message`)."""
+    return " * " + message

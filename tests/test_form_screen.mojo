@@ -6,6 +6,7 @@ from tui.huh.helpfooter import (
     HF_CONFIRM,
     HF_INPUT,
     HF_MULTI,
+    HF_NOTE,
     HF_SELECT,
     HelpCtx,
     help_footer,
@@ -16,6 +17,8 @@ from tui.huh.screen import (
     ALIGN_LEFT,
     ViewField,
     confirm_lines,
+    error_footer,
+    note_lines,
     input_lines,
     multiselect_lines,
     select_lines,
@@ -163,6 +166,48 @@ def test_multiselect_screen() raises:
             HelpCtx(),
         ),
         _golden("multiselect/basic_initial.stripped.golden"),
+    )
+
+
+def test_note_screens() raises:
+    """note: title only, description only, multi-line, Next, height."""
+    assert_equal(
+        _one(note_lines("Just a title", ""), HF_NOTE, HelpCtx()),
+        _golden("note/title_only.stripped.golden"),
+    )
+    assert_equal(
+        _one(note_lines("", "Just a description"), HF_NOTE, HelpCtx()),
+        _golden("note/description_only.stripped.golden"),
+    )
+    assert_equal(
+        _one(
+            note_lines("Lines", "line one\nline two\nline three"),
+            HF_NOTE,
+            HelpCtx(),
+        ),
+        _golden("note/multiline_description.stripped.golden"),
+    )
+    assert_equal(
+        _one(
+            note_lines("Welcome", "Read this first.", "Continue"),
+            HF_NOTE,
+            HelpCtx(),
+        ),
+        _golden("note/next_label.stripped.golden"),
+    )
+    assert_equal(
+        _one(note_lines("Tall", "short", "", 10), HF_NOTE, HelpCtx()),
+        _golden("note/height_10.stripped.golden"),
+    )
+
+
+def test_error_footer_screen() raises:
+    """FORM-052: the error replaces the help line."""
+    var fs = List[ViewField]()
+    fs.append(ViewField(input_lines("Name", "", "> ", ""), True))
+    assert_equal(
+        render_screen(fs, error_footer("input cannot be empty")),
+        _golden("input/validation_error.stripped.golden"),
     )
 
 
