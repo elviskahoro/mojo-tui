@@ -29,6 +29,8 @@ from tui.cobra.support import (
     go_quote,
     rpad,
     trim_right_space,
+    check_err,
+    check_err_message,
     comp_debug,
     comp_debug_message,
     comp_debug_to,
