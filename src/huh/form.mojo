@@ -896,6 +896,28 @@ struct Form(Movable):
         elif effect == 2:
             _ = self.nav.prev_field()
 
+    def next_field(mut self):
+        """FORM-017: as if the NextField message had been sent."""
+        self._go(1)
+        self._sync_errors()
+
+    def prev_field(mut self):
+        self._go(2)
+        self._sync_errors()
+
+    def next_group(mut self):
+        """FORM-017: as if the nextGroup message had been sent."""
+        self._sync()
+        self._refresh_hidden()
+        _ = self.nav.next_group()
+        self._sync_errors()
+
+    def prev_group(mut self):
+        self._sync()
+        self._refresh_hidden()
+        _ = self.nav.prev_group()
+        self._sync_errors()
+
     def key(mut self, k: String):
         if self.done():
             return
