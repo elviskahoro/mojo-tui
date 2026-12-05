@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9382QV5GBGT3D39CXH4M98T",
+  "strategy": "manual-commit",
+  "branch": "flg-fuzz",
+  "checkpoints_count": 6,
+  "files_touched": [
+    "src/pflag/values.mojo",
+    "tests/pflag_fuzz_data.mojo",
+    "tests/test_flg_fuzz.mojo",
+    "tools/pflag/gen_fuzz_data.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 56,
+    "cache_creation_tokens": 25350,
+    "cache_read_tokens": 15970284,
+    "output_tokens": 14583,
+    "api_call_count": 28
+  },
+  "redaction": {
+    "replacements": 423,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 384,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 33,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
