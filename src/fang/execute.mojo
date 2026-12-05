@@ -66,12 +66,17 @@ def fang_width() -> Int:
         return 0
 
 
-def _help_hook[S: AppState](slot: Int, tag: String, mut inv: Invocation[S]) raises:
+def _help_hook[
+    S: AppState,
+    user_hook: def(Int, String, mut Invocation[S]) capturing raises -> None,
+](slot: Int, tag: String, mut inv: Invocation[S]) raises:
     if slot == SLOT_HELP and tag.startswith(HELP_TAG_PREFIX):
         inv.out().write(String(tag[byte = HELP_TAG_PREFIX.byte_length() :]))
     elif slot == SLOT_RUN and tag.startswith(MAN_TAG_PREFIX):
         # CLI-041: the page goes to the process stdout, not the command writer.
         print(String(tag[byte = MAN_TAG_PREFIX.byte_length() :]), end="")
+    else:
+        user_hook(slot, tag, inv)
 
 
 def _no_flag_err[
@@ -84,13 +89,28 @@ def _no_init_fin[S: AppState](tag: String, state: ArcPointer[S]) raises:
     pass
 
 
+def _nop_hook[S: AppState](slot: Int, tag: String, mut inv: Invocation[S]) raises:
+    pass
+
+
 def execute[
     S: AppState
 ](mut tree: CommandTree[S], args: List[String], settings: Settings) raises -> Optional[
     CobraError
 ]:
+    """Run with no application hooks (commands only render help/errors)."""
+    return execute_with[S, _nop_hook[S]](tree, args, settings)
+
+
+def execute_with[
+    S: AppState,
+    user_hook: def(Int, String, mut Invocation[S]) capturing raises -> None,
+](mut tree: CommandTree[S], args: List[String], settings: Settings) raises -> Optional[
+    CobraError
+]:
     """Run the tree like `fang.Execute`; returns the command error (after the
-    styled error has been written to the root's stderr)."""
+    styled error has been written to the root's stderr). `user_hook` handles
+    the run/pre/post hook tags of the application's commands."""
     var root = tree.root()
     var np = tree.node(root)
     np[].cmd.silence_usage = True
@@ -147,7 +167,9 @@ def execute[
         if tree.name(cid) == "man":
             man_id = cid
     tree.node(man_id)[].cmd.hooks.run = MAN_TAG_PREFIX + render_man(tree)
-    var res = tree.execute_c[_help_hook[S], _no_flag_err[S], _no_init_fin[S]]()
+    var res = tree.execute_c[
+        _help_hook[S, user_hook], _no_flag_err[S], _no_init_fin[S]
+    ]()
     if res.error != None:
         var w = tree.err_or_stderr(root)
         if settings.error_template != "":

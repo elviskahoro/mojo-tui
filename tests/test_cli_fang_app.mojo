@@ -7,7 +7,9 @@ from std.testing import TestSuite, assert_equal
 
 from tui.cobra import Command, CommandId, CommandTree, NoState, Sink
 from tui.cobra.args import ArgsRule, LeafRule
-from tui.fang.execute import Settings, execute
+from tui.cobra import Invocation, SLOT_RUN
+from tui.fang.execute import Settings, execute, execute_with
+from tui.pflag.values import fv_string, fv_type_name, go_quote
 from tui.gocompat import parse_duration
 
 comptime G = "tests/goldens/fang/w45/plain/app/"
@@ -158,6 +160,33 @@ def _app() raises -> CommandTree[NoState]:
     return tree^
 
 
+def _print_hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
+    """printRun: the parsed state, so successful runs pin parse results."""
+    if slot != SLOT_RUN or tag != "print":
+        return
+    var quoted = List[String]()
+    for a in inv.args():
+        quoted.append(go_quote(a))
+    inv.print(
+        "ran "
+        + go_quote(inv.command_path())
+        + " args=["
+        + String(" ").join(quoted)
+        + "]\n"
+    )
+    for fr in inv.flags()[].flags():
+        if fr[].changed:
+            inv.print(
+                "  --"
+                + fr[].name
+                + "="
+                + fv_string(fr[].value)
+                + " ("
+                + fv_type_name(fr[].value)
+                + ")\n"
+            )
+
+
 def _run(
     args: List[String], mut out: String, mut err: String, width: String = "45"
 ) raises:
@@ -167,7 +196,10 @@ def _run(
     var eb = Sink.to_buffer()
     tree.set_out(tree.root(), ob)
     tree.set_err(tree.root(), eb)
-    _ = execute(tree, args, Settings())
+    var st = Settings()
+    st.version = "v2.3.4"
+    st.commit = "0123456789abcdef"
+    _ = execute_with[NoState, _print_hook](tree, args, st)
     out = ob.text()
     err = eb.text()
     _ = unsetenv("__FANG_TEST_WIDTH")
@@ -285,6 +317,43 @@ def test_app_help_subcommand_and_completion() raises:
     assert_equal(o, _golden("help-serve-alias.golden"))
     _run(["-h"], o, e)
     assert_equal(_without_db_row(o), _without_db_row(_golden("help-short-flag.golden")))
+
+
+def test_app_run_and_version_goldens() raises:
+    """run-* (parsed state), version flags, deprecated notice, hidden."""
+    var o = String()
+    var e = String()
+    _run(
+        [
+            "-VV",
+            "serve",
+            "8080",
+            "--tags",
+            "a,b",
+            "--tags",
+            "c",
+            "--timeout",
+            "1m30s",
+            "--mode",
+            "--header",
+            "k=v",
+        ],
+        o,
+        e,
+    )
+    assert_equal(o, _golden("run-serve.golden"))
+    _run(["run", "--tls", "--ratio=0.25", "--", "--not-a-flag"], o, e)
+    assert_equal(o, _golden("run-serve-alias.golden"))
+    _run(["db", "reset"], o, e)
+    assert_equal(o, _golden("run-deprecated.golden"))
+    _run(["secret"], o, e)
+    assert_equal(o, _golden("run-hidden.golden"))
+    _run(["--version"], o, e)
+    assert_equal(o, _golden("version.golden"))
+    _run(["-v"], o, e)
+    assert_equal(o, _golden("version-short.golden"))
+    _run(["serve", "--version"], o, e)
+    assert_equal(e, _golden("version-on-subcommand.golden"))
 
 
 def main() raises:
