@@ -15,6 +15,7 @@ from tui.cobra import (
     Command,
     CommandId,
     CommandTree,
+    Context,
     ExecResult,
     Invocation,
     SLOT_HELP,
@@ -22,6 +23,7 @@ from tui.cobra import (
 )
 from tui.cobra.args import ArgsRule
 from tui.fang.adapter import help_model
+from tui.tea.signals import SignalPage
 from tui.fang.core import resolve_version
 from tui.fang.errors import render_error
 from tui.fang.help import HelpSection, render_help
@@ -43,6 +45,7 @@ struct Settings(Copyable, Movable):
     var build_commit: String
     var sections: List[HelpSection]
     var error_template: String  # "" = default handler; else `{error}` template
+    var notify_signals: List[Int]  # CLI-080: cancel the context on these
 
     def __init__(out self):
         self.version = String()
@@ -53,6 +56,7 @@ struct Settings(Copyable, Movable):
         self.build_commit = String()
         self.sections = List[HelpSection]()
         self.error_template = String()
+        self.notify_signals = List[Int]()
 
 
 def fang_width() -> Int:
@@ -167,9 +171,26 @@ def execute_with[
         if tree.name(cid) == "man":
             man_id = cid
     tree.node(man_id)[].cmd.hooks.run = MAN_TAG_PREFIX + render_man(tree)
-    var res = tree.execute_c[
-        _help_hook[S, user_hook], _no_flag_err[S], _no_init_fin[S]
-    ]()
+    var res: ExecResult
+    if len(settings.notify_signals) == 0:
+        # CLI-081: no handlers installed, default dispositions apply.
+        res = tree.execute_c[
+            _help_hook[S, user_hook], _no_flag_err[S], _no_init_fin[S]
+        ]()
+    else:
+        # CLI-080: the run context reads as cancelled once any of these
+        # signals arrives; defaults are restored when execute returns.
+        var page = SignalPage()
+        var ctx = Context()
+        for sig in settings.notify_signals:
+            ctx.cancel.watch_counter(page.counters_address(), sig, page.count(sig))
+            page.arm(sig)
+        tree.set_context(root, ctx^)
+        res = tree.execute_c[
+            _help_hook[S, user_hook], _no_flag_err[S], _no_init_fin[S]
+        ]()
+        for sig in settings.notify_signals:
+            page.restore_default(sig)
     if res.error != None:
         var w = tree.err_or_stderr(root)
         if settings.error_template != "":

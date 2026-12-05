@@ -4,7 +4,9 @@ from std.os import setenv, unsetenv
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.cobra import Command, CommandTree, NoState, Sink
-from tui.fang.execute import Settings, execute, fang_width
+from tui.cobra import Invocation, SLOT_RUN
+from tui.fang.execute import Settings, execute, execute_with, fang_width
+from tui.tea.signals import SIGTERM, raise_signal, self_pid
 from tui.fang.help import HelpSection
 
 comptime G = "tests/goldens/fang/"
@@ -142,6 +144,44 @@ def test_cli_040_043_man_help() raises:
     var e = String()
     _ = _run(["man", "-h"], Settings(), o, e)
     assert_equal(o, _golden("w45/plain/complete/man.golden"))
+
+
+def test_cli_080_082_notify_signals_cancel_the_context() raises:
+    """CLI-080, CLI-082: with notify_signals set, a delivered signal makes
+    `ctx.cancelled()` true while the command runs; CLI-081: without them the
+    context is not cancelled."""
+    for with_signals in range(2):
+        var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+        var root = tree.root()
+        tree.node(root)[].cmd.hooks.run = "x"
+        var ob = Sink.to_buffer()
+        var eb = Sink.to_buffer()
+        tree.set_out(root, ob)
+        tree.set_err(root, eb)
+        var s = Settings()
+        if with_signals == 1:
+            s.notify_signals.append(SIGTERM)
+        var before = True
+        var after = False
+
+        @__parameter
+        def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
+            if slot == SLOT_RUN:
+                before = inv.context().cancel.cancelled()
+                if with_signals == 1:
+                    raise_signal(self_pid(), SIGTERM)
+                    var spins = 0
+                    while not inv.context().cancel.cancelled() and spins < 2000:
+                        spins += 1
+                after = inv.context().cancel.cancelled()
+
+        var args = List[String]()
+        _ = setenv("__FANG_TEST_WIDTH", "45", True)
+        var err = execute_with[NoState, hook](tree, args, s)
+        _ = unsetenv("__FANG_TEST_WIDTH")
+        assert_true(err == None)
+        assert_equal(before, False)
+        assert_equal(after, with_signals == 1)
 
 
 def main() raises:
