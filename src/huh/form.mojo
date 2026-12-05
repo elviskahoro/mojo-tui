@@ -109,6 +109,7 @@ struct FormField(Copyable, Movable):
     var spinner_frame: Int
     var echo_mode: Int  # 0 normal, 1 password, 2 none (FORM-085, 208)
     var height: Int  # select/multiselect field height (0 = natural)
+    var line_numbers: Bool  # FORM-093
     var inline: Bool  # FORM-087: title, description and input on one row
     var suggestions: Bool  # input shows the accept-suggestion help (FORM-075)
 
@@ -139,6 +140,7 @@ struct FormField(Copyable, Movable):
         self.reject_values = List[String]()
         self.suggestions = False
         self.inline = False
+        self.line_numbers = False
         self.text = TextFieldState()
         self.select = SelectState(List[String]())
         self.multi = MultiSelectState(List[String](), List[Bool]())
@@ -573,7 +575,13 @@ struct Form(Movable):
             lines = input_lines(title, desc, f.prompt, shown, f.inline)
         elif f.kind == FF_TEXT:
             lines = text_lines(
-                title, f.description, f.text.value, f.placeholder, f.rows
+                title,
+                f.description,
+                f.text.value,
+                f.placeholder,
+                f.rows,
+                (self.width if self.width > 0 else 80) - 2,
+                f.line_numbers,
             )
         elif f.kind == FF_FILE:
             if f.fp.picking:
