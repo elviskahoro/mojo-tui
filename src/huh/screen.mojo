@@ -275,15 +275,49 @@ def error_footer(message: String) -> String:
     return " * " + message
 
 
+def _soft_wrap(line: String, width: Int) -> List[String]:
+    """Greedy word wrap; each word keeps its trailing spaces."""
+    var rows = List[String]()
+    var cur = String()
+    var cw = 0
+    var tok = String()
+    var tw = 0
+    var in_space = False
+    var toks = List[String]()
+    for cp in line.codepoint_slices():
+        var sp = cp == " "
+        if tok != "" and in_space and not sp:
+            toks.append(tok)
+            tok = String()
+        tok += cp
+        in_space = sp
+    if tok != "":
+        toks.append(tok)
+    for t in toks:
+        tw = cell_width(t)
+        if cw > 0 and cw + tw > width:
+            rows.append(cur)
+            cur = String()
+            cw = 0
+        cur += t
+        cw += tw
+    rows.append(cur)
+    return rows^
+
+
 def text_lines(
     title: String,
     description: String,
     value: String,
     placeholder: String = "",
     rows: Int = 6,
+    wrap_width: Int = 0,
+    line_numbers: Bool = False,
 ) -> List[String]:
     """Text field: title, description, then a `rows`-high textarea showing
-    the value's lines (or the placeholder when empty), blank-padded."""
+    the value's lines (or the placeholder when empty), blank-padded.
+    FORM-093/099: `line_numbers` prefixes `%3d `; lines soft-wrap at
+    `wrap_width` cells (word wrap keeping trailing spaces)."""
     var out = List[String]()
     if title != "":
         out.append(title)
@@ -292,10 +326,25 @@ def text_lines(
     var shown = value if value != "" else placeholder
     var n = 0
     if shown != "":
+        var ln = 0
+        var room = wrap_width - (4 if line_numbers else 0)
         for l in shown.split("\n"):
-            if n < rows:
-                out.append(String(l))
-                n += 1
+            ln += 1
+            var segs = List[String]()
+            if room > 0:
+                segs = _soft_wrap(String(l), room)
+            else:
+                segs.append(String(l))
+            for k in range(len(segs)):
+                if n < rows:
+                    var pre = String()
+                    if line_numbers:
+                        pre = "    "
+                        if k == 0:
+                            var num = String(ln)
+                            pre = _spaces(3 - num.byte_length()) + num + " "
+                    out.append(pre + segs[k])
+                    n += 1
     while n < rows:
         out.append("")
         n += 1

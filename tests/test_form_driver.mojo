@@ -1022,5 +1022,21 @@ def test_form_097_text_newline_keys_and_limit() raises:
     assert_equal(g.view(), _golden("text/charlimit_5.stripped.golden"))
 
 
+def test_form_093_line_numbers_and_wrap() raises:
+    """FORM-093, FORM-099: line numbers and soft wrap (goldens line_numbers,
+    long_line_wrap)."""
+    var f = _text_form("Code", 0)
+    f.groups[0][0].line_numbers = True
+    f.key("a")
+    f.key("ctrl+j")
+    f.key("b")
+    assert_equal(f.view(), _golden("text/line_numbers.stripped.golden"))
+    var w = _text_form("Wrap", 0)
+    for _ in range(12):
+        for cp in String("lorem ipsum ").codepoint_slices():
+            w.key(String(cp))
+    assert_equal(w.view(), _golden("text/long_line_wrap.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
