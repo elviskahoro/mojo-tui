@@ -1,4 +1,4 @@
-"""CLI-023/024/102/103 and usage-error sniffing against the fang goldens."""
+"""CLI-023, CLI-024, CLI-102, CLI-103 and usage-error sniffing against the fang goldens."""
 
 from std.testing import TestSuite, assert_equal, assert_true
 
@@ -13,7 +13,7 @@ from tests.fang_unit_data import color_scheme_rows, usage_error_rows
 
 
 def test_cli_102_103_color_schemes() raises:
-    """CLI-102/103: every slot of the four goldens."""
+    """CLI-102, CLI-103: every slot of the four goldens."""
     var r = color_scheme_rows()
     var i = 0
     var seen = 0
@@ -43,7 +43,7 @@ def test_usage_error_sniffing() raises:
 
 
 def test_cli_023_024_versions() raises:
-    """CLI-023/024: commit suffix needs >= 7 chars; build info fallback."""
+    """CLI-023, CLI-024: commit suffix needs >= 7 chars; build info fallback."""
     assert_equal(resolve_version("v1.2.3", "abcdef1", "", ""), "v1.2.3 (abcdef1)")
     assert_equal(resolve_version("v1.2.3", "aaabbb", "", ""), "v1.2.3")
     assert_equal(

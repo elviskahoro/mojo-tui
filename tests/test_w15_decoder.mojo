@@ -116,13 +116,13 @@ def assert_decode_case(c: W15DecodeCase) raises:
 
 
 def test_w15_term_070_071_072_sgr_mouse() raises:
-    """TERM-070/071/072: every SGR mouse golden case, byte-exact."""
+    """TERM-070, TERM-071, TERM-072: every SGR mouse golden case, byte-exact."""
     for c in w15_sgr_cases():
         assert_decode_case(c)
 
 
 def test_w15_term_073_071_x10_mouse() raises:
-    """TERM-073/071: every X10 mouse golden case, byte-exact, including
+    """TERM-073, TERM-071: every X10 mouse golden case, byte-exact, including
     the truncated reports that fall back to unknown CSI plus plain
     keys."""
     for c in w15_x10_cases():
@@ -143,7 +143,7 @@ def test_w15_term_081_paste_marker_decode() raises:
 
 
 def test_w15_term_083_084_focus_blur_and_colour_scheme() raises:
-    """TERM-083/084: focus, blur and the colour-scheme DSR replies
+    """TERM-083, TERM-084: focus, blur and the colour-scheme DSR replies
     (golden replies rows)."""
     for c in w15_focus_scheme_cases():
         assert_decode_case(c)

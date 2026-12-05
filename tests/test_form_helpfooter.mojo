@@ -1,4 +1,4 @@
-"""FORM-047/089/098/122/138/144/150: help footers against the goldens."""
+"""FORM-047, FORM-089, FORM-098, FORM-122, FORM-138, FORM-144, FORM-150: help footers against the goldens."""
 
 from std.testing import TestSuite, assert_equal
 
@@ -54,7 +54,7 @@ def test_position_changes_bindings() raises:
 
 
 def test_filter_modes() raises:
-    """FORM-110/138: filtering swaps Filter for SetFilter; multiselect hides
+    """FORM-110, FORM-138: filtering swaps Filter for SetFilter; multiselect hides
     the navigation bindings while filtering."""
     var c = HelpCtx()
     c.filtering = True

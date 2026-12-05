@@ -36,7 +36,7 @@ def apply(spec: String, input: String) raises -> String:
 
 
 def test_form_173_to_176_validators() raises:
-    """FORM-173/174/175/176: every golden row."""
+    """FORM-173, FORM-174, FORM-175, FORM-176: every golden row."""
     var c = validation_cases()
     for i in range(0, len(c), 3):
         assert_equal(apply(c[i], c[i + 1]), c[i + 2], c[i] + " on " + c[i + 1])

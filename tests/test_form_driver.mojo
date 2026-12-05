@@ -66,7 +66,7 @@ def test_form_025_abort() raises:
 
 
 def test_form_038_039_hide_condition() raises:
-    """FORM-038/039: a group hidden by a live value is skipped; flipping
+    """FORM-038, FORM-039: a group hidden by a live value is skipped; flipping
     the value shows it again (evaluated at navigation time)."""
     var f = _form()
     f.set_hide(1, HideCondition("shell", "Soft"))
@@ -83,7 +83,7 @@ def test_form_038_039_hide_condition() raises:
 
 
 def test_form_033_error_blocks_group() raises:
-    """FORM-033/083: a failing validator keeps the field (and group) put
+    """FORM-033, FORM-083: a failing validator keeps the field (and group) put
     until the value is valid; typing clears the error."""
     var g1 = List[FormField]()
     var name = FormField.input("name")
@@ -180,7 +180,7 @@ def test_navigation_goldens() raises:
 
 
 def test_lone_notes_are_shown() raises:
-    """FORM-045/157: a note alone in its group is not skipped."""
+    """FORM-045, FORM-157: a note alone in its group is not skipped."""
     var gs = List[List[FormField]]()
     for d in ["Foo", "Bar", "Baz"]:
         var g = List[FormField]()
@@ -403,7 +403,7 @@ def test_columns_layout_goldens() raises:
 
 
 def test_stack_and_grid_goldens() raises:
-    """FORM-197/199: stack of all groups, grid pages. Also FORM-199."""
+    """FORM-197, FORM-199: stack of all groups, grid pages. Also FORM-199."""
     var f = _layout_form()
     assert_equal(f.view_stack(), _golden("layouts/stack_01_group1.stripped.golden"))
     assert_equal(
@@ -568,7 +568,7 @@ def test_dynamic_select_options_goldens() raises:
 
 
 def test_accessible_form_multi_group_golden() raises:
-    """FORM-202/203/204: every field of every group, hidden group still
+    """FORM-202, FORM-203, FORM-204: every field of every group, hidden group still
     asked, values on the fields, results map empty."""
     var g1 = List[FormField]()
     var note = FormField.note()
@@ -610,7 +610,7 @@ def test_accessible_form_multi_group_golden() raises:
 
 
 def test_accessible_select_and_multiselect_validators() raises:
-    """FORM-128/146: a rejecting select validator and an empty multiselect
+    """FORM-128, FORM-146: a rejecting select validator and an empty multiselect
     confirm re-prompt (select_validation_error, multiselect_validation)."""
     var g = List[FormField]()
     var opts: List[String] = ["bad", "good"]
@@ -648,7 +648,7 @@ def test_accessible_select_and_multiselect_validators() raises:
 
 
 def test_accessible_password_and_timeout_errors() raises:
-    """FORM-022/208: password echo modes need a tty; a timeout is refused
+    """FORM-022, FORM-208: password echo modes need a tty; a timeout is refused
     before any prompt."""
     var g = List[FormField]()
     var pw = FormField.input("pw")

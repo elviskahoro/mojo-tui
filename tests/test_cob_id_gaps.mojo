@@ -97,7 +97,7 @@ def test_cob_202_print_routing() raises:
 
 
 def test_cob_235_237_context_values() raises:
-    """COB-235/237: set_context stores string-keyed values."""
+    """COB-235, COB-237: set_context stores string-keyed values."""
     var t = _tree()
     var ctx = Context().with_value("k", "v")
     t.set_context(t.root(), ctx)

@@ -1,4 +1,4 @@
-"""FORM-012/014: typed form results map."""
+"""FORM-012, FORM-014: typed form results map."""
 
 from std.testing import TestSuite, assert_equal, assert_true, assert_false
 

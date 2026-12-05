@@ -39,7 +39,7 @@ def test_form_131_clamp() raises:
 
 
 def test_form_132_133_limit() raises:
-    """FORM-132/133: limit refuses turning on, even with a filter active."""
+    """FORM-132, FORM-133: limit refuses turning on, even with a filter active."""
     var s = mk()
     s.limit = 2
     s.cursor = 0
@@ -79,7 +79,7 @@ def test_form_135_select_all() raises:
 
 
 def test_form_136_137_values_and_validate() raises:
-    """FORM-136/137: option order values; failing validator stays."""
+    """FORM-136, FORM-137: option order values; failing validator stays."""
     var s = mk()
     var v = s.values()
     assert_equal(v[0], 1)

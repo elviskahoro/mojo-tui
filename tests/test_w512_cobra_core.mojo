@@ -33,7 +33,7 @@ behaviour, or IDs with no runnable golden):
 - COB-037: unicode/help — byte maxima with code-point padding kept.
 
 Deferred (listed in docs/decisions/w5-12-cobra-core.md): exec/simple/**
-  (fixture needs W5.10 value kinds — COB-028/045/049/065/068/083/111
+  (fixture needs W5.10 value kinds — COB-028, COB-045, COB-049, COB-065, COB-068, COB-083, COB-111
   golden rows are hand-covered below), exec/validators, exec/flaggroups,
   exec/onlyvalid-suggest (W5.13), exec/templates + version-template
   (W5.14), exec/complete*/minimal completion rows (W5.15),

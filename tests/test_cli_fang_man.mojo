@@ -1,4 +1,4 @@
-"""CLI-041/045/046: the fang man page against tests/goldens/fang/man."""
+"""CLI-041, CLI-045, CLI-046: the fang man page against tests/goldens/fang/man."""
 
 from std.testing import TestSuite, assert_equal
 
@@ -29,7 +29,7 @@ def _setup(mut tree: CommandTree[NoState]) raises:
 
 
 def test_cli_041_simple_and_complete() raises:
-    """CLI-041/045: simple, complete (short+long) and without completions."""
+    """CLI-041, CLI-045: simple, complete (short+long) and without completions."""
     var t = CommandTree[NoState](Command[NoState]("simple")^, NoState())
     _setup(t)
     assert_equal(render_man(t), _golden("simple.golden"))

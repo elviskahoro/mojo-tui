@@ -936,7 +936,7 @@ def test_FLG_075_shared_flags_visible_everywhere() raises:
     assert_true(parent.changed("config"))
     assert_equal(port[], 8080)
     assert_equal(debug[], True)
-    # FLG-047/075 (golden): the parent's own actual map is untouched.
+    # FLG-047, FLG-075 (golden): the parent's own actual map is untouched.
     assert_equal(parent.n_flag(), 0)
     assert_equal(child.n_flag(), 3)
     # Mutations through one set are visible through the other.
@@ -1007,7 +1007,7 @@ def test_FLG_281_closed_variant_and_kind_tag() raises:
 
 
 def test_FLG_283_definition_errors_raise_after_output() raises:
-    # FLG-023/024/025 all write the text first, then raise (checked in
+    # FLG-023, FLG-024, FLG-025 all write the text first, then raise (checked in
     # the per-error tests above); here: the set is unchanged after each.
     var fs = fresh("set")
     _ = fs.bool("a", False, "a", "x")
@@ -1052,7 +1052,7 @@ def test_FLG_285_generic_and_named_definers_agree() raises:
 
 
 def test_FLG_285_error_kind_messages() raises:
-    # FLG-140/141/143/130 message shapes used by this wave's paths.
+    # FLG-140, FLG-141, FLG-143, FLG-130 message shapes used by this wave's paths.
     var e1 = FlagError.not_exist("x")
     assert_equal(e1.message(), 'flag "x" does not exist')
     var e2 = FlagError.no_such_flag("x")

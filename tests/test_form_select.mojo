@@ -14,7 +14,7 @@ def mk(h: Int = 0) -> SelectState:
 
 
 def test_form_104_value_before_input() raises:
-    """FORM-103/104: preselect and an initial value."""
+    """FORM-103, FORM-104: preselect and an initial value."""
     var k: List[String] = ["a", "b", "c"]
     var s = SelectState(k, 2)
     assert_equal(s.selected, 2)
@@ -86,7 +86,7 @@ def test_form_109_next_validates() raises:
 
 
 def test_form_111_112_filter() raises:
-    """FORM-111/112: case-insensitive substring; cursor resets."""
+    """FORM-111, FORM-112: case-insensitive substring; cursor resets."""
     var s = mk()
     s.down()
     s.down()
@@ -104,7 +104,7 @@ def test_form_111_112_filter() raises:
 
 
 def test_form_070_071_set_options() raises:
-    """FORM-070/071: new options clear the filter, clamp the cursor and
+    """FORM-070, FORM-071: new options clear the filter, clamp the cursor and
     rewrite the value (the Select value follows the new first option)."""
     var s = mk()
     s.goto_bottom()

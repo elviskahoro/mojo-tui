@@ -8,12 +8,12 @@ byte-exact, rendered here through the same scenarios the Go generator ran
 
 - single pages for every walked command (doctree fixture) in tag/notag
   variants: markdown, rest, man, yaml, markdown-custom-link,
-  rest-custom-link (COB-391/392/393/394),
+  rest-custom-link (COB-391, COB-392, COB-393, COB-394),
 - man header SOURCE_DATE_EPOCH variants: epoch0, epoch_1700000000,
   epoch_invalid (COB-393),
 - tree generators: markdown-tree, rest-tree, yaml-tree, man-tree (separator
   `-`), man-tree-opts (separator `_`, section 8), markdown-tree-custom
-  (COB-390/391/392/393/394),
+  (COB-390, COB-391, COB-392, COB-393, COB-394),
 - the date every footer embeds is the fixed 1970-01-01 (the goldens rewrote
   `time.Now()`; the port takes it from `DocEnv`, honoring SOURCE_DATE_EPOCH
   where cobra reads it).

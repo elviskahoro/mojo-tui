@@ -1,4 +1,4 @@
-"""FORM-160/161: Note description markup."""
+"""FORM-160, FORM-161: Note description markup."""
 
 from std.testing import TestSuite, assert_equal
 

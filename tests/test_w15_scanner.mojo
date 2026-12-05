@@ -84,7 +84,7 @@ def assert_scan_case(c: W15ScanCase) raises:
 
 
 def test_w15_term_078_079_080_081_bracketed_paste() raises:
-    """TERM-078/079/080/081: every bracketed-paste scanner golden case,
+    """TERM-078, TERM-079, TERM-080, TERM-081: every bracketed-paste scanner golden case,
     byte-exact, including split reads, timeout/eof flushes, invalid
     UTF-8, discarded mouse/focus/OSC events and win32 keys."""
     var total = 0

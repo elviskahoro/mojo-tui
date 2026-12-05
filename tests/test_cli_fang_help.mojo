@@ -79,7 +79,7 @@ def test_cli_162_with_flags() raises:
 
 
 def test_cli_144_usage_line() raises:
-    """CLI-144/145: token handling and the greedy bracket group."""
+    """CLI-144, CLI-145: token handling and the greedy bracket group."""
     assert_equal(usage_line("simple", True, True), "simple [command] [--flags]")
     assert_equal(usage_line("simple", False, True), "simple [--flags]")
     assert_equal(
@@ -135,7 +135,7 @@ echo 'foo' |
 
 
 def test_cli_147_153_examples() raises:
-    """CLI-147/150..153: shared block width, truncation, continuation indent."""
+    """CLI-147, CLI-150..153: shared block width, truncation, continuation indent."""
     var m = HelpModel("example")
     m.description = "Short help"
     m.has_available_subs = True
@@ -170,7 +170,7 @@ def _fang_tree(mut tree: CommandTree[NoState]) raises:
 
 
 def test_cli_156_170_subcommands() raises:
-    """CLI-146/156/170: help for root, sub1 and sub2 from a real tree."""
+    """CLI-146, CLI-156, CLI-170: help for root, sub1 and sub2 from a real tree."""
     var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
     var root = tree.root()
     tree.node(root)[].cmd.short = "Short help"
@@ -222,7 +222,8 @@ def test_cli_158_command_groups() raises:
 
 
 def test_cli_161_166_multiline_flag() raises:
-    """CLI-125/161/162/166: multi-line usage, padded block, default suffix."""
+    """CLI-125, CLI-161, CLI-162, CLI-166: multi-line usage, padded block, default suffix.
+    """
     var m = _base("multiline", "Test multiline flag descriptions", True)
     m.flags = List[FlagRow]()
     m.flags.append(
@@ -251,7 +252,7 @@ def test_cli_161_166_multiline_flag() raises:
 
 
 def test_cli_168_169_sections() raises:
-    """CLI-168/169: a custom section with items and text."""
+    """CLI-168, CLI-169: a custom section with items and text."""
     var m = _base("simple", "Short help", True)
     m.flags = List[FlagRow]()
     m.flags.append(FlagRow("help", "h", "help for simple"))
@@ -299,7 +300,7 @@ def _wide_model() -> HelpModel:
 
 
 def test_cli_171_wide_help() raises:
-    """CLI-171/120/123: CJK and accented text, wrapped description, Latin-1
+    """CLI-171, CLI-120, CLI-123: CJK and accented text, wrapped description, Latin-1
     title casing, a custom section, at widths 45 and 30."""
     var m = _wide_model()
     assert_equal(render_help(m, 45), _golden("wide/help.golden"))

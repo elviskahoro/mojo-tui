@@ -18,7 +18,7 @@ Requirement IDs covered here (each in a test name):
 - STY-010 (deferred from W2.2): nil colour -> setter stores unset value,
   getter returns NoColor (getters/getters.json fg_nil)
 
-Render goldens that also mention STY-058/060/061/063/064/066-069/088-093
+Render goldens that also mention STY-058, STY-060, STY-061, STY-063, STY-064, STY-066-069/088-093
 (style/*, inherit/*, layout/*) exercise the W2.5 render pipeline and are
 out of scope here; the value-level getter goldens above pin the same IDs.
 
@@ -571,7 +571,7 @@ def test_w24_sty_058_setters_mark_set_with_default_values() raises:
     # STY-058: setters mark the property set even when the value equals
     # the default (Bold(false) is "set to false"). The getter-level
     # observable is pinned by the golden cases; the inheritance-blocking
-    # effect is pinned in the STY-092/093 inherit tests below.
+    # effect is pinned in the STY-092, STY-093 inherit tests below.
     _run_cases(["bold_false", "underline_false", "underline_true"])
 
 
@@ -755,7 +755,7 @@ def test_w24_sty_079_080_081_082_083_084_border_and_frame_getters() raises:
     # STY-079: GetUnderline ignores the set bit. STY-080: border sizes
     # (style-without-sides -> 1; flag off -> 0; widest glyph otherwise,
     # including wide CJK edges and multi-rune single-cell edges).
-    # STY-081/082: frame and sum getters. STY-083: hyperlink getter shape.
+    # STY-081, STY-082: frame and sum getters. STY-083: hyperlink getter shape.
     # STY-084: GetBorder returns raw side flags.
     _run_cases(
         [
