@@ -11,12 +11,12 @@ Status snapshot (2026-12-02). Go LOC is non-test source in `charm/*`.
 | colorprofile | 0.8k | colour profile detection and downsampling | in `tui.style` (w2-3) | A |
 | lipgloss | 11k | styling, layout, table/list/tree | `tui.style` ~10k LOC, in progress | A |
 | tone (charmtone) | 0.9k | palette | `tui.tone` done | A |
-| harmonica | 0.9k | spring and projectile physics | not started (small) | A |
+| harmonica | 0.9k | spring and projectile physics | `tui.harmonica` exists | A |
 | bubbletea | 13.7k | Elm-style runtime | `tui.tea` ~6.6k LOC | A |
-| bubbles | 10.8k | components | **stub** | B |
-| huh | 9.8k | forms | **stub** | B |
-| log | 1.8k | structured logger | **stub** | B |
-| fang | 1.2k | cobra CLI front end | **stub** (cobra/pflag/roff exist) | B |
+| bubbles | 10.8k | components | implemented, golden-tested (`tui.bubbles`) | B |
+| huh | 9.8k | forms | implemented model and form driver, golden-tested (`tui.huh`); no run loop yet | B |
+| log | 1.8k | structured logger | implemented, golden-tested (`tui.log`) | B |
+| fang | 1.2k | cobra CLI front end | implemented (`tui.fang` over `tui.cobra`/`tui.pflag`/`tui.roff`); signal cancellation open | B |
 | glamour | 6.5k | markdown to ANSI | not started | C |
 | sequin | 1.4k | ANSI sequence debugger CLI | not started | C |
 | gum | 5.7k | shell-script TUI CLI | not started | D |
@@ -27,6 +27,23 @@ Status snapshot (2026-12-02). Go LOC is non-test source in `charm/*`.
 | wish | 3.9k | SSH app server | not started | E |
 | wishlist | 3.1k | SSH directory | not started | E |
 | crush | 126k | AI coding agent | out of scope | E |
+
+### Other Charm repos not tracked as submodules
+
+Checked against the org's non-archived repositories (2026-12-05). Worth
+considering, in priority order:
+
+| Repo | What it is | Why it matters here |
+| --- | --- | --- |
+| cvt | Virtual terminal emulator for Go | Golden-test full-screen TUI output without a pty; overlaps `x/vt`, built for testing apps |
+| xunicode | UAX#29 and UAX#14 segmentation (graphemes, words, sentences, line breaks) | Could replace or cross-check our width and wrap tables (`term.cellwidth`, `upstream/displaywidth`) |
+| a2tea | A2UI-to-Bubble Tea bridge for agent-driven UI | Design reference only; third-party consumer |
+| turtle | Pure-Go shell toolkit (coreutils, shell core) | Only if a shell or gum-style scripting layer is wanted; defer |
+
+Skipped on purpose: crypto and network repos (melt, keygen, ssh, promwish,
+confettysh, skate, git-lfs-transfer), AI-provider repos (fantasy, catwalk), the
+`sh` interpreter, vendor forks (anthropic-sdk-go, openai-go, go-genai),
+templates and tutorials, and small utilities (hotdiva2000, markscribe).
 
 Tiers: **A** foundation libraries, **B** application-layer libraries,
 **C** libraries/tools with big third-party deps (markdown, syntax), **D** apps
