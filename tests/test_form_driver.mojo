@@ -1067,5 +1067,63 @@ def test_form_015_016_028_empty_form() raises:
     assert_equal(form.view(), "")
 
 
+def _select_form(title: String, inline: Bool, opts: List[String]) -> Form:
+    var g = List[FormField]()
+    var f = FormField.choose("k", opts)
+    f.title = title
+    f.inline = inline
+    g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    return Form(gs^)
+
+
+def _keys(mut f: Form, text: String):
+    for cp in text.codepoint_slices():
+        f.key(String(cp))
+
+
+def test_form_110_115_select_filter_goldens() raises:
+    """FORM-110, 111, 113, 115: `/` filters, esc sets then clears the filter
+    (goldens filter_active_empty/_e/_el, filter_set, filter_cleared,
+    filter_no_matches)."""
+    var colors: List[String] = ["Red", "Green", "Blue", "Yellow", "Purple"]
+    var f = _select_form("Color", False, colors)
+    f.key("/")
+    assert_equal(f.view(), _golden("select/filter_active_empty.stripped.golden"))
+    _keys(f, "e")
+    assert_equal(f.view(), _golden("select/filter_active_e.stripped.golden"))
+    _keys(f, "l")
+    assert_equal(f.view(), _golden("select/filter_active_el.stripped.golden"))
+    f.key("esc")
+    assert_equal(f.view(), _golden("select/filter_set.stripped.golden"))
+    f.key("esc")
+    assert_equal(f.view(), _golden("select/filter_cleared.stripped.golden"))
+    var g = _select_form("Color", False, colors)
+    g.key("/")
+    _keys(g, "zz")
+    assert_equal(g.view(), _golden("select/filter_no_matches.stripped.golden"))
+    g.key("esc")
+    assert_equal(g.view(), _golden("select/filter_no_matches_esc.stripped.golden"))
+
+
+def test_form_119_inline_select_goldens() raises:
+    """FORM-119, FORM-105: inline Select shows `← option →`, left/right move
+    and wrap (goldens inline_initial/right/last/wrap/no_matches)."""
+    var sizes: List[String] = ["Small", "Medium", "Large"]
+    var f = _select_form("Size:", True, sizes)
+    assert_equal(f.view(), _golden("select/inline_initial.stripped.golden"))
+    f.key("right")
+    assert_equal(f.view(), _golden("select/inline_right.stripped.golden"))
+    f.key("right")
+    assert_equal(f.view(), _golden("select/inline_last.stripped.golden"))
+    f.key("right")
+    assert_equal(f.view(), _golden("select/inline_wrap.stripped.golden"))
+    var g = _select_form("Size:", True, sizes)
+    g.key("/")
+    _keys(g, "zz")
+    assert_equal(g.view(), _golden("select/inline_no_matches.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

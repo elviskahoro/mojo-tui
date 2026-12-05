@@ -182,21 +182,36 @@ def select_lines(
     filter_text: String,
     offset: Int = 0,
     height: Int = 0,
+    inline: Bool = False,
 ) -> List[String]:
     var out = List[String]()
     if filtering:
         out.append("/" + filter_text)
+    elif filter_text != "" and not inline:
+        out.append("/" + filter_text)  # FORM-113: a set filter shows as text
     elif title != "":
         out.append(title)
     if description != "":
         out.append(description)
+    if inline:
+        # FORM-119: `← option →` on one row; `No matches` when empty.
+        var label = String("No matches")
+        if len(filtered) > 0:
+            label = keys[filtered[cursor]]
+        out.append("← " + label + " →")
+        return out^
     var none = List[Bool]()
     # An explicit field height leaves the rows below the title/description
     # to the options, padded with blanks.
     var h = height
     if h > 0:
         h = max(1, height - len(out))
-    out.extend(_option_rows(keys, filtered, cursor, offset, h, none, False))
+    var rows = _option_rows(keys, filtered, cursor, offset, h, none, False)
+    if filtering or filter_text != "":
+        # FORM-115: the viewport keeps its height while filtering.
+        while len(rows) < len(keys):
+            rows.append("")
+    out.extend(rows^)
     return out^
 
 

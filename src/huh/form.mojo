@@ -624,6 +624,7 @@ struct Form(Movable):
                 f.select.filter,
                 0,
                 f.height,
+                f.inline,
             )
         elif f.kind == FF_MULTI:
             lines = multiselect_lines(
@@ -813,6 +814,10 @@ struct Form(Movable):
             ctx.yes = focused.confirm.affirmative
             ctx.no = focused.confirm.negative
         ctx.suggestions = focused.kind == FF_INPUT and focused.suggestions
+        if focused.kind == FF_SELECT:
+            ctx.filterable = True
+            ctx.inline = focused.inline
+            ctx.filter_set = focused.select.filter != ""
         ctx.has_limit = focused.kind == FF_MULTI and focused.multi.limit > 0
         var hk = HF_NOTE
         if focused.kind == FF_INPUT:
@@ -895,9 +900,30 @@ struct Form(Movable):
             elif k == "shift+tab":
                 effect = 2
         elif kind == FF_SELECT:
-            if k == "up":
+            var inl = self.groups[gi][fi].inline
+            if self.groups[gi][fi].select.filtering and k == "esc":
+                self.groups[gi][fi].select.set_filter()
+            elif self.groups[gi][fi].select.filtering and k == "backspace":
+                var cur = self.groups[gi][fi].select.filter
+                var keep = String()
+                var n = cur.count_codepoints()
+                var i = 0
+                for cp in cur.codepoint_slices():
+                    if i < n - 1:
+                        keep += cp
+                    i += 1
+                self.groups[gi][fi].select.set_filter_text(keep)
+            elif self.groups[gi][fi].select.filtering and k.count_codepoints() == 1:
+                self.groups[gi][fi].select.set_filter_text(
+                    self.groups[gi][fi].select.filter + k
+                )
+            elif k == "esc" and self.groups[gi][fi].select.filter != "":
+                self.groups[gi][fi].select.clear_filter()
+            elif k == "/" and not self.groups[gi][fi].select.filtering:
+                self.groups[gi][fi].select.start_filter()
+            elif k == "up" or (inl and k == "left"):
                 self.groups[gi][fi].select.up()
-            elif k == "down":
+            elif k == "down" or (inl and k == "right"):
                 self.groups[gi][fi].select.down()
             elif k == "enter" or k == "tab":
                 effect = 1 if self.groups[gi][fi].select.next() == SEL_NEXT_FIELD else 0
