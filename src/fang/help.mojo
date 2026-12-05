@@ -234,7 +234,10 @@ def render_help(m: HelpModel, width: Int) -> String:
         max_w = max(max_w, cell_width(l))
     var cw = min(width - 8, max_w)
     out += _title("usage")
-    out += _block_line(usage, cw)
+    # CLI-147: the usage wraps (spaces and after hyphens) to the block width;
+    # example lines are truncated instead.
+    for ul in _wrap_line(usage, cw):
+        out += _block_line(ul, cw)
     if len(ex) > 0:
         out += _title("examples")
         for l in ex:
