@@ -1,0 +1,15 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>bu1ovq5t5</task-id>
+<tool-use-id>toolu_01V32grRav8HgMfeVtKJZ8WW</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/bu1ovq5t5.output</output-file>
+<status>completed</status>
+<summary>Background command "git add -A src tests &amp;&amp; (timeout 590 /tmp/ship.sh "tea: OSC 52 clipboard write/read sequences (RT-109, 110)" "tea: OSC 52 clipboard sequences (RT-109, 110)" "Pure builders for set/read of the system and primary clipboard; the BEL terminator and base64 payload are assumed from x/ansi (upstream sources are not vendored here). Part of the runtime gaps." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
