@@ -1686,5 +1686,51 @@ def test_form_096_text_validation_goldens() raises:
         assert_equal(f.view(), _golden(name))
 
 
+def _note_groups(names: List[String]) -> Form:
+    var gs = List[List[FormField]]()
+    for n in names:
+        var g = List[FormField]()
+        var f = FormField.note()
+        f.description = n
+        g.append(f^)
+        gs.append(g^)
+    return Form(gs^)
+
+
+def test_form_019_035_040_hide_and_empty_group_goldens() raises:
+    """FORM-019, 035, 037, 038: hidden groups are skipped on init and by
+    next/prev group; the last group hidden makes next_group submit (goldens
+    hide_group_*, hide_middle_*, prev_group_02_back_on_bar)."""
+    var four: List[String] = ["Foo", "Bar", "Baz", "Qux"]
+    var f = _note_groups(four)
+    f.hide_group(0)
+    f.hide_group(3)
+    assert_equal(f.view(), _golden("navigation/hide_group_01_init.stripped.golden"))
+    f.prev_group()
+    assert_equal(f.view(), _golden("navigation/hide_group_02_prev.stripped.golden"))
+    f.next_group()
+    assert_equal(f.view(), _golden("navigation/hide_group_03_next.stripped.golden"))
+    f.next_group()
+    assert_true(f.done())
+    assert_equal(f.view(), "")
+
+    var three: List[String] = ["Bar", "Foo", "Baz"]
+    var m = _note_groups(three)
+    m.hide_group(1)
+    assert_equal(m.view(), _golden("navigation/hide_middle_01_init.stripped.golden"))
+    m.next_group()
+    assert_equal(m.view(), _golden("navigation/hide_middle_02_next.stripped.golden"))
+
+    var p = _note_groups(three)
+    p.next_group()
+    p.next_group()
+    assert_equal(p.view(), _golden("navigation/prev_group_01_on_baz.stripped.golden"))
+    p.prev_group()
+    p.prev_group()
+    assert_equal(
+        p.view(), _golden("navigation/prev_group_02_back_on_bar.stripped.golden")
+    )
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

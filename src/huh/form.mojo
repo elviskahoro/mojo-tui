@@ -511,8 +511,11 @@ struct Form(Movable):
             self.wrap_on = True
 
     def hide_group(mut self, group: Int):
-        """WithHide(true): a constant hide (FORM-038)."""
+        """WithHide(true): a constant hide (FORM-038). Hiding the group the
+        form starts on moves on to the next visible one (FORM-019)."""
         self.nav.groups[group].hidden = True
+        if group == self.nav.index and not self.done():
+            _ = self.nav.next_group()
 
     def set_hide(mut self, group: Int, cond: HideCondition):
         self.hides[group] = HideCondition(cond.key, cond.value, cond.negate)
