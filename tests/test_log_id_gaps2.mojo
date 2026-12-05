@@ -3,7 +3,10 @@
 from std.testing import TestSuite, assert_equal
 
 from tui.gocompat import GoTime
+from tui.style import Style
+from tui.style.color import PROFILE_TRUECOLOR
 from tui.log import (
+    Level,
     INFO,
     Logger,
     default_styles,
@@ -107,6 +110,19 @@ def test_log_069_level_style_removed() raises:
     l.set_styles(st)
     l.info("m", _kv("k", "v"))
     assert_equal(l.output(), "m k=v\n")
+
+
+def test_log_070_custom_level_style() raises:
+    """LOG-070: a styled custom level renders its style (Bold FUNKY)."""
+    var o = Options()
+    o.level = Level(1234)
+    var l = Logger(SINK_BUFFER, o^)
+    l.set_color_profile(PROFILE_TRUECOLOR)
+    var st = default_styles()
+    st.set_level_style(1234, Style().bold(True).set_string("FUNKY"))
+    l.set_styles(st)
+    l.log(Level(1234), v_str("foobar"), List[Value]())
+    assert_equal(l.output(), "\x1b[1mFUNKY\x1b[m foobar\n")
 
 
 def main() raises:
