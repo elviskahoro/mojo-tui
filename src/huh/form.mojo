@@ -18,6 +18,7 @@ from tui.huh.helpfooter import (
     help_footer,
 )
 from tui.huh.screen import (
+    group_rows,
     ViewField,
     confirm_lines,
     error_footer,
@@ -301,6 +302,51 @@ struct Form(Movable):
         else:
             lines = note_lines(f.title, f.description)
         return ViewField(lines^, focused)
+
+    def _group_fields(self, gi: Int, active: Bool) -> List[ViewField]:
+        var fi = self.nav.groups[gi].index
+        var out = List[ViewField]()
+        for i in range(len(self.groups[gi])):
+            out.append(self._field_view(self.groups[gi][i], active and i == fi))
+        return out^
+
+    def view_columns(self, columns: Int, width: Int = 80) -> String:
+        """FORM-198 (plain): the page of `columns` groups containing the
+        selected one, side by side; header of the selected group, then the
+        columns, then its help footer (no blank row between)."""
+        var cols = max(columns, 1)
+        var gw = width // cols
+        var gi = self.nav.index
+        var start = (gi // cols) * cols
+        var end = min(start + cols, len(self.groups))
+        var all_rows = List[List[String]]()
+        var height = 0
+        for g in range(start, end):
+            var rows = group_rows(self._group_fields(g, g == gi), gw)
+            height = max(height, len(rows))
+            all_rows.append(rows^)
+        var lines = List[String]()
+        for r in range(height):
+            var line = String()
+            for c in range(len(all_rows)):
+                line += all_rows[c][r] if r < len(all_rows[c]) else String(" ") * gw
+            lines.append(line)
+        var fi = self.nav.groups[gi].index
+        var focused = self.groups[gi][fi].copy()
+        var pos = self.nav.position(gi, fi)
+        var ctx = HelpCtx(pos.is_first(), pos.is_last())
+        var hk = HF_NOTE
+        if focused.kind == FF_INPUT:
+            hk = HF_INPUT
+        elif focused.kind == FF_SELECT:
+            hk = HF_SELECT
+        elif focused.kind == FF_MULTI:
+            hk = HF_MULTI
+        elif focused.kind == FF_CONFIRM:
+            hk = HF_CONFIRM
+        var out = self.titles[gi] + "\n" if self.titles[gi] != "" else String()
+        out += String("\n").join(lines) + "\n" + help_footer(hk, ctx, width)
+        return out^
 
     def _raw_rows(self, gi: Int, fi: Int) -> Int:
         """Content rows of group `gi` (fields plus blank separators)."""

@@ -86,6 +86,19 @@ def input_lines(
     return out^
 
 
+def group_rows(fields: List[ViewField], width: Int) -> List[String]:
+    """Field rows of one group at `width` (bar prefix, padding, separators)."""
+    var t = WidthTables()
+    var rows = List[String]()
+    for i in range(len(fields)):
+        if i > 0:
+            rows.append(_spaces(width))
+        var bar = "┃ " if fields[i].focused else "  "
+        for ln in fields[i].lines:
+            rows.append(bar + ln + _spaces(width - 2 - string_width(t, ln)))
+    return rows^
+
+
 def render_screen(
     fields: List[ViewField],
     footer: String,
