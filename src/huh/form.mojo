@@ -311,6 +311,12 @@ struct Form(Movable):
                     _ = self.groups[gi][fi].eval_placeholder.apply(3, h, value)
             self.groups[gi][fi].placeholder = self.groups[gi][fi].eval_placeholder.val
 
+    def _select_rejects(self, gi: Int, fi: Int) -> List[String]:
+        var out = List[String]()
+        for r in self.groups[gi][fi].select.reject:
+            out.append(self.groups[gi][fi].select.keys[r])
+        return out^
+
     def run_accessible(mut self, stdin: String, mut out: String) -> String:
         """FORM-202..204: ask every field of every group in order (hidden
         groups included), a blank line after each, values written to the
@@ -348,8 +354,8 @@ struct Form(Movable):
                         self.groups[gi][fi].title,
                         self.groups[gi][fi].select.keys,
                         self.groups[gi][fi].select.value,
-                        List[String](),
-                        "",
+                        self._select_rejects(gi, fi),
+                        self.groups[gi][fi].err_text,
                     )
                     self.groups[gi][fi].select.value = idx
                     self.groups[gi][fi].select.selected = idx
@@ -361,6 +367,8 @@ struct Form(Movable):
                         self.groups[gi][fi].multi.keys,
                         self.groups[gi][fi].multi.on,
                         self.groups[gi][fi].multi.limit,
+                        self.groups[gi][fi].multi.min_selected,
+                        self.groups[gi][fi].err_text,
                     )
                 out += "\n"
         return String()
