@@ -79,5 +79,30 @@ def test_form_038_039_hide_condition() raises:
     assert_equal(g.nav.index, 1)
 
 
+def test_form_033_error_blocks_group() raises:
+    """FORM-033/083: a failing validator keeps the field (and group) put
+    until the value is valid; typing clears the error."""
+    var g1 = List[FormField]()
+    var name = FormField.input("name")
+    name.text.min_len = 2
+    g1.append(name^)
+    var g2 = List[FormField]()
+    g2.append(FormField.input("other"))
+    var gs = List[List[FormField]]()
+    gs.append(g1^)
+    gs.append(g2^)
+    var f = Form(gs^)
+    f.key("A")
+    f.key("enter")
+    assert_equal(f.nav.index, 0)
+    assert_equal(len(f.errors()), 1)
+    assert_true(f.nav.groups[0].has_error)
+    f.key("b")
+    assert_equal(len(f.errors()), 0)
+    f.key("enter")
+    assert_equal(f.nav.index, 1)
+    assert_equal(f.nav.results.get_string("name"), "Ab")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
