@@ -30,6 +30,7 @@ from tui.huh.screen import (
     render_screen,
     select_lines,
     text_lines,
+    wrap_bp,
 )
 from tui.huh.validate import validate_min_length, validate_not_empty
 from tui.huh.accessible import (
@@ -224,6 +225,9 @@ struct Form(Movable):
     var off_prefix: String
     var bindings: Dict[String, String]
     var binding_order: List[String]
+    var width: Int
+    var explicit_width: Bool
+    var wrap_on: Bool  # set by set_width/window_size (FORM-058)
     var blurred_cursor: Bool  # multiselect cursor shown while blurred
 
     def __init__(out self, var groups: List[List[FormField]]):
@@ -244,6 +248,9 @@ struct Form(Movable):
         self.show_errors = List[Bool]()
         self.on_prefix = "✓ "
         self.off_prefix = "• "
+        self.width = 80
+        self.wrap_on = False
+        self.explicit_width = False
         self.blurred_cursor = True
         self.bindings = Dict[String, String]()
         self.binding_order = List[String]()
@@ -439,6 +446,20 @@ struct Form(Movable):
             self.off_prefix = "[ ] "
         self.blurred_cursor = name != "base"
 
+    def set_width(mut self, w: Int):
+        """WithWidth (FORM-007): fixes the width; resizes no longer apply."""
+        if w > 0:
+            self.width = w
+            self.wrap_on = True
+            self.explicit_width = True
+
+    def window_size(mut self, w: Int, h: Int):
+        """FORM-030: a WindowSizeMsg re-flows the form unless the width was
+        set explicitly."""
+        if not self.explicit_width and w > 0:
+            self.width = w
+            self.wrap_on = True
+
     def hide_group(mut self, group: Int):
         """WithHide(true): a constant hide (FORM-038)."""
         self.nav.groups[group].hidden = True
@@ -511,11 +532,16 @@ struct Form(Movable):
     def _field_view(self, f: FormField, focused: Bool) -> ViewField:
         var lines = List[String]()
         var title = f.title
+        var desc = f.description
         if self._field_err(f) and f.kind != FF_INPUT:
             title += " *"
+        var inner = self.width - 2 if self.wrap_on else 0
+        if inner > 0:
+            title = wrap_bp(title, inner)
+            desc = wrap_bp(desc, inner)
         if f.kind == FF_INPUT:
             var shown = f.text.value if f.text.value != "" else f.placeholder
-            lines = input_lines(title, f.description, f.prompt, shown)
+            lines = input_lines(title, desc, f.prompt, shown)
         elif f.kind == FF_TEXT:
             lines = text_lines(
                 title, f.description, f.text.value, f.placeholder, f.rows
@@ -547,10 +573,14 @@ struct Form(Movable):
             while len(lines) < 10:
                 lines.append("")
         elif f.kind == FF_SELECT:
+            var skeys = f.select.keys.copy()
+            if inner > 0:
+                for ki in range(len(skeys)):
+                    skeys[ki] = wrap_bp(skeys[ki], inner - 2).replace("\n", "\n  ")
             lines = select_lines(
                 title,
-                f.description,
-                f.select.keys,
+                desc,
+                skeys,
                 f.select.filtered,
                 f.select.selected,
                 f.select.filtering,
@@ -584,7 +614,12 @@ struct Form(Movable):
             )
         else:
             lines = note_lines(f.title, f.description)
-        return ViewField(lines^, focused)
+        # Wrapped titles/labels carry newlines: one row per line.
+        var rows = List[String]()
+        for ln in lines:
+            for part in ln.split("\n"):
+                rows.append(String(part))
+        return ViewField(rows^, focused)
 
     def _group_fields(self, gi: Int, active: Bool) -> List[ViewField]:
         var fi = self.nav.groups[gi].index
@@ -700,8 +735,9 @@ struct Form(Movable):
                     h = max(h, FILE_HEIGHT)  # the picker's own height
         return h
 
-    def view(self, width: Int = 80, height: Int = 0) -> String:
+    def view(self, width: Int = 0, height: Int = 0) -> String:
         """The plain screen of the current group (FORM-050..055 subset)."""
+        var wd = self.width if width <= 0 else width
         var gi = self.nav.index
         var fi = self.nav.groups[gi].index
         var fields = List[ViewField]()
@@ -722,9 +758,7 @@ struct Form(Movable):
             # FORM-052: with an error the help is hidden; the error only
             # shows when show_errors is on.
             var msg = error_footer(err) if self.show_errors[gi] else String()
-            return render_screen(
-                fields, msg, width, header, height, self._group_height()
-            )
+            return render_screen(fields, msg, wd, header, height, self._group_height())
         var pos = self.nav.position(gi, fi)
         var ctx = HelpCtx(pos.is_first(), pos.is_last())
         ctx.filtering = (
@@ -750,8 +784,8 @@ struct Form(Movable):
             hk = HF_MULTI
         elif focused.kind == FF_CONFIRM:
             hk = HF_CONFIRM
-        var hf = help_footer(hk, ctx, width) if self.show_help[gi] else String()
-        return render_screen(fields, hf, width, header, height, min_rows)
+        var hf = help_footer(hk, ctx, wd) if self.show_help[gi] else String()
+        return render_screen(fields, hf, wd, header, height, min_rows)
 
     def done(self) -> Bool:
         return self.nav.state != STATE_NORMAL

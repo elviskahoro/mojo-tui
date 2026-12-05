@@ -775,5 +775,52 @@ def test_loading_spinner_goldens() raises:
     )
 
 
+def _resize_form() -> Form:
+    var g = List[FormField]()
+    var inp = FormField.input("a")
+    inp.title = "A long title that will wrap when the terminal becomes narrow"
+    inp.description = "And a description that also wraps at narrow widths."
+    g.append(inp^)
+    var opts: List[String] = ["First long option label", "Second long option label"]
+    var sel = FormField.choose("s", opts)
+    sel.title = "Options"
+    g.append(sel^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    return Form(gs^)
+
+
+def test_window_size_and_wrap_goldens() raises:
+    """FORM-007, 030, 058, 222: resize re-flows and wraps; an explicit width
+    survives a resize; breakpoints `,.-; ` (edge/*)."""
+    var f = _resize_form()
+    f.window_size(120, 30)
+    assert_equal(f.view(), _golden("edge/resize_120.stripped.golden"))
+    f.window_size(20, 30)
+    assert_equal(f.view(), _golden("edge/resize_20.stripped.golden"))
+    var g = List[FormField]()
+    var inp = FormField.input("a")
+    inp.title = "A long title that will wrap when narrow"
+    g.append(inp^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var h = Form(gs^)
+    h.set_width(30)
+    h.window_size(120, 30)
+    assert_equal(
+        h.view(), _golden("edge/explicit_width_survives_resize.stripped.golden")
+    )
+    var g2 = List[FormField]()
+    var bp = FormField.input("b")
+    bp.title = "alpha,beta.gamma-delta;epsilon zeta-eta,theta.iota"
+    bp.description = "a-b-c-d-e-f-g-h-i-j-k-l-m-n-o-p"
+    g2.append(bp^)
+    var gs2 = List[List[FormField]]()
+    gs2.append(g2^)
+    var k = Form(gs2^)
+    k.set_width(16)
+    assert_equal(k.view(), _golden("edge/wrap_breakpoints_w16.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
