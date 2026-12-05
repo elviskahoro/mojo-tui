@@ -66,6 +66,7 @@ from tui.cobra import (
     SLOT_PRE,
     SLOT_ARGS,
     SLOT_RUN,
+    SLOT_USAGE,
     Sink,
     SinkKind,
     TreeConfig,
@@ -1376,6 +1377,28 @@ def test_COB_140_args_rule_messages() raises:
         _args_err(ArgsRule.match_all(rules), none, va),
         "requires at least 1 arg(s), only received 0",
     )
+
+
+def test_COB_182_usage_fn_inherited_by_descendants() raises:
+    """COB-182: a usage function set on the root serves descendants without
+    their own; a child's own function wins."""
+    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var root = tree.root()
+    var a = tree.add_command(root, Command[NoState]("a")^)
+    var b = tree.add_command(root, Command[NoState]("b")^)
+    tree.set_usage_fn_tag(root, "root-usage")
+    tree.set_usage_fn_tag(b, "b-usage")
+    var seen = String()
+
+    @__parameter
+    def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
+        if slot == SLOT_USAGE:
+            seen += tag + ";"
+
+    _ = tree.usage[hook](a)
+    _ = tree.usage[hook](b)
+    _ = tree.usage[hook](root)
+    assert_equal(seen, "root-usage;b-usage;root-usage;")
 
 
 def test_COB_041_execute_c_from_non_root() raises:
