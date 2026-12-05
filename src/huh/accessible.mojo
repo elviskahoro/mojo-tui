@@ -7,6 +7,12 @@ style-stripped transcript; the reader models bufio.Scanner line splitting.
 
 from std.os.path import exists
 
+from tui.huh.validate import (
+    validate_max_length,
+    validate_min_length,
+    validate_not_empty,
+)
+
 
 struct LineReader(Copyable, Movable):
     var lines: List[String]
@@ -60,6 +66,9 @@ struct Check(Copyable, Movable):
     var reject: List[String]
     var reject_message: String
     var allowed_types: List[String]
+    var min_len: Int
+    var max_len: Int
+    var validator_first: Bool
 
     def __init__(out self, kind: Int = CHECK_NONE):
         self.kind = kind
@@ -70,6 +79,9 @@ struct Check(Copyable, Movable):
         self.reject = List[String]()
         self.reject_message = String()
         self.allowed_types = List[String]()
+        self.min_len = 0
+        self.max_len = 0
+        self.validator_first = False
 
     def _file_error(self, input: String) -> String:
         """FORM-172: opens, then allowed types, then the user validator."""
@@ -92,12 +104,24 @@ struct Check(Copyable, Movable):
         if self.kind == CHECK_FILE:
             return self._file_error(input)
         if self.kind == CHECK_LIMIT:
+            var limit_msg = String()
             if self.limit > 0 and input.count_codepoints() > self.limit:
-                return "Input cannot exceed " + String(self.limit) + " characters"
+                limit_msg = "Input cannot exceed " + String(self.limit) + " characters"
+            var user_msg = String()
+            var n = input.count_codepoints()
+            if self.min_len > 0 and n < self.min_len:
+                user_msg = validate_min_length(input, self.min_len)
+                if self.min_len == 1:
+                    user_msg = validate_not_empty(input)
+            elif self.max_len > 0 and n > self.max_len:
+                user_msg = validate_max_length(input, self.max_len)
             for r in self.reject:
                 if r == input:
-                    return self.reject_message
-            return String()
+                    user_msg = self.reject_message
+            # FORM-177: Input checks the limit first, Text the validator first.
+            if self.validator_first:
+                return user_msg if user_msg != "" else limit_msg
+            return limit_msg if limit_msg != "" else user_msg
         var t = String(input.strip())
         if self.kind == CHECK_INT:
             if t.byte_length() == 0 and self.has_default:
@@ -209,13 +233,20 @@ def accessible_input(
     title: String,
     default: String,
     char_limit: Int = 0,
+    min_len: Int = 0,
+    max_len: Int = 0,
+    validator_first: Bool = False,
 ) -> String:
-    """Input (echo normal) and Text share this transcript."""
+    """Input (echo normal) and Text share this transcript; `validator_first`
+    is the Text order (FORM-177)."""
     var t = title
     if t.byte_length() == 0:
         t = "Input:"
     var c = Check(CHECK_LIMIT)
     c.limit = char_limit
+    c.min_len = min_len
+    c.max_len = max_len
+    c.validator_first = validator_first
     return prompt_string(out, rd, t + " ", default, c)
 
 

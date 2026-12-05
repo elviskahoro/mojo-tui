@@ -165,5 +165,28 @@ def test_form_172_filepicker() raises:
     assert_equal(o4, "Choose a file: only mojo\nChoose a file: ")
 
 
+def test_form_205_209_validators_in_prompts() raises:
+    """FORM-173/174/177/205/209: not-empty retry, raw-line validation, and
+    the Input vs Text order of validator and limit."""
+    var o = String()
+    var r = LineReader("\n  Ada  \n")
+    assert_equal(accessible_input(o, r, "Name", "", 0, 1), "Ada")
+    assert_equal(o, "Name input cannot be empty\nName ")
+    var o2 = String()
+    var r2 = LineReader("toolongvalue\nabcdef\nabc\n")
+    var v = accessible_input(o2, r2, "T", "", 3, 5, 0, True)
+    assert_equal(v, "abc")
+    assert_equal(
+        o2,
+        (
+            "T Input cannot exceed 3 characters\nT Input cannot exceed 3"
+            " characters\nT input must be at least 5 characters long\nT \n"
+        ),
+    )
+    var o3 = String()
+    var r3 = LineReader("ab\nab\n")
+    assert_equal(accessible_input(o3, r3, "Word", "", 0, 0, 3), "ab")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
