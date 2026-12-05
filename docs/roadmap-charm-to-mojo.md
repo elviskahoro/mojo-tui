@@ -16,7 +16,7 @@ Status snapshot (2026-12-02). Go LOC is non-test source in `charm/*`.
 | bubbles | 10.8k | components | implemented, golden-tested (`tui.bubbles`) | B |
 | huh | 9.8k | forms | implemented model and form driver, golden-tested (`tui.huh`); no run loop yet | B |
 | log | 1.8k | structured logger | implemented, golden-tested (`tui.log`) | B |
-| fang | 1.2k | cobra CLI front end | implemented (`tui.fang` over `tui.cobra`/`tui.pflag`/`tui.roff`); signal cancellation open | B |
+| fang | 1.2k | cobra CLI front end | implemented (`tui.fang` over `tui.cobra`/`tui.pflag`/`tui.roff`); signal cancellation done except CLI-083 (a repeated signal) | B |
 | glamour | 6.5k | markdown to ANSI | not started | C |
 | sequin | 1.4k | ANSI sequence debugger CLI | not started | C |
 | gum | 5.7k | shell-script TUI CLI | not started | D |
