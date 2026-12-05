@@ -24,7 +24,7 @@ from tui.cobra.args import ArgsRule
 from tui.fang.adapter import help_model
 from tui.fang.core import resolve_version
 from tui.fang.errors import render_error
-from tui.fang.help import render_help
+from tui.fang.help import HelpSection, render_help
 from tui.fang.man import render_man
 
 comptime HELP_TAG_PREFIX = "fang:"
@@ -41,6 +41,8 @@ struct Settings(Copyable, Movable):
     var without_completions: Bool
     var build_version: String
     var build_commit: String
+    var sections: List[HelpSection]
+    var error_template: String  # "" = default handler; else `{error}` template
 
     def __init__(out self):
         self.version = String()
@@ -49,6 +51,8 @@ struct Settings(Copyable, Movable):
         self.without_completions = False
         self.build_version = String()
         self.build_commit = String()
+        self.sections = List[HelpSection]()
+        self.error_template = String()
 
 
 def fang_width() -> Int:
@@ -119,9 +123,10 @@ def execute[
     tree.init_default_version_flag(root)
     for i in range(len(tree.nodes)):
         var id = CommandId(i)
-        tree.set_help_fn_tag(
-            id, HELP_TAG_PREFIX + render_help(help_model(tree, id), width)
-        )
+        var model = help_model(tree, id)
+        for sec in settings.sections:
+            model.sections.append(sec.copy())
+        tree.set_help_fn_tag(id, HELP_TAG_PREFIX + render_help(model, width))
     # The man page text is fixed at setup time; the date is a placeholder
     # (upstream uses time.Now()).
     var man_id = tree.commands(root)[0]
@@ -132,5 +137,12 @@ def execute[
     var res = tree.execute_c[_help_hook[S], _no_flag_err[S], _no_init_fin[S]]()
     if res.error != None:
         var w = tree.err_or_stderr(root)
-        w.write(render_error(res.error.value().message, width))
+        if settings.error_template != "":
+            # CLI-196: a custom handler fully replaces the styled output.
+            w.write(
+                settings.error_template.replace("{error}", res.error.value().message)
+                + "\n"
+            )
+        else:
+            w.write(render_error(res.error.value().message, width))
     return res.error
