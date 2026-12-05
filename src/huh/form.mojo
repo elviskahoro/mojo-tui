@@ -310,6 +310,68 @@ struct Form(Movable):
             out.append(self._field_view(self.groups[gi][i], active and i == fi))
         return out^
 
+    def _plain_footer(self, width: Int) -> String:
+        var gi = self.nav.index
+        var fi = self.nav.groups[gi].index
+        var focused = self.groups[gi][fi].copy()
+        var pos = self.nav.position(gi, fi)
+        var ctx = HelpCtx(pos.is_first(), pos.is_last())
+        var hk = HF_NOTE
+        if focused.kind == FF_INPUT:
+            hk = HF_INPUT
+        elif focused.kind == FF_SELECT:
+            hk = HF_SELECT
+        elif focused.kind == FF_MULTI:
+            hk = HF_MULTI
+        elif focused.kind == FF_CONFIRM:
+            hk = HF_CONFIRM
+        return help_footer(hk, ctx, width)
+
+    def _join_row(self, start: Int, end: Int, gw: Int) -> List[String]:
+        """Groups [start, end) side by side at width `gw` each."""
+        var gi = self.nav.index
+        var all_rows = List[List[String]]()
+        var height = 0
+        for g in range(start, end):
+            var rows = group_rows(self._group_fields(g, g == gi), gw)
+            height = max(height, len(rows))
+            all_rows.append(rows^)
+        var lines = List[String]()
+        for r in range(height):
+            var line = String()
+            for c in range(len(all_rows)):
+                line += all_rows[c][r] if r < len(all_rows[c]) else String(" ") * gw
+            lines.append(line)
+        return lines^
+
+    def view_stack(self, width: Int = 80) -> String:
+        """FORM-197: every group stacked, a blank row after each, then the
+        selected group's footer."""
+        var out = String()
+        for g in range(len(self.groups)):
+            var rows = self._join_row(g, g + 1, width)
+            for i in range(len(rows)):
+                # The stacked view renders blank rows without padding.
+                if String(rows[i].strip()) == "":
+                    rows[i] = String()
+            out += String("\n").join(rows) + "\n\n"
+        return out + self._plain_footer(width)
+
+    def view_grid(self, grid_rows: Int, columns: Int, width: Int = 80) -> String:
+        """FORM-199: the page of rows*columns groups as rows of groups, each
+        row followed by a blank row, then the footer."""
+        var cols = max(columns, 1)
+        var per_page = max(grid_rows, 1) * cols
+        var gw = width // cols
+        var start = (self.nav.index // per_page) * per_page
+        var end = min(start + per_page, len(self.groups))
+        var out = String()
+        var r = start
+        while r < end:
+            out += String("\n").join(self._join_row(r, min(r + cols, end), gw)) + "\n\n"
+            r += cols
+        return out + self._plain_footer(width)
+
     def view_columns(self, columns: Int, width: Int = 80) -> String:
         """FORM-198 (plain): the page of `columns` groups containing the
         selected one, side by side; header of the selected group, then the
@@ -331,21 +393,9 @@ struct Form(Movable):
             for c in range(len(all_rows)):
                 line += all_rows[c][r] if r < len(all_rows[c]) else String(" ") * gw
             lines.append(line)
-        var fi = self.nav.groups[gi].index
-        var focused = self.groups[gi][fi].copy()
-        var pos = self.nav.position(gi, fi)
-        var ctx = HelpCtx(pos.is_first(), pos.is_last())
-        var hk = HF_NOTE
-        if focused.kind == FF_INPUT:
-            hk = HF_INPUT
-        elif focused.kind == FF_SELECT:
-            hk = HF_SELECT
-        elif focused.kind == FF_MULTI:
-            hk = HF_MULTI
-        elif focused.kind == FF_CONFIRM:
-            hk = HF_CONFIRM
+        var footer = self._plain_footer(width)
         var out = self.titles[gi] + "\n" if self.titles[gi] != "" else String()
-        out += String("\n").join(lines) + "\n" + help_footer(hk, ctx, width)
+        out += String("\n").join(lines) + "\n" + footer
         return out^
 
     def _raw_rows(self, gi: Int, fi: Int) -> Int:
