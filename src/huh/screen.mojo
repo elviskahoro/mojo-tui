@@ -194,6 +194,7 @@ def select_lines(
     offset: Int = 0,
     height: Int = 0,
     inline: Bool = False,
+    blurred: Bool = False,
 ) -> List[String]:
     var out = List[String]()
     if filtering:
@@ -209,7 +210,8 @@ def select_lines(
         var label = String("No matches")
         if len(filtered) > 0:
             label = keys[filtered[cursor]]
-        out.append("← " + label + " →")
+        # FORM-120: a blurred inline Select shows just the chosen label.
+        out.append(label if blurred else "← " + label + " →")
         return out^
     var none = List[Bool]()
     # An explicit field height leaves the rows below the title/description
@@ -242,7 +244,7 @@ def multiselect_lines(
     cursor_text: String = "> ",
 ) -> List[String]:
     var out = List[String]()
-    if filtering:
+    if filtering and title != "":  # FORM-141: untitled hides the filter row
         out.append("/" + filter_text)
     elif title != "":
         out.append(title)
