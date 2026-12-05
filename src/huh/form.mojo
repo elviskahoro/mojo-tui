@@ -43,6 +43,7 @@ from tui.huh.accessible import (
     accessible_select,
 )
 from tui.huh.filepicker import FilePickerState
+from tui.term.cellwidth import cell_width
 from tui.huh.eval import Eval, hash_bindings
 from tui.huh.multiselect import (
     ConfirmState,
@@ -541,6 +542,12 @@ struct Form(Movable):
             desc = wrap_bp(desc, inner)
         if f.kind == FF_INPUT:
             var shown = f.text.value if f.text.value != "" else f.placeholder
+            if f.text.value == "" and f.placeholder != "":
+                # Upstream pads a placeholder with a NUL per extra cell of
+                # its wide characters (textinput quirk, kept for parity).
+                var extra = cell_width(shown) - shown.count_codepoints()
+                for _ in range(extra):
+                    shown += "\x00"
             lines = input_lines(title, desc, f.prompt, shown)
         elif f.kind == FF_TEXT:
             lines = text_lines(
@@ -613,7 +620,7 @@ struct Form(Movable):
                 f.confirm.negative,
             )
         else:
-            lines = note_lines(f.title, f.description)
+            lines = note_lines(title, desc)
         # Wrapped titles/labels carry newlines: one row per line.
         var rows = List[String]()
         for ln in lines:

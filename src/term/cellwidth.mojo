@@ -39,6 +39,8 @@ def cell_width(s: String) -> Int:
     var n = 0
     for cp in s.codepoint_slices():
         var c = Int(ord(cp))
+        if c == 0:
+            continue  # NUL occupies no cell
         if _simple(c):
             n += 1
         elif _wide(c):
