@@ -1,0 +1,102 @@
+"""FLG-003, 007, 008, 030, 051, 055, 072: error-handling modes, has_flags,
+interspersed default, definer no-option values, shorthand deprecation,
+`args_len_at_dash` reset and visit coverage."""
+
+from std.testing import TestSuite, assert_equal, assert_true, assert_false
+
+from tui.pflag import ErrorHandling, FlagRef, FlagSet
+
+
+def _set() -> FlagSet:
+    return FlagSet("t", ErrorHandling.CONTINUE_ON_ERROR)
+
+
+def test_flg_003_modes_in_order() raises:
+    """FLG-003: ContinueOnError, ExitOnError, PanicOnError."""
+    assert_true(ErrorHandling.CONTINUE_ON_ERROR == ErrorHandling(0))
+    assert_true(ErrorHandling.EXIT_ON_ERROR == ErrorHandling(1))
+    assert_true(ErrorHandling.PANIC_ON_ERROR == ErrorHandling(2))
+
+
+def test_flg_007_has_flags_vs_available() raises:
+    """FLG-007: hidden flags count for has_flags but not has_available_flags."""
+    var fs = _set()
+    assert_false(fs.has_flags())
+    assert_false(fs.has_available_flags())
+    _ = fs.bool("secret", False, "hidden")
+    fs.lookup("secret").value()[].hidden = True
+    assert_true(fs.has_flags())
+    assert_false(fs.has_available_flags())
+    _ = fs.bool("shown", False, "shown")
+    assert_true(fs.has_available_flags())
+
+
+def test_flg_008_interspersed_default_and_toggle() raises:
+    """FLG-008: default True; set_interspersed(False) stops at the first arg."""
+    var fs = _set()
+    _ = fs.bool("v", False, "verbose")
+    assert_true(fs.interspersed())
+    fs.set_interspersed(False)
+    assert_false(fs.interspersed())
+    _ = fs.parse(["a", "--v"])
+    assert_false(fs.lookup("v").value()[].changed)
+    assert_equal(len(fs.args()), 2)
+
+
+def test_flg_030_no_opt_values() raises:
+    """FLG-030: bool definers carry no_opt_def_val "true"; count "+1"."""
+    var fs = _set()
+    _ = fs.bool("b", False, "b")
+    _ = fs.count("c", "c")
+    assert_equal(fs.lookup("b").value()[].no_opt_def_val, "true")
+    assert_equal(fs.lookup("c").value()[].no_opt_def_val, "+1")
+
+
+def test_flg_051_shorthand_deprecated() raises:
+    """FLG-051: sets only shorthand_deprecated; unknown flag errors."""
+    var fs = _set()
+    _ = fs.bool("flag", False, "f", "f")
+    assert_true(fs.mark_shorthand_deprecated("flag", "use --flag") == None)
+    var fr = fs.lookup("flag").value()
+    assert_equal(fr[].shorthand_deprecated, "use --flag")
+    assert_equal(fr[].deprecated, "")
+    assert_false(fr[].hidden)
+    assert_true(fs.mark_shorthand_deprecated("nope", "x") != None)
+
+
+def test_flg_055_args_len_at_dash_reset() raises:
+    """FLG-055 (deviation): each parse starts with args_len_at_dash = -1."""
+    var fs = _set()
+    _ = fs.parse(["a", "--", "b"])
+    assert_equal(fs.args_len_at_dash(), 1)
+    _ = fs.parse(["c"])
+    assert_equal(fs.args_len_at_dash(), -1)
+
+
+def test_flg_072_visit_covers_changed_only() raises:
+    """FLG-072: visit sees changed flags; visit_all sees all, hidden too."""
+    var fs = _set()
+    _ = fs.bool("a", False, "a")
+    _ = fs.bool("b", False, "b")
+    fs.lookup("b").value()[].hidden = True
+    _ = fs.parse(["--a"])
+    var seen = List[String]()
+    var all_seen = List[String]()
+
+    @parameter
+    def on_changed(f: FlagRef) raises:
+        seen.append(f[].name)
+
+    @parameter
+    def on_all(f: FlagRef) raises:
+        all_seen.append(f[].name)
+
+    fs.visit[on_changed]()
+    fs.visit_all[on_all]()
+    assert_equal(len(seen), 1)
+    assert_equal(seen[0], "a")
+    assert_equal(len(all_seen), 2)
+
+
+def main() raises:
+    TestSuite.discover_tests[__functions_in_module()]().run()
