@@ -1477,5 +1477,20 @@ def test_form_024_026_run_result() raises:
     assert_equal(run_result(False, False, False, ""), "")
 
 
+def test_form_130_preselect_after_options_keeps_cursor() raises:
+    """FORM-130: the cursor jumps to the first selected option only for
+    selections known when options are set; `Value(&pre)` applied afterwards
+    leaves it on the first option (golden preselect_value; huh
+    field_multiselect.go selectOptions)."""
+    var five: List[String] = ["Red", "Green", "Blue", "Yellow", "Purple"]
+    var f = _multi_with("Colors", five, List[Bool]())
+    f.groups[0][0].multi.on[1] = True
+    f.groups[0][0].multi.on[4] = True
+    assert_equal(f.view(), _golden("multiselect/preselect_value.stripped.golden"))
+    var pre: List[Bool] = [False, True, False, False, True]
+    var g = _multi_with("Colors", five, pre)
+    assert_equal(g.groups[0][0].multi.cursor, 1)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
