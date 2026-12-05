@@ -220,6 +220,12 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
             return False
         return self._v.unsafe_get[SystemMsg]().isa[KeyMsg]()
 
+    def key_code(self) -> Int:
+        """The key code of a KeyMsg (-1 for any other message)."""
+        if not self.is_key():
+            return -1
+        return self._v.unsafe_get[SystemMsg]().unsafe_get[KeyMsg]().key_code
+
     def is_window(self) -> Bool:
         if not self._v.isa[SystemMsg]():
             return False

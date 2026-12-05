@@ -21,6 +21,8 @@ exactly at step 3; tests/test_w35_filters.mojo pins the protocol on a
 concrete loop, including the Quit veto (RT-098, TestTeaWithFilter).
 """
 
+from tui.tea.messages import Msg
+
 comptime MAX_WINDOW_DIMENSION = 4096
 comptime MAX_WINDOW_CELLS = 1 << 20
 
@@ -38,3 +40,38 @@ def is_plausible_window_size(width: Int, height: Int) -> Bool:
     if width > MAX_WINDOW_DIMENSION or height > MAX_WINDOW_DIMENSION:
         return False
     return width * height <= MAX_WINDOW_CELLS
+
+
+# ---------------------------------------------------------------------------
+# Storable filters (closed kinds, #126 / docs/decisions/w0-3-stored-callbacks)
+
+comptime FILTER_PASS = 0
+comptime FILTER_VETO_QUIT = 1  # veto the first `count` QuitMsgs (RT-098)
+comptime FILTER_DROP_TICKS = 2
+comptime FILTER_DROP_KEYS = 3  # drop key presses whose code is in `key_codes`
+
+
+struct MsgFilter(Copyable, Movable):
+    """A filter a program option can hold: data, not a closure. `apply`
+    returns None to drop the message (the `nil` veto of RT-097)."""
+
+    var kind: Int
+    var count: Int
+    var key_codes: List[Int]
+
+    def __init__(out self, kind: Int = FILTER_PASS, count: Int = 0):
+        self.kind = kind
+        self.count = count
+        self.key_codes = List[Int]()
+
+    def apply[A: Copyable & Deinitable](mut self, var msg: Msg[A]) -> Optional[Msg[A]]:
+        if self.kind == FILTER_VETO_QUIT and msg.is_quit() and self.count > 0:
+            self.count -= 1
+            return Optional[Msg[A]](None)
+        if self.kind == FILTER_DROP_TICKS and msg.is_tick():
+            return Optional[Msg[A]](None)
+        if self.kind == FILTER_DROP_KEYS and msg.is_key():
+            for c in self.key_codes:
+                if msg.key_code() == c:
+                    return Optional[Msg[A]](None)
+        return Optional[Msg[A]](msg^)
