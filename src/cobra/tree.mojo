@@ -95,6 +95,7 @@ comptime SLOT_POST = 3
 comptime SLOT_PPOST = 4
 comptime SLOT_HELP = 5
 comptime SLOT_USAGE = 6
+comptime SLOT_ARGS = 7  # COB-141: custom positional-args rule
 
 # Reserved hook tags for the library-owned commands. A user tag equal to
 # one of these would collide; user tags are expected to be plain words.
@@ -1723,11 +1724,9 @@ struct CommandTree[S: AppState](Movable):
                 if err != None:
                     return err
             return Optional[CobraError](None)
-        raise Error(
-            "cobra: ArgsRule kind "
-            + String(r.kind)
-            + " dispatch lands with W5.13 (COB-139..141)"
-        )
+        if r.kind == ArgsRule.CUSTOM:
+            return Optional[CobraError](None)  # run via the hook (COB-141)
+        raise Error("cobra: unknown ArgsRule kind " + String(r.kind))
 
     def _only_valid_args(
         mut self, id: CommandId, args: List[String]
@@ -3264,9 +3263,19 @@ struct CommandTree[S: AppState](Movable):
             arg_wo_flags = fs[].args()
 
         # COB-088: validators run before any hook.
-        var verr = self.validate_args(id, arg_wo_flags)
-        if verr != None:
-            return verr
+        if np[].cmd.args != None and (np[].cmd.args)[].kind == ArgsRule.CUSTOM:
+            # COB-141: the user's rule runs through the hook; a raised
+            # message is returned unchanged with kind USER.
+            var rule_tag = (np[].cmd.args)[].tag
+            var cinv = self.make_invocation(id, arg_wo_flags.copy())
+            try:
+                hook_fn(SLOT_ARGS, rule_tag, cinv)
+            except e:
+                return Optional[CobraError](CobraError(ErrorKind.USER, String(e)))
+        else:
+            var verr = self.validate_args(id, arg_wo_flags)
+            if verr != None:
+                return verr
 
         var inv = self.make_invocation(id, arg_wo_flags.copy())
 
