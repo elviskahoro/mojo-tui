@@ -231,6 +231,7 @@ struct Form(Movable):
     var hides: List[HideCondition]
     var titles: List[String]  # group titles
     var descriptions: List[String]
+    var focus_lost: Bool  # a blocked submit leaves the field blurred
     var accessible: Bool  # FORM-003: TERM=dumb turns accessible mode on
     var show_help: List[Bool]
     var show_errors: List[Bool]
@@ -268,6 +269,7 @@ struct Form(Movable):
         self.bindings = Dict[String, String]()
         self.binding_order = List[String]()
         self.accessible = False
+        self.focus_lost = False
         if getenv("TERM") == "dumb":  # FORM-003
             self.width = 80
             self.wrap_on = True
@@ -725,7 +727,8 @@ struct Form(Movable):
         var fi = self.nav.groups[gi].index
         var out = List[ViewField]()
         for i in range(len(self.groups[gi])):
-            out.append(self._field_view(self.groups[gi][i], active and i == fi))
+            var has_focus = active and i == fi and not self.focus_lost
+            out.append(self._field_view(self.groups[gi][i], has_focus))
         return out^
 
     def _plain_footer(self, width: Int) -> String:
@@ -845,7 +848,9 @@ struct Form(Movable):
         var fi = self.nav.groups[gi].index
         var fields = List[ViewField]()
         for i in range(len(self.groups[gi])):
-            fields.append(self._field_view(self.groups[gi][i], i == fi))
+            fields.append(
+                self._field_view(self.groups[gi][i], i == fi and not self.focus_lost)
+            )
         var focused = self.groups[gi][fi].copy()
         var zoom = focused.kind == FF_FILE and focused.fp.picking
         if zoom:
@@ -857,6 +862,14 @@ struct Form(Movable):
             header += ("\n" if header != "" else "") + self.descriptions[gi]
         var min_rows = 0 if zoom else self._group_height()
         var err = self._error_message(focused)
+        if err == "":
+            # The group's footer shows the first erroring field's message,
+            # also for a blurred field (blur validated it).
+            for fx in range(len(self.groups[gi])):
+                var m = self._error_message(self.groups[gi][fx])
+                if m != "":
+                    err = m
+                    break
         if err != "":
             # FORM-052: with an error the help is hidden; the error only
             # shows when show_errors is on.
@@ -944,8 +957,16 @@ struct Form(Movable):
         var fi = self.nav.groups[gi].index
         var kind = self.groups[gi][fi].kind
         var effect = 0
+        var at_last = self.nav.position(gi, fi).is_last()
+        var at_first = self.nav.position(gi, fi).is_first()
         if kind == FF_INPUT or kind == FF_TEXT:
-            if k == "enter" or k == "tab":
+            # Next (`tab`) is disabled on the last field and Prev
+            # (`shift+tab`) on the first; only `enter` submits there.
+            if k == "tab" and at_last:
+                pass
+            elif k == "shift+tab" and at_first:
+                pass
+            elif k == "enter" or k == "tab":
                 effect = (
                     1 if self.groups[gi][fi].text.key_next() == TF_NEXT_FIELD else 0
                 )
@@ -1094,9 +1115,21 @@ struct Form(Movable):
                 effect = 2
         else:
             effect = 1
+        if kind == FF_CONFIRM and effect != 0:
+            # FORM-145: leaving a field writes its value and validates.
+            self.groups[gi][fi].confirm.blur()
         self._sync_errors()
         self._go(effect)
         self._sync_errors()
+        if effect == 1 and not self.done():
+            if self.nav.index == gi and self.nav.groups[gi].index == fi:
+                # Submitting the last field of a group with an error is
+                # blocked; the field has already lost focus (upstream).
+                self.focus_lost = self.nav.groups[gi].has_error
+            else:
+                self.focus_lost = False
+        elif effect != 0:
+            self.focus_lost = False
 
 
 comptime ERR_USER_ABORTED = "user aborted"
