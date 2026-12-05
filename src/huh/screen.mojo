@@ -296,3 +296,15 @@ def text_lines(
         out.append("")
         n += 1
     return out^
+
+
+def filepicker_lines(title: String, description: String, value: String) -> List[String]:
+    """Not picking: title, description, then the chosen path or the
+    `No file selected.` placeholder."""
+    var out = List[String]()
+    if title != "":
+        out.append(title)
+    if description != "":
+        out.append(description)
+    out.append(value if value != "" else "No file selected.")
+    return out^
