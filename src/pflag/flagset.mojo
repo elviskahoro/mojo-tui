@@ -129,6 +129,24 @@ comptime FlagRef = ArcPointer[Flag]
 # ---------------------------------------------------------------------------
 
 
+comptime USAGE_DEFAULT = 0
+comptime USAGE_TEXT = 1
+comptime USAGE_DEFAULTS_ONLY = 2
+comptime USAGE_SILENT = 3
+
+
+struct UsageFn(Copyable, Movable):
+    """A storable usage callback (closed kinds, #125 / D-w0-3): the default
+    printer, fixed text, defaults without the header, or nothing."""
+
+    var kind: Int
+    var text: String
+
+    def __init__(out self, kind: Int = USAGE_DEFAULT, text: String = ""):
+        self.kind = kind
+        self.text = text
+
+
 @fieldwise_init
 struct ErrorHandling(Copyable, ImplicitlyCopyable, Movable):
     """The three error-handling modes, in upstream order (FLG-003)."""
@@ -528,6 +546,7 @@ struct FlagSet:
     var _output: Optional[OutputBuffer]
     var _interspersed: Bool
     var _normalize: Optional[NormalizerKind]
+    var _usage_fn: UsageFn
 
     def __init__(out self, name: String, error_handling: ErrorHandling):
         """`FlagSet(name, error_handling)` (FLG-001)."""
@@ -548,6 +567,7 @@ struct FlagSet:
         self._output = Optional[OutputBuffer](None)
         self._interspersed = True
         self._normalize = Optional[NormalizerKind](None)
+        self._usage_fn = UsageFn()
 
     def __init__(out self):
         """Default construction: ContinueOnError with an empty name (FLG-002)."""
@@ -568,6 +588,7 @@ struct FlagSet:
         self._output = Optional[OutputBuffer](None)
         self._interspersed = True
         self._normalize = Optional[NormalizerKind](None)
+        self._usage_fn = UsageFn()
 
     def init(mut self, name: String, error_handling: ErrorHandling):
         """Re-initialize name/error handling, keeping defined flags (FLG-002)."""
@@ -1569,7 +1590,22 @@ struct FlagSet:
 
     # -- usage (FLG-006, FLG-137; wrapped formatting is W5.11) --------------
 
+    def set_usage(mut self, f: UsageFn):
+        """Install a usage callback (FLG-131)."""
+        self._usage_fn = UsageFn(f.kind, f.text)
+
     def usage(mut self) raises:
+        """FLG-131: the installed callback, else the default printer."""
+        if self._usage_fn.kind == USAGE_TEXT:
+            self._emit(self._usage_fn.text)
+        elif self._usage_fn.kind == USAGE_DEFAULTS_ONLY:
+            self.print_defaults()
+        elif self._usage_fn.kind == USAGE_SILENT:
+            pass
+        else:
+            self.default_usage()
+
+    def default_usage(mut self) raises:
         """The default usage printer (FLG-006)."""
         self._emit("Usage of " + self._name + ":\n")
         self.print_defaults()
