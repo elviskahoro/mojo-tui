@@ -167,7 +167,7 @@ def _option_rows(
             row += on_prefix if selected[filtered[i]] else off_prefix
         row += keys[filtered[i]]
         out.append(row)
-    var total = len(keys) if height <= 0 else min(len(keys), height)
+    var total = len(keys) if height <= 0 else height
     while len(out) < total:
         out.append("")
     return out^
@@ -192,7 +192,12 @@ def select_lines(
     if description != "":
         out.append(description)
     var none = List[Bool]()
-    out.extend(_option_rows(keys, filtered, cursor, offset, height, none, False))
+    # An explicit field height leaves the rows below the title/description
+    # to the options, padded with blanks.
+    var h = height
+    if h > 0:
+        h = max(1, height - len(out))
+    out.extend(_option_rows(keys, filtered, cursor, offset, h, none, False))
     return out^
 
 

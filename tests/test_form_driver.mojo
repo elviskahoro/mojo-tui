@@ -539,5 +539,32 @@ def test_dynamic_properties_goldens() raises:
     assert_equal(f.view(), _golden("dynamic/input_note_updated.stripped.golden"))
 
 
+def test_dynamic_select_options_goldens() raises:
+    """FORM-059, 063, 065, 068, 069..071, 078: dynamic select title,
+    description and options follow the binding (dynamic/select_dynamic_*)."""
+    var g = List[FormField]()
+    for n in ["field1", "field2"]:
+        var opts: List[String] = ["x"]
+        var sel = FormField.choose(String(n), opts)
+        sel.dyn_title = String(n) + " title {trigger}"
+        sel.dyn_desc = String(n) + " desc {trigger}"
+        sel.dyn_options = [String(n) + " opt {trigger}"]
+        sel.height = 5
+        g.append(sel^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.set_binding("trigger", "initial")
+    assert_equal(
+        f.view(80, 10), _golden("dynamic/select_dynamic_01_initial.stripped.golden")
+    )
+    f.set_binding("trigger", "updated")
+    assert_equal(
+        f.view(80, 10), _golden("dynamic/select_dynamic_02_updated.stripped.golden")
+    )
+    assert_equal(f.groups[0][0].value(), "field1 opt updated")
+    assert_equal(f.groups[0][1].value(), "field2 opt updated")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
