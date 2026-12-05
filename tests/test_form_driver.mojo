@@ -190,5 +190,33 @@ def test_lone_notes_are_shown() raises:
     assert_equal(f.view(), _golden("navigation/prev_group_01_on_baz.stripped.golden"))
 
 
+def _email() -> Form:
+    var g = List[FormField]()
+    var f = FormField.input("email")
+    f.title = "Email"
+    f.text.min_len = 1
+    g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    return Form(gs^)
+
+
+def test_group_options_goldens() raises:
+    """group header, show_help and show_errors against navigation goldens."""
+    var f = _email()
+    f.titles[0] = "Account"
+    f.descriptions[0] = "Create your account."
+    assert_equal(f.view(), _golden("navigation/group_header.stripped.golden"))
+    f.key("enter")
+    assert_equal(f.view(), _golden("navigation/group_header_error.stripped.golden"))
+    var h = _email()
+    h.show_help[0] = False
+    assert_equal(h.view(), _golden("navigation/show_help_false.stripped.golden"))
+    var e = _email()
+    e.show_errors[0] = False
+    e.key("enter")
+    assert_equal(e.view(), _golden("navigation/show_errors_false.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

@@ -146,6 +146,10 @@ struct Form(Movable):
     var groups: List[List[FormField]]
     var nav: FormNav
     var hides: List[HideCondition]
+    var titles: List[String]  # group titles
+    var descriptions: List[String]
+    var show_help: List[Bool]
+    var show_errors: List[Bool]
 
     def __init__(out self, var groups: List[List[FormField]]):
         var ngs = List[NavGroup]()
@@ -159,8 +163,16 @@ struct Form(Movable):
                 ng.keys[i] = g[i].key
             ngs.append(ng^)
         self.hides = List[HideCondition]()
+        self.titles = List[String]()
+        self.descriptions = List[String]()
+        self.show_help = List[Bool]()
+        self.show_errors = List[Bool]()
         for _ in range(len(groups)):
             self.hides.append(HideCondition())
+            self.titles.append(String())
+            self.descriptions.append(String())
+            self.show_help.append(True)
+            self.show_errors.append(True)
         self.groups = groups^
         self.nav = FormNav(ngs^)
         self._sync()
@@ -274,9 +286,15 @@ struct Form(Movable):
         for i in range(len(self.groups[gi])):
             fields.append(self._field_view(self.groups[gi][i], i == fi))
         var focused = self.groups[gi][fi].copy()
+        var header = self.titles[gi]
+        if self.descriptions[gi] != "":
+            header += ("\n" if header != "" else "") + self.descriptions[gi]
         var err = self._error_message(focused)
         if err != "":
-            return render_screen(fields, error_footer(err), width)
+            # FORM-052: with an error the help is hidden; the error only
+            # shows when show_errors is on.
+            var msg = error_footer(err) if self.show_errors[gi] else String()
+            return render_screen(fields, msg, width, header)
         var pos = self.nav.position(gi, fi)
         var ctx = HelpCtx(pos.is_first(), pos.is_last())
         ctx.filtering = (
@@ -292,7 +310,8 @@ struct Form(Movable):
             hk = HF_MULTI
         elif focused.kind == FF_CONFIRM:
             hk = HF_CONFIRM
-        return render_screen(fields, help_footer(hk, ctx), width)
+        var hf = help_footer(hk, ctx) if self.show_help[gi] else String()
+        return render_screen(fields, hf, width, header)
 
     def done(self) -> Bool:
         return self.nav.state != STATE_NORMAL
