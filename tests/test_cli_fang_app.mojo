@@ -2,6 +2,7 @@
 profile, width 45) against tests/goldens/fang/w45/plain/app."""
 
 from std.os import setenv, unsetenv
+from std.os.path import exists
 from std.testing import TestSuite, assert_equal
 
 from tui.cobra import Command, CommandId, CommandTree, NoState, Sink
@@ -157,8 +158,10 @@ def _app() raises -> CommandTree[NoState]:
     return tree^
 
 
-def _run(args: List[String], mut out: String, mut err: String) raises:
-    _ = setenv("__FANG_TEST_WIDTH", "45", True)
+def _run(
+    args: List[String], mut out: String, mut err: String, width: String = "45"
+) raises:
+    _ = setenv("__FANG_TEST_WIDTH", width, True)
     var tree = _app()
     var ob = Sink.to_buffer()
     var eb = Sink.to_buffer()
@@ -233,6 +236,27 @@ def test_app_error_pages() raises:
     _expect_err(["fail"], "err-runtime-long.golden")
     _expect_err(["fail-multiline"], "err-runtime-multiline.golden")
     _expect_err(["fail-usage"], "err-runtime-usage-prefix.golden")
+
+
+def test_app_help_other_widths() raises:
+    """The same help pages at widths 30, 80 and 120 (the default)."""
+    var widths: List[String] = ["30", "80", "120"]
+    var dirs: List[String] = ["w30", "w80", "wdefault"]
+    for i in range(3):
+        var base = "tests/goldens/fang/" + dirs[i] + "/plain/app/"
+        for pair in [
+            (List[String](["serve", "--help"]), "help-serve.golden"),
+            (List[String](["db", "--help"]), "help-db.golden"),
+            (List[String](["db", "migrate", "--help"]), "help-db-migrate.golden"),
+            (List[String](["login", "--help"]), "help-login.golden"),
+        ]:
+            if not exists(base + pair[1]):
+                continue  # only some pages exist at each width
+            var o = String()
+            var e = String()
+            _run(pair[0], o, e, widths[i])
+            with open(base + pair[1], "r") as f:
+                assert_equal(o, f.read(), dirs[i] + " " + pair[1])
 
 
 def main() raises:
