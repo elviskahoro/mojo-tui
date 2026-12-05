@@ -1,0 +1,47 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>be5kbpqqb</task-id>
+<tool-use-id>toolu_01622Mcc7viNkrtt9AqHVkpb</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/be5kbpqqb.output</output-file>
+<status>completed</status>
+<summary>Background command "git add -A src tests &amp;&amp; (timeout 590 /tmp/ship.sh "huh: TERM=dumb builds an accessible form at width 80 (FORM-003)" "huh: TERM=dumb builds an accessible form (FORM-003)" "Form construction reads TERM; dumb sets width 80 (explicit) and the accessible flag, matching NewForm in charm/huh form.go. The flag is not yet acted on by a run loop. Part of the huh port." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>bge09i5en</task-id>
+<tool-use-id>toolu_01T9rxsXkdzMvuxn2BWVK6k1</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/bge09i5en.output</output-file>
+<status>completed</status>
+<summary>Background command "git add -A src tests &amp;&amp; (timeout 590 /tmp/ship.sh "huh: form-level show_help and show_errors (FORM-008)" "huh: form-level show_help and show_errors (FORM-008)" "set_show_help/set_show_errors apply to every group, matching WithShowHelp/WithShowErrors. Part of the huh port." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>beejvv0ua</task-id>
+<tool-use-id>toolu_01LXahMc9LEQCwJbQNRGtSSz</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/beejvv0ua.output</output-file>
+<status>completed</status>
+<summary>Background command "git add -A src tests &amp;&amp; (timeout 590 /tmp/ship.sh "huh: form next/prev group and field methods (FORM-017)" "huh: form navigation methods (FORM-017)" "next_field, prev_field, next_group and prev_group act like the matching messages (sync, refresh hidden, navigate, sync errors). Part of the huh port." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
