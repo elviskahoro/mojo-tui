@@ -121,8 +121,21 @@ def execute[
         var id = CommandId(i)
         tree.init_default_help_flag(id)
     tree.init_default_version_flag(root)
-    for i in range(len(tree.nodes)):
-        var id = CommandId(i)
+    # Only the commands this invocation can print help for are rendered
+    # (rendering every page up front dominates the run time).
+    var targets = List[CommandId]()
+    targets.append(root)
+    var fr = tree.find(root, args.copy())
+    if fr.error == None and not fr.command.is_none():
+        targets.append(fr.command)
+    if len(args) > 0 and args[0] == "help":
+        var rest = List[String]()
+        for i in range(1, len(args)):
+            rest.append(args[i])
+        var fr2 = tree.find(root, rest^)
+        if fr2.error == None and not fr2.command.is_none():
+            targets.append(fr2.command)
+    for id in targets:
         var model = help_model(tree, id)
         for sec in settings.sections:
             model.sections.append(sec.copy())

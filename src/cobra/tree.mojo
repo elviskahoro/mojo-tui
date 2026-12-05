@@ -53,6 +53,7 @@ from tui.pflag.flagset import Flag
 from tui.pflag.values import fv_is_bool_flag, fv_string, fv_type_name
 
 from tui.cobra.args import ArgsRule, valid_arg_value
+from tui.cobra.completion_long import completion_long
 from tui.cobra.scripts import (
     gen_bash_completion_v2,
     gen_fish_completion,
@@ -2889,6 +2890,7 @@ struct CommandTree[S: AppState](Movable):
         for shell in shells:
             var sub = Command[Self.S](shell)
             sub.short = "Generate the autocompletion script for " + shell
+            sub.long = completion_long(shell, root_name)
             sub.hooks.run = BUILTIN_COMPLETION_RUN
             sub.args = Optional[ArgsRule](ArgsRule.no_args())
             sub.valid_args_function = "nofile|4|"
