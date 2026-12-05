@@ -5,6 +5,10 @@ from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.huh.accessible import (
     LineReader,
+    prompt_int,
+    prompt_string,
+    Check,
+    CHECK_LIMIT,
     accessible_confirm,
     accessible_input,
     accessible_multiselect,
@@ -186,6 +190,29 @@ def test_form_205_209_validators_in_prompts() raises:
     var o3 = String()
     var r3 = LineReader("ab\nab\n")
     assert_equal(accessible_input(o3, r3, "Word", "", 0, 0, 3), "ab")
+
+
+def test_form_206_207_prompt_eof_and_int_range() raises:
+    """FORM-206: EOF prints a newline and returns the default unvalidated;
+    FORM-207: an int in range passes, an empty line passes with a default,
+    and the error names the range (or the single value)."""
+    var out = String()
+    var rd = LineReader("")
+    var c = Check(CHECK_LIMIT)
+    c.min_len = 5
+    assert_equal(prompt_string(out, rd, "Name: ", "dflt", c), "dflt")
+    assert_equal(out, "Name: \n")
+    var o2 = String()
+    var r2 = LineReader("abc\n7\n")
+    assert_equal(prompt_int(o2, r2, "N: ", 1, 10, -1), 7)
+    assert_equal(o2, "N: Invalid: must be a number between 1 and 10\nN: ")
+    var o3 = String()
+    var r3 = LineReader("\n")
+    assert_equal(prompt_int(o3, r3, "N: ", 1, 10, 4), 4)
+    var o4 = String()
+    var r4 = LineReader("2\n1\n")
+    assert_equal(prompt_int(o4, r4, "N: ", 1, 1, -1), 1)
+    assert_equal(o4, "N: Invalid: must be 1\nN: ")
 
 
 def main() raises:
