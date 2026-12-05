@@ -1,9 +1,18 @@
-"""LOG-050: reserved key names are configurable (goldens record_custom_key)."""
+"""LOG-050, 069, 070, 101, 108, 114, 121: key names, level styles, JSON shape."""
 
 from std.testing import TestSuite, assert_equal
 
 from tui.gocompat import GoTime
-from tui.log import Logger, Options, SINK_BUFFER, JSON, LOGFMT, TEXT
+from tui.log import (
+    INFO,
+    Logger,
+    default_styles,
+    Options,
+    SINK_BUFFER,
+    JSON,
+    LOGFMT,
+    TEXT,
+)
 from tui.log.value import Value, v_str
 
 
@@ -56,6 +65,48 @@ def test_log_050_message_key() raises:
     assert_equal(_msg(JSON), '{"level":"info","message":"info","msg":"user"}\n')
     assert_equal(_msg(LOGFMT), "level=info message=info msg=user\n")
     assert_equal(_msg(TEXT), "INFO  info msg=user\n")
+
+
+def _json(prefix: String = "") raises -> Logger:
+    var o = Options()
+    o.formatter = JSON
+    o.prefix = prefix
+    return Logger(SINK_BUFFER, o^)
+
+
+def test_log_101_json_prefix_field() raises:
+    """LOG-101: JSON carries level, prefix and msg keys in order."""
+    var l = _json("prefix")
+    l.info("info")
+    assert_equal(l.output(), '{"level":"info","prefix":"prefix","msg":"info"}\n')
+
+
+def test_log_108_json_empty_message() raises:
+    """LOG-108: an empty message is omitted from JSON."""
+    var l = _json()
+    l.info("")
+    assert_equal(l.output(), '{"level":"info"}\n')
+
+
+def test_log_121_logfmt_timestamp_default() raises:
+    """LOG-121: logfmt timestamp uses the default layout, quoted."""
+    var o = Options()
+    o.formatter = LOGFMT
+    o.report_timestamp = True
+    o.time_fixed = GoTime(2023, 9, 14, 13, 45, 30, 123456789, 0)
+    var l = Logger(SINK_BUFFER, o^)
+    l.info("info")
+    assert_equal(l.output(), 'time="2023/09/14 13:45:30" level=info msg=info\n')
+
+
+def test_log_069_level_style_removed() raises:
+    """LOG-069: removing a level style drops the level badge."""
+    var l = Logger(SINK_BUFFER, Options())
+    var st = default_styles()
+    st.remove_level_style(INFO.value)
+    l.set_styles(st)
+    l.info("m", _kv("k", "v"))
+    assert_equal(l.output(), "m k=v\n")
 
 
 def main() raises:
