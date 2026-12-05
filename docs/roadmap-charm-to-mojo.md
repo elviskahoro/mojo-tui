@@ -36,7 +36,7 @@ considering, in priority order:
 | Repo | What it is | Why it matters here |
 | --- | --- | --- |
 | cvt | Virtual terminal emulator for Go | Golden-test full-screen TUI output without a pty; overlaps `x/vt`, built for testing apps |
-| xunicode | UAX#29 and UAX#14 segmentation (graphemes, words, sentences, line breaks) | Could replace or cross-check our width and wrap tables (`term.cellwidth`, `upstream/displaywidth`) |
+| xunicode | UAX#29 and UAX#14 segmentation (graphemes, words, sentences, line breaks) | Graphemes are already checked against the official Unicode 17.0.0 `GraphemeBreakTest` suite; only word, sentence and line-break segmentation would be new, and nothing here uses them yet |
 | a2tea | A2UI-to-Bubble Tea bridge for agent-driven UI | Design reference only; third-party consumer |
 | turtle | Pure-Go shell toolkit (coreutils, shell core) | Only if a shell or gum-style scripting layer is wanted; defer |
 
