@@ -45,7 +45,11 @@ struct Settings(Copyable, Movable):
     var build_commit: String
     var sections: List[HelpSection]
     var error_template: String  # "" = default handler; else `{error}` template
-    var notify_signals: List[Int]  # CLI-080: cancel the context on these
+    # CLI-080: these signals cancel the run context. CLI-083: the handler
+    # stays installed until `execute` returns, so a repeated signal is
+    # counted (not delivered to the default handler) while the command winds
+    # down; defaults are restored on return.
+    var notify_signals: List[Int]
 
     def __init__(out self):
         self.version = String()

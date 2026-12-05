@@ -147,7 +147,7 @@ def test_cli_040_043_man_help() raises:
 
 
 def test_cli_080_082_notify_signals_cancel_the_context() raises:
-    """CLI-080, CLI-082: with notify_signals set, a delivered signal makes
+    """CLI-080, CLI-082, CLI-083: with notify_signals set, a delivered signal makes
     `ctx.cancelled()` true while the command runs; CLI-081: without them the
     context is not cancelled."""
     for with_signals in range(2):
