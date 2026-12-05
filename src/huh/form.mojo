@@ -93,6 +93,7 @@ struct FormField(Copyable, Movable):
     var eval_placeholder: Eval
     var dyn_options: List[String]  # option templates, `{name}` slots
     var eval_options: Eval
+    var echo_mode: Int  # 0 normal, 1 password, 2 none (FORM-085, 208)
     var height: Int  # select/multiselect field height (0 = natural)
     var suggestions: Bool  # input shows the accept-suggestion help (FORM-075)
 
@@ -115,6 +116,7 @@ struct FormField(Copyable, Movable):
         self.dyn_options = List[String]()
         self.eval_options = Eval(4)
         self.height = 0
+        self.echo_mode = 0
         self.suggestions = False
         self.text = TextFieldState()
         self.select = SelectState(List[String]())
@@ -317,14 +319,30 @@ struct Form(Movable):
             out.append(self.groups[gi][fi].select.keys[r])
         return out^
 
-    def run_accessible(mut self, stdin: String, mut out: String) -> String:
+    def run_accessible(
+        mut self,
+        stdin: String,
+        mut out: String,
+        has_timeout: Bool = False,
+        stdin_is_tty: Bool = False,
+    ) -> String:
         """FORM-202..204: ask every field of every group in order (hidden
         groups included), a blank line after each, values written to the
         fields and the results map left empty. Returns the error text."""
+        if has_timeout:
+            # FORM-022: before any prompt.
+            return "timeout is not supported in accessible mode"
         var rd = LineReader(stdin)
         for gi in range(len(self.groups)):
             for fi in range(len(self.groups[gi])):
                 var kind = self.groups[gi][fi].kind
+                if (
+                    kind == FF_INPUT
+                    and self.groups[gi][fi].echo_mode != 0
+                    and not stdin_is_tty
+                ):
+                    # FORM-208: password prompts need a terminal.
+                    return "password asking needs a tty"
                 if kind == FF_NOTE:
                     accessible_note(
                         out, self.groups[gi][fi].title, self.groups[gi][fi].description
