@@ -175,3 +175,24 @@ struct SelectState(Copyable, Movable):
         for i in range(len(self.keys)):
             self.filtered.append(i)
         self.filtering = False
+
+    def set_options(mut self, keys: List[String], preselect: Int = -1):
+        """FORM-070/071: apply a dynamically computed option list: clear the
+        filter, preselect (or keep the cursor), clamp it, reset the filtered
+        list and write the hovered value."""
+        self.keys = keys.copy()
+        self.filter = String()
+        self.filtering = False
+        self.filtered = List[Int]()
+        for i in range(len(keys)):
+            self.filtered.append(i)
+        if preselect >= 0 and preselect < len(keys):
+            self.selected = preselect
+        if self.selected > len(keys) - 1:
+            self.selected = len(keys) - 1
+        if self.selected < 0:
+            self.selected = 0
+        self.value = -1
+        self.offset = 0
+        self._update_value()
+        self._ensure_visible()
