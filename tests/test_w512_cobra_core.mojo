@@ -1313,6 +1313,71 @@ def test_COB_141_custom_args_rule() raises:
             assert_true(err.value().kind == ErrorKind.USER)
 
 
+def _args_err(
+    var rule: ArgsRule, args: List[String], valid: List[String]
+) raises -> String:
+    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var rp = tree.node(tree.root())
+    rp[].cmd.args = Optional[ArgsRule](rule^)
+    rp[].cmd.valid_args = valid.copy()
+    var e = tree.validate_args(tree.root(), args)
+    if e == None:
+        return String("ok")
+    return e.value().message
+
+
+def test_COB_140_args_rule_messages() raises:
+    """COB-140: the args_test.go rule messages, including valid_args set but
+    unused by the count rules."""
+    var none = List[String]()
+    var one: List[String] = ["a"]
+    var two: List[String] = ["a", "b"]
+    var three: List[String] = ["a", "b", "c"]
+    var dup: List[String] = ["a", "a"]
+    var va: List[String] = ["a", "b"]
+    assert_equal(
+        _args_err(ArgsRule.no_args(), one, va), 'unknown command "a" for "root"'
+    )
+    assert_equal(_args_err(ArgsRule.no_args(), none, va), "ok")
+    assert_equal(_args_err(ArgsRule.arbitrary(), three, va), "ok")
+    assert_equal(
+        _args_err(ArgsRule.minimum_n(2), one, va),
+        "requires at least 2 arg(s), only received 1",
+    )
+    assert_equal(_args_err(ArgsRule.minimum_n(2), two, va), "ok")
+    assert_equal(
+        _args_err(ArgsRule.maximum_n(1), two, va),
+        "accepts at most 1 arg(s), received 2",
+    )
+    assert_equal(_args_err(ArgsRule.maximum_n(2), two, va), "ok")
+    assert_equal(_args_err(ArgsRule.exact(2), one, va), "accepts 2 arg(s), received 1")
+    assert_equal(_args_err(ArgsRule.exact(2), two, va), "ok")
+    assert_equal(
+        _args_err(ArgsRule.range(1, 2), three, va),
+        "accepts between 1 and 2 arg(s), received 3",
+    )
+    assert_equal(_args_err(ArgsRule.range(1, 2), one, va), "ok")
+    assert_equal(
+        _args_err(ArgsRule.no_duplicates(), dup, va),
+        'duplicate argument "a" for "root"',
+    )
+    assert_equal(_args_err(ArgsRule.no_duplicates(), two, va), "ok")
+    assert_equal(_args_err(ArgsRule.only_valid(), two, va), "ok")
+    assert_true("invalid argument" in _args_err(ArgsRule.only_valid(), three, va))
+    var rules = List[LeafRule]()
+    rules.append(ArgsRule.leaf(ArgsRule.MINIMUM_N, 1))
+    rules.append(ArgsRule.leaf(ArgsRule.MAXIMUM_N, 2))
+    assert_equal(_args_err(ArgsRule.match_all(rules), two, va), "ok")
+    assert_equal(
+        _args_err(ArgsRule.match_all(rules), three, va),
+        "accepts at most 2 arg(s), received 3",
+    )
+    assert_equal(
+        _args_err(ArgsRule.match_all(rules), none, va),
+        "requires at least 1 arg(s), only received 0",
+    )
+
+
 def test_COB_041_execute_c_from_non_root() raises:
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
     var root = tree.root()
