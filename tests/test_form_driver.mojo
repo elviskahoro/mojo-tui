@@ -1636,5 +1636,55 @@ def test_form_075_input_suggestions_goldens() raises:
     assert_equal(f.view(), _golden("input/suggestion_accepted.stripped.golden"))
 
 
+def test_form_149_confirm_y_and_blur_validation_goldens() raises:
+    """FORM-149, FORM-052, FORM-033: y accepts and advances; n moves on
+    without validating, blur then validates and the group blocks (goldens
+    accept_y_advances, validation_on_blur, validation_on_blur_blocked)."""
+    var g1 = List[FormField]()
+    var c1 = FormField.confirm_field("a")
+    c1.title = "First?"
+    g1.append(c1^)
+    var c2 = FormField.confirm_field("b")
+    c2.title = "Second?"
+    g1.append(c2^)
+    var gs1 = List[List[FormField]]()
+    gs1.append(g1^)
+    var f1 = Form(gs1^)
+    f1.key("y")
+    assert_equal(f1.view(), _golden("confirm/accept_y_advances.stripped.golden"))
+
+    var g2 = List[FormField]()
+    var agree = FormField.confirm_field("agree")
+    agree.title = "Agree?"
+    agree.confirm.reject_value = 0
+    agree.err_text = "you must agree"
+    g2.append(agree^)
+    var nxt = FormField.input("n")
+    nxt.title = "Next"
+    g2.append(nxt^)
+    var gs2 = List[List[FormField]]()
+    gs2.append(g2^)
+    var f2 = Form(gs2^)
+    f2.key("n")
+    assert_equal(f2.view(), _golden("confirm/validation_on_blur.stripped.golden"))
+    f2.key("enter")
+    assert_equal(
+        f2.view(), _golden("confirm/validation_on_blur_blocked.stripped.golden")
+    )
+
+
+def test_form_096_text_validation_goldens() raises:
+    """FORM-096, FORM-100: Text validates on tab and shift+tab and stays put
+    (goldens text/validation_error, validation_error_prev)."""
+    for prev in range(2):
+        var f = _text_form("Required", 0)
+        f.groups[0][0].text.min_len = 1
+        f.key("shift+tab" if prev == 1 else "tab")
+        var name = "text/validation_error.stripped.golden"
+        if prev == 1:
+            name = "text/validation_error_prev.stripped.golden"
+        assert_equal(f.view(), _golden(name))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
