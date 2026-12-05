@@ -1522,5 +1522,27 @@ def test_form_008_show_help_and_errors_reach_every_group() raises:
     assert_false(f.show_errors[2])
 
 
+def test_form_017_navigation_methods() raises:
+    """FORM-017: next/prev group and field act like the matching messages."""
+    var gs = List[List[FormField]]()
+    for _ in range(3):
+        var g = List[FormField]()
+        g.append(FormField.input("a"))
+        g.append(FormField.input("b"))
+        gs.append(g^)
+    var f = Form(gs^)
+    assert_equal(f.nav.index, 0)
+    f.next_field()
+    assert_equal(f.nav.groups[0].index, 1)
+    f.prev_field()
+    assert_equal(f.nav.groups[0].index, 0)
+    f.next_group()
+    assert_equal(f.nav.index, 1)
+    f.next_group()
+    assert_equal(f.nav.index, 2)
+    f.prev_group()
+    assert_equal(f.nav.index, 1)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
