@@ -7,7 +7,6 @@ from tui.cobra import AppState, CommandId, CommandTree
 from tui.cobra.script_templates import bash_v1_post, bash_v1_pre
 from tui.cobra.scripts import _render
 from tui.pflag.flagset import FlagRef
-from tui.pflag.values import fv_is_bool_flag
 
 comptime CUSTOM_ANNOTATION = "cobra_annotation_bash_completion_custom"
 comptime EXT_ANNOTATION = "cobra_annotation_bash_completion_filename_extensions"
@@ -46,20 +45,11 @@ def _flag_lines[
     for fr in all:
         if fr[].hidden or fr[].deprecated != "":
             continue
-        var is_bool = fv_is_bool_flag(fr[].value) and fr[].no_opt_def_val != ""
+        var is_bool = fr[].no_opt_def_val != ""
         var name = fr[].name
         var short = fr[].shorthand
-        if is_bool:
-            out += '    flags+=("--' + name + '")\n'
-            if short != "":
-                out += '    flags+=("-' + short + '")\n'
-        else:
-            out += '    flags+=("--' + name + '=")\n'
-            out += '    two_word_flags+=("--' + name + '")\n'
-            if short != "":
-                out += '    two_word_flags+=("-' + short + '")\n'
-        # Completion handlers: custom function, extensions, directories,
-        # then a registered completion source (COB-343).
+        # Completion handler: custom function, extensions, directories, then
+        # a registered completion source (COB-343).
         var handler = String()
         if CUSTOM_ANNOTATION in fr[].annotations:
             handler = fr[].annotations[CUSTOM_ANNOTATION][0]
@@ -72,13 +62,29 @@ def _flag_lines[
                     + "_handle_filename_extension_flag "
                     + String("|").join(exts)
                 )
+            else:
+                handler = "_filedir"  # MarkFlagFilename without extensions
         elif DIR_ANNOTATION in fr[].annotations:
             handler = "_filedir -d"
         elif tree._flag_completion_tag(id, name) != "":
             handler = "__" + root_name + "_handle_go_custom_completion"
+        # The long form, its handler, then the shorthand and its handler.
+        if is_bool:
+            out += '    flags+=("--' + name + '")\n'
+        else:
+            out += '    flags+=("--' + name + '=")\n'
+            out += '    two_word_flags+=("--' + name + '")\n'
         if handler != "":
             out += '    flags_with_completion+=("--' + name + '")\n'
             out += '    flags_completion+=("' + handler + '")\n'
+        if short != "":
+            if is_bool:
+                out += '    flags+=("-' + short + '")\n'
+            else:
+                out += '    two_word_flags+=("-' + short + '")\n'
+            if handler != "":
+                out += '    flags_with_completion+=("-' + short + '")\n'
+                out += '    flags_completion+=("' + handler + '")\n'
         # COB-344: with traverse_children the local flags are not listed.
         if (
             own_persistent[].lookup(name) == None
@@ -123,6 +129,8 @@ def _command_function[
             out += "    fi\n"
     out += "\n    flags=()\n    two_word_flags=()\n    local_nonpersistent_flags=()\n"
     out += "    flags_with_completion=()\n    flags_completion=()\n\n"
+    if np[].cmd.disable_flag_parsing:
+        out += "    flag_parsing_disabled=1\n"
     out += _flag_lines(tree, id, root_name)
     out += "\n    must_have_one_flag=()\n"
     var inherited = tree.inherited_flags(id)
@@ -130,7 +138,7 @@ def _command_function[
         if fr[].hidden or fr[].deprecated != "":
             continue
         if "cobra_annotation_bash_completion_one_required_flag" in fr[].annotations:
-            var is_bool = fv_is_bool_flag(fr[].value) and fr[].no_opt_def_val != ""
+            var is_bool = fr[].no_opt_def_val != ""
             out += (
                 '    must_have_one_flag+=("--'
                 + fr[].name

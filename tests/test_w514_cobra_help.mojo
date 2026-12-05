@@ -8,6 +8,7 @@ from std.collections import List
 from std.memory import ArcPointer
 from std.testing import TestSuite, assert_equal, assert_true
 
+from tui.cobra.bash_v1 import gen_bash_completion_tree
 from tui.cobra import CobraError, CommandId, CommandTree, Invocation, NoState, Sink
 
 from w512_cobra_data import Fixture, w512_fixtures
@@ -115,6 +116,14 @@ def test_cob_173_help_goldens() raises:
         assert_equal(buf.text(), c[i + 3], c[i + 1] + "/" + c[i + 2])
         ran += 1
     assert_true(ran > 0)
+
+
+def test_cob_342_bash_v1_complete_fixture() raises:
+    """COB-342..344: the whole `complete` fixture tree (many flag kinds,
+    completion sources, hidden/deprecated commands) against tree-complete."""
+    var tree = _build_fixture(_fixture("complete"))
+    with open("tests/goldens/cobra/scripts/bash-v1/tree-complete.golden", "r") as f:
+        assert_equal(gen_bash_completion_tree(tree), f.read())
 
 
 def main() raises:
