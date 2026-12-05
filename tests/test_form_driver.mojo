@@ -1240,5 +1240,39 @@ def test_form_134_multiselect_duplicate_keys() raises:
     )
 
 
+def _confirm_form(title: String, yes: String, no: String, desc: String = "") -> Form:
+    var g = List[FormField]()
+    var f = FormField.confirm_field("k")
+    f.title = title
+    f.description = desc
+    f.confirm.affirmative = yes
+    f.confirm.negative = no
+    g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    return Form(gs^)
+
+
+def test_form_147_152_confirm_goldens() raises:
+    """FORM-147, 148, 150, 151, 152, 218: labels, toggling, a missing negative
+    and an untitled confirm (goldens default, toggle_left, toggle_left_right,
+    custom_labels, description, no_negative, untitled)."""
+    var a = _confirm_form("Are you sure?", "Yes", "No")
+    assert_equal(a.view(), _golden("confirm/default.stripped.golden"))
+    a.key("left")
+    assert_equal(a.view(), _golden("confirm/toggle_left.stripped.golden"))
+    a.key("right")
+    assert_equal(a.view(), _golden("confirm/toggle_left_right.stripped.golden"))
+    var b = _confirm_form("Proceed?", "Absolutely", "Nope")
+    assert_equal(b.view(), _golden("confirm/custom_labels.stripped.golden"))
+    var c = _confirm_form("Delete?", "Yes", "No", "This cannot be undone.")
+    assert_equal(c.view(), _golden("confirm/description.stripped.golden"))
+    var d = _confirm_form("Acknowledge", "OK", "")
+    d.key("left")
+    assert_equal(d.view(), _golden("confirm/no_negative.stripped.golden"))
+    var e = _confirm_form("", "Yes", "No")
+    assert_equal(e.view(), _golden("confirm/untitled.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
