@@ -1562,5 +1562,79 @@ def test_form_162_accessible_note() raises:
     assert_equal(d, "")
 
 
+def _input_form(title: String, desc: String = "") -> Form:
+    var g = List[FormField]()
+    var f = FormField.input("k")
+    f.title = title
+    f.description = desc
+    g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    return Form(gs^)
+
+
+def _type(mut f: Form, text: String):
+    for cp in text.codepoint_slices():
+        f.key(String(cp))
+
+
+def test_form_080_091_input_goldens() raises:
+    """FORM-080, 082, 083, 089, 091, 092, 174: typing, backspace, a custom
+    prompt, title/description/placeholder, error clearing, min length and
+    wide placeholders (goldens input/*)."""
+    var a = _input_form("")
+    _type(a, "Huh")
+    assert_equal(a.view(), _golden("input/typed_huh.stripped.golden"))
+
+    var b = _input_form("Edit")
+    _type(b, "hello")
+    b.key("left")
+    b.key("left")
+    assert_equal(b.view(), _golden("input/cursor_moved_left.stripped.golden"))
+    var b2 = _input_form("Edit")
+    _type(b2, "hello")
+    b2.key("backspace")
+    b2.key("backspace")
+    assert_equal(b2.view(), _golden("input/backspace.stripped.golden"))
+
+    var c = _input_form("Shell")
+    c.groups[0][0].prompt = "$ "
+    _type(c, "ls -la")
+    assert_equal(c.view(), _golden("input/custom_prompt.stripped.golden"))
+
+    var d = _input_form("Name", "Your full name.")
+    d.groups[0][0].placeholder = "Jane Doe"
+    assert_equal(d.view(), _golden("input/title_desc_placeholder.stripped.golden"))
+    _type(d, "Ada Lovelace")
+    assert_equal(d.view(), _golden("input/title_desc_typed.stripped.golden"))
+
+    var e = _input_form("Name")
+    e.groups[0][0].text.min_len = 1
+    e.key("enter")
+    assert_true(len(e.errors()) == 1)
+    e.key("a")
+    assert_equal(
+        e.view(), _golden("input/validation_error_cleared_on_key.stripped.golden")
+    )
+
+    var f = _input_form("Word")
+    f.groups[0][0].text.min_len = 5
+    _type(f, "héll")
+    f.key("enter")
+    assert_equal(f.view(), _golden("input/validation_minlength.stripped.golden"))
+
+
+def test_form_075_input_suggestions_goldens() raises:
+    """FORM-075, 089, 090: the first extending suggestion shows, ctrl+e
+    accepts it, and the help lists the binding (goldens suggestions,
+    suggestion_accepted)."""
+    var f = _input_form("Fruit")
+    f.groups[0][0].suggestion_list = ["apple", "apricot", "banana"]
+    _type(f, "ap")
+    assert_equal(f.view(), _golden("input/suggestions.stripped.golden"))
+    f.key("ctrl+e")
+    assert_equal(f.view(), _golden("input/suggestion_accepted.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

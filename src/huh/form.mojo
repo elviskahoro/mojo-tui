@@ -114,6 +114,7 @@ struct FormField(Copyable, Movable):
     var line_numbers: Bool  # FORM-093
     var no_filter: Bool  # FORM-139: Filterable(false)
     var inline: Bool  # FORM-087: title, description and input on one row
+    var suggestion_list: List[String]  # FORM-074/075: Input suggestions
     var suggestions: Bool  # input shows the accept-suggestion help (FORM-075)
 
     def __init__(out self, kind: Int, key: String):
@@ -142,6 +143,7 @@ struct FormField(Copyable, Movable):
         self.allowed_types = List[String]()
         self.reject_values = List[String]()
         self.suggestions = False
+        self.suggestion_list = List[String]()
         self.inline = False
         self.no_filter = False
         self.line_numbers = False
@@ -575,6 +577,15 @@ struct Form(Movable):
             return f.err_text
         return String()
 
+    def _suggestion_for(self, f: FormField) -> String:
+        """The first suggestion that extends the typed value, else ""."""
+        if f.text.value == "":
+            return String()
+        for sg in f.suggestion_list:
+            if sg.startswith(f.text.value) and sg != f.text.value:
+                return sg
+        return String()
+
     def _field_view(self, f: FormField, focused: Bool) -> ViewField:
         var lines = List[String]()
         var title = f.title
@@ -587,6 +598,9 @@ struct Form(Movable):
             desc = wrap_bp(desc, inner)
         if f.kind == FF_INPUT:
             var shown = f.text.value if f.text.value != "" else f.placeholder
+            var sug = self._suggestion_for(f)
+            if sug != "" and focused and f.echo_mode == 0:
+                shown = sug  # the ghost completion reads as the full word
             if f.text.value != "" and f.echo_mode == 1:  # FORM-085
                 shown = String()
                 for _ in range(f.text.value.count_codepoints()):
@@ -857,7 +871,9 @@ struct Form(Movable):
         if focused.kind == FF_CONFIRM:
             ctx.yes = focused.confirm.affirmative
             ctx.no = focused.confirm.negative
-        ctx.suggestions = focused.kind == FF_INPUT and focused.suggestions
+        ctx.suggestions = focused.kind == FF_INPUT and (
+            focused.suggestions or len(focused.suggestion_list) > 0
+        )
         if focused.kind == FF_SELECT:
             ctx.filterable = True
             ctx.inline = focused.inline
@@ -940,6 +956,14 @@ struct Form(Movable):
             elif kind == FF_TEXT and (k == "alt+enter" or k == "ctrl+j"):
                 # FORM-097: the NewLine keys insert a line break.
                 _ = self.groups[gi][fi].text.type_text("\n")
+            elif k == "backspace":
+                _ = self.groups[gi][fi].text.backspace()
+            elif k == "left" or k == "right" or k == "home" or k == "end":
+                pass  # cursor movement is not modelled
+            elif k == "ctrl+e" and kind == FF_INPUT:
+                var sug = self._suggestion_for(self.groups[gi][fi])
+                if sug != "":
+                    self.groups[gi][fi].text.value = sug
             else:
                 _ = self.groups[gi][fi].text.type_text(k)
         elif kind == FF_FILE:
