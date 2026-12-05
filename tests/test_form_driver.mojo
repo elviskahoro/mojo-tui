@@ -1428,5 +1428,35 @@ def test_form_114_116_multiline_option_goldens() raises:
     assert_equal(m.view(), _golden("multiselect/multiline_h5_x.stripped.golden"))
 
 
+def test_form_120_141_inline_blur_and_untitled_filter() raises:
+    """FORM-120: a blurred inline Select shows just its label; FORM-141: the
+    filter row of an untitled MultiSelect is not drawn (goldens inline_blurred,
+    untitled_filter_hidden)."""
+    var sizes: List[String] = ["Small", "Medium", "Large"]
+    var g = List[FormField]()
+    var sel = FormField.choose("s", sizes)
+    sel.title = "Size:"
+    sel.description = "desc"
+    sel.inline = True
+    g.append(sel^)
+    var nxt = FormField.input("n")
+    nxt.title = "Next"
+    g.append(nxt^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.key("right")
+    f.key("tab")
+    assert_equal(f.view(), _golden("select/inline_blurred.stripped.golden"))
+    var foo: List[String] = ["Foo", "Bar", "Baz"]
+    var m = _multi_with("", foo, List[Bool]())
+    m.key("/")
+    m.key("B")
+    m.key("a")
+    assert_equal(
+        m.view(), _golden("multiselect/untitled_filter_hidden.stripped.golden")
+    )
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

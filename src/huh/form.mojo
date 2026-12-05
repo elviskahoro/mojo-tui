@@ -646,6 +646,7 @@ struct Form(Movable):
                 f.select.offset,
                 f.height,
                 f.inline,
+                not focused,
             )
         elif f.kind == FF_MULTI:
             var mtitle = title
