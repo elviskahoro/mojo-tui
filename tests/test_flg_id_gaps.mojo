@@ -8,7 +8,22 @@ from std.collections import Dict
 
 from tui.binding import Binding
 from tui.pflag import ErrorHandling, Flag, FlagRef, FlagSet, NormalizerKind
-from tui.pflag.values import BoolValue, FlagValue
+from tui.pflag.values import (
+    BoolValue,
+    FlagValue,
+    KBool,
+    KCount,
+    KDuration,
+    KFloat64,
+    KInt,
+    KIntSlice,
+    KIP,
+    KIPMask,
+    KIPNet,
+    KString,
+    KStringArray,
+    KStringSlice,
+)
 
 
 def _set() -> FlagSet:
@@ -274,6 +289,50 @@ def test_flg_162_165_custom_value() raises:
     var bad = tri5.parse(["--tristate=nope"])
     assert_true(bad != None)
     assert_true("invalid tri-state" in bad.value().message())
+
+
+def test_flg_253_print_defaults_golden() raises:
+    """FLG-253: the TestPrintDefaults flag set (22 flags: bool, shorthand,
+    backquoted names, NoOptDefVal, IP types, slices, count and custom values,
+    one set before rendering) renders byte for byte at width 0."""
+    var fs = FlagSet("print defaults test", ErrorHandling.CONTINUE_ON_ERROR)
+    _ = fs.add[KBool]("A", False, "for bootstrapping, allow 'any' type")
+    _ = fs.add[KBool]("Alongflagname", False, "disable bounds checking")
+    _ = fs.add[KBool]("CCC", True, "a boolean defaulting to true", "C")
+    _ = fs.add[KString]("D", "", "set relative `path` for local imports")
+    _ = fs.add[KFloat64]("F", 2.7, "a non-zero `number`")
+    _ = fs.add[KFloat64]("G", 0.0, "a float that defaults to zero")
+    _ = fs.add[KInt]("N", 27, "a non-zero int")
+    _ = fs.add[KIntSlice]("Ints", KIntSlice.zero(), "int slice with zero default")
+    _ = fs.add[KIP]("IP", KIP.zero(), "IP address with no default")
+    _ = fs.add[KIPMask]("IPMask", KIPMask.zero(), "Netmask address with no default")
+    _ = fs.add[KIPNet]("IPNet", KIPNet.zero(), "IP network with no default")
+    _ = fs.add[KInt]("Z", 0, "an int that defaults to zero")
+    _ = fs.add[KDuration]("maxT", KDuration.zero(), "set `timeout` for dial")
+    _ = fs.add[KString]("ND1", "foo", "a string with NoOptDefVal")
+    fs.lookup("ND1").value()[].no_opt_def_val = "bar"
+    _ = fs.add[KInt]("ND2", 1234, "a `num` with NoOptDefVal")
+    fs.lookup("ND2").value()[].no_opt_def_val = "4321"
+    _ = fs.add[KInt]("EEE", 4321, "a `num` with NoOptDefVal", "E")
+    fs.lookup("EEE").value()[].no_opt_def_val = "1234"
+    _ = fs.add[KStringSlice](
+        "StringSlice", KStringSlice.zero(), "string slice with zero default"
+    )
+    _ = fs.add[KStringArray](
+        "StringArray", KStringArray.zero(), "string array with zero default"
+    )
+    _ = fs.add[KCount]("verbose", 0, "verbosity", "v")
+    fs.lookup("verbose").value()[].no_opt_def_val = "+1"
+    _ = fs.custom("custom", "", "custom Value implementation")
+    _ = fs.custom("customP", "10", "a VarP with default")
+    _ = fs.custom(
+        "custom-with-val",
+        "",
+        "custom value which has been set from command line while help is shown",
+    )
+    assert_true(fs.parse(["--custom-with-val", "3"]) == None)
+    with open("tests/goldens/pflag/usage/print_defaults.w0.golden", "r") as f:
+        assert_equal(fs.flag_usages_wrapped(0), f.read())
 
 
 def main() raises:
