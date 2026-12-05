@@ -110,6 +110,7 @@ struct FormField(Copyable, Movable):
     var echo_mode: Int  # 0 normal, 1 password, 2 none (FORM-085, 208)
     var height: Int  # select/multiselect field height (0 = natural)
     var line_numbers: Bool  # FORM-093
+    var no_filter: Bool  # FORM-139: Filterable(false)
     var inline: Bool  # FORM-087: title, description and input on one row
     var suggestions: Bool  # input shows the accept-suggestion help (FORM-075)
 
@@ -140,6 +141,7 @@ struct FormField(Copyable, Movable):
         self.reject_values = List[String]()
         self.suggestions = False
         self.inline = False
+        self.no_filter = False
         self.line_numbers = False
         self.text = TextFieldState()
         self.select = SelectState(List[String]())
@@ -627,8 +629,11 @@ struct Form(Movable):
                 f.inline,
             )
         elif f.kind == FF_MULTI:
+            var mtitle = title
+            if not f.multi.filtering and f.multi.filter != "":
+                mtitle = title + "/" + f.multi.filter  # FORM-142
             lines = multiselect_lines(
-                title,
+                mtitle,
                 f.description,
                 f.multi.keys,
                 f.multi.filtered,
@@ -821,6 +826,8 @@ struct Form(Movable):
         ctx.has_limit = focused.kind == FF_MULTI and focused.multi.limit > 0
         if focused.kind == FF_MULTI:
             ctx.all_selected = focused.multi.count() == len(focused.multi.keys)
+            ctx.filterable = not focused.no_filter
+            ctx.filter_set = focused.multi.filter != ""
         var hk = HF_NOTE
         if focused.kind == FF_INPUT:
             hk = HF_INPUT
@@ -936,6 +943,30 @@ struct Form(Movable):
                 self.groups[gi][fi].multi.up()
             elif k == "down":
                 self.groups[gi][fi].multi.down()
+            elif self.groups[gi][fi].multi.filtering and (k == "esc" or k == "enter"):
+                self.groups[gi][fi].multi.filtering = False
+            elif self.groups[gi][fi].multi.filtering and k == "backspace":
+                var cur = self.groups[gi][fi].multi.filter
+                var keep = String()
+                var n = cur.count_codepoints()
+                var i = 0
+                for cp in cur.codepoint_slices():
+                    if i < n - 1:
+                        keep += cp
+                    i += 1
+                self.groups[gi][fi].multi.set_filter_text(keep)
+            elif self.groups[gi][fi].multi.filtering and k.count_codepoints() == 1:
+                self.groups[gi][fi].multi.set_filter_text(
+                    self.groups[gi][fi].multi.filter + k
+                )
+            elif k == "esc" and self.groups[gi][fi].multi.filter != "":
+                self.groups[gi][fi].multi.set_filter_text("")
+            elif (
+                k == "/"
+                and not self.groups[gi][fi].no_filter
+                and not self.groups[gi][fi].multi.filtering
+            ):
+                self.groups[gi][fi].multi.filtering = True
             elif k == "space" or k == "x":
                 self.groups[gi][fi].multi.toggle()
             elif k == "ctrl+a":
