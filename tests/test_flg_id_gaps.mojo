@@ -122,5 +122,31 @@ def test_flg_032_193_194_callback_flags() raises:
     assert_true("-b, --flag2         bool usage" in usage)
 
 
+def test_flg_240_backquoted_placeholder() raises:
+    """FLG-240: the first backquote pair names the placeholder and is removed
+    from the usage; a single backquote leaves usage alone."""
+    var fs = _set()
+    _ = fs.string("file", "", "read from `path` or `other`", "")
+    _ = fs.string("lone", "", "a ` b", "")
+    var u = fs.flag_usages()
+    assert_true("--file path     read from path or `other`" in u)
+    assert_true("--lone string   a ` b" in u)
+
+
+def test_flg_245_no_opt_def_val_suffix() raises:
+    """FLG-245: string shows [="v"]; bool shows [=v] only when not true;
+    count shows [=v] only when not +1."""
+    var fs = _set()
+    _ = fs.string("s", "", "str flag", "")
+    fs.lookup("s").value()[].no_opt_def_val = "x"
+    _ = fs.bool("b", False, "bool flag", "")
+    fs.lookup("b").value()[].no_opt_def_val = "false"
+    _ = fs.count("c", "count flag", "")
+    var u = fs.flag_usages()
+    assert_true('--s string[="x"]' in u)
+    assert_true("--b[=true|false][=false]" in u)
+    assert_false("--c[=" in u)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
