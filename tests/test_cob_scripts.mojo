@@ -39,7 +39,9 @@ def _gen(variant: String, name: String) raises -> String:
 
 
 def test_cob_340_348_scripts_match_goldens() raises:
-    """COB-340..COB-348: byte-identical scripts for plain and dashed names."""
+    """COB-340, COB-341, COB-345, COB-347, COB-348, COB-349: byte-identical
+    bash v2, zsh, fish and powershell scripts (with and without
+    descriptions) for plain, dashed, dotted and coloned names."""
     var g = script_goldens()
     for i in range(0, len(g), 3):
         var got = _gen(g[i], g[i + 1])
@@ -63,7 +65,7 @@ def test_cob_342_bash_v1_tree_prog() raises:
 
 
 def test_cob_342_344_bash_v1_full_tree() raises:
-    """COB-342..344: aliases, flags (hidden/deprecated skipped, shorthand,
+    """COB-342, COB-343, COB-344: aliases, flags (hidden/deprecated skipped, shorthand,
     local non-persistent), custom/filename/dir/go completions, required
     flags, valid args and arg aliases, completion functions."""
     var rc = Command[NoState]("root")
