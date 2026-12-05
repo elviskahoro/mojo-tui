@@ -3,6 +3,7 @@
 from std.os import setenv, unsetenv
 from std.testing import TestSuite, assert_equal, assert_true, assert_false
 
+from tui.huh.accessible import accessible_note
 from tui.huh.filepicker import FileEntry, FilePickerState
 from tui.huh.multiselect import MultiSelectState
 from tui.huh.select import SelectState
@@ -1542,6 +1543,23 @@ def test_form_017_navigation_methods() raises:
     assert_equal(f.nav.index, 2)
     f.prev_group()
     assert_equal(f.nav.index, 1)
+
+
+def test_form_162_accessible_note() raises:
+    """FORM-162: an accessible Note prints its title and raw description,
+    each only when present, and reads no input."""
+    var a = String()
+    accessible_note(a, "Title", "Some *raw* description")
+    assert_equal(a, "Title\nSome *raw* description\n")
+    var b = String()
+    accessible_note(b, "", "only description")
+    assert_equal(b, "only description\n")
+    var c = String()
+    accessible_note(c, "only title", "")
+    assert_equal(c, "only title\n")
+    var d = String()
+    accessible_note(d, "", "")
+    assert_equal(d, "")
 
 
 def main() raises:
