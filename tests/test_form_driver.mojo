@@ -2,6 +2,7 @@
 
 from std.testing import TestSuite, assert_equal, assert_true, assert_false
 
+from tui.huh.filepicker import FileEntry, FilePickerState
 from tui.huh.select import SelectState
 from tui.huh.form import Form, FormField, HideCondition
 from tui.huh.nav import STATE_ABORTED, STATE_COMPLETED
@@ -698,6 +699,51 @@ def test_accessible_filepicker_on_form() raises:
         ),
     )
     assert_equal(f.groups[0][0].value(), "src/huh/nav.mojo")
+
+
+def _file_form() -> Form:
+    var d = Dict[String, List[FileEntry]]()
+    var root = List[FileEntry]()
+    root.append(FileEntry("docs", True, "drwxr-xr-x"))
+    root.append(FileEntry("src", True, "drwxr-xr-x"))
+    root.append(FileEntry("README.md", False, "-rw-r--r--"))
+    root.append(FileEntry("main.go", False, "-rw-r--r--"))
+    root.append(FileEntry("notes.txt", False, "-rw-r--r--"))
+    d["."] = root^
+    var g = List[FormField]()
+    var fp = FormField.filepicker("f")
+    fp.title = "Pick a file"
+    fp.description = "Fixture directory"
+    fp.fp = FilePickerState(".", d^)
+    g.append(fp^)
+    var after = FormField.input("a")
+    after.title = "After"
+    g.append(after^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    return Form(gs^)
+
+
+def test_filepicker_in_form_goldens() raises:
+    """filepicker/focused, picking, selected_file, selected_file_shift_tab_back."""
+    var f = _file_form()
+    assert_equal(f.view(), _golden("filepicker/focused.stripped.golden"))
+    f.key("enter")
+    assert_equal(f.view(), _golden("filepicker/picking.stripped.golden"))
+    f.key("down")
+    f.key("down")
+    f.key("down")
+    f.key("enter")
+    assert_equal(f.groups[0][0].value(), "main.go")
+    assert_equal(f.nav.groups[0].index, 1)
+    f.key("shift+tab")
+    assert_equal(
+        f.view(), _golden("filepicker/selected_file_shift_tab_back.stripped.golden")
+    )
+    var g = _file_form()
+    g.key("enter")
+    g.key("esc")
+    assert_equal(g.view(), _golden("filepicker/esc_closes.stripped.golden"))
 
 
 def main() raises:
