@@ -4,7 +4,7 @@ interspersed default, definer no-option values, shorthand deprecation,
 
 from std.testing import TestSuite, assert_equal, assert_true, assert_false
 
-from tui.pflag import ErrorHandling, FlagRef, FlagSet
+from tui.pflag import ErrorHandling, FlagRef, FlagSet, NormalizerKind
 
 
 def _set() -> FlagSet:
@@ -146,6 +146,22 @@ def test_flg_245_no_opt_def_val_suffix() raises:
     assert_true('--s string[="x"]' in u)
     assert_true("--b[=true|false][=false]" in u)
     assert_false("--c[=" in u)
+
+
+def test_flg_062_shared_flag_two_sets() raises:
+    """FLG-062: a flag shared by two sets is looked up consistently in both
+    once both get the same normalizer."""
+    var a = _set()
+    var b = _set()
+    _ = a.string("my-flag", "", "shared")
+    var fr = a.lookup("my-flag").value()
+    b.add_flag_ref(fr)
+    a.set_normalize_func(NormalizerKind.WORD_SEP_DOT)
+    b.set_normalize_func(NormalizerKind.WORD_SEP_DOT)
+    assert_true(a.lookup("my_flag") != None)
+    assert_true(b.lookup("my_flag") != None)
+    assert_true(a.lookup("my.flag") != None)
+    assert_true(b.lookup("my-flag") != None)
 
 
 def main() raises:
