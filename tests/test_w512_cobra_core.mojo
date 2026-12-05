@@ -1234,6 +1234,41 @@ def test_COB_040_execute_entry_points() raises:
     assert_true(err == None)
 
 
+def test_COB_236_child_sees_root_context() raises:
+    """COB-236: a command without its own context runs with the root's."""
+    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var root = tree.root()
+    var sub = tree.add_command(root, Command[NoState]("sub")^)
+    var sp = tree.node(sub)
+    sp[].cmd.hooks.run = "fx"
+    tree.set_args(root, [String("sub")])
+    var seen = String()
+
+    @__parameter
+    def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
+        _fx_hook(slot, tag, inv)
+        if slot == SLOT_RUN:
+            var v = inv.context().value("k")
+            if v:
+                seen = v.value()
+
+    @__parameter
+    def ferr(
+        tag: String, inv: Invocation[NoState], err: CobraError
+    ) raises -> CobraError:
+        return _fx_flag_err(tag, inv, err)
+
+    @__parameter
+    def fin(tag: String, state: ArcPointer[NoState]) raises:
+        _fx_init_fin(tag, state)
+
+    var err = tree.execute_context[hook, ferr, fin](
+        Context().with_value("k", "root-ctx")
+    )
+    assert_true(err == None)
+    assert_equal(seen, "root-ctx")
+
+
 def test_COB_041_execute_c_from_non_root() raises:
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
     var root = tree.root()
