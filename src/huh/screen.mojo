@@ -204,3 +204,30 @@ def note_lines(
 def error_footer(message: String) -> String:
     """FORM-052: errors replace the help line (` * message`)."""
     return " * " + message
+
+
+def text_lines(
+    title: String,
+    description: String,
+    value: String,
+    placeholder: String = "",
+    rows: Int = 6,
+) -> List[String]:
+    """Text field: title, description, then a `rows`-high textarea showing
+    the value's lines (or the placeholder when empty), blank-padded."""
+    var out = List[String]()
+    if title != "":
+        out.append(title)
+    if description != "":
+        out.append(description)
+    var shown = value if value != "" else placeholder
+    var n = 0
+    if shown != "":
+        for l in shown.split("\n"):
+            if n < rows:
+                out.append(String(l))
+                n += 1
+    while n < rows:
+        out.append("")
+        n += 1
+    return out^
