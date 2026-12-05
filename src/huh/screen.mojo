@@ -6,7 +6,7 @@ two spaces; lines pad to the form width, fields are separated by a blank
 row, and the help footer follows one empty line. Colour is not rendered.
 """
 
-from tui.term.width import WidthTables, string_width
+from tui.huh.cellwidth import cell_width
 
 comptime ALIGN_LEFT = 0
 comptime ALIGN_CENTER = 1
@@ -38,19 +38,18 @@ def confirm_lines(
     `  label  ` plus a one-cell right margin; the row aligns within the widest
     of the header lines and itself (the active choice looks the same when
     stripped)."""
-    var t = WidthTables()
     var out = List[String]()
     var header_w = 0
     if title != "":
         out.append(title)
-        header_w = max(header_w, string_width(t, title))
+        header_w = max(header_w, cell_width(title))
     if description != "":
         out.append(description)
-        header_w = max(header_w, string_width(t, description))
+        header_w = max(header_w, cell_width(description))
     var row = "  " + affirmative + "   "
     if negative != "":
         row += "  " + negative + "   "
-    var bw = string_width(t, row)
+    var bw = cell_width(row)
     var rw = max(header_w, bw)
     var pad = 0
     if align == ALIGN_CENTER:
@@ -88,14 +87,13 @@ def input_lines(
 
 def group_rows(fields: List[ViewField], width: Int) -> List[String]:
     """Field rows of one group at `width` (bar prefix, padding, separators)."""
-    var t = WidthTables()
     var rows = List[String]()
     for i in range(len(fields)):
         if i > 0:
             rows.append(_spaces(width))
         var bar = "┃ " if fields[i].focused else "  "
         for ln in fields[i].lines:
-            rows.append(bar + ln + _spaces(width - 2 - string_width(t, ln)))
+            rows.append(bar + ln + _spaces(width - 2 - cell_width(ln)))
     return rows^
 
 
@@ -109,7 +107,6 @@ def render_screen(
 ) -> String:
     """Group header (unpadded lines), fields, and the footer after one empty
     line; an empty footer ends the output at the last field row."""
-    var t = WidthTables()
     var rows = List[String]()
     var focus_start = 0
     for i in range(len(fields)):
@@ -119,7 +116,7 @@ def render_screen(
             focus_start = len(rows)
         var bar = "┃ " if fields[i].focused else "  "
         for ln in fields[i].lines:
-            rows.append(bar + ln + _spaces(width - 2 - string_width(t, ln)))
+            rows.append(bar + ln + _spaces(width - 2 - cell_width(ln)))
     while len(rows) < min_rows:
         rows.append(_spaces(width))
     if height > 0:

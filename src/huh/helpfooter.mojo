@@ -7,7 +7,7 @@ enabled, and the enabled ones render as `key desc` joined with ` • `.
 """
 
 from tui.huh.keymap import KeyMap, new_default_keymap
-from tui.term.width import WidthTables, string_width
+from tui.huh.cellwidth import cell_width
 
 comptime HF_NOTE = 0
 comptime HF_INPUT = 1
@@ -59,17 +59,16 @@ def _h(km: KeyMap, section: String, name: String, on: Bool) -> String:
 def _join(items: List[String], max_width: Int = 0) -> String:
     """Join with ` • `; when `max_width > 0` stop before the item that would
     overflow and append ` …` (bubbles help short view)."""
-    var t = WidthTables()
     var out = String()
     var total = 0
     for i in items:
         if i == "":
             continue
         var piece = (" • " if total > 0 else "") + i
-        var w = string_width(t, piece)
+        var w = cell_width(piece)
         if max_width > 0 and total + w > max_width:
             var tail = " …"
-            if total + string_width(t, tail) < max_width:
+            if total + cell_width(tail) < max_width:
                 out += tail
             break
         out += piece
