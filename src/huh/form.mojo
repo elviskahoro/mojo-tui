@@ -634,7 +634,7 @@ struct Form(Movable):
             var skeys = f.select.keys.copy()
             if inner > 0:
                 for ki in range(len(skeys)):
-                    skeys[ki] = wrap_bp(skeys[ki], inner - 2).replace("\n", "\n  ")
+                    skeys[ki] = wrap_bp(skeys[ki], inner - 2)
             lines = select_lines(
                 title,
                 desc,

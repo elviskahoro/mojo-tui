@@ -1401,5 +1401,32 @@ def test_form_131_143_multiselect_paging_goldens() raises:
             )
 
 
+def test_form_114_116_multiline_option_goldens() raises:
+    """FORM-114, 116, 122: multi-line option keys scroll by real line count
+    (goldens select/multiline_h5_*, multiselect/multiline_h5_*)."""
+    var opts: List[String] = [
+        "Foo\nLine 2",
+        "Bar\nLine 2",
+        "Baz\nLine 2",
+        "Ban\nLine 2",
+    ]
+    var s = _select_form("Which one?", False, opts)
+    s.set_height(5)
+    assert_equal(s.view(), _golden("select/multiline_h5_initial.stripped.golden"))
+    s.key("down")
+    assert_equal(s.view(), _golden("select/multiline_h5_down.stripped.golden"))
+    s.key("down")
+    s.key("down")
+    assert_equal(s.view(), _golden("select/multiline_h5_last.stripped.golden"))
+    var mopts: List[String] = ["Foo\nLine2", "Bar\nLine2", "Baz\nLine2", "Ban\nLine2"]
+    var m = _multi_with("Which one?", mopts, List[Bool]())
+    m.set_height(5)
+    assert_equal(m.view(), _golden("multiselect/multiline_h5_initial.stripped.golden"))
+    m.key("down")
+    assert_equal(m.view(), _golden("multiselect/multiline_h5_j.stripped.golden"))
+    m.key("x")
+    assert_equal(m.view(), _golden("multiselect/multiline_h5_x.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
