@@ -1,0 +1,11 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>brsxseiap</task-id>
+<tool-use-id>toolu_01Ukia6P1HgzphPdocbWHtEz</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/brsxseiap.output</output-file>
+<status>completed</status>
+<summary>Background command "git add -A src tests &amp;&amp; (timeout 590 /tmp/ship.sh "cobra: public completion helpers completion_with_desc and comp_debug family (COB-297, 300)" "cobra: completion helpers (COB-297, 300)" "Adds completion_with_desc, comp_debug/comp_debugln/comp_error/comp_errorln with the [Debug]/[Error] prefixes and BASH_COMP_DEBUG_FILE append; ID-named test. Part of the cobra gaps." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
