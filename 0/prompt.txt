@@ -1,0 +1,11 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>b20vt9wc9</task-id>
+<tool-use-id>toolu_01GdqMmBGesQW6i55WnygpoN</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/b20vt9wc9.output</output-file>
+<status>completed</status>
+<summary>Background command "git add -A src tests &amp;&amp; (timeout 590 /tmp/ship.sh "huh: Select paging with a form height (FORM-105, 107, 108, 116, 117)" "huh: Select paging with a form height (FORM-107, 108, 116, 117)" "Form.set_height sizes the Select viewport; g/G/home/end and ctrl+d/ctrl+u page it and the view uses the scroll offset. Driven against all page_h5 and page_h10 goldens. Part of the huh port." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
