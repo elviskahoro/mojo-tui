@@ -164,6 +164,37 @@ struct Form(Movable):
             for fi in range(len(self.groups[gi])):
                 self.nav.groups[gi].values[fi] = self.groups[gi][fi].value()
 
+    def _field_err(self, f: FormField) -> Bool:
+        if f.kind == FF_INPUT:
+            return f.text.err
+        if f.kind == FF_SELECT:
+            return f.select.err
+        if f.kind == FF_MULTI:
+            return f.multi.err
+        if f.kind == FF_CONFIRM:
+            return f.confirm.err
+        return False
+
+    def _sync_errors(mut self):
+        """FORM-033: a group has an error while any of its fields does."""
+        for gi in range(len(self.groups)):
+            var e = False
+            for fi in range(len(self.groups[gi])):
+                if self._field_err(self.groups[gi][fi]):
+                    e = True
+            self.nav.groups[gi].has_error = e
+
+    def errors(self) -> List[String]:
+        """FORM-015: keys of the current group's fields that have errors."""
+        var out = List[String]()
+        if len(self.groups) == 0:
+            return out^
+        ref g = self.groups[self.nav.index]
+        for fi in range(len(g)):
+            if self._field_err(g[fi]):
+                out.append(g[fi].key)
+        return out^
+
     def done(self) -> Bool:
         return self.nav.state != STATE_NORMAL
 
@@ -234,4 +265,6 @@ struct Form(Movable):
                 effect = 2
         else:
             effect = 1
+        self._sync_errors()
         self._go(effect)
+        self._sync_errors()
