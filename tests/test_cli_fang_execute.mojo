@@ -135,5 +135,14 @@ def test_cli_140_width_env() raises:
     _ = unsetenv("__FANG_TEST_WIDTH")
 
 
+def test_cli_040_043_man_help() raises:
+    """CLI-040, CLI-043: `man -h` renders the styled help of the hidden man
+    command (golden complete/man.golden)."""
+    var o = String()
+    var e = String()
+    _ = _run(["man", "-h"], Settings(), o, e)
+    assert_equal(o, _golden("w45/plain/complete/man.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
