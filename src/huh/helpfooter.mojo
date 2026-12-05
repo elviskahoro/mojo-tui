@@ -7,7 +7,7 @@ enabled, and the enabled ones render as `key desc` joined with ` • `.
 """
 
 from tui.huh.keymap import KeyMap, new_default_keymap
-from tui.huh.cellwidth import cell_width
+from tui.term.cellwidth import cell_width
 
 comptime HF_NOTE = 0
 comptime HF_INPUT = 1

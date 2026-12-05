@@ -6,7 +6,7 @@ unchanged).
 """
 
 from tui.fang.core import is_usage_error
-from tui.term.width import WidthTables, string_width
+from tui.term.cellwidth import cell_width
 
 
 def _is_space(c: Int) -> Bool:
@@ -64,7 +64,7 @@ def _pieces(word: String) -> List[String]:
     return out^
 
 
-def _wrap_line(t: WidthTables, line: String, width: Int) -> List[String]:
+def _wrap_line(line: String, width: Int) -> List[String]:
     """Greedy wrap of one line at `width` cells: break at spaces and after
     hyphens, hard-split anything still too wide."""
     var out = List[String]()
@@ -87,7 +87,7 @@ def _wrap_line(t: WidthTables, line: String, width: Int) -> List[String]:
         var space = not first_word
         first_word = False
         for piece in _pieces(String(w)):
-            var pw = string_width(t, piece)
+            var pw = cell_width(piece)
             var extra = 1 if (space and cur_w > 0) else 0
             if cur_w + extra + pw <= width:
                 if extra == 1:
@@ -100,13 +100,13 @@ def _wrap_line(t: WidthTables, line: String, width: Int) -> List[String]:
                 cur = String()
                 cur_w = 0
                 var rest = piece
-                while string_width(t, rest) > width:
+                while cell_width(rest) > width:
                     var head = String()
                     var hw = 0
                     var tail = String()
                     var done = False
                     for cp in rest.codepoint_slices():
-                        var cw = string_width(t, String(cp))
+                        var cw = cell_width(String(cp))
                         if not done and hw + cw <= width:
                             head += cp
                             hw += cw
@@ -118,7 +118,7 @@ def _wrap_line(t: WidthTables, line: String, width: Int) -> List[String]:
                     out.append(head)
                     rest = tail
                 cur = rest
-                cur_w = string_width(t, rest)
+                cur_w = cell_width(rest)
             space = False
     out.append(cur)
     return out^
@@ -129,14 +129,13 @@ def render_error(message: String, width: Int) -> String:
     line, and the usage hint for usage errors."""
     var text = title_first_word(message + ".").replace("\t", "    ")
     var inner = width - 4
-    var t = WidthTables()
     var out = String(" ") * 10 + "\n   ERROR  \n" + String(" ") * 10 + "\n"
     for raw in text.split("\n"):
         if inner <= 0:
             out += "  " + String(raw) + "\n"
             continue
-        for ln in _wrap_line(t, String(raw), inner):
-            var pad = inner - string_width(t, ln)
+        for ln in _wrap_line(String(raw), inner):
+            var pad = inner - cell_width(ln)
             out += "  " + ln + String(" ") * (pad if pad > 0 else 0) + "\n"
     out += "\n"
     if is_usage_error(message):

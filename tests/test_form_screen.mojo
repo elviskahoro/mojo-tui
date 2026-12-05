@@ -2,7 +2,7 @@
 
 from std.testing import TestSuite, assert_equal
 
-from tui.huh.cellwidth import cell_width
+from tui.term.cellwidth import cell_width
 
 from tui.huh.helpfooter import (
     HF_CONFIRM,
