@@ -1,0 +1,15 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>bm2nxe6bl</task-id>
+<tool-use-id>toolu_011xqL7FZrwohckQ1cn9gFrm</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/bm2nxe6bl.output</output-file>
+<status>completed</status>
+<summary>Background command "git add -A tests &amp;&amp; (timeout 590 /tmp/ship.sh "tests: huh Select wrap-around goldens (FORM-104, 105, 122)" "tests: huh Select wrap-around goldens (FORM-104, 105, 122)" "Drives basic_initial, wrap_up_from_top and wrap_down_from_bottom through Form.key. Part of the huh port." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
