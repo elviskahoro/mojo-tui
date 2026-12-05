@@ -121,5 +121,26 @@ def test_form_025_quit_and_027() raises:
     assert_equal(f.index, 0)
 
 
+def test_form_013_results_stored_on_next_only() raises:
+    """FORM-013/014: next stores under the key; prev does not; empty key ok."""
+    var gs = List[NavGroup]()
+    var g = grp([False, False])
+    g.keys[0] = "a"
+    g.values[0] = "1"
+    g.keys[1] = ""
+    g.values[1] = "2"
+    gs.append(g^)
+    var f = FormNav(gs^)
+    _ = f.init()
+    _ = f.prev_field()
+    assert_false(f.results.has("a"))
+    _ = f.next_field()
+    assert_equal(f.results.get_string("a"), "1")
+    assert_false(f.results.has(""))
+    f.groups[0].values[1] = "2b"
+    _ = f.next_field()
+    assert_equal(f.results.get_string(""), "2b")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
