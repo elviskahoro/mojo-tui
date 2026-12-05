@@ -132,18 +132,45 @@ struct Source(Copyable, ImplicitlyCopyable, Movable):
 
 
 struct CancelToken(Copyable, ImplicitlyCopyable, Movable):
-    """A plain cancellation flag a signal handler can set (06-cli)."""
+    """A plain cancellation flag a signal handler can set (06-cli). A token
+    can also watch signal counters (CLI-080): it then reads as cancelled once
+    any watched counter passes its baseline."""
 
     var flag: ArcPointer[Bool]
+    # Flat [counter page address, slot, baseline, slot, baseline, ...].
+    var watch: ArcPointer[List[Int]]
 
     def __init__(out self):
         self.flag = ArcPointer[Bool](False)
+        self.watch = ArcPointer[List[Int]](List[Int]())
 
     def cancelled(self) -> Bool:
-        return self.flag[]
+        if self.flag[]:
+            return True
+        var w = self.watch[].copy()
+        if len(w) >= 3:
+            var counters = Pointer[mut=True, Int32, MutUntrackedOrigin](
+                unsafe_from_address=w[0]
+            )
+            var i = 1
+            while i + 1 < len(w):
+                if Int(counters[unsafe_offset=w[i]]) > w[i + 1]:
+                    return True
+                i += 2
+        return False
 
     def cancel(mut self):
         self.flag[] = True
+
+    def watch_counter(self, address: Int, slot: Int, baseline: Int):
+        """CLI-080: cancel when the Int32 counter at `address + 4 * slot`
+        rises above `baseline`."""
+        var w = self.watch[].copy()
+        if len(w) == 0:
+            w.append(address)
+        w.append(slot)
+        w.append(baseline)
+        self.watch[] = w^
 
 
 struct Context(Copyable, Movable):

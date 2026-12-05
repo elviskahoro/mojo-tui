@@ -219,6 +219,12 @@ struct SignalPage:
         if IS_MACOS and IS_ARM:
             _ = external_call["pthread_jit_write_protect_np", c_int](c_int(1))
 
+    def counters_address(self) -> Int:
+        """The address of the counter page (slot `sig` is an Int32 at
+        `address + 4 * sig`), for readers outside this module such as
+        cancellation tokens."""
+        return Int(self._counters.unsafe_bitcast[Int]())
+
     def handler(mut self) -> VoidPtr:
         """The trampoline address, for `signal(2)`."""
         return self._code
