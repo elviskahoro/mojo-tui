@@ -61,6 +61,7 @@ from tui.cobra.tree import (
     SLOT_POST,
     SLOT_RUN,
     SLOT_USAGE,
+    SLOT_ARGS,
     TreeConfig,
     AppState,
 )

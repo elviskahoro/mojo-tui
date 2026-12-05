@@ -64,6 +64,7 @@ from tui.cobra import (
     SLOT_PPOST,
     SLOT_PPRE,
     SLOT_PRE,
+    SLOT_ARGS,
     SLOT_RUN,
     Sink,
     SinkKind,
@@ -1267,6 +1268,49 @@ def test_COB_236_child_sees_root_context() raises:
     )
     assert_true(err == None)
     assert_equal(seen, "root-ctx")
+
+
+def test_COB_141_custom_args_rule() raises:
+    """COB-141: a custom rule raises to reject; its message comes back
+    unchanged with kind USER, and a passing rule lets the run proceed."""
+    for odd in range(2):
+        var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+        var root = tree.root()
+        var rp = tree.node(root)
+        rp[].cmd.hooks.run = "fx"
+        rp[].cmd.args = Optional[ArgsRule](ArgsRule.custom("even"))
+        var argv = List[String]()
+        argv.append("a")
+        if odd == 0:
+            argv.append("b")
+        tree.set_args(root, argv)
+
+        @__parameter
+        def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
+            if slot == SLOT_ARGS:
+                assert_equal(tag, "even")
+                if len(inv.args()) % 2 == 1:
+                    raise Error("need an even number of args")
+                return
+            _fx_hook(slot, tag, inv)
+
+        @__parameter
+        def ferr(
+            tag: String, inv: Invocation[NoState], err: CobraError
+        ) raises -> CobraError:
+            return _fx_flag_err(tag, inv, err)
+
+        @__parameter
+        def fin(tag: String, state: ArcPointer[NoState]) raises:
+            _fx_init_fin(tag, state)
+
+        var err = tree.execute[hook, ferr, fin]()
+        if odd == 0:
+            assert_true(err == None)
+        else:
+            assert_true(err != None)
+            assert_equal(err.value().message, "need an even number of args")
+            assert_true(err.value().kind == ErrorKind.USER)
 
 
 def test_COB_041_execute_c_from_non_root() raises:

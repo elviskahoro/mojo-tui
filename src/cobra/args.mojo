@@ -36,9 +36,11 @@ struct ArgsRule(Copyable, Movable):
     var a: Int
     var b: Int
     var all: List[LeafRule]
+    var tag: String  # CUSTOM: handed to the tree's hook with SLOT_ARGS
 
     def __init__(out self, kind: Int):
         self.kind = kind
+        self.tag = String()
         self.a = 0
         self.b = 0
         self.all = List[LeafRule]()
@@ -54,6 +56,14 @@ struct ArgsRule(Copyable, Movable):
     comptime NO_DUPLICATES = 8
     comptime EXACT_VALID = 9
     comptime CUSTOM = 10
+
+    @staticmethod
+    def custom(tag: String) -> ArgsRule:
+        """COB-141: a user rule; the hook is called with SLOT_ARGS and may
+        raise to reject (the message is kept, kind USER)."""
+        var r = ArgsRule(ArgsRule.CUSTOM)
+        r.tag = tag
+        return r^
 
     @staticmethod
     def no_args() -> ArgsRule:
