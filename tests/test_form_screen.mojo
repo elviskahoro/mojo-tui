@@ -8,6 +8,7 @@ from tui.huh.helpfooter import (
     HF_MULTI,
     HF_NOTE,
     HF_SELECT,
+    HF_TEXT,
     HelpCtx,
     help_footer,
 )
@@ -22,6 +23,7 @@ from tui.huh.screen import (
     input_lines,
     multiselect_lines,
     select_lines,
+    text_lines,
     render_screen,
 )
 
@@ -208,6 +210,30 @@ def test_error_footer_screen() raises:
     assert_equal(
         render_screen(fs, error_footer("input cannot be empty")),
         _golden("input/validation_error.stripped.golden"),
+    )
+
+
+def test_text_screens() raises:
+    """text: empty, typed value, fixed rows, title/description/placeholder."""
+    assert_equal(
+        _one(text_lines("", "", ""), HF_TEXT, HelpCtx()),
+        _golden("text/default_focused.stripped.golden"),
+    )
+    assert_equal(
+        _one(text_lines("", "", "Huh"), HF_TEXT, HelpCtx()),
+        _golden("text/typed_huh.stripped.golden"),
+    )
+    assert_equal(
+        _one(text_lines("Short", "", "", "", 3), HF_TEXT, HelpCtx()),
+        _golden("text/lines_3.stripped.golden"),
+    )
+    assert_equal(
+        _one(
+            text_lines("Bio", "Tell us about yourself.", "", "Once upon a time"),
+            HF_TEXT,
+            HelpCtx(),
+        ),
+        _golden("text/title_desc_placeholder.stripped.golden"),
     )
 
 
