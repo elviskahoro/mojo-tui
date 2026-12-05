@@ -108,5 +108,15 @@ def test_form_147_149_confirm() raises:
     assert_true(c.err)
 
 
+def test_form_153_confirm_string() raises:
+    """FORM-153: string() is the affirmative or negative label."""
+    var c = ConfirmState()
+    c.affirmative = "Absolutely"
+    c.negative = "Nope"
+    assert_equal(c.string(), "Nope")
+    c.toggle()
+    assert_equal(c.string(), "Absolutely")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

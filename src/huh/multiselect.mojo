@@ -184,6 +184,10 @@ struct ConfirmState(Copyable, Movable):
         self.err = False
         self.reject_value = -1
 
+    def string(self) -> String:
+        """FORM-153: the affirmative or negative label for the value."""
+        return self.affirmative if self.value else self.negative
+
     def toggle(mut self):
         """FORM-148: no-op with an empty negative label."""
         if self.negative.byte_length() == 0:
