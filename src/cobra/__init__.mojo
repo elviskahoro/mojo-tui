@@ -38,6 +38,7 @@ from tui.cobra.support import (
     comp_errorln,
     completion_with_desc,
 )
+from tui.cobra.templates import help_template, usage_template, version_template
 from tui.cobra.tree import (
     BUILTIN_COMPLETION_RUN,
     BUILTIN_COMPLETE_RUN,
