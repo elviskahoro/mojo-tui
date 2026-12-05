@@ -2622,4 +2622,415 @@ def script_goldens() -> List[String]:
         " }\n        }\n\n    }\n}\n\nRegister-ArgumentCompleter -CommandName"
         " 'prog-dash' -ScriptBlock ${__prog_dashCompleterBlock}\n"
     )
+    o.append("bash-v1")
+    o.append("prog")
+    o.append(
+        "# bash completion for prog                                 -*- shell-script"
+        " -*-\n\n__prog_debug()\n{\n    if [[ -n ${BASH_COMP_DEBUG_FILE:-} ]]; then\n  "
+        '      echo "$*" >> "${BASH_COMP_DEBUG_FILE}"\n    fi\n}\n\n# Homebrew on Macs'
+        " have version 1.3 of bash-completion which doesn't include\n#"
+        " _init_completion. This is a very minimal version of that"
+        " function.\n__prog_init_completion()\n{\n    COMPREPLY=()\n   "
+        ' _get_comp_words_by_ref "$@" cur prev words'
+        " cword\n}\n\n__prog_index_of_word()\n{\n    local w word=$1\n    shift\n   "
+        ' index=0\n    for w in "$@"; do\n        [[ $w = "$word" ]] && return\n       '
+        " index=$((index+1))\n    done\n    index=-1\n}\n\n__prog_contains_word()\n{\n "
+        '   local w word=$1; shift\n    for w in "$@"; do\n        [[ $w = "$word" ]]'
+        " && return\n    done\n    return"
+        " 1\n}\n\n__prog_handle_go_custom_completion()\n{\n    __prog_debug"
+        ' "${FUNCNAME[0]}: cur is ${cur}, words[*] is ${words[*]}, #words[@] is'
+        ' ${#words[@]}"\n\n    local shellCompDirectiveError=1\n    local'
+        " shellCompDirectiveNoSpace=2\n    local shellCompDirectiveNoFileComp=4\n   "
+        " local shellCompDirectiveFilterFileExt=8\n    local"
+        " shellCompDirectiveFilterDirs=16\n\n    local out requestComp lastParam"
+        " lastChar comp directive args\n\n    # Prepare the command to request"
+        " completions for the program.\n    # Calling ${words[0]} instead of directly"
+        ' prog allows handling aliases\n    args=("${words[@]:1}")\n    # Disable'
+        " ActiveHelp which is not supported for bash completion v1\n   "
+        ' requestComp="PROG_ACTIVE_HELP=0 ${words[0]} __completeNoDesc ${args[*]}"\n\n '
+        "   lastParam=${words[$((${#words[@]}-1))]}\n   "
+        " lastChar=${lastParam:$((${#lastParam}-1)):1}\n    __prog_debug"
+        ' "${FUNCNAME[0]}: lastParam ${lastParam}, lastChar ${lastChar}"\n\n    if [ -z'
+        ' "${cur}" ] && [ "${lastChar}" != "=" ]; then\n        # If the last parameter'
+        " is complete (there is a space following it)\n        # We add an extra empty"
+        " parameter so we can indicate this to the go method.\n        __prog_debug"
+        ' "${FUNCNAME[0]}: Adding extra empty parameter"\n       '
+        ' requestComp="${requestComp} \\"\\""\n    fi\n\n    __prog_debug'
+        ' "${FUNCNAME[0]}: calling ${requestComp}"\n    # Use eval to handle any'
+        ' environment variables and such\n    out=$(eval "${requestComp}"'
+        " 2>/dev/null)\n\n    # Extract the directive integer at the very end of the"
+        " output following a colon (:)\n    directive=${out##*:}\n    # Remove the"
+        ' directive\n    out=${out%:*}\n    if [ "${directive}" = "${out}" ]; then\n   '
+        "     # There is not directive specified\n        directive=0\n    fi\n   "
+        ' __prog_debug "${FUNCNAME[0]}: the completion directive is: ${directive}"\n   '
+        ' __prog_debug "${FUNCNAME[0]}: the completions are: ${out}"\n\n    if ['
+        " $((directive & shellCompDirectiveError)) -ne 0 ]; then\n        # Error code."
+        '  No completion.\n        __prog_debug "${FUNCNAME[0]}: received error from'
+        ' custom completion go code"\n        return\n    else\n        if ['
+        " $((directive & shellCompDirectiveNoSpace)) -ne 0 ]; then\n            if [["
+        ' $(type -t compopt) = "builtin" ]]; then\n                __prog_debug'
+        ' "${FUNCNAME[0]}: activating no space"\n                compopt -o nospace\n  '
+        "          fi\n        fi\n        if [ $((directive &"
+        " shellCompDirectiveNoFileComp)) -ne 0 ]; then\n            if [[ $(type -t"
+        ' compopt) = "builtin" ]]; then\n                __prog_debug "${FUNCNAME[0]}:'
+        ' activating no file completion"\n                compopt +o default\n         '
+        "   fi\n        fi\n    fi\n\n    if [ $((directive &"
+        " shellCompDirectiveFilterFileExt)) -ne 0 ]; then\n        # File extension"
+        " filtering\n        local fullFilter filter filteringCmd\n        # Do not use"
+        " quotes around the $out variable or else newline\n        # characters will be"
+        ' kept.\n        for filter in ${out}; do\n            fullFilter+="$filter|"\n'
+        '        done\n\n        filteringCmd="_filedir $fullFilter"\n       '
+        ' __prog_debug "File filtering command: $filteringCmd"\n        $filteringCmd\n'
+        "    elif [ $((directive & shellCompDirectiveFilterDirs)) -ne 0 ]; then\n      "
+        "  # File completion for directories only\n        local subdir\n        # Use"
+        ' printf to strip any trailing newline\n        subdir=$(printf "%s"'
+        ' "${out}")\n        if [ -n "$subdir" ]; then\n            __prog_debug'
+        ' "Listing directories in $subdir"\n           '
+        ' __prog_handle_subdirs_in_dir_flag "$subdir"\n        else\n           '
+        ' __prog_debug "Listing directories in ."\n            _filedir -d\n       '
+        " fi\n    else\n        while IFS='' read -r comp; do\n           "
+        ' COMPREPLY+=("$comp")\n        done < <(compgen -W "${out}" -- "$cur")\n   '
+        ' fi\n}\n\n__prog_handle_reply()\n{\n    __prog_debug "${FUNCNAME[0]}"\n   '
+        " local comp\n    case $cur in\n        -*)\n            if [[ $(type -t"
+        ' compopt) = "builtin" ]]; then\n                compopt -o nospace\n          '
+        "  fi\n            local allflags\n            if [ ${#must_have_one_flag[@]}"
+        ' -ne 0 ]; then\n                allflags=("${must_have_one_flag[@]}")\n       '
+        '     else\n                allflags=("${flags[*]} ${two_word_flags[*]}")\n    '
+        "        fi\n            while IFS='' read -r comp; do\n               "
+        ' COMPREPLY+=("$comp")\n            done < <(compgen -W "${allflags[*]}" --'
+        ' "$cur")\n            if [[ $(type -t compopt) = "builtin" ]]; then\n         '
+        '       [[ "${COMPREPLY[0]}" == *= ]] || compopt +o nospace\n            fi\n\n'
+        "            # complete after --flag=abc\n            if [[ $cur == *=* ]];"
+        ' then\n                if [[ $(type -t compopt) = "builtin" ]]; then\n        '
+        "            compopt +o nospace\n                fi\n\n                local"
+        ' index flag\n                flag="${cur%=*}"\n               '
+        ' __prog_index_of_word "${flag}" "${flags_with_completion[@]}"\n               '
+        " COMPREPLY=()\n                if [[ ${index} -ge 0 ]]; then\n                "
+        '    PREFIX=""\n                    cur="${cur#*=}"\n                   '
+        ' ${flags_completion[${index}]}\n                    if [ -n "${ZSH_VERSION:-}"'
+        " ]; then\n                        # zsh completion needs --flag= prefix\n     "
+        '                   eval "COMPREPLY=( \\"\\${COMPREPLY[@]/#/${flag}=}\\" )"\n  '
+        "                  fi\n                fi\n            fi\n\n            if [["
+        ' -z "${flag_parsing_disabled}" ]]; then\n                # If flag parsing is'
+        " enabled, we have completed the flags and can return.\n                # If"
+        " flag parsing is disabled, we may not know all (or any) of the flags, so we"
+        " fallthrough\n                # to possibly call"
+        " handle_go_custom_completion.\n                return 0;\n            fi\n    "
+        "        ;;\n    esac\n\n    # check if we are handling a flag with special"
+        ' work handling\n    local index\n    __prog_index_of_word "${prev}"'
+        ' "${flags_with_completion[@]}"\n    if [[ ${index} -ge 0 ]]; then\n       '
+        " ${flags_completion[${index}]}\n        return\n    fi\n\n    # we are parsing"
+        " a flag and don't have a special handler, no completion\n    if [[ ${cur} !="
+        ' "${words[cword]}" ]]; then\n        return\n    fi\n\n    local completions\n'
+        '    completions=("${commands[@]}")\n    if [[ ${#must_have_one_noun[@]} -ne 0'
+        ' ]]; then\n        completions+=("${must_have_one_noun[@]}")\n    elif [[ -n'
+        ' "${has_completion_function}" ]]; then\n        # if a go completion function'
+        " is provided, defer to that function\n       "
+        " __prog_handle_go_custom_completion\n    fi\n    if [["
+        " ${#must_have_one_flag[@]} -ne 0 ]]; then\n       "
+        " completions+=(\"${must_have_one_flag[@]}\")\n    fi\n    while IFS='' read -r"
+        ' comp; do\n        COMPREPLY+=("$comp")\n    done < <(compgen -W'
+        ' "${completions[*]}" -- "$cur")\n\n    if [[ ${#COMPREPLY[@]} -eq 0 &&'
+        " ${#noun_aliases[@]} -gt 0 && ${#must_have_one_noun[@]} -ne 0 ]]; then\n      "
+        "  while IFS='' read -r comp; do\n            COMPREPLY+=(\"$comp\")\n       "
+        ' done < <(compgen -W "${noun_aliases[*]}" -- "$cur")\n    fi\n\n    if [['
+        " ${#COMPREPLY[@]} -eq 0 ]]; then\n        if declare -F __prog_custom_func"
+        " >/dev/null; then\n            # try command name qualified custom func\n     "
+        "       __prog_custom_func\n        else\n            # otherwise fall back to"
+        " unqualified for compatibility\n            declare -F __custom_func"
+        " >/dev/null && __custom_func\n        fi\n    fi\n\n    # available in"
+        " bash-completion >= 2, not always present on macOS\n    if declare -F"
+        " __ltrim_colon_completions >/dev/null; then\n        __ltrim_colon_completions"
+        ' "$cur"\n    fi\n\n    # If there is only 1 completion and it is a flag with'
+        " an = it will be completed\n    # but we don't want a space after the =\n   "
+        ' if [[ "${#COMPREPLY[@]}" -eq "1" ]] && [[ $(type -t compopt) = "builtin" ]]'
+        ' && [[ "${COMPREPLY[0]}" == --*= ]]; then\n       compopt -o nospace\n   '
+        " fi\n}\n\n# The arguments should be in the form"
+        ' "ext1|ext2|extn"\n__prog_handle_filename_extension_flag()\n{\n    local'
+        ' ext="$1"\n    _filedir'
+        ' "@(${ext})"\n}\n\n__prog_handle_subdirs_in_dir_flag()\n{\n    local'
+        ' dir="$1"\n    pushd "${dir}" >/dev/null 2>&1 && _filedir -d && popd'
+        " >/dev/null 2>&1 || return\n}\n\n__prog_handle_flag()\n{\n    __prog_debug"
+        ' "${FUNCNAME[0]}: c is $c words[c] is ${words[c]}"\n\n    # if a command'
+        " required a flag, and we found it, unset must_have_one_flag()\n    local"
+        ' flagname=${words[c]}\n    local flagvalue=""\n    # if the word contained an'
+        ' =\n    if [[ ${words[c]} == *"="* ]]; then\n        flagvalue=${flagname#*=}'
+        " # take in as flagvalue after the =\n        flagname=${flagname%=*} # strip"
+        ' everything after the =\n        flagname="${flagname}=" # but put the ='
+        ' back\n    fi\n    __prog_debug "${FUNCNAME[0]}: looking for ${flagname}"\n   '
+        ' if __prog_contains_word "${flagname}" "${must_have_one_flag[@]}"; then\n     '
+        "   must_have_one_flag=()\n    fi\n\n    # if you set a flag which only applies"
+        " to this command, don't show subcommands\n    if __prog_contains_word"
+        ' "${flagname}" "${local_nonpersistent_flags[@]}"; then\n      commands=()\n   '
+        " fi\n\n    # keep flag value with flagname as flaghash\n    # flaghash"
+        " variable is an associative array which is only supported in bash > 3.\n    if"
+        ' [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then\n       '
+        ' if [ -n "${flagvalue}" ] ; then\n           '
+        ' flaghash[${flagname}]=${flagvalue}\n        elif [ -n "${words[ $((c+1)) ]}"'
+        " ] ; then\n            flaghash[${flagname}]=${words[ $((c+1)) ]}\n       "
+        ' else\n            flaghash[${flagname}]="true" # pad "true" for bool flag\n  '
+        "      fi\n    fi\n\n    # skip the argument to a two word flag\n    if [["
+        ' ${words[c]} != *"="* ]] && __prog_contains_word "${words[c]}"'
+        ' "${two_word_flags[@]}"; then\n        __prog_debug "${FUNCNAME[0]}: found a'
+        ' flag ${words[c]}, skip the next argument"\n        c=$((c+1))\n        # if'
+        " we are looking for a flags value, don't show commands\n        if [[ $c -eq"
+        " $cword ]]; then\n            commands=()\n        fi\n    fi\n\n   "
+        ' c=$((c+1))\n\n}\n\n__prog_handle_noun()\n{\n    __prog_debug "${FUNCNAME[0]}:'
+        ' c is $c words[c] is ${words[c]}"\n\n    if __prog_contains_word "${words[c]}"'
+        ' "${must_have_one_noun[@]}"; then\n        must_have_one_noun=()\n    elif'
+        ' __prog_contains_word "${words[c]}" "${noun_aliases[@]}"; then\n       '
+        ' must_have_one_noun=()\n    fi\n\n    nouns+=("${words[c]}")\n   '
+        " c=$((c+1))\n}\n\n__prog_handle_command()\n{\n    __prog_debug"
+        ' "${FUNCNAME[0]}: c is $c words[c] is ${words[c]}"\n\n    local next_command\n'
+        "    if [[ -n ${last_command} ]]; then\n       "
+        ' next_command="_${last_command}_${words[c]//:/__}"\n    else\n        if [[ $c'
+        ' -eq 0 ]]; then\n            next_command="_prog_root_command"\n        else\n'
+        '            next_command="_${words[c]//:/__}"\n        fi\n    fi\n   '
+        ' c=$((c+1))\n    __prog_debug "${FUNCNAME[0]}: looking for ${next_command}"\n '
+        '   declare -F "$next_command" >/dev/null &&'
+        " $next_command\n}\n\n__prog_handle_word()\n{\n    if [[ $c -ge $cword ]];"
+        " then\n        __prog_handle_reply\n        return\n    fi\n    __prog_debug"
+        ' "${FUNCNAME[0]}: c is $c words[c] is ${words[c]}"\n    if [[ "${words[c]}" =='
+        " -* ]]; then\n        __prog_handle_flag\n    elif __prog_contains_word"
+        ' "${words[c]}" "${commands[@]}"; then\n        __prog_handle_command\n    elif'
+        " [[ $c -eq 0 ]]; then\n        __prog_handle_command\n    elif"
+        ' __prog_contains_word "${words[c]}" "${command_aliases[@]}"; then\n        #'
+        " aliashash variable is an associative array which is only supported in bash >"
+        ' 3.\n        if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]];'
+        " then\n            words[c]=${aliashash[${words[c]}]}\n           "
+        " __prog_handle_command\n        else\n            __prog_handle_noun\n       "
+        " fi\n    else\n        __prog_handle_noun\n    fi\n   "
+        ' __prog_handle_word\n}\n\n_prog_sub()\n{\n    last_command="prog_sub"\n\n   '
+        " command_aliases=()\n\n    commands=()\n\n    flags=()\n   "
+        " two_word_flags=()\n    local_nonpersistent_flags=()\n   "
+        " flags_with_completion=()\n    flags_completion=()\n\n\n   "
+        " must_have_one_flag=()\n    must_have_one_noun=()\n   "
+        ' noun_aliases=()\n}\n\n_prog_root_command()\n{\n    last_command="prog"\n\n   '
+        ' command_aliases=()\n\n    commands=()\n    commands+=("sub")\n\n   '
+        " flags=()\n    two_word_flags=()\n    local_nonpersistent_flags=()\n   "
+        " flags_with_completion=()\n    flags_completion=()\n\n\n   "
+        " must_have_one_flag=()\n    must_have_one_noun=()\n   "
+        " noun_aliases=()\n}\n\n__start_prog()\n{\n    local cur prev words cword"
+        " split\n    declare -A flaghash 2>/dev/null || :\n    declare -A aliashash"
+        " 2>/dev/null || :\n    if declare -F _init_completion >/dev/null 2>&1; then\n "
+        "       _init_completion -s || return\n    else\n        __prog_init_completion"
+        ' -n "=" || return\n    fi\n\n    local c=0\n    local flag_parsing_disabled=\n'
+        "    local flags=()\n    local two_word_flags=()\n    local"
+        " local_nonpersistent_flags=()\n    local flags_with_completion=()\n    local"
+        ' flags_completion=()\n    local commands=("prog")\n    local'
+        " command_aliases=()\n    local must_have_one_flag=()\n    local"
+        ' must_have_one_noun=()\n    local has_completion_function=""\n    local'
+        ' last_command=""\n    local nouns=()\n    local noun_aliases=()\n\n   '
+        ' __prog_handle_word\n}\n\nif [[ $(type -t compopt) = "builtin" ]]; then\n   '
+        " complete -o default -F __start_prog prog\nelse\n    complete -o default -o"
+        " nospace -F __start_prog prog\nfi\n\n# ex: ts=4 sw=4 et filetype=sh\n"
+    )
+    o.append("bash-v1")
+    o.append("prog-dash")
+    o.append(
+        "# bash completion for prog-dash                            -*- shell-script"
+        " -*-\n\n__prog-dash_debug()\n{\n    if [[ -n ${BASH_COMP_DEBUG_FILE:-} ]];"
+        ' then\n        echo "$*" >> "${BASH_COMP_DEBUG_FILE}"\n    fi\n}\n\n# Homebrew'
+        " on Macs have version 1.3 of bash-completion which doesn't include\n#"
+        " _init_completion. This is a very minimal version of that"
+        " function.\n__prog-dash_init_completion()\n{\n    COMPREPLY=()\n   "
+        ' _get_comp_words_by_ref "$@" cur prev words'
+        " cword\n}\n\n__prog-dash_index_of_word()\n{\n    local w word=$1\n    shift\n "
+        '   index=0\n    for w in "$@"; do\n        [[ $w = "$word" ]] && return\n     '
+        "   index=$((index+1))\n    done\n   "
+        " index=-1\n}\n\n__prog-dash_contains_word()\n{\n    local w word=$1; shift\n  "
+        '  for w in "$@"; do\n        [[ $w = "$word" ]] && return\n    done\n   '
+        " return 1\n}\n\n__prog-dash_handle_go_custom_completion()\n{\n   "
+        ' __prog-dash_debug "${FUNCNAME[0]}: cur is ${cur}, words[*] is ${words[*]},'
+        ' #words[@] is ${#words[@]}"\n\n    local shellCompDirectiveError=1\n    local'
+        " shellCompDirectiveNoSpace=2\n    local shellCompDirectiveNoFileComp=4\n   "
+        " local shellCompDirectiveFilterFileExt=8\n    local"
+        " shellCompDirectiveFilterDirs=16\n\n    local out requestComp lastParam"
+        " lastChar comp directive args\n\n    # Prepare the command to request"
+        " completions for the program.\n    # Calling ${words[0]} instead of directly"
+        ' prog-dash allows handling aliases\n    args=("${words[@]:1}")\n    # Disable'
+        " ActiveHelp which is not supported for bash completion v1\n   "
+        ' requestComp="PROG_DASH_ACTIVE_HELP=0 ${words[0]} __completeNoDesc'
+        ' ${args[*]}"\n\n    lastParam=${words[$((${#words[@]}-1))]}\n   '
+        " lastChar=${lastParam:$((${#lastParam}-1)):1}\n    __prog-dash_debug"
+        ' "${FUNCNAME[0]}: lastParam ${lastParam}, lastChar ${lastChar}"\n\n    if [ -z'
+        ' "${cur}" ] && [ "${lastChar}" != "=" ]; then\n        # If the last parameter'
+        " is complete (there is a space following it)\n        # We add an extra empty"
+        " parameter so we can indicate this to the go method.\n       "
+        ' __prog-dash_debug "${FUNCNAME[0]}: Adding extra empty parameter"\n       '
+        ' requestComp="${requestComp} \\"\\""\n    fi\n\n    __prog-dash_debug'
+        ' "${FUNCNAME[0]}: calling ${requestComp}"\n    # Use eval to handle any'
+        ' environment variables and such\n    out=$(eval "${requestComp}"'
+        " 2>/dev/null)\n\n    # Extract the directive integer at the very end of the"
+        " output following a colon (:)\n    directive=${out##*:}\n    # Remove the"
+        ' directive\n    out=${out%:*}\n    if [ "${directive}" = "${out}" ]; then\n   '
+        "     # There is not directive specified\n        directive=0\n    fi\n   "
+        ' __prog-dash_debug "${FUNCNAME[0]}: the completion directive is:'
+        ' ${directive}"\n    __prog-dash_debug "${FUNCNAME[0]}: the completions are:'
+        ' ${out}"\n\n    if [ $((directive & shellCompDirectiveError)) -ne 0 ]; then\n '
+        "       # Error code.  No completion.\n        __prog-dash_debug"
+        ' "${FUNCNAME[0]}: received error from custom completion go code"\n       '
+        " return\n    else\n        if [ $((directive & shellCompDirectiveNoSpace)) -ne"
+        ' 0 ]; then\n            if [[ $(type -t compopt) = "builtin" ]]; then\n       '
+        '         __prog-dash_debug "${FUNCNAME[0]}: activating no space"\n            '
+        "    compopt -o nospace\n            fi\n        fi\n        if [ $((directive"
+        " & shellCompDirectiveNoFileComp)) -ne 0 ]; then\n            if [[ $(type -t"
+        ' compopt) = "builtin" ]]; then\n                __prog-dash_debug'
+        ' "${FUNCNAME[0]}: activating no file completion"\n                compopt +o'
+        " default\n            fi\n        fi\n    fi\n\n    if [ $((directive &"
+        " shellCompDirectiveFilterFileExt)) -ne 0 ]; then\n        # File extension"
+        " filtering\n        local fullFilter filter filteringCmd\n        # Do not use"
+        " quotes around the $out variable or else newline\n        # characters will be"
+        ' kept.\n        for filter in ${out}; do\n            fullFilter+="$filter|"\n'
+        '        done\n\n        filteringCmd="_filedir $fullFilter"\n       '
+        ' __prog-dash_debug "File filtering command: $filteringCmd"\n       '
+        " $filteringCmd\n    elif [ $((directive & shellCompDirectiveFilterDirs)) -ne 0"
+        " ]; then\n        # File completion for directories only\n        local"
+        " subdir\n        # Use printf to strip any trailing newline\n       "
+        ' subdir=$(printf "%s" "${out}")\n        if [ -n "$subdir" ]; then\n          '
+        '  __prog-dash_debug "Listing directories in $subdir"\n           '
+        ' __prog-dash_handle_subdirs_in_dir_flag "$subdir"\n        else\n           '
+        ' __prog-dash_debug "Listing directories in ."\n            _filedir -d\n      '
+        "  fi\n    else\n        while IFS='' read -r comp; do\n           "
+        ' COMPREPLY+=("$comp")\n        done < <(compgen -W "${out}" -- "$cur")\n   '
+        " fi\n}\n\n__prog-dash_handle_reply()\n{\n    __prog-dash_debug"
+        ' "${FUNCNAME[0]}"\n    local comp\n    case $cur in\n        -*)\n           '
+        ' if [[ $(type -t compopt) = "builtin" ]]; then\n                compopt -o'
+        " nospace\n            fi\n            local allflags\n            if ["
+        " ${#must_have_one_flag[@]} -ne 0 ]; then\n               "
+        ' allflags=("${must_have_one_flag[@]}")\n            else\n               '
+        ' allflags=("${flags[*]} ${two_word_flags[*]}")\n            fi\n           '
+        " while IFS='' read -r comp; do\n                COMPREPLY+=(\"$comp\")\n      "
+        '      done < <(compgen -W "${allflags[*]}" -- "$cur")\n            if [['
+        ' $(type -t compopt) = "builtin" ]]; then\n                [[ "${COMPREPLY[0]}"'
+        " == *= ]] || compopt +o nospace\n            fi\n\n            # complete"
+        " after --flag=abc\n            if [[ $cur == *=* ]]; then\n                if"
+        ' [[ $(type -t compopt) = "builtin" ]]; then\n                    compopt +o'
+        " nospace\n                fi\n\n                local index flag\n            "
+        '    flag="${cur%=*}"\n                __prog-dash_index_of_word "${flag}"'
+        ' "${flags_with_completion[@]}"\n                COMPREPLY=()\n               '
+        ' if [[ ${index} -ge 0 ]]; then\n                    PREFIX=""\n               '
+        '     cur="${cur#*=}"\n                    ${flags_completion[${index}]}\n     '
+        '               if [ -n "${ZSH_VERSION:-}" ]; then\n                        #'
+        " zsh completion needs --flag= prefix\n                        eval"
+        ' "COMPREPLY=( \\"\\${COMPREPLY[@]/#/${flag}=}\\" )"\n                    fi\n '
+        "               fi\n            fi\n\n            if [[ -z"
+        ' "${flag_parsing_disabled}" ]]; then\n                # If flag parsing is'
+        " enabled, we have completed the flags and can return.\n                # If"
+        " flag parsing is disabled, we may not know all (or any) of the flags, so we"
+        " fallthrough\n                # to possibly call"
+        " handle_go_custom_completion.\n                return 0;\n            fi\n    "
+        "        ;;\n    esac\n\n    # check if we are handling a flag with special"
+        ' work handling\n    local index\n    __prog-dash_index_of_word "${prev}"'
+        ' "${flags_with_completion[@]}"\n    if [[ ${index} -ge 0 ]]; then\n       '
+        " ${flags_completion[${index}]}\n        return\n    fi\n\n    # we are parsing"
+        " a flag and don't have a special handler, no completion\n    if [[ ${cur} !="
+        ' "${words[cword]}" ]]; then\n        return\n    fi\n\n    local completions\n'
+        '    completions=("${commands[@]}")\n    if [[ ${#must_have_one_noun[@]} -ne 0'
+        ' ]]; then\n        completions+=("${must_have_one_noun[@]}")\n    elif [[ -n'
+        ' "${has_completion_function}" ]]; then\n        # if a go completion function'
+        " is provided, defer to that function\n       "
+        " __prog-dash_handle_go_custom_completion\n    fi\n    if [["
+        " ${#must_have_one_flag[@]} -ne 0 ]]; then\n       "
+        " completions+=(\"${must_have_one_flag[@]}\")\n    fi\n    while IFS='' read -r"
+        ' comp; do\n        COMPREPLY+=("$comp")\n    done < <(compgen -W'
+        ' "${completions[*]}" -- "$cur")\n\n    if [[ ${#COMPREPLY[@]} -eq 0 &&'
+        " ${#noun_aliases[@]} -gt 0 && ${#must_have_one_noun[@]} -ne 0 ]]; then\n      "
+        "  while IFS='' read -r comp; do\n            COMPREPLY+=(\"$comp\")\n       "
+        ' done < <(compgen -W "${noun_aliases[*]}" -- "$cur")\n    fi\n\n    if [['
+        " ${#COMPREPLY[@]} -eq 0 ]]; then\n        if declare -F"
+        " __prog-dash_custom_func >/dev/null; then\n            # try command name"
+        " qualified custom func\n            __prog-dash_custom_func\n        else\n   "
+        "         # otherwise fall back to unqualified for compatibility\n           "
+        " declare -F __custom_func >/dev/null && __custom_func\n        fi\n    fi\n\n "
+        "   # available in bash-completion >= 2, not always present on macOS\n    if"
+        " declare -F __ltrim_colon_completions >/dev/null; then\n       "
+        ' __ltrim_colon_completions "$cur"\n    fi\n\n    # If there is only 1'
+        " completion and it is a flag with an = it will be completed\n    # but we"
+        ' don\'t want a space after the =\n    if [[ "${#COMPREPLY[@]}" -eq "1" ]] &&'
+        ' [[ $(type -t compopt) = "builtin" ]] && [[ "${COMPREPLY[0]}" == --*= ]];'
+        " then\n       compopt -o nospace\n    fi\n}\n\n# The arguments should be in"
+        ' the form "ext1|ext2|extn"\n__prog-dash_handle_filename_extension_flag()\n{\n '
+        '   local ext="$1"\n    _filedir'
+        ' "@(${ext})"\n}\n\n__prog-dash_handle_subdirs_in_dir_flag()\n{\n    local'
+        ' dir="$1"\n    pushd "${dir}" >/dev/null 2>&1 && _filedir -d && popd'
+        " >/dev/null 2>&1 || return\n}\n\n__prog-dash_handle_flag()\n{\n   "
+        ' __prog-dash_debug "${FUNCNAME[0]}: c is $c words[c] is ${words[c]}"\n\n    #'
+        " if a command required a flag, and we found it, unset must_have_one_flag()\n  "
+        '  local flagname=${words[c]}\n    local flagvalue=""\n    # if the word'
+        ' contained an =\n    if [[ ${words[c]} == *"="* ]]; then\n       '
+        " flagvalue=${flagname#*=} # take in as flagvalue after the =\n       "
+        " flagname=${flagname%=*} # strip everything after the =\n       "
+        ' flagname="${flagname}=" # but put the = back\n    fi\n    __prog-dash_debug'
+        ' "${FUNCNAME[0]}: looking for ${flagname}"\n    if __prog-dash_contains_word'
+        ' "${flagname}" "${must_have_one_flag[@]}"; then\n       '
+        " must_have_one_flag=()\n    fi\n\n    # if you set a flag which only applies"
+        " to this command, don't show subcommands\n    if __prog-dash_contains_word"
+        ' "${flagname}" "${local_nonpersistent_flags[@]}"; then\n      commands=()\n   '
+        " fi\n\n    # keep flag value with flagname as flaghash\n    # flaghash"
+        " variable is an associative array which is only supported in bash > 3.\n    if"
+        ' [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then\n       '
+        ' if [ -n "${flagvalue}" ] ; then\n           '
+        ' flaghash[${flagname}]=${flagvalue}\n        elif [ -n "${words[ $((c+1)) ]}"'
+        " ] ; then\n            flaghash[${flagname}]=${words[ $((c+1)) ]}\n       "
+        ' else\n            flaghash[${flagname}]="true" # pad "true" for bool flag\n  '
+        "      fi\n    fi\n\n    # skip the argument to a two word flag\n    if [["
+        ' ${words[c]} != *"="* ]] && __prog-dash_contains_word "${words[c]}"'
+        ' "${two_word_flags[@]}"; then\n        __prog-dash_debug "${FUNCNAME[0]}:'
+        ' found a flag ${words[c]}, skip the next argument"\n        c=$((c+1))\n      '
+        "  # if we are looking for a flags value, don't show commands\n        if [["
+        " $c -eq $cword ]]; then\n            commands=()\n        fi\n    fi\n\n   "
+        " c=$((c+1))\n\n}\n\n__prog-dash_handle_noun()\n{\n    __prog-dash_debug"
+        ' "${FUNCNAME[0]}: c is $c words[c] is ${words[c]}"\n\n    if'
+        ' __prog-dash_contains_word "${words[c]}" "${must_have_one_noun[@]}"; then\n   '
+        '     must_have_one_noun=()\n    elif __prog-dash_contains_word "${words[c]}"'
+        ' "${noun_aliases[@]}"; then\n        must_have_one_noun=()\n    fi\n\n   '
+        ' nouns+=("${words[c]}")\n   '
+        " c=$((c+1))\n}\n\n__prog-dash_handle_command()\n{\n    __prog-dash_debug"
+        ' "${FUNCNAME[0]}: c is $c words[c] is ${words[c]}"\n\n    local next_command\n'
+        "    if [[ -n ${last_command} ]]; then\n       "
+        ' next_command="_${last_command}_${words[c]//:/__}"\n    else\n        if [[ $c'
+        ' -eq 0 ]]; then\n            next_command="_prog-dash_root_command"\n       '
+        ' else\n            next_command="_${words[c]//:/__}"\n        fi\n    fi\n   '
+        ' c=$((c+1))\n    __prog-dash_debug "${FUNCNAME[0]}: looking for'
+        ' ${next_command}"\n    declare -F "$next_command" >/dev/null &&'
+        " $next_command\n}\n\n__prog-dash_handle_word()\n{\n    if [[ $c -ge $cword ]];"
+        " then\n        __prog-dash_handle_reply\n        return\n    fi\n   "
+        ' __prog-dash_debug "${FUNCNAME[0]}: c is $c words[c] is ${words[c]}"\n    if'
+        ' [[ "${words[c]}" == -* ]]; then\n        __prog-dash_handle_flag\n    elif'
+        ' __prog-dash_contains_word "${words[c]}" "${commands[@]}"; then\n       '
+        " __prog-dash_handle_command\n    elif [[ $c -eq 0 ]]; then\n       "
+        ' __prog-dash_handle_command\n    elif __prog-dash_contains_word "${words[c]}"'
+        ' "${command_aliases[@]}"; then\n        # aliashash variable is an associative'
+        " array which is only supported in bash > 3.\n        if [[ -z"
+        ' "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then\n           '
+        " words[c]=${aliashash[${words[c]}]}\n            __prog-dash_handle_command\n "
+        "       else\n            __prog-dash_handle_noun\n        fi\n    else\n      "
+        "  __prog-dash_handle_noun\n    fi\n   "
+        " __prog-dash_handle_word\n}\n\n_prog-dash_sub()\n{\n   "
+        ' last_command="prog-dash_sub"\n\n    command_aliases=()\n\n    commands=()\n\n'
+        "    flags=()\n    two_word_flags=()\n    local_nonpersistent_flags=()\n   "
+        " flags_with_completion=()\n    flags_completion=()\n\n\n   "
+        " must_have_one_flag=()\n    must_have_one_noun=()\n   "
+        " noun_aliases=()\n}\n\n_prog-dash_root_command()\n{\n   "
+        ' last_command="prog-dash"\n\n    command_aliases=()\n\n    commands=()\n   '
+        ' commands+=("sub")\n\n    flags=()\n    two_word_flags=()\n   '
+        " local_nonpersistent_flags=()\n    flags_with_completion=()\n   "
+        " flags_completion=()\n\n\n    must_have_one_flag=()\n   "
+        " must_have_one_noun=()\n    noun_aliases=()\n}\n\n__start_prog-dash()\n{\n   "
+        " local cur prev words cword split\n    declare -A flaghash 2>/dev/null || :\n "
+        "   declare -A aliashash 2>/dev/null || :\n    if declare -F _init_completion"
+        " >/dev/null 2>&1; then\n        _init_completion -s || return\n    else\n     "
+        '   __prog-dash_init_completion -n "=" || return\n    fi\n\n    local c=0\n   '
+        " local flag_parsing_disabled=\n    local flags=()\n    local"
+        " two_word_flags=()\n    local local_nonpersistent_flags=()\n    local"
+        " flags_with_completion=()\n    local flags_completion=()\n    local"
+        ' commands=("prog-dash")\n    local command_aliases=()\n    local'
+        " must_have_one_flag=()\n    local must_have_one_noun=()\n    local"
+        ' has_completion_function=""\n    local last_command=""\n    local nouns=()\n  '
+        "  local noun_aliases=()\n\n    __prog-dash_handle_word\n}\n\nif [[ $(type -t"
+        ' compopt) = "builtin" ]]; then\n    complete -o default -F __start_prog-dash'
+        " prog-dash\nelse\n    complete -o default -o nospace -F __start_prog-dash"
+        " prog-dash\nfi\n\n# ex: ts=4 sw=4 et filetype=sh\n"
+    )
     return o^
