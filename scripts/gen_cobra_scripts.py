@@ -152,6 +152,21 @@ def main() -> None:
                     raise SystemExit(f"{v}/{key}: render mismatch")
         fn = variant.replace("-", "_")
         lines += [f"def {fn}_template() -> String:", f"    return {lit(tpl)}", "", ""]
+        if variant == "bash-v1":
+            # prefix = up to the first command function, suffix = from __start_.
+            first_fn = tpl.index("\n_\x01F_sub()\n") + 1
+            start = tpl.index("\n__start_") + 1
+            pre, post = tpl[:first_fn], tpl[start:]
+            lines += [
+                "def bash_v1_pre() -> String:",
+                f"    return {lit(pre)}",
+                "",
+                "",
+                "def bash_v1_post() -> String:",
+                f"    return {lit(post)}",
+                "",
+                "",
+            ]
     data = [
         '"""GENERATED FILE - do not edit by hand.',
         "",
