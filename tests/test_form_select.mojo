@@ -103,5 +103,27 @@ def test_form_111_112_filter() raises:
     assert_false(s.filtering)
 
 
+def test_form_070_071_set_options() raises:
+    """FORM-070/071: new options clear the filter, clamp the cursor and
+    rewrite the value (the Select value follows the new first option)."""
+    var s = mk()
+    s.goto_bottom()
+    s.filter = "a"
+    s.start_filter()
+    var fresh: List[String] = ["X", "Y"]
+    s.set_options(fresh)
+    assert_equal(s.filter, "")
+    assert_false(s.filtering)
+    assert_equal(len(s.filtered), 2)
+    assert_equal(s.selected, 1)
+    assert_equal(s.value, 1)
+    var one: List[String] = ["only"]
+    s.set_options(one)
+    assert_equal(s.selected, 0)
+    assert_equal(s.value, 0)
+    s.set_options(fresh, 0)
+    assert_equal(s.keys[s.value], "X")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
