@@ -111,5 +111,17 @@ def test_cli_168_sections_in_execute() raises:
     assert_true("APP_DEBUG" in o)
 
 
+def test_cli_010_027_042_060_default_help_rows() raises:
+    """CLI-010: args and writers are injected; CLI-027: the version flag row
+    reads `Version for simple`; CLI-042: hidden `man` is not listed;
+    CLI-060: the root lists `completion [command]`."""
+    var o = String()
+    var e = String()
+    _ = _run(["--help"], Settings(), o, e)
+    assert_true("Version for simple" in o)
+    assert_true("completion [command]" in o)
+    assert_true(not ("    man " in o))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
