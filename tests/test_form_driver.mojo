@@ -566,5 +566,47 @@ def test_dynamic_select_options_goldens() raises:
     assert_equal(f.groups[0][1].value(), "field2 opt updated")
 
 
+def test_accessible_form_multi_group_golden() raises:
+    """FORM-202/203/204: every field of every group, hidden group still
+    asked, values on the fields, results map empty."""
+    var g1 = List[FormField]()
+    var note = FormField.note()
+    note.title = "Welcome"
+    note.description = "Accessible mode asks every field."
+    g1.append(note^)
+    var name = FormField.input("name")
+    name.title = "Name"
+    g1.append(name^)
+    var g2 = List[FormField]()
+    var colors: List[String] = ["Red", "Blue"]
+    var color = FormField.choose("color", colors)
+    color.title = "Color"
+    g2.append(color^)
+    var g3 = List[FormField]()
+    var tops: List[String] = ["Cheese", "Olives"]
+    var top = FormField.multiple("toppings", tops)
+    top.title = "Toppings"
+    top.multi.limit = 2
+    g3.append(top^)
+    var ok = FormField.confirm_field("ok")
+    ok.title = "Done?"
+    g3.append(ok^)
+    var gs = List[List[FormField]]()
+    gs.append(g1^)
+    gs.append(g2^)
+    gs.append(g3^)
+    var f = Form(gs^)
+    f.hide_group(1)
+    var out = String()
+    var err = f.run_accessible("Ada\n2\n1\n0\ny\n", out)
+    assert_equal(err, "")
+    assert_equal(out, _golden("accessible/form_multi_group.stripped.golden"))
+    assert_equal(f.groups[0][1].value(), "Ada")
+    assert_equal(f.groups[1][0].value(), "Blue")
+    assert_equal(f.groups[2][0].value(), "Cheese")
+    assert_equal(f.groups[2][1].value(), "true")
+    assert_false(f.nav.results.has("name"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

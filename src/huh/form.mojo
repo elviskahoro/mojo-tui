@@ -30,6 +30,14 @@ from tui.huh.screen import (
     text_lines,
 )
 from tui.huh.validate import validate_min_length, validate_not_empty
+from tui.huh.accessible import (
+    LineReader,
+    accessible_confirm,
+    accessible_input,
+    accessible_multiselect,
+    accessible_note,
+    accessible_select,
+)
 from tui.huh.eval import Eval, hash_bindings
 from tui.huh.multiselect import (
     ConfirmState,
@@ -303,6 +311,57 @@ struct Form(Movable):
                     _ = self.groups[gi][fi].eval_placeholder.apply(3, h, value)
             self.groups[gi][fi].placeholder = self.groups[gi][fi].eval_placeholder.val
 
+    def run_accessible(mut self, stdin: String, mut out: String) -> String:
+        """FORM-202..204: ask every field of every group in order (hidden
+        groups included), a blank line after each, values written to the
+        fields and the results map left empty. Returns the error text."""
+        var rd = LineReader(stdin)
+        for gi in range(len(self.groups)):
+            for fi in range(len(self.groups[gi])):
+                var kind = self.groups[gi][fi].kind
+                if kind == FF_NOTE:
+                    accessible_note(
+                        out, self.groups[gi][fi].title, self.groups[gi][fi].description
+                    )
+                elif kind == FF_INPUT or kind == FF_TEXT:
+                    self.groups[gi][fi].text.value = accessible_input(
+                        out,
+                        rd,
+                        self.groups[gi][fi].title,
+                        self.groups[gi][fi].text.value,
+                        self.groups[gi][fi].text.char_limit,
+                    )
+                elif kind == FF_CONFIRM:
+                    self.groups[gi][fi].confirm.value = accessible_confirm(
+                        out,
+                        rd,
+                        self.groups[gi][fi].title,
+                        self.groups[gi][fi].confirm.value,
+                    )
+                elif kind == FF_SELECT:
+                    var idx = accessible_select(
+                        out,
+                        rd,
+                        self.groups[gi][fi].title,
+                        self.groups[gi][fi].select.keys,
+                        self.groups[gi][fi].select.value,
+                        List[String](),
+                        "",
+                    )
+                    self.groups[gi][fi].select.value = idx
+                    self.groups[gi][fi].select.selected = idx
+                elif kind == FF_MULTI:
+                    accessible_multiselect(
+                        out,
+                        rd,
+                        self.groups[gi][fi].title,
+                        self.groups[gi][fi].multi.keys,
+                        self.groups[gi][fi].multi.on,
+                        self.groups[gi][fi].multi.limit,
+                    )
+                out += "\n"
+        return String()
+
     def set_theme(mut self, name: String):
         """FORM-140 (from the themes goldens): only Charm uses `✓ `/`• `;
         every other theme uses `[•] `/`[ ] `. Base hides the multiselect
@@ -314,6 +373,10 @@ struct Form(Movable):
             self.on_prefix = "[•] "
             self.off_prefix = "[ ] "
         self.blurred_cursor = name != "base"
+
+    def hide_group(mut self, group: Int):
+        """WithHide(true): a constant hide (FORM-038)."""
+        self.nav.groups[group].hidden = True
 
     def set_hide(mut self, group: Int, cond: HideCondition):
         self.hides[group] = HideCondition(cond.key, cond.value, cond.negate)
