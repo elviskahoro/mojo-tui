@@ -848,6 +848,11 @@ struct CommandTree[S: AppState](Movable):
         var np = self.node(id)
         np[].err = Optional[Sink](sink)
 
+    def set_output(mut self, id: CommandId, sink: Sink) raises:
+        """COB-201 (deprecated upstream): sets both out and err."""
+        self.set_out(id, sink)
+        self.set_err(id, sink)
+
     def set_in(mut self, id: CommandId, source: Source) raises:
         var np = self.node(id)
         np[].input = Optional[Source](source)

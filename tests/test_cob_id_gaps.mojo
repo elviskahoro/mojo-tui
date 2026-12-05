@@ -3,7 +3,7 @@ fallbacks and flag completion registration errors."""
 
 from std.testing import TestSuite, assert_equal, assert_true
 
-from tui.cobra import Command, CommandTree, NoState, Sink
+from tui.cobra import Command, CommandTree, Context, NoState, Sink
 
 
 def _tree() raises -> CommandTree[NoState]:
@@ -68,6 +68,49 @@ def test_cob_296_flag_completion_registration() raises:
         msgs.append(String(e))
     assert_equal(msgs[0], "RegisterFlagCompletionFunc: flag 'mode' already registered")
     assert_equal(msgs[1], "RegisterFlagCompletionFunc: flag 'nope' does not exist")
+
+
+def test_cob_201_set_output_sets_both() raises:
+    """COB-201: set_output(w) sets out and err."""
+    var t = _tree()
+    var buf = Sink.to_buffer()
+    t.set_output(t.root(), buf)
+    t.out_or_stdout(t.root()).write("o")
+    t.err_or_stderr(t.root()).write("e")
+    assert_equal(buf.text(), "oe")
+
+
+def test_cob_202_print_routing() raises:
+    """COB-202: print* -> out_or_stderr, print_err* -> err_or_stderr; the
+    ln forms add a newline."""
+    var t = _tree()
+    var o = Sink.to_buffer()
+    var e = Sink.to_buffer()
+    t.set_out(t.root(), o)
+    t.set_err(t.root(), e)
+    t.print(t.root(), "a")
+    t.println(t.root(), "b")
+    t.print_err(t.root(), "c")
+    t.print_errln(t.root(), "d")
+    assert_equal(o.text(), "ab\n")
+    assert_equal(e.text(), "cd\n")
+
+
+def test_cob_235_237_context_values() raises:
+    """COB-235/237: set_context stores string-keyed values."""
+    var t = _tree()
+    var ctx = Context().with_value("k", "v")
+    t.set_context(t.root(), ctx)
+    var np = t.node(t.root())
+    assert_true(np[].ctx != None)
+    assert_equal(np[].ctx.value().value("k"), Optional[String]("v"))
+
+
+def test_cob_266_completion_group_id_stored() raises:
+    """COB-266: the completion command group id is stored on the root."""
+    var t = _tree()
+    t.set_completion_command_group_id(t.root(), "g")
+    assert_equal(t.node(t.root())[].completion_command_group_id, "g")
 
 
 def main() raises:
