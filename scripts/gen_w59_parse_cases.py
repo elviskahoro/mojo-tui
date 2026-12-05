@@ -70,6 +70,12 @@ AVAILABLE_KINDS = {
     "uint16",
     "uint32",
     "uint64",
+    "float32",
+    "float64",
+    "duration",
+    "ip",
+    "ipMask",
+    "stringSlice",
 }
 
 # Hand-written D6 tests; do not also emit their upstream rows.
@@ -93,6 +99,12 @@ ZERO_DEFAULT = {
     "uint16": "0",
     "uint32": "0",
     "uint64": "0",
+    "float32": "",
+    "float64": "",
+    "duration": "",
+    "ip": "",
+    "ipMask": "",
+    "stringSlice": "",
 }
 
 

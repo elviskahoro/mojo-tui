@@ -55,7 +55,18 @@ from tui.pflag import (
     ParseErrorsAllowlist,
     UnknownFlagsHandling,
 )
-from tui.pflag.values import fv_string, go_parse_int, go_parse_uint
+from tui.pflag.values import (
+    KDuration,
+    KFloat32,
+    KFloat64,
+    KIP,
+    KIPMask,
+    KStringSlice,
+    fv_set,
+    fv_string,
+    go_parse_int,
+    go_parse_uint,
+)
 
 from w59_parse_cases import CaseFlag, ParseCase, w59_cases_for
 
@@ -123,6 +134,16 @@ def _kind_label(k: FlagErrorKind) -> String:
     return "OTHER"
 
 
+def _apply_default(mut fs: FlagSet, fl: CaseFlag) raises:
+    """A typed default is applied through the value, then DefValue is
+    re-read (FLG-020)."""
+    if fl.default == "":
+        return
+    var fr = fs.lookup(fl.name).value()
+    fv_set(fr[].value, fl.default)
+    fr[].def_value = fv_string(fr[].value)
+
+
 def _define_flag(mut fs: FlagSet, fl: CaseFlag) raises:
     if fl.kind == "bool":
         _ = fs.bool(fl.name, _parse_bool(fl.default), fl.usage, fl.short)
@@ -170,6 +191,24 @@ def _define_flag(mut fs: FlagSet, fl: CaseFlag) raises:
             fl.usage,
             fl.short,
         )
+    elif fl.kind == "float32":
+        _ = fs.add[KFloat32](fl.name, KFloat32.zero(), fl.usage, fl.short)
+        _apply_default(fs, fl)
+    elif fl.kind == "float64":
+        _ = fs.add[KFloat64](fl.name, KFloat64.zero(), fl.usage, fl.short)
+        _apply_default(fs, fl)
+    elif fl.kind == "duration":
+        _ = fs.add[KDuration](fl.name, KDuration.zero(), fl.usage, fl.short)
+        _apply_default(fs, fl)
+    elif fl.kind == "ip":
+        _ = fs.add[KIP](fl.name, KIP.zero(), fl.usage, fl.short)
+        _apply_default(fs, fl)
+    elif fl.kind == "ipMask":
+        _ = fs.add[KIPMask](fl.name, KIPMask.zero(), fl.usage, fl.short)
+        _apply_default(fs, fl)
+    elif fl.kind == "stringSlice":
+        _ = fs.add[KStringSlice](fl.name, KStringSlice.zero(), fl.usage, fl.short)
+        _apply_default(fs, fl)
     else:
         raise Error("unsupported kind in case data: " + fl.kind)
     var maybe = fs.lookup(fl.name)
