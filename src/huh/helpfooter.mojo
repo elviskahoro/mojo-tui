@@ -15,6 +15,7 @@ comptime HF_TEXT = 2
 comptime HF_SELECT = 3
 comptime HF_MULTI = 4
 comptime HF_CONFIRM = 5
+comptime HF_FILE = 6
 
 
 struct HelpCtx(Copyable, Movable):
@@ -32,6 +33,7 @@ struct HelpCtx(Copyable, Movable):
     var yes: String
     var no: String
     var filterable: Bool
+    var picking: Bool  # filepicker: the file list is open
 
     def __init__(out self, first: Bool = True, last: Bool = True):
         self.first = first
@@ -46,6 +48,7 @@ struct HelpCtx(Copyable, Movable):
         self.yes = "Yes"
         self.no = "No"
         self.filterable = True
+        self.picking = False
 
 
 def _h(km: KeyMap, section: String, name: String, on: Bool) -> String:
@@ -146,6 +149,14 @@ def help_footer(kind: Int, ctx: HelpCtx, width: Int = 0) -> String:
                 not ctx.has_limit and ctx.all_selected,
             )
         )
+    elif kind == HF_FILE:
+        items.append(_h(km, "FilePicker", "Up", ctx.picking))
+        items.append(_h(km, "FilePicker", "Down", ctx.picking))
+        items.append(_h(km, "FilePicker", "Close", ctx.picking))
+        items.append(_h(km, "FilePicker", "Open", True))
+        items.append(_h(km, "FilePicker", "Prev", prev))
+        items.append(_h(km, "FilePicker", "Next", nxt))
+        items.append(_h(km, "FilePicker", "Submit", sub))
     else:  # confirm
         items.append(_h(km, "Confirm", "Toggle", True))
         items.append(_h(km, "Confirm", "Prev", prev))

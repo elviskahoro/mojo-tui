@@ -6,6 +6,7 @@ from tui.term.cellwidth import cell_width
 
 from tui.huh.helpfooter import (
     HF_CONFIRM,
+    HF_FILE,
     HF_INPUT,
     HF_MULTI,
     HF_NOTE,
@@ -21,6 +22,7 @@ from tui.huh.screen import (
     ViewField,
     confirm_lines,
     error_footer,
+    filepicker_lines,
     note_lines,
     input_lines,
     multiselect_lines,
@@ -246,6 +248,29 @@ def test_cell_width_fast_path_and_fallback() raises:
     assert_equal(cell_width("↑ up • ↓ down ✓"), 15)
     assert_equal(cell_width("日本"), 4)
     assert_equal(cell_width(""), 0)
+
+
+def test_filepicker_closed_screens() raises:
+    """filepicker focused / after selection / after esc (not picking)."""
+    var fs = List[ViewField]()
+    fs.append(ViewField(filepicker_lines("Pick a file", "Fixture directory", ""), True))
+    fs.append(ViewField(input_lines("After", "", "> ", ""), False))
+    assert_equal(
+        render_screen(fs, help_footer(HF_FILE, HelpCtx(True, False)), 80, "", 0, 13),
+        _golden("filepicker/focused.stripped.golden"),
+    )
+    var fs2 = List[ViewField]()
+    fs2.append(ViewField(filepicker_lines("Pick a file", "", "main.go"), False))
+    fs2.append(ViewField(input_lines("After", "", "> ", ""), True))
+    assert_equal(
+        render_screen(fs2, help_footer(HF_INPUT, HelpCtx(False, True)), 80, "", 0, 13),
+        _golden("filepicker/selected_file.stripped.golden"),
+    )
+    var c = HelpCtx(True, False)
+    c.picking = True
+    assert_equal(
+        help_footer(HF_FILE, c), "↑ up • ↓ down • esc close • enter open • tab next"
+    )
 
 
 def main() raises:
