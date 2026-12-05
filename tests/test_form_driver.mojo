@@ -3,6 +3,7 @@
 from std.testing import TestSuite, assert_equal, assert_true, assert_false
 
 from tui.huh.filepicker import FileEntry, FilePickerState
+from tui.huh.multiselect import MultiSelectState
 from tui.huh.select import SelectState
 from tui.huh.form import Form, FormField, HideCondition
 from tui.huh.nav import STATE_ABORTED, STATE_COMPLETED
@@ -1215,6 +1216,28 @@ def test_form_138_142_multiselect_filter_goldens() raises:
         if on == 1:
             name = "multiselect/filterable_true_slash_B.stripped.golden"
         assert_equal(form.view(), _golden(name))
+
+
+def _multi_with(title: String, opts: List[String], pre: List[Bool]) -> Form:
+    var g = List[FormField]()
+    var f = FormField.multiple("k", opts)
+    f.title = title
+    f.multi = MultiSelectState(opts, pre)
+    g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    return Form(gs^)
+
+
+def test_form_134_multiselect_duplicate_keys() raises:
+    """FORM-134: options are matched by key, so both `Same` rows toggle
+    (golden duplicate_keys_toggle_together)."""
+    var dups: List[String] = ["Same", "Same", "Other"]
+    var c = _multi_with("Dups", dups, List[Bool]())
+    c.key("x")
+    assert_equal(
+        c.view(), _golden("multiselect/duplicate_keys_toggle_together.stripped.golden")
+    )
 
 
 def main() raises:
