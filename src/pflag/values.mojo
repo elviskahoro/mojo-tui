@@ -1373,6 +1373,57 @@ struct FuncValue[is_bool: Bool](Copyable, Movable, Value):
         return Self.is_bool
 
 
+struct CustomValue(Copyable, Movable, Value):
+    """A user-defined value as data (FLG-162..165): `set` records every call
+    in `calls`, rejects text outside `allowed` (when non-empty) with `error`
+    verbatim, and otherwise stores the text in `cell`."""
+
+    var cell: Binding[String]
+    var calls: Binding[List[String]]
+    var allowed: List[String]
+    var bool_like: Bool
+    var error: String
+    var type: String
+
+    def __init__(
+        out self,
+        var cell: Binding[String],
+        var calls: Binding[List[String]],
+        allowed: List[String],
+        bool_like: Bool,
+        error: String,
+        type: String,
+    ):
+        self.cell = cell^
+        self.calls = calls^
+        self.allowed = allowed.copy()
+        self.bool_like = bool_like
+        self.error = error
+        self.type = type
+
+    def set(self, text: String) raises:
+        if len(self.allowed) > 0:
+            var ok = False
+            for a in self.allowed:
+                if a == text:
+                    ok = True
+            if not ok:
+                raise Error(self.error if self.error != "" else "invalid value")
+        var cur = self.calls.get()
+        cur.append(text)
+        self.calls[] = cur^
+        self.cell[] = text
+
+    def value_string(self) raises -> String:
+        return self.cell[]
+
+    def type_name(self) -> String:
+        return self.type
+
+    def is_bool_flag(self) -> Bool:
+        return self.bool_like
+
+
 comptime FlagValue = Variant[
     BoolValue,
     CountValue,
@@ -1413,6 +1464,7 @@ comptime FlagValue = Variant[
     StringToIntValue[True],
     FuncValue[False],
     FuncValue[True],
+    CustomValue,
 ]
 
 
@@ -1461,6 +1513,7 @@ struct ValueKind(Copyable, ImplicitlyCopyable, Movable):
     comptime STRING_TO_INT64 = ValueKind(36)
     comptime FUNC = ValueKind(37)
     comptime BOOLFUNC = ValueKind(38)
+    comptime CUSTOM = ValueKind(39)
 
     def __eq__(self, other: ValueKind) -> Bool:
         return self._v == other._v
@@ -1543,6 +1596,8 @@ struct ValueKind(Copyable, ImplicitlyCopyable, Movable):
             return "func"
         if self == ValueKind.BOOLFUNC:
             return "boolfunc"
+        if self == ValueKind.CUSTOM:
+            return "custom"
         return "stringToInt64"
 
 
@@ -1624,6 +1679,8 @@ def fv_kind(v: FlagValue) -> ValueKind:
         return ValueKind.FUNC
     if v.isa[FuncValue[True]]():
         return ValueKind.BOOLFUNC
+    if v.isa[CustomValue]():
+        return ValueKind.CUSTOM
     return ValueKind.STRING_TO_INT64
 
 
@@ -1705,6 +1762,8 @@ def fv_set(ref v: FlagValue, text: String) raises:
         v.unsafe_get[FuncValue[False]]().set(text)
     elif v.isa[FuncValue[True]]():
         v.unsafe_get[FuncValue[True]]().set(text)
+    elif v.isa[CustomValue]():
+        v.unsafe_get[CustomValue]().set(text)
     else:
         v.unsafe_get[StringToIntValue[True]]().set(text)
 
@@ -1785,6 +1844,8 @@ def fv_string(v: FlagValue) raises -> String:
         return v.unsafe_get[StringToIntValue[False]]().value_string()
     if v.isa[FuncValue[False]]() or v.isa[FuncValue[True]]():
         return ""
+    if v.isa[CustomValue]():
+        return v.unsafe_get[CustomValue]().value_string()
     return v.unsafe_get[StringToIntValue[True]]().value_string()
 
 
@@ -1866,6 +1927,8 @@ def fv_type_name(v: FlagValue) -> String:
         return "func"
     if v.isa[FuncValue[True]]():
         return "boolfunc"
+    if v.isa[CustomValue]():
+        return v.unsafe_get[CustomValue]().type_name()
     return v.unsafe_get[StringToIntValue[True]]().type_name()
 
 
@@ -1873,6 +1936,8 @@ def fv_is_bool_flag(v: FlagValue) -> Bool:
     """Go `IsBoolFlag()` (drives FLG-027 and short-form parsing)."""
     if v.isa[BoolValue]():
         return v.unsafe_get[BoolValue]().is_bool_flag()
+    if v.isa[CustomValue]():
+        return v.unsafe_get[CustomValue]().is_bool_flag()
     return v.isa[FuncValue[True]]()
 
 

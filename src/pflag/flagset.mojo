@@ -49,6 +49,7 @@ from std.utils import Variant
 from tui.binding import Binding
 from tui.gocompat import GoDuration, GoTime, IP, IPMask, IPNet
 from tui.pflag.values import (
+    CustomValue,
     FlagValue,
     Kind,
     KBool,
@@ -1736,6 +1737,43 @@ struct FlagSet:
     ) raises -> Binding[List[String]]:
         """FLG-032/193: records each value the flag is set to; no default."""
         return self.add[KFunc](name, List[String](), usage, short)
+
+    def custom(
+        mut self,
+        name: String,
+        default_value: String,
+        usage: String,
+        short: String = "",
+        allowed: List[String] = List[String](),
+        bool_like: Bool = False,
+        error: String = "",
+        type_name: String = "custom",
+    ) raises -> Tuple[Binding[String], Binding[List[String]]]:
+        """FLG-029/162..165: register a user-defined value described as
+        data. Returns the value cell and the list of every `set` call."""
+        var cell = Binding[String](default_value)
+        var calls = Binding[List[String]](List[String]())
+        var value = FlagValue(
+            CustomValue(cell.copy(), calls.copy(), allowed, bool_like, error, type_name)
+        )
+        var def_value = fv_string(value)
+        var flag = Flag(
+            name,
+            short,
+            usage,
+            value^,
+            def_value,
+            False,
+            "",
+            "",
+            False,
+            "",
+            Dict[String, List[String]](),
+        )
+        if bool_like:
+            flag.no_opt_def_val = "true"  # FLG-163 (FLG-027)
+        _ = self.add_flag(flag^)
+        return (cell^, calls^)
 
     def bool_func(
         mut self, name: String, usage: String, short: String = ""
