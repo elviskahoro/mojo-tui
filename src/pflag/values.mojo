@@ -1408,7 +1408,8 @@ struct CustomValue(Copyable, Movable, Value):
                 if a == text:
                     ok = True
             if not ok:
-                raise Error(self.error if self.error != "" else "invalid value")
+                var msg = self.error if self.error != "" else "invalid value"
+                raise Error(msg.replace("{q}", go_quote(text)))
         var cur = self.calls.get()
         cur.append(text)
         self.calls[] = cur^
