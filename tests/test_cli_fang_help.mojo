@@ -267,9 +267,7 @@ def test_cli_168_169_sections() raises:
     assert_equal(render_help(m, 45), _golden("with_help_sections.golden"))
 
 
-def test_cli_171_wide_help() raises:
-    """CLI-171/120/123: CJK and accented text, wrapped description, Latin-1
-    title casing, a custom section."""
+def _wide_model() -> HelpModel:
     var m = HelpModel("wide")
     m.description = (
         "日本語のテキストと English text mixed together, long enough to wrap:"
@@ -297,7 +295,15 @@ def test_cli_171_wide_help() raises:
     sec.item_names.append("名前_ENV")
     sec.item_descs.append("環境")
     m.sections.append(sec^)
+    return m^
+
+
+def test_cli_171_wide_help() raises:
+    """CLI-171/120/123: CJK and accented text, wrapped description, Latin-1
+    title casing, a custom section, at widths 45 and 30."""
+    var m = _wide_model()
     assert_equal(render_help(m, 45), _golden("wide/help.golden"))
+    assert_equal(render_help(m, 30), _golden("../../w30/plain/wide/help.golden"))
 
 
 def main() raises:
