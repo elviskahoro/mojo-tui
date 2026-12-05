@@ -126,7 +126,9 @@ def render_screen(
         if header != "":
             header_rows = len(header.split("\n"))
         var vh = height - header_rows - (1 if footer != "" else 0)
-        if vh > 0 and len(rows) > vh:
+        if vh <= 0:
+            rows = List[String]()  # no room for the fields (height 1)
+        elif len(rows) > vh:
             var off = min(focus_start, len(rows) - vh)
             var win = List[String]()
             for i in range(off, off + vh):
