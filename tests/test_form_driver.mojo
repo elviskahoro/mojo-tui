@@ -608,5 +608,43 @@ def test_accessible_form_multi_group_golden() raises:
     assert_false(f.nav.results.has("name"))
 
 
+def test_accessible_select_and_multiselect_validators() raises:
+    """FORM-128/146: a rejecting select validator and an empty multiselect
+    confirm re-prompt (select_validation_error, multiselect_validation)."""
+    var g = List[FormField]()
+    var opts: List[String] = ["bad", "good"]
+    var sel = FormField.choose("s", opts)
+    sel.title = "Pick"
+    sel.select.reject.append(0)
+    sel.err_text = "that one is bad"
+    g.append(sel^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    var out = String()
+    _ = f.run_accessible("1\n2\n", out)
+    assert_equal(
+        out, _golden("accessible/select_validation_error.stripped.golden") + "\n"
+    )
+    assert_equal(f.groups[0][0].value(), "good")
+    var g2 = List[FormField]()
+    var mopts: List[String] = ["x", "y"]
+    var m = FormField.multiple("m", mopts)
+    m.title = "At least one"
+    m.multi.min_selected = 1
+    m.multi.limit = 2
+    m.err_text = "select something"
+    g2.append(m^)
+    var gs2 = List[List[FormField]]()
+    gs2.append(g2^)
+    var f2 = Form(gs2^)
+    var out2 = String()
+    _ = f2.run_accessible("0\n2\n\n", out2)
+    assert_equal(
+        out2, _golden("accessible/multiselect_validation.stripped.golden") + "\n"
+    )
+    assert_equal(f2.groups[0][0].value(), "y")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

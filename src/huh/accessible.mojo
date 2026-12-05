@@ -298,6 +298,8 @@ def accessible_multiselect(
     keys: List[String],
     mut selected: List[Bool],
     limit: Int,
+    min_selected: Int = 0,
+    err_text: String = "",
 ):
     var t = title
     if t.byte_length() == 0:
@@ -317,6 +319,13 @@ def accessible_multiselect(
         var prompt = "Enter a number between 0 and " + String(len(keys)) + ": "
         var choice = prompt_int(out, rd, prompt, 0, len(keys), -1)
         if choice <= 0:
+            var n_on = 0
+            for s2 in selected:
+                if s2:
+                    n_on += 1
+            if n_on < min_selected:
+                out += err_text + "\n"
+                continue
             break
         var n = 0
         for s in selected:
