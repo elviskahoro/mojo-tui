@@ -4,7 +4,11 @@ interspersed default, definer no-option values, shorthand deprecation,
 
 from std.testing import TestSuite, assert_equal, assert_true, assert_false
 
-from tui.pflag import ErrorHandling, FlagRef, FlagSet, NormalizerKind
+from std.collections import Dict
+
+from tui.binding import Binding
+from tui.pflag import ErrorHandling, Flag, FlagRef, FlagSet, NormalizerKind
+from tui.pflag.values import BoolValue, FlagValue
 
 
 def _set() -> FlagSet:
@@ -162,6 +166,31 @@ def test_flg_062_shared_flag_two_sets() raises:
     assert_true(b.lookup("my_flag") != None)
     assert_true(a.lookup("my.flag") != None)
     assert_true(b.lookup("my-flag") != None)
+
+
+def test_flg_029_add_flag_keeps_caller_fields() raises:
+    """FLG-029: add_flag registers a pre-built Flag and keeps its
+    no_opt_def_val and hidden fields."""
+    var fs = _set()
+    var cell = Binding[Bool](False)
+    var flag = Flag(
+        "pre",
+        "p",
+        "pre-built",
+        FlagValue(BoolValue(cell.copy())),
+        "false",
+        False,
+        "true",
+        "",
+        True,
+        "",
+        Dict[String, List[String]](),
+    )
+    var fr = fs.add_flag(flag^)
+    assert_equal(fr[].no_opt_def_val, "true")
+    assert_true(fr[].hidden)
+    assert_true(fs.lookup("pre") != None)
+    assert_true(fs.shorthand_lookup("p") != None)
 
 
 def main() raises:
