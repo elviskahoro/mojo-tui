@@ -193,5 +193,88 @@ def test_flg_029_add_flag_keeps_caller_fields() raises:
     assert_true(fs.shorthand_lookup("p") != None)
 
 
+def test_flg_162_165_custom_value() raises:
+    """FLG-162: every `--v=1 -v2 -v 3` occurrence is a set call; FLG-163: a
+    bool-like custom value never takes the next token; FLG-164: a rejected
+    value's error text is kept verbatim; FLG-165: the tri-state example."""
+    var fs = _set()
+    var many = fs.custom("v", "", "list value", "v")
+    var err = fs.parse(["--v=1", "-v2", "-v", "3"])
+    assert_true(err == None)
+    assert_equal(len(many[1][]), 3)
+    assert_equal(many[1][][2], "3")
+
+    var tri = _set()
+    var allowed: List[String] = ["true", "false", "maybe"]
+    var t = tri.custom(
+        "tristate",
+        "false",
+        "tri-state",
+        "t",
+        allowed,
+        True,
+        "invalid tri-state",
+        "tristate",
+    )
+    assert_true(tri.parse(["--tristate=maybe"]) == None)
+    assert_equal(t[0][], "maybe")
+    var tri2 = _set()
+    var t2 = tri2.custom(
+        "tristate",
+        "false",
+        "tri-state",
+        "t",
+        allowed,
+        True,
+        "invalid tri-state",
+        "tristate",
+    )
+    assert_true(
+        tri2.parse(["--tristate", "x"]) == None
+    )  # bool-like: `x` is a positional
+    assert_equal(t2[0][], "true")
+    assert_equal(len(tri2.args()), 1)
+    var tri3 = _set()
+    var t3 = tri3.custom(
+        "tristate",
+        "false",
+        "tri-state",
+        "t",
+        allowed,
+        True,
+        "invalid tri-state",
+        "tristate",
+    )
+    assert_true(tri3.parse(["-t"]) == None)
+    assert_equal(t3[0][], "true")
+    var tri4 = _set()
+    var t4 = tri4.custom(
+        "tristate",
+        "false",
+        "tri-state",
+        "t",
+        allowed,
+        True,
+        "invalid tri-state",
+        "tristate",
+    )
+    assert_true(tri4.parse(["--tristate=false"]) == None)
+    assert_equal(t4[0][], "false")
+    var tri5 = _set()
+    _ = tri5.custom(
+        "tristate",
+        "false",
+        "tri-state",
+        "t",
+        allowed,
+        True,
+        "invalid tri-state",
+        "tristate",
+    )
+    var bad = tri5.parse(["--tristate=nope"])
+    assert_true(bad != None)
+    assert_true("invalid tri-state" in bad.value().message())
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
