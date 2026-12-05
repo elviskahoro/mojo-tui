@@ -143,5 +143,17 @@ def test_cob_175_usage_available_commands() raises:
     )
 
 
+def test_cob_249_help_command_group_id() raises:
+    """COB-249: set_help_command_group_id sets the stored id and the group of
+    the help command created afterwards."""
+    var t = _runnable_tree()
+    t.set_help_command_group_id(t.root(), "g1")
+    assert_equal(t.node(t.root())[].help_command_group_id, "g1")
+    t.init_default_help_cmd(t.root())
+    var hid = t.node(t.root())[].help_command
+    assert_equal(t.node(hid)[].cmd.group_id, "g1")
+    assert_equal(t.node(hid)[].cmd.short, "Help about any command")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
