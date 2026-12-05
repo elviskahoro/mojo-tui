@@ -227,6 +227,9 @@ def test_app_error_pages() raises:
         ["login", "--user", "u", "--token", "t", "--cert", "c.pem"],
         "err-required-together.golden",
     )
+    _expect_err(["zzz"], "err-unknown-command-nosuggest.golden")
+    _expect_err(["pi"], "err-unknown-command-prefix.golden")
+    _expect_err(["sevre"], "err-unknown-command-suggest.golden")
     _expect_err(["fail"], "err-runtime-long.golden")
     _expect_err(["fail-multiline"], "err-runtime-multiline.golden")
     _expect_err(["fail-usage"], "err-runtime-usage-prefix.golden")
