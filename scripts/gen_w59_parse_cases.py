@@ -76,6 +76,7 @@ AVAILABLE_KINDS = {
     "ip",
     "ipMask",
     "stringSlice",
+    "tristate",
 }
 
 # Hand-written D6 tests; do not also emit their upstream rows.
@@ -105,6 +106,7 @@ ZERO_DEFAULT = {
     "ip": "",
     "ipMask": "",
     "stringSlice": "",
+    "tristate": "false",
 }
 
 
