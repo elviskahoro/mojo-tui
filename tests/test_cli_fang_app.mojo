@@ -132,12 +132,28 @@ def _app() raises -> CommandTree[NoState]:
     tree.mark_flags_mutually_exclusive(lid, [String("json"), String("yaml")])
     tree.mark_flags_required_together(lid, [String("cert"), String("key")])
 
-    _ = _cmd(tree, root, "fail", "returns a long non-usage error")
-    _ = _cmd(tree, root, "fail-multiline", "returns a multi-line error")
-    _ = _cmd(
-        tree, root, "fail-usage", "returns a user error that looks like a usage error"
-    )
-    _ = _cmd(tree, root, "fail-empty", "returns an empty error message")
+    var fails: List[String] = ["fail", "fail-multiline", "fail-usage", "fail-empty"]
+    var shorts: List[String] = [
+        "returns a long non-usage error",
+        "returns a multi-line error",
+        "returns a user error that looks like a usage error",
+        "returns an empty error message",
+    ]
+    var msgs: List[String] = [
+        (
+            "something went wrong while doing the thing that was requested; the remote"
+            " server answered with status 503 and asked us to retry later"
+        ),
+        "error: first line\nsecond line of details\n\tindented third line",
+        'invalid argument "x": must be a number',
+        "",
+    ]
+    for i in range(4):
+        var c = Command[NoState](fails[i])
+        c.short = shorts[i]
+        c.hooks.run = "print"
+        c.run_error = msgs[i]
+        _ = tree.add_command(root, c^)
     return tree^
 
 
@@ -179,6 +195,41 @@ def test_app_help_pages() raises:
     assert_equal(o, _golden("help-db-migrate.golden"))
     _run(["login", "--help"], o, e)
     assert_equal(o, _golden("help-login.golden"))
+
+
+def _expect_err(args: List[String], golden: String) raises:
+    var o = String()
+    var e = String()
+    _run(args, o, e)
+    assert_equal(e, _golden(golden), golden)
+
+
+def test_app_error_pages() raises:
+    """Styled errors: validators, groups, parse errors, runtime errors."""
+    _expect_err(["db", "migrate", "1", "2"], "err-exact-args-too-many.golden")
+    _expect_err(["db", "migrate"], "err-exact-args.golden")
+    _expect_err(["one", "a", "b"], "err-max-args.golden")
+    _expect_err(["check", "a"], "err-min-args.golden")
+    _expect_err(["serve", "1", "2"], "err-range-args.golden")
+    _expect_err(["none", "x"], "err-no-args.golden")
+    _expect_err(["pick", "purple"], "err-only-valid-args.golden")
+    _expect_err(["--config"], "err-needs-arg-long.golden")
+    _expect_err(["-c"], "err-needs-arg-short.golden")
+    _expect_err(["--nope"], "err-unknown-flag.golden")
+    _expect_err(["-x"], "err-unknown-shorthand.golden")
+    _expect_err(["-Vx"], "err-unknown-shorthand-cluster.golden")
+    _expect_err(["login"], "err-required-flags.golden")
+    _expect_err(
+        ["login", "--user", "u", "--token", "t", "--json", "--yaml"],
+        "err-mutually-exclusive.golden",
+    )
+    _expect_err(
+        ["login", "--user", "u", "--token", "t", "--cert", "c.pem"],
+        "err-required-together.golden",
+    )
+    _expect_err(["fail"], "err-runtime-long.golden")
+    _expect_err(["fail-multiline"], "err-runtime-multiline.golden")
+    _expect_err(["fail-usage"], "err-runtime-usage-prefix.golden")
 
 
 def main() raises:
