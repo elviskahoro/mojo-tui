@@ -1,0 +1,15 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>bvbzdlo8k</task-id>
+<tool-use-id>toolu_015kh9XS9xTxTEzpb8ciAt63</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/bvbzdlo8k.output</output-file>
+<status>completed</status>
+<summary>Background command "git add -A src tests &amp;&amp; (timeout 590 /tmp/ship.sh "huh: line-based viewport for multi-line Select/MultiSelect options (FORM-114, 116, 122)" "huh: multi-line option viewport (FORM-114, 116, 122)" "Option rows now render one line per key line, indenting continuation lines under the first; the Select and MultiSelect viewports count lines and scroll the minimum to keep the cursor's whole range visible. Tested against multiline_h5_* goldens; wrap and paging goldens unchanged. Part of the huh port." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
