@@ -98,5 +98,29 @@ def test_flg_072_visit_covers_changed_only() raises:
     assert_equal(len(all_seen), 2)
 
 
+def test_flg_032_193_194_callback_flags() raises:
+    """FLG-032, FLG-193, FLG-194: func records every occurrence's value;
+    boolfunc takes `--flag` as "true"; both stringify to ""."""
+    var fs = _set()
+    var f = fs.func("flag1", "usage message", "f")
+    var b = fs.bool_func("flag2", "bool usage", "b")
+    var err = fs.parse(
+        ["--flag1", "a", "-f", "b", "--flag1=c", "--flag2", "-b", "--flag2=x"]
+    )
+    assert_true(err == None)
+    assert_equal(len(f[]), 3)
+    assert_equal(f[][0], "a")
+    assert_equal(f[][1], "b")
+    assert_equal(f[][2], "c")
+    assert_equal(len(b[]), 3)
+    assert_equal(b[][0], "true")
+    assert_equal(b[][1], "true")
+    assert_equal(b[][2], "x")
+    assert_equal(fs.lookup("flag1").value()[].def_value, "")
+    var usage = fs.flag_usages()
+    assert_true("-f, --flag1 value   usage message" in usage)
+    assert_true("-b, --flag2         bool usage" in usage)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

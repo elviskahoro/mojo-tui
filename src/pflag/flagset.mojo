@@ -52,6 +52,8 @@ from tui.pflag.values import (
     FlagValue,
     Kind,
     KBool,
+    KBoolFunc,
+    KFunc,
     KCount,
     KString,
     KInt,
@@ -1728,6 +1730,23 @@ struct FlagSet:
         var fr = self.add_var[KCount](cell, name, 0, usage, short)
         fr[].no_opt_def_val = "+1"
         return fr
+
+    def func(
+        mut self, name: String, usage: String, short: String = ""
+    ) raises -> Binding[List[String]]:
+        """FLG-032/193: records each value the flag is set to; no default."""
+        return self.add[KFunc](name, List[String](), usage, short)
+
+    def bool_func(
+        mut self, name: String, usage: String, short: String = ""
+    ) raises -> Binding[List[String]]:
+        """FLG-032/194: bool-like callback flag (`--flag` records "true")."""
+        var cell = self.add[KBoolFunc](name, List[String](), usage, short)
+        var maybe = self.lookup(name)
+        if maybe != None:
+            var fr = maybe[]
+            fr[].no_opt_def_val = "true"
+        return cell^
 
     def string(
         mut self, name: String, default_value: String, usage: String, short: String = ""
