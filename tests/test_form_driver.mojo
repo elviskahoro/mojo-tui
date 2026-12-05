@@ -1184,5 +1184,38 @@ def test_form_132_137_multiselect_limit_and_validation() raises:
     assert_equal(g.view(), _golden("multiselect/validation_error.stripped.golden"))
 
 
+def test_form_138_142_multiselect_filter_goldens() raises:
+    """FORM-110, 134, 138, 139, 142: `/` filters, enter sets the filter, a
+    toggle works on the filtered list, esc clears; Filterable(false) ignores
+    `/` (goldens filter_active_e, filter_set_e, filter_set_toggle,
+    filter_cleared, filterable_false/true_slash_B)."""
+    var f = _multi_form(0, 0)
+    f.key("/")
+    f.key("e")
+    assert_equal(f.view(), _golden("multiselect/filter_active_e.stripped.golden"))
+    f.key("enter")
+    assert_equal(f.view(), _golden("multiselect/filter_set_e.stripped.golden"))
+    f.key("x")
+    assert_equal(f.view(), _golden("multiselect/filter_set_toggle.stripped.golden"))
+    f.key("esc")
+    assert_equal(f.view(), _golden("multiselect/filter_cleared.stripped.golden"))
+    for on in range(2):
+        var opts: List[String] = ["Foo", "Bar", "Baz"]
+        var g = List[FormField]()
+        var mf = FormField.multiple("k", opts)
+        mf.title = "Which one?"
+        mf.no_filter = on == 0
+        g.append(mf^)
+        var gs = List[List[FormField]]()
+        gs.append(g^)
+        var form = Form(gs^)
+        form.key("/")
+        form.key("B")
+        var name = "multiselect/filterable_false_slash_B.stripped.golden"
+        if on == 1:
+            name = "multiselect/filterable_true_slash_B.stripped.golden"
+        assert_equal(form.view(), _golden(name))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
