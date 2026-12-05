@@ -50,7 +50,7 @@ def test_form_096_text_prev_validates() raises:
 
 
 def test_form_084_blur_validates() raises:
-    """FORM-084/100: blur validates into err."""
+    """FORM-084, FORM-100: blur validates into err."""
     var f = TextFieldState()
     f.max_len = 2
     f.focus()

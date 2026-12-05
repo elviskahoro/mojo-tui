@@ -19,7 +19,7 @@ def grp(skips: List[Bool]) -> NavGroup:
 
 
 def test_form_035_skips_hidden_groups() raises:
-    """FORM-035/037: next/prev land on non-hidden groups; all hidden submits."""
+    """FORM-035, FORM-037: next/prev land on non-hidden groups; all hidden submits."""
     var gs = List[NavGroup]()
     gs.append(grp([False]))
     var h = grp([False])
@@ -78,7 +78,7 @@ def test_form_041_init_steps_off_skip() raises:
 
 
 def test_form_018_empty_and_040() raises:
-    """FORM-018/040: zero groups complete; all-empty groups complete on next."""
+    """FORM-018, FORM-040: zero groups complete; all-empty groups complete on next."""
     var f = FormNav(List[NavGroup]())
     assert_false(f.init())
     assert_equal(f.state, STATE_COMPLETED)
@@ -91,7 +91,7 @@ def test_form_018_empty_and_040() raises:
 
 
 def test_form_045_positions() raises:
-    """FORM-045/046: first/last non-skippable field, non-hidden groups."""
+    """FORM-045, FORM-046: first/last non-skippable field, non-hidden groups."""
     var gs = List[NavGroup]()
     var h = grp([False])
     h.hidden = True
@@ -110,7 +110,7 @@ def test_form_045_positions() raises:
 
 
 def test_form_025_quit_and_027() raises:
-    """FORM-025/027: quit aborts; afterwards navigation is ignored."""
+    """FORM-025, FORM-027: quit aborts; afterwards navigation is ignored."""
     var gs = List[NavGroup]()
     gs.append(grp([False]))
     gs.append(grp([False]))
@@ -122,7 +122,7 @@ def test_form_025_quit_and_027() raises:
 
 
 def test_form_013_results_stored_on_next_only() raises:
-    """FORM-013/014: next stores under the key; prev does not; empty key ok."""
+    """FORM-013, FORM-014: next stores under the key; prev does not; empty key ok."""
     var gs = List[NavGroup]()
     var g = grp([False, False])
     g.keys[0] = "a"

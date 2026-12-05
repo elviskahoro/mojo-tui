@@ -1,4 +1,4 @@
-"""COB-184/185: the template engine subset."""
+"""COB-184, COB-185: the template engine subset."""
 
 from std.collections import Dict
 from std.testing import TestSuite, assert_equal

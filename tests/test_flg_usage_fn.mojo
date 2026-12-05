@@ -1,4 +1,4 @@
-"""FLG-006/131: the storable usage callback kinds."""
+"""FLG-006, FLG-131: the storable usage callback kinds."""
 
 from std.testing import TestSuite, assert_equal
 

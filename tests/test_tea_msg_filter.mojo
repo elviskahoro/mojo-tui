@@ -1,4 +1,4 @@
-"""RT-097/098 / #126: filters as closed data kinds."""
+"""RT-097, RT-098 / #126: filters as closed data kinds."""
 
 from std.testing import TestSuite, assert_equal, assert_true
 

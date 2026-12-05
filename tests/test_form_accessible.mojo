@@ -91,7 +91,7 @@ def test_form_154_note_and_multiselect() raises:
 
 
 def test_form_202_multi_group() raises:
-    """FORM-202/204: every field in order, blank line after each."""
+    """FORM-202, FORM-204: every field in order, blank line after each."""
     var fs = List[AccessibleField]()
     var n = AccessibleField(FIELD_NOTE, "Welcome")
     n.description = "Accessible mode asks every field."
@@ -166,7 +166,7 @@ def test_form_172_filepicker() raises:
 
 
 def test_form_205_209_validators_in_prompts() raises:
-    """FORM-173/174/177/205/209: not-empty retry, raw-line validation, and
+    """FORM-173, FORM-174, FORM-177, FORM-205, FORM-209: not-empty retry, raw-line validation, and
     the Input vs Text order of validator and limit."""
     var o = String()
     var r = LineReader("\n  Ada  \n")

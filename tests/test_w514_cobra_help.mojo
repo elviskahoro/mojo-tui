@@ -1,4 +1,4 @@
-"""COB-170/172/173/174: default usage and help rendering against
+"""COB-170, COB-172, COB-173, COB-174: default usage and help rendering against
 tests/goldens/cobra/{usage,help}/<fixture>/<command>.golden.
 
 Cases whose fixture needs flag kinds not yet in the W5.12 fixture data are
@@ -53,7 +53,7 @@ def _fixture(name: String) raises -> Fixture:
 
 
 def test_cob_172_usage_goldens() raises:
-    """COB-172/174: UsageString on a fresh tree equals the golden."""
+    """COB-172, COB-174: UsageString on a fresh tree equals the golden."""
     var c = w514_cases()
     var ran = 0
     for i in range(0, len(c), 4):
@@ -71,7 +71,7 @@ def test_cob_172_usage_goldens() raises:
 
 
 def test_cob_173_help_goldens() raises:
-    """COB-170/173/187: stdout of `<path> --help` equals the golden (cases
+    """COB-170, COB-173, COB-187: stdout of `<path> --help` equals the golden (cases
     that also wrote stderr or errored carry a trailer and are skipped)."""
     var c = w514_cases()
     var ran = 0

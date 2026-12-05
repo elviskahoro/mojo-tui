@@ -6,7 +6,7 @@ from tui.huh.layout import Layout, LAYOUT_DEFAULT
 
 
 def test_form_007_group_widths() raises:
-    """FORM-007/030: columns and grid divide the width."""
+    """FORM-007, FORM-030: columns and grid divide the width."""
     assert_equal(Layout().group_width(100), 100)
     assert_equal(Layout.stack().group_width(100), 100)
     assert_equal(Layout.columns_of(3).group_width(100), 33)

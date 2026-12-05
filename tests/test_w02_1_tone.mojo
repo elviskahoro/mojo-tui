@@ -237,7 +237,7 @@ def test_w02_1_tone_030_to_035_predicate_matrix() raises:
 
 
 def test_w02_1_tone_040_to_045_name_from_hex() raises:
-    # TONE-040/041/042/044: the 180 name_from_hex.json golden cases —
+    # TONE-040, TONE-041, TONE-042, TONE-044: the 180 name_from_hex.json golden cases —
     # canonical match, case-insensitive, '#'+exactly 6 bytes required,
     # unmatched hex "".
     var cases = golden_name_from_hex()

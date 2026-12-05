@@ -448,7 +448,7 @@ def test_w12_term_030_poll2_backend_elsewhere() raises:
 
 def test_w12_reader_wires_terminal_input_thread() raises:
     # The W1.1 Terminal now blocks its input thread in the W1.2 reader and
-    # stops it through Cancel (TERM-022/024). Restart regression: before
+    # stops it through Cancel (TERM-022, TERM-024). Restart regression: before
     # the reader, the stop-wake byte stayed in the pipe and killed the
     # restarted input thread instantly; now start() re-arms a fresh
     # reader (TERM-023) and input keeps flowing after a restart.

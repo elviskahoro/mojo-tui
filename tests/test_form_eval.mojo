@@ -6,7 +6,7 @@ from tui.huh.eval import Eval, hash_bindings
 
 
 def test_form_060_hash_gate() raises:
-    """FORM-059/060/061: no fn never updates; none-hash is non-zero."""
+    """FORM-059, FORM-060, FORM-061: no fn never updates; none-hash is non-zero."""
     var e = Eval(1)
     var h = hash_bindings(List[String]())
     assert_true(h != 0)

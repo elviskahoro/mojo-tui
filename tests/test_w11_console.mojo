@@ -179,7 +179,7 @@ def test_w11_term_004_console_defaults_to_stdio() raises:
     assert_true(con.getenv("PATH").byte_length() > 0)
 
 
-# ---- TERM-001/002/003: MakeRaw / Restore ----------------------------------
+# ---- TERM-001, TERM-002, TERM-003: MakeRaw / Restore ----------------------------------
 
 
 def test_w11_term_001_make_raw_rejects_non_terminal() raises:
@@ -280,7 +280,7 @@ def test_w11_term_006_get_winsize_reports_cells_and_pixels() raises:
     fd_close(slave)
 
 
-# ---- TERM-009/010: hard tabs / backspace capabilities --------------------
+# ---- TERM-009, TERM-010: hard tabs / backspace capabilities --------------------
 
 
 def test_w11_term_009_hard_tabs_follow_tabdly() raises:
@@ -375,7 +375,7 @@ def test_w11_term_014_start_wraps_raw_mode_failure() raises:
     fd_close(w)
 
 
-# ---- TERM-015/016: initial and resize size events -------------------------
+# ---- TERM-015, TERM-016: initial and resize size events -------------------------
 
 
 def test_w11_term_015_initial_size_events_only_when_positive() raises:
@@ -442,7 +442,7 @@ def test_w11_term_016_resize_reemits_size_events() raises:
     fd_close(slave)
 
 
-# ---- TERM-017/019: Start output bytes -------------------------------------
+# ---- TERM-017, TERM-019: Start output bytes -------------------------------------
 
 
 def test_w11_term_017_start_writes_restore_then_decrqm_2027() raises:
@@ -513,7 +513,7 @@ def test_w11_term_018_mode_report_values_gate_grapheme_width() raises:
     fd_close(slave)
 
 
-# ---- TERM-020/021: read buffering and escape timeout ----------------------
+# ---- TERM-020, TERM-021: read buffering and escape timeout ----------------------
 
 
 def test_w11_term_020_reads_are_private_copies() raises:
@@ -568,7 +568,7 @@ def test_w11_term_021_incomplete_bytes_expire_at_timeout() raises:
     fd_close(slave)
 
 
-# ---- TERM-022/023/024/025: Stop / restart / SendEvent ---------------------
+# ---- TERM-022, TERM-023, TERM-024, TERM-025: Stop / restart / SendEvent ---------------------
 
 
 def test_w11_term_022_stop_safe_before_start_and_idempotent() raises:

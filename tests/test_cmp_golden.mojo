@@ -1,7 +1,7 @@
 """D16 golden conformance for the bubbles ports: Go duration strings
-(CMP-TMR-008), timer (CMP-TMR-001/002/004/005/009), stopwatch
-(CMP-SW-003..006), spinner (CMP-SPN-001/003/004/006), paginator
-(CMP-PAG-003/005/007/008/009). Expectations come from
+(CMP-TMR-008), timer (CMP-TMR-001, TMR-002, TMR-004, TMR-005, TMR-009), stopwatch
+(CMP-SW-003..006), spinner (CMP-SPN-001, SPN-003, SPN-004, SPN-006), paginator
+(CMP-PAG-003, PAG-005, PAG-007, PAG-008, PAG-009). Expectations come from
 tests/goldens/bubbles via tools/bubbles/gen_golden_data.py."""
 
 from std.testing import TestSuite, assert_equal, assert_true

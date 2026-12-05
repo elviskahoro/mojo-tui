@@ -54,7 +54,7 @@ def test_cli_020_021_version() raises:
 
 
 def test_cli_005_help_and_errors() raises:
-    """CLI-005/007/191: styled help on --help, styled error on stderr."""
+    """CLI-005, CLI-007, CLI-191: styled help on --help, styled error on stderr."""
     var o = String()
     var e = String()
     var s = Settings()
@@ -88,7 +88,7 @@ def test_cli_061_without_completions() raises:
 
 
 def test_cli_196_custom_error_handler() raises:
-    """CLI-196/197: the template fully replaces the styled error."""
+    """CLI-196, CLI-197: the template fully replaces the styled error."""
     var o = String()
     var e = String()
     var s = Settings()
