@@ -88,6 +88,15 @@ struct ColorProfileMsg(Copyable, Movable):
     var profile: Int
 
 
+def profile_after_capability(profile: Int, capability: String) -> Int:
+    """RT-103: a CapabilityMsg "RGB" or "Tc" upgrades the profile to
+    TrueColor; anything else (or already TrueColor) leaves it alone. The
+    caller sends a ColorProfileMsg when the result differs."""
+    if (capability == "RGB" or capability == "Tc") and profile != 5:
+        return 5  # PROFILE_TRUE_COLOR
+    return profile
+
+
 @fieldwise_init
 struct KeyboardEnhancementsMsg(Copyable, Movable):
     """RT-108: the terminal's keyboard-enhancement flags (kitty bits
