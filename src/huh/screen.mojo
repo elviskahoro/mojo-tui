@@ -6,7 +6,7 @@ two spaces; lines pad to the form width, fields are separated by a blank
 row, and the help footer follows one empty line. Colour is not rendered.
 """
 
-from tui.huh.cellwidth import cell_width
+from tui.term.cellwidth import cell_width
 
 comptime ALIGN_LEFT = 0
 comptime ALIGN_CENTER = 1

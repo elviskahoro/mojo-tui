@@ -1,4 +1,4 @@
-"""tui.huh.cellwidth: display width with a fast path.
+"""tui.term.cellwidth: display width with a fast path.
 
 Building `WidthTables` is expensive, so text made only of printable Latin
 and a few known single-cell symbols (arrows, bullets, check mark, box bar)

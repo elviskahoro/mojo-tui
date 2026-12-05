@@ -7,7 +7,7 @@ Not yet: EXAMPLES, custom sections, multi-line descriptions, colour.
 """
 
 from tui.fang.errors import title_first_word
-from tui.term.width import WidthTables, string_width
+from tui.term.cellwidth import cell_width
 
 
 struct CmdRow(Copyable, Movable):
@@ -140,21 +140,21 @@ def _flag_key(f: FlagRow) -> String:
     return "--" + f.name
 
 
-def _row(key: String, desc: String, space: Int, t: WidthTables) -> String:
+def _row(key: String, desc: String, space: Int) -> String:
     if not ("\n" in desc):
-        return "    " + key + _spaces(space - string_width(t, key)) + desc + "\n"
+        return "    " + key + _spaces(space - cell_width(key)) + desc + "\n"
     # CLI-166: multi-line blocks are right-padded to the widest line and
     # continuation lines are indented to the description column.
     var lines = desc.split("\n")
     var widest = 0
     for l in lines:
-        widest = max(widest, string_width(t, String(l)))
+        widest = max(widest, cell_width(String(l)))
     var out = String()
     for i in range(len(lines)):
         var l = String(lines[i])
-        var padded = l + _spaces(widest - string_width(t, l))
+        var padded = l + _spaces(widest - cell_width(l))
         if i == 0:
-            out += "    " + key + _spaces(space - string_width(t, key)) + padded + "\n"
+            out += "    " + key + _spaces(space - cell_width(key)) + padded + "\n"
         else:
             out += _spaces(4 + space) + padded + "\n"
     return out
@@ -192,15 +192,15 @@ def example_lines(example: String) -> List[String]:
     return out^
 
 
-def _fit(s: String, width: Int, t: WidthTables) -> String:
+def _fit(s: String, width: Int) -> String:
     """Truncate to `width` cells with `…` as the tail (CLI-151), pad right."""
-    var w = string_width(t, s)
+    var w = cell_width(s)
     if w <= width:
         return s + _spaces(width - w)
     var out = String()
     var used = 0
     for cp in s.codepoint_slices():
-        var cw = string_width(t, String(cp))
+        var cw = cell_width(String(cp))
         if used + cw > width - 1:
             break
         out += cp
@@ -208,40 +208,39 @@ def _fit(s: String, width: Int, t: WidthTables) -> String:
     return out + "…" + _spaces(width - used - 1)
 
 
-def _block_line(content: String, cw: Int, t: WidthTables) -> String:
-    return "    " + _fit(content, cw, t) + "  \n"
+def _block_line(content: String, cw: Int) -> String:
+    return "    " + _fit(content, cw) + "  \n"
 
 
 def render_help(m: HelpModel, width: Int) -> String:
-    var t = WidthTables()
     var out = String()
     if m.description != "":
         out += "\n"
         for raw in m.description.split("\n"):
             var ln = "  " + String(raw)
-            out += ln + _spaces(width - string_width(t, ln)) + "\n"
+            out += ln + _spaces(width - cell_width(ln)) + "\n"
     # USAGE (+ EXAMPLES): one shared block width (CLI-147/150)
     var usage = usage_line(m.use, m.has_available_subs, m.has_flags)
     var ex = example_lines(m.examples) if m.examples != "" else List[String]()
-    var max_w = string_width(t, usage)
+    var max_w = cell_width(usage)
     for l in ex:
-        max_w = max(max_w, string_width(t, l))
+        max_w = max(max_w, cell_width(l))
     var cw = min(width - 8, max_w)
     out += _title("usage")
-    out += _block_line(usage, cw, t)
+    out += _block_line(usage, cw)
     if len(ex) > 0:
         out += _title("examples")
         for l in ex:
-            out += _block_line(l, cw, t)
+            out += _block_line(l, cw)
     # shared column width (CLI-165)
     var space = 10
     for c in m.commands:
-        space = max(space, string_width(t, c.key) + 2)
+        space = max(space, cell_width(c.key) + 2)
     for f in m.flags:
-        space = max(space, string_width(t, _flag_key(f)) + 2)
+        space = max(space, cell_width(_flag_key(f)) + 2)
     for sec in m.sections:
         for nm in sec.item_names:
-            space = max(space, string_width(t, nm) + 2)
+            space = max(space, cell_width(nm) + 2)
     # COMMANDS: default group then user groups
     var ids = List[String]()
     var titles = List[String]()
@@ -256,21 +255,21 @@ def render_help(m: HelpModel, width: Int) -> String:
         for c in m.commands:
             if c.group_id == ids[g]:
                 any = True
-                rows += _row(c.key, title_first_word(c.short), space, t)
+                rows += _row(c.key, title_first_word(c.short), space)
         if any:
             out += _title(titles[g]) + rows
     if len(m.flags) > 0:
         out += _title("flags")
         for f in m.flags:
-            out += _row(_flag_key(f), _flag_desc(f), space, t)
+            out += _row(_flag_key(f), _flag_desc(f), space)
     for sec in m.sections:
         if len(sec.item_names) == 0 and sec.text == "":
             continue
         out += _title(sec.title)
         for i in range(len(sec.item_names)):
-            out += _row(sec.item_names[i], sec.item_descs[i], space, t)
+            out += _row(sec.item_names[i], sec.item_descs[i], space)
         if sec.text != "":
             var ln = "    " + sec.text
-            out += ln + _spaces(width - string_width(t, ln)) + "\n"
+            out += ln + _spaces(width - cell_width(ln)) + "\n"
     out += "\n"
     return out
