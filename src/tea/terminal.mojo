@@ -35,6 +35,7 @@ from std.memory import Pointer, stack_allocation
 from std.sys import CompilationTarget
 from std.time import perf_counter_ns
 
+from tui.gocompat.hexb64 import base64_std_encode
 from tui.term.renderer import TerminalRenderer
 from tui.term.tty import (
     TermiosState,
@@ -755,3 +756,32 @@ def exec_process(
         exit_signal=result.exit_signal,
         error=restore_err,
     )
+
+
+# ---------------------------------------------------------------------------
+# OSC 52 clipboard sequences (RT-109, RT-110)
+# ---------------------------------------------------------------------------
+
+
+def _osc52(selection: String, payload: String) -> String:
+    return "\x1b]52;" + selection + ";" + payload + "\x07"
+
+
+def set_clipboard_seq(s: String) -> String:
+    """RT-109: write `s` to the system clipboard ('c')."""
+    return _osc52("c", base64_std_encode(List[UInt8](s.as_bytes())))
+
+
+def set_primary_clipboard_seq(s: String) -> String:
+    """RT-109: write `s` to the primary selection ('p')."""
+    return _osc52("p", base64_std_encode(List[UInt8](s.as_bytes())))
+
+
+def read_clipboard_seq() -> String:
+    """RT-110: query the system clipboard; the reply is a ClipboardMsg."""
+    return _osc52("c", "?")
+
+
+def read_primary_clipboard_seq() -> String:
+    """RT-110: query the primary selection."""
+    return _osc52("p", "?")
