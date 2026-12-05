@@ -396,5 +396,26 @@ def test_columns_layout_goldens() raises:
     )
 
 
+def test_stack_and_grid_goldens() raises:
+    """FORM-197/199: stack of all groups, grid pages."""
+    var f = _layout_form()
+    assert_equal(f.view_stack(), _golden("layouts/stack_01_group1.stripped.golden"))
+    assert_equal(
+        f.view_grid(2, 2), _golden("layouts/grid2x2_01_group1.stripped.golden")
+    )
+    f.key("enter")
+    f.key("enter")
+    assert_equal(f.view_stack(), _golden("layouts/stack_03_group2.stripped.golden"))
+    assert_equal(
+        f.view_grid(2, 2), _golden("layouts/grid2x2_03_group2.stripped.golden")
+    )
+    f.key("enter")
+    f.key("enter")
+    f.key("enter")
+    f.key("enter")
+    assert_equal(f.nav.index, 3)
+    assert_equal(f.view_grid(1, 3, 80).byte_length() > 0, True)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
