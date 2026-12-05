@@ -72,10 +72,7 @@ def input_lines(
     """Title, description, then the prompt line (inline: one row)."""
     var out = List[String]()
     if inline:
-        var s = title
-        if description != "":
-            s += (" " if s != "" else "") + description
-        out.append(s + (" " if s != "" else "") + prompt + text)
+        out.append(title + description + prompt + text)
         return out^
     if title != "":
         out.append(title)
