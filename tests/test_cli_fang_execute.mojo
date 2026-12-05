@@ -4,7 +4,7 @@ from std.os import setenv, unsetenv
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.cobra import Command, CommandTree, NoState, Sink
-from tui.fang.execute import Settings, execute
+from tui.fang.execute import Settings, execute, fang_width
 from tui.fang.help import HelpSection
 
 comptime G = "tests/goldens/fang/"
@@ -121,6 +121,18 @@ def test_cli_010_027_042_060_default_help_rows() raises:
     assert_true("Version for simple" in o)
     assert_true("completion [command]" in o)
     assert_true(not ("    man " in o))
+
+
+def test_cli_140_width_env() raises:
+    """CLI-140: __FANG_TEST_WIDTH wins when set; non-numeric means 0; unset
+    falls back to 120."""
+    _ = unsetenv("__FANG_TEST_WIDTH")
+    assert_equal(fang_width(), 120)
+    _ = setenv("__FANG_TEST_WIDTH", "45", True)
+    assert_equal(fang_width(), 45)
+    _ = setenv("__FANG_TEST_WIDTH", "abc", True)
+    assert_equal(fang_width(), 0)
+    _ = unsetenv("__FANG_TEST_WIDTH")
 
 
 def main() raises:
