@@ -32,13 +32,12 @@ PanicOnError, FLG-132's usage-before-message ordering) run in
 scripts/test.sh through cmd/pflagproc against process/*.json — see the
 `pflag process golden checks` block there.
 
-Deferred (W5.10 kinds, see docs/decisions/w5-9-pflag-parser.md): every
-parse case needing float/duration/ip/bytes/time/slice/map/func/tristate
-values (listed by the generator), the fuzz/*.json differential rows
-(their 12-flag set needs those kinds), and TestHelp/usage rows that need
-a custom Usage callback (UsageFn is not storable on this toolchain —
-W5.8 adaptation #1). The process-global FLG-260/FLG-262 goldens
-(global_*) land with W5.11.
+Still skipped by the generator (listed when it runs): parse cases that need
+the callback log of func/boolfunc flags, a custom int value (`0x10`), the
+tristate ParseBool normalisation or the flagvar list value, and TestHelp/usage
+rows that need a custom Usage callback (UsageFn is not storable on this
+toolchain, W5.8 adaptation #1). The fuzz/*.json differential rows run in
+tests/test_flg_fuzz.mojo; the process goldens run from scripts/test.sh.
 """
 
 from std.collections import List
