@@ -1350,6 +1350,29 @@ struct StringToIntValue[is64: Bool](Copyable, Movable, Value):
 # Closed union + kind tag (10 §3.2, FLG-281)
 # ---------------------------------------------------------------------------
 
+
+@fieldwise_init
+struct FuncValue[is_bool: Bool](Copyable, Movable, Value):
+    """`func` / `boolfunc` (func.go, bool_func.go; FLG-032, 193, 194): every
+    `set` is recorded in `cell` (the callback stand-in); `string()` is ""."""
+
+    var cell: Binding[List[String]]
+
+    def set(self, text: String) raises:
+        var cur = self.cell.get()
+        cur.append(text)
+        self.cell[] = cur^
+
+    def value_string(self) raises -> String:
+        return ""
+
+    def type_name(self) -> String:
+        return "boolfunc" if Self.is_bool else "func"
+
+    def is_bool_flag(self) -> Bool:
+        return Self.is_bool
+
+
 comptime FlagValue = Variant[
     BoolValue,
     CountValue,
@@ -1388,6 +1411,8 @@ comptime FlagValue = Variant[
     StringToStringValue,
     StringToIntValue[False],
     StringToIntValue[True],
+    FuncValue[False],
+    FuncValue[True],
 ]
 
 
@@ -1434,6 +1459,8 @@ struct ValueKind(Copyable, ImplicitlyCopyable, Movable):
     comptime STRING_TO_STRING = ValueKind(34)
     comptime STRING_TO_INT = ValueKind(35)
     comptime STRING_TO_INT64 = ValueKind(36)
+    comptime FUNC = ValueKind(37)
+    comptime BOOLFUNC = ValueKind(38)
 
     def __eq__(self, other: ValueKind) -> Bool:
         return self._v == other._v
@@ -1512,6 +1539,10 @@ struct ValueKind(Copyable, ImplicitlyCopyable, Movable):
             return "stringToString"
         if self == ValueKind.STRING_TO_INT:
             return "stringToInt"
+        if self == ValueKind.FUNC:
+            return "func"
+        if self == ValueKind.BOOLFUNC:
+            return "boolfunc"
         return "stringToInt64"
 
 
@@ -1589,6 +1620,10 @@ def fv_kind(v: FlagValue) -> ValueKind:
         return ValueKind.STRING_TO_STRING
     if v.isa[StringToIntValue[False]]():
         return ValueKind.STRING_TO_INT
+    if v.isa[FuncValue[False]]():
+        return ValueKind.FUNC
+    if v.isa[FuncValue[True]]():
+        return ValueKind.BOOLFUNC
     return ValueKind.STRING_TO_INT64
 
 
@@ -1666,6 +1701,10 @@ def fv_set(ref v: FlagValue, text: String) raises:
         v.unsafe_get[StringToStringValue]().set(text)
     elif v.isa[StringToIntValue[False]]():
         v.unsafe_get[StringToIntValue[False]]().set(text)
+    elif v.isa[FuncValue[False]]():
+        v.unsafe_get[FuncValue[False]]().set(text)
+    elif v.isa[FuncValue[True]]():
+        v.unsafe_get[FuncValue[True]]().set(text)
     else:
         v.unsafe_get[StringToIntValue[True]]().set(text)
 
@@ -1744,6 +1783,8 @@ def fv_string(v: FlagValue) raises -> String:
         return v.unsafe_get[StringToStringValue]().value_string()
     if v.isa[StringToIntValue[False]]():
         return v.unsafe_get[StringToIntValue[False]]().value_string()
+    if v.isa[FuncValue[False]]() or v.isa[FuncValue[True]]():
+        return ""
     return v.unsafe_get[StringToIntValue[True]]().value_string()
 
 
@@ -1821,6 +1862,10 @@ def fv_type_name(v: FlagValue) -> String:
         return v.unsafe_get[StringToStringValue]().type_name()
     if v.isa[StringToIntValue[False]]():
         return v.unsafe_get[StringToIntValue[False]]().type_name()
+    if v.isa[FuncValue[False]]():
+        return "func"
+    if v.isa[FuncValue[True]]():
+        return "boolfunc"
     return v.unsafe_get[StringToIntValue[True]]().type_name()
 
 
@@ -1828,7 +1873,7 @@ def fv_is_bool_flag(v: FlagValue) -> Bool:
     """Go `IsBoolFlag()` (drives FLG-027 and short-form parsing)."""
     if v.isa[BoolValue]():
         return v.unsafe_get[BoolValue]().is_bool_flag()
-    return False
+    return v.isa[FuncValue[True]]()
 
 
 def fv_append(ref v: FlagValue, text: String) raises:
@@ -2849,3 +2894,45 @@ struct KStringToInt64(Kind):
     @staticmethod
     def current(v: FlagValue) raises -> Dict[String, Int]:
         return v.unsafe_get[StringToIntValue[True]]().cell.get()
+
+
+struct KFunc(Kind):
+    comptime Native = List[String]
+    comptime TYPE_NAME = "func"
+
+    @staticmethod
+    def make_value(var cell: Binding[List[String]]) -> FlagValue:
+        return FlagValue(FuncValue[False](cell^))
+
+    @staticmethod
+    def zero() raises -> List[String]:
+        return List[String]()
+
+    @staticmethod
+    def render(value: List[String]) raises -> String:
+        return ""
+
+    @staticmethod
+    def current(v: FlagValue) raises -> List[String]:
+        return v.unsafe_get[FuncValue[False]]().cell[].copy()
+
+
+struct KBoolFunc(Kind):
+    comptime Native = List[String]
+    comptime TYPE_NAME = "boolfunc"
+
+    @staticmethod
+    def make_value(var cell: Binding[List[String]]) -> FlagValue:
+        return FlagValue(FuncValue[True](cell^))
+
+    @staticmethod
+    def zero() raises -> List[String]:
+        return List[String]()
+
+    @staticmethod
+    def render(value: List[String]) raises -> String:
+        return ""
+
+    @staticmethod
+    def current(v: FlagValue) raises -> List[String]:
+        return v.unsafe_get[FuncValue[True]]().cell[].copy()
