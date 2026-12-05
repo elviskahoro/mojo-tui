@@ -438,3 +438,59 @@ def write_fd(fd: Int, s: String) raises:
     dealloc(a^)
     if w < 0:
         raise Error("cobra: fd write failed")
+
+
+# ---------------------------------------------------------------------------
+# Completion helpers (COB-297, COB-300)
+# ---------------------------------------------------------------------------
+
+
+def completion_with_desc(completion: String, description: String) -> String:
+    """COB-297: `c + "\\t" + d`."""
+    return completion + "\t" + description
+
+
+def comp_debug_message(msg: String) -> String:
+    """COB-293/300: the text CompDebug emits."""
+    return "[Debug] " + msg
+
+
+def comp_error_message(msg: String) -> String:
+    """COB-293/300: CompError is CompDebug of `[Error] msg` (so both
+    prefixes show)."""
+    return comp_debug_message("[Error] " + msg)
+
+
+def comp_debug_to(path: String, msg: String, to_stderr: Bool) raises:
+    """COB-300: append to the debug file `path` when non-empty, and write to
+    stderr when `to_stderr`."""
+    var text = comp_debug_message(msg)
+    if path != "":
+        var old = String()
+        try:
+            with open(path, "r") as rf:
+                old = rf.read()
+        except:
+            pass
+        with open(path, "w") as wf:
+            wf.write(old + text)
+    if to_stderr:
+        write_fd(2, text)
+
+
+def comp_debug(msg: String, to_stderr: Bool) raises:
+    from std.os import getenv
+
+    comp_debug_to(getenv("BASH_COMP_DEBUG_FILE"), msg, to_stderr)
+
+
+def comp_debugln(msg: String, to_stderr: Bool) raises:
+    comp_debug(msg + "\n", to_stderr)
+
+
+def comp_error(msg: String) raises:
+    comp_debug("[Error] " + msg, True)
+
+
+def comp_errorln(msg: String) raises:
+    comp_debug("[Error] " + msg + "\n", True)
