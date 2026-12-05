@@ -248,6 +248,12 @@ struct Options(Copyable, Movable):
     var caller_long: Bool  # long instead of short formatter (LOG-152)
     var formatter: Int
     var fields: List[Value]
+    # LOG-050: reserved key names ("" = default time/level/caller/prefix/msg).
+    var timestamp_key: String
+    var level_key: String
+    var caller_key: String
+    var prefix_key: String
+    var message_key: String
 
     def __init__(out self):
         self.level = INFO
@@ -263,6 +269,11 @@ struct Options(Copyable, Movable):
         self.caller_long = False
         self.formatter = TEXT
         self.fields = List[Value]()
+        self.timestamp_key = String()
+        self.level_key = String()
+        self.caller_key = String()
+        self.prefix_key = String()
+        self.message_key = String()
 
 
 # ---------------------------------------------------------------------------
@@ -327,6 +338,11 @@ struct Logger(Copyable, Movable):
     var styles: Styles
     var profile: Profile
     var discard: Bool
+    var kt: String
+    var kl: String
+    var kc: String
+    var kp: String
+    var km: String
 
     def __init__(out self, kind: Int, opts: Options) raises:
         self.sink = ArcPointer(Sink(kind))
@@ -345,6 +361,11 @@ struct Logger(Copyable, Movable):
         self.caller_long = opts.caller_long
         self.formatter = opts.formatter
         self.fields = opts.fields.copy()
+        self.kt = opts.timestamp_key if opts.timestamp_key != "" else "time"
+        self.kl = opts.level_key if opts.level_key != "" else "level"
+        self.kc = opts.caller_key if opts.caller_key != "" else "caller"
+        self.kp = opts.prefix_key if opts.prefix_key != "" else "prefix"
+        self.km = opts.message_key if opts.message_key != "" else "msg"
         self.styles = default_styles()
         # LOG-025: detect from the descriptor and environment; a capture
         # buffer is not a tty, so ANSI is stripped.
@@ -537,10 +558,10 @@ struct Logger(Copyable, Movable):
                 if self.time_utc:
                     t = now_utc(t)
             if not go_time_is_zero(t):
-                r.append(v_str("time"))
+                r.append(v_str(self.kt))
                 r.append(v_time(t))
         if self.styles.has_level_style(level.value):  # LOG-010
-            r.append(v_str("level"))
+            r.append(v_str(self.kl))
             r.append(v_level(level))
         if self.report_caller and not no_caller:
             # LOG-043: gated on a known file, not on the formatted text.
@@ -557,13 +578,13 @@ struct Logger(Copyable, Movable):
                     c = long_caller_formatter(file, line, "")
                 else:
                     c = short_caller_formatter(file, line, "")
-                r.append(v_str("caller"))
+                r.append(v_str(self.kc))
                 r.append(v_str(c))
         if self.prefix != "":
-            r.append(v_str("prefix"))
+            r.append(v_str(self.kp))
             r.append(v_str(self.prefix))
         if msg.kind != K_NONE and msg.text != "":
-            r.append(v_str("msg"))
+            r.append(v_str(self.km))
             r.append(v_str(msg.text))
         for i in range(len(self.fields)):
             r.append(self.fields[i])
@@ -614,13 +635,13 @@ struct Logger(Copyable, Movable):
             var idx = i
             i += 2
             var piece = String()
-            if key == "time":
+            if key == self.kt:
                 if val.kind != K_TIME:
                     continue
                 piece = self.styles.timestamp.render(
                     go_time_format(self.time_format, val.time)
                 )
-            elif key == "level":
+            elif key == self.kl:
                 if val.kind != K_LEVEL:
                     continue
                 if not self.styles.has_level_style(val.level):
@@ -628,16 +649,16 @@ struct Logger(Copyable, Movable):
                 piece = self.styles.level_style(val.level).render()
                 if piece == "":
                     continue
-            elif key == "caller":
+            elif key == self.kc:
                 if val.kind != K_STR:
                     continue
                 var c = val.text
                 piece = self.styles.caller.render("<" + c + ">")
-            elif key == "prefix":
+            elif key == self.kp:
                 if val.kind != K_STR:
                     continue
                 piece = self.styles.prefix.render(val.text + ":")
-            elif key == "msg":
+            elif key == self.km:
                 piece = self.styles.message.render(val.text)
             else:
                 if key == "":
@@ -691,15 +712,15 @@ struct Logger(Copyable, Movable):
             var val = rec[i + 1]
             i += 2
             var vtext = String()
-            if key == "time":
+            if key == self.kt:
                 if val.kind != K_TIME:
                     continue
                 vtext = json_string(go_time_format(self.time_format, val.time))
-            elif key == "level":
+            elif key == self.kl:
                 if val.kind != K_LEVEL:
                     continue
                 vtext = json_string(val.text)
-            elif (key == "caller" or key == "prefix") and val.kind != K_STR:
+            elif (key == self.kc or key == self.kp) and val.kind != K_STR:
                 continue
             else:
                 vtext = val.json if val.json_ok else '"invalid value"'
@@ -722,9 +743,9 @@ struct Logger(Copyable, Movable):
             var val = rec[i + 1]
             i += 2
             var v = String()
-            if key == "time" and val.kind == K_TIME:
+            if key == self.kt and val.kind == K_TIME:
                 v = go_time_format(self.time_format, val.time)
-            elif key == "level" and val.kind == K_LEVEL:
+            elif key == self.kl and val.kind == K_LEVEL:
                 v = val.text
             else:
                 v = val.lf
