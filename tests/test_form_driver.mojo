@@ -1504,5 +1504,23 @@ def test_form_003_dumb_terminal() raises:
     assert_false(normal.accessible)
 
 
+def test_form_008_show_help_and_errors_reach_every_group() raises:
+    """FORM-008: the form-level toggles apply to all groups."""
+    var gs = List[List[FormField]]()
+    for _ in range(3):
+        var g = List[FormField]()
+        g.append(FormField.input("k"))
+        gs.append(g^)
+    var f = Form(gs^)
+    f.set_show_help(False)
+    f.set_show_errors(False)
+    for i in range(3):
+        assert_false(f.show_help[i])
+        assert_false(f.show_errors[i])
+    f.set_show_help(True)
+    assert_true(f.show_help[2])
+    assert_false(f.show_errors[2])
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
