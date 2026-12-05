@@ -30,6 +30,7 @@ from tui.huh.screen import (
     text_lines,
 )
 from tui.huh.validate import validate_min_length, validate_not_empty
+from tui.huh.eval import Eval, hash_bindings
 from tui.huh.multiselect import (
     ConfirmState,
     MS_NEXT_FIELD,
@@ -76,6 +77,13 @@ struct FormField(Copyable, Movable):
     var err_text: String  # message for select/multiselect/confirm validators
     var limit_hint: Int
     var rows: Int  # text field rows
+    var dyn_title: String  # `{name}` templates over form bindings (FORM-059)
+    var dyn_desc: String
+    var dyn_placeholder: String
+    var eval_title: Eval
+    var eval_desc: Eval
+    var eval_placeholder: Eval
+    var suggestions: Bool  # input shows the accept-suggestion help (FORM-075)
 
     def __init__(out self, kind: Int, key: String):
         self.kind = kind
@@ -87,6 +95,13 @@ struct FormField(Copyable, Movable):
         self.err_text = String()
         self.limit_hint = 0
         self.rows = 6
+        self.dyn_title = String()
+        self.dyn_desc = String()
+        self.dyn_placeholder = String()
+        self.eval_title = Eval(1)
+        self.eval_desc = Eval(2)
+        self.eval_placeholder = Eval(3)
+        self.suggestions = False
         self.text = TextFieldState()
         self.select = SelectState(List[String]())
         self.multi = MultiSelectState(List[String](), List[Bool]())
@@ -171,6 +186,8 @@ struct Form(Movable):
     var show_errors: List[Bool]
     var on_prefix: String  # multiselect prefixes of the active theme
     var off_prefix: String
+    var bindings: Dict[String, String]
+    var binding_order: List[String]
     var blurred_cursor: Bool  # multiselect cursor shown while blurred
 
     def __init__(out self, var groups: List[List[FormField]]):
@@ -192,6 +209,8 @@ struct Form(Movable):
         self.on_prefix = "✓ "
         self.off_prefix = "• "
         self.blurred_cursor = True
+        self.bindings = Dict[String, String]()
+        self.binding_order = List[String]()
         for _ in range(len(groups)):
             self.hides.append(HideCondition())
             self.titles.append(String())
@@ -202,6 +221,63 @@ struct Form(Movable):
         self.nav = FormNav(ngs^)
         self._sync()
         _ = self.nav.init()
+
+    def set_binding(mut self, name: String, value: String) raises:
+        """A named external value that dynamic properties read (FORM-059)."""
+        if name not in self.bindings:
+            self.binding_order.append(name)
+        self.bindings[name] = value
+        self._refresh_dynamic()
+
+    def _expand(self, template: String) raises -> String:
+        var out = template
+        for k in self.binding_order:
+            out = out.replace("{" + k + "}", self.bindings[k])
+        return out^
+
+    def _refresh_dynamic(mut self) raises:
+        """FORM-060..065: recompute a property only when the hash of the
+        bindings changed; results are cached per hash."""
+        var parts = List[String]()
+        for k in self.binding_order:
+            parts.append(self.bindings[k])
+        var h = hash_bindings(parts)
+        for gi in range(len(self.groups)):
+            for fi in range(len(self.groups[gi])):
+                if self.groups[gi][fi].dyn_title != "":
+                    self._refresh_one(gi, fi, 0, h)
+                if self.groups[gi][fi].dyn_desc != "":
+                    self._refresh_one(gi, fi, 1, h)
+                if self.groups[gi][fi].dyn_placeholder != "":
+                    self._refresh_one(gi, fi, 2, h)
+
+    def _refresh_one(mut self, gi: Int, fi: Int, which: Int, h: Int) raises:
+        var template = String()
+        if which == 0:
+            template = self.groups[gi][fi].dyn_title
+        elif which == 1:
+            template = self.groups[gi][fi].dyn_desc
+        else:
+            template = self.groups[gi][fi].dyn_placeholder
+        var value = self._expand(template)
+        if which == 0:
+            self.groups[gi][fi].eval_title.set_fn()
+            if self.groups[gi][fi].eval_title.should_update(h):
+                if self.groups[gi][fi].eval_title.begin_update(h):
+                    _ = self.groups[gi][fi].eval_title.apply(1, h, value)
+            self.groups[gi][fi].title = self.groups[gi][fi].eval_title.val
+        elif which == 1:
+            self.groups[gi][fi].eval_desc.set_fn()
+            if self.groups[gi][fi].eval_desc.should_update(h):
+                if self.groups[gi][fi].eval_desc.begin_update(h):
+                    _ = self.groups[gi][fi].eval_desc.apply(2, h, value)
+            self.groups[gi][fi].description = self.groups[gi][fi].eval_desc.val
+        else:
+            self.groups[gi][fi].eval_placeholder.set_fn()
+            if self.groups[gi][fi].eval_placeholder.should_update(h):
+                if self.groups[gi][fi].eval_placeholder.begin_update(h):
+                    _ = self.groups[gi][fi].eval_placeholder.apply(3, h, value)
+            self.groups[gi][fi].placeholder = self.groups[gi][fi].eval_placeholder.val
 
     def set_theme(mut self, name: String):
         """FORM-140 (from the themes goldens): only Charm uses `✓ `/`• `;
@@ -469,6 +545,7 @@ struct Form(Movable):
         if focused.kind == FF_CONFIRM:
             ctx.yes = focused.confirm.affirmative
             ctx.no = focused.confirm.negative
+        ctx.suggestions = focused.kind == FF_INPUT and focused.suggestions
         ctx.has_limit = focused.kind == FF_MULTI and focused.multi.limit > 0
         var hk = HF_NOTE
         if focused.kind == FF_INPUT:

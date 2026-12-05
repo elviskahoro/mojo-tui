@@ -516,5 +516,28 @@ def test_themes_reference_form() raises:
             )
 
 
+def test_dynamic_properties_goldens() raises:
+    """FORM-059..065, 074, 075, 077: titles, descriptions and placeholders
+    recomputed when a binding changes (dynamic/input_note_*)."""
+    var g = List[FormField]()
+    var inp = FormField.input("who")
+    inp.dyn_title = "Hello, {name}"
+    inp.dyn_placeholder = "placeholder for {name}"
+    inp.suggestions = True
+    g.append(inp^)
+    var note = FormField.note()
+    note.dyn_title = "Note for {name}"
+    note.dyn_desc = "about {name}"
+    g.append(note^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.set_binding("name", "Ada")
+    assert_equal(f.view(), _golden("dynamic/input_note_initial.stripped.golden"))
+    f.set_binding("name", "Grace")
+    f.key("Ad")
+    assert_equal(f.view(), _golden("dynamic/input_note_updated.stripped.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
