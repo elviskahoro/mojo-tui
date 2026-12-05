@@ -674,5 +674,31 @@ def test_accessible_password_and_timeout_errors() raises:
     assert_equal(out2, "")
 
 
+def test_accessible_filepicker_on_form() raises:
+    """FORM-172: existence, allowed types and the user validator, in that
+    order (filepicker_missing_then_ok / allowed_types / validator_last)."""
+    var g = List[FormField]()
+    var fp = FormField.filepicker("f")
+    fp.allowed_types = [String(".mojo")]
+    fp.reject_values = [String("src/huh/form.mojo")]
+    fp.err_text = "only main"
+    g.append(fp^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    var out = String()
+    _ = f.run_accessible(
+        "nope.mojo\npixi.toml\nsrc/huh/form.mojo\nsrc/huh/nav.mojo\n", out
+    )
+    assert_equal(
+        out,
+        (
+            "Choose a file: not a file\nChoose a file: cannot select: pixi.toml\n"
+            "Choose a file: only main\nChoose a file: \n"
+        ),
+    )
+    assert_equal(f.groups[0][0].value(), "src/huh/nav.mojo")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

@@ -33,6 +33,7 @@ from tui.huh.validate import validate_min_length, validate_not_empty
 from tui.huh.accessible import (
     LineReader,
     accessible_confirm,
+    accessible_filepicker,
     accessible_input,
     accessible_multiselect,
     accessible_note,
@@ -69,6 +70,7 @@ comptime FF_SELECT = 2
 comptime FF_MULTI = 3
 comptime FF_CONFIRM = 4
 comptime FF_TEXT = 5
+comptime FF_FILE = 6
 
 
 struct FormField(Copyable, Movable):
@@ -93,6 +95,8 @@ struct FormField(Copyable, Movable):
     var eval_placeholder: Eval
     var dyn_options: List[String]  # option templates, `{name}` slots
     var eval_options: Eval
+    var allowed_types: List[String]  # filepicker extensions
+    var reject_values: List[String]  # filepicker user validator (data)
     var echo_mode: Int  # 0 normal, 1 password, 2 none (FORM-085, 208)
     var height: Int  # select/multiselect field height (0 = natural)
     var suggestions: Bool  # input shows the accept-suggestion help (FORM-075)
@@ -117,6 +121,8 @@ struct FormField(Copyable, Movable):
         self.eval_options = Eval(4)
         self.height = 0
         self.echo_mode = 0
+        self.allowed_types = List[String]()
+        self.reject_values = List[String]()
         self.suggestions = False
         self.text = TextFieldState()
         self.select = SelectState(List[String]())
@@ -132,6 +138,10 @@ struct FormField(Copyable, Movable):
         var f = FormField(FF_TEXT, key)
         f.text = TextFieldState(TF_TEXT)
         return f^
+
+    @staticmethod
+    def filepicker(key: String) -> FormField:
+        return FormField(FF_FILE, key)
 
     @staticmethod
     def note() -> FormField:
@@ -154,7 +164,7 @@ struct FormField(Copyable, Movable):
         return FormField(FF_CONFIRM, key)
 
     def value(self) -> String:
-        if self.kind == FF_INPUT or self.kind == FF_TEXT:
+        if self.kind == FF_INPUT or self.kind == FF_TEXT or self.kind == FF_FILE:
             return self.text.value
         if self.kind == FF_SELECT:
             if self.select.value >= 0:
@@ -357,6 +367,16 @@ struct Form(Movable):
                         self.groups[gi][fi].text.min_len,
                         self.groups[gi][fi].text.max_len,
                         kind == FF_TEXT,
+                    )
+                elif kind == FF_FILE:
+                    self.groups[gi][fi].text.value = accessible_filepicker(
+                        out,
+                        rd,
+                        self.groups[gi][fi].title,
+                        self.groups[gi][fi].text.value,
+                        self.groups[gi][fi].allowed_types,
+                        self.groups[gi][fi].reject_values,
+                        self.groups[gi][fi].err_text,
                     )
                 elif kind == FF_CONFIRM:
                     self.groups[gi][fi].confirm.value = accessible_confirm(
