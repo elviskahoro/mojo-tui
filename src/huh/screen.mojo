@@ -92,6 +92,7 @@ def render_screen(
     width: Int = 80,
     header: String = "",
     height: Int = 0,
+    min_rows: Int = 0,
 ) -> String:
     """Group header (unpadded lines), fields, and the footer after one empty
     line; an empty footer ends the output at the last field row."""
@@ -106,6 +107,8 @@ def render_screen(
         var bar = "┃ " if fields[i].focused else "  "
         for ln in fields[i].lines:
             rows.append(bar + ln + _spaces(width - 2 - string_width(t, ln)))
+    while len(rows) < min_rows:
+        rows.append(_spaces(width))
     if height > 0:
         # FORM-054: the viewport scrolls so the focused field starts in view
         # (clamped to the last full window).
