@@ -1,0 +1,15 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>b7ggncocn</task-id>
+<tool-use-id>toolu_012EqHSrGTq1DKWRLJVDw6kQ</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/b7ggncocn.output</output-file>
+<status>completed</status>
+<summary>Background command "git status --short | grep -v charm; git add src tests &amp;&amp; (timeout 590 /tmp/ship.sh "huh: drive a form from raw terminal bytes; fix uppercase text in ScanDecoder" "huh: feed_bytes, and fix ScanDecoder uppercase key text" "tui.huh.input.feed_bytes decodes raw terminal input (arrows, DEL, ESC-CR, LF, plain space) with the terminal decoder and drives Form.key, and a plain space typed into an Input or Text is a space. Replaying goldens from raw bytes exposed a real decoder bug: ScanDecoder lowered the code before building the key text, so a typed 'A' reported text 'a'; the upstream decode golden says text 'A'. Fixed, with the raw-byte tests as coverage." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
