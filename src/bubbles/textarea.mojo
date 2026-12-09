@@ -13,7 +13,7 @@ from tui.bubbles.cursor import BLINK, HIDE, Cursor
 from tui.bubbles.runeutil import Sanitizer
 from tui.bubbles.textinput import runes_of
 from tui.bubbles.viewport import Viewport
-from tui.style import Style, width as cell_width
+from tui.style import Style, color, width as cell_width
 from tui.term.width import string_width
 
 comptime MAX_LINES = 10000
@@ -143,6 +143,24 @@ struct PromptFunc(Copyable, Movable):
         return String()
 
 
+struct TextAreaStyles(Copyable, Movable):
+    """The focused style state used by `view_styled` (textarea.StyleState):
+    each field is a style applied inline. Defaults are the dark theme's."""
+
+    var text: Style
+    var cursor_line: Style
+    var end_of_buffer: Style
+    var placeholder: Style
+    var prompt: Style
+
+    def __init__(out self) raises:
+        self.text = Style()
+        self.cursor_line = Style().background(color("0"))
+        self.end_of_buffer = Style().foreground(color("0"))
+        self.placeholder = Style().foreground(color("240"))
+        self.prompt = Style().foreground(color("7"))
+
+
 struct TextArea(Movable):
     var prompt: String
     var prompt_func: PromptFunc
@@ -168,6 +186,7 @@ struct TextArea(Movable):
     var dynamic_height: Bool
     var min_height: Int
     var max_content_height: Int
+    var styles: TextAreaStyles
     var _sel_active: Bool
     var _sel_anchor_row: Int
     var _sel_anchor_col: Int
@@ -201,6 +220,7 @@ struct TextArea(Movable):
         self.dynamic_height = False
         self.min_height = 1
         self.max_content_height = 0
+        self.styles = TextAreaStyles()
         self._sel_active = False
         self._sel_anchor_row = 0
         self._sel_anchor_col = 0
@@ -1144,6 +1164,113 @@ struct TextArea(Movable):
             if i != self._height - 1:
                 out += "\n"
         self.viewport.set_content(out)
+        return self.viewport.view()
+
+    # -- styled view (textarea.view / placeholderView with the style state) ----
+
+    def _prompt_styled(self, display_line: Int) raises -> String:
+        return (
+            self.styles.prompt.copy()
+            .inline(True)
+            .render(self._prompt_view(display_line))
+        )
+
+    def _content_styled(mut self) raises -> String:
+        """The rows, each piece rendered with the cursor-line or text style
+        (no line numbers, no selection)."""
+        var out = String()
+        var display_line = 0
+        var li = self.line_info()
+        var cursor_line = self.styles.cursor_line.copy().inline(True)
+        var text = self.styles.text.copy().inline(True)
+        self._cursor.text_style = cursor_line.copy()
+        for l in range(len(self._value)):
+            var grid = wrap(self._value[l], self._width)
+            var style = cursor_line.copy() if self._row == l else text.copy()
+            for wl in range(len(grid)):
+                out += style.render(self._prompt_styled(display_line))
+                display_line += 1
+                var row = grid[wl].copy()
+                var strwidth = _row_width(row)
+                var padding = self._width - strwidth
+                if strwidth > self._width:
+                    if len(row) > 0 and row[len(row) - 1] == " ":
+                        _ = row.pop()
+                    padding -= self._width - strwidth
+                if self._row == l and li.row_offset == wl:
+                    out += style.render(_join(row, 0, li.column_offset))
+                    if (
+                        self._col >= len(self._value[l])
+                        and li.char_offset >= self._width
+                    ):
+                        self._cursor.set_char(" ")
+                        out += self._cursor.view()
+                    else:
+                        self._cursor.set_char(row[li.column_offset])
+                        out += style.render(self._cursor.view())
+                        out += style.render(_join(row, li.column_offset + 1, len(row)))
+                else:
+                    out += style.render(_join(row, 0, len(row)))
+                var pad = String()
+                for _ in range(padding if padding > 0 else 0):
+                    pad += " "
+                out += style.render(pad)
+                out += "\n"
+        var eob = self.styles.end_of_buffer.copy().inline(True)
+        for _ in range(self._height):
+            out += self._prompt_styled(display_line)
+            display_line += 1
+            var gap = self._width - cell_width(self.end_of_buffer)
+            var fill = self.end_of_buffer
+            for _ in range(gap if gap > 0 else 0):
+                fill += " "
+            out += eob.render(fill)
+            out += "\n"
+        return out^
+
+    def _placeholder_styled(mut self) raises -> String:
+        var plines = self._placeholder_rows()
+        var placeholder = self.styles.placeholder.copy().inline(True)
+        var cursor_line = self.styles.cursor_line.copy().inline(True)
+        var eob = self.styles.end_of_buffer.copy().inline(True)
+        var out = String()
+        for i in range(self._height):
+            var has_text = i < len(plines)
+            var line_style = cursor_line.copy() if has_text else placeholder.copy()
+            out += line_style.render(self._prompt_styled(i))
+            if i == 0:
+                self._cursor.text_style = placeholder.copy()
+                var rs = runes_of(plines[0])
+                self._cursor.set_char(rs[0])
+                out += line_style.render(self._cursor.view())
+                out += line_style.render(placeholder.render(_join(rs, 1, len(rs))))
+                var gap = String()
+                for _ in range(self._width - string_width(plines[0])):
+                    gap += " "
+                out += line_style.render(gap)
+            elif has_text:
+                var gap = String()
+                for _ in range(self._width - string_width(plines[i])):
+                    gap += " "
+                out += line_style.render(plines[i] + gap)
+            else:
+                out += eob.render(self.end_of_buffer)
+            out += "\n"
+        self.viewport.set_content(out)
+        return self.viewport.view()
+
+    def view_styled(mut self) raises -> String:
+        """`View` with the style state applied."""
+        if (
+            self.placeholder != ""
+            and len(self._value) == 1
+            and len(self._value[0]) == 0
+            and self._row == 0
+            and self._col == 0
+        ):
+            return self._placeholder_styled()
+        self.viewport.set_content(self._content_styled())
+        self._reposition()
         return self.viewport.view()
 
     def view(mut self) raises -> String:

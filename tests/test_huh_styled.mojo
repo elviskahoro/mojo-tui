@@ -5,6 +5,7 @@ from std.testing import TestSuite, assert_equal
 
 from tui.bubbles.help import Help
 from tui.bubbles.key import Binding
+from tui.bubbles.textarea import TextArea
 from tui.bubbles.textinput import TextInput
 from tui.huh.keymap import new_default_keymap
 from tui.huh.styled import (
@@ -13,6 +14,7 @@ from tui.huh.styled import (
     multiselect_view,
     note_view,
     select_view,
+    text_view,
 )
 from tui.huh.theme import theme_charm
 
@@ -147,6 +149,43 @@ def test_note_goldens_raw() raises:
         note_view(t.focused, "Welcome", "Read this first.", "Continue", True, 80)
         + footer,
         _golden("note/next_label.golden"),
+    )
+
+
+def _text_area(value: String = "", placeholder: String = "") raises -> TextArea:
+    var ta = TextArea()
+    ta.prompt = ""
+    ta.show_line_numbers = False
+    ta.char_limit = 0
+    ta.placeholder = placeholder
+    ta.set_width(78)
+    ta.set_height(6)
+    ta.insert_string(value)
+    ta.focus()
+    return ta^
+
+
+def _text_footer() raises -> String:
+    var km = new_default_keymap()
+    var bs = List[Binding]()
+    bs.append(km.get("Text", "NewLine"))
+    bs.append(km.get("Text", "Editor"))
+    bs.append(km.get("Text", "Submit"))
+    return Help().short_help_view(bs)
+
+
+def test_text_raw_goldens() raises:
+    """FORM-093, 099, 101: an empty and a typed Text field."""
+    var t = theme_charm(False)
+    var a = _text_area()
+    assert_equal(
+        text_view(t.focused, "", "", a) + "\n\n" + _text_footer(),
+        _golden("text/default_focused.golden"),
+    )
+    var b = _text_area("Huh")
+    assert_equal(
+        text_view(t.focused, "", "", b) + "\n\n" + _text_footer(),
+        _golden("text/typed_huh.golden"),
     )
 
 
