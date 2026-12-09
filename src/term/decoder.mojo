@@ -1566,6 +1566,8 @@ struct ScanDecoder(Copyable, Movable):
             var code = c
             var shifted = 0
             var mod = KeyMod()
+            # The text keeps the typed rune; only the code is lowered.
+            var typed = String(chr(c))
             if code >= ord("A") and code <= ord("Z"):
                 shifted = code
                 code += 32
@@ -1575,7 +1577,7 @@ struct ScanDecoder(Copyable, Movable):
                 key_event(
                     EVENT_KEY_PRESS,
                     Key(
-                        text=String(chr(code)),
+                        text=typed,
                         mod=mod,
                         code=code,
                         shifted_code=shifted,
