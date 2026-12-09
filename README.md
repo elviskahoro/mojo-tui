@@ -34,6 +34,38 @@ Source of truth: the [tui-landscape spec] in SanhedrinTech/bristol-ventures
 | `tui.cobra` | command framework | [cobra](https://github.com/spf13/cobra) |
 | `tui.fang` | CLI front end | [fang](https://github.com/charmbracelet/fang) |
 
+## Running a form
+
+`tui.huh` builds a form from fields and runs it on a terminal. This is
+`cmd/huhrun/main.mojo`, which `scripts/run_huh_pty_checks.py` drives under a
+real pty:
+
+```mojo
+from tui.huh.form import Form, FormField
+from tui.huh.run import run_form
+
+def main() raises:
+    var group = List[FormField]()
+    var name = FormField.input("name")
+    name.title = "Name"
+    group.append(name^)
+    var ok = FormField.confirm_field("ok")
+    ok.title = "Proceed?"
+    group.append(ok^)
+    var groups = List[List[FormField]]()
+    groups.append(group^)
+    var form = Form(groups^)
+    var result = run_form(form, 0, 1)  # "" when completed
+    if result == "":
+        print(form.groups[0][0].value(), form.groups[0][1].value())
+```
+
+`run_form` reads keys from fd 0, redraws the form on fd 1, and returns `""`,
+`user aborted` or `timeout`. Under `TERM=dumb` it runs in accessible mode on
+plain streams. Select, multiselect, confirm, note and text fields work the same
+way, and `Form.view()` / `Form.key()` are available for driving a form
+without a terminal.
+
 ## Development
 
 Toolchain is managed with [pixi](https://pixi.sh); Mojo is pinned to the exact
