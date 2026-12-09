@@ -1,0 +1,15 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>bgu39sdpi</task-id>
+<tool-use-id>toolu_01G1qWYL1Lf3sPvaPakMXYW7</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/bgu39sdpi.output</output-file>
+<status>completed</status>
+<summary>Background command "git status --short | grep -v charm; git add src tests &amp;&amp; (timeout 590 /tmp/ship.sh "huh: Charm theme styles and a styled Input view against the raw goldens (FORM-188..191)" "huh: Charm theme and a styled Input view" "Adds tui.huh.theme (Styles, FieldStyles, theme_base, theme_charm) and tui.huh.styled.input_view, which draws an Input from tui.style styles over the Bubbles TextInput (field width less frame, prompt and one for the input width). TextInput gains set_cursor_style. Five raw golden views match byte for byte; not wired into Form.view yet." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
