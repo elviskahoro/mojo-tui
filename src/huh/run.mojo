@@ -17,6 +17,7 @@ from tui.term.tty import (
     poll_fd,
     read_fd,
     restore,
+    window_size_fd,
     write_fd,
 )
 
@@ -37,10 +38,31 @@ def _erase(last_lines: Int) -> String:
     return s + "\x1b[J"
 
 
+def sync_window_size(mut form: Form, fd: Int, mut last_w: Int, mut last_h: Int) -> Bool:
+    """FORM-030: reflow the form when the terminal on `fd` changed size.
+    False when nothing changed or `fd` has no size (not a terminal)."""
+    var size = (0, 0)
+    try:
+        size = window_size_fd(fd)
+    except:
+        return False
+    if size[0] <= 0:
+        return False
+    if size[0] == last_w and size[1] == last_h:
+        return False
+    last_w = size[0]
+    last_h = size[1]
+    form.window_size(size[0], size[1])
+    return True
+
+
 def _loop(mut form: Form, in_fd: Int, out_fd: Int, deadline: Int) raises -> Bool:
     """Returns True when the deadline (ms, 0 = none) ended the run."""
     var last_lines = 0
+    var win_w = 0
+    var win_h = 0
     while True:
+        _ = sync_window_size(form, out_fd, win_w, win_h)
         var view = form.view()
         var frame = String()
         if last_lines > 0:
