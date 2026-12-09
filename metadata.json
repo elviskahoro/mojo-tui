@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9EG4KQ908WDG682529QHQAN",
+  "strategy": "manual-commit",
+  "branch": "huh-styled-multi-confirm",
+  "checkpoints_count": 4,
+  "files_touched": [
+    "src/huh/styled.mojo",
+    "src/huh/theme.mojo",
+    "tests/test_huh_styled.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 34,
+    "cache_creation_tokens": 12217,
+    "cache_read_tokens": 11350669,
+    "output_tokens": 7411,
+    "api_call_count": 13
+  },
+  "redaction": {
+    "replacements": 539,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 496,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 37,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
