@@ -7,7 +7,9 @@ from tui.bubbles.help import Help
 from tui.bubbles.key import Binding
 from tui.bubbles.textarea import TextArea
 from tui.bubbles.textinput import TextInput
+from tui.huh.form import Form, FormField
 from tui.huh.keymap import new_default_keymap
+from tui.huh.select import SelectState
 from tui.huh.styled import (
     confirm_view,
     input_view,
@@ -186,6 +188,56 @@ def test_text_raw_goldens() raises:
     assert_equal(
         text_view(t.focused, "", "", b) + "\n\n" + _text_footer(),
         _golden("text/typed_huh.golden"),
+    )
+
+
+def _reference_form() -> Form:
+    var g = List[FormField]()
+    var note = FormField.note()
+    note.title = "Theme preview"
+    note.description = "A _reference_ form for *every* theme."
+    g.append(note^)
+    var name = FormField.input("name")
+    name.title = "Name"
+    name.description = "Your name."
+    name.placeholder = "Jane"
+    name.text.min_len = 1
+    g.append(name^)
+    var colors: List[String] = ["Red", "Green", "Blue"]
+    var color = FormField.choose("color", colors)
+    color.select = SelectState(colors, 1)
+    color.title = "Color"
+    g.append(color^)
+    var tops: List[String] = ["Cheese", "Olives", "Peppers"]
+    var top = FormField.multiple("toppings", tops)
+    top.title = "Toppings"
+    top.multi.on[0] = True
+    g.append(top^)
+    var notes = FormField.textarea("notes")
+    notes.title = "Notes"
+    notes.placeholder = "Anything else?"
+    notes.rows = 2
+    g.append(notes^)
+    var agree = FormField.confirm_field("agree")
+    agree.title = "Agree?"
+    agree.confirm.value = True
+    g.append(agree^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.titles[0] = "Order"
+    f.descriptions[0] = "Fill in the details."
+    f.set_width(60)
+    return f^
+
+
+def test_reference_form_charm_light_first_view() raises:
+    """FORM-188..191: the whole reference form in the Charm theme, light
+    background, first view (golden charm_light_01_note_focused)."""
+    var f = _reference_form()
+    assert_equal(
+        f.view_styled(60, 24, False),
+        _golden("themes/charm_light_01_note_focused.golden"),
     )
 
 

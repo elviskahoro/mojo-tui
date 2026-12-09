@@ -36,6 +36,20 @@ from tui.huh.screen import (
     wrap_spaces,
 )
 from tui.huh.validate import validate_min_length, validate_not_empty
+from tui.bubbles.help import Help
+from tui.bubbles.textarea import TextArea
+from tui.bubbles.textinput import TextInput
+from tui.huh.helpfooter import help_bindings
+from tui.huh.styled import (
+    compose_group,
+    confirm_view,
+    input_view,
+    multiselect_view,
+    note_view,
+    select_view,
+    text_view,
+)
+from tui.huh.theme import Styles, theme_charm
 from tui.huh.accessible import (
     LineReader,
     accessible_confirm,
@@ -851,6 +865,100 @@ struct Form(Movable):
                 if f.kind == FF_FILE:
                     h = max(h, FILE_HEIGHT)  # the picker's own height
         return h
+
+    def view_styled(
+        self, width: Int = 0, height: Int = 0, is_dark: Bool = False
+    ) raises -> String:
+        """The current group drawn with the Charm theme: coloured field
+        blocks, the group header and the styled help. Stripping the colours
+        gives the plain `view` for the supported fields."""
+        if self.nav.quitting or len(self.groups) == 0:
+            return String()
+        var wd = self.width if width <= 0 else width
+        var t = theme_charm(is_dark)
+        var gi = self.nav.index
+        var fi = self.nav.groups[gi].index
+        var blocks = List[String]()
+        for i in range(len(self.groups[gi])):
+            var f = self.groups[gi][i].copy()
+            var focused = i == fi
+            blocks.append(self._styled_block(f, t, focused, wd))
+        var header = String()
+        if self.titles[gi] != "":
+            header = t.focused.title.render(self.titles[gi])
+        if self.descriptions[gi] != "":
+            header += ("\n" if header != "" else "") + t.focused.description.render(
+                self.descriptions[gi]
+            )
+        var footer = String()
+        if self.show_help[gi]:
+            var pos = self.nav.position(gi, fi)
+            var ctx = HelpCtx(pos.is_first(), pos.is_last())
+            var kind = HF_NOTE
+            var fk = self.groups[gi][fi].kind
+            if fk == FF_INPUT:
+                kind = HF_INPUT
+            elif fk == FF_TEXT:
+                kind = HF_TEXT
+            elif fk == FF_SELECT:
+                kind = HF_SELECT
+            elif fk == FF_MULTI:
+                kind = HF_MULTI
+            elif fk == FF_CONFIRM:
+                kind = HF_CONFIRM
+            footer = Help().short_help_view(help_bindings(kind, ctx))
+        return compose_group(header, blocks, fi, footer, wd, height)
+
+    def _styled_block(
+        self, f: FormField, t: Styles, focused: Bool, width: Int
+    ) raises -> String:
+        ref st = t.focused if focused else t.blurred
+        if f.kind == FF_INPUT:
+            var ti = TextInput()
+            ti.placeholder = f.placeholder
+            ti.set_value(f.text.value)
+            if focused:
+                ti.focus()
+            return input_view(st, f.title, f.description, ti, width)
+        if f.kind == FF_SELECT:
+            return select_view(
+                st, f.title, f.description, f.select.keys, f.select.selected, width
+            )
+        if f.kind == FF_MULTI:
+            var head = (1 if f.title != "" else 0) + (1 if f.description != "" else 0)
+            var visible = max(1, len(f.multi.keys) - head)
+            var start = max(0, f.multi.cursor - visible + 1)
+            var keys = List[String]()
+            var on = List[Bool]()
+            for k in range(start, min(len(f.multi.keys), start + visible)):
+                keys.append(f.multi.keys[k])
+                on.append(f.multi.on[k])
+            return multiselect_view(
+                st, f.title, f.description, keys, f.multi.cursor - start, on, width
+            )
+        if f.kind == FF_TEXT:
+            var ta = TextArea()
+            ta.prompt = ""
+            ta.show_line_numbers = False
+            ta.char_limit = 0
+            ta.placeholder = f.placeholder
+            ta.set_width(width - 2)
+            ta.set_height(f.rows)
+            ta.insert_string(f.text.value)
+            if focused:
+                ta.focus()
+            return text_view(st, f.title, f.description, ta)
+        if f.kind == FF_CONFIRM:
+            return confirm_view(
+                st,
+                f.title,
+                f.description,
+                f.confirm.affirmative,
+                f.confirm.negative,
+                f.confirm.value,
+                width,
+            )
+        return note_view(st, f.title, f.description, "", False, width)
 
     def view(self, width: Int = 0, height: Int = 0) -> String:
         """The plain screen of the current group (FORM-050..055 subset)."""

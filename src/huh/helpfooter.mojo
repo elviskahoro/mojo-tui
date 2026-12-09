@@ -6,6 +6,7 @@ bindings in upstream `KeyBinds()` order; position and mode decide which are
 enabled, and the enabled ones render as `key desc` joined with ` • `.
 """
 
+from tui.bubbles.key import Binding
 from tui.huh.keymap import KeyMap, new_default_keymap
 from tui.term.cellwidth import cell_width
 
@@ -166,3 +167,110 @@ def help_footer(kind: Int, ctx: HelpCtx, width: Int = 0) -> String:
         if ctx.no != "":
             items.append("n " + ctx.no)
     return _join(items, width)
+
+
+def _b(km: KeyMap, section: String, name: String, on: Bool) -> Binding:
+    """The binding when `on`, else a disabled one (dropped from the list)."""
+    var b = km.get(section, name)
+    b.set_enabled(on and b.enabled())
+    return b^
+
+
+def _yn(key: String, label: String) -> Binding:
+    var keys = List[String]()
+    keys.append(key)
+    return Binding(keys, key, label, False)
+
+
+def help_bindings(kind: Int, ctx: HelpCtx) -> List[Binding]:
+    """The enabled bindings of `help_footer`, in order, for the styled help."""
+    var km = new_default_keymap()
+    var prev = not ctx.first
+    var nxt = not ctx.last
+    var sub = ctx.last
+    var items = List[Binding]()
+    if kind == HF_NOTE:
+        items.append(_b(km, "Note", "Prev", prev))
+        items.append(_b(km, "Note", "Submit", sub))
+        items.append(_b(km, "Note", "Next", nxt))
+    elif kind == HF_INPUT:
+        items.append(_b(km, "Input", "AcceptSuggestion", ctx.suggestions))
+        items.append(_b(km, "Input", "Prev", prev))
+        items.append(_b(km, "Input", "Submit", sub))
+        items.append(_b(km, "Input", "Next", nxt))
+    elif kind == HF_TEXT:
+        items.append(_b(km, "Text", "NewLine", True))
+        items.append(_b(km, "Text", "Editor", ctx.editor))
+        items.append(_b(km, "Text", "Prev", prev))
+        items.append(_b(km, "Text", "Submit", sub))
+        items.append(_b(km, "Text", "Next", nxt))
+    elif kind == HF_SELECT:
+        items.append(_b(km, "Select", "Up", not ctx.inline))
+        items.append(_b(km, "Select", "Down", not ctx.inline))
+        items.append(_b(km, "Select", "Left", ctx.inline))
+        items.append(_b(km, "Select", "Right", ctx.inline))
+        items.append(_b(km, "Select", "Filter", ctx.filterable and not ctx.filtering))
+        items.append(_b(km, "Select", "SetFilter", ctx.filtering))
+        items.append(
+            _b(km, "Select", "ClearFilter", ctx.filter_set and not ctx.filtering)
+        )
+        items.append(_b(km, "Select", "Prev", prev))
+        items.append(_b(km, "Select", "Next", nxt))
+        items.append(_b(km, "Select", "Submit", sub))
+    elif kind == HF_MULTI:
+        var nav = not ctx.filtering  # FORM-138: filtering disables these
+        items.append(_b(km, "MultiSelect", "Toggle", True))
+        items.append(_b(km, "MultiSelect", "Up", True))
+        items.append(_b(km, "MultiSelect", "Down", True))
+        items.append(
+            _b(km, "MultiSelect", "Filter", ctx.filterable and not ctx.filtering)
+        )
+        items.append(_b(km, "MultiSelect", "SetFilter", ctx.filtering))
+        items.append(
+            _b(
+                km,
+                "MultiSelect",
+                "ClearFilter",
+                ctx.filter_set and not ctx.filtering,
+            )
+        )
+        items.append(_b(km, "MultiSelect", "Prev", prev and nav))
+        items.append(_b(km, "MultiSelect", "Submit", sub and nav))
+        items.append(_b(km, "MultiSelect", "Next", nxt and nav))
+        items.append(
+            _b(
+                km,
+                "MultiSelect",
+                "SelectAll",
+                not ctx.has_limit and not ctx.all_selected,
+            )
+        )
+        items.append(
+            _b(
+                km,
+                "MultiSelect",
+                "SelectNone",
+                not ctx.has_limit and ctx.all_selected,
+            )
+        )
+    elif kind == HF_FILE:
+        items.append(_b(km, "FilePicker", "Up", ctx.picking))
+        items.append(_b(km, "FilePicker", "Down", ctx.picking))
+        items.append(_b(km, "FilePicker", "Close", ctx.picking))
+        items.append(_b(km, "FilePicker", "Open", True))
+        items.append(_b(km, "FilePicker", "Prev", prev))
+        items.append(_b(km, "FilePicker", "Next", nxt))
+        items.append(_b(km, "FilePicker", "Submit", sub))
+    else:  # confirm
+        items.append(_b(km, "Confirm", "Toggle", True))
+        items.append(_b(km, "Confirm", "Prev", prev))
+        items.append(_b(km, "Confirm", "Submit", sub))
+        items.append(_b(km, "Confirm", "Next", nxt))
+        items.append(_yn("y", ctx.yes))
+        if ctx.no != "":
+            items.append(_yn("n", ctx.no))
+    var out = List[Binding]()
+    for i in range(len(items)):
+        if items[i].enabled():
+            out.append(items[i].copy())
+    return out^

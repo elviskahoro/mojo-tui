@@ -197,3 +197,46 @@ def text_view(
         parts += "\n"
     parts += ta.view_styled()
     return styles.base.copy().render(parts)
+
+
+def compose_group(
+    header: String,
+    fields: List[String],
+    focus: Int,
+    footer: String,
+    width: Int,
+    height: Int,
+) -> String:
+    """Group.View: the header, the field blocks separated by one blank row
+    (the viewport follows the focused field when the content is taller than
+    the window), then a blank row and the footer."""
+    var rows = List[String]()
+    var focus_start = 0
+    var blank = String()
+    for _ in range(width):
+        blank += " "
+    for i in range(len(fields)):
+        if i > 0:
+            rows.append(blank)
+        if i == focus:
+            focus_start = len(rows)
+        for ln in fields[i].split("\n"):
+            rows.append(String(ln))
+    if height > 0:
+        var header_rows = 0
+        if header != "":
+            header_rows = len(header.split("\n"))
+        var vh = height - header_rows - (1 if footer != "" else 0)
+        if vh > 0 and len(rows) > vh:
+            var off = min(focus_start, len(rows) - vh)
+            var win = List[String]()
+            for i in range(off, off + vh):
+                win.append(rows[i])
+            rows = win^
+    var out = header
+    if header != "":
+        out += "\n"
+    out += String("\n").join(rows)
+    if footer != "":
+        out += "\n\n" + footer
+    return out^
