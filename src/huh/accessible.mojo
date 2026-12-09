@@ -7,6 +7,8 @@ style-stripped transcript; the reader models bufio.Scanner line splitting.
 
 from std.os.path import exists
 
+from tui.term.tty import poll_fd, read_fd, write_fd
+
 from tui.huh.validate import (
     validate_max_length,
     validate_min_length,
@@ -15,12 +17,24 @@ from tui.huh.validate import (
 
 
 struct LineReader(Copyable, Movable):
+    """Scripted lines (a stdin string) or lines pulled from a file descriptor.
+
+    With `fd >= 0` the reader blocks for more input when it runs out of
+    lines, and `flush` writes the pending prompt text to `out_fd` first so
+    each prompt is visible before its answer is awaited."""
+
     var lines: List[String]
     var pos: Int
+    var fd: Int
+    var out_fd: Int
+    var eof: Bool
 
     def __init__(out self, stdin: String):
         self.lines = List[String]()
         self.pos = 0
+        self.fd = -1
+        self.out_fd = -1
+        self.eof = False
         var cur = String()
         var any = False
         for cp in stdin.codepoint_slices():
@@ -35,14 +49,56 @@ struct LineReader(Copyable, Movable):
             self.lines.append(self._trim_cr(cur))
 
     @staticmethod
+    def from_fd(fd: Int, out_fd: Int) -> LineReader:
+        """A reader that pulls lines from `fd` and flushes prompts to
+        `out_fd` before each wait."""
+        var rd = LineReader("")
+        rd.fd = fd
+        rd.out_fd = out_fd
+        return rd^
+
+    @staticmethod
     def _trim_cr(s: String) -> String:
         if s.byte_length() > 0 and s.endswith("\r"):
             return String(s[byte = 0 : s.byte_length() - 1])
         return s
 
-    def scan(mut self, mut line: String) -> Bool:
-        if self.pos >= len(self.lines):
+    def flush(self, mut out: String):
+        """Write the pending output to `out_fd` (no-op for scripted input)."""
+        if self.out_fd >= 0 and out.byte_length() > 0:
+            try:
+                _ = write_fd(self.out_fd, out)
+            except:
+                pass
+            out = String()
+
+    def _pull(mut self) -> Bool:
+        """Block for more input; False at end of input."""
+        if self.eof or self.fd < 0:
             return False
+        var acc = List[UInt8]()
+        try:
+            while poll_fd(self.fd, 60000) > 0:
+                var got = read_fd(self.fd, acc)
+                if got == 0:
+                    self.eof = True
+                    break
+                if acc[len(acc) - 1] == 10:
+                    break
+        except:
+            self.eof = True
+        if len(acc) == 0:
+            self.eof = True
+            return False
+        var more = LineReader(String(unsafe_from_utf8=acc))
+        for l in more.lines:
+            self.lines.append(l)
+        return len(more.lines) > 0
+
+    def scan(mut self, mut line: String) -> Bool:
+        while self.pos >= len(self.lines):
+            if not self._pull():
+                return False
         line = self.lines[self.pos]
         self.pos += 1
         return True
@@ -164,6 +220,7 @@ def prompt_string(
     while True:
         out += prompt
         var line = String()
+        rd.flush(out)
         if not rd.scan(line):
             out += "\n"
             break
