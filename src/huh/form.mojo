@@ -383,10 +383,21 @@ struct Form(Movable):
         """FORM-202..204: ask every field of every group in order (hidden
         groups included), a blank line after each, values written to the
         fields and the results map left empty. Returns the error text."""
+        var rd = LineReader(stdin)
+        return self.run_accessible_reader(rd, out, has_timeout, stdin_is_tty)
+
+    def run_accessible_reader(
+        mut self,
+        mut rd: LineReader,
+        mut out: String,
+        has_timeout: Bool = False,
+        stdin_is_tty: Bool = False,
+    ) -> String:
+        """`run_accessible` over any `LineReader`, including one that pulls
+        lines from a terminal."""
         if has_timeout:
             # FORM-022: before any prompt.
             return "timeout is not supported in accessible mode"
-        var rd = LineReader(stdin)
         for gi in range(len(self.groups)):
             for fi in range(len(self.groups[gi])):
                 var kind = self.groups[gi][fi].kind

@@ -37,11 +37,18 @@ def read_until(fd: int, needle: bytes, seconds: float) -> bytes:
     return buf
 
 
-def run(binary: str, keys: list[bytes], waits: list[bytes]) -> tuple[int, bytes, list]:
+def run(
+    binary: str, keys: list[bytes], waits: list[bytes], env: dict | None = None
+) -> tuple[int, bytes, list]:
     master, slave = pty.openpty()
     before = termios.tcgetattr(slave)
     proc = subprocess.Popen(
-        [binary], stdin=slave, stdout=slave, stderr=slave, close_fds=True
+        [binary],
+        stdin=slave,
+        stdout=slave,
+        stderr=slave,
+        close_fds=True,
+        env=env,
     )
     out = b""
     for key, wait in zip(keys, waits):
@@ -84,11 +91,25 @@ def main() -> int:
         failures.append(f"abort: 'aborted' missing in {out[-200:]!r}")
     failures += [f"abort: {p}" for p in problems]
 
+    # Accessible mode on a tty: each prompt appears before its answer is sent
+    # (the script waits for the prompt text), and no redraw sequences are used.
+    dumb = dict(os.environ, TERM="dumb")
+    rc, out, problems = run(
+        binary, [b"Ada\r", b"y\r"], [b"Name", b"Proceed?"], env=dumb
+    )
+    if rc != 0:
+        failures.append(f"accessible: exit {rc}, want 0")
+    if b"name=Ada confirm=true" not in out:
+        failures.append(f"accessible: answers missing in {out[-200:]!r}")
+    if b"\x1b[?25l" in out:
+        failures.append("accessible: raw-mode cursor hiding was emitted")
+    failures += [f"accessible: {p}" for p in problems]
+
     for line in failures:
         print(f"huh pty check: {line}", file=sys.stderr)
     if failures:
         return 1
-    print("huh pty check: form completed and aborted on a real pty, terminal restored")
+    print("huh pty check: form completed, aborted and ran accessibly on a real pty, terminal restored")
     return 0
 
 

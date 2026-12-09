@@ -7,6 +7,7 @@ returns True when the form completed and False when it was aborted. The pure
 model stays testable without a terminal; this is the thin I/O layer.
 """
 
+from tui.huh.accessible import LineReader
 from tui.huh.form import Form, run_result
 from tui.huh.input import feed_bytes
 from tui.term.tty import (
@@ -98,10 +99,16 @@ def _read_all(fd: Int) raises -> String:
 
 
 def _run_accessible(mut form: Form, in_fd: Int, out_fd: Int) raises -> Bool:
-    """Accessible mode (FORM-021): no raw mode and no redraws; the answers
-    come from the input stream and the prompts go to the output stream."""
+    """Accessible mode (FORM-021): no raw mode and no redraws. On a terminal
+    each prompt is written before its answer is awaited; on a pipe or file
+    the answers are read up front."""
     var out = String()
-    var err = form.run_accessible(_read_all(in_fd), out)
+    var err = String()
+    if is_terminal(in_fd):
+        var rd = LineReader.from_fd(in_fd, out_fd)
+        err = form.run_accessible_reader(rd, out, False, True)
+    else:
+        err = form.run_accessible(_read_all(in_fd), out)
     _ = write_fd(out_fd, out)
     if err != "":
         raise Error(err)
