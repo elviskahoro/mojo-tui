@@ -212,6 +212,11 @@ struct TextInput(Movable):
     def width(self) -> Int:
         return self._width
 
+    def set_cursor_style(mut self, var style: Style):
+        """The cursor's own style (colour); the text style still applies to
+        the character under it."""
+        self._cursor.style = style^
+
     def set_width(mut self, w: Int):
         self._width = w
         self._handle_overflow()

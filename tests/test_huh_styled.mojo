@@ -1,0 +1,74 @@
+"""FORM-188..191: field views drawn with the Charm theme against the raw
+(coloured) goldens of tests/goldens/huh (default theme, light background)."""
+
+from std.testing import TestSuite, assert_equal
+
+from tui.bubbles.help import Help
+from tui.bubbles.key import Binding
+from tui.bubbles.textinput import TextInput
+from tui.huh.styled import input_view
+from tui.huh.theme import theme_charm
+
+comptime G = "tests/goldens/huh/"
+
+
+def _golden(rel: String) raises -> String:
+    with open(String(G) + rel, "r") as f:
+        return f.read()
+
+
+def _footer() raises -> String:
+    var h = Help()
+    var keys = List[String]()
+    keys.append("enter")
+    var b = Binding(keys, "enter", "submit", False)
+    var bs = List[Binding]()
+    bs.append(b^)
+    return h.short_help_view(bs)
+
+
+def test_input_typed_huh_raw() raises:
+    var t = theme_charm(False)
+    var ti = TextInput()
+    ti.set_value("Huh")
+    ti.focus()
+    var view = input_view(t.focused, "", "", ti, 80) + "\n\n" + _footer()
+    assert_equal(view, _golden("input/typed_huh.golden"))
+
+
+def _input(value: String, placeholder: String = "") raises -> TextInput:
+    var ti = TextInput()
+    ti.placeholder = placeholder
+    ti.set_value(value)
+    ti.focus()
+    return ti^
+
+
+def test_input_title_description_goldens_raw() raises:
+    """FORM-082, 091, 092: title, description, placeholder and typed text."""
+    var t = theme_charm(False)
+    var a = _input("", "Jane Doe")
+    assert_equal(
+        input_view(t.focused, "Name", "Your full name.", a, 80) + "\n\n" + _footer(),
+        _golden("input/title_desc_placeholder.golden"),
+    )
+    var b = _input("Ada Lovelace", "Jane Doe")
+    assert_equal(
+        input_view(t.focused, "Name", "Your full name.", b, 80) + "\n\n" + _footer(),
+        _golden("input/title_desc_typed.golden"),
+    )
+    var c = _input("")
+    assert_equal(
+        input_view(t.focused, "", "", c, 80) + "\n\n" + _footer(),
+        _golden("input/default_focused.golden"),
+    )
+    var d = _input("ls -la")
+    d.prompt = "$ "
+    assert_equal(
+        input_view(t.focused, "Shell", "", d, 80) + "\n\n" + _footer(),
+        _golden("input/custom_prompt.golden"),
+    )
+
+
+def main() raises:
+    TestSuite.discover_tests[__functions_in_module()]().run()
