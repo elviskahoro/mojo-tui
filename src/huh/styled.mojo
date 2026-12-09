@@ -37,3 +37,36 @@ def input_view(
         sb += styles.description.render(description) + "\n"
     sb += ti.view()
     return styles.base.copy().width(width).render(sb)
+
+
+def select_view(
+    styles: FieldStyles,
+    title: String,
+    description: String,
+    keys: List[String],
+    selected: Int,
+    width: Int,
+) raises -> String:
+    """Select.View (single-line options): title, description, then one row
+    per option with the selector on the selected one."""
+    var parts = List[String]()
+    if title != "":
+        parts.append(styles.title.render(title))
+    if description != "":
+        parts.append(styles.description.render(description))
+    var cursor = styles.select_selector.render()
+    var rows = String()
+    for i in range(len(keys)):
+        if i > 0:
+            rows += "\n"
+        if i == selected:
+            rows += cursor + styles.selected_option.render(keys[i])
+        else:
+            rows += "  " + styles.unselected_option.render(keys[i])
+    parts.append(rows)
+    var body = String()
+    for i in range(len(parts)):
+        if i > 0:
+            body += "\n"
+        body += parts[i]
+    return styles.base.copy().width(width).render(body)

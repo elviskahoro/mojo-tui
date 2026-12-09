@@ -29,6 +29,10 @@ struct FieldStyles(Copyable, Movable):
     var description: Style
     var error_indicator: Style
     var error_message: Style
+    var select_selector: Style
+    var option: Style
+    var selected_option: Style
+    var unselected_option: Style
     var text_input: TextInputStyles
 
     def __init__(out self):
@@ -37,6 +41,10 @@ struct FieldStyles(Copyable, Movable):
         self.description = Style()
         self.error_indicator = Style()
         self.error_message = Style()
+        self.select_selector = Style()
+        self.option = Style()
+        self.selected_option = Style()
+        self.unselected_option = Style()
         self.text_input = TextInputStyles()
 
 
@@ -68,6 +76,7 @@ def theme_base() raises -> Styles:
     )
     t.focused.error_indicator = Style().set_string(" *")
     t.focused.error_message = Style().set_string(" *")
+    t.focused.select_selector = Style().set_string("> ")
     t.focused.text_input.placeholder = Style().foreground(color("8"))
     t.blurred = t.focused.copy()
     t.blurred.base = t.blurred.base.border_style(hidden_border())
@@ -81,11 +90,16 @@ def theme_charm(is_dark: Bool) raises -> Styles:
     var green = "#02BF87" if is_dark else "#02BA84"
     var red = "#ED567A" if is_dark else "#FF4672"
     var fuchsia = "#F780E2"
+    var normal_fg = "235" if is_dark else "252"
     t.focused.base = t.focused.base.border_foreground(color("238"))
     t.focused.title = Style().foreground(color(indigo)).bold(True)
     t.focused.description = _light_dark(is_dark, "", "243")
     t.focused.error_indicator = t.focused.error_indicator.foreground(color(red))
     t.focused.error_message = t.focused.error_message.foreground(color(red))
+    t.focused.select_selector = t.focused.select_selector.foreground(color(fuchsia))
+    t.focused.option = Style().foreground(color(normal_fg))
+    t.focused.selected_option = Style().foreground(color(green))
+    t.focused.unselected_option = Style().foreground(color(normal_fg))
     t.focused.text_input.cursor = Style().foreground(color(green))
     t.focused.text_input.placeholder = Style().foreground(
         color("238" if is_dark else "248")
