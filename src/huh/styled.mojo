@@ -5,6 +5,7 @@ build the same text from `tui.style` styles so the colours of the theme goldens
 can be reproduced. Stripping the colours gives the plain output.
 """
 
+from tui.bubbles.textarea import TextArea
 from tui.bubbles.textinput import TextInput
 from tui.huh.theme import FieldStyles
 from tui.style import Style
@@ -169,3 +170,30 @@ def note_view(
     if show_next:
         sb += "\n" + styles.next.render(next_label)
     return styles.base.copy().width(width).render(sb)
+
+
+def text_view(
+    styles: FieldStyles,
+    title: String,
+    description: String,
+    mut ta: TextArea,
+) raises -> String:
+    """Text.View: title, description and the textarea drawn with the
+    theme's text input styles. The cursor colour comes from the *background*
+    of the cursor style (Input uses the foreground; upstream inconsistency,
+    FORM-101)."""
+    ta.styles.placeholder = styles.text_input.placeholder.copy()
+    ta.styles.text = styles.text_input.text.copy()
+    ta.styles.prompt = styles.text_input.prompt.copy()
+    ta.styles.cursor_line = styles.text_input.text.copy()
+    var parts = String()
+    if title != "":
+        parts += styles.title.render(title)
+    if description != "":
+        if parts != "":
+            parts += "\n"
+        parts += styles.description.render(description)
+    if parts != "":
+        parts += "\n"
+    parts += ta.view_styled()
+    return styles.base.copy().render(parts)
