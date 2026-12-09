@@ -1,0 +1,27 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>b9wour04l</task-id>
+<tool-use-id>toolu_01RnAauVGGgY6ZG2tyjznSM4</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/b9wour04l.output</output-file>
+<status>completed</status>
+<summary>Background command "git checkout -q -b docs-huh-themes &amp;&amp; python3 - &lt;&lt;'E'
+p='docs/roadmap-charm-to-mojo.md'
+s=open(p).read()
+old="implemented model and form driver, golden-tested (`tui.huh`); no run loop yet"
+assert old in s
+s=s.replace(old,"implemented model, form driver, terminal run loop and spinner, golden-tested (`tui.huh`); coloured theme rendering still open (plain output matches the stripped goldens for all five themes)",1)
+open(p,'w').write(s)
+E
+git add docs/roadmap-charm-to-mojo.md &amp;&amp; (timeout 590 /tmp/ship.sh "docs: roadmap huh row reflects the run loop and the open theme styling" "docs: roadmap huh row" "huh now has a terminal run loop (run_form/run_tty), a spinner and filepicker goldens; styled (coloured) theme rendering is the main open item. Docs only." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
