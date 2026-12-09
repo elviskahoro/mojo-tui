@@ -14,7 +14,7 @@ Status snapshot (2026-12-02). Go LOC is non-test source in `charm/*`.
 | harmonica | 0.9k | spring and projectile physics | `tui.harmonica` exists | A |
 | bubbletea | 13.7k | Elm-style runtime | `tui.tea` ~6.6k LOC | A |
 | bubbles | 10.8k | components | implemented, golden-tested (`tui.bubbles`) | B |
-| huh | 9.8k | forms | implemented model and form driver, golden-tested (`tui.huh`); no run loop yet | B |
+| huh | 9.8k | forms | implemented model, form driver, terminal run loop and spinner, golden-tested (`tui.huh`); coloured theme rendering still open (plain output matches the stripped goldens for all five themes) | B |
 | log | 1.8k | structured logger | implemented, golden-tested (`tui.log`) | B |
 | fang | 1.2k | cobra CLI front end | implemented (`tui.fang` over `tui.cobra`/`tui.pflag`/`tui.roff`); signal cancellation done except CLI-083 (a repeated signal) | B |
 | glamour | 6.5k | markdown to ANSI | not started | C |
