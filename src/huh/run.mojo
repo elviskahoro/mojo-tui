@@ -7,9 +7,18 @@ returns True when the form completed and False when it was aborted. The pure
 model stays testable without a terminal; this is the thin I/O layer.
 """
 
-from tui.huh.form import Form
+from tui.huh.form import Form, run_result
 from tui.huh.input import feed_bytes
-from tui.term.tty import make_raw, poll_fd, read_fd, restore, write_fd
+from tui.term.tty import (
+    TermiosState,
+    is_terminal,
+    make_raw,
+    now_ms,
+    poll_fd,
+    read_fd,
+    restore,
+    write_fd,
+)
 
 
 def _line_count(view: String) -> Int:
@@ -28,7 +37,8 @@ def _erase(last_lines: Int) -> String:
     return s + "\x1b[J"
 
 
-def _loop(mut form: Form, in_fd: Int, out_fd: Int) raises:
+def _loop(mut form: Form, in_fd: Int, out_fd: Int, deadline: Int) raises -> Bool:
+    """Returns True when the deadline (ms, 0 = none) ended the run."""
     var last_lines = 0
     while True:
         var view = form.view()
@@ -42,8 +52,11 @@ def _loop(mut form: Form, in_fd: Int, out_fd: Int) raises:
             last_lines = 0
         _ = write_fd(out_fd, frame)
         if form.done():
-            return
-        if poll_fd(in_fd, 250) > 0:
+            return False
+        if deadline > 0 and now_ms() >= deadline:
+            _ = write_fd(out_fd, _erase(last_lines))
+            return True
+        if poll_fd(in_fd, 100) > 0:
             var chunk = List[UInt8]()
             var n = read_fd(in_fd, chunk)
             if n == 0:
@@ -73,22 +86,40 @@ def _run_accessible(mut form: Form, in_fd: Int, out_fd: Int) raises -> Bool:
     return True
 
 
-def run_tty(mut form: Form, in_fd: Int, out_fd: Int) raises -> Bool:
-    """Run `form` until it ends; True if completed, False if aborted. A form
-    in accessible mode (`TERM=dumb`) reads plain lines instead."""
+def run_form(
+    mut form: Form, in_fd: Int, out_fd: Int, timeout_ms: Int = 0
+) raises -> String:
+    """Run `form`; "" when it completed, else the error text of
+    `run_result` (`user aborted`, `timeout`). A timeout is not supported in
+    accessible mode (FORM-022). A non-terminal input skips raw mode, so keys
+    can be piped in."""
     if form.accessible:
-        return _run_accessible(form, in_fd, out_fd)
-    var saved = make_raw(in_fd)
+        if timeout_ms > 0:
+            return "timeout is not supported in accessible mode"
+        _ = _run_accessible(form, in_fd, out_fd)
+        return String()
+    var raw = is_terminal(in_fd)
+    var saved = TermiosState()
+    if raw:
+        saved = make_raw(in_fd)
     _ = write_fd(out_fd, "\x1b[?25l")
     var failed = False
     var message = String()
+    var timed_out = False
+    var deadline = now_ms() + timeout_ms if timeout_ms > 0 else 0
     try:
-        _loop(form, in_fd, out_fd)
+        timed_out = _loop(form, in_fd, out_fd, deadline)
     except e:
         failed = True
         message = String(e)
     _ = write_fd(out_fd, "\x1b[?25h")
-    restore(in_fd, saved)
+    if raw:
+        restore(in_fd, saved)
     if failed:
         raise Error(message)
-    return not form.nav.aborted
+    return run_result(form.nav.aborted, False, timed_out, "")
+
+
+def run_tty(mut form: Form, in_fd: Int, out_fd: Int) raises -> Bool:
+    """Run `form` until it ends; True if completed, False if aborted."""
+    return run_form(form, in_fd, out_fd) == ""
