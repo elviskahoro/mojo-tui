@@ -1,0 +1,43 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>b5oha6tuf</task-id>
+<tool-use-id>toolu_015gM6q7VnS5R2aaqguLaMku</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/b5oha6tuf.output</output-file>
+<status>completed</status>
+<summary>Background command "git checkout -q -b docs-readme-huh; python3 - &lt;&lt;'E'
+p='README.md'
+s=open(p).read()
+marker="## Development\n"
+add='''## Running a form
+
+`tui.huh` builds a form from fields and runs it on a terminal. This is
+`cmd/huhrun/main.mojo`, which `scripts/run_huh_pty_checks.py` drives under a
+real pty:
+
+```mojo
+from tui.huh.form import Form, FormField
+from tui.huh.run import run_form
+
+def main() raises:
+    var group = List[FormField]()
+    var name = FormField.input("name")
+    name.ti
+
+... [749 characters truncated] ...
+
+marker,1)
+open(p,'w').write(s)
+E
+git add README.md &amp;&amp; (timeout 590 /tmp/ship.sh "docs: README section on running a huh form" "docs: README section on running a huh form" "A short, accurate example based on cmd/huhrun with run_form and its results. Docs only." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
