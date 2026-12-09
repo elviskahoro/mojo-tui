@@ -53,8 +53,31 @@ def _loop(mut form: Form, in_fd: Int, out_fd: Int) raises:
             feed_bytes(form, String(unsafe_from_utf8=chunk))
 
 
+def _read_all(fd: Int) raises -> String:
+    """Everything up to end of input (a closed pipe or file)."""
+    var acc = List[UInt8]()
+    while poll_fd(fd, 5000) > 0:
+        if read_fd(fd, acc) == 0:
+            break
+    return String(unsafe_from_utf8=acc)
+
+
+def _run_accessible(mut form: Form, in_fd: Int, out_fd: Int) raises -> Bool:
+    """Accessible mode (FORM-021): no raw mode and no redraws; the answers
+    come from the input stream and the prompts go to the output stream."""
+    var out = String()
+    var err = form.run_accessible(_read_all(in_fd), out)
+    _ = write_fd(out_fd, out)
+    if err != "":
+        raise Error(err)
+    return True
+
+
 def run_tty(mut form: Form, in_fd: Int, out_fd: Int) raises -> Bool:
-    """Run `form` until it ends; True if completed, False if aborted."""
+    """Run `form` until it ends; True if completed, False if aborted. A form
+    in accessible mode (`TERM=dumb`) reads plain lines instead."""
+    if form.accessible:
+        return _run_accessible(form, in_fd, out_fd)
     var saved = make_raw(in_fd)
     _ = write_fd(out_fd, "\x1b[?25l")
     var failed = False
