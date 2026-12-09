@@ -1,0 +1,15 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>bo6nsoswl</task-id>
+<tool-use-id>toolu_013k2Xn7hPmndLY6oJG5JnB8</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/bo6nsoswl.output</output-file>
+<status>completed</status>
+<summary>Background command "git status --short | grep -v charm; git add src cmd scripts &amp;&amp; (timeout 590 /tmp/ship.sh "huh: run a form on a real terminal (run_tty) with a pty check" "huh: run_tty and a pty check" "run_tty puts the input fd in raw mode, redraws Form.view() in place, decodes keys with feed_bytes until the form completes or aborts, then erases it and restores the terminal. cmd/huhrun is a two-field form; scripts/run_huh_pty_checks.py drives it under a real pty (type, enter, y completes; ctrl+c aborts with status 1) and asserts the termios state is restored; wired into scripts/test.sh." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.

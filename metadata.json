@@ -1,0 +1,41 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9E9YVSQNYZW2B4XE194XH04",
+  "strategy": "manual-commit",
+  "branch": "huh-run-accessible",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "src/huh/run.mojo",
+    "tests/test_huh_run_accessible.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 6311,
+    "cache_read_tokens": 6813953,
+    "output_tokens": 4118,
+    "api_call_count": 9
+  },
+  "redaction": {
+    "replacements": 494,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 451,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 37,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
