@@ -7,7 +7,13 @@ from tui.bubbles.help import Help
 from tui.bubbles.key import Binding
 from tui.bubbles.textinput import TextInput
 from tui.huh.keymap import new_default_keymap
-from tui.huh.styled import confirm_view, input_view, multiselect_view, select_view
+from tui.huh.styled import (
+    confirm_view,
+    input_view,
+    multiselect_view,
+    note_view,
+    select_view,
+)
 from tui.huh.theme import theme_charm
 
 comptime G = "tests/goldens/huh/"
@@ -123,6 +129,24 @@ def test_confirm_default_raw() raises:
     assert_equal(
         view + "\n\n" + Help().short_help_view(bs),
         _golden("confirm/default.golden"),
+    )
+
+
+def test_note_goldens_raw() raises:
+    """FORM-157..159: a title-only Note and a Note with a Next button."""
+    var t = theme_charm(False)
+    var km = new_default_keymap()
+    var bs = List[Binding]()
+    bs.append(km.get("Note", "Submit"))
+    var footer = "\n\n" + Help().short_help_view(bs)
+    assert_equal(
+        note_view(t.focused, "Just a title", "", "", False, 80) + footer,
+        _golden("note/title_only.golden"),
+    )
+    assert_equal(
+        note_view(t.focused, "Welcome", "Read this first.", "Continue", True, 80)
+        + footer,
+        _golden("note/next_label.golden"),
     )
 
 

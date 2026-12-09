@@ -38,6 +38,8 @@ struct FieldStyles(Copyable, Movable):
     var unselected_prefix: Style
     var focused_button: Style
     var blurred_button: Style
+    var note_title: Style
+    var next: Style
     var text_input: TextInputStyles
 
     def __init__(out self):
@@ -55,6 +57,8 @@ struct FieldStyles(Copyable, Movable):
         self.unselected_prefix = Style()
         self.focused_button = Style()
         self.blurred_button = Style()
+        self.note_title = Style()
+        self.next = Style()
         self.text_input = TextInputStyles()
 
 
@@ -134,6 +138,8 @@ def theme_charm(is_dark: Bool) raises -> Styles:
     t.focused.blurred_button = t.focused.blurred_button.foreground(
         color(normal_fg)
     ).background(color("237" if not is_dark else "252"))
+    t.focused.note_title = Style().foreground(color(indigo)).bold(True).margin_bottom(1)
+    t.focused.next = t.focused.focused_button.copy()
     t.focused.text_input.cursor = Style().foreground(color(green))
     t.focused.text_input.placeholder = Style().foreground(
         color("238" if is_dark else "248")

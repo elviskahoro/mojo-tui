@@ -148,3 +148,24 @@ def _widest_line(text: String) -> Int:
     from tui.style import width as text_width
 
     return text_width(text)
+
+
+def note_view(
+    styles: FieldStyles,
+    title: String,
+    description: String,
+    next_label: String,
+    show_next: Bool,
+    width: Int,
+) raises -> String:
+    """Note.View: the title (with its bottom margin), the description
+    (rendered text ends with a reset, like the upstream markup renderer),
+    and the optional Next button."""
+    var sb = String()
+    if title != "":
+        sb += styles.note_title.render(title)
+    if description != "":
+        sb += "\n" + description + "\x1b[0m" + "\n"
+    if show_next:
+        sb += "\n" + styles.next.render(next_label)
+    return styles.base.copy().width(width).render(sb)
