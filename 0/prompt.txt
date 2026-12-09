@@ -1,0 +1,19 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>b7rbhblcx</task-id>
+<tool-use-id>toolu_01Wvp9kuAmqLHzaVz8w5Ni1T</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/b7rbhblcx.output</output-file>
+<status>completed</status>
+<summary>Background command "git status --short | grep -v charm; git add src tests &amp;&amp; (timeout 590 /tmp/ship.sh "huh: styled Note view in the Charm theme (FORM-157..159)" "huh: styled Note view" "Adds the Note title (with bottom margin) and Next button styles and note_view. The raw note/title_only and note/next_label goldens, footers included, match byte for byte; a description is followed by the reset the upstream markup renderer emits (plain text only so far)." 2&gt;&amp;1 | tail -6)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
