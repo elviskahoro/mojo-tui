@@ -33,6 +33,11 @@ struct FieldStyles(Copyable, Movable):
     var option: Style
     var selected_option: Style
     var unselected_option: Style
+    var multi_select_selector: Style
+    var selected_prefix: Style
+    var unselected_prefix: Style
+    var focused_button: Style
+    var blurred_button: Style
     var text_input: TextInputStyles
 
     def __init__(out self):
@@ -45,6 +50,11 @@ struct FieldStyles(Copyable, Movable):
         self.option = Style()
         self.selected_option = Style()
         self.unselected_option = Style()
+        self.multi_select_selector = Style()
+        self.selected_prefix = Style()
+        self.unselected_prefix = Style()
+        self.focused_button = Style()
+        self.blurred_button = Style()
         self.text_input = TextInputStyles()
 
 
@@ -77,9 +87,20 @@ def theme_base() raises -> Styles:
     t.focused.error_indicator = Style().set_string(" *")
     t.focused.error_message = Style().set_string(" *")
     t.focused.select_selector = Style().set_string("> ")
+    t.focused.multi_select_selector = Style().set_string("> ")
+    t.focused.selected_prefix = Style().set_string("[•] ")
+    t.focused.unselected_prefix = Style().set_string("[ ] ")
+    var button = Style().padding_left(2).padding_right(2).margin_right(1)
+    t.focused.focused_button = (
+        button.copy().foreground(color("0")).background(color("7"))
+    )
+    t.focused.blurred_button = (
+        button.copy().foreground(color("7")).background(color("0"))
+    )
     t.focused.text_input.placeholder = Style().foreground(color("8"))
     t.blurred = t.focused.copy()
     t.blurred.base = t.blurred.base.border_style(hidden_border())
+    t.blurred.multi_select_selector = Style().set_string("  ")
     return t^
 
 
@@ -100,6 +121,19 @@ def theme_charm(is_dark: Bool) raises -> Styles:
     t.focused.option = Style().foreground(color(normal_fg))
     t.focused.selected_option = Style().foreground(color(green))
     t.focused.unselected_option = Style().foreground(color(normal_fg))
+    t.focused.multi_select_selector = t.focused.multi_select_selector.foreground(
+        color(fuchsia)
+    )
+    t.focused.selected_prefix = (
+        Style().foreground(color("#02A877" if is_dark else "#02CF92")).set_string("✓ ")
+    )
+    t.focused.unselected_prefix = _light_dark(is_dark, "", "243").set_string("• ")
+    t.focused.focused_button = t.focused.focused_button.foreground(
+        color("#FFFDF5")
+    ).background(color(fuchsia))
+    t.focused.blurred_button = t.focused.blurred_button.foreground(
+        color(normal_fg)
+    ).background(color("237" if not is_dark else "252"))
     t.focused.text_input.cursor = Style().foreground(color(green))
     t.focused.text_input.placeholder = Style().foreground(
         color("238" if is_dark else "248")

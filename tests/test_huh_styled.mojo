@@ -7,7 +7,7 @@ from tui.bubbles.help import Help
 from tui.bubbles.key import Binding
 from tui.bubbles.textinput import TextInput
 from tui.huh.keymap import new_default_keymap
-from tui.huh.styled import input_view, select_view
+from tui.huh.styled import confirm_view, input_view, multiselect_view, select_view
 from tui.huh.theme import theme_charm
 
 comptime G = "tests/goldens/huh/"
@@ -85,6 +85,44 @@ def test_select_basic_raw() raises:
     assert_equal(
         view + "\n\n" + Help().short_help_view(bs),
         _golden("select/basic_initial.golden"),
+    )
+
+
+def test_multiselect_two_toggled_raw() raises:
+    """FORM-132, 183: Red and Green checked, the cursor on Yellow."""
+    var t = theme_charm(False)
+    var km = new_default_keymap()
+    var bs = List[Binding]()
+    bs.append(km.get("MultiSelect", "Toggle"))
+    bs.append(km.get("MultiSelect", "Up"))
+    bs.append(km.get("MultiSelect", "Down"))
+    bs.append(km.get("MultiSelect", "Filter"))
+    bs.append(km.get("MultiSelect", "Submit"))
+    bs.append(km.get("MultiSelect", "SelectAll"))
+    # FORM-143: with a title the viewport shows one row fewer than the
+    # options, so the fifth option is out of view.
+    var colors: List[String] = ["Red", "Green", "Blue", "Yellow"]
+    var on: List[Bool] = [True, True, False, False]
+    var view = multiselect_view(t.focused, "Colors", "", colors, 3, on, 80)
+    assert_equal(
+        view + "\n\n" + Help().short_help_view(bs),
+        _golden("multiselect/two_toggled.golden"),
+    )
+
+
+def test_confirm_default_raw() raises:
+    """FORM-147, 150: `No` focused, `Yes` blurred."""
+    var t = theme_charm(False)
+    var km = new_default_keymap()
+    var bs = List[Binding]()
+    bs.append(km.get("Confirm", "Toggle"))
+    bs.append(km.get("Confirm", "Submit"))
+    bs.append(km.get("Confirm", "Accept"))
+    bs.append(km.get("Confirm", "Reject"))
+    var view = confirm_view(t.focused, "Are you sure?", "", "Yes", "No", False, 80)
+    assert_equal(
+        view + "\n\n" + Help().short_help_view(bs),
+        _golden("confirm/default.golden"),
     )
 
 

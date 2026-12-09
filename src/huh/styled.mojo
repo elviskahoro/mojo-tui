@@ -8,6 +8,8 @@ can be reproduced. Stripping the colours gives the plain output.
 from tui.bubbles.textinput import TextInput
 from tui.huh.theme import FieldStyles
 from tui.style import Style
+from tui.style.layout import join_horizontal
+from tui.style.style import CENTER, LEFT
 from tui.term.cellwidth import cell_width
 
 
@@ -70,3 +72,79 @@ def select_view(
             body += "\n"
         body += parts[i]
     return styles.base.copy().width(width).render(body)
+
+
+def multiselect_view(
+    styles: FieldStyles,
+    title: String,
+    description: String,
+    keys: List[String],
+    cursor: Int,
+    on: List[Bool],
+    width: Int,
+) raises -> String:
+    """MultiSelect.View (single-line options): the selector on the cursor
+    row, the checked or unchecked prefix, then the option."""
+    var body = String()
+    if title != "":
+        body += styles.title.render(title) + "\n"
+    if description != "":
+        body += styles.description.render(description) + "\n"
+    var selector = styles.multi_select_selector.render()
+    for i in range(len(keys)):
+        if i > 0:
+            body += "\n"
+        body += selector if i == cursor else "  "
+        if on[i]:
+            body += styles.selected_prefix.render()
+            body += styles.selected_option.render(keys[i])
+        else:
+            body += styles.unselected_prefix.render()
+            body += styles.unselected_option.render(keys[i])
+    return styles.base.copy().width(width).render(body)
+
+
+def confirm_view(
+    styles: FieldStyles,
+    title: String,
+    description: String,
+    affirmative: String,
+    negative: String,
+    value: Bool,
+    width: Int,
+) raises -> String:
+    """Confirm.View: title, a blank row, then the two buttons side by side
+    (the focused one carries the accent background)."""
+    var sb = String()
+    var wrote_header = False
+    if title != "":
+        sb += styles.title.render(title)
+        wrote_header = True
+    if description != "":
+        sb += "\n" + styles.description.render(description)
+        wrote_header = True
+    if wrote_header:
+        sb += "\n\n"
+    var yes = String()
+    var no = String()
+    if negative != "":
+        if value:
+            yes = styles.focused_button.render(affirmative)
+            no = styles.blurred_button.render(negative)
+        else:
+            yes = styles.blurred_button.render(affirmative)
+            no = styles.focused_button.render(negative)
+    else:
+        yes = styles.focused_button.render(affirmative)
+    var row = join_horizontal(LEFT, yes, no)
+    var prompt_w = _widest_line(sb)
+    var row_w = _widest_line(row)
+    var render_w = row_w if row_w > prompt_w else prompt_w
+    sb += Style().width(render_w).align(CENTER).render(row)
+    return styles.base.copy().width(width).render(sb)
+
+
+def _widest_line(text: String) -> Int:
+    from tui.style import width as text_width
+
+    return text_width(text)
