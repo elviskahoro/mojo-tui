@@ -6,7 +6,8 @@ from std.testing import TestSuite, assert_equal
 from tui.bubbles.help import Help
 from tui.bubbles.key import Binding
 from tui.bubbles.textinput import TextInput
-from tui.huh.styled import input_view
+from tui.huh.keymap import new_default_keymap
+from tui.huh.styled import input_view, select_view
 from tui.huh.theme import theme_charm
 
 comptime G = "tests/goldens/huh/"
@@ -67,6 +68,23 @@ def test_input_title_description_goldens_raw() raises:
     assert_equal(
         input_view(t.focused, "Shell", "", d, 80) + "\n\n" + _footer(),
         _golden("input/custom_prompt.golden"),
+    )
+
+
+def test_select_basic_raw() raises:
+    """FORM-104, 114, 122: the five-option Select, cursor on the first."""
+    var t = theme_charm(False)
+    var km = new_default_keymap()
+    var bs = List[Binding]()
+    bs.append(km.get("Select", "Up"))
+    bs.append(km.get("Select", "Down"))
+    bs.append(km.get("Select", "Filter"))
+    bs.append(km.get("Select", "Submit"))
+    var colors: List[String] = ["Red", "Green", "Blue", "Yellow", "Purple"]
+    var view = select_view(t.focused, "Color", "", colors, 0, 80)
+    assert_equal(
+        view + "\n\n" + Help().short_help_view(bs),
+        _golden("select/basic_initial.golden"),
     )
 
 
