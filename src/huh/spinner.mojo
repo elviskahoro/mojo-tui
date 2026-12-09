@@ -120,3 +120,25 @@ struct HuhSpinner(Copyable, Movable):
             title = trimmed
         var styled = Style().foreground(color("#FFFDF5")).render(title)
         return "\x1b[?25l" + styled + "..." + "\x1b[?25h"
+
+    def run_accessible(
+        self,
+        mut out: String,
+        has_context: Bool,
+        context_error: String,
+        has_action: Bool,
+        action_error: String,
+    ) raises -> String:
+        """FORM-229..231: `Run` in accessible mode. With neither a context
+        nor an action nothing happens; a context that is already cancelled
+        returns its error before anything is written; otherwise the static
+        line is written and the action's error (if any) is returned. The
+        action itself runs in the caller; this decides the outcome."""
+        if not has_context and not has_action:
+            return String()
+        if context_error != "":
+            return context_error
+        out += self.accessible_output()
+        if has_action:
+            return action_error
+        return String()

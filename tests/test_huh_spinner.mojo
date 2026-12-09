@@ -100,5 +100,29 @@ def test_form_232_233_accessible_output() raises:
     assert_equal(f.accessible_output(), _golden("accessible_action_error.golden"))
 
 
+def test_form_229_231_run_outcomes() raises:
+    """FORM-229..231: nothing to do is a no-op, a cancelled context errors
+    before any output, an accessible run writes the static line and returns
+    the action's error (goldens cancelled_context, no_context_no_action,
+    accessible_action(_error).result)."""
+    var s = HuhSpinner()
+    s.set_title("Working...")
+    var out = String()
+    assert_equal(s.run_accessible(out, False, "", False, ""), "")
+    assert_equal(out, "")
+    assert_equal(
+        s.run_accessible(out, True, "context canceled", True, ""),
+        "context canceled",
+    )
+    assert_equal(out, "")
+    assert_equal(s.run_accessible(out, True, "", True, ""), "")
+    assert_equal(out, _golden("accessible_action.golden"))
+    var f = HuhSpinner()
+    f.set_title("Failing")
+    var out2 = String()
+    assert_equal(f.run_accessible(out2, True, "", True, "boom"), "boom")
+    assert_equal(out2, _golden("accessible_action_error.golden"))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
