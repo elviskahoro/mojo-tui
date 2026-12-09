@@ -714,7 +714,11 @@ def _file_form() -> Form:
     root.append(FileEntry("README.md", False, "-rw-r--r--"))
     root.append(FileEntry("main.go", False, "-rw-r--r--"))
     root.append(FileEntry("notes.txt", False, "-rw-r--r--"))
+    root.append(FileEntry(".hidden", False, "-rw-r--r--"))
     d["."] = root^
+    var docs = List[FileEntry]()
+    docs.append(FileEntry("guide.md", False, "-rw-r--r--"))
+    d["docs"] = docs^
     var g = List[FormField]()
     var fp = FormField.filepicker("f")
     fp.title = "Pick a file"
@@ -749,6 +753,54 @@ def test_filepicker_in_form_goldens() raises:
     g.key("enter")
     g.key("esc")
     assert_equal(g.view(), _golden("filepicker/esc_closes.stripped.golden"))
+
+
+def test_filepicker_option_goldens() raises:
+    """FORM-164, 166, 168, 169: navigation, ShowHidden, ShowPermissions,
+    Cursor, entering a directory and AllowedTypes (goldens picking_down2,
+    picking_show_hidden, picking_no_permissions, picking_custom_cursor,
+    picking_into_dir, disallowed_type(_enter))."""
+    var a = _file_form()
+    a.groups[0][0].description = ""
+    a.key("enter")
+    a.key("down")
+    a.key("down")
+    assert_equal(a.view(), _golden("filepicker/picking_down2.stripped.golden"))
+
+    var b = _file_form()
+    b.groups[0][0].description = ""
+    b.groups[0][0].fp.show_hidden = True
+    b.key("enter")
+    assert_equal(b.view(), _golden("filepicker/picking_show_hidden.stripped.golden"))
+
+    var c = _file_form()
+    c.groups[0][0].description = ""
+    c.groups[0][0].fp.show_permissions = False
+    c.key("enter")
+    assert_equal(c.view(), _golden("filepicker/picking_no_permissions.stripped.golden"))
+
+    var d = _file_form()
+    d.groups[0][0].description = ""
+    d.groups[0][0].fp.cursor_text = "→ "
+    d.key("enter")
+    assert_equal(d.view(), _golden("filepicker/picking_custom_cursor.stripped.golden"))
+
+    var e = _file_form()
+    e.groups[0][0].description = ""
+    e.key("enter")
+    e.key("enter")
+    assert_equal(e.view(), _golden("filepicker/picking_into_dir.stripped.golden"))
+
+    var g = _file_form()
+    g.groups[0][0].title = "Go files only"
+    g.groups[0][0].description = ""
+    g.groups[0][0].fp.allowed_types = [".go", ".mod", ".sum"]
+    g.key("enter")
+    for _ in range(4):
+        g.key("down")
+    assert_equal(g.view(), _golden("filepicker/disallowed_type.stripped.golden"))
+    g.key("enter")
+    assert_equal(g.view(), _golden("filepicker/disallowed_type_enter.stripped.golden"))
 
 
 def test_loading_spinner_goldens() raises:

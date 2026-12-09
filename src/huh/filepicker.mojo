@@ -24,6 +24,7 @@ struct FilePickerState(Copyable, Movable):
     var show_hidden: Bool
     var show_permissions: Bool
     var allowed_types: List[String]
+    var cursor_text: String  # Cursor("→"); default `> `
     var touched: Bool  # a key was handled after opening (hides the description)
 
     def __init__(out self, root: String, var dirs: Dict[String, List[FileEntry]]):
@@ -35,6 +36,7 @@ struct FilePickerState(Copyable, Movable):
         self.show_hidden = False
         self.show_permissions = True
         self.allowed_types = List[String]()
+        self.cursor_text = "> "
         self.touched = False
 
     @staticmethod
@@ -116,7 +118,7 @@ struct FilePickerState(Copyable, Movable):
         var order = self._listing()
         for i in range(len(order)):
             var e = self.dirs[self.dir][order[i]].copy()
-            var row = "> " if i == self.cursor else "  "
+            var row = self.cursor_text if i == self.cursor else "  "
             if self.show_permissions:
                 row += e.mode + " "
             row += e.name
