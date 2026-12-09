@@ -150,3 +150,9 @@ echo "cobra process golden checks: 2 mode(s) compared"
 echo "==> mojo build -I build cmd/teaexit/main.mojo -o build/teaexit"
 mojo build -I build cmd/teaexit/main.mojo -o build/teaexit
 python3 scripts/run_w35_pty_checks.py build/teaexit
+
+# huh form run on a real tty: cmd/huhrun under a pty, driven by keystrokes
+# (complete, then ctrl+c abort); the terminal must be restored both times.
+echo "==> mojo build -I build cmd/huhrun/main.mojo -o build/huhrun"
+mojo build -I build cmd/huhrun/main.mojo -o build/huhrun
+python3 scripts/run_huh_pty_checks.py build/huhrun
