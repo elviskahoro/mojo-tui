@@ -950,16 +950,19 @@ struct Form(Movable):
         _ = self.nav.prev_group()
         self._sync_errors()
 
-    def key(mut self, k: String):
+    def key(mut self, name: String):
         if self.done():
             return
-        if k == "ctrl+c":
+        if name == "ctrl+c":
             self.nav.quit()
             return
         var gi = self.nav.index
         var fi = self.nav.groups[gi].index
         var kind = self.groups[gi][fi].kind
         var effect = 0
+        var k = name
+        if name == "space" and (kind == FF_INPUT or kind == FF_TEXT):
+            k = " "  # the decoder names a plain space `space`; typed, it is a space
         var at_last = self.nav.position(gi, fi).is_last()
         var at_first = self.nav.position(gi, fi).is_first()
         if kind == FF_INPUT or kind == FF_TEXT:
