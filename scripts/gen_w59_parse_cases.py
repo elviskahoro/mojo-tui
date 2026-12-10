@@ -81,6 +81,7 @@ AVAILABLE_KINDS = {
     "custom",
     "func",
     "boolfunc",
+    "flagvar",
 }
 
 # The Go callback returns an error for one value; FuncValue cannot reject.
@@ -116,6 +117,7 @@ ZERO_DEFAULT = {
     "tristate": "false",
     "custom_bool": "false",
     "custom": "0",
+    "flagvar": "",
     "func": "",
     "boolfunc": "",
 }

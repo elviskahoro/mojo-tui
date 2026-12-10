@@ -35347,6 +35347,42 @@ def w59_parse_cases() -> List[ParseCase]:
     )
     out.append(
         ParseCase(
+            "parse/upstream/user_defined_custom_list.json",
+            "user_defined_custom_list",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("flagvar", "v", "v", "", "usage", "", False, False, "", "")],
+            [],
+            [],
+            ["--v=1", "-v2", "-v", "3"],
+            "",
+            ErrorExpect(
+                "",
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+            ),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("v", "[1 2 3]", "[]", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
             "parse/upstream/word_sep_normalized_dash.json",
             "word_sep_normalized_dash",
             SetSpec("normalized", True, True, "error", "word_sep_dot", 1),
@@ -36791,7 +36827,10 @@ def w59_cases_for(req: String) -> List[ParseCase]:
                 out.append(c.copy())
     if req == "FLG-162":
         for c in all:
-            if c.source == "parse/misc/custom_value_default.json":
+            if (
+                c.source == "parse/misc/custom_value_default.json"
+                or c.source == "parse/upstream/user_defined_custom_list.json"
+            ):
                 out.append(c.copy())
     if req == "FLG-163":
         for c in all:

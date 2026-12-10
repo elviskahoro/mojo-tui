@@ -1749,6 +1749,7 @@ struct FlagSet:
         error: String = "",
         type_name: String = "custom",
         parse_int: Bool = False,
+        as_list: Bool = False,
     ) raises -> Tuple[Binding[String], Binding[List[String]]]:
         """FLG-029/162..165: register a user-defined value described as
         data. Returns the value cell and the list of every `set` call."""
@@ -1763,6 +1764,7 @@ struct FlagSet:
                 error,
                 type_name,
                 parse_int,
+                as_list,
             )
         )
         var def_value = fv_string(value)
