@@ -43,6 +43,7 @@ from tui.huh.helpfooter import help_bindings
 from tui.huh.styled import (
     compose_group,
     confirm_view,
+    file_view,
     input_view,
     multiselect_view,
     note_view,
@@ -866,6 +867,12 @@ struct Form(Movable):
                     h = max(h, FILE_HEIGHT)  # the picker's own height
         return h
 
+    def _has_file(self, gi: Int) -> Bool:
+        for f in self.groups[gi]:
+            if f.kind == FF_FILE:
+                return True
+        return False
+
     def view_styled(
         self,
         width: Int = 0,
@@ -887,6 +894,14 @@ struct Form(Movable):
             var f = self.groups[gi][i].copy()
             var focused = i == fi
             blocks.append(self._styled_block(f, t, focused, wd))
+        var zoom = (
+            self.groups[gi][fi].kind == FF_FILE and self.groups[gi][fi].fp.picking
+        )
+        if zoom:
+            # Picking zooms the picker to the whole group (FORM-165).
+            var only = blocks[fi].copy()
+            blocks = List[String]()
+            blocks.append(only^)
         var header = String()
         if self.titles[gi] != "":
             header = t.focused.title.render(self.titles[gi])
@@ -921,11 +936,22 @@ struct Form(Movable):
                 kind = HF_MULTI
             elif fk == FF_CONFIRM:
                 kind = HF_CONFIRM
+            elif fk == FF_FILE:
+                kind = HF_FILE
+                ctx.picking = self.groups[gi][fi].fp.picking
             var hp = Help()
             hp.styles = t.help.copy()
             hp.set_width(wd)
             footer = hp.short_help_view(help_bindings(kind, ctx))
-        return compose_group(header, blocks, fi, footer, wd, height)
+        return compose_group(
+            header,
+            blocks,
+            0 if zoom else fi,
+            footer,
+            wd,
+            height,
+            self._group_height() if self._has_file(gi) and not zoom else 0,
+        )
 
     def _styled_block(
         self, f: FormField, t: Styles, focused: Bool, width: Int
@@ -966,6 +992,16 @@ struct Form(Movable):
             if focused:
                 ta.focus()
             return text_view(st, f.title, f.description, ta)
+        if f.kind == FF_FILE:
+            return file_view(
+                st,
+                f.title,
+                f.description,
+                f.fp,
+                f.value() if not f.fp.picking else String(),
+                FILE_HEIGHT if f.fp.picking else 0,
+                width,
+            )
         if f.kind == FF_CONFIRM:
             return confirm_view(
                 st,

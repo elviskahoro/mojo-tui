@@ -4,6 +4,9 @@ supplies `dirs`, a map from directory path to its entries.
 """
 
 
+from tui.style import Style, color
+
+
 struct FileEntry(Copyable, Movable):
     var name: String
     var is_dir: Bool
@@ -122,5 +125,45 @@ struct FilePickerState(Copyable, Movable):
             if self.show_permissions:
                 row += e.mode + " "
             row += e.name
+            out.append(row)
+        return out^
+
+    def rows_styled(self) raises -> List[String]:
+        """The rows drawn with the bubbles filepicker's default styles
+        (huh leaves them in place unless a theme is applied to the picker)."""
+        var cursor_style = Style().foreground(color("212"))
+        var disabled_cursor = Style().foreground(color("247"))
+        var selected_style = Style().foreground(color("212")).bold(True)
+        var disabled_selected = Style().foreground(color("247"))
+        var dir_style = Style().foreground(color("99"))
+        var disabled_file = Style().foreground(color("243"))
+        var perm_style = Style().foreground(color("244"))
+        var cur = String(self.cursor_text.strip())
+        var out = List[String]()
+        var order = self._listing()
+        for i in range(len(order)):
+            var e = self.dirs[self.dir][order[i]].copy()
+            var disabled = (not e.is_dir) and not self._allowed(e.name)
+            if i == self.cursor:
+                var sel = String()
+                if self.show_permissions:
+                    sel += " " + e.mode
+                sel += " " + e.name
+                if disabled:
+                    out.append(
+                        disabled_cursor.render(cur) + disabled_selected.render(sel)
+                    )
+                else:
+                    out.append(cursor_style.render(cur) + selected_style.render(sel))
+                continue
+            var name = e.name
+            if e.is_dir:
+                name = dir_style.render(name)
+            elif disabled:
+                name = disabled_file.render(name)
+            var row = cursor_style.render(" ")
+            if self.show_permissions:
+                row += " " + perm_style.render(e.mode)
+            row += " " + name
             out.append(row)
         return out^

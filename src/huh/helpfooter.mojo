@@ -176,6 +176,14 @@ def _b(km: KeyMap, section: String, name: String, on: Bool) -> Binding:
     return b^
 
 
+def _on(km: KeyMap, section: String, name: String, on: Bool) -> Binding:
+    """Like `_b` but the binding is enabled by `on` alone (the picker keys
+    are disabled in the keymap until the list opens)."""
+    var b = km.get(section, name)
+    b.set_enabled(on)
+    return b^
+
+
 def _yn(key: String, label: String) -> Binding:
     var keys = List[String]()
     keys.append(key)
@@ -254,9 +262,9 @@ def help_bindings(kind: Int, ctx: HelpCtx) -> List[Binding]:
             )
         )
     elif kind == HF_FILE:
-        items.append(_b(km, "FilePicker", "Up", ctx.picking))
-        items.append(_b(km, "FilePicker", "Down", ctx.picking))
-        items.append(_b(km, "FilePicker", "Close", ctx.picking))
+        items.append(_on(km, "FilePicker", "Up", ctx.picking))
+        items.append(_on(km, "FilePicker", "Down", ctx.picking))
+        items.append(_on(km, "FilePicker", "Close", ctx.picking))
         items.append(_b(km, "FilePicker", "Open", True))
         items.append(_b(km, "FilePicker", "Prev", prev))
         items.append(_b(km, "FilePicker", "Next", nxt))
