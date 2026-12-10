@@ -241,45 +241,50 @@ def test_reference_form_charm_light_first_view() raises:
     )
 
 
-def test_reference_form_charm_all_states() raises:
-    """The seven states of the reference form, light and dark. Failures are
-    collected so one run shows every difference."""
+def test_reference_form_all_themes_all_states() raises:
+    """FORM-188..192: the seven states of the reference form in every theme,
+    light and dark. Failures are collected so one run shows every
+    difference."""
     var failed = String()
-    for bg in range(2):
-        var tag = "dark" if bg == 1 else "light"
-        var dark = bg == 1
-        var f = _reference_form()
-        var names: List[String] = [
-            "01_note_focused",
-            "02_input_focused",
-            "03_input_error",
-            "04_select_focused",
-            "05_multiselect_focused",
-            "06_text_focused",
-            "07_confirm_focused",
-        ]
-        for i in range(7):
-            if i == 1:
-                f.key("enter")
-            elif i == 2:
-                f.key("enter")
-            elif i == 3:
-                f.key("J")
-                f.key("o")
-                f.key("enter")
-            elif i == 4:
-                f.key("enter")
-                f.key("down")
-            elif i == 5:
-                f.key("enter")
-                f.key("h")
-                f.key("i")
-            elif i == 6:
-                f.key("tab")
-            var got = f.view_styled(60, 24, dark)
-            var want = _golden("themes/charm_" + tag + "_" + names[i] + ".golden")
-            if got != want:
-                failed += tag + "_" + names[i] + " "
+    var themes: List[String] = ["charm", "base", "dracula", "base16", "catppuccin"]
+    for ti in range(len(themes)):
+        for bg in range(2):
+            var tag = "dark" if bg == 1 else "light"
+            var dark = bg == 1
+            var f = _reference_form()
+            var names: List[String] = [
+                "01_note_focused",
+                "02_input_focused",
+                "03_input_error",
+                "04_select_focused",
+                "05_multiselect_focused",
+                "06_text_focused",
+                "07_confirm_focused",
+            ]
+            for i in range(7):
+                if i == 1:
+                    f.key("enter")
+                elif i == 2:
+                    f.key("enter")
+                elif i == 3:
+                    f.key("J")
+                    f.key("o")
+                    f.key("enter")
+                elif i == 4:
+                    f.key("enter")
+                    f.key("down")
+                elif i == 5:
+                    f.key("enter")
+                    f.key("h")
+                    f.key("i")
+                elif i == 6:
+                    f.key("tab")
+                var got = f.view_styled(60, 24, dark, themes[ti])
+                var want = _golden(
+                    "themes/" + themes[ti] + "_" + tag + "_" + names[i] + ".golden"
+                )
+                if got != want:
+                    failed += themes[ti] + "_" + tag + "_" + names[i] + " "
     assert_equal(failed, "")
 
 
