@@ -49,7 +49,7 @@ from tui.huh.styled import (
     select_view,
     text_view,
 )
-from tui.huh.theme import Styles, theme_charm
+from tui.huh.theme import Styles, theme_named
 from tui.huh.accessible import (
     LineReader,
     accessible_confirm,
@@ -867,7 +867,11 @@ struct Form(Movable):
         return h
 
     def view_styled(
-        self, width: Int = 0, height: Int = 0, is_dark: Bool = False
+        self,
+        width: Int = 0,
+        height: Int = 0,
+        is_dark: Bool = False,
+        theme: String = "charm",
     ) raises -> String:
         """The current group drawn with the Charm theme: coloured field
         blocks, the group header and the styled help. Stripping the colours
@@ -875,7 +879,7 @@ struct Form(Movable):
         if self.nav.quitting or len(self.groups) == 0:
             return String()
         var wd = self.width if width <= 0 else width
-        var t = theme_charm(is_dark)
+        var t = theme_named(theme, is_dark)
         var gi = self.nav.index
         var fi = self.nav.groups[gi].index
         var blocks = List[String]()
@@ -918,6 +922,7 @@ struct Form(Movable):
             elif fk == FF_CONFIRM:
                 kind = HF_CONFIRM
             var hp = Help()
+            hp.styles = t.help.copy()
             hp.set_width(wd)
             footer = hp.short_help_view(help_bindings(kind, ctx))
         return compose_group(header, blocks, fi, footer, wd, height)
