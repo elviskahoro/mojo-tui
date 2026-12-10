@@ -46,7 +46,8 @@ def _screen(st: FilePickerState, desc: String) raises -> String:
 
 
 def test_picking_screens() raises:
-    """picking, cursor moved, hidden shown, no permissions, into a dir."""
+    """FORM-163 (no size column): picking, cursor moved, hidden shown, no permissions, into a dir.
+    """
     var st = _fixture()
     st.open()
     assert_equal(_screen(st, "Fixture directory"), _golden("picking"))
