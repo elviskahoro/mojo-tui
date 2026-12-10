@@ -1,0 +1,40 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9F7QFEA4K19VHWXQX91KNXX",
+  "strategy": "manual-commit",
+  "branch": "theme-compile-time",
+  "checkpoints_count": 9,
+  "files_touched": [
+    "src/huh/theme.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 100,
+    "cache_creation_tokens": 33178,
+    "cache_read_tokens": 10403767,
+    "output_tokens": 24550,
+    "api_call_count": 41
+  },
+  "redaction": {
+    "replacements": 717,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 674,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 37,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
