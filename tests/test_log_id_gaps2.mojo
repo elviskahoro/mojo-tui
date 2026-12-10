@@ -137,5 +137,15 @@ def test_log_027_reset_output_goes_to_stderr() raises:
     assert_equal(l.output(), "INFO  one\n")
 
 
+def test_log_138_sub_logger_keeps_fields() raises:
+    """LOG-138: a sub-logger built with fields logs them on every record."""
+    var o = Options()
+    o.level = Level(-4)
+    var l = Logger(SINK_BUFFER, o^)
+    var sub = l.with_fields(_kv("foo", "bar"))
+    sub.debug("test", List[Value]())
+    assert_equal(sub.output(), "DEBUG test foo=bar\n")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
