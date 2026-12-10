@@ -1748,13 +1748,22 @@ struct FlagSet:
         bool_like: Bool = False,
         error: String = "",
         type_name: String = "custom",
+        parse_int: Bool = False,
     ) raises -> Tuple[Binding[String], Binding[List[String]]]:
         """FLG-029/162..165: register a user-defined value described as
         data. Returns the value cell and the list of every `set` call."""
         var cell = Binding[String](default_value)
         var calls = Binding[List[String]](List[String]())
         var value = FlagValue(
-            CustomValue(cell.copy(), calls.copy(), allowed, bool_like, error, type_name)
+            CustomValue(
+                cell.copy(),
+                calls.copy(),
+                allowed,
+                bool_like,
+                error,
+                type_name,
+                parse_int,
+            )
         )
         var def_value = fv_string(value)
         var flag = Flag(
