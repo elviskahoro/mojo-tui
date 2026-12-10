@@ -78,5 +78,45 @@ def test_input_suggestions_styled_raw() raises:
     )
 
 
+def test_field_theme_wins_over_the_form_theme() raises:
+    """FORM-004, FORM-005: a field themed first keeps its theme when the form
+    sets another one (golden themes/field_theme_wins)."""
+    var g = List[FormField]()
+    var a = FormField.input("a")
+    a.title = "Field keeps Dracula"
+    a.theme = "dracula"
+    g.append(a^)
+    var b = FormField.input("b")
+    b.title = "Form theme Base"
+    g.append(b^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.with_theme("base")
+    assert_equal(f.groups[0][0].theme, "dracula")
+    assert_equal(f.groups[0][1].theme, "base")
+    assert_equal(f.view_styled(80, 0, False), _golden("themes/field_theme_wins.golden"))
+
+
+def test_default_theme_is_charm() raises:
+    """FORM-188: with no theme set the form draws in Charm (dark here;
+    golden themes/default_is_charm_dark)."""
+    var g = List[FormField]()
+    var a = FormField.input("a")
+    a.title = "Default theme"
+    a.placeholder = "placeholder"
+    g.append(a^)
+    var opts: List[String] = ["A", "B"]
+    var s = FormField.choose("s", opts)
+    s.title = "Pick"
+    g.append(s^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    assert_equal(
+        f.view_styled(80, 0, True), _golden("themes/default_is_charm_dark.golden")
+    )
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
