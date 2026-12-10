@@ -20709,6 +20709,59 @@ def w59_parse_cases() -> List[ParseCase]:
     )
     out.append(
         ParseCase(
+            "parse/misc/func_flag_calls.json",
+            "func_flag_calls",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [
+                CaseFlag(
+                    "func", "flag1", "", "", "usage message", "", False, False, "", ""
+                ),
+                CaseFlag(
+                    "boolfunc", "bf", "b", "", "bool func", "", False, False, "", ""
+                ),
+            ],
+            [],
+            [],
+            ["--flag1", "a", "--flag1=b", "-b", "--bf=x", "-bb"],
+            "",
+            ErrorExpect(
+                "",
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+            ),
+            False,
+            "",
+            [],
+            -1,
+            2,
+            [
+                FlagExpect("bf", "", "", "true", True),
+                FlagExpect("flag1", "", "", "", True),
+            ],
+            [
+                ("flag1", "a"),
+                ("flag1", "b"),
+                ("bf", "true"),
+                ("bf", "x"),
+                ("bf", "true"),
+                ("bf", "true"),
+            ],
+        )
+    )
+    out.append(
+        ParseCase(
             "parse/misc/help_after_terminator.json",
             "help_after_terminator",
             SetSpec("test", True, True, "error", "identity", 0),
@@ -37198,6 +37251,14 @@ def w59_cases_for(req: String) -> List[ParseCase]:
     if req == "FLG-182":
         for c in all:
             if c.source == "parse/upstream/test_parse.json":
+                out.append(c.copy())
+    if req == "FLG-193":
+        for c in all:
+            if c.source == "parse/misc/func_flag_calls.json":
+                out.append(c.copy())
+    if req == "FLG-194":
+        for c in all:
+            if c.source == "parse/misc/func_flag_calls.json":
                 out.append(c.copy())
     if req == "FLG-200":
         for c in all:
