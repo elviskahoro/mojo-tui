@@ -85,7 +85,7 @@ AVAILABLE_KINDS = {
 }
 
 # The Go callback returns an error for one value; FuncValue cannot reject.
-NEEDS_REJECTING_CALLBACK = {"parse/misc/func_flag_error.json"}
+NEEDS_REJECTING_CALLBACK: set[str] = set()
 
 # Hand-written D6 tests; do not also emit their upstream rows.
 DEVIATION_SKIP = {

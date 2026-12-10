@@ -20762,6 +20762,46 @@ def w59_parse_cases() -> List[ParseCase]:
     )
     out.append(
         ParseCase(
+            "parse/misc/func_flag_error.json",
+            "func_flag_error",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [
+                CaseFlag(
+                    "func", "flag1", "f", "", "flag1 usage", "", False, False, "", ""
+                )
+            ],
+            [],
+            [],
+            ["-f", "bad"],
+            "",
+            ErrorExpect(
+                "INVALID_VALUE",
+                'invalid argument "bad" for "-f, --flag1" flag: callback rejected bad',
+                True,
+                "",
+                False,
+                "",
+                False,
+                "flag1",
+                True,
+                "bad",
+                True,
+                "callback rejected bad",
+                True,
+                "",
+                False,
+            ),
+            True,
+            "",
+            [],
+            -1,
+            0,
+            [FlagExpect("flag1", "", "", "", False)],
+            [("flag1", "bad")],
+        )
+    )
+    out.append(
+        ParseCase(
             "parse/misc/help_after_terminator.json",
             "help_after_terminator",
             SetSpec("test", True, True, "error", "identity", 0),
@@ -36748,6 +36788,7 @@ def w59_cases_for(req: String) -> List[ParseCase]:
                 or c.source == "parse/kinds/uint64/invalid_03.json"
                 or c.source == "parse/kinds/uint64/invalid_04.json"
                 or c.source == "parse/kinds/uint64/invalid_05.json"
+                or c.source == "parse/misc/func_flag_error.json"
                 or c.source == "parse/upstream/invalid_argument_message_bool.json"
                 or c.source == "parse/upstream/invalid_argument_message_duration.json"
                 or c.source == "parse/upstream/invalid_argument_message_float64.json"
@@ -37293,7 +37334,10 @@ def w59_cases_for(req: String) -> List[ParseCase]:
                 out.append(c.copy())
     if req == "FLG-193":
         for c in all:
-            if c.source == "parse/misc/func_flag_calls.json":
+            if (
+                c.source == "parse/misc/func_flag_calls.json"
+                or c.source == "parse/misc/func_flag_error.json"
+            ):
                 out.append(c.copy())
     if req == "FLG-194":
         for c in all:
