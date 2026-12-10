@@ -122,6 +122,7 @@ struct FormField(Copyable, Movable):
     var fp: FilePickerState
     var allowed_types: List[String]  # filepicker extensions
     var reject_values: List[String]  # filepicker user validator (data)
+    var theme: String  # the field's own theme name; the first one set wins
     var loading_ms: Int  # >= 0 while options load: elapsed milliseconds
     var spinner_frame: Int
     var echo_mode: Int  # 0 normal, 1 password, 2 none (FORM-085, 208)
@@ -157,6 +158,7 @@ struct FormField(Copyable, Movable):
         self.fp = FilePickerState.empty()
         self.allowed_types = List[String]()
         self.reject_values = List[String]()
+        self.theme = String()
         self.suggestions = False
         self.suggestion_list = List[String]()
         self.inline = False
@@ -245,6 +247,7 @@ struct Form(Movable):
     var nav: FormNav
     var hides: List[HideCondition]
     var titles: List[String]  # group titles
+    var theme: String  # form-wide theme name ("" = charm)
     var descriptions: List[String]
     var focus_lost: Bool  # a blocked submit leaves the field blurred
     var accessible: Bool  # FORM-003: TERM=dumb turns accessible mode on
@@ -272,6 +275,7 @@ struct Form(Movable):
             ngs.append(ng^)
         self.hides = List[HideCondition]()
         self.titles = List[String]()
+        self.theme = String()
         self.descriptions = List[String]()
         self.show_help = List[Bool]()
         self.show_errors = List[Bool]()
@@ -900,7 +904,7 @@ struct Form(Movable):
         width: Int = 0,
         height: Int = 0,
         is_dark: Bool = False,
-        theme: String = "charm",
+        theme: String = "",
     ) raises -> String:
         """The current group drawn with the Charm theme: coloured field
         blocks, the group header and the styled help. Stripping the colours
@@ -908,14 +912,19 @@ struct Form(Movable):
         if self.nav.quitting or len(self.groups) == 0:
             return String()
         var wd = self.width if width <= 0 else width
-        var t = theme_named(theme, is_dark)
+        var th = theme if theme != "" else (self.theme if self.theme != "" else "charm")
+        var t = theme_named(th, is_dark)
         var gi = self.nav.index
         var fi = self.nav.groups[gi].index
         var blocks = List[String]()
         for i in range(len(self.groups[gi])):
             var f = self.groups[gi][i].copy()
             var focused = i == fi
-            blocks.append(self._styled_block(f, t, focused, wd))
+            if f.theme != "" and f.theme != th:
+                var ft = theme_named(f.theme, is_dark)
+                blocks.append(self._styled_block(f, ft, focused, wd))
+            else:
+                blocks.append(self._styled_block(f, t, focused, wd))
         var zoom = (
             self.groups[gi][fi].kind == FF_FILE and self.groups[gi][fi].fp.picking
         )
@@ -978,6 +987,15 @@ struct Form(Movable):
             height,
             self._group_height() if self._has_file(gi) and not zoom else 0,
         )
+
+    def with_theme(mut self, name: String):
+        """FORM-004/005: a form-wide theme reaches every field, but a field
+        keeps the first theme it received."""
+        for gi in range(len(self.groups)):
+            for fi in range(len(self.groups[gi])):
+                if self.groups[gi][fi].theme == "":
+                    self.groups[gi][fi].theme = name
+        self.theme = name
 
     def _styled_block(
         self, f: FormField, t: Styles, focused: Bool, width: Int
