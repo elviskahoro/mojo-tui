@@ -1385,6 +1385,7 @@ struct CustomValue(Copyable, Movable, Value):
     var error: String
     var type: String
     var parse_int: Bool  # flag_test.go customValue: ParseInt(s, 0, 64)
+    var as_list: Bool  # flag_test.go flagVar: appends; String is `[a b c]`
 
     def __init__(
         out self,
@@ -1395,8 +1396,10 @@ struct CustomValue(Copyable, Movable, Value):
         error: String,
         type: String,
         parse_int: Bool = False,
+        as_list: Bool = False,
     ):
         self.parse_int = parse_int
+        self.as_list = as_list
         self.cell = cell^
         self.calls = calls^
         self.allowed = allowed.copy()
@@ -1426,6 +1429,8 @@ struct CustomValue(Copyable, Movable, Value):
         self.cell[] = text
 
     def value_string(self) raises -> String:
+        if self.as_list:
+            return "[" + " ".join(self.calls.get()) + "]"
         return self.cell[]
 
     def type_name(self) -> String:

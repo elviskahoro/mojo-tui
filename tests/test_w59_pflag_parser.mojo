@@ -221,6 +221,19 @@ def _define_flag(mut fs: FlagSet, fl: CaseFlag) raises:
         _ = fs.func(fl.name, fl.usage, fl.short)
     elif fl.kind == "boolfunc":
         _ = fs.bool_func(fl.name, fl.usage, fl.short)
+    elif fl.kind == "flagvar":
+        _ = fs.custom(
+            fl.name,
+            "",
+            fl.usage,
+            fl.short,
+            List[String](),
+            False,
+            "",
+            "flagVar",
+            False,
+            True,
+        )
     elif fl.kind == "custom":
         _ = fs.custom(
             fl.name,
