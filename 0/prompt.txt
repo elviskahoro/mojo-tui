@@ -1,0 +1,29 @@
+<task-notification>
+<task-id>bv3iomrgl</task-id>
+<tool-use-id>toolu_01WfsZgDnnWKqiYwoqRr1Drk</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/bv3iomrgl.output</output-file>
+<status>completed</status>
+<summary>Background command "cd /home/vercel-sandbox/tui; (/tmp/ship.sh "tests: move the Form-based styled tests to test_huh_styled_form (CI file timeout)" "huh: note markup in the styled view" "markup_render turns *bold*, _italic_, backslash escapes and backtick spans into SGR like Note.render; the closing backtick ends the span (D6 fix). Matches the raw bold/italic, escape and open-code goldens. The Form-based styled tests move to their own file so test_huh_styled stays under the 300s CI timeout.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)" tests/test_huh_styled.mojo tests/test_huh_styled_form.mojo &gt; /tmp/ship14.log 2&gt;&amp;1 &amp;); sleep 1; echo started" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
