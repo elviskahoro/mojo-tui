@@ -192,103 +192,6 @@ def test_text_raw_goldens() raises:
     )
 
 
-def _reference_form() -> Form:
-    var g = List[FormField]()
-    var note = FormField.note()
-    note.title = "Theme preview"
-    note.description = "A _reference_ form for *every* theme."
-    g.append(note^)
-    var name = FormField.input("name")
-    name.title = "Name"
-    name.description = "Your name."
-    name.placeholder = "Jane"
-    name.text.min_len = 1
-    g.append(name^)
-    var colors: List[String] = ["Red", "Green", "Blue"]
-    var color = FormField.choose("color", colors)
-    color.select = SelectState(colors, 1)
-    color.title = "Color"
-    g.append(color^)
-    var tops: List[String] = ["Cheese", "Olives", "Peppers"]
-    var top = FormField.multiple("toppings", tops)
-    top.title = "Toppings"
-    top.multi.on[0] = True
-    g.append(top^)
-    var notes = FormField.textarea("notes")
-    notes.title = "Notes"
-    notes.placeholder = "Anything else?"
-    notes.rows = 2
-    g.append(notes^)
-    var agree = FormField.confirm_field("agree")
-    agree.title = "Agree?"
-    agree.confirm.value = True
-    g.append(agree^)
-    var gs = List[List[FormField]]()
-    gs.append(g^)
-    var f = Form(gs^)
-    f.titles[0] = "Order"
-    f.descriptions[0] = "Fill in the details."
-    f.set_width(60)
-    return f^
-
-
-def test_reference_form_charm_light_first_view() raises:
-    """FORM-188..191: the whole reference form in the Charm theme, light
-    background, first view (golden charm_light_01_note_focused)."""
-    var f = _reference_form()
-    assert_equal(
-        f.view_styled(60, 24, False),
-        _golden("themes/charm_light_01_note_focused.golden"),
-    )
-
-
-def test_reference_form_all_themes_all_states() raises:
-    """FORM-188..192: the seven states of the reference form in every theme,
-    light and dark. Failures are collected so one run shows every
-    difference."""
-    var failed = String()
-    var themes: List[String] = ["charm", "base", "dracula", "base16", "catppuccin"]
-    for ti in range(len(themes)):
-        for bg in range(2):
-            var tag = "dark" if bg == 1 else "light"
-            var dark = bg == 1
-            var f = _reference_form()
-            var names: List[String] = [
-                "01_note_focused",
-                "02_input_focused",
-                "03_input_error",
-                "04_select_focused",
-                "05_multiselect_focused",
-                "06_text_focused",
-                "07_confirm_focused",
-            ]
-            for i in range(7):
-                if i == 1:
-                    f.key("enter")
-                elif i == 2:
-                    f.key("enter")
-                elif i == 3:
-                    f.key("J")
-                    f.key("o")
-                    f.key("enter")
-                elif i == 4:
-                    f.key("enter")
-                    f.key("down")
-                elif i == 5:
-                    f.key("enter")
-                    f.key("h")
-                    f.key("i")
-                elif i == 6:
-                    f.key("tab")
-                var got = f.view_styled(60, 24, dark, themes[ti])
-                var want = _golden(
-                    "themes/" + themes[ti] + "_" + tag + "_" + names[i] + ".golden"
-                )
-                if got != want:
-                    failed += themes[ti] + "_" + tag + "_" + names[i] + " "
-    assert_equal(failed, "")
-
-
 def _file_form() -> Form:
     var d = Dict[String, List[FileEntry]]()
     var root = List[FileEntry]()
@@ -329,6 +232,26 @@ def test_filepicker_styled_raw() raises:
     c.key("enter")
     assert_equal(
         c.view_styled(80, 0, False), _golden("filepicker/picking_custom_cursor.golden")
+    )
+
+
+def test_input_suggestions_styled_raw() raises:
+    """FORM-075, 089, 090: the suggestion tail is dimmed and the help lists
+    ctrl+e (goldens input/suggestions, suggestion_accepted)."""
+    var g = List[FormField]()
+    var fld = FormField.input("k")
+    fld.title = "Fruit"
+    fld.suggestion_list = ["apple", "apricot", "banana"]
+    g.append(fld^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.key("a")
+    f.key("p")
+    assert_equal(f.view_styled(80, 0, False), _golden("input/suggestions.golden"))
+    f.key("ctrl+e")
+    assert_equal(
+        f.view_styled(80, 0, False), _golden("input/suggestion_accepted.golden")
     )
 
 

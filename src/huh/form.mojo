@@ -926,6 +926,10 @@ struct Form(Movable):
             var ctx = HelpCtx(pos.is_first(), pos.is_last())
             var kind = HF_NOTE
             var fk = self.groups[gi][fi].kind
+            ctx.suggestions = fk == FF_INPUT and (
+                self.groups[gi][fi].suggestions
+                or len(self.groups[gi][fi].suggestion_list) > 0
+            )
             if fk == FF_INPUT:
                 kind = HF_INPUT
             elif fk == FF_TEXT:
@@ -961,6 +965,9 @@ struct Form(Movable):
             var ti = TextInput()
             ti.placeholder = f.placeholder
             ti.set_value(f.text.value)
+            if len(f.suggestion_list) > 0:
+                ti.show_suggestions = True
+                ti.set_suggestions(f.suggestion_list)
             if focused:
                 ti.focus()
             return input_view(st, f.title, f.description, ti, width)
