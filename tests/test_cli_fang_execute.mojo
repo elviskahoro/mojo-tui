@@ -56,7 +56,8 @@ def test_cli_020_021_version() raises:
 
 
 def test_cli_005_help_and_errors() raises:
-    """CLI-005, CLI-007, CLI-191: styled help on --help, styled error on stderr."""
+    """CLI-005, CLI-007, CLI-167 (help table rows are not wrapped), CLI-191: styled help on --help, styled error on stderr.
+    """
     var o = String()
     var e = String()
     var s = Settings()
