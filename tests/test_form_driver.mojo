@@ -60,7 +60,7 @@ def test_form_back_does_not_store() raises:
 
 
 def test_form_025_abort() raises:
-    """ctrl+c aborts and later keys are ignored."""
+    """FORM-214: ctrl+c (Quit) aborts and later keys are ignored."""
     var f = _form()
     f.key("ctrl+c")
     assert_equal(f.nav.state, STATE_ABORTED)
