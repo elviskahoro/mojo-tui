@@ -72,14 +72,11 @@ tree stays verbatim as the upstream record:
 
 ## Deferred (tracked, not silently dropped)
 
-- **W5.10 kinds**: every parse case whose flag set needs a kind outside
-  the W5.8 `FlagValue` union is skipped by the generator and listed in
-  its output — `parse/misc/custom_*` (custom values, `flagvar`),
-  `parse/misc/func_flag_*` (func/boolfunc), `parse/upstream/tristate_*`,
-  `parse/upstream/invalid_argument_message_{duration,float64}.json`,
-  `parse/upstream/test_parse*.json` (duration/float/ip kinds) and
-  `parse/short/misc/Ifile.json` (stringSlice). They port with the
-  W5.10 value kinds; extend `AVAILABLE_KINDS` in the generator.
+- **W5.10 kinds**: the generator now runs every parse golden except the
+  hand-written deviation (`utf8_letter_known`). The custom int, func,
+  boolfunc, tristate and flagvar cases run through `CustomValue` (parse-int
+  and list modes) and `FuncValue` (callback log and a rejected value); the
+  generator lists anything it still skips.
 - **fuzz/*.json differential rows** (FLG-080..120 manifest pins): their
   12-flag set mixes float/duration/slice kinds; port with W5.10.
 - **process/exit_custom_usage_*.json**: need a storable usage callback
