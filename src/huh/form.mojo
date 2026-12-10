@@ -857,6 +857,28 @@ struct Form(Movable):
             n += len(self._field_view(self.groups[gi][i], i == fi).lines)
         return n
 
+    def raw_height(self, gi: Int) -> Int:
+        """FORM-031: the group's content rows plus its header rows plus its
+        footer rows (the help line, or the error message when one shows)."""
+        var fi = self.nav.groups[gi].index
+        var h = self._raw_rows(gi, fi)
+        if self.titles[gi] != "":
+            h += len(self.titles[gi].split("\n"))
+        if self.descriptions[gi] != "":
+            h += len(self.descriptions[gi].split("\n"))
+        var err = String()
+        for fx in range(len(self.groups[gi])):
+            var m = self._error_message(self.groups[gi][fx])
+            if m != "":
+                err = m
+                break
+        if err != "":
+            if self.show_errors[gi]:
+                h += 1
+        elif self.show_help[gi]:
+            h += 1
+        return h
+
     def _group_height(self) -> Int:
         """FORM-030: every group is as tall as the tallest one."""
         var h = 0

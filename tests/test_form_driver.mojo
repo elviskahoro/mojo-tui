@@ -1632,6 +1632,19 @@ def _type(mut f: Form, text: String):
         f.key(String(cp))
 
 
+def test_form_031_raw_height_is_content_header_footer() raises:
+    """FORM-031: raw group height = content rows + header rows + footer rows."""
+    var f = _input_form("Name")
+    assert_equal(f._raw_rows(0, 0), 2)
+    assert_equal(f.raw_height(0), 2 + 1)  # content + the help footer
+    f.titles[0] = "Group"
+    assert_equal(f.raw_height(0), 2 + 1 + 1)
+    f.descriptions[0] = "line one\nline two"
+    assert_equal(f.raw_height(0), 2 + 3 + 1)
+    f.show_help[0] = False
+    assert_equal(f.raw_height(0), 2 + 3)
+
+
 def test_form_080_091_input_goldens() raises:
     """FORM-080, 082, 083, 089, 091, 092, 174: typing, backspace, a custom
     prompt, title/description/placeholder, error clearing, min length and
