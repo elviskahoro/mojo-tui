@@ -67,6 +67,18 @@ def test_cli_005_help_and_errors() raises:
     assert_equal(o, "")
 
 
+def test_cli_004_008_silenced_usage_and_clean_success() raises:
+    """CLI-004, CLI-008: errors print once with no usage; success adds nothing."""
+    var o = String()
+    var e = String()
+    var s = Settings()
+    assert_true(_run(["--nope-nope-nope"], s, o, e))
+    assert_equal(o, "")
+    assert_equal(e, _golden("w45/plain/simple/error.golden"))
+    assert_true(not _run(["--help"], s, o, e))
+    assert_equal(e, "")
+
+
 def test_cli_026_without_version() raises:
     """CLI-026: --version is an unknown flag and help has no version row."""
     var o = String()
