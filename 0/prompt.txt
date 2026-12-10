@@ -1,0 +1,19 @@
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>b10nwvoeh</task-id>
+<tool-use-id>toolu_019G45Spaa7EhPADPqz9YwYX</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/b10nwvoeh.output</output-file>
+<status>completed</status>
+<summary>Background command "cd /home/vercel-sandbox/tui; (/tmp/ship.sh "tests: Input paste applied once (FORM-044)" "tests: FORM-044 paste test" "Checks that pasted text reaches the field exactly once." tests/test_form_textfield.mojo 2&gt;&amp;1 | tail -5)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
