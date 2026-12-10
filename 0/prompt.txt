@@ -1,0 +1,37 @@
+<task-notification>
+<task-id>byfzdo18i</task-id>
+<tool-use-id>toolu_01T7wwnCsAr7rAUdUSxDtXge</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/byfzdo18i.output</output-file>
+<status>completed</status>
+<summary>Background command "cd /home/vercel-sandbox/tui; (/tmp/ship.sh "huh: Select hovered() (FORM-123)" "huh: Select.hovered" "Returns the option under the cursor or none when nothing is visible, with a test.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)" src/huh/select.mojo tests/test_form_select.mojo &gt; /tmp/ship15.log 2&gt;&amp;1 &amp;); sleep 1; echo started" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+<task-notification>
+<task-id>b6h11fvi5</task-id>
+<tool-use-id>toolu_011yAjafTMcZhKaKdD9w3W34</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-tui/00b2436b-bb00-4d58-b605-bf1749356136/tasks/b6h11fvi5.output</output-file>
+<status>completed</status>
+<summary>Background command "cd /home/vercel-sandbox/tui; git checkout -q huh-coverage-audit; (/tmp/ship.sh "huh: Select hovered() (FORM-123)" "huh: Select.hovered" "Returns the option under the cursor or none when nothing is visible, with a test.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)" &gt; /tmp/ship16.log 2&gt;&amp;1 &amp;); sleep 1; echo started" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
+
+---
+
+Check on the loop: keep building the huh port (Input/Text field state FORM-080..101 next, then remaining huh/cobra/fang/pflag items). Work on a feature branch, run everything in the RWX sandbox, ship with /tmp/ship.sh, don't stop or ask.
