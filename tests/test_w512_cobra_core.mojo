@@ -995,6 +995,22 @@ def test_COB_032_command_path_root_display_name() raises:
     _run_exec_req("COB-032")
 
 
+def test_CLI_237_use_line_flags_suffix() raises:
+    """CLI-237: " [flags]" is appended once, and not when disabled."""
+    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var root = tree.root()
+    var kid = tree.add_command(root, Command[NoState]("kid")^)
+    assert_equal(tree.use_line(kid), "root kid")
+    var b = False
+    _ = tree.flags(kid)[].bool("loud", b, "be loud", "")
+    assert_equal(tree.use_line(kid), "root kid [flags]")
+    tree.node(kid)[].cmd.use = "kid [flags]"
+    assert_equal(tree.use_line(kid), "root kid [flags]")
+    tree.node(kid)[].cmd.use = "kid"
+    tree.node(kid)[].cmd.disable_flags_in_use_line = True
+    assert_equal(tree.use_line(kid), "root kid")
+
+
 def test_COB_033_use_line() raises:
     var tree = CommandTree[NoState](Command[NoState]("kubectl-plugin")^, NoState())
     var root = tree.root()
