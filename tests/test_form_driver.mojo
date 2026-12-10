@@ -48,6 +48,15 @@ def test_form_013_full_run() raises:
     assert_equal(f.nav.results.get_string("ok"), "true")
 
 
+def test_form_001_new_form_starts_empty() raises:
+    """FORM-001: a new form is on its first group, not done, with no results."""
+    var f = _form()
+    assert_equal(f.nav.index, 0)
+    assert_false(f.done())
+    assert_equal(f.nav.results.get_string("shell"), "")
+    assert_equal(f.nav.results.get_string("name"), "")
+
+
 def test_form_back_does_not_store() raises:
     """Moving back keeps earlier values but stores nothing new."""
     var f = _form()
