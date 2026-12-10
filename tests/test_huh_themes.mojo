@@ -73,9 +73,9 @@ def test_reference_form_charm_light_first_view() raises:
 
 
 def _check_theme(name: String) raises:
-    """FORM-188..192: the seven states of the reference form in every theme,
-    light and dark. Failures are collected so one run shows every
-    difference."""
+    """FORM-188..192, FORM-194: the seven states of the reference form in every
+    theme, with the light and the dark background resolved on each render
+    (FORM-194). Failures are collected so one run shows every difference."""
     var failed = String()
     var themes: List[String] = [name]
     for ti in range(1):
@@ -140,7 +140,8 @@ def test_theme_base16() raises:
 
 
 def test_theme_catppuccin() raises:
-    """FORM-188..192: catppuccin theme."""
+    """FORM-188..192, FORM-057: catppuccin theme; its help footer takes the
+    theme's own help styles (the Latte colours the goldens record)."""
     _check_theme("catppuccin")
 
 
