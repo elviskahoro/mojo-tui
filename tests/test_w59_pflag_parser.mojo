@@ -55,6 +55,7 @@ from tui.pflag import (
     UnknownFlagsHandling,
 )
 from tui.pflag.values import (
+    KFunc,
     KDuration,
     KFloat32,
     KFloat64,
@@ -216,6 +217,10 @@ def _define_flag(mut fs: FlagSet, fl: CaseFlag) raises:
             "",
             "custom-bool",
         )
+    elif fl.kind == "func":
+        _ = fs.func(fl.name, fl.usage, fl.short)
+    elif fl.kind == "boolfunc":
+        _ = fs.bool_func(fl.name, fl.usage, fl.short)
     elif fl.kind == "custom":
         _ = fs.custom(
             fl.name,
@@ -336,6 +341,13 @@ def _check_case(
     for t in log:
         got_cb += t[0] + "=" + t[1] + "\x1f"
     var want_cb = String()
+    # func/boolfunc flags log their own calls: flag by flag in definition order
+    # (the golden's chronological log matches that order for these cases).
+    for fl in c.flags:
+        if fl.kind == "func" or fl.kind == "boolfunc":
+            var fr2 = fs.lookup(fl.name).value()
+            for text in KFunc.current(fr2[].value):
+                got_cb += fl.name + "=" + text + "\x1f"
     for t in c.callbacks:
         want_cb += t[0] + "=" + t[1] + "\x1f"
     _want(got_cb, want_cb, "callbacks", ctx)

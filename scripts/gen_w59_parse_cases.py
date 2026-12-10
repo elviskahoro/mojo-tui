@@ -79,7 +79,12 @@ AVAILABLE_KINDS = {
     "tristate",
     "custom_bool",
     "custom",
+    "func",
+    "boolfunc",
 }
+
+# The Go callback returns an error for one value; FuncValue cannot reject.
+NEEDS_REJECTING_CALLBACK = {"parse/misc/func_flag_error.json"}
 
 # Hand-written D6 tests; do not also emit their upstream rows.
 DEVIATION_SKIP = {
@@ -111,6 +116,8 @@ ZERO_DEFAULT = {
     "tristate": "false",
     "custom_bool": "false",
     "custom": "0",
+    "func": "",
+    "boolfunc": "",
 }
 
 
@@ -161,6 +168,9 @@ def main() -> int:
                 # D6 rows record upstream's behaviour; the port asserts
                 # the fixed expectation in hand-written tests instead.
                 skipped.append((rel, "DEVIATION (hand-written fixed test)"))
+                continue
+            if rel in NEEDS_REJECTING_CALLBACK:
+                skipped.append((rel, "func (callback that rejects a value)"))
                 continue
             kinds = {fl["kind"] for fl in inp["flags"]}
             missing = kinds - AVAILABLE_KINDS
