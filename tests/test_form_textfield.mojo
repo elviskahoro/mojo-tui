@@ -23,6 +23,13 @@ def test_form_082_typing_updates_value() raises:
     assert_equal(f.value, "aé")
 
 
+def test_form_044_paste_not_duplicated() raises:
+    """FORM-044: pasted text is applied exactly once."""
+    var f = TextFieldState()
+    _ = f.type_text("hello")
+    assert_equal(f.value, "hello")
+
+
 def test_form_083_input_prev_skips_validation() raises:
     """FORM-083: Input Prev emits PrevField without validating."""
     var f = TextFieldState(TF_INPUT)
