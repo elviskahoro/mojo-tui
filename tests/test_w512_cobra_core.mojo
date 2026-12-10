@@ -43,6 +43,7 @@ Deferred (listed in docs/decisions/w5-12-cobra-core.md): exec/simple/**
 from std.collections import Dict, List
 from std.os import setenv, unsetenv
 from std.memory import ArcPointer
+from std.sys import argv
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.cobra import (
@@ -2617,6 +2618,32 @@ def test_COB_280_292_complete_goldens() raises:
     for f in failed:
         report += f + "\n"
     assert_equal(report, "")
+
+
+def test_COB_299_completion_does_not_mutate_process_args() raises:
+    """COB-299: completion never changes the process argument list."""
+    var before = List[String]()
+    for a in argv():
+        before.append(String(a))
+    var fxs = w512_fixtures()
+    var ran = 0
+    for c in w512_exec_cases():
+        if not c.source.startswith("complete/"):
+            continue
+        ran += 1
+        if ran > 3:
+            break
+        try:
+            _run_exec_case(c, fxs)
+        except e:
+            pass
+    assert_true(ran > 0)
+    var after = List[String]()
+    for a in argv():
+        after.append(String(a))
+    assert_equal(len(before), len(after))
+    for i in range(len(before)):
+        assert_equal(before[i], after[i])
 
 
 def test_COB_150_support_required_flags() raises:
