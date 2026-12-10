@@ -332,5 +332,25 @@ def test_filepicker_styled_raw() raises:
     )
 
 
+def test_input_suggestions_styled_raw() raises:
+    """FORM-075, 089, 090: the suggestion tail is dimmed and the help lists
+    ctrl+e (goldens input/suggestions, suggestion_accepted)."""
+    var g = List[FormField]()
+    var fld = FormField.input("k")
+    fld.title = "Fruit"
+    fld.suggestion_list = ["apple", "apricot", "banana"]
+    g.append(fld^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.key("a")
+    f.key("p")
+    assert_equal(f.view_styled(80, 0, False), _golden("input/suggestions.golden"))
+    f.key("ctrl+e")
+    assert_equal(
+        f.view_styled(80, 0, False), _golden("input/suggestion_accepted.golden")
+    )
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
