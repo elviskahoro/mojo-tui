@@ -125,5 +125,20 @@ def test_form_070_071_set_options() raises:
     assert_equal(s.keys[s.value], "X")
 
 
+def test_form_123_hovered_is_the_option_under_the_cursor() raises:
+    """FORM-123: hovered() is the option under the cursor, none when nothing
+    is visible."""
+    var keys: List[String] = ["a", "b", "c"]
+    var s = SelectState(keys.copy())
+    assert_equal(s.hovered().value(), 0)
+    s.down()
+    assert_equal(s.hovered().value(), 1)
+    s.start_filter()
+    s.set_filter_text("zzz")
+    assert_true(s.hovered() == None)
+    var empty = SelectState(List[String]())
+    assert_true(empty.hovered() == None)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

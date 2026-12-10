@@ -54,6 +54,13 @@ struct SelectState(Copyable, Movable):
     def _total_lines(self) -> Int:
         return self._line_start(len(self.filtered))
 
+    def hovered(self) -> Optional[Int]:
+        """FORM-123: the key index under the cursor, or None when no option
+        is visible (an empty or fully filtered list)."""
+        if self.selected < 0 or self.selected >= len(self.filtered):
+            return None
+        return self.filtered[self.selected]
+
     def _update_value(mut self):
         if self.selected >= 0 and self.selected < len(self.filtered):
             self.value = self.filtered[self.selected]
