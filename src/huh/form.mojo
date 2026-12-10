@@ -891,7 +891,18 @@ struct Form(Movable):
                 self.descriptions[gi]
             )
         var footer = String()
-        if self.show_help[gi]:
+        var err = String()
+        for fx in range(len(self.groups[gi])):
+            var m = self._error_message(self.groups[gi][fx])
+            if m != "":
+                err = m
+                break
+        if err != "":
+            # FORM-052: the group's error replaces the help; it only shows
+            # when errors are on.
+            if self.show_errors[gi]:
+                footer = t.focused.error_message.render(err)
+        elif self.show_help[gi]:
             var pos = self.nav.position(gi, fi)
             var ctx = HelpCtx(pos.is_first(), pos.is_last())
             var kind = HF_NOTE
@@ -906,7 +917,9 @@ struct Form(Movable):
                 kind = HF_MULTI
             elif fk == FF_CONFIRM:
                 kind = HF_CONFIRM
-            footer = Help().short_help_view(help_bindings(kind, ctx))
+            var hp = Help()
+            hp.set_width(wd)
+            footer = hp.short_help_view(help_bindings(kind, ctx))
         return compose_group(header, blocks, fi, footer, wd, height)
 
     def _styled_block(
