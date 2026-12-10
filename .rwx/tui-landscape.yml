@@ -79,6 +79,10 @@ tasks:
     env:
       TUI_TEST_PART: mojo
       TUI_TEST_JOBS: "4"
+      # Cold runners compile the huh/style packages once per concurrent job;
+      # the styled-view test files took 300s+ there while taking seconds on a
+      # warm machine. A real deadlock still hits this limit.
+      TUI_TEST_FILE_TIMEOUT: "600"
     run: |
       set -euo pipefail
       pixi run test
