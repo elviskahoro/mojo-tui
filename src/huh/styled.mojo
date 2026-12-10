@@ -7,6 +7,7 @@ can be reproduced. Stripping the colours gives the plain output.
 
 from tui.bubbles.textarea import TextArea
 from tui.bubbles.textinput import TextInput
+from tui.huh.filepicker import FilePickerState
 from tui.huh.theme import FieldStyles
 from tui.style import Style
 from tui.style.layout import join_horizontal
@@ -206,6 +207,7 @@ def compose_group(
     footer: String,
     width: Int,
     height: Int,
+    min_rows: Int = 0,
 ) -> String:
     """Group.View: the header, the field blocks separated by one blank row
     (the viewport follows the focused field when the content is taller than
@@ -222,6 +224,8 @@ def compose_group(
             focus_start = len(rows)
         for ln in fields[i].split("\n"):
             rows.append(String(ln))
+    while len(rows) < min_rows:
+        rows.append(blank)
     if height > 0:
         var header_rows = 0
         if header != "":
@@ -240,3 +244,30 @@ def compose_group(
     if footer != "":
         out += "\n\n" + footer
     return out^
+
+
+def file_view(
+    styles: FieldStyles,
+    title: String,
+    description: String,
+    fp: FilePickerState,
+    selected: String,
+    min_rows: Int,
+    width: Int,
+) raises -> String:
+    """FilePicker.View: title, description (until the picker was used), then
+    the open list or the chosen file / `No file selected.`."""
+    var lines = List[String]()
+    if title != "":
+        lines.append(styles.title.render(title))
+    if description != "" and not fp.touched:
+        lines.append(styles.description.render(description))
+    if fp.picking:
+        lines.extend(fp.rows_styled())
+        while len(lines) < min_rows:
+            lines.append("")
+    elif selected != "":
+        lines.append(styles.selected_option.render(selected))
+    else:
+        lines.append(styles.text_input.placeholder.render("No file selected."))
+    return styles.base.copy().width(width).render(String("\n").join(lines))
