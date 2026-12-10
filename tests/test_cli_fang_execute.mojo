@@ -90,7 +90,7 @@ def test_cli_061_without_completions() raises:
 
 
 def test_cli_196_custom_error_handler() raises:
-    """CLI-196, CLI-197: the template fully replaces the styled error."""
+    """CLI-196, CLI-197, COB-225: the template fully replaces the styled error."""
     var o = String()
     var e = String()
     var s = Settings()
