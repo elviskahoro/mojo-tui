@@ -39,7 +39,8 @@ from tui.huh.validate import validate_min_length, validate_not_empty
 from tui.bubbles.help import Help
 from tui.bubbles.textarea import TextArea
 from tui.bubbles.textinput import TextInput
-from tui.huh.helpfooter import help_bindings
+from tui.huh.helpfooter import help_bindings_with
+from tui.huh.keymap import KeyMap, new_default_keymap
 from tui.huh.styled import (
     compose_group,
     confirm_view,
@@ -95,6 +96,24 @@ comptime FF_CONFIRM = 4
 comptime FF_TEXT = 5
 comptime FF_FILE = 6
 comptime FILE_HEIGHT = 13
+
+
+comptime PO_OUTPUT = 0  # tea.WithOutput(fd)
+comptime PO_INPUT = 1  # tea.WithInput(fd)
+comptime PO_OTHER = 2  # any other program option, kept by name
+
+
+struct ProgramOption(Copyable, Movable):
+    """FORM-009/010: a closed stand-in for a Bubble Tea program option."""
+
+    var kind: Int
+    var fd: Int
+    var name: String
+
+    def __init__(out self, kind: Int, fd: Int = -1, name: String = ""):
+        self.kind = kind
+        self.fd = fd
+        self.name = name
 
 
 struct FormField(Copyable, Movable):
@@ -261,6 +280,10 @@ struct Form(Movable):
     var explicit_width: Bool
     var wrap_on: Bool  # set by set_width/window_size (FORM-058)
     var blurred_cursor: Bool  # multiselect cursor shown while blurred
+    var keymap: KeyMap  # FORM-001: the default key map
+    var program_options: List[ProgramOption]  # FORM-001: stderr output
+    var accessible_output: Int  # FORM-009: fd used in accessible mode
+    var accessible_input: Int
 
     def __init__(out self, var groups: List[List[FormField]]):
         var ngs = List[NavGroup]()
@@ -289,6 +312,11 @@ struct Form(Movable):
         self.binding_order = List[String]()
         self.accessible = False
         self.focus_lost = False
+        self.keymap = new_default_keymap()
+        self.program_options = List[ProgramOption]()
+        self.program_options.append(ProgramOption(PO_OUTPUT, 2))
+        self.accessible_output = 1
+        self.accessible_input = 0
         if getenv("TERM") == "dumb":  # FORM-003
             self.width = 80
             self.wrap_on = True
@@ -977,7 +1005,7 @@ struct Form(Movable):
             var hp = Help()
             hp.styles = t.help.copy()
             hp.set_width(wd)
-            footer = hp.short_help_view(help_bindings(kind, ctx))
+            footer = hp.short_help_view(help_bindings_with(kind, ctx, self.keymap))
         return compose_group(
             header,
             blocks,
@@ -987,6 +1015,27 @@ struct Form(Movable):
             height,
             self._group_height() if self._has_file(gi) and not zoom else 0,
         )
+
+    def with_keymap(mut self, km: Optional[KeyMap]):
+        """FORM-006: `None` changes nothing; otherwise the key map is used by
+        every group and field (help footers read it)."""
+        if km:
+            self.keymap = km.value().copy()
+
+    def with_output(mut self, fd: Int):
+        """FORM-009: the accessible-mode output, plus the program option."""
+        self.accessible_output = fd
+        self.program_options.append(ProgramOption(PO_OUTPUT, fd))
+
+    def with_input(mut self, fd: Int):
+        """FORM-009: the accessible-mode input, plus the program option."""
+        self.accessible_input = fd
+        self.program_options.append(ProgramOption(PO_INPUT, fd))
+
+    def with_program_options(mut self, var opts: List[ProgramOption]):
+        """FORM-010: replaces every program option added so far, including the
+        default stderr output and those from with_output/with_input."""
+        self.program_options = opts^
 
     def with_theme(mut self, name: String):
         """FORM-004/005: a form-wide theme reaches every field, but a field

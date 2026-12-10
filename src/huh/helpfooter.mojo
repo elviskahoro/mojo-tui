@@ -192,7 +192,11 @@ def _yn(key: String, label: String) -> Binding:
 
 def help_bindings(kind: Int, ctx: HelpCtx) -> List[Binding]:
     """The enabled bindings of `help_footer`, in order, for the styled help."""
-    var km = new_default_keymap()
+    return help_bindings_with(kind, ctx, new_default_keymap())
+
+
+def help_bindings_with(kind: Int, ctx: HelpCtx, km: KeyMap) -> List[Binding]:
+    """`help_bindings` over a caller-supplied key map (FORM-006)."""
     var prev = not ctx.first
     var nxt = not ctx.last
     var sub = ctx.last
