@@ -1011,6 +1011,26 @@ def test_CLI_237_use_line_flags_suffix() raises:
     assert_equal(tree.use_line(kid), "root kid")
 
 
+def test_CLI_240_flag_name_collision_raises() raises:
+    """CLI-240: a duplicate long name or shorthand raises when defined."""
+    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var root = tree.root()
+    var b = False
+    _ = tree.flags(root)[].bool("loud", b, "be loud", "l")
+    var raised = False
+    try:
+        _ = tree.flags(root)[].bool("loud", b, "again", "")
+    except e:
+        raised = True
+    assert_true(raised)
+    raised = False
+    try:
+        _ = tree.flags(root)[].bool("other", b, "dup short", "l")
+    except e:
+        raised = True
+    assert_true(raised)
+
+
 def test_COB_033_use_line() raises:
     var tree = CommandTree[NoState](Command[NoState]("kubectl-plugin")^, NoState())
     var root = tree.root()
