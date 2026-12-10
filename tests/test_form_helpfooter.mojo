@@ -74,7 +74,8 @@ def test_filter_modes() raises:
 
 
 def test_variants() raises:
-    """Inline select, select-none, limit, no editor, suggestions."""
+    """FORM-121 (inline Left/Right enabled, Up/Down off): inline select, select-none, limit, no editor, suggestions.
+    """
     var i = HelpCtx()
     i.inline = True
     assert_equal(
