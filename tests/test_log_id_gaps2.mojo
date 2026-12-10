@@ -12,6 +12,7 @@ from tui.log import (
     default_styles,
     Options,
     SINK_BUFFER,
+    SINK_STDERR,
     JSON,
     LOGFMT,
     TEXT,
@@ -123,6 +124,17 @@ def test_log_070_custom_level_style() raises:
     l.set_styles(st)
     l.log(Level(1234), v_str("foobar"), List[Value]())
     assert_equal(l.output(), "\x1b[1mFUNKY\x1b[m foobar\n")
+
+
+def test_log_027_reset_output_goes_to_stderr() raises:
+    """LOG-027: resetting the output leaves the capture buffer and uses stderr."""
+    var l = Logger(SINK_BUFFER, Options())
+    l.info("one", List[Value]())
+    assert_equal(l.output(), "INFO  one\n")
+    l.reset_output()
+    assert_equal(l.sink[].kind, SINK_STDERR)
+    l.info("two", List[Value]())
+    assert_equal(l.output(), "INFO  one\n")
 
 
 def main() raises:

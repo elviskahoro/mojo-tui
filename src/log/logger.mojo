@@ -378,6 +378,23 @@ struct Logger(Copyable, Movable):
 
     # -- configuration (LOG-026, LOG-030) ----------------------------------
 
+    def set_output(mut self, kind: Int) raises:
+        """Point the logger (and its sub-loggers) at another sink kind;
+        the colour profile is re-detected for that descriptor."""
+        self.sink[].lock()
+        self.sink.unsafe_ptr()[].kind = kind
+        self.sink[].unlock()
+        self.profile = PROFILE_NOTTY
+        if kind == SINK_STDOUT:
+            self.profile = detect_profile(1)
+        elif kind == SINK_STDERR:
+            self.profile = detect_profile(2)
+        self.discard = kind == SINK_DISCARD
+
+    def reset_output(mut self) raises:
+        """LOG-027: Go `SetOutput(nil)` resets the output to stderr."""
+        self.set_output(SINK_STDERR)
+
     def set_level(mut self, l: Level):
         self.level = l
 
