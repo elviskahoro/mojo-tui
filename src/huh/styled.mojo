@@ -152,6 +152,50 @@ def _widest_line(text: String) -> Int:
     return text_width(text)
 
 
+def markup_render(input: String) -> String:
+    """Note.render (FORM-160/161): `*bold*`, `_italic_` and a backtick code
+    span become SGR sequences, a backslash escapes the next character, and
+    the text ends with a reset. The closing backtick closes the span (D6:
+    upstream copies it literally and never ends the span)."""
+    var out = String()
+    var italic = False
+    var bold = False
+    var code = False
+    var escape = False
+    for cp in input.codepoint_slices():
+        var ch = String(cp)
+        if escape:
+            out += ch
+            escape = False
+            continue
+        if code and ch != "`":
+            out += ch
+            continue
+        if ch == "\\":
+            escape = True
+        elif ch == "_":
+            out += "\x1b[23m" if italic else "\x1b[3m"
+            italic = not italic
+        elif ch == "*":
+            out += "\x1b[22m" if bold else "\x1b[1m"
+            bold = not bold
+        elif ch == "`":
+            if not code:
+                out += "\x1b[0;37;40m "
+                code = True
+            else:
+                out += " \x1b[0m"
+                code = False
+                if bold:
+                    out += "\x1b[1m"
+                if italic:
+                    out += "\x1b[3m"
+        else:
+            out += ch
+    out += "\x1b[0m"
+    return out^
+
+
 def note_view(
     styles: FieldStyles,
     title: String,
@@ -167,7 +211,7 @@ def note_view(
     if title != "":
         sb += styles.note_title.render(title)
     if description != "":
-        sb += "\n" + description + "\x1b[0m" + "\n"
+        sb += "\n" + markup_render(description) + "\n"
     if show_next:
         sb += "\n" + styles.next.render(next_label)
     return styles.base.copy().width(width).render(sb)

@@ -14,6 +14,7 @@ from tui.huh.select import SelectState
 from tui.huh.styled import (
     confirm_view,
     input_view,
+    markup_render,
     multiselect_view,
     note_view,
     select_view,
@@ -152,6 +153,50 @@ def test_note_goldens_raw() raises:
         note_view(t.focused, "Welcome", "Read this first.", "Continue", True, 80)
         + footer,
         _golden("note/next_label.golden"),
+    )
+
+
+def test_note_markup_goldens_raw() raises:
+    """FORM-160: bold, italic, escapes and an open code span, against the raw
+    goldens (the two closed-code-span goldens record upstream's bug, which
+    the port fixes on purpose, FORM-161)."""
+    var t = theme_charm(False)
+    var km = new_default_keymap()
+    var bs = List[Binding]()
+    bs.append(km.get("Note", "Submit"))
+    var footer = "\n\n" + Help().short_help_view(bs)
+    assert_equal(
+        note_view(
+            t.focused,
+            "Markup",
+            "This is *bold*, this is _italic_ and this is *_both_*.",
+            "",
+            False,
+            80,
+        )
+        + footer,
+        _golden("note/markup_bold_italic.golden"),
+    )
+    assert_equal(
+        note_view(
+            t.focused,
+            "Escape",
+            "Literal \\*stars\\* and \\_underscores\\_ and \\\\ backslash.",
+            "",
+            False,
+            80,
+        )
+        + footer,
+        _golden("note/markup_escape.golden"),
+    )
+    assert_equal(
+        note_view(t.focused, "Code", "Run `make", "", False, 80) + footer,
+        _golden("note/markup_code_open.golden"),
+    )
+    # FORM-161: the closing backtick ends the span and *bold* after it works.
+    assert_equal(
+        markup_render("Run `make test` then *celebrate*."),
+        "Run \x1b[0;37;40m make test \x1b[0m then \x1b[1mcelebrate\x1b[22m.\x1b[0m",
     )
 
 
