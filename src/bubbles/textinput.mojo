@@ -181,7 +181,7 @@ struct TextInput(Movable):
         bs.placeholder = Style().foreground(color("240"))
         bs.suggestion = Style().foreground(color("240"))
         bs.prompt = Style().foreground(color("7"))
-        bs.text = Style().foreground(color("245"))
+        bs.text = Style().foreground(color("7"))
         self.focused_style = fs^
         self.blurred_style = bs^
         self._cursor = Cursor()
@@ -599,7 +599,9 @@ struct TextInput(Movable):
         var prompt = (
             self.focused_style.prompt.copy() if focused else self.blurred_style.prompt.copy()
         ).render(self.prompt)
-        self._cursor.text_style = text_style.copy()
+        # Upstream leaves the cursor's text style alone on this path (only
+        # the suggestion and placeholder branches set it).
+        self._cursor.text_style = Style()
         var pos = self._pos - self._offset
         if pos < 0:
             pos = 0
