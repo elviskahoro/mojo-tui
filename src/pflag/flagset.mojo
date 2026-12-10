@@ -51,6 +51,7 @@ from tui.gocompat import GoDuration, GoTime, IP, IPMask, IPNet
 from tui.pflag.values import (
     CustomValue,
     FlagValue,
+    FuncValue,
     Kind,
     KBool,
     KBoolFunc,
@@ -1737,6 +1738,18 @@ struct FlagSet:
     ) raises -> Binding[List[String]]:
         """FLG-032/193: records each value the flag is set to; no default."""
         return self.add[KFunc](name, List[String](), usage, short)
+
+    def func_rejecting(
+        mut self, name: String, usage: String, short: String, reject: String
+    ) raises -> Binding[List[String]]:
+        """A `func` flag whose callback refuses `reject` after recording it
+        (flag_test.go's failing callback)."""
+        var cell = self.add[KFunc](name, List[String](), usage, short)
+        var maybe = self.lookup(name)
+        if maybe != None:
+            var fr = maybe[]
+            fr[].value = FlagValue(FuncValue[False](cell.copy(), reject))
+        return cell^
 
     def custom(
         mut self,

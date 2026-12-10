@@ -218,7 +218,8 @@ def _define_flag(mut fs: FlagSet, fl: CaseFlag) raises:
             "custom-bool",
         )
     elif fl.kind == "func":
-        _ = fs.func(fl.name, fl.usage, fl.short)
+        # The Go test callback refuses "bad" (func_flag_error).
+        _ = fs.func_rejecting(fl.name, fl.usage, fl.short, "bad")
     elif fl.kind == "boolfunc":
         _ = fs.bool_func(fl.name, fl.usage, fl.short)
     elif fl.kind == "flagvar":

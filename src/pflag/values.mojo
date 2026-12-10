@@ -1351,17 +1351,23 @@ struct StringToIntValue[is64: Bool](Copyable, Movable, Value):
 # ---------------------------------------------------------------------------
 
 
-@fieldwise_init
 struct FuncValue[is_bool: Bool](Copyable, Movable, Value):
     """`func` / `boolfunc` (func.go, bool_func.go; FLG-032, 193, 194): every
     `set` is recorded in `cell` (the callback stand-in); `string()` is ""."""
 
     var cell: Binding[List[String]]
+    var reject: String  # a value the callback refuses (after logging it)
+
+    def __init__(out self, var cell: Binding[List[String]], reject: String = ""):
+        self.cell = cell^
+        self.reject = reject
 
     def set(self, text: String) raises:
         var cur = self.cell.get()
         cur.append(text)
         self.cell[] = cur^
+        if self.reject != "" and text == self.reject:
+            raise Error("callback rejected " + text)
 
     def value_string(self) raises -> String:
         return ""
