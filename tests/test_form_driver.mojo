@@ -1645,6 +1645,33 @@ def test_form_031_raw_height_is_content_header_footer() raises:
     assert_equal(f.raw_height(0), 2 + 3)
 
 
+def test_form_178_validators_show_only_the_message() raises:
+    """FORM-178: a validator runs on the field's typed value and the form
+    shows only its message string (a rejected select, an empty input)."""
+    var g = List[FormField]()
+    var opts: List[String] = ["bad", "good"]
+    var sel = FormField.choose("s", opts)
+    sel.title = "Pick"
+    sel.select.reject.append(0)
+    sel.err_text = "that one is bad"
+    g.append(sel^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.key("enter")
+    assert_true("that one is bad" in f.view())
+    assert_equal(len(f.errors()), 1)
+    f.key("down")
+    f.key("enter")
+    assert_equal(f.groups[0][0].value(), "good")
+    assert_equal(len(f.errors()), 0)
+    var h = _input_form("Name")
+    h.groups[0][0].text.min_len = 1
+    h.key("enter")
+    assert_true("input cannot be empty" in h.view())
+    assert_equal(h.errors()[0], "k")
+
+
 def test_form_080_091_input_goldens() raises:
     """FORM-080, 082, 083, 089, 091, 092, 174: typing, backspace, a custom
     prompt, title/description/placeholder, error clearing, min length and
