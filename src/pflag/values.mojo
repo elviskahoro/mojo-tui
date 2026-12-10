@@ -1384,6 +1384,7 @@ struct CustomValue(Copyable, Movable, Value):
     var bool_like: Bool
     var error: String
     var type: String
+    var parse_int: Bool  # flag_test.go customValue: ParseInt(s, 0, 64)
 
     def __init__(
         out self,
@@ -1393,7 +1394,9 @@ struct CustomValue(Copyable, Movable, Value):
         bool_like: Bool,
         error: String,
         type: String,
+        parse_int: Bool = False,
     ):
+        self.parse_int = parse_int
         self.cell = cell^
         self.calls = calls^
         self.allowed = allowed.copy()
@@ -1413,6 +1416,13 @@ struct CustomValue(Copyable, Movable, Value):
         var cur = self.calls.get()
         cur.append(text)
         self.calls[] = cur^
+        if self.parse_int:
+            # Go stores the parsed value even when ParseInt fails.
+            var pair = _gocompat_go_parse_int(text, 0, 64)
+            self.cell[] = String(pair[0])
+            if pair[1] != "":
+                raise Error(pair[1])
+            return
         self.cell[] = text
 
     def value_string(self) raises -> String:

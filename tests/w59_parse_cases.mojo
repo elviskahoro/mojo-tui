@@ -20367,6 +20367,42 @@ def w59_parse_cases() -> List[ParseCase]:
     )
     out.append(
         ParseCase(
+            "parse/misc/custom_value_default.json",
+            "custom_value_default",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [CaseFlag("custom", "cv", "c", "10", "cv usage", "", False, False, "", "")],
+            [],
+            [],
+            ["-c", "0x10"],
+            "",
+            ErrorExpect(
+                "",
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+            ),
+            False,
+            "",
+            [],
+            -1,
+            1,
+            [FlagExpect("cv", "16", "10", "", True)],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
             "parse/misc/deprecated_normalized_alias_typed.json",
             "deprecated_normalized_alias_typed",
             SetSpec("test", True, True, "error", "alias_old_valid", 0),
@@ -36699,6 +36735,10 @@ def w59_cases_for(req: String) -> List[ParseCase]:
     if req == "FLG-152":
         for c in all:
             if c.source == "parse/upstream/test_parse_all_callback_error.json":
+                out.append(c.copy())
+    if req == "FLG-162":
+        for c in all:
+            if c.source == "parse/misc/custom_value_default.json":
                 out.append(c.copy())
     if req == "FLG-163":
         for c in all:

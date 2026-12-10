@@ -216,6 +216,18 @@ def _define_flag(mut fs: FlagSet, fl: CaseFlag) raises:
             "",
             "custom-bool",
         )
+    elif fl.kind == "custom":
+        _ = fs.custom(
+            fl.name,
+            fl.default,
+            fl.usage,
+            fl.short,
+            List[String](),
+            False,
+            "",
+            "custom",
+            True,
+        )
     elif fl.kind == "tristate":
         var allowed: List[String] = ["true", "false", "maybe"]
         _ = fs.custom(

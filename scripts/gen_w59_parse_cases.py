@@ -78,6 +78,7 @@ AVAILABLE_KINDS = {
     "stringSlice",
     "tristate",
     "custom_bool",
+    "custom",
 }
 
 # Hand-written D6 tests; do not also emit their upstream rows.
@@ -109,6 +110,7 @@ ZERO_DEFAULT = {
     "stringSlice": "",
     "tristate": "false",
     "custom_bool": "false",
+    "custom": "0",
 }
 
 
