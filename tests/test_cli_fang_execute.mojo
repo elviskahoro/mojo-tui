@@ -184,5 +184,40 @@ def test_cli_080_082_notify_signals_cancel_the_context() raises:
         assert_equal(after, with_signals == 1)
 
 
+def test_cli_083_repeated_signal_is_counted_not_fatal() raises:
+    """CLI-083: the handler stays installed while the command winds down, so a
+    second SIGTERM does not reach the default handler (the process survives)
+    and the context stays cancelled."""
+    var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var root = tree.root()
+    tree.node(root)[].cmd.hooks.run = "x"
+    var ob = Sink.to_buffer()
+    var eb = Sink.to_buffer()
+    tree.set_out(root, ob)
+    tree.set_err(root, eb)
+    var s = Settings()
+    s.notify_signals.append(SIGTERM)
+    var after = False
+
+    @__parameter
+    def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
+        if slot == SLOT_RUN:
+            raise_signal(self_pid(), SIGTERM)
+            var spins = 0
+            while not inv.context().cancel.cancelled() and spins < 2000:
+                spins += 1
+            raise_signal(self_pid(), SIGTERM)
+            for _ in range(2000):
+                spins += 1
+            after = inv.context().cancel.cancelled()
+
+    var args = List[String]()
+    _ = setenv("__FANG_TEST_WIDTH", "45", True)
+    var err = execute_with[NoState, hook](tree, args, s)
+    _ = unsetenv("__FANG_TEST_WIDTH")
+    assert_true(err == None)
+    assert_equal(after, True)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
