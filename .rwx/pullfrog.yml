@@ -50,7 +50,9 @@ tasks:
 
   - key: pullfrog
     use: code
-    call: elviskahoro/pullfrog
+    # Always use latest, do not pin. RWX has no unpinned call, so bump this to the
+    # newest published version (rwx packages show elviskahoro/pullfrog) on every change.
+    call: elviskahoro/pullfrog 2.1.4
     with:
       repository: elviskahoro/tui
       pr: ${{ init.pr }}
