@@ -50,7 +50,7 @@ tasks:
 
   - key: pullfrog
     use: code
-    call: elviskahoro/pullfrog 2.0.1
+    call: elviskahoro/pullfrog
     with:
       repository: elviskahoro/tui
       pr: ${{ init.pr }}
