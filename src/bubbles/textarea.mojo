@@ -115,23 +115,50 @@ struct LineInfo(Copyable, Movable):
     var char_offset: Int
 
 
-comptime PF_NONE = 0
-comptime PF_FIXED = 1
-comptime PF_FIRST_THEN_NUMBERED = 2
+comptime PF_NONE: UInt8 = 0
+comptime PF_FIXED: UInt8 = 1
+comptime PF_FIRST_THEN_NUMBERED: UInt8 = 2
+comptime PF_NUMBERED: UInt8 = 3
+comptime PF_LIST: UInt8 = 4
 
 
 struct PromptFunc(Copyable, Movable):
     """CMP-TA-009 as data (docs/decisions/w0-3-stored-callbacks.md): a fixed
-    prompt, or `first` on display line 0 and `<n><suffix>` on later lines."""
+    prompt, `first` on display line 0 and `<n><suffix>` on later lines,
+    `<n><suffix>` on every line, or a per-line `lines` list (the last entry
+    repeats past the end)."""
 
-    var kind: Int
+    var kind: UInt8
     var first: String
     var suffix: String
+    var lines: List[String]
 
     def __init__(out self):
         self.kind = PF_NONE
         self.first = String()
         self.suffix = String()
+        self.lines = List[String]()
+
+    @staticmethod
+    def fixed(prompt: String) -> Self:
+        var f = Self()
+        f.kind = PF_FIXED
+        f.first = prompt
+        return f^
+
+    @staticmethod
+    def numbered(suffix: String) -> Self:
+        var f = Self()
+        f.kind = PF_NUMBERED
+        f.suffix = suffix
+        return f^
+
+    @staticmethod
+    def per_line(var lines: List[String]) -> Self:
+        var f = Self()
+        f.kind = PF_LIST
+        f.lines = lines^
+        return f^
 
     def eval(self, display_line: Int) -> String:
         if self.kind == PF_FIXED:
@@ -140,6 +167,13 @@ struct PromptFunc(Copyable, Movable):
             if display_line == 0:
                 return self.first
             return String(display_line) + self.suffix
+        if self.kind == PF_NUMBERED:
+            return String(display_line + 1) + self.suffix
+        if self.kind == PF_LIST and len(self.lines) > 0:
+            var i = display_line
+            if i >= len(self.lines):
+                i = len(self.lines) - 1
+            return self.lines[i]
         return String()
 
 

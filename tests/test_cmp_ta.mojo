@@ -272,5 +272,19 @@ def test_cmp_ta_prompt_func() raises:
     assert_equal(strip(t.view()), want)
 
 
+def test_cmp_ta_prompt_kinds() raises:
+    """CMP-TA-009: numbered and per-line list prompt kinds."""
+    var n = PromptFunc.numbered(":")
+    assert_equal(n.eval(0), "1:")
+    assert_equal(n.eval(2), "3:")
+    var items = List[String]()
+    items.append("a ")
+    items.append("b ")
+    var l = PromptFunc.per_line(items^)
+    assert_equal(l.eval(0), "a ")
+    assert_equal(l.eval(5), "b ")
+    assert_equal(PromptFunc.fixed("> ").eval(3), "> ")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
