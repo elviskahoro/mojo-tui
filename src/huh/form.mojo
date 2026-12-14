@@ -655,6 +655,12 @@ struct Form(Movable):
         var desc = f.description
         if self._field_err(f) and f.kind != FF_INPUT:
             title += " *"
+        # FORM-068: a dynamic title/description keeps its row while it is
+        # still empty (e.g. loading), so the layout does not jump.
+        if title == "" and f.dyn_title != "":
+            title = " "
+        if desc == "" and f.dyn_desc != "":
+            desc = " "
         var inner = self.width - 2 if self.wrap_on else 0
         if inner > 0:
             title = wrap_bp(title, inner)
@@ -1256,7 +1262,7 @@ struct Form(Movable):
                 _ = self.groups[gi][fi].text.backspace()
             elif k == "left" or k == "right" or k == "home" or k == "end":
                 pass  # cursor movement is not modelled
-            elif k == "ctrl+e" and kind == FF_INPUT:
+            elif kind == FF_INPUT and self.keymap.get("Input", "AcceptSuggestion").matches(k):  # FORM-090
                 var sug = self._suggestion_for(self.groups[gi][fi])
                 if sug != "":
                     self.groups[gi][fi].text.value = sug
@@ -1280,11 +1286,15 @@ struct Form(Movable):
                             effect = 1
                     except:
                         pass
-                elif k == "esc":
+                elif k == "esc" or k == "tab":
+                    # FORM-167: Close and Next leave picking, then NextField.
                     self.groups[gi][fi].fp.esc()
                     effect = 1
-            elif k == "enter":
-                self.groups[gi][fi].fp.open()
+                elif k == "shift+tab":
+                    self.groups[gi][fi].fp.esc()
+                    effect = 2
+            elif k == "enter" or k == "l" or k == "right":
+                self.groups[gi][fi].fp.open()  # FORM-166
             elif k == "tab":
                 effect = 1
             elif k == "shift+tab":

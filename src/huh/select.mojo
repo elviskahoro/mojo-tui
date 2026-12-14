@@ -201,6 +201,16 @@ struct SelectState(Copyable, Movable):
             self.filtered.append(i)
         self.filtering = False
 
+    def set_value(mut self, v: String) -> Bool:
+        """FORM-127: choose by equality; the first matching option wins."""
+        for i in range(len(self.filtered)):
+            if self.keys[self.filtered[i]] == v:
+                self.selected = i
+                self._update_value()
+                self._ensure_visible()
+                return True
+        return False
+
     def set_options(mut self, keys: List[String], preselect: Int = -1):
         """FORM-070/071: apply a dynamically computed option list: clear the
         filter, preselect (or keep the cursor), clamp it, reset the filtered

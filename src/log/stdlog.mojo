@@ -1,7 +1,9 @@
 """tui.log.stdlog: the std-lib log adapter (LOG-180 .. LOG-188)."""
 
 from tui.log.level import DEBUG, ERROR, INFO, WARN, Level
-from tui.log.logger import Logger
+from std.reflection import call_location
+
+from tui.log.logger import Logger, split_location
 from tui.log.value import Value, v_str
 
 
@@ -38,9 +40,12 @@ struct StdLogWriter(Movable):
         self.has_force = True
         self.force_level = force
 
+    @always_inline
     def write(mut self, data: String) raises -> Int:
-        """LOG-180/186: strip exactly one trailing newline; returns the full
+        """LOG-187: the caller element is the user's write call site.
+        LOG-180/186: strip exactly one trailing newline; returns the full
         byte length and never raises to the caller for log content."""
+        var loc = split_location(String(call_location()))
         var n = data.byte_length()
         var text = data
         if data.endswith("\n"):
@@ -48,7 +53,7 @@ struct StdLogWriter(Movable):
         if self.has_force:
             # LOG-183; LOG-184 deviation: Fatal and custom levels log at
             # that level instead of being dropped.
-            self.logger.log_at(self.force_level, v_str(text), List[Value](), "", 0)
+            self.logger.log_at(self.force_level, v_str(text), List[Value](), loc[0], loc[1])
             return n
         var level = INFO
         var msg = text
@@ -67,5 +72,5 @@ struct StdLogWriter(Movable):
         elif text.startswith("ERR"):
             level = ERROR
             msg = _trim_space(String(text[byte = 3 : text.byte_length()]))
-        self.logger.log_at(level, v_str(msg), List[Value](), "", 0)
+        self.logger.log_at(level, v_str(msg), List[Value](), loc[0], loc[1])
         return n

@@ -7,6 +7,21 @@ supplies `dirs`, a map from directory path to its entries.
 from tui.style import Style, color
 
 
+def english_list(items: List[String]) -> String:
+    """`a`, `a and b`, `a, b, and c` (FORM-168)."""
+    var n = len(items)
+    if n == 0:
+        return String()
+    if n == 1:
+        return items[0]
+    if n == 2:
+        return items[0] + " and " + items[1]
+    var out = String()
+    for i in range(n - 1):
+        out += items[i] + ", "
+    return out + "and " + items[n - 1]
+
+
 struct FileEntry(Copyable, Movable):
     var name: String
     var is_dir: Bool
@@ -29,6 +44,7 @@ struct FilePickerState(Copyable, Movable):
     var allowed_types: List[String]
     var cursor_text: String  # Cursor("→"); default `> `
     var touched: Bool  # a key was handled after opening (hides the description)
+    var err: String  # FORM-168/169: cleared by every update, set on a bad pick
 
     def __init__(out self, root: String, var dirs: Dict[String, List[FileEntry]]):
         self.dirs = dirs^
@@ -41,6 +57,7 @@ struct FilePickerState(Copyable, Movable):
         self.allowed_types = List[String]()
         self.cursor_text = "> "
         self.touched = False
+        self.err = String()
 
     @staticmethod
     def empty() -> FilePickerState:
@@ -76,12 +93,14 @@ struct FilePickerState(Copyable, Movable):
 
     def down(mut self) raises:
         self.touched = True
+        self.err = String()
         var n = len(self._listing())
         if self.cursor < n - 1:
             self.cursor += 1
 
     def up(mut self):
         self.touched = True
+        self.err = String()
         if self.cursor > 0:
             self.cursor -= 1
 
@@ -97,6 +116,7 @@ struct FilePickerState(Copyable, Movable):
         """Open a directory or select a file; True when a file was selected
         (the field then closes and moves on)."""
         self.touched = True
+        self.err = String()  # FORM-169
         var order = self._listing()
         if self.cursor >= len(order):
             return False
@@ -106,6 +126,7 @@ struct FilePickerState(Copyable, Movable):
             self.cursor = 0
             return False
         if not self._allowed(entry.name):
+            self.err = english_list(self.allowed_types) + " files only"  # FORM-168
             return False
         self.selected = entry.name if self.dir == "." else self.dir + "/" + entry.name
         self.picking = False
@@ -113,6 +134,7 @@ struct FilePickerState(Copyable, Movable):
 
     def esc(mut self):
         self.touched = True
+        self.err = String()
         self.picking = False
 
     def rows(self) raises -> List[String]:
