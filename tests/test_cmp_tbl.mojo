@@ -184,5 +184,37 @@ def test_cmp_tbl_003_help() raises:
     assert_true("go to end" in strip(t.help_view()))
 
 
+def biscuit_table(w: Int, h: Int) raises -> Table:
+    var c = List[Column]()
+    c.append(Column("Name", 25))
+    c.append(Column("Country of Origin", 16))
+    c.append(Column("Dunk-able", 12))
+    var rows = List[List[String]]()
+    var data = String(
+        "Chocolate Digestives,UK,Yes;Tim Tams,Australia,No;Hobnobs,UK,Yes"
+    ).split(";")
+    for d in data:
+        var r = List[String]()
+        for f in String(d).split(","):
+            r.append(String(f))
+        rows.append(r^)
+    var t = Table()
+    t.set_columns(c^)
+    t.set_rows(rows^)
+    t.set_height(h)
+    t.set_width(w)
+    return t^
+
+
+def test_cmp_tbl_017_upstream_skipped_width_less_than_columns() raises:
+    """CMP-TBL-017: what upstream actually renders for the skipped
+    Width_less_than_columns case (width 30, height 15, plain text)."""
+    var gs = load()
+    var name = "upstream_skipped_width_less_than_columns"
+    assert_true(name in gs, "missing golden " + name)
+    var t = biscuit_table(30, 15)
+    assert_equal(strip(t.view()), gs[name], name)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

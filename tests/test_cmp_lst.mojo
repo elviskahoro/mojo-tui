@@ -292,5 +292,24 @@ def test_cmp_lst_044_delegate_help_and_update_as_data() raises:
     assert_equal(d.update_status_for("x"), "")
 
 
+def test_cmp_lst_016_matches_for_item() raises:
+    """CMP-LST-016: matched rune indexes per visible item; empty when
+    unfiltered or out of range."""
+    var l = new_list(25, 40, 20)
+    assert_equal(len(l.matches_for_item(0)), 0)
+    l.set_filter_text("an")
+    assert_true(len(l.matches_for_item(0)) >= 2)
+    assert_equal(len(l.matches_for_item(100)), 0)
+
+
+def test_cmp_lst_030_set_size_sizes_filter_input() raises:
+    """CMP-LST-030: set_size stores the size and the filter input width is
+    width - prompt width - spinner width."""
+    var l = new_list(25, 40, 20)
+    var w1 = l.filter_input.width()
+    l.set_size(60, 20)
+    assert_equal(l.filter_input.width() - w1, 20)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
