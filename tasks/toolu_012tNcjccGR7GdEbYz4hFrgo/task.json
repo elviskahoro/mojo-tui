@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "toolu_012tNcjccGR7GdEbYz4hFrgo",
+  "agent_id": "aa0575515932ab345",
+  "task_description": "List delegate dispatch (#372)",
+  "token_usage": {
+    "input_tokens": 48,
+    "cache_creation_tokens": 69232,
+    "cache_read_tokens": 1057324,
+    "output_tokens": 20842,
+    "api_call_count": 24
+  },
+  "started_at": "2026-12-14T15:12:40.730374655Z",
+  "completed_at": "2026-12-14T15:16:33.824684546Z"
+}
