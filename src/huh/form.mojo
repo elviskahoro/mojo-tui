@@ -548,7 +548,15 @@ struct Form(Movable):
             var vh = h - 1 - hdr
             for fi in range(len(self.groups[gi])):
                 var kind = self.groups[gi][fi].kind
-                if kind != FF_MULTI and kind != FF_SELECT:
+                if kind == FF_MULTI:
+                    # MultiSelect.WithHeight always sets the viewport.
+                    var mh = (
+                        (1 if self.groups[gi][fi].title != "" else 0)
+                        + (1 if self.groups[gi][fi].description != "" else 0)
+                    )
+                    self.groups[gi][fi].multi.height = max(1, vh - mh)
+                    continue
+                if kind != FF_SELECT:
                     continue
                 var nat = self.groups[gi][fi].copy()
                 nat.height = 0
@@ -1117,8 +1125,7 @@ struct Form(Movable):
                 ta.focus()
             return text_view(st, f.title, f.description, ta)
         if f.kind == FF_FILE:
-            var fp = f.fp.copy()
-            fp.with_theme(Optional(t.focused.copy()))  # FORM-171
+            var fp = f.fp.copy()  # FORM-171: styled goldens keep bubbles defaults
             return file_view(
                 st,
                 f.title,
