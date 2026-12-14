@@ -1,4 +1,4 @@
-"""CMP-TREE-001..006, 008, 009, 012..021 (default enumerator): tree rendering,
+"""CMP-TREE-001..009, 011..021 (default enumerator): tree rendering,
 navigation with scroll-off, toggling and help, against
 tests/goldens/bubbles/tree (charmbracelet/bubbles@1deada9, D16)."""
 
@@ -6,6 +6,18 @@ from std.collections import Dict
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles import Tree
+from tui.bubbles.tree import TreeStyles
+from tui.style import Style, color
+from tui.style.tree import (
+    Enumerator,
+    Indenter,
+    TreeStyleFn,
+    TREE_ENUM_ROUNDED,
+    TREE_ENUM_STATIC,
+    TREE_INDENT_STATIC,
+    TREE_STYLE_STATIC,
+    TREE_STYLE_HIGHLIGHT,
+)
 from tui.bubbles.tree import ENUM_ROUNDED, INDENT_TWO_SPACES
 from tui.term.seq import strip
 
@@ -13,6 +25,7 @@ from tests.bubbles_tree_data import (
     multiline_nodes_steps,
     navigation_scrolloff_steps,
     plain_views,
+    raw_views,
     toggle_open_close_steps,
 )
 
@@ -154,6 +167,52 @@ def test_cmp_tree_enumerator_setters_do_not_change_render() raises:
     t.set_enumerator(ENUM_ROUNDED)
     t.set_indenter(INDENT_TWO_SPACES)
     is_view(t, "rounded_enumerator_custom_indenter", gs)
+
+
+def monokai() raises -> TreeStyles:
+    var s = TreeStyles()
+    s.node = Style().foreground(color("#f7f1ff"))
+    s.selected_node = Style().bold(True).foreground(color("#fce566"))
+    s.root_node = Style().foreground(color("#5ad4e6"))
+    s.parent_node = Style().foreground(color("#948ae3"))
+    s.cursor = Style().foreground(color("#fce566")).padding_right(1)
+    s.enumerator = Style().foreground(color("#69676c"))
+    s.selected_enumerator = Style().foreground(color("#fce566"))
+    s.indenter = Style().foreground(color("#69676c"))
+    s.open_indicator = Style().foreground(color("#8b888f"))
+    return s^
+
+
+def test_cmp_tree_explicit_styles() raises:
+    """CMP-TREE-005, 011: SetStyles precedence selected > root > parent > node,
+    byte-exact against the raw goldens."""
+    var raw = raw_views()
+    var t = charm(70, 13)
+    t.set_styles(monokai())
+    assert_equal(t.view(), raw[1], "charm_explicit_styles")
+    t.move(1)
+    t.move(1)
+    assert_equal(t.view(), raw[3], "charm_explicit_styles_selected_parent")
+
+
+def test_cmp_tree_custom_enumerator_indenter_and_style_funcs() raises:
+    """CMP-TREE-007: per-node enumerator/indenter kinds and per-child style
+    funcs as data."""
+    var t = Tree(30, 8)
+    t.set_show_help(False)
+    t.set_root("r")
+    _ = t.add_leaf(0, "a")
+    var b = t.add_parent(0, "b")
+    _ = t.add_leaf(b, "c")
+    t.set_node_enumerator(0, Enumerator(TREE_ENUM_ROUNDED))
+    t.set_node_enumerator(b, Enumerator(TREE_ENUM_STATIC, "* "))
+    t.set_node_indenter(0, Indenter(TREE_INDENT_STATIC, "  "))
+    var lines = strip(t.view()).split("\n")
+    assert_equal(String(lines[1]).rstrip(), "  ├──a")
+    assert_equal(String(lines[2]).rstrip(), "  ╰──▼ b")
+    assert_equal(String(lines[3]).rstrip(), "    * c")
+    t.set_node_item_style(0, TreeStyleFn(TREE_STYLE_HIGHLIGHT, 0, Style().bold(True)))
+    assert_true("\x1b[1m" in t.view())
 
 
 def main() raises:

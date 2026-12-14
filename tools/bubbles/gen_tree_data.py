@@ -13,6 +13,7 @@ TREE = ROOT / "tests" / "goldens" / "bubbles" / "tree"
 ESCAPES = {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\t": "\\t", "\r": "\\r"}
 SPACE = 0x20
 DEL = 0x7F
+RAW_VIEWS = ["charm_explicit_styles", "charm_explicit_styles_selected_parent"]
 STEP_TABLES = ["navigation_scrolloff", "toggle_open_close", "multiline_nodes"]
 
 
@@ -57,6 +58,10 @@ def main() -> None:
             path.read_text(encoding="utf-8"),
         ]
     lines.extend(func("plain_views", plain))
+    raw: list[str] = []
+    for name in RAW_VIEWS:
+        raw += [name, (TREE / f"{name}.golden").read_text(encoding="utf-8")]
+    lines.extend(func("raw_views", raw))
     for name in STEP_TABLES:
         values: list[str] = []
         for step in json.loads((TREE / f"{name}.json").read_text("utf-8")):
