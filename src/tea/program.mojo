@@ -68,6 +68,10 @@ from tui.tea.input import (
     INPUT_WINDOW,
     INPUT_ERROR,
     INPUT_MODE_REPORT,
+    INPUT_FOCUS,
+    INPUT_MOUSE,
+    INPUT_CURSOR_POSITION,
+    INPUT_KEYBOARD_ENHANCEMENTS,
     INPUT_MODE_SCRIPT,
     INPUT_MODE_STUCK,
     INPUT_CTX_HEADER_WORDS,
@@ -806,6 +810,20 @@ struct Program[A: Copyable & Deinitable]:
         elif ev.kind == INPUT_MODE_REPORT:
             var m = Msg[Self.A].mode_report(ev.a, ev.b)
             _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_FOCUS:
+            var m = Msg[Self.A].focus(ev.a != 0)
+            _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_MOUSE:
+            var m = Msg[Self.A].mouse(
+                ev.a, ev.b & 0xFFFF, (ev.b >> 16) & 0xFF, (ev.b >> 24) & 0xFF
+            )
+            _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_CURSOR_POSITION:
+            var m = Msg[Self.A].cursor_position(ev.a, ev.b)
+            _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_KEYBOARD_ENHANCEMENTS:
+            var m = Msg[Self.A].keyboard_enhancements(ev.a)
+            _ = self._msgs.push(m^)
         else:
             # INPUT_ERROR: the reader died; ev.a is the error-text index.
             self._read_error_idx = ev.a
@@ -890,6 +908,13 @@ struct Program[A: Copyable & Deinitable]:
             )
             if self._use_renderer and mr.is_private:
                 self._renderer.handle_mode_report(mr.mode, mr.value)
+        elif msg.is_mouse():
+            # RT-102: mouse events route through the last flushed view's
+            # handler (never a pending, unflushed view).
+            if self._use_renderer:
+                self._teardown_log.append(
+                    "mouse-handler " + self._renderer.mouse_handler()
+                )
         elif msg.is_color_profile():
             var sys = msg^.take_system()
             var cp = sys^.unwrap[ColorProfileMsg]()

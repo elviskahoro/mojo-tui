@@ -47,6 +47,12 @@ comptime INPUT_WINDOW = 2
 comptime INPUT_ERROR = 3
 comptime INPUT_MODE_REPORT = 4  # a = mode, b = value (private namespace)
 
+comptime INPUT_FOCUS = 5  # a = 1 focused / 0 blurred
+# a = x, b = y | button << 16 | action << 24 (MOUSE_* in tea.messages)
+comptime INPUT_MOUSE = 6
+comptime INPUT_CURSOR_POSITION = 7  # a = x, b = y
+comptime INPUT_KEYBOARD_ENHANCEMENTS = 8  # a = flags
+
 # Reader modes.
 comptime INPUT_MODE_SCRIPT = 0  # deliver events, then block until cancel
 comptime INPUT_MODE_STUCK = 1  # never wake on cancel (RT-032's timeout case)

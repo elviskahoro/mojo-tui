@@ -163,6 +163,38 @@ struct ModeReportMsg(Copyable, Movable):
 
 
 @fieldwise_init
+struct FocusMsg(Copyable, Movable):
+    """Terminal focus gained (`focused`) or lost (RT-100)."""
+
+    var focused: Bool
+
+
+@fieldwise_init
+struct MouseMsg(Copyable, Movable):
+    """A mouse event converted from the term event (RT-100). `action` is
+    one of MOUSE_PRESS/RELEASE/MOTION/WHEEL."""
+
+    var x: Int
+    var y: Int
+    var button: Int
+    var action: Int
+
+
+@fieldwise_init
+struct CursorPositionMsg(Copyable, Movable):
+    """A cursor position report (RT-100), 0-based."""
+
+    var x: Int
+    var y: Int
+
+
+comptime MOUSE_PRESS = 0
+comptime MOUSE_RELEASE = 1
+comptime MOUSE_MOTION = 2
+comptime MOUSE_WHEEL = 3
+
+
+@fieldwise_init
 struct SuspendMsg(Copyable, Movable):
     """Ask the program to suspend (RT-061); POSIX-only — on a platform
     without suspend it is ignored (RT-062, vacuous in this port)."""
@@ -188,6 +220,10 @@ comptime SystemMsg = Variant[
     SuspendMsg,
     ResumeMsg,
     ModeReportMsg,
+    FocusMsg,
+    MouseMsg,
+    CursorPositionMsg,
+    KeyboardEnhancementsMsg,
 ]
 
 
@@ -238,6 +274,24 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
         return Msg[Self.A](
             SystemMsg(ModeReportMsg(mode=mode, value=value, is_private=is_private))
         )
+
+    @staticmethod
+    def focus(focused: Bool) -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(FocusMsg(focused=focused)))
+
+    @staticmethod
+    def mouse(x: Int, y: Int, button: Int, action: Int) -> Msg[Self.A]:
+        return Msg[Self.A](
+            SystemMsg(MouseMsg(x=x, y=y, button=button, action=action))
+        )
+
+    @staticmethod
+    def cursor_position(x: Int, y: Int) -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(CursorPositionMsg(x=x, y=y)))
+
+    @staticmethod
+    def keyboard_enhancements(flags: Int) -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(KeyboardEnhancementsMsg(flags=flags)))
 
     @staticmethod
     def env(var environ: List[String]) -> Msg[Self.A]:
@@ -304,6 +358,26 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
         if not self._v.isa[SystemMsg]():
             return False
         return self._v.unsafe_get[SystemMsg]().isa[ModeReportMsg]()
+
+    def is_focus(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[FocusMsg]()
+
+    def is_mouse(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[MouseMsg]()
+
+    def is_cursor_position(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[CursorPositionMsg]()
+
+    def is_keyboard_enhancements(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[KeyboardEnhancementsMsg]()
 
     def is_env(self) -> Bool:
         if not self._v.isa[SystemMsg]():

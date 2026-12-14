@@ -13,8 +13,18 @@ from std.testing import TestSuite, assert_equal, assert_true
 from std.utils import Variant
 
 from tui.tea.cmd import Cmd
-from tui.tea.input import InputEvent, INPUT_KEY, INPUT_MODE_REPORT
-from tui.tea.messages import Msg, KEY_QUIT
+from tui.tea.input import (
+    InputEvent,
+    INPUT_KEY,
+    INPUT_MODE_REPORT,
+    INPUT_FOCUS,
+    INPUT_MOUSE,
+    INPUT_CURSOR_POSITION,
+    INPUT_KEYBOARD_ENHANCEMENTS,
+)
+from tui.tea.messages import Msg, KEY_QUIT, MouseMsg, MOUSE_PRESS
+from tui.tea.renderer import View, new_cursed_renderer
+from tui.term.screen import Environ
 from tui.tea.program import Program, ProgramOptions
 from tui.term.cellcolor import PROFILE_ANSI, PROFILE_ASCII
 
@@ -40,6 +50,18 @@ def _update(mut m: Model, var msg: Msg[AppMsg]) raises -> Cmd[AppMsg]:
         m.tags.append("mode")
     elif msg.is_window():
         m.tags.append("window")
+    elif msg.is_focus():
+        m.tags.append("focus")
+    elif msg.is_mouse():
+        var mm = msg^.take_system().unwrap[MouseMsg]()
+        m.tags.append(
+            "mouse" + String(mm.x) + "," + String(mm.y) + "b" + String(mm.button)
+            + "a" + String(mm.action)
+        )
+    elif msg.is_cursor_position():
+        m.tags.append("cursorpos")
+    elif msg.is_keyboard_enhancements():
+        m.tags.append("kbd")
     return Cmd[AppMsg].none()
 
 
@@ -98,6 +120,46 @@ def test_rt_100_events_become_messages() raises:
     assert_true("mode" in seen, "mode report reached update: " + seen)
     assert_true("key" + String(KEY_QUIT) in seen, "key reached update")
     assert_true("window" in seen, "startup window size reached update")
+
+
+def test_rt_100_remaining_event_kinds_become_messages() raises:
+    """RT-100 (focus, mouse, cursor position, keyboard enhancements)."""
+    var events = List[InputEvent]()
+    events.append(InputEvent(kind=INPUT_FOCUS, a=1, b=0))
+    events.append(
+        InputEvent(kind=INPUT_MOUSE, a=3, b=4 | (1 << 16) | (MOUSE_PRESS << 24))
+    )
+    events.append(InputEvent(kind=INPUT_CURSOR_POSITION, a=5, b=6))
+    events.append(InputEvent(kind=INPUT_KEYBOARD_ENHANCEMENTS, a=3, b=0))
+    events.append(_quit())
+    var r = _run(events, PROFILE_ANSI)
+    var seen = String()
+    for t in r[1]:
+        seen += t + ","
+    assert_true("focus," in seen, seen)
+    assert_true("mouse3,4b1a0," in seen, seen)
+    assert_true("cursorpos," in seen, seen)
+    assert_true("kbd," in seen, seen)
+
+
+def test_rt_102_on_mouse_uses_last_flushed_view() raises:
+    """RT-102: the mouse handler comes from the last flushed view, not the
+    one render() stored but flush() has not drawn."""
+    var r = new_cursed_renderer(Environ(term="xterm-256color"), 20, 5)
+    r.set_no_input(True)
+    assert_equal(r.mouse_handler(), "")
+    var v1 = View("one")
+    v1.on_mouse = "first"
+    r.render(v1^)
+    assert_equal(r.mouse_handler(), "")  # rendered, not flushed
+    _ = r.flush(False)
+    assert_equal(r.mouse_handler(), "first")
+    var v2 = View("two")
+    v2.on_mouse = "second"
+    r.render(v2^)
+    assert_equal(r.mouse_handler(), "first")  # pending view ignored
+    _ = r.flush(False)
+    assert_equal(r.mouse_handler(), "second")
 
 
 def test_rt_107_profile_applies_before_update() raises:

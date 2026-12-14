@@ -251,6 +251,9 @@ struct View(Copyable, Movable):
     var disable_bracketed_paste: Bool
     var mouse_mode: Int
     var keyboard_enhancements: KeyboardEnhancements
+    # Stands in for upstream's OnMouse callback (function values cannot be
+    # stored in structs here): an app-chosen tag naming the handler.
+    var on_mouse: String
 
     def __init__(out self, content: String = ""):
         self.content = content.copy()
@@ -265,6 +268,7 @@ struct View(Copyable, Movable):
         self.disable_bracketed_paste = False
         self.mouse_mode = TEA_MOUSE_MODE_NONE
         self.keyboard_enhancements = KeyboardEnhancements()
+        self.on_mouse = String()
 
 
 def new_view(content: String) -> View:
@@ -655,6 +659,14 @@ struct CursedRenderer(Movable):
         self.scr.write_string(str)
 
     # --- flush -------------------------------------------------------------------
+
+    def mouse_handler(self) -> String:
+        """onMouse (RT-102): the handler tag of the last *flushed* view,
+        never the pending one that render() stored but flush() has not
+        drawn yet. Empty when nothing was flushed or no handler is set."""
+        if self.last_view == None:
+            return String()
+        return self.last_view.value().on_mouse.copy()
 
     def flush(mut self, closing: Bool) raises -> Bool:
         """flush (RT-118..RT-140): compute the frame area, skip unchanged
