@@ -267,6 +267,13 @@ lint:
       paths:
         - "*.ipynb"
 
+    # Committed byte-exact golden outputs; reformatting would break the
+    # golden tests.
+    - linters: [ALL]
+      paths:
+        - tests/goldens/**
+        - tools/goldens/**
+
     # Documentation MDX mixes JSX components with fenced code blocks, which
     # markdownlint misreads as inconsistent code-block styles (MD046).
     - linters: [markdownlint, markdownlint-cli2]
@@ -307,6 +314,20 @@ lint:
     - linters: [osv-scanner]
       paths:
         - reflex.lock/bun.lock
+        - web/reflex.lock/bun.lock
+
+    # Contains literal invisible characters (zero-width space, soft hyphen) as
+    # test data; ruff's autofix corrupts them into invalid UTF-8.
+    - linters: [ruff]
+      paths:
+        - tools/style/gen_w27_text_data.py
+
+    # Tool-generated (Entire) and vendored files whose first line is fixed.
+    - linters: [markdownlint-cli2]
+      paths:
+        - AGENTS.md
+        - .entire/graph-agent.md
+        - web/web/components/NATIVE_LICENSE.md
 
     - linters: [trufflehog]
       paths:

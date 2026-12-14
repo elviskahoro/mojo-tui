@@ -53,7 +53,7 @@ def main() -> int:
         if rc != 0:
             failures.append(f"teaexit exited {rc}, want 0")
         for i, name in enumerate(
-            ("iflag", "oflag", "cflag", "lflag", "ispeed", "ospeed")
+            ("iflag", "oflag", "cflag", "lflag", "ispeed", "ospeed"),
         ):
             want, got = before[i], after[i]
             if name == "lflag":

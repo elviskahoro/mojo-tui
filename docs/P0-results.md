@@ -25,7 +25,7 @@ Successfully built, tested, and validated the packaging strategy for Path B (Pyt
 
 ### Build Infrastructure
 
-```
+```text
 packages/
 ├── tui-tone/
 │   ├── setup.py
@@ -82,7 +82,7 @@ $ charmtone css | head -5
 
 ### 1. Mojo Build → Python Wheel Path
 
-```
+```text
 Mojo source (src/tone, cmd/charmtone)
   ↓ [pixi run mojo build]
 Mojo binary (build/tone_ext, build/charmtone)

@@ -226,22 +226,31 @@ def case_args(case: dict) -> list[str]:
             else:
                 vals[field] = str(value)
         elif key == "Padding":
-            vals["padding_top"], vals["padding_right"], vals["padding_bottom"], vals[
-                "padding_left"
-            ] = [str(v) for v in value]
+            (
+                vals["padding_top"],
+                vals["padding_right"],
+                vals["padding_bottom"],
+                vals["padding_left"],
+            ) = [str(v) for v in value]
         elif key == "Margin":
-            vals["margin_top"], vals["margin_right"], vals["margin_bottom"], vals[
-                "margin_left"
-            ] = [str(v) for v in value]
+            (
+                vals["margin_top"],
+                vals["margin_right"],
+                vals["margin_bottom"],
+                vals["margin_left"],
+            ) = [str(v) for v in value]
         elif key == "FrameSize":
             vals["frame_x"], vals["frame_y"] = [str(v) for v in value]
         elif key == "Hyperlink":
             vals["link"] = f'"{value[0]}"'
             vals["link_params"] = f'"{value[1]}"'
         elif key == "BorderFlags":
-            vals["border_top"], vals["border_right"], vals["border_bottom"], vals[
-                "border_left"
-            ] = ["True" if v else "False" for v in value]
+            (
+                vals["border_top"],
+                vals["border_right"],
+                vals["border_bottom"],
+                vals["border_left"],
+            ) = ["True" if v else "False" for v in value]
         elif key in ("Border", "BorderStyle"):
             for jk, jf in BORDER_JSON_TO_FIELD.items():
                 vals[jf] = f'"{value[jk]}"'
@@ -266,7 +275,9 @@ def case_args(case: dict) -> list[str]:
     for f in FLOAT_FIELDS:
         ordered.append(vals.get(f, "0.0"))
     for f in COLOR_FIELDS:
-        ordered.append(vals.get(f, "GoldenColor(0, 0, 0, 0, 0, 0, 255, 0, 0, 0, 65535)"))
+        ordered.append(
+            vals.get(f, "GoldenColor(0, 0, 0, 0, 0, 0, 255, 0, 0, 0, 65535)"),
+        )
     for f in STRING_FIELDS:
         ordered.append(vals.get(f, '""'))
     ordered.append(vals.get("_blend", "[]"))
@@ -419,17 +430,19 @@ def main() -> None:
             "getter_cases",
             getter_cases,
             "Expectations for tests/goldens/lipgloss/getters/getters.json.",
-        )
+        ),
     )
     parts.append(
         emit_cases(
             "inherit_cases",
             inherit_cases,
             "Expectations for tests/goldens/lipgloss/inherit/getters.json.",
-        )
+        ),
     )
     OUT.write_text("\n".join(parts))
-    print(f"wrote {OUT} ({len(getter_cases)} getter cases, {len(inherit_cases)} inherit cases)")
+    print(
+        f"wrote {OUT} ({len(getter_cases)} getter cases, {len(inherit_cases)} inherit cases)",
+    )
 
 
 if __name__ == "__main__":

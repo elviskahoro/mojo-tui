@@ -69,7 +69,8 @@ def parse_range_file(path: Path, fields: int = 1):
 
 def parse_eaw():
     """EastAsianWidth: (lo, hi, prop, full_line) — full_line kept for the
-    go-runewidth 'combining' heuristic, which greps the raw line text."""
+    go-runewidth 'combining' heuristic, which greps the raw line text.
+    """
     out = []
     for raw in (DATA / "EastAsianWidth.txt").read_text(encoding="utf-8").splitlines():
         line = raw.split("#", 1)[0].strip()
@@ -86,7 +87,7 @@ def parse_eaw():
 
 
 def parse_property_map(entries, value_index=0):
-    """range list -> {codepoint: value}; entries are (lo, hi, v...) tuples."""
+    """Range list -> {codepoint: value}; entries are (lo, hi, v...) tuples."""
     m = {}
     for entry in entries:
         lo, hi = entry[0], entry[1]
@@ -162,7 +163,12 @@ def build_width_classes():
     for cp in range(MAX_CP + 1):
         c = cat.get(cp)
         # --- grapheme (displaywidth buildPropertyBitmap priority) ---
-        if c in ("Mn", "Me") or 0x80 <= cp <= 0x9F or c in ("Cf", "Zl", "Zp") or cp in (0xFFFE, 0xFFFF):
+        if (
+            c in ("Mn", "Me")
+            or 0x80 <= cp <= 0x9F
+            or c in ("Cf", "Zl", "Zp")
+            or cp in (0xFFFE, 0xFFFF)
+        ):
             g = 0
         elif 0x1F1E6 <= cp <= 0x1F1FF:
             g = 2
@@ -206,7 +212,9 @@ def build_break_masks():
             ext_pict.update(range(lo, hi + 1))
     # InCB values from DerivedCoreProperties ("cp ; InCB; Value")
     incb = {}
-    for raw in (DATA / "DerivedCoreProperties.txt").read_text(encoding="utf-8").splitlines():
+    for raw in (
+        (DATA / "DerivedCoreProperties.txt").read_text(encoding="utf-8").splitlines()
+    ):
         line = raw.split("#", 1)[0].strip()
         if not line or "InCB" not in line:
             continue
@@ -214,7 +222,7 @@ def build_break_masks():
         if len(parts) < 3 or parts[1] != "InCB":
             continue
         rng = parts[0]
-        lo_s, hi_s = (rng.split("..") + [None])[:2] if ".." in rng else (rng, rng)
+        lo_s, hi_s = ([*rng.split(".."), None])[:2] if ".." in rng else (rng, rng)
         lo, hi = int(lo_s, 16), int(hi_s, 16)
         for cp in range(lo, hi + 1):
             incb[cp] = parts[2]
@@ -297,7 +305,7 @@ def decode_rune(buf, i):
 
 
 class WidthRef:
-    def __init__(self):
+    def __init__(self) -> None:
         self.grapheme_cls, self.wc_cls = build_width_classes()
         self.masks = build_break_masks()
 
@@ -335,9 +343,8 @@ class WidthRef:
                 if last & BIT_INCB_CONS:
                     if incb != 2:
                         incb = 1
-                elif last & BIT_INCB_LINK:
-                    if incb >= 1:
-                        incb = 2
+                elif last & BIT_INCB_LINK and incb >= 1:
+                    incb = 2
             else:
                 incb = 0
             r, w = decode_rune(buf, pos)
@@ -513,7 +520,7 @@ def validate_grapheme_break_test(ref):
                 cps.append(int(tok, 16))
                 pos += 1
             k += 1
-        buf = bytes()
+        buf = b""
         for cp in cps:
             buf += chr(cp).encode("utf-8")
         # compute byte boundaries with the reference segmenter
@@ -604,7 +611,7 @@ PARSER_MOJO = '''def _table(data: String, count: Int) -> List[Int]:
 '''
 
 
-def gen_unicode_tables(ranges_grapheme, ranges_wc, ranges_mask):
+def gen_unicode_tables(ranges_grapheme, ranges_wc, ranges_mask) -> str:
     g_data, g_n = table_data_string(ranges_grapheme)
     w_data, w_n = table_data_string(ranges_wc)
     m_data, m_n = table_data_string(ranges_mask)
@@ -691,7 +698,7 @@ def escape_mojo_string(s):
         elif ch == "\\":
             out.append("\\\\")
         elif cp < 0x20 or cp == 0x7F:
-            out.append("\\u%04x" % cp)
+            out.append(f"\\u{cp:04x}")
         else:
             out.append(ch)
     return '"' + "".join(out) + '"'
@@ -735,18 +742,18 @@ charmbracelet/x/ansi v0.11.9 by tools/width/goldens). Regenerate with
         "        self.label = label\n"
         "        self.text = text\n"
         "        self.grapheme_width = g\n"
-        "        self.wc_width = w\n"
+        "        self.wc_width = w\n",
     )
     lines.append("\n")
     lines.append(
         f"def corpus_entries() -> List[CorpusEntry]:\n"
         f"    # {len(entries)} entries\n"
-        f"    var entries = List[CorpusEntry](capacity={len(entries)})\n"
+        f"    var entries = List[CorpusEntry](capacity={len(entries)})\n",
     )
     for label, s, g, w in entries:
         lines.append(
             f"    entries.append(CorpusEntry({escape_mojo_string(label)}, "
-            f"{escape_mojo_string(s)}, {g}, {w}))\n"
+            f"{escape_mojo_string(s)}, {g}, {w}))\n",
         )
     lines.append("    return entries^\n")
 
@@ -756,7 +763,9 @@ charmbracelet/x/ansi v0.11.9 by tools/width/goldens). Regenerate with
     # including 0 and ncps).
     break_texts = []
     break_bounds = []
-    for raw in (DATA / "GraphemeBreakTest.txt").read_text(encoding="utf-8").splitlines():
+    for raw in (
+        (DATA / "GraphemeBreakTest.txt").read_text(encoding="utf-8").splitlines()
+    ):
         line = raw.split("#", 1)[0].strip()
         if not line:
             continue
@@ -775,7 +784,7 @@ charmbracelet/x/ansi v0.11.9 by tools/width/goldens). Regenerate with
             k += 1
         if not cps:
             continue
-        bounds_all = sorted(set([0] + bounds))
+        bounds_all = sorted(set([0, *bounds]))
         s = "".join(chr(c) for c in cps)
         break_texts.append(escape_mojo_string(s))
         fields = [str(len(cps))] + [str(b) for b in bounds_all]
@@ -784,7 +793,7 @@ charmbracelet/x/ansi v0.11.9 by tools/width/goldens). Regenerate with
     lines.append(
         "\n\ndef break_case_texts() -> List[String]:\n"
         f"    # {len(break_texts)} GraphemeBreakTest-17.0.0 texts\n"
-        f"    var t = List[String](capacity={len(break_texts)})\n"
+        f"    var t = List[String](capacity={len(break_texts)})\n",
     )
     for t in break_texts:
         lines.append(f"    t.append({t})\n")
@@ -793,9 +802,7 @@ charmbracelet/x/ansi v0.11.9 by tools/width/goldens). Regenerate with
         "\n\ndef break_case_bounds_data() -> String:\n"
         "    # one line per case: <ncps> <b1> ... <bM> (boundary codepoint\n"
         "    # indices, including 0 and ncps)\n"
-        '    return "'
-        + "\\n".join(break_bounds)
-        + '"\n'
+        '    return "' + "\\n".join(break_bounds) + '"\n',
     )
     return "".join(lines)
 
@@ -857,11 +864,13 @@ def check_dump(ref, dump_path):
             ranges.append([cp, cp, mdw, gdw, mwc, gwc])
     for lo, hi, mdw, gdw, mwc, gwc in ranges:
         span = f"U+{lo:04X}" if lo == hi else f"U+{lo:04X}..U+{hi:04X}"
-        print(f"  {span}: grapheme mine={mdw} x/ansi={gdw} | wc mine={mwc} x/ansi={gwc}")
+        print(
+            f"  {span}: grapheme mine={mdw} x/ansi={gdw} | wc mine={mwc} x/ansi={gwc}",
+        )
     return len(diffs)
 
 
-def main(argv):
+def main(argv) -> int:
     mode = argv[1] if len(argv) > 1 else "gen"
     if mode == "check-dump":
         ref = WidthRef()
@@ -874,7 +883,7 @@ def main(argv):
     ref = WidthRef()
     ranges_grapheme = merge_ranges(ref.grapheme_cls)
     ranges_wc = merge_ranges(
-        {cp: v for cp, v in ref.wc_cls.items() if cp >= 0x300}
+        {cp: v for cp, v in ref.wc_cls.items() if cp >= 0x300},
     )
     ranges_mask = merge_ranges(ref.masks)
 
@@ -895,12 +904,13 @@ def main(argv):
         encoding="utf-8",
     )
     (REPO / "tests" / "w03_corpus_data.mojo").write_text(
-        gen_corpus_data(corpus_path, goldens_path), encoding="utf-8"
+        gen_corpus_data(corpus_path, goldens_path),
+        encoding="utf-8",
     )
     print(
         f"emitted: src/term/unicode_tables.mojo "
         f"({len(ranges_grapheme)} grapheme + {len(ranges_wc)} wc "
-        f"+ {len(ranges_mask)} mask ranges)"
+        f"+ {len(ranges_mask)} mask ranges)",
     )
     print("emitted: tests/w03_corpus_data.mojo")
     return 0

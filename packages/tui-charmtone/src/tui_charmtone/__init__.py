@@ -10,14 +10,14 @@ Usage:
     $ charmtone vim      # Generate Vim colorscheme
 """
 
-import sys
 import subprocess
+import sys
 from pathlib import Path
 
 __all__ = ["main"]
 
 
-def main():
+def main() -> None:
     """Entry point for the console script."""
     # Find the charmtone binary
     bin_dir = Path(__file__).parent / "bin"
@@ -29,7 +29,7 @@ def main():
 
     # Run the binary with all arguments
     try:
-        result = subprocess.run([str(charmtone_bin)] + sys.argv[1:])
+        result = subprocess.run([str(charmtone_bin), *sys.argv[1:]], check=False)
         sys.exit(result.returncode)
     except Exception as e:
         print(f"Error running charmtone: {e}", file=sys.stderr)

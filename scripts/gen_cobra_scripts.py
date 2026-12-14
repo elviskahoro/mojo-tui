@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive the cobra completion script templates from the committed goldens.
+r"""Derive the cobra completion script templates from the committed goldens.
 
 Source: tests/goldens/cobra/scripts/<variant>/<program>.golden (cobra
 adbc881, scripts adapted verbatim, spec COB-340..COB-348). Each template is
@@ -66,7 +66,7 @@ def derive(variant: str) -> str:
             continue
         if "-*- shell-script -*-" in a:
             head = a[: a.index("prog")]
-            tail = a[a.index("-*- shell-script"):]
+            tail = a[a.index("-*- shell-script") :]
             out.append(head + "\x01H" + " " + tail)
             continue
         parts = re.split(r"(prog|PROG)", a)
@@ -85,7 +85,7 @@ def derive(variant: str) -> str:
                 continue
             gd, gc = md.group(gi + 1), mc.group(gi + 1)
             gi += 1
-            if gd == "prog" and gc == "prog" or gd == "PROG" and gc == "PROG":
+            if (gd == "prog" and gc == "prog") or (gd == "PROG" and gc == "PROG"):
                 line.append(p)
             elif (gd, gc) == ("prog-dash", "prog:colon"):
                 line.append("\x01R")
@@ -103,9 +103,13 @@ def derive(variant: str) -> str:
 
 def lit(text: str) -> str:
     """Render text as a Mojo string literal."""
-    return '"' + "".join(
-        ESC.get(ch, ch if ord(ch) >= 0x20 else "\\x%02x" % ord(ch)) for ch in text
-    ) + '"'
+    return (
+        '"'
+        + "".join(
+            ESC.get(ch, ch if ord(ch) >= 0x20 else f"\\x{ord(ch):02x}") for ch in text
+        )
+        + '"'
+    )
 
 
 def main() -> None:
@@ -137,7 +141,7 @@ def main() -> None:
             if render(tpl, name, cmd) != read(first, key):
                 raise SystemExit(f"{variant}/{key}: mismatch before compcmd")
         if len(checks[variant]) > 1:
-            other, ocmd = checks[variant][1]
+            other, _ocmd = checks[variant][1]
             a = read(first, "prog").split("\n")
             b = read(other, "prog").split("\n")
             diff = [i for i, (x, y) in enumerate(zip(a, b, strict=True)) if x != y]
@@ -180,8 +184,15 @@ def main() -> None:
         "    var o = List[String]()",
     ]
     for variant in [
-        "bash-v2", "bash-v2-nodesc", "zsh", "zsh-nodesc",
-        "fish", "fish-nodesc", "powershell", "powershell-desc", "bash-v1",
+        "bash-v2",
+        "bash-v2-nodesc",
+        "zsh",
+        "zsh-nodesc",
+        "fish",
+        "fish-nodesc",
+        "powershell",
+        "powershell-desc",
+        "bash-v1",
     ]:
         for key in ("prog", "prog-dash"):
             row = (variant, NAMES[key], read(variant, key))
@@ -189,7 +200,7 @@ def main() -> None:
     data.extend(["    return o^", ""])
     (ROOT / "tests" / "cobra_script_data.mojo").write_text("\n".join(data))
     (ROOT / "src" / "cobra" / "script_templates.mojo").write_text(
-        "\n".join(lines).rstrip("\n") + "\n"
+        "\n".join(lines).rstrip("\n") + "\n",
     )
 
 

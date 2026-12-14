@@ -1,0 +1,12 @@
+# Autoformatter friendly markdownlint config; table column style (MD060) is
+# not enforced because wide spec tables are intentionally compact.
+default: true
+MD060: false
+blank_lines: false
+bullet: false
+html: false
+indentation: false
+line_length: false
+spaces: false
+url: false
+whitespace: false

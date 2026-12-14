@@ -95,7 +95,9 @@ def main() -> None:
         "    var out = List[DocGolden](capacity=" + str(len(entries)) + ")",
     ]
     for rel, data in entries:
-        lines.append(f"    out.append(DocGolden({mojo_string(rel.encode())}, {mojo_string(data)}))")
+        lines.append(
+            f"    out.append(DocGolden({mojo_string(rel.encode())}, {mojo_string(data)}))",
+        )
     lines.append("    return out^")
     lines.append("")
     lines.append("")

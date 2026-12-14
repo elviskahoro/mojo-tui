@@ -226,7 +226,9 @@ def gen() -> str:
     w("    var input: String")
     w("    var expect: List[String]")
     w("")
-    w("    def __init__(out self, name: String, input: String, var expect: List[String]):")
+    w(
+        "    def __init__(out self, name: String, input: String, var expect: List[String]):",
+    )
     w("        self.name = name")
     w("        self.input = input")
     w("        self.expect = expect^")
@@ -251,7 +253,9 @@ def gen() -> str:
     w("    var b: Int")
     w("    var a: Int")
     w("")
-    w("    def __init__(out self, text: String, kind: Int, r: Int, g: Int, b: Int, a: Int):")
+    w(
+        "    def __init__(out self, text: String, kind: Int, r: Int, g: Int, b: Int, a: Int):",
+    )
     w("        self.text = text")
     w("        self.kind = kind")
     w("        self.r = r")
@@ -289,7 +293,7 @@ def gen() -> str:
         {
             p.name[: -len(".truecolor.golden")]
             for p in writer_dir.glob("*.truecolor.golden")
-        }
+        },
     )
     w("")
     w("")
@@ -306,7 +310,7 @@ def gen() -> str:
         for e in expects:
             w(f"    {var}.append({e})")
         w(
-            f"    out.append(WriterCase(name={moj(sc)}, input={moj(inp)}, expect={var}^))"
+            f"    out.append(WriterCase(name={moj(sc)}, input={moj(inp)}, expect={var}^))",
         )
     w("    return out^")
     w("")
@@ -318,7 +322,10 @@ def gen() -> str:
     w("    var out = List[EnvCase](capacity=%d)" % len(ENV_CASES))
     for name, env, expect in ENV_CASES:
         joined = moj("\n".join(env))
-        w("    out.append(EnvCase(name=%s, env_text=%s, expect=%d))" % (moj(name), joined, expect))
+        w(
+            "    out.append(EnvCase(name=%s, env_text=%s, expect=%d))"
+            % (moj(name), joined, expect),
+        )
     w("    return out^")
     w("")
 
@@ -330,7 +337,7 @@ def gen() -> str:
     for text, kind, r, g, b, a in XPARSE_CASES:
         w(
             "    out.append(XParseCase(text=%s, kind=%d, r=%d, g=%d, b=%d, a=%d))"
-            % (moj(text), kind, r, g, b, a)
+            % (moj(text), kind, r, g, b, a),
         )
     w("    return out^")
     w("")

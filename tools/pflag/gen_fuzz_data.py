@@ -71,7 +71,13 @@ def main() -> None:
         lines.append("    var o = List[String]()")
         lines.extend(f"    o.append({lit(v)})" for v in file_fields(path))
         lines.extend(["    return o^", ""])
-    lines += ["", f"comptime FUZZ_FILES = {len(paths)}", "", "", "def fuzz_file(i: Int) -> List[String]:"]
+    lines += [
+        "",
+        f"comptime FUZZ_FILES = {len(paths)}",
+        "",
+        "",
+        "def fuzz_file(i: Int) -> List[String]:",
+    ]
     for n in range(len(paths)):
         lines.append(f"    if i == {n}:")
         lines.append(f"        return fuzz_file_{n}()")

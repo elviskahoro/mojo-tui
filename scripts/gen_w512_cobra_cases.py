@@ -149,7 +149,6 @@ AVAILABLE_KINDS = {
     "uint16",
     "uint32",
     "uint64",
-    "float64",
 }
 
 ZERO_DEFAULT = {
@@ -189,7 +188,7 @@ def moj_str(s: str) -> str:
         elif ch == "\r":
             out.append("\\r")
         elif ord(ch) < 0x20:
-            out.append("\\x%02x" % ord(ch))
+            out.append(f"\\x{ord(ch):02x}")
         else:
             out.append(ch)
     out.append('"')
@@ -208,8 +207,11 @@ def read_golden(rel: str) -> str:
     """
     path = GOLDEN / rel
     git_rel = path.relative_to(ROOT).as_posix()
-    proc = subprocess.run(
-        ["git", "show", ":" + git_rel], cwd=ROOT, capture_output=True
+    proc = subprocess.run(  # noqa: S603  # nosec B603 B607 - fixed git argv
+        ["git", "show", ":" + git_rel],
+        check=False,
+        cwd=ROOT,
+        capture_output=True,
     )
     if proc.returncode == 0:
         return proc.stdout.decode()
@@ -226,8 +228,9 @@ def list_golden_dir(sub: str) -> list[str]:
     """
     seen: dict[str, None] = {}
     tracked_prefix = "tests/goldens/cobra/"
-    proc = subprocess.run(
+    proc = subprocess.run(  # noqa: S603  # nosec B603 B607 - fixed git argv
         ["git", "ls-files", "--", tracked_prefix + sub],
+        check=False,
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -236,9 +239,9 @@ def list_golden_dir(sub: str) -> list[str]:
         for line in proc.stdout.splitlines():
             if not line.startswith(tracked_prefix):
                 continue
-            rel = line[len(tracked_prefix):]
+            rel = line[len(tracked_prefix) :]
             if rel.startswith(sub + "/") and rel.endswith(".json"):
-                if "/" not in rel[len(sub) + 1:]:
+                if "/" not in rel[len(sub) + 1 :]:
                     seen[rel] = None
     for path in (GOLDEN / sub).glob("*.json"):
         seen[(Path(sub) / path.name).as_posix()] = None
@@ -362,7 +365,9 @@ def main() -> int:
             for node in nodes:
                 node.pop("_children")
             check_keys(
-                f"fixture {name} config", set(data.get("config", {})), CONFIG_KEYS
+                f"fixture {name} config",
+                set(data.get("config", {})),
+                CONFIG_KEYS,
             )
             fixtures[name] = {
                 "name": name,
@@ -396,7 +401,7 @@ def main() -> int:
             if missing:
                 skipped.append((rel, "W5.10 kinds: " + ",".join(sorted(missing))))
                 continue
-            if data.get("writers") not in ("set",):
+            if data.get("writers") != "set":
                 # Default-writers rows run as subprocesses through
                 # cmd/cobraproc (scripts/run_w512_process_goldens.py).
                 skipped.append((rel, "default writers (subprocess harness)"))
@@ -415,7 +420,7 @@ def main() -> int:
                     "command_path": data["command_path"],
                     "changed": data["changed_flags"],
                     "env": data.get("env", {}),
-                }
+                },
             )
 
     for sub in sorted(p.name for p in (GOLDEN / "complete").iterdir() if p.is_dir()):
@@ -440,7 +445,7 @@ def main() -> int:
                     "command_path": data["command_path"],
                     "changed": data["changed_flags"],
                     "env": data.get("env", {}),
-                }
+                },
             )
 
     for d, fx_name in FIND_DIRS.items():
@@ -462,7 +467,7 @@ def main() -> int:
                     "command_path": data["command_path"],
                     "args": data["args"],
                     "error": data["error"],
-                }
+                },
             )
 
     # Fixtures referenced by any considered row (including DEVIATION
@@ -519,7 +524,9 @@ def main() -> int:
     w("")
     w("@fieldwise_init")
     w("struct FxArgsSpec(Copyable, Movable):")
-    w('    var kind: String  # "" unset | no_args | arbitrary | only_valid | no_duplicates | minimum | maximum | exact | range | match_all | exact_valid')
+    w(
+        '    var kind: String  # "" unset | no_args | arbitrary | only_valid | no_duplicates | minimum | maximum | exact | range | match_all | exact_valid',
+    )
     w("    var a: Int")
     w("    var b: Int")
     w("    var all: List[String]  # match_all members kind:a:b")
@@ -565,7 +572,7 @@ def main() -> int:
     w("    var flag_groups: List[String]")
     w("    var valid_args_fn: String")
     w("    var comp_opts: List[String]  # key=value")
-    w("    var templates: List[String]  # help|usage|version, \"\" when unset")
+    w('    var templates: List[String]  # help|usage|version, "" when unset')
     w("")
     w("")
     w("@fieldwise_init")
@@ -625,7 +632,7 @@ def main() -> int:
         if not c:
             return ""
         return f"{c['kind']}|{int(c.get('directive', 0))}|" + "\x1f".join(
-            c.get("values", [])
+            c.get("values", []),
         )
 
     def flag_line(fl: dict) -> str:
@@ -676,7 +683,7 @@ def main() -> int:
         hook_msg = hook_err.get(hook_slot, "")
         groups = node.get("groups", [])
         out = []
-        out.append(f"FxNode(")
+        out.append("FxNode(")
         out.append(f"    {int(node['parent'])},")
         out.append(f"    {moj_str(node.get('use', ''))},")
         out.append(f"    {moj_str(node.get('short', ''))},")
@@ -700,17 +707,17 @@ def main() -> int:
         out.append(f"    {'True' if node.get('silence_errors', False) else 'False'},")
         out.append(f"    {'True' if node.get('silence_usage', False) else 'False'},")
         out.append(
-            f"    {'True' if node.get('disable_flag_parsing', False) else 'False'},"
+            f"    {'True' if node.get('disable_flag_parsing', False) else 'False'},",
         )
         out.append(
-            f"    {'True' if node.get('disable_suggestions', False) else 'False'},"
+            f"    {'True' if node.get('disable_suggestions', False) else 'False'},",
         )
         out.append(
-            f"    {'True' if node.get('traverse_children', False) else 'False'},"
+            f"    {'True' if node.get('traverse_children', False) else 'False'},",
         )
         out.append(f"    {int(node.get('suggestions_minimum_distance', 0))},")
         out.append(
-            f"    {'True' if node.get('fparse_err_whitelist_unknown_flags', False) else 'False'},"
+            f"    {'True' if node.get('fparse_err_whitelist_unknown_flags', False) else 'False'},",
         )
         out.append(f"    {args_line(node.get('args'))},")
         out.append(f"    {list_str(node.get('aliases', []))},")
@@ -752,7 +759,7 @@ def main() -> int:
             f"{'False' if cfg.get('disable_command_sorting', False) else 'True'}, "
             f"{'True' if cfg.get('enable_case_insensitive', False) else 'False'}, "
             f"{'True' if cfg.get('enable_traverse_run_hooks', False) else 'False'}"
-            f"),"
+            f"),",
         )
         w("            [")
         for node in fx["nodes"]:
@@ -815,17 +822,21 @@ def main() -> int:
     w("")
     w("def w512_exec_cases_for(req: String) -> List[ExecCase]:")
     w('    """Exec cases whose MANIFEST row names `req` (resolved at')
-    w("    generation time from the exact source paths; no file IO here).\"\"\"")
+    w('    generation time from the exact source paths; no file IO here)."""')
     w("    var all = w512_exec_cases()")
     w("    var out = List[ExecCase]()")
     w("    # (req, exact case source paths), generated:")
     exec_reqs = sorted(
-        {rid for c in exec_cases for rid in c["ids"]}
+        {rid for c in exec_cases for rid in c["ids"]},
     )
     for rid in exec_reqs:
         w(f"    if req == {moj_str(rid)}:")
         w("        for c in all:")
-        srcs = [c["source"] for c in by_req[rid] if "argv" in c and c["source"].startswith("exec/")]
+        srcs = [
+            c["source"]
+            for c in by_req[rid]
+            if "argv" in c and c["source"].startswith("exec/")
+        ]
         conds = [f"c.source == {moj_str(s)}" for s in srcs]
         if not conds:
             w("            pass")
@@ -845,7 +856,7 @@ def main() -> int:
     w("    var out = List[FindCase]()")
     w("    # (req, exact case source paths), generated:")
     find_reqs = sorted(
-        {rid for c in find_cases for rid in c["ids"]}
+        {rid for c in find_cases for rid in c["ids"]},
     )
     for rid in find_reqs:
         w(f"    if req == {moj_str(rid)}:")
@@ -867,7 +878,9 @@ def main() -> int:
     out_path.write_text("\n".join(lines) + "\n")
 
     print(f"generated {out_path}")
-    print(f"fixtures: {len(used)}  exec cases: {len(exec_cases)}  find cases: {len(find_cases)}")
+    print(
+        f"fixtures: {len(used)}  exec cases: {len(exec_cases)}  find cases: {len(find_cases)}",
+    )
     reqs = sorted(by_req)
     print(f"requirement IDs with runnable rows: {len(reqs)}")
     print("  " + " ".join(reqs))

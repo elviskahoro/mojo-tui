@@ -64,7 +64,7 @@ md2man for every fixture command):
   and the paragraph content is trimmed like `renderParagraph` (leading
   spaces of the first line, one trailing newline, trailing spaces).
 - inline: backslash escapes use blackfriday's `escapeChars`
-  (`\`*_{}[]()#+-.!:|&<>~` — **not** the wider `ispunct` set, which only
+  (`\`*_{}[\]()#+-.!:|&<>~` — **not** the wider `ispunct` set, which only
   governs NoIntraEmphasis), emphasis/strong with NoIntraEmphasis and
   **recursively inline-parsed content** (`p.inline(emph, data[:i])`),
   `codeSpan` (leading/trailing space trim, `\fB..\fR`), raw HTML spans

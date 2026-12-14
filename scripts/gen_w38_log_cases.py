@@ -38,7 +38,7 @@ def moj_str(s: str) -> str:
         elif ch == "\r":
             out.append("\\r")
         elif ord(ch) < 0x20:
-            out.append("\\x%02x" % ord(ch))
+            out.append(f"\\x{ord(ch):02x}")
         else:
             out.append(ch)
     out.append('"')
@@ -51,15 +51,14 @@ def main() -> int:
     for case in data["prefix_cases"]:
         rows.append(
             "    W38PrefixCase(\n"
-            "        prefix=%s,\n"
-            "        logger_prefix=%s,\n"
-            "        file_content=%s,\n"
-            "    ),"
-            % (
+            "        prefix={},\n"
+            "        logger_prefix={},\n"
+            "        file_content={},\n"
+            "    ),".format(
                 moj_str(case["prefix"]),
                 moj_str(case["logger_prefix"]),
                 moj_str(case["file_content"]),
-            )
+            ),
         )
     append_content = "\n".join(data["append_two_opens"])
     src = '''"""GENERATED FILE — do not edit by hand.
@@ -101,12 +100,11 @@ def w38_append_content() -> String:
     body = "\n".join(
         "    cases.append(\n"
         "        W38PrefixCase(\n"
-        "            prefix=%s,\n"
-        "            logger_prefix=%s,\n"
-        "            file_content=%s,\n"
+        "            prefix={},\n"
+        "            logger_prefix={},\n"
+        "            file_content={},\n"
         "        )\n"
-        "    )"
-        % (
+        "    )".format(
             moj_str(case["prefix"]),
             moj_str(case["logger_prefix"]),
             moj_str(case["file_content"]),

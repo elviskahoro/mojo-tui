@@ -245,7 +245,7 @@
 
 ## Critical Path & Dependencies
 
-```
+```text
 P1 (foundation):
   harmonica ✅ → bubbles (depends on style, tea, harmonica)
   style ✅ → bubbles, glamour, freeze

@@ -70,8 +70,8 @@ def mojo_escape(s: str) -> str:
         elif 0x20 <= b <= 0x7E:
             out.append(chr(b))
         else:
-            out.append("\\x%02x" % b)
-    return '"%s"' % "".join(out)
+            out.append(f"\\x{b:02x}")
+    return '"{}"'.format("".join(out))
 
 
 def mstr(s: str) -> str:
@@ -109,9 +109,11 @@ def main() -> None:
                     "blink": blink_s == "true",
                     "param": result["param"],
                     "out": result["encode_cursor_style"]["out"],
-                }
+                },
             )
-        elif name.startswith(("EncodeBackgroundColor ", "EncodeForegroundColor ", "EncodeCursorColor ")):
+        elif name.startswith(
+            ("EncodeBackgroundColor ", "EncodeForegroundColor ", "EncodeCursorColor "),
+        ):
             for prefix, target in (
                 ("EncodeBackgroundColor ", "bg"),
                 ("EncodeForegroundColor ", "fg"),
@@ -130,7 +132,7 @@ def main() -> None:
             rest = name[len("EncodeProgressBar ") :]
             if rest == "nil":
                 progress.append(
-                    {"state": -1, "value": 0, "clamped": 0, "out": result["out"]}
+                    {"state": -1, "value": 0, "clamped": 0, "out": result["out"]},
                 )
             else:
                 state_name, value_s = rest.rsplit(" ", 1)
@@ -140,7 +142,7 @@ def main() -> None:
                         "value": int(value_s),
                         "clamped": result["clamped_value"],
                         "out": result["out"]["out"],
-                    }
+                    },
                 )
         elif name.startswith("EncodeProgramStatus "):
             rest = name[len("EncodeProgramStatus ") :]
@@ -160,7 +162,7 @@ def main() -> None:
                         "message": "",
                         "out": result["out"],
                         "error": error,
-                    }
+                    },
                 )
             else:
                 state, sid, app, kind, prog, has_prog, title, message = inputs
@@ -177,7 +179,7 @@ def main() -> None:
                         "message": message,
                         "out": result["out"],
                         "error": error,
-                    }
+                    },
                 )
 
     # sanity checks against the Go generator's tables
@@ -209,7 +211,9 @@ def main() -> None:
     w("    var param: Int")
     w("    var out: String")
     w("")
-    w("    def __init__(out self, name: String, shape: Int, blink: Bool, param: Int, expected: String):")
+    w(
+        "    def __init__(out self, name: String, shape: Int, blink: Bool, param: Int, expected: String):",
+    )
     w("        self.name = name")
     w("        self.shape = shape")
     w("        self.blink = blink")
@@ -227,7 +231,9 @@ def main() -> None:
     w("    var fg_out: String")
     w("    var cur_out: String")
     w("")
-    w("    def __init__(out self, name: String, kind: Int, a: Int, b: Int, c: Int, bg: String, fg: String, cur: String):")
+    w(
+        "    def __init__(out self, name: String, kind: Int, a: Int, b: Int, c: Int, bg: String, fg: String, cur: String):",
+    )
     w("        self.name = name")
     w("        self.kind = kind")
     w("        self.a = a")
@@ -253,7 +259,9 @@ def main() -> None:
     w("    var clamped: Int")
     w("    var out: String")
     w("")
-    w("    def __init__(out self, state: Int, value: Int, clamped: Int, expected: String):")
+    w(
+        "    def __init__(out self, state: Int, value: Int, clamped: Int, expected: String):",
+    )
     w("        self.state = state")
     w("        self.value = value")
     w("        self.clamped = clamped")
@@ -273,7 +281,9 @@ def main() -> None:
     w("    var out: String")
     w("    var error: String  # non-empty: encode must raise with this message")
     w("")
-    w("    def __init__(out self, name: String, state: String, id: String, app: String, kind: String, progress: Int, has_progress: Bool, title: String, message: String, expected: String, error: String):")
+    w(
+        "    def __init__(out self, name: String, state: String, id: String, app: String, kind: String, progress: Int, has_progress: Bool, title: String, message: String, expected: String, error: String):",
+    )
     w("        self.name = name")
     w("        self.state = state")
     w("        self.id = id")
@@ -292,14 +302,13 @@ def main() -> None:
     w("    var cases = List[CursorCase](capacity=%d)" % len(cursor))
     for c in cursor:
         w(
-            "    cases.append(CursorCase(%s, %s, %s, %s, %s))"
-            % (
+            "    cases.append(CursorCase({}, {}, {}, {}, {}))".format(
                 mstr(c["name"]),
                 mint(c["shape"]),
                 mbool(c["blink"]),
                 mint(c["param"]),
                 mstr(c["out"]),
-            )
+            ),
         )
     w("    return cases^")
     w("")
@@ -310,8 +319,7 @@ def main() -> None:
     for name, entry in colors.items():
         kind, a, b, cc = COLOR_INPUTS[name]
         w(
-            "    cases.append(ColorCase(%s, %s, %s, %s, %s, %s, %s, %s))"
-            % (
+            "    cases.append(ColorCase({}, {}, {}, {}, {}, {}, {}, {}))".format(
                 mstr(name),
                 mint(kind),
                 mint(a),
@@ -320,7 +328,7 @@ def main() -> None:
                 mstr(entry["bg"]),
                 mstr(entry["fg"]),
                 mstr(entry["cur"]),
-            )
+            ),
         )
     w("    return cases^")
     w("")
@@ -329,7 +337,12 @@ def main() -> None:
     w("    # %d entries" % len(titles))
     w("    var cases = List[TitleCase](capacity=%d)" % len(titles))
     for t in titles:
-        w("    cases.append(TitleCase(%s, %s))" % (mstr(t["title"]), mstr(t["out"])))
+        w(
+            "    cases.append(TitleCase({}, {}))".format(
+                mstr(t["title"]),
+                mstr(t["out"]),
+            ),
+        )
     w("    return cases^")
     w("")
     w("")
@@ -338,13 +351,12 @@ def main() -> None:
     w("    var cases = List[ProgressCase](capacity=%d)" % len(progress))
     for p in progress:
         w(
-            "    cases.append(ProgressCase(%s, %s, %s, %s))"
-            % (
+            "    cases.append(ProgressCase({}, {}, {}, {}))".format(
                 mint(p["state"]),
                 mint(p["value"]),
                 mint(p["clamped"]),
                 mstr(p["out"]),
-            )
+            ),
         )
     w("    return cases^")
     w("")
@@ -354,8 +366,7 @@ def main() -> None:
     w("    var cases = List[StatusCase](capacity=%d)" % len(status))
     for s in status:
         w(
-            "    cases.append(StatusCase(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s))"
-            % (
+            "    cases.append(StatusCase({}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}))".format(
                 mstr(s["name"]),
                 mstr(s["state"]),
                 mstr(s["id"]),
@@ -367,7 +378,7 @@ def main() -> None:
                 mstr(s["message"]),
                 mstr(s["out"]),
                 mstr(s["error"]),
-            )
+            ),
         )
     w("    return cases^")
 

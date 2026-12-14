@@ -17,7 +17,7 @@ yet. Find the golden file behind an item with
 
 | Requirement IDs | Area | Contradiction | Decision |
 | --- | --- | --- | --- |
-| COB-177, COB-112 | cobra/pflag | Current pflag adds `[=true|false]` to every bool flag in cobra's default help (`-h, --help` included); the requirements pin help text without it, so every cobra help golden differs. 09-cobra §1.3's claim that fang is unaffected is probably wrong too. | pending |
+| COB-177, COB-112 | cobra/pflag | Current pflag adds `[=true\|false]` to every bool flag in cobra's default help (`-h, --help` included); the requirements pin help text without it, so every cobra help golden differs. 09-cobra §1.3's claim that fang is unaffected is probably wrong too. | pending |
 | COB-283 | cobra | Contradicts D12 for `-o value`. | pending |
 | COB-069 | cobra | In `-v parent`, the root's persistent bool `-v` takes `parent` as its value. | pending (W5.12 implements the golden: `traverse` looks flags up on the unmerged full set, so the shorthand is unknown there and consumes the next word) |
 | COB-075 | cobra | 09-cobra COB-075 says the `TestUnknownFlagShouldReturnSameErrorRegardlessOfArgPosition` known failure "MUST reproduce as a failing (skipped) case", but the MANIFEST row for `exec/unknownflag/known_failure.json` says "the port must report unknown flag: --unknown" (a D6 fix). | D6 fix implemented (W5.12): an unknown long flag never consumes a flag-like next word, so `--unknown --namespace foo child --bar` reports `unknown flag: --unknown`, not upstream's `unknown command "foo"`; consuming a plain next word stays golden-identical (`find/nested/find_10`). The spec's "reproduce as failing (skipped)" clause should be dropped. |

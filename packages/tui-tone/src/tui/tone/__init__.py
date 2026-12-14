@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional
 
-__all__ = ["palette", "palettes", "Palette", "palette_data"]
+__all__ = ["Palette", "palette", "palette_data", "palettes"]
 
 
 @dataclass(frozen=True)
@@ -63,10 +63,10 @@ else:
     _raw_palette_data = []
 
 # Build lookup tables
-_palettes_by_name: Dict[str, Palette] = {}
-_palettes_by_hex: Dict[str, Palette] = {}
-_palettes_by_value: Dict[int, Palette] = {}
-palette_data: List[Palette] = []
+_palettes_by_name: dict[str, Palette] = {}
+_palettes_by_hex: dict[str, Palette] = {}
+_palettes_by_value: dict[int, Palette] = {}
+palette_data: list[Palette] = []
 
 for entry in _raw_palette_data:
     p = Palette(
@@ -81,7 +81,7 @@ for entry in _raw_palette_data:
     _palettes_by_value[p.value] = p
 
 
-def palette(name: str) -> Optional[Palette]:
+def palette(name: str) -> Palette | None:
     """Get a palette by name (case-insensitive).
 
     Args:
@@ -93,7 +93,7 @@ def palette(name: str) -> Optional[Palette]:
     return _palettes_by_name.get(name.lower())
 
 
-def palette_by_hex(hex_color: str) -> Optional[Palette]:
+def palette_by_hex(hex_color: str) -> Palette | None:
     """Get a palette by hex color code (case-insensitive).
 
     Args:
@@ -105,7 +105,7 @@ def palette_by_hex(hex_color: str) -> Optional[Palette]:
     return _palettes_by_hex.get(hex_color.lower())
 
 
-def palette_by_value(value: int) -> Optional[Palette]:
+def palette_by_value(value: int) -> Palette | None:
     """Get a palette by numeric value (0-78).
 
     Args:
@@ -117,12 +117,12 @@ def palette_by_value(value: int) -> Optional[Palette]:
     return _palettes_by_value.get(value)
 
 
-def palettes() -> List[str]:
+def palettes() -> list[str]:
     """List all available palette names."""
     return sorted([p.name for p in palette_data])
 
 
-def monokai_spectrum() -> Dict[str, str]:
+def monokai_spectrum() -> dict[str, str]:
     """Return the Monokai Pro Filter Spectrum palette (D8) as a dict.
 
     Returns:

@@ -390,7 +390,7 @@ def gen() -> str:
     w("")
     w("def constants_cases() raises -> List[NamedCase]:")
     w("    var cases = List[NamedCase]()")
-    for i, e in enumerate(consts):
+    for _i, e in enumerate(consts):
         args, _ = expect_from_color(e["color"])
         # index 0..15 = the basic constant, 16 = NoColor{}
         w(f"    cases.append(NamedCase({moj(e['name'])}, ColorExpect({args})))")
@@ -447,7 +447,7 @@ def gen() -> str:
     w("def is_dark_cases() raises -> List[IsDarkCase]:")
     w("    var cases = List[IsDarkCase]()")
     for e in isdark:
-        w(f"    cases.append(IsDarkCase({moj(e['input'])}, {str(e['dark'])}))")
+        w(f"    cases.append(IsDarkCase({moj(e['input'])}, {e['dark']!s}))")
     w("    return cases^")
     w("")
     w("")
@@ -455,7 +455,7 @@ def gen() -> str:
     w("    var cases = List[LightDarkCase]()")
     for e in lightdark:
         args, _ = expect_from_color(e["result"])
-        w(f"    cases.append(LightDarkCase({str(e['is_dark'])}, ColorExpect({args})))")
+        w(f"    cases.append(LightDarkCase({e['is_dark']!s}, ColorExpect({args})))")
     w("    return cases^")
     w("")
     w("")
@@ -475,7 +475,7 @@ def gen() -> str:
         expect_nil, cells = cells_of(e["result"])
         w(
             f"    cases.append(Blend1Case({e['steps']}, {stops_of(e['stops'])},"
-            f" {str(expect_nil)}, {cells}))",
+            f" {expect_nil!s}, {cells}))",
         )
     w("    return cases^")
     w("")
@@ -486,7 +486,7 @@ def gen() -> str:
         expect_nil, cells = cells_of(e["result"])
         w(
             f"    cases.append(Blend2Case({e['width']}, {e['height']}, {f64(e['angle'])},"
-            f" {stops_of(e['stops'])}, {str(expect_nil)}, {cells}))",
+            f" {stops_of(e['stops'])}, {expect_nil!s}, {cells}))",
         )
     w("    return cases^")
     w("")

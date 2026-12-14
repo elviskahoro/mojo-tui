@@ -81,7 +81,7 @@ def load_sources():
 
     # --- blend/blend1d.json (TONE-053) --------------------------------------
     cases = json.loads(
-        (GOLDEN / "blend" / "blend1d.json").read_text(encoding="utf-8")
+        (GOLDEN / "blend" / "blend1d.json").read_text(encoding="utf-8"),
     )
     if not cases:
         fail("blend1d.json is empty")
@@ -89,8 +89,7 @@ def load_sources():
     if (
         first["steps"] != 4
         or first["stops"] != ["Hazy", "Blush"]
-        or first["hex"]
-        != ["#8B75FF", "#B67AFF", "#DC7FFF", "#FF84FF"]
+        or first["hex"] != ["#8B75FF", "#B67AFF", "#DC7FFF", "#FF84FF"]
     ):
         fail("blend1d.json case 0 must be spec 07 §5 item 7 (4 steps Hazy->Blush)")
     for case in cases:
@@ -167,20 +166,26 @@ def emit_data(cases, roles) -> str:
     out = [HEADER]
     out.append("    var out = List[GoldenBlend1D]()")
     for i, case in enumerate(cases):
-        out.append(f"    var stops_{i} = List[Int](capacity={len(case['stop_values'])})")
+        out.append(
+            f"    var stops_{i} = List[Int](capacity={len(case['stop_values'])})",
+        )
         for stop in case["stop_values"]:
             out.append(f"    stops_{i}.append({stop})")
         out.append(f"    var hex_{i} = List[String](capacity={len(case['hex'])})")
         for hex_ in case["hex"]:
             out.append(f"    hex_{i}.append({mojo_str(hex_)})")
-        out.append(f"    out.append(GoldenBlend1D({case['steps']}, stops_{i}^, hex_{i}^))")
+        out.append(
+            f"    out.append(GoldenBlend1D({case['steps']}, stops_{i}^, hex_{i}^))",
+        )
     out.append("    return out^")
     out.append("")
     out.append("")
     out.append("def golden_monokai_roles() -> List[GoldenMonokaiRole]:")
     out.append("    var out = List[GoldenMonokaiRole]()")
     for role, hex_ in roles:
-        out.append("    out.append(GoldenMonokaiRole(%s, %s))" % (mojo_str(role), mojo_str(hex_)))
+        out.append(
+            f"    out.append(GoldenMonokaiRole({mojo_str(role)}, {mojo_str(hex_)}))",
+        )
     out.append("    return out^")
     out.append("")
     return "\n".join(out)

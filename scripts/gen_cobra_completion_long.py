@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive the long help texts of the default `completion <shell>` commands
+r"""Derive the long help texts of the default `completion <shell>` commands
 (COB-263) from the committed goldens exec/simple/completion_<shell>_help.json.
 
 Markers: \\x01N is the root command name (`simple` in the fixture).
@@ -16,9 +16,11 @@ ESC = {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\t": "\\t", "\r": "\\r"}
 
 def lit(text: str) -> str:
     """Render text as a Mojo string literal."""
-    return '"' + "".join(
-        ESC.get(c, c if ord(c) >= 0x20 else "\\x%02x" % ord(c)) for c in text
-    ) + '"'
+    return (
+        '"'
+        + "".join(ESC.get(c, c if ord(c) >= 0x20 else f"\\x{ord(c):02x}") for c in text)
+        + '"'
+    )
 
 
 def main() -> None:
@@ -38,7 +40,7 @@ def main() -> None:
         text = text.replace("simple", "\x01N")
         lines.append(f"    if shell == {lit(shell)}:")
         lines.append(f'        return String({lit(text)}).replace("\\x01N", program)')
-    lines += ['    return String()', ""]
+    lines += ["    return String()", ""]
     (ROOT / "src" / "cobra" / "completion_long.mojo").write_text("\n".join(lines))
 
 

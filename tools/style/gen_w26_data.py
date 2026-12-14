@@ -112,7 +112,7 @@ for p in PRESETS:
                 "border",
                 f"sides/{p}/t{int(t)}r{int(r)}b{int(bo)}l{int(l)}",
                 "STY-135,STY-137,STY-139,STY-140,STY-141,STY-144",
-            )
+            ),
         )
     CASES.append(("border", f"default_sides/{p}", "STY-136"))
     CASES.append(("border", f"wide_content/{p}", "STY-138,STY-176"))
@@ -327,7 +327,7 @@ def main() -> None:
         lines.append("    cases.append(")
         lines.append(
             f'        PresetCase("{p["name"]}", {fields},'
-            f' {sizes[0]}, {sizes[1]}, {sizes[2]}, {sizes[3]},'
+            f" {sizes[0]}, {sizes[1]}, {sizes[2]}, {sizes[3]},",
         )
         lines.append("        )")
         lines.append("    )")
@@ -343,14 +343,14 @@ def main() -> None:
         lines += [
             "",
             f"def {func}() raises -> List[AlignCase]:",
-            f'    """The internal-API {fn.split('.')[0]} table ({struct})."""',
+            f'    """The internal-API {fn.split(".")[0]} table ({struct})."""',
             "    var cases = List[AlignCase]()",
         ]
         for r in rows:
             lines.append("    cases.append(")
             lines.append(
                 f'        AlignCase("{esc_str(r["input"])}",'
-                f" {f64(r['pos'])}, {int(r['size'])},"
+                f" {f64(r['pos'])}, {int(r['size'])},",
             )
             lines.append(f'            "{esc_str(r["output"])}",')
             lines.append("        )")
@@ -365,7 +365,7 @@ def main() -> None:
         f"{len(json.loads((GOLDENS / 'layout' / 'align_text_vertical.json').read_text()))}"
         f" vertical + "
         f"{len(json.loads((GOLDENS / 'layout' / 'align_text_horizontal.json').read_text()))}"
-        f" horizontal align cases"
+        f" horizontal align cases",
     )
 
 

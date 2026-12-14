@@ -137,7 +137,7 @@ def moj_str(s: str) -> str:
         elif ch == "\r":
             out.append("\\r")
         elif ord(ch) < 0x20:
-            out.append("\\x%02x" % ord(ch))
+            out.append(f"\\x{ord(ch):02x}")
         else:
             out.append(ch)
     out.append('"')
@@ -195,7 +195,7 @@ def main() -> int:
                     "mode": inp.get("mode", ""),
                     "error": err,
                     "result": res,
-                }
+                },
             )
 
     by_req: dict[str, list[dict]] = {}
@@ -257,7 +257,9 @@ def main() -> int:
     w("    var sort_flags: Bool")
     w("    var interspersed: Bool")
     w('    var unknown_flags: String  # "error" | "ignore" | "ignore_bool" | "pass"')
-    w('    var normalizer: String  # "identity" | "word_sep_dot" | "alias_old_valid" | "alias_dir_src"')
+    w(
+        '    var normalizer: String  # "identity" | "word_sep_dot" | "alias_old_valid" | "alias_dir_src"',
+    )
     w("    var normalizer_after: Int")
     w("")
     w("")
@@ -313,9 +315,9 @@ def main() -> int:
     def set_line(c: dict) -> str:
         s = c["set"]
         return (
-            f'SetSpec({moj_str(s["name"])}, {"True" if s["sort_flags"] else "False"}, '
-            f'{"True" if s["interspersed"] else "False"}, {moj_str(s["unknown_flags"])}, '
-            f'{moj_str(s["normalizer"])}, {int(s.get("normalizer_after", 0))})'
+            f"SetSpec({moj_str(s['name'])}, {'True' if s['sort_flags'] else 'False'}, "
+            f"{'True' if s['interspersed'] else 'False'}, {moj_str(s['unknown_flags'])}, "
+            f"{moj_str(s['normalizer'])}, {int(s.get('normalizer_after', 0))})"
         )
 
     def flag_line(fl: dict) -> str:
@@ -323,13 +325,13 @@ def main() -> int:
         has_noopt = "no_opt_def_val" in fl
         noopt = fl["no_opt_def_val"] if has_noopt else ""
         return (
-            f'CaseFlag({moj_str(fl["kind"])}, {moj_str(fl["name"])}, '
-            f'{moj_str(fl.get("short", ""))}, {moj_str(default)}, '
-            f'{moj_str(fl.get("usage", ""))}, {moj_str(noopt)}, '
-            f'{"True" if has_noopt else "False"}, '
-            f'{"True" if fl.get("hidden", False) else "False"}, '
-            f'{moj_str(fl.get("deprecated", ""))}, '
-            f'{moj_str(fl.get("shorthand_deprecated", ""))})'
+            f"CaseFlag({moj_str(fl['kind'])}, {moj_str(fl['name'])}, "
+            f"{moj_str(fl.get('short', ''))}, {moj_str(default)}, "
+            f"{moj_str(fl.get('usage', ''))}, {moj_str(noopt)}, "
+            f"{'True' if has_noopt else 'False'}, "
+            f"{'True' if fl.get('hidden', False) else 'False'}, "
+            f"{moj_str(fl.get('deprecated', ''))}, "
+            f"{moj_str(fl.get('shorthand_deprecated', ''))})"
         )
 
     def err_line(err: dict | None) -> str:
@@ -339,20 +341,20 @@ def main() -> int:
                 '"", False, "", False, "", False, "", False)'
             )
         return (
-            f'ErrorExpect({moj_str(err["kind"])}, {moj_str(err["message"])}, '
-            f'{"True" if err["is_usage_error"] else "False"}, '
-            f'{moj_str(err.get("specified_name", ""))}, '
-            f'{"True" if "specified_name" in err else "False"}, '
-            f'{moj_str(err.get("specified_shorthands", ""))}, '
-            f'{"True" if "specified_shorthands" in err else "False"}, '
-            f'{moj_str(err.get("flag", ""))}, '
-            f'{"True" if "flag" in err else "False"}, '
-            f'{moj_str(err.get("value", ""))}, '
-            f'{"True" if "value" in err else "False"}, '
-            f'{moj_str(err.get("cause", ""))}, '
-            f'{"True" if "cause" in err else "False"}, '
-            f'{moj_str(err.get("specified_flag", ""))}, '
-            f'{"True" if "specified_flag" in err else "False"})'
+            f"ErrorExpect({moj_str(err['kind'])}, {moj_str(err['message'])}, "
+            f"{'True' if err['is_usage_error'] else 'False'}, "
+            f"{moj_str(err.get('specified_name', ''))}, "
+            f"{'True' if 'specified_name' in err else 'False'}, "
+            f"{moj_str(err.get('specified_shorthands', ''))}, "
+            f"{'True' if 'specified_shorthands' in err else 'False'}, "
+            f"{moj_str(err.get('flag', ''))}, "
+            f"{'True' if 'flag' in err else 'False'}, "
+            f"{moj_str(err.get('value', ''))}, "
+            f"{'True' if 'value' in err else 'False'}, "
+            f"{moj_str(err.get('cause', ''))}, "
+            f"{'True' if 'cause' in err else 'False'}, "
+            f"{moj_str(err.get('specified_flag', ''))}, "
+            f"{'True' if 'specified_flag' in err else 'False'})"
         )
 
     def list_str(items: list[str]) -> str:
@@ -363,35 +365,33 @@ def main() -> int:
     for c in cases:
         flags = ", ".join(flag_line(fl) for fl in c["flags"])
         set_calls = ", ".join(
-            f'({moj_str(n)}, {moj_str(v)})' for n, v in c["set_calls"]
+            f"({moj_str(n)}, {moj_str(v)})" for n, v in c["set_calls"]
         )
         pre = ", ".join(list_str(p) for p in c["pre_parses"])
         res = c["result"]
         flags_out = ", ".join(
-            f'FlagExpect({moj_str(f["name"])}, {moj_str(f["value"])}, '
-            f'{moj_str(f["def_value"])}, {moj_str(f["no_opt_def_val"])}, '
-            f'{"True" if f["changed"] else "False"})'
+            f"FlagExpect({moj_str(f['name'])}, {moj_str(f['value'])}, "
+            f"{moj_str(f['def_value'])}, {moj_str(f['no_opt_def_val'])}, "
+            f"{'True' if f['changed'] else 'False'})"
             for f in res["flags"]
         )
-        cbs = ", ".join(
-            f'({moj_str(n)}, {moj_str(v)})' for n, v in res["callbacks"]
-        )
+        cbs = ", ".join(f"({moj_str(n)}, {moj_str(v)})" for n, v in res["callbacks"])
         w("    out.append(")
-        w(f"        ParseCase(")
-        w(f'            {moj_str(c["source"])},')
-        w(f'            {moj_str(c["name"])},')
+        w("        ParseCase(")
+        w(f"            {moj_str(c['source'])},")
+        w(f"            {moj_str(c['name'])},")
         w(f"            {set_line(c)},")
         w(f"            [{flags}],")
         w(f"            [{set_calls}],")
         w(f"            [{pre}],")
         w(f"            {list_str(c['args'])},")
-        w(f'            {moj_str(c["mode"])},')
+        w(f"            {moj_str(c['mode'])},")
         w(f"            {err_line(c['error'])},")
-        w(f'            {"True" if c["error"] else "False"},')
-        w(f'            {moj_str(res["output"])},')
+        w(f"            {'True' if c['error'] else 'False'},")
+        w(f"            {moj_str(res['output'])},")
         w(f"            {list_str(res['args'])},")
-        w(f'            {int(res["args_len_at_dash"])},')
-        w(f'            {int(res["n_flag"])},')
+        w(f"            {int(res['args_len_at_dash'])},")
+        w(f"            {int(res['n_flag'])},")
         w(f"            [{flags_out}],")
         w(f"            [{cbs}],")
         w("        )")
@@ -400,8 +400,8 @@ def main() -> int:
     w("")
     w("")
     w("def w59_cases_for(req: String) -> List[ParseCase]:")
-    w("    \"\"\"Cases whose MANIFEST row names `req` (resolved at generation")
-    w("    time from the exact source paths; no file IO here).\"\"\"")
+    w('    """Cases whose MANIFEST row names `req` (resolved at generation')
+    w('    time from the exact source paths; no file IO here)."""')
     w("    var all = w59_parse_cases()")
     w("    var out = List[ParseCase]()")
     w("    # (req, exact case source paths), generated:")

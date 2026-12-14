@@ -142,9 +142,9 @@ def hit_rows() -> list[str]:
         body.append(
             "        W28Hit("
             f'{h["X"]}, {h["Y"]}, "{esc(h["ID"].encode())}", '
-            f'{"False" if h["Empty"] else "True"}, '
-            f'{h["Bounds"][0]}, {h["Bounds"][1]}, {h["Bounds"][2]}, {h["Bounds"][3]}'
-            ")"
+            f"{'False' if h['Empty'] else 'True'}, "
+            f"{h['Bounds'][0]}, {h['Bounds'][1]}, {h['Bounds'][2]}, {h['Bounds'][3]}"
+            ")",
         )
         body.append("    )")
     return body
@@ -158,8 +158,8 @@ def layer_info_rows() -> list[str]:
         body.append(
             "        W28LayerInfo("
             f'"{esc(l["ID"].encode())}", {l["Width"]}, {l["Height"]}, '
-            f'{l["X"]}, {l["Y"]}, {l["Z"]}, {l["MaxZ"]}'
-            ")"
+            f"{l['X']}, {l['Y']}, {l['Z']}, {l['MaxZ']}"
+            ")",
         )
         body.append("    )")
     return body
@@ -169,7 +169,7 @@ def hit_extras() -> list[str]:
     hit = json.loads((GOLDENS / "layer/hit.json").read_text())
     b = hit["bounds"]
     fields = [
-        f'{b[0]}, {b[1]}, {b[2]}, {b[3]}',
+        f"{b[0]}, {b[1]}, {b[2]}, {b[3]}",
         f'"{hit["root_get_layer_child"]}"',
         f'"{hit["root_get_layer_empty"]}"',
         f'"{hit["root_get_layer_none"]}"',
@@ -189,7 +189,7 @@ def hit_extras() -> list[str]:
     ]
 
 
-def emit(fn_name: str, struct: str, doc: str, body: list[str], out: list[str]):
+def emit(fn_name: str, struct: str, doc: str, body: list[str], out: list[str]) -> None:
     out.append("")
     out.append(f"def {fn_name}() raises -> List[{struct}]:")
     out.append(f'    """{doc}"""')
@@ -325,7 +325,7 @@ def main() -> None:
     out.append("def w28_hit_extras() raises -> W28HitExtras:")
     out.append(
         '    """The scalar layer/hit.json expectations (bounds, lookups,'
-        ' panic, many-layer hits)."""'
+        ' panic, many-layer hits)."""',
     )
     out.extend(hit_extras())
     out.append("")

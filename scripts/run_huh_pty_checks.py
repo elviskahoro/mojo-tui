@@ -38,7 +38,10 @@ def read_until(fd: int, needle: bytes, seconds: float) -> bytes:
 
 
 def run(
-    binary: str, keys: list[bytes], waits: list[bytes], env: dict | None = None
+    binary: str,
+    keys: list[bytes],
+    waits: list[bytes],
+    env: dict | None = None,
 ) -> tuple[int, bytes, list]:
     master, slave = pty.openpty()
     before = termios.tcgetattr(slave)
@@ -51,7 +54,7 @@ def run(
         env=env,
     )
     out = b""
-    for key, wait in zip(keys, waits):
+    for key, wait in zip(keys, waits, strict=False):
         out += read_until(master, wait, 20)
         os.write(master, key)
     out += read_until(master, b"\x00never", 6)
@@ -77,7 +80,11 @@ def main() -> int:
     binary = sys.argv[1]
     failures: list[str] = []
 
-    rc, out, problems = run(binary, [b"Ada", b"\r", b"y"], [b"Name", b"Proceed?", b"Yes"])
+    rc, out, problems = run(
+        binary,
+        [b"Ada", b"\r", b"y"],
+        [b"Name", b"Proceed?", b"Yes"],
+    )
     if rc != 0:
         failures.append(f"complete: exit {rc}, want 0")
     if b"name=Ada confirm=true" not in out:
@@ -95,7 +102,10 @@ def main() -> int:
     # (the script waits for the prompt text), and no redraw sequences are used.
     dumb = dict(os.environ, TERM="dumb")
     rc, out, problems = run(
-        binary, [b"Ada\r", b"y\r"], [b"Name", b"Proceed?"], env=dumb
+        binary,
+        [b"Ada\r", b"y\r"],
+        [b"Name", b"Proceed?"],
+        env=dumb,
     )
     if rc != 0:
         failures.append(f"accessible: exit {rc}, want 0")
@@ -109,7 +119,9 @@ def main() -> int:
         print(f"huh pty check: {line}", file=sys.stderr)
     if failures:
         return 1
-    print("huh pty check: form completed, aborted and ran accessibly on a real pty, terminal restored")
+    print(
+        "huh pty check: form completed, aborted and ran accessibly on a real pty, terminal restored",
+    )
     return 0
 
 
