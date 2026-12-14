@@ -4,6 +4,7 @@ use, against tests/goldens/bubbles/viewport (bubbles@1deada9, D16)."""
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles import Viewport
+from tui.bubbles.viewport import GUTTER_FIXED
 from tui.style import Style, color
 from tui.style.borders import rounded_border
 
@@ -162,6 +163,22 @@ def test_cmp_vp_031_style_softwrap_50x15() raises:
     assert_equal(v.view(), _sizing_golden("view-50x15-softwrap-scrolled-plus-2"))
     _ = v.goto_bottom()
     assert_equal(v.view(), _sizing_golden("view-50x15-softwrap-at-bottom"))
+
+
+def test_cmp_vp_031_style_softwrap_gutter_50x15() raises:
+    """CMP-VP-031: bordered soft-wrapped view with a constant 2-space gutter."""
+    var v = _bordered(50, 15, True)
+    v.left_gutter.kind = GUTTER_FIXED
+    v.left_gutter.fixed = "  "
+    v.set_content(text_content_list())
+    var p = "view-50x15-softwrap-gutter-"
+    assert_equal(v.view(), _sizing_golden(p + "at-top"))
+    v.scroll_down(1)
+    assert_equal(v.view(), _sizing_golden(p + "scrolled-plus-1"))
+    v.scroll_down(1)
+    assert_equal(v.view(), _sizing_golden(p + "scrolled-plus-2"))
+    _ = v.goto_bottom()
+    assert_equal(v.view(), _sizing_golden(p + "at-bottom"))
 
 
 def test_cmp_vp_031_style_40x1() raises:

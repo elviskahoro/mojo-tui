@@ -37,6 +37,7 @@ def _split_lines(s: String) -> List[String]:
 
 comptime GUTTER_NONE = 0
 comptime GUTTER_NUMBERED = 1
+comptime GUTTER_FIXED = 2
 
 
 struct GutterFunc(Copyable, Movable):
@@ -49,9 +50,11 @@ struct GutterFunc(Copyable, Movable):
     var sep: String
     var soft: String
     var past_end: String
+    var fixed: String  # GUTTER_FIXED: the same text on every row
 
     def __init__(out self):
         self.kind = GUTTER_NONE
+        self.fixed = String()
         self.number_width = 3
         self.sep = " │ "
         self.soft = "   ┆ "
@@ -60,6 +63,8 @@ struct GutterFunc(Copyable, Movable):
     def eval(self, index: Int, total: Int, soft: Bool) -> String:
         if self.kind == GUTTER_NONE:
             return String()
+        if self.kind == GUTTER_FIXED:
+            return self.fixed
         if soft:
             return self.soft
         if index >= total:
