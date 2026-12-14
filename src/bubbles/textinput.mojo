@@ -10,7 +10,14 @@ cursor and clipboard commands are not ported yet. `Validate` is a closed
 
 from std.collections import List
 
-from tui.bubbles.cursor import BLINK, HIDE, Cursor, InitialBlinkMsg, initial_blink_msg
+from tui.bubbles.cursor import (
+    BLINK,
+    HIDE,
+    BlinkCmd,
+    Cursor,
+    InitialBlinkMsg,
+    initial_blink_msg,
+)
 from tui.bubbles.runeutil import Sanitizer
 from tui.gocompat import utf8_decode, utf8_seq_len
 from tui.style import Style, color, width as cell_width
@@ -675,6 +682,24 @@ struct TextInput(Movable):
             self.insert_text(text)
         self._update_suggestions()  # CMP-TI-024
         self._handle_overflow()  # CMP-TI-026: overflow is recomputed last
+
+    def update_key_cmd(mut self, key: String, text: String = "") -> Optional[BlinkCmd]:
+        """CMP-TI-026: `update_key`, then with the virtual cursor on: if the
+        position changed and the cursor is in blink mode, show it
+        (`is_blinked = False`) and return the next blink command."""
+        var before = self._pos
+        self.update_key(key, text)
+        if self._virtual_cursor and self._pos != before:
+            if self._cursor.mode() == BLINK:
+                self._cursor.is_blinked = False
+                return self._cursor.blink()
+        return None
+
+    def update_blink(mut self, id: Int, tag: Int) -> Optional[BlinkCmd]:
+        """CMP-TI-026: blink messages are forwarded to the virtual cursor."""
+        if not self._virtual_cursor:
+            return None
+        return self._cursor.update_blink(id, tag)
 
     # -- view (CMP-TI-028, 033 .. 036, 041) ---------------------------------------------
 

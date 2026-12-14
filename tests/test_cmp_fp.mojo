@@ -7,6 +7,7 @@ from std.collections import Dict
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles import FileEntry, Filepicker, humanize_bytes
+from tui.bubbles.filepicker import FILE_SIZE_WIDTH, MARGIN_BOTTOM, PADDING_LEFT
 from tui.term.seq import strip
 
 from tests.bubbles_filepicker_data import (
@@ -212,6 +213,16 @@ def test_cmp_fp_no_window_size() raises:
     press(fp, "h")
     press(fp, "enter")
     snap(fp, rows, 2, "enter")
+
+
+def test_cmp_fp_002_constants() raises:
+    """CMP-FP-002: marginBottom=5, fileSizeWidth=7, paddingLeft=2."""
+    assert_equal(MARGIN_BOTTOM, 5)
+    assert_equal(FILE_SIZE_WIDTH, 7)
+    assert_equal(PADDING_LEFT, 2)
+    var fp = Filepicker()
+    fp.window_size(20)
+    assert_equal(fp.height(), 20 - MARGIN_BOTTOM)
 
 
 def main() raises:

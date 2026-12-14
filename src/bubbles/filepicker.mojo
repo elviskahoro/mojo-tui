@@ -15,6 +15,7 @@ from tui.style import Style, color, width as cell_width
 
 comptime MARGIN_BOTTOM = 5
 comptime FILE_SIZE_WIDTH = 7
+comptime PADDING_LEFT = 2
 comptime EMPTY_TEXT = "Bummer. No Files Found."
 
 
@@ -107,7 +108,7 @@ struct Styles(Copyable, Movable):
             .width(FILE_SIZE_WIDTH)
             .align_horizontal(RIGHT)
         )
-        self.empty_directory = Style().foreground(color("240")).padding_left(2)
+        self.empty_directory = Style().foreground(color("240")).padding_left(PADDING_LEFT)
 
 
 from tui.style.style import RIGHT

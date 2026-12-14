@@ -2,14 +2,13 @@
 
 Upstream: charm.land/bubbles/v2 table/table.go, read for behaviour only.
 Options are plain setters applied in call order (`set_columns` before
-`set_height`, as CMP-TBL-006 requires). The help view (CMP-TBL-003) and the
-message-type `Update` wiring are not part of this slice; `update_key`
+`set_height`, as CMP-TBL-006 requires). The message-type `Update` wiring are not part of this slice; `update_key`
 takes the key string.
 """
 
 from std.collections import List
 
-from tui.bubbles.help import KeyMap
+from tui.bubbles.help import Help as HelpModel, KeyMap
 from tui.bubbles.key import Binding
 from tui.bubbles.viewport import Viewport
 from tui.style import (
@@ -62,6 +61,7 @@ struct Table(KeyMap, Movable):
     var _focus: Bool
     var styles: Styles
     var viewport: Viewport
+    var help: HelpModel
     var _start: Int
     var _end: Int
 
@@ -73,6 +73,7 @@ struct Table(KeyMap, Movable):
         self._focus = False
         self.styles = Styles()
         self.viewport = Viewport(0, 20)
+        self.help = HelpModel()
         self._start = 0
         self._end = 0
         self.update_viewport()
@@ -100,6 +101,10 @@ struct Table(KeyMap, Movable):
         out.append(a^)
         out.append(b^)
         return out^
+
+    def help_view(self) raises -> String:
+        """CMP-TBL-003: `HelpView()` is `Help.View(KeyMap)`."""
+        return self.help.view_keymap(self)
 
     # -- options / accessors (CMP-TBL-005, 006, 011) -------------------------
 

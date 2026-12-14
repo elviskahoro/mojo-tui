@@ -14,7 +14,14 @@ from std.collections import List
 from tui.bubbles.help import Help as HelpModel, KeyMap
 from tui.bubbles.key import Binding
 from tui.bubbles.viewport import Viewport
-from tui.style import Style, height as cell_height, join_vertical, width as cell_width
+from tui.style import (
+    Style,
+    color,
+    height as cell_height,
+    join_vertical,
+    light_dark,
+    width as cell_width,
+)
 from tui.style.style import LEFT
 from tui.style.tree import (
     Enumerator,
@@ -97,6 +104,28 @@ struct TreeStyles(Copyable, Movable):
         self.open_indicator = Style()
         self.help = Style().padding_top(1)
 
+    @staticmethod
+    def default_styles(is_dark: Bool = True) raises -> TreeStyles:
+        """CMP-TREE-010 `DefaultStyles(isDark)`: bubbles tree/styles.go."""
+        var ld = light_dark(is_dark)
+        var very_subdued = ld(color("#DDDADA"), color("#3C3C3C"))
+        var subdued = ld(color("#9B9B9B"), color("#5C5C5C"))
+        var s = TreeStyles()
+        s.node = Style().foreground(ld(color("#9B9B9B"), color("#B0B0B0")))
+        s.selected_node = (
+            Style().foreground(ld(color("249"), color("212"))).bold(True)
+        )
+        s.root_node = Style().foreground(color("#EE6FF8"))
+        s.parent_node = Style().foreground(ld(color("90"), color("99")))
+        s.cursor = (
+            Style().padding_right(1).foreground(ld(color("249"), color("212"))).bold(True)
+        )
+        s.enumerator = Style().foreground(very_subdued)
+        s.selected_enumerator = Style().foreground(very_subdued)
+        s.indenter = Style().foreground(very_subdued)
+        s.open_indicator = Style().foreground(subdued)
+        return s^
+
 
 def _styled(st: Style, text: String) raises -> String:
     if text == "":
@@ -131,6 +160,8 @@ struct Tree(KeyMap, Movable):
     var scroll_off: Int
     var show_help: Bool
     var help: HelpModel
+    var additional_short_keys: List[Binding]
+    var additional_full_keys: List[Binding]
     var viewport: Viewport
     var styles: TreeStyles
 
@@ -149,8 +180,11 @@ struct Tree(KeyMap, Movable):
         self.scroll_off = 5
         self.show_help = True
         self.help = HelpModel()
+        self.help.set_width(width)  # CMP-TREE-020: help truncates at the width
+        self.additional_short_keys = List[Binding]()
+        self.additional_full_keys = List[Binding]()
         self.viewport = Viewport(width, height)
-        self.styles = TreeStyles()
+        self.styles = TreeStyles.default_styles()
         self._relayout()
 
     # -- building (CMP-TREE-001, 002) -------------------------------------------
@@ -391,6 +425,14 @@ struct Tree(KeyMap, Movable):
         except:
             return 0
 
+    def set_additional_short_help_keys(mut self, var keys: List[Binding]):
+        """CMP-TREE-021: shown after Toggle in the short help (CMP-TREE-020)."""
+        self.additional_short_keys = keys^
+
+    def set_additional_full_help_keys(mut self, var keys: List[Binding]):
+        """CMP-TREE-021: an extra group before CloseFullHelp (CMP-TREE-020)."""
+        self.additional_full_keys = keys^
+
     def short_help(self) -> List[Binding]:
         return self._short_keys()
 
@@ -402,6 +444,8 @@ struct Tree(KeyMap, Movable):
         out.append(_binding("down,j,ctrl+n", "↓/j", "down"))
         out.append(_binding("up,k,ctrl+p", "↑/k", "up"))
         out.append(_binding("enter", "⏎", "toggle"))
+        for b in self.additional_short_keys:
+            out.append(b.copy())
         out.append(_binding("?", "?", "more"))
         return out^
 
@@ -426,6 +470,11 @@ struct Tree(KeyMap, Movable):
         out.append(g1^)
         out.append(g2^)
         out.append(g3^)
+        if len(self.additional_full_keys) > 0:
+            var extra = List[Binding]()
+            for b in self.additional_full_keys:
+                extra.append(b.copy())
+            out.append(extra^)
         out.append(g4^)
         return out^
 

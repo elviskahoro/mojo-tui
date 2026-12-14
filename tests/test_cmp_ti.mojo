@@ -404,5 +404,35 @@ def test_cmp_ti_042_package_level_blink_and_paste() raises:
     assert_equal(t.value(), "hello")
 
 
+def test_cmp_ti_026_cursor_shown_and_blink_rescheduled_on_move() raises:
+    """CMP-TI-026: a position change in blink mode shows the cursor and
+    schedules a new blink; no move or a hidden cursor schedules nothing; blink
+    messages are forwarded to the virtual cursor."""
+    var t = new_focused()
+    t.set_value("abc")
+    var cmd = t.update_key_cmd("left")
+    assert_true(cmd is not None)
+    assert_equal(t.position(), 2)
+    assert_true(not t._cursor.is_blinked)
+    # Toggle the cursor to blinked via its own message, then move again.
+    var c = cmd.value().copy()
+    var next = t.update_blink(c.id, c.tag)
+    assert_true(next is not None)
+    assert_true(t._cursor.is_blinked)
+    var moved = t.update_key_cmd("left")
+    assert_true(moved is not None)
+    assert_true(not t._cursor.is_blinked)
+    # Stale tag is ignored.
+    assert_true(t.update_blink(c.id, c.tag) is None)
+    # Home then home: the second does not move, so no command.
+    _ = t.update_key_cmd("home")
+    assert_true(t.update_key_cmd("home") is None)
+    # Virtual cursor off: never a blink command.
+    var v = new_focused()
+    v.set_virtual_cursor(False)
+    v.set_value("abc")
+    assert_true(v.update_key_cmd("left") is None)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

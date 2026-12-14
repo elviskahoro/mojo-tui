@@ -3,9 +3,17 @@
 from std.os import setenv, unsetenv
 from std.testing import TestSuite, assert_equal, assert_true
 
+from std.ffi import external_call, c_int
+from tui.term.ffi import make_pipe_pair
 from tui.cobra import Command, CommandTree, NoState, Sink
 from tui.cobra import Invocation, SLOT_RUN
-from tui.fang.execute import Settings, execute, execute_with, fang_width
+from tui.fang.execute import (
+    Settings,
+    error_page,
+    execute,
+    execute_with,
+    fang_width,
+)
 from tui.tea.signals import SIGTERM, raise_signal, self_pid
 from tui.fang.help import HelpSection
 
@@ -230,6 +238,30 @@ def test_cli_083_repeated_signal_is_counted_not_fatal() raises:
     _ = unsetenv("__FANG_TEST_WIDTH")
     assert_true(err == None)
     assert_equal(after, True)
+
+
+def test_cli_044_man_errors_reach_the_error_handler() raises:
+    """CLI-044: an error from the man command (here an extra argument) goes to
+    the error handler, golden man/extra-arg-error.golden."""
+    var o = String()
+    var e = String()
+    assert_true(_run(["man", "extra"], Settings(), o, e))
+    assert_equal(e, _golden("man/extra-arg-error.golden"))
+
+
+def test_cli_190_non_terminal_file_gets_plain_message() raises:
+    """CLI-190: the default error handler prints `message\\n`, unstyled, when
+    the writer is a file (raw fd) that is not a terminal."""
+    var pair = make_pipe_pair()
+    var fd = Int(pair[1])
+    var s = Settings()
+    var w = Sink(fd)
+    assert_equal(error_page(s, w, "boom: bad", 45, False), "boom: bad\n")
+    # A buffer writer still gets the error page.
+    var b = Sink.to_buffer()
+    assert_true("ERROR" in error_page(s, b, "boom", 45, False))
+    _ = external_call["close", c_int](c_int(pair[0]))
+    _ = external_call["close", c_int](c_int(pair[1]))
 
 
 def main() raises:

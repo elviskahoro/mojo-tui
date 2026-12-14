@@ -19,6 +19,8 @@ from tui.cobra import (
     Context,
     ExecResult,
     Invocation,
+    Sink,
+    SinkKind,
     SLOT_HELP,
     SLOT_RUN,
 )
@@ -104,6 +106,22 @@ def _painter_for(settings: Settings, fd: Int, width: Int) raises -> Painter:
     var tty = is_terminal(fd) if settings.color_profile < 0 else True
     var dark = resolve_is_dark(tty, settings.detected_dark)
     return make_painter(settings.theme.resolve(dark), width)
+
+
+def error_page(
+    settings: Settings, w: Sink, message: String, width: Int, usage: Bool
+) raises -> String:
+    """CLI-190: a process stream (stderr or a raw fd) that is not a terminal
+    gets the bare `message\n`; any other writer gets the styled error page."""
+    if (
+        (w.kind == SinkKind.STDERR or w.kind == SinkKind.FD)
+        and settings.color_profile < 0
+        and not is_terminal(2 if w.kind == SinkKind.STDERR else w.fd)
+    ):
+        return message + "\n"
+    var fd = 2 if not (w.kind == SinkKind.FD) else w.fd
+    var ep = _painter_for(settings, fd, width)
+    return _finish(render_error_with(message, width, ep, usage), settings, fd, ep)
 
 
 def _finish(text: String, settings: Settings, fd: Int, p: Painter) raises -> String:
@@ -259,12 +277,13 @@ def execute_with[
                 + "\n"
             )
         else:
-            var ep = _painter_for(settings, 2, width)
-            var err_text = render_error_with(
-                res.error.value().message,
-                width,
-                ep,
-                is_usage_failure(res.error.value()),
+            w.write(
+                error_page(
+                    settings,
+                    w,
+                    res.error.value().message,
+                    width,
+                    is_usage_failure(res.error.value()),
+                )
             )
-            w.write(_finish(err_text, settings, 2, ep))
     return res.error

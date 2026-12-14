@@ -6,6 +6,7 @@ from std.collections import Dict
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles import Tree
+from tui.bubbles.key import Binding
 from tui.bubbles.tree import TreeStyles
 from tui.style import Style, color
 from tui.style.tree import (
@@ -213,6 +214,43 @@ def test_cmp_tree_custom_enumerator_indenter_and_style_funcs() raises:
     assert_equal(String(lines[3]).rstrip(), "    * c")
     t.set_node_item_style(0, TreeStyleFn(TREE_STYLE_HIGHLIGHT, 0, Style().bold(True)))
     assert_true("\x1b[1m" in t.view())
+
+
+def test_cmp_tree_010_default_styles_raw_golden() raises:
+    """CMP-TREE-010: the default (dark) styles render byte-exact against the
+    raw upstream golden tree/charm_70x13.golden."""
+    var want: String
+    with open("tests/goldens/bubbles/tree/charm_70x13.golden", "r") as f:
+        want = f.read()
+    var t = charm(70, 13)
+    assert_equal(t.view(), want)
+    var d = TreeStyles.default_styles(False)
+    var l = Tree(70, 13)
+    l.set_styles(d^)
+    assert_true(l.view().byte_length() > 0)
+
+
+def _bind(k: String, h: String, d: String) -> Binding:
+    var ks = List[String]()
+    ks.append(k)
+    return Binding(ks, h, d)
+
+
+def test_cmp_tree_022_additional_help_goldens() raises:
+    """CMP-TREE-022 (TestTree 70x13 is checked in static_views; this is
+    TestTreeAdditionalHelp), CMP-TREE-020, CMP-TREE-021: additional short and
+    full help keys against the stripped goldens."""
+    var gs = load()
+    var t = charm(70, 16)
+    var sk = List[Binding]()
+    sk.append(_bind("a", "a", "add"))
+    t.set_additional_short_help_keys(sk^)
+    var fk = List[Binding]()
+    fk.append(_bind("x", "x", "delete"))
+    t.set_additional_full_help_keys(fk^)
+    is_view(t, "additional_help_short", gs)
+    t.update_key("?")
+    is_view(t, "additional_help_full", gs)
 
 
 def main() raises:

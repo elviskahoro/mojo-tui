@@ -1,4 +1,4 @@
-"""COB-002, COB-067, COB-071, COB-180, COB-268, COB-282, COB-323, COB-370,
+"""COB-203, COB-265, COB-002, COB-067, COB-071, COB-180, COB-268, COB-282, COB-323, COB-370,
 COB-411, COB-412: requirement-ID coverage for cobra behaviour that was
 implemented but not named by any test."""
 
@@ -169,6 +169,57 @@ def test_cob_268_default_completion_cmd() raises:
     for c in t3.commands(t3.root()):
         if t3.name(c) == "completion":
             assert_true(t3.node(c)[].cmd.hidden)
+
+
+def test_cob_265_descriptions_follow_the_no_descriptions_flag() raises:
+    """COB-265: each shell's script drops descriptions when the subcommand's
+    own `--no-descriptions` flag is set (read at run time per subcommand), and
+    only that subcommand's flag matters."""
+    for shell in ["bash", "zsh", "fish", "powershell"]:
+        var t = CommandTree[NoState](_runnable("root"), NoState())
+        _ = t.add_command(t.root(), _runnable("real"))
+        t.init_default_completion_cmd(t.root(), List[String]())
+        var with_desc = _run(t, ["completion", shell])
+        var t2 = CommandTree[NoState](_runnable("root"), NoState())
+        _ = t2.add_command(t2.root(), _runnable("real"))
+        t2.init_default_completion_cmd(t2.root(), List[String]())
+        var without = _run(t2, ["completion", shell, "--no-descriptions"])
+        assert_true(with_desc.byte_length() > 0, shell)
+        assert_true(without.byte_length() > 0, shell)
+        assert_true(with_desc != without, shell)
+    var t3 = CommandTree[NoState](_runnable("root"), NoState())
+    _ = t3.add_command(t3.root(), _runnable("real"))
+    t3.init_default_completion_cmd(t3.root(), List[String]())
+    assert_true("__completeNoDesc" in _run(t3, ["completion", "bash", "--no-descriptions"]))
+    var t4 = CommandTree[NoState](_runnable("root"), NoState())
+    _ = t4.add_command(t4.root(), _runnable("real"))
+    t4.init_default_completion_cmd(t4.root(), List[String]())
+    assert_true("__completeNoDesc" not in _run(t4, ["completion", "bash"]))
+
+
+def test_cob_203_stream_routing() raises:
+    """COB-203: help goes to the root's out; an execute error line goes to the
+    root's err; the usage printed after an error goes to out_or_stderr (the
+    out writer here)."""
+    var t = CommandTree[NoState](_runnable("root"), NoState())
+    var ob = Sink.to_buffer()
+    var eb = Sink.to_buffer()
+    t.set_out(t.root(), ob)
+    t.set_err(t.root(), eb)
+    t.set_args(t.root(), ["--help"])
+    _ = t.execute_c[_hook, _ferr, _fin]()
+    assert_true("Usage:" in ob.text())
+    assert_equal(eb.text(), "")
+    var t2 = CommandTree[NoState](_runnable("root"), NoState())
+    var ob2 = Sink.to_buffer()
+    var eb2 = Sink.to_buffer()
+    t2.set_out(t2.root(), ob2)
+    t2.set_err(t2.root(), eb2)
+    t2.set_args(t2.root(), ["--bogus"])
+    _ = t2.execute_c[_hook, _ferr, _fin]()
+    assert_true("unknown flag: --bogus" in eb2.text())
+    assert_true("unknown flag" not in ob2.text())
+    assert_true("Usage:" in ob2.text())
 
 
 def test_cob_282_complete_copies_context_to_final_command() raises:

@@ -1,4 +1,4 @@
-"""CMP-TBL-001, 002, 004..015: table rendering, navigation and accessors,
+"""CMP-TBL-003, 001, 002, 004..015: table rendering, navigation and accessors,
 against tests/goldens/bubbles/table (charmbracelet/bubbles@1deada9, D16)."""
 
 from std.collections import Dict
@@ -163,6 +163,25 @@ def test_cmp_tbl_truncation_and_from_values() raises:
     var h = Table()
     h.set_height(10)
     assert_equal(h.height(), 9, "CMP-TBL-006: empty header view has height 1")
+
+
+def test_cmp_tbl_003_help() raises:
+    """CMP-TBL-003: ShortHelp = [LineUp, LineDown]; FullHelp = two rows of four;
+    HelpView() = Help.View(KeyMap)."""
+    var t = Table()
+    var sh = t.short_help()
+    assert_equal(len(sh), 2)
+    assert_equal(sh[0].help().desc, "up")
+    assert_equal(sh[1].help().desc, "down")
+    var fh = t.full_help()
+    assert_equal(len(fh), 2)
+    assert_equal(len(fh[0]), 4)
+    assert_equal(len(fh[1]), 4)
+    assert_equal(fh[0][2].help().desc, "go to start")
+    assert_equal(fh[1][3].help().desc, "½ page down")
+    assert_equal(t.help_view(), t.help.view(t.short_help(), t.full_help()))
+    t.help.show_all = True
+    assert_true("go to end" in strip(t.help_view()))
 
 
 def main() raises:
