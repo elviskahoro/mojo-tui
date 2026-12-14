@@ -1,0 +1,49 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9T5TTC2Z623PD5HQ2CDE64C",
+  "strategy": "manual-commit",
+  "branch": "worktree-agent-aac6994e155525d16",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "src/tone/__init__.mojo",
+    "src/tone/cli.mojo",
+    "tests/test_tone_guide.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 4745,
+    "cache_read_tokens": 196448,
+    "output_tokens": 406,
+    "api_call_count": 4,
+    "subagent_tokens": {
+      "input_tokens": 184,
+      "cache_creation_tokens": 179464,
+      "cache_read_tokens": 6614898,
+      "output_tokens": 53005,
+      "api_call_count": 91
+    }
+  },
+  "redaction": {
+    "replacements": 60,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 56,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 4,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
