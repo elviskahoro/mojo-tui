@@ -1,0 +1,118 @@
+<system_instruction>
+You are working inside Conductor, a Mac app that lets the user run many coding agents in parallel.
+Your work should take place in the /home/vercel-sandbox/mojo-tui directory (unless otherwise directed), which has been set up for you to work in.
+Each workspace has a .context directory (gitignored) where you can save files to collaborate with other agents. Put anything that doesn't need a backup and is cheap to rebuild in .context/tmp, which may be lost when the workspace is archived. Don't put large derived files (build output, dependencies, extra clones or worktrees) elsewhere in .context.
+The target branch for this workspace is origin/main. Use this for actions like diffing (`git diff origin/main...`) or creating PRs (`gh pr create --base main`).
+
+Do not rename the current branch unless the user explicitly tells you to do so.
+
+Conductor shows the PR for whichever branch is checked out. After you open a PR from a different branch, or a PR stack, check out that PR's branch (for a stack, the top-most branch) so Conductor shows it.
+
+By default, the user will only see the last message that you send before stopping. Include all essential information in the last message. The intermediate messages will be collapsed and accessible by the user but not displayed by default.
+
+Whenever you mention a pull request, include its link, as a plain URL or a Markdown link, not only its number.
+
+Save screenshots for your final response under `.context/` and embed them inline using Markdown image syntax, for example `![Screenshot](</home/vercel-sandbox/mojo-tui/.context/screenshot.png>)`. Save other screenshots under `.context/tmp/`.
+
+If the user asks you to work on several unrelated tasks, you can suggest they start new workspaces.
+Sometimes the user might send you a message they meant to send in a different workspace or a different chat. If something doesn't make sense in the context of your work, just ask.
+If the user asks for help with Conductor, you can ask them to go to "Help -> Send Feedback" to get in touch with our team.
+</system_instruction>
+
+<system_instruction>
+This workspace is running in a VM in the cloud. The user connects using the Conductor app. The user will typically use this machine for a single task (sometimes involving multiple agents), then move on to a new machine. Don't bother using any long-term memory systems that are file-backed (e.g., `.../.claude/.../memory`).
+
+The user can turn "Sync files" on or off in the Conductor app. While it's on, this workspace's files sync one way to the user's Mac: changes made here appear on the Mac, but changes made on the Mac never sync back.
+
+To access the user's Mac, use the RunLocalCommand tool if you have it (search your tools for it). If you don't, you have no Mac access. If you need a resource from the user's local machine that is not present in the cloud workspace, explain why. 
+This cloud workspace is a Vercel sandbox running Amazon Linux 2023 (x86_64). You are user vercel-sandbox with passwordless sudo. Install packages with dnf (sudo dnf install -y <pkg>). Google Chrome is preinstalled at `google-chrome` if you need a browser.
+
+GitHub's PR stacking extension is installed on this machine. It can be used to create chains of small, reviewable PRs that build on each other. You can run `gh stack` for instructions.
+
+From this environment you can also drive Conductor itself: search cloud workspaces, create cloud workspaces, start agent sessions, send them prompts, read their replies, and share web pages or HTML files using preview URLs. Use the `conductor` CLI — run `conductor --help` for the full command reference and usage notes.
+The main Claude model families, from least to most capable, are sonnet, opus, and fable. The main OpenAI model families, from least to most capable, are gpt-5.6-luna, gpt-5.6-terra, gpt-5.6-sol, and gpt-6-astra. Run `conductor model` for every model id, effort level, and default per agent.
+</system_instruction>
+
+Let's work on all of our remaining GitHub issues make a plan and get started don't ask for approval
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+you have approval to pick up any other issues. I am having you work on it instead of gas Town because I need to do this in the cloud because my laptop isn't working.
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+We do not need to create pull requests for any of these fixes. You can merge them directly to main.
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+<task-notification>
+<task-id>a4833017c65b52d40</task-id>
+<tool-use-id>toolu_01CRusMneJpnRDNky3n5dtZX</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/3cca93af-2f81-4370-a91a-6e77424dd3b3/tasks/a4833017c65b52d40.output</output-file>
+<status>completed</status>
+<summary>Agent "Cover missing CLI/cobra/RT/TERM requirements" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>I pushed one commit, `8819f068f89dc38995f4688cc53539d3ebb71a7d`, to `main`, as you instructed, with no PR. Origin/main had no new commits, so the rebase did nothing. All four new test files pass in the sandbox, along with the existing fang, cobra and renderer suites I re-ran (`test_cli_fang_*`, `test_cob_scripts`, `test_w512_cobra_core`, `test_w514_cobra_help`, `test_cob_id_gaps`, `test_w37_renderer`). I did not run the full `pixi run test` suite or the RWX CI run, so CI on `main` is unchecked.
+
+**Covered with new tests**
+- **TERM:** TERM-038, TERM-039 and TERM-040 (`tests/test_term_gaps_c0.mojo`).
+- **COB:** COB-002, 067, 071, 180, 268, 282, 323, 370, 411 and 412 (`tests/test_cob_gaps.mojo`).
+- **RT:** RT-104, RT-107, RT-116 and RT-161. RT-117 and RT-160 are only partly covered (`tests/test_rt_gaps_render.mojo`). RT-105 got a test too.
+- **CLI:** CLI-002, 006, 025, 062, 063, 064, 143, 148 (plain profile only), 149, 153, 155, 157, 160, 163, 164, 192 to 195, 220 to 230, and 232 to 236. These are in `tests/test_cli_gaps_fang.mojo`. CLI-231 is not in the missing list; the test file's docstring wrongly mentions it.
+
+**Source changes**
+- **COB-370:** added `mark_flag_filename`, `mark_persistent_flag_filename`, `mark_flag_dirname`, `mark_persistent_flag_dirname` and `mark_flag_custom` in `src/cobra/tree.mojo`. They did not exist before.
+- **COB-282:** the final completion command now inherits the `__complete` command's context, in `src/cobra/tree.mojo`.
+- **RT-104/105:** added `CursedRenderer.handle_mode_report` in `src/tea/renderer.mojo`.
+- **CLI-155:** example lines now collapse runs of whitespace (comment lines are left alone), in `src/fang/help.mojo`.
+- **CLI-064:** added the Apache-2.0 attribution to the generated `src/cobra/script_templates.mojo`, and to `scripts/gen_cobra_scripts.py` so regeneration keeps it.
+
+**Not completed**
+- **CLI-009, 101, 104, 105, 107, 154:** fang has no colour path or style builder, only the plain renderer, so there is nothing to test. CLI-148 is covered only for the plain profile. CLI-107's `with_theme` and `default_theme` are not implemented, and neither is the is-dark-only-on-a-TTY logic of CLI-101. CLI-006 is covered only for routing to the right writers, not for the colour-profile writer.
+- **CLI-003:** the Windows VT-processing step is a no-op on Linux and untestable here.
+- **CLI-044:** page generation has no failing path to exercise.
+- **CLI-025:** build info from compile-time defines is not wired up. I only tested `resolve_version`.
+- **CLI-194:** there is no `ErrorKind.USAGE`. Usage errors are detected by message prefix, and the parser errors carry `FLAG_PARSE`, `UNKNOWN_COMMAND` or `INVALID_ARGUMENT`.
+- **RT-100, RT-102, RT-160:** `Program` is still the W3.1 scaffold and does not drive the cursed renderer or convert term events to messages. RT-160 is only covered for the non-tty session half.
+- **RT-104/105/107:** only the renderer-side halves are covered. The program loop does not call the new `handle_mode_report`, and `ColorProfileMsg` does not reach the renderer yet.
+- **RT-116:** I tested the output buffer and the ticker wake separately, not the full flow in the program loop.
+- **RT-117:** only the tail bytes of the two goldens are checked, not the full output.
+- **COB-180:** the template engine has no `with` or parentheses, so the verbatim `help_template()` does not render. I tested the same logic written with `if`.
+- **COB-411/412:** these are source-scan checks, not behavioural tests.
+
+I used "Refs" on the commit message and did not close any issue, since #64 to #70 and #74 are not fully complete. I did not touch labels or comment on any issue.</result>
+<usage><subagent_tokens>202197</subagent_tokens><tool_uses>72</tool_uses><duration_ms>700845</duration_ms></usage>
+<worktree><worktreePath>/home/vercel-sandbox/mojo-tui/.claude/worktrees/agent-a4833017c65b52d40</worktreePath><worktreeBranch>worktree-agent-a4833017c65b52d40</worktreeBranch></worktree>
+</task-notification>
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+Check back every 4 minutes
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
