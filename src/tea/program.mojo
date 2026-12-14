@@ -94,6 +94,10 @@ from tui.tea.messages import (
     CapabilityMsg,
     profile_after_capability,
     is_plausible_window_size,
+    MOUSE_PRESS,
+    MOUSE_RELEASE,
+    MOUSE_MOTION,
+    MOUSE_WHEEL,
 )
 from tui.tea.terminal import (
     set_clipboard_seq,
@@ -111,7 +115,29 @@ from tui.tea.terminal import (
 from tui.tea.renderer import CursedRenderer, View
 from tui.tea.queue import MsgQueue
 from tui.term.screen import Environ, detect_color_profile
-from tui.term.tty import pipe_fds, close_fd, write_fd
+from tui.term.tty import (
+    pipe_fds,
+    close_fd,
+    write_fd,
+    poll_fd,
+    read_fd,
+    is_terminal,
+    make_raw,
+    restore,
+    TermiosState,
+)
+from tui.term.reader import EventScanner
+from tui.term.decoder import (
+    Event,
+    EVENT_KEY_PRESS,
+    EVENT_MOUSE_CLICK,
+    EVENT_MOUSE_RELEASE,
+    EVENT_MOUSE_WHEEL,
+    EVENT_MOUSE_MOTION,
+    EVENT_PASTE,
+    EVENT_FOCUS,
+    EVENT_BLUR,
+)
 
 
 comptime I64 = Scalar[DType.int64]
@@ -348,6 +374,12 @@ struct ProgramOptions(Copyable, Movable):
       cancellation (RT-032's timeout case).
     - `input_texts`: string payloads of the string-carrying scripted events
       (paste, clipboard, capability, version); the event's `a` indexes it.
+    - `input_fd`: a real (non-scripted) input source read alongside the
+      scripted events (RT-004 translate step; issue #369): -1 = none. The
+      loop thread polls it without blocking, decodes bytes with the
+      tui.term EventScanner and queues the resulting Msgs. A terminal fd is
+      put into raw mode and restored at shutdown; a pipe/pty slave works
+      headless. EOF just stops reading.
     - `fps`: renderer frame rate (RT-089 clamp; 0 = default 60).
     - `render_output`: drive a CursedRenderer with every view and capture its
       bytes in memory (RT-160, non-tty); read them with `Program.output()`.
@@ -366,9 +398,11 @@ struct ProgramOptions(Copyable, Movable):
     var input_stuck: Bool
     var cancel_token: Optional[CtrlPtr]
     var render_output: Bool
+    var input_fd: Int
 
     def __init__(out self):
         self.render_output = False
+        self.input_fd = -1
         self.environ = List[String]()
         self.window_size = (0, 0)
         self.color_profile = 0
@@ -441,6 +475,15 @@ struct Program[A: Copyable & Deinitable]:
     var _query_buf: String
     var _input_texts: List[String]
 
+    # Real fd input (main-thread only; ProgramOptions.input_fd).
+    var _fd_in: Int
+    var _fd_buf: List[UInt8]
+    var _fd_scanner: EventScanner
+    var _fd_eof: Bool
+    var _fd_raw: Bool
+    var _fd_termios: TermiosState
+    var _fd_hold_since: Int
+
     # Scripted input driver (concrete; see src/tea/input.mojo).
     var _input_queue: MsgQueue[InputEvent]
     var _input_events: List[InputEvent]
@@ -499,6 +542,13 @@ struct Program[A: Copyable & Deinitable]:
         self._ticker = FrameTicker(fps)
         self._query_buf = String()
         self._input_texts = opts.input_texts.copy()
+        self._fd_in = opts.input_fd
+        self._fd_buf = List[UInt8]()
+        self._fd_scanner = EventScanner()
+        self._fd_eof = False
+        self._fd_raw = False
+        self._fd_termios = TermiosState()
+        self._fd_hold_since = 0
 
         self._input_queue = MsgQueue[InputEvent](256)
         self._input_events = input_events^
@@ -753,6 +803,12 @@ struct Program[A: Copyable & Deinitable]:
             self._teardown_log.append("renderer-stop:final-flush")
         else:
             self._teardown_log.append("renderer-stop:skip")
+        if self._fd_raw:
+            try:
+                restore(self._fd_in, self._fd_termios)
+            except:
+                pass
+            self._fd_raw = False
         self._teardown_log.append("terminal-restore")
 
     def _external_cancelled(mut self) -> Bool:
@@ -1014,8 +1070,70 @@ struct Program[A: Copyable & Deinitable]:
         `render_output`)."""
         return self._renderer.take_output()
 
+    def _push_term_events(mut self, events: List[Event]):
+        """Convert decoded tui.term events to Msgs (RT-100)."""
+        for ev in events:
+            if ev.kind == EVENT_KEY_PRESS:
+                var m = Msg[Self.A].key(ev.key.code)
+                _ = self._msgs.push(m^)
+            elif ev.kind == EVENT_PASTE:
+                var m = Msg[Self.A].paste(ev.text.copy())
+                _ = self._msgs.push(m^)
+            elif ev.kind == EVENT_FOCUS or ev.kind == EVENT_BLUR:
+                var m = Msg[Self.A].focus(ev.kind == EVENT_FOCUS)
+                _ = self._msgs.push(m^)
+            elif (
+                ev.kind == EVENT_MOUSE_CLICK
+                or ev.kind == EVENT_MOUSE_RELEASE
+                or ev.kind == EVENT_MOUSE_WHEEL
+                or ev.kind == EVENT_MOUSE_MOTION
+            ):
+                var action = MOUSE_PRESS
+                if ev.kind == EVENT_MOUSE_RELEASE:
+                    action = MOUSE_RELEASE
+                elif ev.kind == EVENT_MOUSE_WHEEL:
+                    action = MOUSE_WHEEL
+                elif ev.kind == EVENT_MOUSE_MOTION:
+                    action = MOUSE_MOTION
+                var m = Msg[Self.A].mouse(
+                    ev.mouse.x, ev.mouse.y, ev.mouse.button, action
+                )
+                _ = self._msgs.push(m^)
+
+    def _scan_fd_buf(mut self, expired: Bool):
+        var res = self._fd_scanner.scan(self._fd_buf, expired)
+        var consumed = res[0]
+        self._push_term_events(res[1])
+        if consumed > 0:
+            var rest = List[UInt8]()
+            for i in range(consumed, len(self._fd_buf)):
+                rest.append(self._fd_buf[i])
+            self._fd_buf = rest^
+        if len(self._fd_buf) > 0:
+            if self._fd_hold_since == 0:
+                self._fd_hold_since = now_ns()
+        else:
+            self._fd_hold_since = 0
+
+    def _pump_fd_input(mut self) raises:
+        """Non-blocking read of the real input fd (issue #369): bytes ->
+        EventScanner -> Msgs. A possibly-incomplete sequence is held until
+        more bytes arrive or the 50 ms escape timeout re-scans it expired."""
+        if self._fd_in < 0 or self._fd_eof:
+            return
+        if poll_fd(self._fd_in, 0) > 0:
+            var got = read_fd(self._fd_in, self._fd_buf)
+            if got == 0:
+                self._fd_eof = True
+                self._scan_fd_buf(True)
+                return
+            self._scan_fd_buf(False)
+        elif len(self._fd_buf) > 0 and now_ns() - self._fd_hold_since > 50_000_000:
+            self._scan_fd_buf(True)
+
     def _drain_input(mut self) raises:
         """Move every available input event through translation."""
+        self._pump_fd_input()
 
         while True:
             var maybe = self._input_queue.try_pop()
@@ -1186,6 +1304,9 @@ struct Program[A: Copyable & Deinitable]:
             self._ticker = FrameTicker(self._fps, now_ns())
         if self._input_enabled:
             self._spawn_reader()
+        if self._fd_in >= 0 and is_terminal(self._fd_in):
+            self._fd_termios = make_raw(self._fd_in)
+            self._fd_raw = True
 
         # RT-007: startup messages (independent sends; order among them is
         # not guaranteed — the golden sorts).
