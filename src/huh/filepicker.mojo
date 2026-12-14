@@ -44,6 +44,7 @@ struct FilePickerState(Copyable, Movable):
     var allowed_types: List[String]
     var cursor_text: String  # Cursor("→"); default `> `
     var touched: Bool  # a key was handled after opening (hides the description)
+    var height: Int  # FORM-170: picker rows set by with_height (0 = unset)
     var err: String  # FORM-168/169: cleared by every update, set on a bad pick
 
     def __init__(out self, root: String, var dirs: Dict[String, List[FileEntry]]):
@@ -58,10 +59,20 @@ struct FilePickerState(Copyable, Movable):
         self.cursor_text = "> "
         self.touched = False
         self.err = String()
+        self.height = 0
 
     @staticmethod
     def empty() -> FilePickerState:
         return FilePickerState(".", Dict[String, List[FileEntry]]())
+
+    def with_height(mut self, h: Int, title_rows: Int, description_rows: Int):
+        """FORM-170: `with_height(0)` changes nothing; otherwise the picker
+        height is `h - title rows - description rows - 1` (the picker's help
+        row). Only the stored height is modelled; the form's file view still
+        pads to its fixed height."""
+        if h == 0:
+            return
+        self.height = h - title_rows - description_rows - 1
 
     def open(mut self):
         self.picking = True

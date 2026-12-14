@@ -70,6 +70,19 @@ def spinner_def(kind: Int) -> SpinnerDef:
     return dot()
 
 
+struct SpinnerInit(Copyable, Movable):
+    """FORM-228: what `init` does, as data (a Cmd batch cannot be compared)."""
+
+    var requests_background_color: Bool
+    var starts_ticking: Bool
+    var runs_action: Bool  # the action Cmd yields `done{err}`; else nothing
+
+    def __init__(out self, runs_action: Bool):
+        self.requests_background_color = True
+        self.starts_ticking = True
+        self.runs_action = runs_action
+
+
 struct HuhSpinner(Copyable, Movable):
     """FORM-223: defaults are Dots, `Loading...` and the default theme."""
 
@@ -81,6 +94,12 @@ struct HuhSpinner(Copyable, Movable):
         self.frames = FrameSpinner(dot(), Style().foreground(color("#F780E2")))
         self.title = DEFAULT_TITLE
         self.dark = False
+
+    def init_plan(self, has_action: Bool) -> SpinnerInit:
+        """FORM-228: `init` requests the background colour, starts ticking
+        and runs the action (yielding `done{err}`); without an action that
+        Cmd yields nothing."""
+        return SpinnerInit(has_action)
 
     def set_type(mut self, kind: Int) raises:
         self.frames = FrameSpinner(

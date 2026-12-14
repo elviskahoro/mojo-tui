@@ -193,6 +193,7 @@ comptime TRANSFORM_LOWER: UInt8 = 2
 comptime TRANSFORM_REPLACE_FIRST: UInt8 = 3
 comptime TRANSFORM_WRAP_LOWER_STRIP_DOT: UInt8 = 4
 comptime TRANSFORM_CONSTANT: UInt8 = 5
+comptime TRANSFORM_TITLE_FIRST_WORD: UInt8 = 6
 
 
 struct Transform(Copyable, ImplicitlyCopyable, Movable):
@@ -289,6 +290,25 @@ struct Transform(Copyable, ImplicitlyCopyable, Movable):
             return self.prefix + stripped + self.suffix
         if self.kind == TRANSFORM_CONSTANT:
             return self.text
+        if self.kind == TRANSFORM_TITLE_FIRST_WORD:
+            # fang's titleFirstWord: split on whitespace, title-case the first
+            # word (ASCII: first letter up, rest down), rejoin with one space.
+            var parts = List[String]()
+            for w in s.split():
+                parts.append(String(w))
+            if len(parts) == 0:
+                return s
+            var first = Transform(TRANSFORM_LOWER).apply(parts[0])
+            var head = String()
+            var n = 0
+            for cp in first.codepoint_slices():
+                if n == 0:
+                    head += Transform(TRANSFORM_UPPER).apply(String(cp))
+                else:
+                    head += String(cp)
+                n += 1
+            parts[0] = head
+            return String(" ").join(parts)
         return s
 
 

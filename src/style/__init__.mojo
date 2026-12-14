@@ -97,6 +97,7 @@ from tui.style.style import (
     TOP,
     TRANSFORM_LOWER,
     TRANSFORM_NONE,
+    TRANSFORM_TITLE_FIRST_WORD,
     TRANSFORM_UPPER,
     Style,
     Transform,
