@@ -4,8 +4,9 @@ Upstream: charm.land/bubbles/v2 list/list.go and defaultitem.go, read from the
 pinned `charm/bubbles@1deada9` source for behaviour only. This slice covers
 the unfiltered list: items, the default delegate, cursor and pagination,
 title/status/pagination/help sections and `view`. Filtering (textinput,
-`FilterMatchesMsg`), the spinner, status-message timers and custom delegates
-are not ported yet (callbacks: docs/decisions/w0-3-stored-callbacks.md).
+`FilterMatchesMsg`), the spinner and status-message timers. `update(msg)` is
+the concrete dispatcher; the delegate is the `DefaultDelegate` enum whose
+`update` returns a `DelegateResult` (docs/decisions/w0-3-stored-callbacks.md).
 """
 
 from std.collections import List
@@ -14,6 +15,12 @@ from tui.bubbles.help import Help as HelpModel, KeyMap
 from tui.bubbles.key import Binding
 from tui.bubbles.fuzzy import find as fuzzy_find, find_no_sort as fuzzy_find_no_sort
 from tui.bubbles.paginator import DOTS, ARABIC, Paginator
+from tui.bubbles.spinner import (
+    Spinner,
+    SpinnerDef,
+    TickMsg as SpinnerTickMsg,
+    NextTick as SpinnerNextTick,
+)
 from tui.bubbles.textinput import TextInput
 from tui.style import (
     Style,
@@ -63,6 +70,7 @@ struct ItemStyles(Copyable, Movable):
     var dimmed_desc: Style
     var filter_match: Style
 
+    @no_inline
     def __init__(out self) raises:
         self.normal_title = Style().foreground(color("#dddddd")).padding_left(2)
         self.normal_desc = Style().foreground(color("#777777")).padding_left(2)
@@ -84,9 +92,162 @@ struct ItemStyles(Copyable, Movable):
         self.dimmed_desc = Style().foreground(color("#4D4D4D")).padding_left(2)
         self.filter_match = Style().underline(True)
 
+    @no_inline
+    def __del__(deinit self):
+        pass
+
+    @no_inline
+    def __moveinit__(out self, deinit take: Self):
+        self.normal_title = take.normal_title^
+        self.normal_desc = take.normal_desc^
+        self.selected_title = take.selected_title^
+        self.selected_desc = take.selected_desc^
+        self.dimmed_title = take.dimmed_title^
+        self.dimmed_desc = take.dimmed_desc^
+        self.filter_match = take.filter_match^
+
+    @no_inline
+    def __copyinit__(out self, existing: Self):
+        self.normal_title = existing.normal_title.copy()
+        self.normal_desc = existing.normal_desc.copy()
+        self.selected_title = existing.selected_title.copy()
+        self.selected_desc = existing.selected_desc.copy()
+        self.dimmed_title = existing.dimmed_title.copy()
+        self.dimmed_desc = existing.dimmed_desc.copy()
+        self.filter_match = existing.filter_match.copy()
+
+
+comptime MSG_OTHER: UInt8 = 0
+comptime MSG_KEY: UInt8 = 1
+comptime MSG_FILTER_MATCHES: UInt8 = 2
+comptime MSG_SPINNER_TICK: UInt8 = 3
+comptime MSG_STATUS_TIMEOUT: UInt8 = 4
+
+comptime STATUS_MESSAGE_LIFETIME_NS = 1_000_000_000
+
+
+struct ListMsg(Copyable, Movable):
+    """CMP-LST-023: the messages `ListModel.update` dispatches, as a closed
+    kind plus data (docs/decisions/w0-3-stored-callbacks.md). `MSG_OTHER`
+    stands for any other message the app routes to the list (it only reaches
+    the delegate, CMP-LST-025); `tag` identifies it to the delegate."""
+
+    var kind: UInt8
+    var key: String
+    var text: String
+    var tick_time_ns: Int
+    var tick_id: Int
+    var tick_tag: Int
+    var match_index: List[Int]
+    var match_runes: List[List[Int]]
+    var tag: Int
+
+    def __init__(out self, kind: UInt8):
+        self.kind = kind
+        self.key = String()
+        self.text = String()
+        self.tick_time_ns = 0
+        self.tick_id = 0
+        self.tick_tag = 0
+        self.match_index = List[Int]()
+        self.match_runes = List[List[Int]]()
+        self.tag = 0
+
+    @staticmethod
+    def other(tag: Int) -> ListMsg:
+        var m = ListMsg(MSG_OTHER)
+        m.tag = tag
+        return m^
+
+    @staticmethod
+    def key_press(key: String, text: String = "") -> ListMsg:
+        var m = ListMsg(MSG_KEY)
+        m.key = key
+        m.text = text
+        return m^
+
+    @staticmethod
+    def filter_matches(var index: List[Int], var runes: List[List[Int]]) -> ListMsg:
+        """`FilterMatchesMsg` (CMP-LST-018)."""
+        var m = ListMsg(MSG_FILTER_MATCHES)
+        m.match_index = index^
+        m.match_runes = runes^
+        return m^
+
+    @staticmethod
+    def spinner_tick(time_ns: Int, id: Int, tag: Int) -> ListMsg:
+        var m = ListMsg(MSG_SPINNER_TICK)
+        m.tick_time_ns = time_ns
+        m.tick_id = id
+        m.tick_tag = tag
+        return m^
+
+    @staticmethod
+    def status_timeout() -> ListMsg:
+        return ListMsg(MSG_STATUS_TIMEOUT)
+
+
+struct ListCmd(Copyable, Movable):
+    """CMP-LST-023: what `ListModel.update` asks the runtime to do, the
+    flattened `tea.Batch` (pure data, like `Cmd`). `delegate_tag` is a cmd
+    the delegate asked for, opaque to the list."""
+
+    var quit: Bool
+    var blink: Bool
+    var spinner_tick: Bool
+    var spinner_delay_ns: Int
+    var spinner_id: Int
+    var spinner_tag: Int
+    var status_timeout_ns: Int
+    var delegate_tag: Int
+
+    def __init__(out self):
+        self.quit = False
+        self.blink = False
+        self.spinner_tick = False
+        self.spinner_delay_ns = 0
+        self.spinner_id = 0
+        self.spinner_tag = 0
+        self.status_timeout_ns = 0
+        self.delegate_tag = 0
+
+    def is_empty(self) -> Bool:
+        return (
+            not self.quit
+            and not self.blink
+            and not self.spinner_tick
+            and self.status_timeout_ns == 0
+            and self.delegate_tag == 0
+        )
+
+
+struct DelegateResult(Copyable, Movable):
+    """CMP-LST-045: what `delegate.update(msg)` hands back instead of the
+    upstream `ItemDelegate.Update(msg, *Model)` mutating the list: a cmd tag,
+    a status message, an item to remove / select / replace. Owner-approved
+    (#372) in place of a generic `ItemDelegate` trait."""
+
+    var cmd_tag: Int
+    var has_status: Bool
+    var status_message: String
+    var remove_index: Int
+    var select_index: Int
+    var set_index: Int
+    var set_item: ListItem
+
+    def __init__(out self):
+        self.cmd_tag = 0
+        self.has_status = False
+        self.status_message = String()
+        self.remove_index = -1
+        self.select_index = -1
+        self.set_index = -1
+        self.set_item = ListItem("", "")
+
 
 comptime DELEGATE_UPDATE_NONE: UInt8 = 0
 comptime DELEGATE_UPDATE_STATUS_ON_KEY: UInt8 = 1
+comptime DELEGATE_UPDATE_REMOVE_ON_KEY: UInt8 = 2
 
 
 struct DefaultDelegate(Copyable, Movable):
@@ -141,6 +302,22 @@ struct DefaultDelegate(Copyable, Movable):
             return self.update_status
         return ""
 
+    def update(self, msg: ListMsg, selected_index: Int) -> DelegateResult:
+        """CMP-LST-045: the delegate's `Update`, as data. Only key messages
+        are acted on by the built-in kinds; every message is offered."""
+        var r = DelegateResult()
+        if msg.kind != MSG_KEY or msg.key != self.update_key:
+            return r^
+        if self.update_kind == DELEGATE_UPDATE_STATUS_ON_KEY:
+            r.has_status = True
+            r.status_message = self.update_status
+        elif self.update_kind == DELEGATE_UPDATE_REMOVE_ON_KEY:
+            r.remove_index = selected_index
+            if self.update_status != "":
+                r.has_status = True
+                r.status_message = self.update_status
+        return r^
+
 
 struct ListStyles(Copyable, Movable):
     """CMP-LST-003 (dark theme)."""
@@ -157,7 +334,9 @@ struct ListStyles(Copyable, Movable):
     var active_dot: Style
     var inactive_dot: Style
     var divider_dot: Style
+    var spinner: Style
 
+    @no_inline
     def __init__(out self) raises:
         var very_subdued = color("#3C3C3C")
         var subdued = color("#5C5C5C")
@@ -177,6 +356,43 @@ struct ListStyles(Copyable, Movable):
         self.divider_dot = (
             Style().foreground(very_subdued).set_string(" " + BULLET + " ")
         )
+        self.spinner = Style().foreground(color("#747373"))
+
+    @no_inline
+    def __del__(deinit self):
+        pass
+
+    @no_inline
+    def __moveinit__(out self, deinit take: Self):
+        self.title_bar = take.title_bar^
+        self.title = take.title^
+        self.status_bar = take.status_bar^
+        self.status_empty = take.status_empty^
+        self.status_bar_filter_count = take.status_bar_filter_count^
+        self.no_items = take.no_items^
+        self.arabic_pagination = take.arabic_pagination^
+        self.pagination = take.pagination^
+        self.help = take.help^
+        self.active_dot = take.active_dot^
+        self.inactive_dot = take.inactive_dot^
+        self.divider_dot = take.divider_dot^
+        self.spinner = take.spinner^
+
+    @no_inline
+    def __copyinit__(out self, existing: Self):
+        self.title_bar = existing.title_bar.copy()
+        self.title = existing.title.copy()
+        self.status_bar = existing.status_bar.copy()
+        self.status_empty = existing.status_empty.copy()
+        self.status_bar_filter_count = existing.status_bar_filter_count.copy()
+        self.no_items = existing.no_items.copy()
+        self.arabic_pagination = existing.arabic_pagination.copy()
+        self.pagination = existing.pagination.copy()
+        self.help = existing.help.copy()
+        self.active_dot = existing.active_dot.copy()
+        self.inactive_dot = existing.inactive_dot.copy()
+        self.divider_dot = existing.divider_dot.copy()
+        self.spinner = existing.spinner.copy()
 
 
 def _b(keys: String, hk: String, hd: String) -> Binding:
@@ -247,6 +463,8 @@ struct List_(KeyMap, Movable):
     var _filtered_matches: List[List[Int]]
     var _has_filtered: Bool
     var status_message: String
+    var spinner: Spinner
+    var _show_spinner: Bool
     var _cursor: Int
     var _width: Int
     var _height: Int
@@ -291,6 +509,9 @@ struct List_(KeyMap, Movable):
         self._filtered_matches = List[List[Int]]()
         self._has_filtered = False
         self.status_message = String()
+        self.spinner = Spinner()
+        self.spinner.style = self.styles.spinner.copy()
+        self._show_spinner = False
         self._cursor = 0
         self._width = width
         self._height = height
@@ -389,6 +610,44 @@ struct List_(KeyMap, Movable):
     def set_status_message(mut self, msg: String):
         """CMP-LST-028 (the timeout timer is the glue's job)."""
         self.status_message = msg
+
+    def hide_status_message(mut self):
+        self.status_message = String()
+
+    def new_status_message(mut self, msg: String) -> ListCmd:
+        """CMP-LST-028: set the message and ask for the timeout message."""
+        self.status_message = msg
+        var c = ListCmd()
+        c.status_timeout_ns = STATUS_MESSAGE_LIFETIME_NS
+        return c^
+
+    # -- spinner (CMP-LST-029) --------------------------------------------------------
+
+    def set_spinner(mut self, var s: SpinnerDef):
+        self.spinner.spinner = s^
+
+    def show_spinner(self) -> Bool:
+        return self._show_spinner
+
+    def start_spinner(mut self) -> ListCmd:
+        """Shows the spinner and returns its first tick command."""
+        self._show_spinner = True
+        var t = self.spinner.tick()
+        var c = ListCmd()
+        c.spinner_tick = True
+        c.spinner_delay_ns = 0
+        c.spinner_id = t.id
+        c.spinner_tag = t.tag
+        return c^
+
+    def stop_spinner(mut self):
+        self._show_spinner = False
+
+    def toggle_spinner(mut self) -> ListCmd:
+        if not self._show_spinner:
+            return self.start_spinner()
+        self.stop_spinner()
+        return ListCmd()
 
     def set_items(mut self, var items: List[ListItem]) raises:
         """CMP-LST-013."""
@@ -756,6 +1015,7 @@ struct List_(KeyMap, Movable):
         elif self.keys.go_to_end.matches(key):
             self.go_to_end()
         elif self.keys.filter.matches(key):
+            self.hide_status_message()
             if self.filter_input.value() == "":
                 self._filter_all()
             self.go_to_start()
@@ -770,6 +1030,62 @@ struct List_(KeyMap, Movable):
             self._update_pagination()
         self._cursor = _clamp(self._cursor, 0, self._max_cursor_index())
         return False
+
+    def update(mut self, msg: ListMsg) raises -> ListCmd:
+        """CMP-LST-023, 025: upstream `Model.Update` in upstream order:
+        ForceQuit, `FilterMatchesMsg`, spinner tick (its cmd kept only while
+        the spinner is shown), status-message timeout, then filtering or
+        browsing. While browsing every message reaches the delegate."""
+        var cmd = ListCmd()
+        if msg.kind == MSG_KEY and self.keys.force_quit.matches(msg.key):
+            cmd.quit = True
+            return cmd^
+        if msg.kind == MSG_FILTER_MATCHES:
+            self._filtered_index = msg.match_index.copy()
+            self._filtered_matches = msg.match_runes.copy()
+            self._has_filtered = True
+            return cmd^
+        if msg.kind == MSG_SPINNER_TICK:
+            var t = SpinnerTickMsg(msg.tick_time_ns, msg.tick_id, msg.tick_tag)
+            var nxt = self.spinner.update_tick(t)
+            if nxt and self._show_spinner:
+                cmd.spinner_tick = True
+                cmd.spinner_delay_ns = nxt.value().delay_ns
+                cmd.spinner_id = nxt.value().id
+                cmd.spinner_tag = nxt.value().tag
+        elif msg.kind == MSG_STATUS_TIMEOUT:
+            self.hide_status_message()
+        if self.filter_state == FILTERING:
+            if msg.kind == MSG_KEY:
+                self._handle_filtering(msg.key, msg.text)
+            return cmd^
+        # Browsing.
+        if msg.kind == MSG_KEY:
+            var was_filter = self.keys.filter.matches(msg.key)
+            if self.update_key(msg.key, msg.text):
+                cmd.quit = True
+                return cmd^
+            if was_filter and self.filter_state == FILTERING:
+                cmd.blink = True
+        var r = self.delegate.update(msg, self.index())
+        self._apply_delegate_result(r, cmd)
+        self._cursor = _clamp(self._cursor, 0, self._max_cursor_index())
+        return cmd^
+
+    def _apply_delegate_result(mut self, r: DelegateResult, mut cmd: ListCmd) raises:
+        """CMP-LST-045: apply what the delegate asked for, in the order a
+        callback would (set, select, remove, status)."""
+        if r.set_index >= 0 and r.set_index < len(self.items):
+            self.set_item(r.set_index, r.set_item.copy())
+        if r.select_index >= 0:
+            self.select(r.select_index)
+        if r.remove_index >= 0:
+            self.remove_item(r.remove_index)
+        if r.has_status:
+            var c = self.new_status_message(r.status_message)
+            cmd.status_timeout_ns = c.status_timeout_ns
+        if r.cmd_tag != 0:
+            cmd.delegate_tag = r.cmd_tag
 
     def _handle_filtering(mut self, key: String, text: String) raises:
         """CMP-LST-026, 027."""
@@ -806,13 +1122,27 @@ struct List_(KeyMap, Movable):
     def _title_view(mut self) raises -> String:
         var view = String()
         var bar = self.styles.title_bar.copy()
+        # Space for the spinner is reserved even when it is hidden.
+        var spinner_view = self.spinner.view()
+        var spinner_width = cell_width(spinner_view)
+        var on_left = bar.get_padding_left() >= spinner_width + 1 and self._show_spinner
         if self._show_filter and self.filter_state == FILTERING:
             view += self.filter_input.view()
         elif self._show_title:
+            if on_left:
+                view += spinner_view + " "
+                bar = bar.padding_left(bar.get_padding_left() - spinner_width - 1)
             view += self.styles.title.copy().render(self.title)
             if self.filter_state != FILTERING:
                 view += "  " + self.status_message
-                view = truncate(view, self._width - SPINNER_WIDTH, ELLIPSIS)
+                view = truncate(view, self._width - spinner_width, ELLIPSIS)
+        if self._show_spinner and not on_left:
+            var avail = self._width - cell_width(
+                self.styles.title_bar.copy().render(view)
+            )
+            if avail > spinner_width:
+                view += String(" ") * (avail - spinner_width)
+                view += spinner_view
         if view.byte_length() > 0:
             return bar.render(view)
         return view

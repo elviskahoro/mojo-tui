@@ -34,3 +34,14 @@ Audit result: the only user-callback program option is `WithFilter`, held as
 `with_filter`. Every other `With*` option is plain data; `WithContext` stays
 app-owned (thread spawning, W0.2). Arbitrary filter logic remains the
 concrete-loop callable or a future `custom` kind.
+
+## List delegate (#372, CMP-LST-023/025/029/045)
+
+Owner-approved: no generic `ItemDelegate` trait. `ListModel.update(msg)` is a
+concrete dispatcher over the closed `ListMsg`/`ListCmd` data types, in upstream
+order (ForceQuit, `FilterMatchesMsg`, spinner tick keeping its cmd only while
+the spinner is shown, status timeout, then filtering or browsing). While
+browsing, every message goes to `DefaultDelegate.update(msg, selected_index)`,
+an enum (`update_kind`) plus data that returns a `DelegateResult` (cmd tag,
+status message, remove/select/set item) which the list applies before clamping
+the cursor. New delegate behaviour is a new `DELEGATE_UPDATE_*` kind.
