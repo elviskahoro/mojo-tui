@@ -164,6 +164,24 @@ struct StyleState(Copyable, Movable):
         self.suggestion = Style()
         self.prompt = Style()
 
+    @no_inline
+    def __del__(deinit self):
+        pass
+
+    @no_inline
+    def __moveinit__(out self, deinit take: Self):
+        self.text = take.text^
+        self.placeholder = take.placeholder^
+        self.suggestion = take.suggestion^
+        self.prompt = take.prompt^
+
+    @no_inline
+    def __copyinit__(out self, existing: Self):
+        self.text = existing.text.copy()
+        self.placeholder = existing.placeholder.copy()
+        self.suggestion = existing.suggestion.copy()
+        self.prompt = existing.prompt.copy()
+
 
 struct TextInput(Movable):
     var prompt: String
@@ -222,6 +240,35 @@ struct TextInput(Movable):
         self._matched = List[String]()
         self._sug_index = 0
         self._san = Sanitizer(" ", " ")
+
+    @no_inline
+    def __del__(deinit self):
+        pass
+
+    @no_inline
+    def __moveinit__(out self, deinit take: Self):
+        self.prompt = take.prompt^
+        self.placeholder = take.placeholder^
+        self.echo_mode = take.echo_mode^
+        self.echo_character = take.echo_character^
+        self.char_limit = take.char_limit^
+        self.err = take.err^
+        self.validate = take.validate^
+        self.focused_style = take.focused_style^
+        self.blurred_style = take.blurred_style^
+        self._cursor = take._cursor^
+        self._width = take._width^
+        self._value = take._value^
+        self._focus = take._focus^
+        self._pos = take._pos^
+        self._offset = take._offset^
+        self._offset_right = take._offset_right^
+        self.show_suggestions = take.show_suggestions^
+        self._virtual_cursor = take._virtual_cursor^
+        self._suggestions = take._suggestions^
+        self._matched = take._matched^
+        self._sug_index = take._sug_index^
+        self._san = take._san^
 
     # -- accessors (CMP-TI-007 .. CMP-TI-010) ---------------------------------
 

@@ -16,11 +16,30 @@ struct TextInputStyles(Copyable, Movable):
     var placeholder: Style
     var prompt: Style
 
+    @no_inline
     def __init__(out self):
         self.cursor = Style()
         self.text = Style()
         self.placeholder = Style()
         self.prompt = Style()
+
+    @no_inline
+    def __del__(deinit self):
+        pass
+
+    @no_inline
+    def __moveinit__(out self, deinit take: Self):
+        self.cursor = take.cursor^
+        self.text = take.text^
+        self.placeholder = take.placeholder^
+        self.prompt = take.prompt^
+
+    @no_inline
+    def __copyinit__(out self, existing: Self):
+        self.cursor = existing.cursor.copy()
+        self.text = existing.text.copy()
+        self.placeholder = existing.placeholder.copy()
+        self.prompt = existing.prompt.copy()
 
 
 struct FieldStyles(Copyable, Movable):
@@ -44,6 +63,7 @@ struct FieldStyles(Copyable, Movable):
     var file: Style
     var text_input: TextInputStyles
 
+    @no_inline
     def __init__(out self):
         self.base = Style()
         self.title = Style()
@@ -65,16 +85,81 @@ struct FieldStyles(Copyable, Movable):
         self.file = Style()
         self.text_input = TextInputStyles()
 
+    @no_inline
+    def __del__(deinit self):
+        pass
+
+    @no_inline
+    def __moveinit__(out self, deinit take: Self):
+        self.base = take.base^
+        self.title = take.title^
+        self.description = take.description^
+        self.error_indicator = take.error_indicator^
+        self.error_message = take.error_message^
+        self.select_selector = take.select_selector^
+        self.option = take.option^
+        self.selected_option = take.selected_option^
+        self.unselected_option = take.unselected_option^
+        self.multi_select_selector = take.multi_select_selector^
+        self.selected_prefix = take.selected_prefix^
+        self.unselected_prefix = take.unselected_prefix^
+        self.focused_button = take.focused_button^
+        self.blurred_button = take.blurred_button^
+        self.note_title = take.note_title^
+        self.next = take.next^
+        self.directory = take.directory^
+        self.file = take.file^
+        self.text_input = take.text_input^
+
+    @no_inline
+    def __copyinit__(out self, existing: Self):
+        self.base = existing.base.copy()
+        self.title = existing.title.copy()
+        self.description = existing.description.copy()
+        self.error_indicator = existing.error_indicator.copy()
+        self.error_message = existing.error_message.copy()
+        self.select_selector = existing.select_selector.copy()
+        self.option = existing.option.copy()
+        self.selected_option = existing.selected_option.copy()
+        self.unselected_option = existing.unselected_option.copy()
+        self.multi_select_selector = existing.multi_select_selector.copy()
+        self.selected_prefix = existing.selected_prefix.copy()
+        self.unselected_prefix = existing.unselected_prefix.copy()
+        self.focused_button = existing.focused_button.copy()
+        self.blurred_button = existing.blurred_button.copy()
+        self.note_title = existing.note_title.copy()
+        self.next = existing.next.copy()
+        self.directory = existing.directory.copy()
+        self.file = existing.file.copy()
+        self.text_input = existing.text_input.copy()
+
 
 struct Styles(Copyable, Movable):
     var focused: FieldStyles
     var blurred: FieldStyles
     var help: HelpStyles
 
+    @no_inline
     def __init__(out self) raises:
         self.focused = FieldStyles()
         self.blurred = FieldStyles()
         self.help = HelpStyles()
+
+    @no_inline
+    def __del__(deinit self):
+        pass
+
+    @no_inline
+    def __moveinit__(out self, deinit take: Self):
+        self.focused = take.focused^
+        self.blurred = take.blurred^
+        self.help = take.help^
+
+    @no_inline
+    def __copyinit__(out self, existing: Self):
+        self.focused = existing.focused.copy()
+        self.blurred = existing.blurred.copy()
+        self.help = existing.help.copy()
 
 
 def _light_dark(is_dark: Bool, light: String, dark: String) raises -> Style:
@@ -86,6 +171,7 @@ def _light_dark(is_dark: Bool, light: String, dark: String) raises -> Style:
     return Style().foreground(color(c))
 
 
+@no_inline
 def theme_base() raises -> Styles:
     """ThemeBase: a left thick border (hidden when blurred) and the markers."""
     var f = FieldStyles()
@@ -111,6 +197,7 @@ def theme_base() raises -> Styles:
     return t^
 
 
+@no_inline
 def theme_charm(is_dark: Bool) raises -> Styles:
     """ThemeCharm (huh/theme.go)."""
     var t = theme_base()
@@ -155,6 +242,7 @@ def theme_charm(is_dark: Bool) raises -> Styles:
     return t^
 
 
+@no_inline
 def theme_dracula(is_dark: Bool) raises -> Styles:
     """ThemeDracula (the same palette on light and dark)."""
     var t = theme_base()
@@ -198,6 +286,7 @@ def theme_dracula(is_dark: Bool) raises -> Styles:
     return t^
 
 
+@no_inline
 def theme_base16(is_dark: Bool) raises -> Styles:
     """ThemeBase16. Upstream's cursor, placeholder and prompt lines discard
     their result (FORM-192), so those keep the base values."""
@@ -234,6 +323,7 @@ def theme_base16(is_dark: Bool) raises -> Styles:
     return t^
 
 
+@no_inline
 def theme_catppuccin(is_dark: Bool) raises -> Styles:
     """ThemeCatppuccin (Mocha when dark, Latte when light)."""
     var t = theme_base()
@@ -288,6 +378,7 @@ def theme_catppuccin(is_dark: Bool) raises -> Styles:
     return t^
 
 
+@no_inline
 def theme_named(name: String, is_dark: Bool) raises -> Styles:
     if name == "base":
         return theme_base()

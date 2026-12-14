@@ -203,3 +203,14 @@ checkout <pin>` (pins are in `tests/goldens/README.md`). Do not commit the
 submodule pointer change. Spec prose is sometimes wrong where the source is
 clear: help's `shouldAddItem` only stops when the ellipsis fits (the spec said
 it always stops), which explained five "non-monotone" help goldens.
+
+### Big structs of Style fields: give them explicit `@no_inline` lifecycle methods
+
+A struct with many `Style` fields (`FieldStyles`: 19, `TextAreaStyles`,
+`help.Styles`) gets a synthesized `__init__`/`__copyinit__`/`__moveinit__`/
+`__del__` that is inlined into every use site, costing about 1-2 s of compile
+time per site. `tests/test_huh_themes.mojo` took 9 min to compile (#375).
+Writing `__moveinit__`, `__copyinit__` and an empty `__del__` by hand and
+marking them (and `__init__`) `@no_inline` brought it to about 30 s. Do the
+same for any new struct that holds many `Style` values; `@no_inline` on the
+`Style` builder methods alone changes nothing.

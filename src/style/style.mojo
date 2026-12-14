@@ -415,6 +415,7 @@ struct Style(Copyable, Movable):
     var _tab_width: Int
     var _transform: Transform
 
+    @no_inline
     def __init__(out self):
         """`lipgloss.NewStyle()`: a style with no properties set."""
         self._props = 0
@@ -456,6 +457,10 @@ struct Style(Copyable, Movable):
         self._max_height = 0
         self._tab_width = 0
         self._transform = Transform(TRANSFORM_NONE)
+
+    @no_inline
+    def __del__(deinit self):
+        pass
 
     # -- internal set/get plumbing (upstream `set()` / `get.go` helpers) ---
 

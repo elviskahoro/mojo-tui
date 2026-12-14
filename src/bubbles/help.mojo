@@ -39,6 +39,30 @@ struct Styles(Copyable, Movable):
         self.full_desc = desc^
         self.full_separator = sep^
 
+    @no_inline
+    def __del__(deinit self):
+        pass
+
+    @no_inline
+    def __moveinit__(out self, deinit take: Self):
+        self.short_key = take.short_key^
+        self.short_desc = take.short_desc^
+        self.short_separator = take.short_separator^
+        self.ellipsis = take.ellipsis^
+        self.full_key = take.full_key^
+        self.full_desc = take.full_desc^
+        self.full_separator = take.full_separator^
+
+    @no_inline
+    def __copyinit__(out self, existing: Self):
+        self.short_key = existing.short_key.copy()
+        self.short_desc = existing.short_desc.copy()
+        self.short_separator = existing.short_separator.copy()
+        self.ellipsis = existing.ellipsis.copy()
+        self.full_key = existing.full_key.copy()
+        self.full_desc = existing.full_desc.copy()
+        self.full_separator = existing.full_separator.copy()
+
 
 trait KeyMap:
     """CMP-HLP-010: `ShortHelp() []Binding` and `FullHelp() [][]Binding`;
