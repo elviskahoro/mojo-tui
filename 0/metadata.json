@@ -1,0 +1,172 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9SN8A9ZMBMWGZF6W2J8B3PG",
+  "session_id": "3cca93af-2f81-4370-a91a-6e77424dd3b3",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-14T06:53:46.706173923Z",
+  "branch": "cmp-coverage-gaps",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "docs/spec-corrections.md",
+    "src/bubbles/help.mojo",
+    "src/bubbles/list.mojo",
+    "src/bubbles/table.mojo",
+    "src/bubbles/textarea.mojo",
+    "src/bubbles/textinput.mojo",
+    "src/bubbles/tree.mojo",
+    "tests/test_cmp_gaps_core.mojo",
+    "tests/test_cmp_gaps_help_ti.mojo",
+    "tests/test_cmp_gaps_list.mojo",
+    "tests/test_cmp_gaps_textarea.mojo"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "turn_id": "d800e273b1cb",
+  "checkpoint_transcript_start": 263,
+  "transcript_lines_at_start": 263,
+  "compact_transcript_start": 44,
+  "token_usage": {
+    "input_tokens": 20,
+    "cache_creation_tokens": 11042,
+    "cache_read_tokens": 558266,
+    "output_tokens": 1918,
+    "api_call_count": 7,
+    "subagent_tokens": {
+      "input_tokens": 14,
+      "cache_creation_tokens": 296414,
+      "cache_read_tokens": 690571,
+      "output_tokens": 3127,
+      "api_call_count": 7
+    }
+  },
+  "redaction": {
+    "replacements": 18,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 14,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 4,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "prompt-skill-claude-code-loop-2026-12-14T06:30:37.579091331Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "loop"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "e70a7a126a18",
+      "timestamp": "2026-12-14T06:30:37.579091331Z",
+      "native": {
+        "command": "/loop"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/loop",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "prompt-skill-claude-code-loop-2026-12-14T06:37:00.509625569Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "loop"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "3450675969e5",
+      "timestamp": "2026-12-14T06:37:00.509625569Z",
+      "native": {
+        "command": "/loop"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/loop",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "prompt-skill-claude-code-loop-2026-12-14T06:42:00.552304472Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "loop"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "23f2f1864fa0",
+      "timestamp": "2026-12-14T06:42:00.552304472Z",
+      "native": {
+        "command": "/loop"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/loop",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "prompt-skill-claude-code-loop-2026-12-14T06:49:00.620743896Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "loop"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "9aabe2c45980",
+      "timestamp": "2026-12-14T06:49:00.620743896Z",
+      "native": {
+        "command": "/loop"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/loop",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "prompt-skill-claude-code-loop-2026-12-14T06:53:00.690160616Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "loop"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "d800e273b1cb",
+      "timestamp": "2026-12-14T06:53:00.690160616Z",
+      "native": {
+        "command": "/loop"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/loop",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 11
+  }
+}

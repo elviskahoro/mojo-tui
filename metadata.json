@@ -1,0 +1,57 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9SN8A9ZMBMWGZF6W2J8B3PG",
+  "strategy": "manual-commit",
+  "branch": "cmp-coverage-gaps",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "docs/spec-corrections.md",
+    "src/bubbles/help.mojo",
+    "src/bubbles/list.mojo",
+    "src/bubbles/table.mojo",
+    "src/bubbles/textarea.mojo",
+    "src/bubbles/textinput.mojo",
+    "src/bubbles/tree.mojo",
+    "tests/test_cmp_gaps_core.mojo",
+    "tests/test_cmp_gaps_help_ti.mojo",
+    "tests/test_cmp_gaps_list.mojo",
+    "tests/test_cmp_gaps_textarea.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 20,
+    "cache_creation_tokens": 11042,
+    "cache_read_tokens": 558266,
+    "output_tokens": 1918,
+    "api_call_count": 7,
+    "subagent_tokens": {
+      "input_tokens": 14,
+      "cache_creation_tokens": 296414,
+      "cache_read_tokens": 690571,
+      "output_tokens": 3127,
+      "api_call_count": 7
+    }
+  },
+  "redaction": {
+    "replacements": 18,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 14,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 4,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
