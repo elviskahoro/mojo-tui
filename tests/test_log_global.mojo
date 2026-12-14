@@ -7,6 +7,8 @@ from std.testing import TestSuite, assert_equal
 
 from tui.gocompat import GoTime
 from tui.log import (
+    CallerFormatter,
+    TimeFunction,
     DEBUG,
     FATAL,
     INFO,
@@ -26,8 +28,8 @@ from tui.style.color import PROFILE_NOTTY
 def fresh(report_ts: Bool) raises:
     var o = Options()
     o.report_timestamp = report_ts
-    o.time_fixed = GoTime(2, 1, 1, 0, 0, 0, 0, 0)
-    o.caller_fixed = String("file.go:1")
+    o.time_fn = TimeFunction.fixed(GoTime(2, 1, 1, 0, 0, 0, 0, 0))
+    o.caller_fn = CallerFormatter.fixed(String("file.go:1"))
     var l = Logger(SINK_BUFFER, o^)
     l.set_color_profile(PROFILE_NOTTY)
     g.set_default(l)

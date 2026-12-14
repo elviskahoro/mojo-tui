@@ -6,6 +6,8 @@ from std.testing import TestSuite, assert_equal
 
 from tui.gocompat import GoTime
 from tui.log import (
+    CallerFormatter,
+    TimeFunction,
     JSON,
     LOGFMT,
     SINK_BUFFER,
@@ -77,7 +79,7 @@ def test_log_caller_rendering() raises:
     f.info("info")
     assert_equal(f.output(), "level=info caller=log/text_test.go:52 msg=info\n")
     var lg = mk(TEXT)
-    lg.caller_long = True
+    lg.caller_fn = CallerFormatter.long()
     lg.info("info")
     assert_equal(lg.output(), "INFO  </x/log/text_test.go:52> info\n")
     var off = mk(TEXT)

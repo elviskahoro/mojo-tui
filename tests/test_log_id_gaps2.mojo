@@ -6,6 +6,8 @@ from tui.gocompat import GoTime
 from tui.style import Style
 from tui.style.color import PROFILE_TRUECOLOR
 from tui.log import (
+    CallerFormatter,
+    TimeFunction,
     Level,
     INFO,
     Logger,
@@ -30,7 +32,7 @@ def _kv(a: String, b: String) -> List[Value]:
 def _ts(fmt: Int) raises -> String:
     var o = Options()
     o.report_timestamp = True
-    o.time_fixed = GoTime(2, 1, 1, 0, 0, 0, 0, 0)
+    o.time_fn = TimeFunction.fixed(GoTime(2, 1, 1, 0, 0, 0, 0, 0))
     o.formatter = fmt
     o.timestamp_key = "other-time"
     var l = Logger(SINK_BUFFER, o^)
@@ -97,7 +99,7 @@ def test_log_121_logfmt_timestamp_default() raises:
     var o = Options()
     o.formatter = LOGFMT
     o.report_timestamp = True
-    o.time_fixed = GoTime(2023, 9, 14, 13, 45, 30, 123456789, 0)
+    o.time_fn = TimeFunction.fixed(GoTime(2023, 9, 14, 13, 45, 30, 123456789, 0))
     var l = Logger(SINK_BUFFER, o^)
     l.info("info")
     assert_equal(l.output(), 'time="2023/09/14 13:45:30" level=info msg=info\n')

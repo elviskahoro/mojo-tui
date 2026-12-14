@@ -6,6 +6,8 @@ from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.gocompat import GoTime
 from tui.log import (
+    CallerFormatter,
+    TimeFunction,
     ERROR,
     JSON,
     LOGFMT,
@@ -46,8 +48,8 @@ def none() -> List[Value]:
 def mk(fmt: Int, p: Profile) raises -> Logger:
     var o = Options()
     o.formatter = fmt
-    o.time_fixed = GoTime(2023, 9, 14, 13, 45, 30, 123456789, 0)
-    o.caller_fixed = String("file.go:1")
+    o.time_fn = TimeFunction.fixed(GoTime(2023, 9, 14, 13, 45, 30, 123456789, 0))
+    o.caller_fn = CallerFormatter.fixed(String("file.go:1"))
     var l = Logger(SINK_BUFFER, o^)
     l.set_color_profile(p)
     return l^

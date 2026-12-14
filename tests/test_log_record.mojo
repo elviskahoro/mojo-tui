@@ -7,6 +7,8 @@ from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.gocompat import GoTime
 from tui.log import (
+    CallerFormatter,
+    TimeFunction,
     DEBUG,
     ERROR,
     FATAL,
@@ -46,10 +48,10 @@ from tests.log_golden_data import goldens_record
 
 def new_logger(fmt: Int, p: Profile, var opts: Options) raises -> Logger:
     opts.formatter = fmt
-    if not opts.time_fixed:
-        opts.time_fixed = GoTime(2023, 9, 14, 13, 45, 30, 123456789, 0)
-    if not opts.caller_fixed:
-        opts.caller_fixed = String("file.go:1")
+    if not opts.time_fn.has_fixed:
+        opts.time_fn = TimeFunction.fixed(GoTime(2023, 9, 14, 13, 45, 30, 123456789, 0))
+    if not opts.caller_fn.is_fixed():
+        opts.caller_fn = CallerFormatter.fixed(String("file.go:1"))
     var l = Logger(SINK_BUFFER, opts)
     l.set_color_profile(p)
     return l^
@@ -249,14 +251,14 @@ def c_prefix_needs_quoting(fmt: Int, p: Profile) raises -> String:
 def c_timestamp_year2(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.report_timestamp = True
-    o.time_fixed = GoTime(2, 1, 1, 0, 0, 0, 0, 0)
+    o.time_fn = TimeFunction.fixed(GoTime(2, 1, 1, 0, 0, 0, 0, 0))
     return one(fmt, p, o^, "info", none())
 
 
 def c_timestamp_kitchen(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.report_timestamp = True
-    o.time_fixed = GoTime(2, 1, 1, 0, 0, 0, 0, 0)
+    o.time_fn = TimeFunction.fixed(GoTime(2, 1, 1, 0, 0, 0, 0, 0))
     o.time_format = "3:04PM"
     var l = new_logger(fmt, p, o^)
     l.error("error", l1(s("foo")))
@@ -273,15 +275,15 @@ def c_timestamp_rfc3339nano(fmt: Int, p: Profile) raises -> String:
 def c_timestamp_zero_omitted(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.report_timestamp = True
-    o.time_fixed = GoTime(1, 1, 1, 0, 0, 0, 0, 0)
+    o.time_fn = TimeFunction.fixed(GoTime(1, 1, 1, 0, 0, 0, 0, 0))
     return one(fmt, p, o^, "m", none())
 
 
 def c_timestamp_utc_conversion(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.report_timestamp = True
-    o.time_fixed = GoTime(2023, 9, 14, 13, 45, 30, 0, 19800)
-    o.time_utc = True
+    o.time_fn = TimeFunction.fixed(GoTime(2023, 9, 14, 13, 45, 30, 0, 19800))
+    o.time_fn = o.time_fn.as_utc()
     return one(fmt, p, o^, "m", none())
 
 
@@ -294,14 +296,14 @@ def c_caller(fmt: Int, p: Profile) raises -> String:
 def c_caller_custom_formatter(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.report_caller = True
-    o.caller_fixed = String("foo")
+    o.caller_fn = CallerFormatter.fixed(String("foo"))
     return one(fmt, p, o^, "hi", none())
 
 
 def c_caller_empty_formatter(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.report_caller = True
-    o.caller_fixed = String("")
+    o.caller_fn = CallerFormatter.fixed(String(""))
     return one(fmt, p, o^, "hi", none())
 
 

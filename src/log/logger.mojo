@@ -18,7 +18,7 @@ from tui.gocompat.gotime import go_time_is_zero
 from tui.style import Style, Profile, color, detect_profile, profile_write
 from tui.style.color import PROFILE_NOTTY, PROFILE_TRUECOLOR
 from tui.term.tty import write_fd
-from tui.log.caller import long_caller_formatter, short_caller_formatter
+from tui.log.caller import CallerFormatter
 from tui.log.encode import (
     drop_invalid_bytes,
     escape_text,
@@ -231,6 +231,62 @@ def now_utc(t: GoTime) -> GoTime:
     )
 
 
+comptime TIME_NOW: UInt8 = 0
+comptime TIME_FIXED: UInt8 = 1
+comptime TIME_UTC: UInt8 = 2
+
+
+struct TimeFunction(Copyable, Movable):
+    """Closed replacement for upstream `TimeFunction` (issue #124): `now`
+    reads the wall clock, `fixed` returns a constant, `utc` converts the
+    result of the base clock to UTC (LOG-032). `utc_of_fixed` keeps a fixed
+    time as the base of a `utc` function."""
+
+    var kind: UInt8
+    var t: GoTime
+    var has_fixed: Bool
+
+    def __init__(out self):
+        self.kind = TIME_NOW
+        self.t = GoTime(1, 1, 1, 0, 0, 0, 0, 0)
+        self.has_fixed = False
+
+    @staticmethod
+    def now() -> Self:
+        return Self()
+
+    @staticmethod
+    def fixed(t: GoTime) -> Self:
+        var r = Self()
+        r.kind = TIME_FIXED
+        r.t = t
+        r.has_fixed = True
+        return r^
+
+    @staticmethod
+    def utc() -> Self:
+        var r = Self()
+        r.kind = TIME_UTC
+        return r^
+
+    def as_utc(self) -> Self:
+        """The same base clock, reported in UTC."""
+        var r = self.copy()
+        r.kind = TIME_UTC
+        return r^
+
+    def is_utc(self) -> Bool:
+        return self.kind == TIME_UTC
+
+    def eval(self) -> GoTime:
+        var t = _stamp_now()
+        if self.has_fixed:
+            t = self.t
+        if self.kind == TIME_UTC:
+            return now_utc(t)
+        return t
+
+
 struct Options(Copyable, Movable):
     """LOG-020: defaults are level Info, no prefix, no timestamp/caller,
     short caller formatter, Text formatter."""
@@ -240,12 +296,10 @@ struct Options(Copyable, Movable):
     var report_timestamp: Bool
     var report_caller: Bool
     var time_format: String
-    var time_fixed: Optional[GoTime]  # replaces `TimeFunction`: a constant clock
-    var time_utc: Bool  # LOG-032: apply `now_utc` to the clock
-    var caller_fixed: Optional[String]  # replaces `CallerFormatter`: constant text
+    var time_fn: TimeFunction  # replaces `TimeFunction`
+    var caller_fn: CallerFormatter  # replaces `CallerFormatter`
     var caller_file: String  # reported location (no stack capture yet)
     var caller_line: Int
-    var caller_long: Bool  # long instead of short formatter (LOG-152)
     var formatter: Int
     var fields: List[Value]
     # LOG-050: reserved key names ("" = default time/level/caller/prefix/msg).
@@ -261,12 +315,10 @@ struct Options(Copyable, Movable):
         self.report_timestamp = False
         self.report_caller = False
         self.time_format = String()
-        self.time_fixed = None
-        self.time_utc = False
-        self.caller_fixed = None
+        self.time_fn = TimeFunction()
+        self.caller_fn = CallerFormatter()
         self.caller_file = String()
         self.caller_line = 0
-        self.caller_long = False
         self.formatter = TEXT
         self.fields = List[Value]()
         self.timestamp_key = String()
@@ -327,12 +379,10 @@ struct Logger(Copyable, Movable):
     var report_timestamp: Bool
     var report_caller: Bool
     var time_format: String
-    var time_fixed: Optional[GoTime]
-    var time_utc: Bool
-    var caller_fixed: Optional[String]
+    var time_fn: TimeFunction
+    var caller_fn: CallerFormatter
     var caller_file: String
     var caller_line: Int
-    var caller_long: Bool
     var formatter: Int
     var fields: List[Value]
     var styles: Styles
@@ -353,12 +403,10 @@ struct Logger(Copyable, Movable):
         self.time_format = (
             opts.time_format if opts.time_format != "" else DEFAULT_TIME_FORMAT
         )
-        self.time_fixed = opts.time_fixed
-        self.time_utc = opts.time_utc
-        self.caller_fixed = opts.caller_fixed
+        self.time_fn = opts.time_fn.copy()
+        self.caller_fn = opts.caller_fn.copy()
         self.caller_file = opts.caller_file
         self.caller_line = opts.caller_line
-        self.caller_long = opts.caller_long
         self.formatter = opts.formatter
         self.fields = opts.fields.copy()
         self.kt = opts.timestamp_key if opts.timestamp_key != "" else "time"
@@ -430,10 +478,13 @@ struct Logger(Copyable, Movable):
         self.time_format = f
 
     def set_fixed_time(mut self, t: GoTime):
-        self.time_fixed = t
+        var u = self.time_fn.is_utc()
+        self.time_fn = TimeFunction.fixed(t)
+        if u:
+            self.time_fn = self.time_fn.as_utc()
 
     def set_caller_text(mut self, text: String):
-        self.caller_fixed = text
+        self.caller_fn = CallerFormatter.fixed(text)
 
     def output(self) -> String:
         """Everything written so far (buffer sink only)."""
@@ -548,12 +599,7 @@ struct Logger(Copyable, Movable):
         self.log_at(NO_LEVEL, v_str(msg), kvs, loc[0], loc[1])
 
     def _now(self) -> GoTime:
-        var t = _stamp_now()
-        if self.time_fixed:
-            t = self.time_fixed.value()
-        if self.time_utc:
-            return now_utc(t)
-        return t
+        return self.time_fn.eval()
 
     def _assemble(
         self,
@@ -572,7 +618,7 @@ struct Logger(Copyable, Movable):
             var t = self._now()
             if ts:
                 t = ts.value()
-                if self.time_utc:
+                if self.time_fn.is_utc():
                     t = now_utc(t)
             if not go_time_is_zero(t):
                 r.append(v_str(self.kt))
@@ -587,14 +633,8 @@ struct Logger(Copyable, Movable):
             if file == "":
                 file = loc_file
                 line = loc_line
-            if self.caller_fixed or file != "":
-                var c = String()
-                if self.caller_fixed:
-                    c = self.caller_fixed.value()
-                elif self.caller_long:
-                    c = long_caller_formatter(file, line, "")
-                else:
-                    c = short_caller_formatter(file, line, "")
+            if self.caller_fn.is_fixed() or file != "":
+                var c = self.caller_fn.format(file, line, "")
                 r.append(v_str(self.kc))
                 r.append(v_str(c))
         if self.prefix != "":
