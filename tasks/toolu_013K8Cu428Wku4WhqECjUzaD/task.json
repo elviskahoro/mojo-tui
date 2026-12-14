@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "toolu_013K8Cu428Wku4WhqECjUzaD",
+  "agent_id": "ad3dc7f949837a0d8",
+  "task_description": "tea terminal input and Cmd queries",
+  "token_usage": {
+    "input_tokens": 36,
+    "cache_creation_tokens": 57025,
+    "cache_read_tokens": 728047,
+    "output_tokens": 11657,
+    "api_call_count": 18
+  },
+  "started_at": "2026-12-14T12:02:12.505112527Z",
+  "completed_at": "2026-12-14T12:05:02.338504608Z"
+}
