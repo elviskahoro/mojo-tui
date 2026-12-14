@@ -37,13 +37,13 @@ from tui.term.tty import close_fd, is_terminal
 from tui.style.color import Profile
 
 from tui.tea.ffi import getenv
+from tui.tea.filters import MsgFilter
 
 
 comptime DEFAULT_FPS = 60
 comptime MAX_FPS = 120
 
 
-@fieldwise_init
 struct ProgramOptions(Copyable, Movable):
     """Every `With*`/`Without*` program option, as data (§4.7)."""
 
@@ -60,6 +60,7 @@ struct ProgramOptions(Copyable, Movable):
     var window_width: Int  # RT-095: WithWindowSize
     var window_height: Int
     var has_context: Bool  # RT-094: WithContext
+    var filter: MsgFilter  # RT-097/RT-098: WithFilter as closed data (#126)
 
     def __init__(out self):
         self.output_fd = 1
@@ -75,6 +76,7 @@ struct ProgramOptions(Copyable, Movable):
         self.window_width = 0
         self.window_height = 0
         self.has_context = False
+        self.filter = MsgFilter()
 
     # ---- setters, one per upstream option, applied in call order (RT-096)
 
@@ -134,6 +136,11 @@ struct ProgramOptions(Copyable, Movable):
         """`WithContext` (RT-094): parent cancellation kills the program
         (the watcher thread is app-owned; see module docstring)."""
         self.has_context = True
+
+    def with_filter(mut self, var filter: MsgFilter):
+        """`WithFilter` (RT-097/RT-098): a later call replaces an earlier
+        one (RT-096). The filter is data (`MsgFilter`), not a closure."""
+        self.filter = filter^
 
     # ---- run-start resolution helpers
 
