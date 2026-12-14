@@ -1,7 +1,7 @@
 """tui.bubbles.tree: collapsible tree model (spec 03 CMP-TREE).
 
 Upstream: charm.land/bubbles/v2 tree/tree.go, read for behaviour only.
-Nodes live in an arena owned by the model (CMP-TREE-023); `NodeRef` is an
+Nodes live in an arena owned by the model (CMP-TREE-023); `NodeIdx` is an
 index. Rendering uses the default lipgloss enumerator and indenter unless a node
 carries its own: custom enumerators, indenters and per-child style funcs are
 data (`Enumerator`, `Indenter`, `TreeStyleFn` from `tui.style.tree`, see
@@ -32,7 +32,8 @@ from tui.style.tree import (
     TREE_STYLE_EMPTY,
 )
 
-comptime NodeRef = Int
+comptime NodeIdx = Int  # raw arena index used by the model's index API
+
 
 comptime ENUM_DEFAULT = 0
 comptime ENUM_ROUNDED = 1
@@ -77,6 +78,50 @@ struct _Node(Copyable, Movable):
         self.has_item_style = False
         self.item_style = TreeStyleFn(TREE_STYLE_EMPTY)
 
+
+struct NodeRef(Copyable, Movable):
+    """A thin handle to a node in a `TreeBuilder` arena (CMP-TREE-023)."""
+
+    var id: Int
+
+    def __init__(out self, id: Int):
+        self.id = id
+
+
+struct TreeBuilder(Movable):
+    """Arena builder for a `Tree` (CMP-TREE-023): `root`, `child`, `children`
+    return `NodeRef`s; hand the builder to `Tree(builder^, w, h)`."""
+
+    var _nodes: List[_Node]
+
+    def __init__(out self):
+        self._nodes = List[_Node]()
+        self._nodes.append(_Node("<nil>", True))
+
+    def root(mut self, value: String) -> NodeRef:
+        """Set the root's value and return its ref."""
+        self._nodes[0].value = value
+        return NodeRef(0)
+
+    def child(
+        mut self, parent: NodeRef, value: String, is_parent: Bool = False
+    ) -> NodeRef:
+        """Append one child (a root-kind node if `is_parent`)."""
+        self._nodes.append(_Node(value, is_parent))
+        var idx = len(self._nodes) - 1
+        self._nodes[parent.id].children.append(idx)
+        return NodeRef(idx)
+
+    def children(mut self, parent: NodeRef, values: List[String]):
+        """Append plain leaf children in order."""
+        for v in values:
+            _ = self.child(parent, v)
+
+    def value_of(self, n: NodeRef) -> String:
+        return self._nodes[n.id].value
+
+    def size(self) -> Int:
+        return len(self._nodes)
 
 struct TreeStyles(Copyable, Movable):
     """CMP-TREE-005/011 style set; every field defaults to an empty style."""
@@ -187,13 +232,21 @@ struct Tree(KeyMap, Movable):
         self.styles = TreeStyles.default_styles()
         self._relayout()
 
+    def __init__(out self, var builder: TreeBuilder, width: Int, height: Int) raises:
+        """A model over a `TreeBuilder` arena (CMP-TREE-023); the index API
+        (`add_parent`, `add_leaf`, ...) keeps working on it."""
+        var nodes = builder._nodes.copy()
+        self = Self(width, height)
+        self._nodes = nodes^
+        self._relayout()
+
     # -- building (CMP-TREE-001, 002) -------------------------------------------
 
     def set_root(mut self, value: String) raises:
         self._nodes[0].value = value
         self._relayout()
 
-    def add_parent(mut self, parent: NodeRef, value: String) raises -> NodeRef:
+    def add_parent(mut self, parent: NodeIdx, value: String) raises -> NodeIdx:
         """A root-kind child (`tree.Root(v)` passed to `Child`)."""
         self._nodes.append(_Node(value, True))
         var idx = len(self._nodes) - 1
@@ -201,7 +254,7 @@ struct Tree(KeyMap, Movable):
         self._relayout()
         return idx
 
-    def add_leaf(mut self, parent: NodeRef, value: String) raises -> NodeRef:
+    def add_leaf(mut self, parent: NodeIdx, value: String) raises -> NodeIdx:
         """A plain value child, wrapped in a leaf node."""
         self._nodes.append(_Node(value, False))
         var idx = len(self._nodes) - 1
@@ -209,11 +262,11 @@ struct Tree(KeyMap, Movable):
         self._relayout()
         return idx
 
-    def close(mut self, n: NodeRef) raises:
+    def close(mut self, n: NodeIdx) raises:
         self._nodes[n].open = False
         self._relayout()
 
-    def open_node(mut self, n: NodeRef) raises:
+    def open_node(mut self, n: NodeIdx) raises:
         self._nodes[n].open = True
         self._relayout()
 
@@ -400,13 +453,13 @@ struct Tree(KeyMap, Movable):
             return 0
         return self._nodes[self.node_at(y)].line_offset
 
-    def value_of(self, n: NodeRef) -> String:
+    def value_of(self, n: NodeIdx) -> String:
         return self._nodes[n].value
 
-    def line_offset_of(self, n: NodeRef) -> Int:
+    def line_offset_of(self, n: NodeIdx) -> Int:
         return self._nodes[n].line_offset
 
-    def node_at(self, y: Int) -> NodeRef:
+    def node_at(self, y: Int) -> NodeIdx:
         var order = List[Int]()
         self._preorder(0, order)
         return order[y]
@@ -548,31 +601,31 @@ struct Tree(KeyMap, Movable):
         self.styles = styles^
         self._relayout()
 
-    def set_node_enumerator(mut self, n: NodeRef, var e: Enumerator) raises:
+    def set_node_enumerator(mut self, n: NodeIdx, var e: Enumerator) raises:
         """CMP-TREE-007: enumerator for the children of `n`."""
         self._nodes[n].has_enum = True
         self._nodes[n].enum_ = e^
         self._relayout()
 
-    def set_node_indenter(mut self, n: NodeRef, var i: Indenter) raises:
+    def set_node_indenter(mut self, n: NodeIdx, var i: Indenter) raises:
         """CMP-TREE-007: indenter for the children of `n`."""
         self._nodes[n].has_indent = True
         self._nodes[n].indent_ = i^
         self._relayout()
 
-    def set_node_enumerator_style(mut self, n: NodeRef, var f: TreeStyleFn) raises:
+    def set_node_enumerator_style(mut self, n: NodeIdx, var f: TreeStyleFn) raises:
         """CMP-TREE-007: per-child enumerator style func for `n`'s children."""
         self._nodes[n].has_enum_style = True
         self._nodes[n].enum_style = f^
         self._relayout()
 
-    def set_node_indenter_style(mut self, n: NodeRef, var f: TreeStyleFn) raises:
+    def set_node_indenter_style(mut self, n: NodeIdx, var f: TreeStyleFn) raises:
         """CMP-TREE-007: per-child indenter style func for `n`'s children."""
         self._nodes[n].has_indent_style = True
         self._nodes[n].indent_style = f^
         self._relayout()
 
-    def set_node_item_style(mut self, n: NodeRef, var f: TreeStyleFn) raises:
+    def set_node_item_style(mut self, n: NodeIdx, var f: TreeStyleFn) raises:
         """CMP-TREE-007: per-child item style func for `n`'s children."""
         self._nodes[n].has_item_style = True
         self._nodes[n].item_style = f^

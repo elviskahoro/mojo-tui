@@ -5,6 +5,9 @@ from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles import Viewport
 from tui.style import Style, color
+from tui.style.borders import rounded_border
+
+from tests.bubbles_viewport_sizing_text import text_content_list
 
 comptime CONTENT = "foo bar foo\nbaz foo qux\n世界 foo\nfoo"
 
@@ -122,6 +125,55 @@ def test_cmp_vp_031_size_no_frame() raises:
         "r",
     ) as f:
         assert_equal(v.view(), f.read())
+
+
+def _sizing_golden(name: String) raises -> String:
+    with open(
+        "tests/goldens/bubbles/upstream/viewport/testdata/TestSizing/"
+        + name
+        + ".golden",
+        "r",
+    ) as f:
+        return f.read()
+
+
+def _bordered(w: Int, h: Int, soft: Bool) -> Viewport:
+    var v = Viewport(w, h)
+    v.soft_wrap = soft
+    v.style = Style().border(rounded_border())
+    v.set_content(text_content_list())
+    return v^
+
+
+def test_cmp_vp_031_style_100percent() raises:
+    """CMP-VP-031: bordered 40 x (lines+2) view."""
+    var n = len(text_content_list().split("\n"))
+    var v = _bordered(40, n + 2, False)
+    assert_equal(v.view(), _sizing_golden("view-40x100percent"))
+
+
+def test_cmp_vp_031_style_softwrap_50x15() raises:
+    """CMP-VP-031: bordered soft-wrapped view, scrolling and bottom."""
+    var v = _bordered(50, 15, True)
+    assert_equal(v.view(), _sizing_golden("view-50x15-softwrap-at-top"))
+    v.scroll_down(1)
+    assert_equal(v.view(), _sizing_golden("view-50x15-softwrap-scrolled-plus-1"))
+    v.scroll_down(1)
+    assert_equal(v.view(), _sizing_golden("view-50x15-softwrap-scrolled-plus-2"))
+    _ = v.goto_bottom()
+    assert_equal(v.view(), _sizing_golden("view-50x15-softwrap-at-bottom"))
+
+
+def test_cmp_vp_031_style_40x1() raises:
+    """CMP-VP-031: bordered 42x3 soft-wrapped view."""
+    var v = _bordered(42, 3, True)
+    assert_equal(v.view(), _sizing_golden("view-40x1-softwrap"))
+    v.scroll_down(1)
+    assert_equal(v.view(), _sizing_golden("view-40x1-softwrap-scrolled-plus-1"))
+    v.scroll_down(1)
+    assert_equal(v.view(), _sizing_golden("view-40x1-softwrap-scrolled-plus-2"))
+    _ = v.goto_bottom()
+    assert_equal(v.view(), _sizing_golden("view-40x1-softwrap-at-bottom"))
 
 
 def main() raises:

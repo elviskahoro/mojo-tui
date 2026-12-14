@@ -6,7 +6,7 @@ Covered here: construction and sizing, content, line accounting (with soft
 wrap), visible lines (cut, soft wrap, fill height), scrolling, percents, key
 and mouse-wheel handling, `view`, `ensure_visible` and highlights
 (CMP-VP-032..037). Gutter and per-line style functions are data (no stored
-functions in Mojo 1.2). Not covered yet: the frame `Style` (border/padding).
+functions in Mojo 1.2). The frame `Style` (CMP-VP-031) is the `style` field.
 
 CMP-VP-037 (kept upstream limitation, Q11): highlight offsets are BYTE offsets
 into the raw `get_content()` while widths are measured on the ANSI-stripped
@@ -233,6 +233,7 @@ struct Viewport(Movable):
     var _horizontal_step: Int
     var left_gutter: GutterFunc
     var style_line_func: LineStyleFunc
+    var style: Style
     var highlight_style: Style
     var selected_highlight_style: Style
     var _highlights: List[_Highlight]
@@ -252,6 +253,7 @@ struct Viewport(Movable):
         self._horizontal_step = DEFAULT_HORIZONTAL_STEP
         self.left_gutter = GutterFunc()
         self.style_line_func = LineStyleFunc()
+        self.style = Style()
         self.highlight_style = Style()
         self.selected_highlight_style = Style()
         self._highlights = List[_Highlight]()
@@ -274,11 +276,16 @@ struct Viewport(Movable):
     def _max_width(self) -> Int:
         """CMP-VP-005: the gutter width comes from the zero-value context, so
         a numbered gutter reserves its past-the-end marker's width."""
-        var w = self._width - cell_width(self.left_gutter.eval(0, 0, False))
+        var w = (
+            self._width
+            - self.style.get_horizontal_frame_size()
+            - cell_width(self.left_gutter.eval(0, 0, False))
+        )
         return w if w > 0 else 0
 
     def _max_height(self) -> Int:
-        return self._height if self._height > 0 else 0
+        var h = self._height - self.style.get_vertical_frame_size()
+        return h if h > 0 else 0
 
     # -- content (CMP-VP-006 .. CMP-VP-009) ----------------------------------
 
@@ -330,7 +337,11 @@ struct Viewport(Movable):
         return total
 
     def max_y_offset(self) -> Int:
-        var m = self.total_line_count() - self._height
+        var m = (
+            self.total_line_count()
+            - self._height
+            + self.style.get_vertical_frame_size()
+        )
         return m if m > 0 else 0
 
     def max_x_offset(self) -> Int:
@@ -622,7 +633,18 @@ struct Viewport(Movable):
     # -- view (CMP-VP-030) -------------------------------------------------------------
 
     def view(self) raises -> String:
-        if self._width == 0 or self._height == 0:
+        var w = self._width
+        var h = self._height
+        var sw = self.style.get_width()
+        var sh = self.style.get_height()
+        if sw != 0 and sw < w:
+            w = sw
+        if sh != 0 and sh < h:
+            h = sh
+        if w == 0 or h == 0:
             return String()
+        var cw = w - self.style.get_horizontal_frame_size()
+        var ch = h - self.style.get_vertical_frame_size()
         var body = "\n".join(self.visible_lines())
-        return Style().width(self._width).height(self._height).render(body)
+        var inner = Style().width(cw).height(ch).render(body)
+        return self.style.unset_width().unset_height().render(inner)

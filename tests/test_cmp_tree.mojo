@@ -7,7 +7,7 @@ from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles import Tree
 from tui.bubbles.key import Binding
-from tui.bubbles.tree import TreeStyles
+from tui.bubbles.tree import NodeRef, TreeBuilder, TreeStyles
 from tui.style import Style, color
 from tui.style.tree import (
     Enumerator,
@@ -251,6 +251,33 @@ def test_cmp_tree_022_additional_help_goldens() raises:
     is_view(t, "additional_help_short", gs)
     t.update_key("?")
     is_view(t, "additional_help_full", gs)
+
+
+def test_cmp_tree_023_builder_and_index_api_agree() raises:
+    """CMP-TREE-023: TreeBuilder/NodeRef build the same arena as the index API."""
+    var b = TreeBuilder()
+    var root = b.root("root")
+    var dir = b.child(root, "dir", True)
+    var names = List[String]()
+    names.append("a")
+    names.append("b")
+    b.children(dir, names)
+    _ = b.child(root, "leaf")
+    assert_equal(b.size(), 5)
+    assert_equal(b.value_of(NodeRef(dir.id)), "dir")
+    var viaB = Tree(b^, 30, 10)
+
+    var viaI = Tree(30, 10)
+    viaI.set_root("root")
+    var d = viaI.add_parent(0, "dir")
+    _ = viaI.add_leaf(d, "a")
+    _ = viaI.add_leaf(d, "b")
+    _ = viaI.add_leaf(0, "leaf")
+    assert_equal(viaB.size(), viaI.size())
+    assert_equal(viaB.view(), viaI.view())
+    # The index API still works on a builder-made model.
+    _ = viaB.add_leaf(0, "more")
+    assert_equal(viaB.size(), viaI.size() + 1)
 
 
 def main() raises:
