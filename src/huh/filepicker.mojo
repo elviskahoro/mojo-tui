@@ -4,6 +4,7 @@ supplies `dirs`, a map from directory path to its entries.
 """
 
 
+from tui.huh.theme import FieldStyles
 from tui.style import Style, color
 
 
@@ -46,6 +47,18 @@ struct FilePickerState(Copyable, Movable):
     var touched: Bool  # a key was handled after opening (hides the description)
     var height: Int  # FORM-170: picker rows set by with_height (0 = unset)
     var err: String  # FORM-168/169: cleared by every update, set on a bad pick
+    # FORM-171: styles used by rows_styled (bubbles filepicker defaults until
+    # with_theme maps the theme onto them).
+    var themed: Bool
+    var st_cursor: Style
+    var st_disabled_cursor: Style
+    var st_selected: Style
+    var st_disabled_selected: Style
+    var st_dir: Style
+    var st_file: Style
+    var st_disabled_file: Style
+    var st_permission: Style
+    var st_empty: Style
 
     def __init__(out self, root: String, var dirs: Dict[String, List[FileEntry]]):
         self.dirs = dirs^
@@ -60,6 +73,16 @@ struct FilePickerState(Copyable, Movable):
         self.touched = False
         self.err = String()
         self.height = 0
+        self.themed = False
+        self.st_cursor = Style()
+        self.st_disabled_cursor = Style()
+        self.st_selected = Style()
+        self.st_disabled_selected = Style()
+        self.st_dir = Style()
+        self.st_file = Style()
+        self.st_disabled_file = Style()
+        self.st_permission = Style()
+        self.st_empty = Style()
 
     @staticmethod
     def empty() -> FilePickerState:
@@ -73,6 +96,26 @@ struct FilePickerState(Copyable, Movable):
         if h == 0:
             return
         self.height = h - title_rows - description_rows - 1
+
+    def with_theme(mut self, theme: Optional[FieldStyles]):
+        """FORM-171: `with_theme(None)` changes nothing; otherwise the picker
+        styles are mapped from the theme's Focused field styles (Directory,
+        File, Selected = SelectedOption, placeholder-based disabled file,
+        permission and disabled selected, the Prompt as cursor, an empty
+        disabled cursor, and `No files found.` padded left by 2)."""
+        if not theme:
+            return
+        ref st = theme.value()
+        self.themed = True
+        self.st_cursor = st.text_input.prompt.copy()
+        self.st_disabled_cursor = Style()
+        self.st_dir = st.directory.copy()
+        self.st_file = st.file.copy()
+        self.st_disabled_file = st.text_input.placeholder.copy()
+        self.st_permission = st.text_input.placeholder.copy()
+        self.st_selected = st.selected_option.copy()
+        self.st_disabled_selected = st.text_input.placeholder.copy()
+        self.st_empty = st.text_input.placeholder.copy().padding_left(2)
 
     def open(mut self):
         self.picking = True
@@ -164,16 +207,29 @@ struct FilePickerState(Copyable, Movable):
     def rows_styled(self) raises -> List[String]:
         """The rows drawn with the bubbles filepicker's default styles
         (huh leaves them in place unless a theme is applied to the picker)."""
-        var cursor_style = Style().foreground(color("212"))
-        var disabled_cursor = Style().foreground(color("247"))
-        var selected_style = Style().foreground(color("212")).bold(True)
-        var disabled_selected = Style().foreground(color("247"))
-        var dir_style = Style().foreground(color("99"))
-        var disabled_file = Style().foreground(color("243"))
-        var perm_style = Style().foreground(color("244"))
+        var cursor_style = self.st_cursor.copy()
+        var disabled_cursor = self.st_disabled_cursor.copy()
+        var selected_style = self.st_selected.copy()
+        var disabled_selected = self.st_disabled_selected.copy()
+        var dir_style = self.st_dir.copy()
+        var file_style = self.st_file.copy()
+        var disabled_file = self.st_disabled_file.copy()
+        var perm_style = self.st_permission.copy()
+        if not self.themed:
+            # bubbles filepicker DefaultStyles
+            cursor_style = Style().foreground(color("212"))
+            disabled_cursor = Style().foreground(color("247"))
+            selected_style = Style().foreground(color("212")).bold(True)
+            disabled_selected = Style().foreground(color("247"))
+            dir_style = Style().foreground(color("99"))
+            disabled_file = Style().foreground(color("243"))
+            perm_style = Style().foreground(color("244"))
         var cur = String(self.cursor_text.strip())
         var out = List[String]()
         var order = self._listing()
+        if self.themed and len(order) == 0:
+            out.append(self.st_empty.render("No files found."))
+            return out^
         for i in range(len(order)):
             var e = self.dirs[self.dir][order[i]].copy()
             var disabled = (not e.is_dir) and not self._allowed(e.name)
@@ -194,6 +250,8 @@ struct FilePickerState(Copyable, Movable):
                 name = dir_style.render(name)
             elif disabled:
                 name = disabled_file.render(name)
+            else:
+                name = file_style.render(name)
             var row = cursor_style.render(" ")
             if self.show_permissions:
                 row += " " + perm_style.render(e.mode)

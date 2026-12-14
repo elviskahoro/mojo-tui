@@ -536,23 +536,45 @@ struct Form(Movable):
             self.show_errors[gi] = v
 
     def set_height(mut self, h: Int):
-        """WithHeight: select fields get a viewport of the remaining rows
-        (the group footer takes one row beside the options)."""
+        """WithHeight (FORM-056): the group viewport is `h` minus the header
+        rows and the footer row; only select/multiselect fields whose natural
+        view is taller than it get a height (the rest stay natural)."""
         for gi in range(len(self.groups)):
+            var hdr = 0
+            if self.titles[gi] != "":
+                hdr += len(self.titles[gi].split("\n"))
+            if self.descriptions[gi] != "":
+                hdr += len(self.descriptions[gi].split("\n"))
+            var vh = h - 1 - hdr
             for fi in range(len(self.groups[gi])):
-                if self.groups[gi][fi].kind == FF_MULTI:
-                    var m = self.groups[gi][fi].copy()
-                    var mhead = (1 if m.title != "" else 0) + (
-                        1 if m.description != "" else 0
-                    )
-                    self.groups[gi][fi].multi.height = max(1, h - 1 - mhead)
-                if self.groups[gi][fi].kind == FF_SELECT:
-                    var f = self.groups[gi][fi].copy()
-                    var head = (1 if f.title != "" else 0) + (
-                        1 if f.description != "" else 0
-                    )
-                    self.groups[gi][fi].height = h - 1
-                    self.groups[gi][fi].select.height = max(1, h - 1 - head)
+                var kind = self.groups[gi][fi].kind
+                if kind != FF_MULTI and kind != FF_SELECT:
+                    continue
+                var nat = self.groups[gi][fi].copy()
+                nat.height = 0
+                if kind == FF_MULTI:
+                    nat.multi.height = 0
+                else:
+                    nat.select.height = len(nat.select.keys)
+                var natural = len(self._field_view(nat, False).lines)
+                var title = self.groups[gi][fi].title
+                var head = (1 if title != "" else 0) + (
+                    1 if self.groups[gi][fi].description != "" else 0
+                )
+                if natural > vh:
+                    if kind == FF_MULTI:
+                        self.groups[gi][fi].multi.height = max(1, vh - head)
+                    else:
+                        self.groups[gi][fi].height = vh
+                        self.groups[gi][fi].select.height = max(1, vh - head)
+                else:
+                    self.groups[gi][fi].height = 0
+                    if kind == FF_MULTI:
+                        self.groups[gi][fi].multi.height = 0
+                    else:
+                        self.groups[gi][fi].select.height = len(
+                            self.groups[gi][fi].select.keys
+                        )
 
     def set_width(mut self, w: Int):
         """WithWidth (FORM-007): fixes the width; resizes no longer apply."""
@@ -1095,11 +1117,13 @@ struct Form(Movable):
                 ta.focus()
             return text_view(st, f.title, f.description, ta)
         if f.kind == FF_FILE:
+            var fp = f.fp.copy()
+            fp.with_theme(Optional(t.focused.copy()))  # FORM-171
             return file_view(
                 st,
                 f.title,
                 f.description,
-                f.fp,
+                fp,
                 f.value() if not f.fp.picking else String(),
                 FILE_HEIGHT if f.fp.picking else 0,
                 width,

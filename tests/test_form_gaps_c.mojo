@@ -1,4 +1,4 @@
-"""FORM-170 (picker with_height) and FORM-228 (spinner init). FORM-056, 171,
+"""FORM-170 (picker with_height) and FORM-228 (spinner init). FORM-056 and 171 are covered in test_form_gaps_d.
 234 and 235 are not implemented yet (see issue #371)."""
 
 from std.testing import TestSuite, assert_equal, assert_false, assert_true

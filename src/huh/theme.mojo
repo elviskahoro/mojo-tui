@@ -40,6 +40,8 @@ struct FieldStyles(Copyable, Movable):
     var blurred_button: Style
     var note_title: Style
     var next: Style
+    var directory: Style
+    var file: Style
     var text_input: TextInputStyles
 
     def __init__(out self):
@@ -59,6 +61,8 @@ struct FieldStyles(Copyable, Movable):
         self.blurred_button = Style()
         self.note_title = Style()
         self.next = Style()
+        self.directory = Style()
+        self.file = Style()
         self.text_input = TextInputStyles()
 
 
@@ -125,6 +129,7 @@ def theme_charm(is_dark: Bool) raises -> Styles:
     f.select_selector = f.select_selector.foreground(color(fuchsia))
     f.option = Style().foreground(color(normal_fg))
     f.selected_option = Style().foreground(color(green))
+    f.directory = Style().foreground(color(indigo))
     f.unselected_option = Style().foreground(color(normal_fg))
     f.multi_select_selector = f.multi_select_selector.foreground(color(fuchsia))
     f.selected_prefix = (
@@ -171,6 +176,8 @@ def theme_dracula(is_dark: Bool) raises -> Styles:
     f.select_selector = f.select_selector.foreground(yellow)
     f.option = Style().foreground(foreground)
     f.multi_select_selector = f.multi_select_selector.foreground(yellow)
+    f.directory = Style().foreground(color("#bd93f9"))
+    f.file = Style().foreground(foreground)
     f.selected_option = Style().foreground(green)
     f.selected_prefix = f.selected_prefix.foreground(green)
     f.unselected_option = Style().foreground(foreground)
@@ -206,6 +213,7 @@ def theme_base16(is_dark: Bool) raises -> Styles:
     f.select_selector = f.select_selector.foreground(color("3"))
     f.option = Style().foreground(color("7"))
     f.multi_select_selector = f.multi_select_selector.foreground(color("3"))
+    f.directory = Style().foreground(color("6"))
     f.selected_option = Style().foreground(color("2"))
     f.selected_prefix = f.selected_prefix.foreground(color("2"))
     f.unselected_option = Style().foreground(color("7"))
@@ -251,6 +259,7 @@ def theme_catppuccin(is_dark: Bool) raises -> Styles:
     f.select_selector = f.select_selector.foreground(pink)
     f.option = Style().foreground(text)
     f.multi_select_selector = f.multi_select_selector.foreground(pink)
+    f.directory = Style().foreground(mauve)
     f.selected_option = Style().foreground(green)
     f.selected_prefix = f.selected_prefix.foreground(green)
     f.unselected_prefix = f.unselected_prefix.foreground(text)

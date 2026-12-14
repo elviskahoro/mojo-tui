@@ -42,6 +42,18 @@ def test_log_054_preformatted_message_no_fields() raises:
     assert_equal(l.output(), '{"level":"info","msg":"n=3"}\n')
 
 
+def test_log_054_logf() raises:
+    """LOG-054: logf formats then logs with no fields; filtered by level."""
+    var l = _json()
+    var a = List[String]()
+    a.append("x")
+    a.append("3")
+    l.logf(DEBUG, "dropped %s", a)
+    assert_equal(l.output(), "")
+    l.logf(INFO, "k=%s n=%d 100%% é", a)
+    assert_equal(l.output(), '{"level":"info","msg":"k=x n=3 100% é"}\n')
+
+
 def test_log_111_resolved_values() raises:
     """LOG-111: resolved LogValuer values encode as the plain value / group."""
     var l = _json()

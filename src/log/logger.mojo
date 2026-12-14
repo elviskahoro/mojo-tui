@@ -565,6 +565,18 @@ struct Logger(Copyable, Movable):
         self.log_at(level, msg, kvs, loc[0], loc[1])
 
     @always_inline
+    def logf(
+        mut self, level: Level, fmt: String, args: List[String] = List[String]()
+    ) raises:
+        """LOG-054: format first (`%s`/`%v`/`%d` take the next arg, `%%` is a
+        percent), then log the result as the message with no fields. The level
+        is checked before formatting (output-identical optimization)."""
+        if self.discard or level < self.level:
+            return
+        var loc = split_location(String(call_location()))
+        self.log_at(level, v_str(_sprintf(fmt, args)), List[Value](), loc[0], loc[1])
+
+    @always_inline
     def debug(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
         var loc = split_location(String(call_location()))
         self.log_at(DEBUG, v_str(msg), kvs, loc[0], loc[1])
@@ -815,3 +827,40 @@ struct Logger(Copyable, Movable):
             first = False
         out += "\n"
         return out^
+
+
+def _sprintf(fmt: String, args: List[String]) -> String:
+    """Minimal Go-style Sprintf over pre-stringified args."""
+    var out = String()
+    var b = fmt.as_bytes()
+    var i = 0
+    var k = 0
+    var n = len(b)
+    while i < n:
+        var c = b[i]
+        if c == 37 and i + 1 < n:  # '%'
+            var d = b[i + 1]
+            if d == 37:
+                out += "%"
+                i += 2
+                continue
+            if d == 115 or d == 118 or d == 100:  # s v d
+                if k < len(args):
+                    out += args[k]
+                else:
+                    out += "%!" + String(chr(Int(d))) + "(MISSING)"
+                k += 1
+                i += 2
+                continue
+        out += String(chr(Int(c))) if c < 128 else ""
+        if c >= 128:
+            # copy the whole multi-byte sequence
+            var j = i
+            var e = i + 1
+            while e < n and (b[e] & 0xC0) == 0x80:
+                e += 1
+            out += String(StringSlice(unsafe_from_utf8=b[j:e]))
+            i = e
+            continue
+        i += 1
+    return out
