@@ -206,3 +206,14 @@ workers, per the W0.2 pattern):
   (`lifecycle/lifecycle.json` rows RT-038..RT-041, RT-046 were ported
   here at the command-layer level; the end-to-end records need the
   Program).
+
+## RT-116 raw/query Cmds and RT-101 on_mouse (issue #369)
+
+- `RawCmd(seq)` is a Cmd leaf (`Cmd.raw`, `read_clipboard`, `set_clipboard`,
+  `request_*`). `Program._execute_cmd` queues it like `queue_raw` (flushed
+  before the next frame); the standalone `run_cmd` has no terminal and
+  ignores it.
+- `View.on_mouse` stays a string tag (no function-typed fields).
+  `Program.set_on_mouse(tag, cmd)` stamps the tag on every drawn view; on a
+  mouse message whose last flushed view carries the tag, the Cmd is executed
+  and the mouse message still reaches update (RT-101/RT-102).

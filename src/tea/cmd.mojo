@@ -48,6 +48,16 @@ from std.utils import Variant
 from tui.tea.ffi import now_ns, wall_ns
 from tui.tea.messages import Msg
 from tui.tea.queue import MsgQueue
+from tui.tea.terminal import (
+    set_clipboard_seq,
+    read_clipboard_seq,
+    request_background_color_seq,
+    request_foreground_color_seq,
+    request_cursor_color_seq,
+    request_cursor_position_seq,
+    request_terminal_version_seq,
+    request_capability_seq,
+)
 
 
 struct NoCmd(Copyable, Movable):
@@ -101,6 +111,16 @@ struct QuitCmd(Copyable, Movable):
 
 
 @fieldwise_init
+struct RawCmd(Copyable, Movable):
+    """Queue raw terminal output (RT-116 as a Cmd value): a query or other
+    escape sequence the Program writes before the next frame. Data only;
+    no terminal is touched until the Program executes it. The standalone
+    `run_cmd` executor has no terminal and ignores it."""
+
+    var seq: String
+
+
+@fieldwise_init
 struct GroupCmd(Copyable, Movable):
     """Begin-marker for a nested batch/sequence group (RT-040, RT-041).
 
@@ -132,6 +152,7 @@ struct BatchCmd[A: Copyable & Deinitable](Copyable, Movable):
             TickCmd,
             EveryCmd,
             QuitCmd,
+            RawCmd,
             GroupCmd,
             EndCmd,
         ]
@@ -150,6 +171,7 @@ struct SequenceCmd[A: Copyable & Deinitable](Copyable, Movable):
             TickCmd,
             EveryCmd,
             QuitCmd,
+            RawCmd,
             GroupCmd,
             EndCmd,
         ]
@@ -166,6 +188,7 @@ struct Cmd[A: Copyable & Deinitable](Copyable, Movable):
         TickCmd,
         EveryCmd,
         QuitCmd,
+        RawCmd,
         BatchCmd[Self.A],
         SequenceCmd[Self.A],
     ]
@@ -176,6 +199,7 @@ struct Cmd[A: Copyable & Deinitable](Copyable, Movable):
         TickCmd,
         EveryCmd,
         QuitCmd,
+        RawCmd,
         BatchCmd[Self.A],
         SequenceCmd[Self.A],
     ]
@@ -186,6 +210,7 @@ struct Cmd[A: Copyable & Deinitable](Copyable, Movable):
         TickCmd,
         EveryCmd,
         QuitCmd,
+        RawCmd,
         GroupCmd,
         EndCmd,
     ]
@@ -204,6 +229,9 @@ struct Cmd[A: Copyable & Deinitable](Copyable, Movable):
 
     def __init__(out self, var q: QuitCmd):
         self._v = Self.VariantOf(q^)
+
+    def __init__(out self, var r: RawCmd):
+        self._v = Self.VariantOf(r^)
 
     def __init__(out self, var b: BatchCmd[Self.A]):
         self._v = Self.VariantOf(b^)
@@ -225,6 +253,43 @@ struct Cmd[A: Copyable & Deinitable](Copyable, Movable):
     @staticmethod
     def quit(code: Int = 0) -> Cmd[Self.A]:
         return Cmd[Self.A](QuitCmd(code=code))
+
+    @staticmethod
+    def raw(seq: String) -> Cmd[Self.A]:
+        """RT-116: write `seq` to the terminal output (tea.Raw)."""
+        return Cmd[Self.A](RawCmd(seq=seq))
+
+    @staticmethod
+    def read_clipboard() -> Cmd[Self.A]:
+        return Self.raw(read_clipboard_seq())
+
+    @staticmethod
+    def set_clipboard(s: String) -> Cmd[Self.A]:
+        return Self.raw(set_clipboard_seq(s))
+
+    @staticmethod
+    def request_background_color() -> Cmd[Self.A]:
+        return Self.raw(request_background_color_seq())
+
+    @staticmethod
+    def request_foreground_color() -> Cmd[Self.A]:
+        return Self.raw(request_foreground_color_seq())
+
+    @staticmethod
+    def request_cursor_color() -> Cmd[Self.A]:
+        return Self.raw(request_cursor_color_seq())
+
+    @staticmethod
+    def request_cursor_position() -> Cmd[Self.A]:
+        return Self.raw(request_cursor_position_seq())
+
+    @staticmethod
+    def request_terminal_version() -> Cmd[Self.A]:
+        return Self.raw(request_terminal_version_seq())
+
+    @staticmethod
+    def request_capability(name: String) -> Cmd[Self.A]:
+        return Self.raw(request_capability_seq(name))
 
     @staticmethod
     def tick(delay_s: Float64) -> Cmd[Self.A]:
@@ -310,6 +375,10 @@ struct Cmd[A: Copyable & Deinitable](Copyable, Movable):
             var q = cmd^.take_quit()
             tokens.append(Self.Item(q^))
             return
+        if cmd.is_raw():
+            var r = cmd^.take_raw()
+            tokens.append(Self.Item(r^))
+            return
         var is_batch = cmd.is_batch()
         var marker = GroupCmd(is_batch=is_batch)
         tokens.append(Self.Item(marker^))
@@ -344,6 +413,9 @@ struct Cmd[A: Copyable & Deinitable](Copyable, Movable):
         if leaf.isa[QuitCmd]():
             var q = leaf^.unwrap[QuitCmd]()
             return Cmd[Self.A](q^)
+        if leaf.isa[RawCmd]():
+            var r = leaf^.unwrap[RawCmd]()
+            return Cmd[Self.A](r^)
         raise Error("Cmd.from_leaf on a group/end marker token")
 
     # ---- consuming accessors ----------------------------------------------
@@ -367,6 +439,11 @@ struct Cmd[A: Copyable & Deinitable](Copyable, Movable):
         if not self._v.isa[QuitCmd]():
             raise Error("Cmd.take_quit on a non-quit command")
         return self._v^.unwrap[QuitCmd]()
+
+    def take_raw(deinit self) raises -> RawCmd:
+        if not self._v.isa[RawCmd]():
+            raise Error("Cmd.take_raw on a non-raw command")
+        return self._v^.unwrap[RawCmd]()
 
     def take_batch(deinit self) raises -> BatchCmd[Self.A]:
         if not self._v.isa[BatchCmd[Self.A]]():
@@ -394,6 +471,14 @@ struct Cmd[A: Copyable & Deinitable](Copyable, Movable):
 
     def is_quit(self) -> Bool:
         return self._v.isa[QuitCmd]()
+
+    def is_raw(self) -> Bool:
+        return self._v.isa[RawCmd]()
+
+    def raw_seq(self) raises -> String:
+        if not self._v.isa[RawCmd]():
+            raise Error("Cmd.raw_seq on a non-raw command")
+        return self._v.unsafe_get[RawCmd]().seq
 
     def is_batch(self) -> Bool:
         return self._v.isa[BatchCmd[Self.A]]()
@@ -434,6 +519,8 @@ struct Cmd[A: Copyable & Deinitable](Copyable, Movable):
             return "every"
         if self.is_quit():
             return "quit"
+        if self.is_raw():
+            return "raw"
         if self.is_batch():
             return "batch"
         return "sequence"
@@ -461,6 +548,7 @@ def _shape_tokens[
             TickCmd,
             EveryCmd,
             QuitCmd,
+            RawCmd,
             GroupCmd,
             EndCmd,
         ]
@@ -496,6 +584,8 @@ def _shape_tokens[
             out = out + "tick"
         elif tok.isa[EveryCmd]():
             out = out + "every"
+        elif tok.isa[RawCmd]():
+            out = out + "raw"
         else:
             out = out + "quit"
         prev_was_open = False
@@ -559,6 +649,8 @@ def run_cmd[
         var q = cmd^.take_quit()
         _ = msg_queue[].push(Msg[A].quit(q.code))
         return
+    if cmd.is_raw():
+        return  # no terminal here; Program executes raw commands (RT-116)
     if cmd.is_tick():
         var t = cmd^.take_tick()
         _wait_monotonic_ns(t.deadline_ns)
@@ -587,6 +679,7 @@ def _run_items[
             TickCmd,
             EveryCmd,
             QuitCmd,
+            RawCmd,
             GroupCmd,
             EndCmd,
         ]
@@ -621,6 +714,7 @@ def _run_items[
                     TickCmd,
                     EveryCmd,
                     QuitCmd,
+                    RawCmd,
                     GroupCmd,
                     EndCmd,
                 ]

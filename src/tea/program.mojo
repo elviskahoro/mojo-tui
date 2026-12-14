@@ -460,6 +460,11 @@ struct Program[A: Copyable & Deinitable]:
     var _render_log: List[String]
     var _teardown_log: List[String]
 
+    # RT-101: View.on_mouse modelled as a string tag + a Cmd value (function
+    # values cannot be stored). Applied to every view drawn.
+    var _mouse_tag: String
+    var _mouse_cmd: Cmd[Self.A]
+
     def __init__(
         out self,
         var opts: ProgramOptions = ProgramOptions(),
@@ -520,6 +525,8 @@ struct Program[A: Copyable & Deinitable]:
 
         self._render_log = List[String]()
         self._teardown_log = List[String]()
+        self._mouse_tag = String()
+        self._mouse_cmd = Cmd[Self.A].none()
 
     def __deinit__(deinit self):
         # The reader thread may have been leaked (RT-029/RT-032): it only
@@ -774,6 +781,10 @@ struct Program[A: Copyable & Deinitable]:
             var e = cmd^.take_emit()
             _ = self._msgs.push(e.msg.copy())
             return
+        if cmd.is_raw():
+            # RT-116: Cmd-leaf query/raw commands queue like queue_raw.
+            self.queue_raw(cmd.raw_seq())
+            return
         if cmd.is_quit():
             var q = Msg[Self.A].quit(0)
             _ = self._msgs.push(q^)
@@ -926,7 +937,9 @@ struct Program[A: Copyable & Deinitable]:
         frame and the final one (closing) flush at once."""
         if not self._use_renderer:
             return
-        self._renderer.render(View(view))
+        var v = View(view)
+        v.on_mouse = self._mouse_tag.copy()
+        self._renderer.render(v^)
         if closing or immediate:
             _ = self._flush_frame(closing)
 
@@ -945,6 +958,16 @@ struct Program[A: Copyable & Deinitable]:
             self._ticker.fire(now, drew)
             if self._ticker.parked():
                 self._teardown_log.append("ticker-park")
+
+    def set_on_mouse(mut self, tag: String, var cmd: Cmd[Self.A]):
+        """RT-101: attach `View.OnMouse` to every view this Program draws.
+        The handler is the string `tag` plus the Cmd it yields; when a mouse
+        message arrives and the last flushed view carries `tag`, the Cmd is
+        executed and the mouse message still reaches update (upstream
+        order). An empty tag clears it. Call before `run` or from the loop
+        thread."""
+        self._mouse_tag = tag.copy()
+        self._mouse_cmd = cmd^
 
     def queue_raw(mut self, s: String):
         """RT-116: queue raw bytes/query sequences in the output buffer
@@ -1061,9 +1084,10 @@ struct Program[A: Copyable & Deinitable]:
             # RT-102: mouse events route through the last flushed view's
             # handler (never a pending, unflushed view).
             if self._use_renderer:
-                self._teardown_log.append(
-                    "mouse-handler " + self._renderer.mouse_handler()
-                )
+                var tag = self._renderer.mouse_handler()
+                self._teardown_log.append("mouse-handler " + tag)
+                if tag.byte_length() > 0 and tag == self._mouse_tag:
+                    self._execute_cmd(self._mouse_cmd.copy())
         elif msg.is_color_profile():
             var sys = msg^.take_system()
             var cp = sys^.unwrap[ColorProfileMsg]()

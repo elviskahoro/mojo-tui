@@ -348,5 +348,75 @@ def test_rt_116_activity_wakes_parked_ticker_in_loop() raises:
     assert_true("paste:late," in _joined(r[1]), "message still delivered")
 
 
+
+
+def test_rt_116_cmd_leaf_query_and_raw_commands() raises:
+    """RT-116: query/raw commands as Cmd values; executed by the Program
+    loop into the query buffer, ahead of the frame, in order."""
+    var c = Cmd[AppMsg].raw("\x1b[?9999h")
+    assert_equal(c.kind(), "raw")
+    assert_equal(Cmd[AppMsg].read_clipboard().raw_seq(), read_clipboard_seq())
+    var items = List[Cmd[AppMsg]]()
+    items.append(Cmd[AppMsg].read_clipboard())
+    items.append(Cmd[AppMsg].set_clipboard("hi"))
+    var b = Cmd[AppMsg].sequence(items^)
+    assert_equal(b.shape(), "seq[raw,raw]")
+
+    var opts = ProgramOptions()
+    opts.input_enabled = True
+    opts.render_output = True
+    opts.window_size = (20, 5)
+    opts.color_profile = PROFILE_ANSI
+    var environ = List[String]()
+    environ.append("TERM=xterm-256color")
+    opts.environ = environ^
+    var events = List[InputEvent]()
+    events.append(_quit())
+    opts.input_events = events^
+    var p = Program[AppMsg](opts^)
+    var res = p.run(
+        Optional[Model](Model(tags=List[String]())), _init_raw, _update, _view
+    )
+    assert_true(res.ok(), "graceful run")
+    var out = p.output()
+    var want = read_clipboard_seq() + set_clipboard_seq("hi")
+    assert_true(want in out, "raw cmds flushed in order")
+    # (init runs after the immediate first frame, so no ordering vs. it.)
+
+
+def _init_raw(mut m: Model) raises -> Cmd[AppMsg]:
+    var items = List[Cmd[AppMsg]]()
+    items.append(Cmd[AppMsg].read_clipboard())
+    items.append(Cmd[AppMsg].set_clipboard("hi"))
+    return Cmd[AppMsg].sequence(items^)
+
+
+def test_rt_101_on_mouse_tag_runs_cmd_then_update_sees_mouse() raises:
+    """RT-101: View.on_mouse as tag + Cmd: the Cmd result and the mouse
+    message both reach update."""
+    var opts = ProgramOptions()
+    opts.input_enabled = True
+    opts.render_output = True
+    opts.window_size = (20, 5)
+    opts.color_profile = PROFILE_ANSI
+    var environ = List[String]()
+    environ.append("TERM=xterm-256color")
+    opts.environ = environ^
+    var events = List[InputEvent]()
+    events.append(
+        InputEvent(kind=INPUT_MOUSE, a=3, b=4 | (1 << 16) | (MOUSE_PRESS << 24))
+    )
+    events.append(_quit())
+    opts.input_events = events^
+    var p = Program[AppMsg](opts^)
+    p.set_on_mouse("click", Cmd[AppMsg].emit(Msg[AppMsg].focus(True)))
+    var res = p.run(Optional[Model](Model(tags=List[String]())), _init, _update, _view)
+    assert_true(res.ok(), "graceful run")
+    var seen = _joined(res.model.value().tags.copy())
+    assert_true("mouse3,4b1a0," in seen, seen)
+    assert_true("focus," in seen, seen)
+    assert_true("mouse-handler click" in _joined(p.teardown_log()))
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
