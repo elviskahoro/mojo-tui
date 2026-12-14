@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9T71WAJ8TGPAESZHKB42A73",
+  "strategy": "manual-commit",
+  "branch": "worktree-agent-ad3dc7f949837a0d8",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "docs/decisions/w3-2-commands.md",
+    "src/tea/cmd.mojo",
+    "src/tea/program.mojo",
+    "tests/test_rt_program_render.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 18,
+    "cache_creation_tokens": 8202,
+    "cache_read_tokens": 484388,
+    "output_tokens": 2733,
+    "api_call_count": 7,
+    "subagent_tokens": {
+      "input_tokens": 22,
+      "cache_creation_tokens": 43055,
+      "cache_read_tokens": 822572,
+      "output_tokens": 4672,
+      "api_call_count": 11
+    }
+  },
+  "redaction": {
+    "replacements": 74,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 70,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 4,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
