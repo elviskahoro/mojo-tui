@@ -212,6 +212,22 @@ def test_cli_025_build_info() raises:
     assert_equal(resolve_version("v1", "", "v9.9", "0123456789"), "v1")
 
 
+def test_cli_194_cobra_usage_kind() raises:
+    """CLI-194: cobra sets ErrorKind.USAGE for pflag usage errors."""
+    var o = String()
+    var e = String()
+    var t = _app()
+    var ob = Sink.to_buffer()
+    var eb = Sink.to_buffer()
+    t.set_out(t.root(), ob)
+    t.set_err(t.root(), eb)
+    var args = List[String]()
+    args.append("--nope")
+    var res = execute_with[NoState, _hook](t, args, Settings())
+    assert_true(res.value().kind == ErrorKind.USAGE)
+    assert_true(res.value().is_usage())
+
+
 # ---- completion command ----------------------------------------------------
 
 

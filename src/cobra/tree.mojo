@@ -1194,9 +1194,10 @@ struct CommandTree[S: AppState](Movable):
             self.print(id, np[].flag_error_buf.text())
         if err != None:
             var wraps = err[].kind == FlagErrorKind.HELP
-            return Optional[CobraError](
-                CobraError(ErrorKind.FLAG_PARSE, err[].message(), wraps)
-            )
+            var kind = ErrorKind.FLAG_PARSE
+            if err[].is_usage_error():
+                kind = ErrorKind.USAGE
+            return Optional[CobraError](CobraError(kind, err[].message(), wraps))
         return Optional[CobraError](None)
 
     def args_len_at_dash(mut self, id: CommandId) raises -> Int:

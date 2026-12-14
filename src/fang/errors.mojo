@@ -151,18 +151,13 @@ def _wrap_line(line: String, width: Int) -> List[String]:
 
 
 def is_usage_failure(err: CobraError) -> Bool:
-    """CLI-194: unknown-command and invalid-argument parser errors are
-    usage errors by kind; flag-parse errors (which also include non-usage
-    texts such as "bad flag syntax") and user-raised errors fall back to the
-    message prefix. (tui.cobra has no dedicated `ErrorKind.USAGE`, and
-    src/cobra is outside this task's scope, so the kinds that carry the
-    usage messages play that role.)"""
-    if (
-        err.kind == ErrorKind.UNKNOWN_COMMAND
-        or err.kind == ErrorKind.INVALID_ARGUMENT
-    ):
+    """CLI-194: usage errors by kind (`ErrorKind.USAGE`, unknown command,
+    invalid argument); user-raised errors fall back to the message prefix."""
+    if err.is_usage():
         return True
-    return is_usage_error(err.message)
+    if err.kind == ErrorKind.USER:
+        return is_usage_error(err.message)
+    return False
 
 
 def render_error(message: String, width: Int) -> String:

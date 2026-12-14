@@ -89,17 +89,46 @@ struct HuhSpinner(Copyable, Movable):
     var frames: FrameSpinner
     var title: String
     var dark: Bool
+    var output_fd: Int  # FORM-235: stdout by default
+    var input_fd: Int  # FORM-235: stdin by default
 
     def __init__(out self) raises:
         self.frames = FrameSpinner(dot(), Style().foreground(color("#F780E2")))
         self.title = DEFAULT_TITLE
         self.dark = False
+        self.output_fd = 1
+        self.input_fd = 0
 
     def init_plan(self, has_action: Bool) -> SpinnerInit:
         """FORM-228: `init` requests the background colour, starts ticking
         and runs the action (yielding `done{err}`); without an action that
         Cmd yields nothing."""
         return SpinnerInit(has_action)
+
+    def with_output(mut self, fd: Int):
+        """FORM-235: the output stream, for both accessible and TUI mode."""
+        self.output_fd = fd
+
+    def with_input(mut self, fd: Int):
+        """FORM-235: the input stream, for both accessible and TUI mode."""
+        self.input_fd = fd
+
+    def accessible_blocks(
+        self, has_context: Bool, context_error: String, has_action: Bool
+    ) -> Bool:
+        """FORM-234: an accessible run with a context but no action blocks
+        until the context is cancelled (`context_error` is its current
+        state; empty means still live)."""
+        return has_context and not has_action and context_error == ""
+
+    def finish_blocked(
+        self, mut out: String, cancel_error: String
+    ) raises -> String:
+        """FORM-234: the context was cancelled while the accessible run was
+        blocked: the static line was written and the cancellation is
+        returned."""
+        out += self.accessible_output()
+        return cancel_error
 
     def set_type(mut self, kind: Int) raises:
         self.frames = FrameSpinner(

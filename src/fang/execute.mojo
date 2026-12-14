@@ -8,6 +8,7 @@ stored closures). Errors go through `render_error` to the root's stderr.
 
 from std.memory import ArcPointer
 from std.os import getenv
+from std.sys.defines import get_defined_string, is_defined
 
 from tui.cobra import (
     AppState,
@@ -69,8 +70,14 @@ struct Settings(Copyable, Movable):
         self.commit = String()
         self.without_version = False
         self.without_completions = False
+        # CLI-025: build info from compile-time defines (-D CHARM_VERSION=...,
+        # -D CHARM_COMMIT=...); no defines means no build info.
         self.build_version = String()
         self.build_commit = String()
+        comptime if is_defined["CHARM_VERSION"]():
+            self.build_version = String(get_defined_string["CHARM_VERSION"]())
+        comptime if is_defined["CHARM_COMMIT"]():
+            self.build_commit = String(get_defined_string["CHARM_COMMIT"]())
         self.sections = List[HelpSection]()
         self.error_template = String()
         self.notify_signals = List[Int]()

@@ -20,6 +20,13 @@ return self.style.render(f)
 
 Found porting the spinner (`src/bubbles/spinner.mojo`).
 
+### `Optional[Styles]` crashes the JIT; struct default args OOM the compiler
+
+An `Optional[Styles]` (large struct payload) crashes under `mojo run` at
+runtime, and a struct-valued default argument (`p: Painter = Painter()`) makes
+the compiler run out of memory. Pass the struct explicitly (a bool + value
+pair, or an overload) instead of an Optional or a default instance.
+
 ### Values are destroyed right after their last use
 
 If you hand a raw pointer to a value (a `Program` control block, a

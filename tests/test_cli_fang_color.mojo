@@ -183,7 +183,9 @@ def test_cli_194_usage_failure_by_kind_and_prefix() raises:
     assert_true(is_usage_failure(CobraError(ErrorKind.UNKNOWN_COMMAND, "whatever")))
     assert_true(is_usage_failure(CobraError(ErrorKind.INVALID_ARGUMENT, "whatever")))
     assert_true(is_usage_failure(CobraError(ErrorKind.USER, "unknown flag: --x")))
-    assert_true(
+    assert_true(is_usage_failure(CobraError(ErrorKind.USAGE, "whatever")))
+    # By kind, not prefix: a FLAG_PARSE error is not a usage error.
+    assert_false(
         is_usage_failure(CobraError(ErrorKind.FLAG_PARSE, "flag needs an argument: --x"))
     )
     assert_false(is_usage_failure(CobraError(ErrorKind.USER, "boom")))

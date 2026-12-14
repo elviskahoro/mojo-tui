@@ -2,7 +2,7 @@
 (raw ANSI goldens: all 12 types on light and dark backgrounds, the default
 view, an empty title and the accessible output)."""
 
-from std.testing import TestSuite, assert_equal
+from std.testing import TestSuite, assert_equal, assert_true, assert_false
 
 from tui.huh.spinner import (
     HuhSpinner,
@@ -122,6 +122,30 @@ def test_form_229_231_run_outcomes() raises:
     var out2 = String()
     assert_equal(f.run_accessible(out2, True, "", True, "boom"), "boom")
     assert_equal(out2, _golden("accessible_action_error.golden"))
+
+
+def test_form_234_blocks_until_cancelled() raises:
+    """FORM-234: context without action blocks until cancelled."""
+    var s = HuhSpinner()
+    s.set_title("Working...")
+    assert_true(s.accessible_blocks(True, "", False))
+    assert_false(s.accessible_blocks(True, "context canceled", False))
+    assert_false(s.accessible_blocks(True, "", True))
+    assert_false(s.accessible_blocks(False, "", False))
+    var out = String()
+    assert_equal(s.finish_blocked(out, "context canceled"), "context canceled")
+    assert_equal(out, _golden("accessible_action.golden"))
+
+
+def test_form_235_streams() raises:
+    """FORM-235: accessible defaults are stdout/stdin; with_* override."""
+    var s = HuhSpinner()
+    assert_equal(s.output_fd, 1)
+    assert_equal(s.input_fd, 0)
+    s.with_output(2)
+    s.with_input(5)
+    assert_equal(s.output_fd, 2)
+    assert_equal(s.input_fd, 5)
 
 
 def main() raises:

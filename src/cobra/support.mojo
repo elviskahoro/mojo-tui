@@ -231,6 +231,8 @@ struct ErrorKind(Copyable, ImplicitlyCopyable, Movable):
     comptime FLAG_GROUP = ErrorKind(8)
     comptime TEMPLATE_UNSUPPORTED = ErrorKind(9)
     comptime NIL_COMMAND = ErrorKind(10)
+    # CLI-194: parser usage errors (unknown/invalid flag, missing flag value).
+    comptime USAGE = ErrorKind(11)
 
     def __eq__(self, other: ErrorKind) -> Bool:
         return self._v == other._v
@@ -250,6 +252,15 @@ struct CobraError(Copyable, ImplicitlyCopyable, Movable):
 
     def is_help(self) -> Bool:
         return self.kind == ErrorKind.HELP_REQUESTED or self.wraps_help
+
+    def is_usage(self) -> Bool:
+        """CLI-194: a usage error by kind (flag usage errors, unknown
+        command, invalid argument)."""
+        return (
+            self.kind == ErrorKind.USAGE
+            or self.kind == ErrorKind.UNKNOWN_COMMAND
+            or self.kind == ErrorKind.INVALID_ARGUMENT
+        )
 
     def __str__(self) -> String:
         return self.message
