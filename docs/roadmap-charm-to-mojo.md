@@ -107,6 +107,8 @@ later; PNG needs rasterisation, defer) → `pop` (SMTP/Resend: needs TLS, check 
 libs or shell out) → `vhs` (needs pty, headless terminal `x/vt`, ffmpeg, a browser
 for rendering; heaviest, last).
 
+Decisions for glamour, pop and vhs: `docs/decisions/D18-heavy-deps-glamour-pop-vhs.md`.
+
 **P5 — Tier E, parked.** `wish`/`wishlist` need an SSH server/client and crypto;
 revisit only if Mojo gets an SSH story or we bind `libssh` via FFI. `crush` is
 an application with LLM/MCP/LSP/SQL dependencies, not a library to mirror.
