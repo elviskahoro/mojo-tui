@@ -28,7 +28,7 @@ docs/decisions/w3-1-program-lifecycle.md):
 """
 
 from std.collections import List
-from std.ffi import external_call, c_int
+from std.ffi import external_call, c_int, c_uint
 from std.memory import Pointer, stack_allocation, Allocation, alloc, dealloc, Layout
 from std.sys import size_of
 
@@ -52,6 +52,18 @@ comptime INPUT_FOCUS = 5  # a = 1 focused / 0 blurred
 comptime INPUT_MOUSE = 6
 comptime INPUT_CURSOR_POSITION = 7  # a = x, b = y
 comptime INPUT_KEYBOARD_ENHANCEMENTS = 8  # a = flags
+# String-carrying events: `a` indexes `ProgramOptions.input_texts`.
+comptime INPUT_PASTE = 9  # a = text
+comptime INPUT_CLIPBOARD = 10  # a = text, b = selection byte ('c' / 'p')
+comptime INPUT_BACKGROUND_COLOR = 11  # a = 0xRRGGBB
+comptime INPUT_FOREGROUND_COLOR = 12  # a = 0xRRGGBB
+comptime INPUT_CURSOR_COLOR = 13  # a = 0xRRGGBB
+comptime INPUT_CAPABILITY = 14  # a = text
+comptime INPUT_TERMINAL_VERSION = 15  # a = text
+comptime INPUT_PROGRAM_STATUS_SUPPORT = 16  # a = 1 supported / 0 not
+# Reader-side pause (not delivered): a = milliseconds. Lets scripted runs
+# span real frame ticks (RT-116 parking tests).
+comptime INPUT_DELAY = 17
 
 # Reader modes.
 comptime INPUT_MODE_SCRIPT = 0  # deliver events, then block until cancel
@@ -152,6 +164,13 @@ def tea_input_entry(arg: SlotsPtr) -> SlotsPtr:
         var kind = Int(words[unsafe_offset=INPUT_CTX_HEADER_WORDS + 3 * i])
         var a = Int(words[unsafe_offset=INPUT_CTX_HEADER_WORDS + 3 * i + 1])
         var b = Int(words[unsafe_offset=INPUT_CTX_HEADER_WORDS + 3 * i + 2])
+        if kind == INPUT_DELAY:
+            var left = a
+            while left > 0:
+                var chunk = min(left, 100)
+                _ = external_call["usleep", c_int](c_uint(chunk * 1000))
+                left -= chunk
+            continue
         var ev = InputEvent(kind=kind, a=a, b=b)
         _ = q[].push(ev^)
         delivered += 1

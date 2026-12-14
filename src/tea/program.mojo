@@ -46,6 +46,7 @@ from std.sys import size_of
 from std.time import sleep
 from std.utils import Variant
 
+from tui.tea.ticker import FrameTicker
 from tui.tea.cmd import Cmd, NoCmd, EmitCmd, TickCmd, EveryCmd, QuitCmd, GroupCmd, EndCmd
 from tui.tea.error import (
     RunError,
@@ -72,6 +73,14 @@ from tui.tea.input import (
     INPUT_MOUSE,
     INPUT_CURSOR_POSITION,
     INPUT_KEYBOARD_ENHANCEMENTS,
+    INPUT_PASTE,
+    INPUT_CLIPBOARD,
+    INPUT_BACKGROUND_COLOR,
+    INPUT_FOREGROUND_COLOR,
+    INPUT_CURSOR_COLOR,
+    INPUT_CAPABILITY,
+    INPUT_TERMINAL_VERSION,
+    INPUT_PROGRAM_STATUS_SUPPORT,
     INPUT_MODE_SCRIPT,
     INPUT_MODE_STUCK,
     INPUT_CTX_HEADER_WORDS,
@@ -82,7 +91,22 @@ from tui.tea.messages import (
     Msg,
     ColorProfileMsg,
     ModeReportMsg,
+    CapabilityMsg,
+    profile_after_capability,
     is_plausible_window_size,
+)
+from tui.tea.terminal import (
+    set_clipboard_seq,
+    set_primary_clipboard_seq,
+    read_clipboard_seq,
+    read_primary_clipboard_seq,
+    request_background_color_seq,
+    request_foreground_color_seq,
+    request_cursor_color_seq,
+    request_cursor_position_seq,
+    request_terminal_version_seq,
+    request_capability_seq,
+    request_program_status_support_seq,
 )
 from tui.tea.renderer import CursedRenderer, View
 from tui.tea.queue import MsgQueue
@@ -322,6 +346,9 @@ struct ProgramOptions(Copyable, Movable):
     - `input_events` / `input_error_texts` / `input_stuck`: the scripted
       reader (src/tea/input.mojo). `input_stuck` makes the reader ignore
       cancellation (RT-032's timeout case).
+    - `input_texts`: string payloads of the string-carrying scripted events
+      (paste, clipboard, capability, version); the event's `a` indexes it.
+    - `fps`: renderer frame rate (RT-089 clamp; 0 = default 60).
     - `render_output`: drive a CursedRenderer with every view and capture its
       bytes in memory (RT-160, non-tty); read them with `Program.output()`.
     - `cancel_token`: external cancellation (RT-025/RT-027/RT-028), as
@@ -334,6 +361,8 @@ struct ProgramOptions(Copyable, Movable):
     var input_enabled: Bool
     var input_events: List[InputEvent]
     var input_error_texts: List[String]
+    var input_texts: List[String]
+    var fps: Int
     var input_stuck: Bool
     var cancel_token: Optional[CtrlPtr]
     var render_output: Bool
@@ -346,6 +375,8 @@ struct ProgramOptions(Copyable, Movable):
         self.input_enabled = False
         self.input_events = List[InputEvent]()
         self.input_error_texts = List[String]()
+        self.input_texts = List[String]()
+        self.fps = 0
         self.input_stuck = False
         self.cancel_token = Optional[CtrlPtr](None)
 
@@ -400,10 +431,15 @@ struct Program[A: Copyable & Deinitable]:
     var _environ: List[String]
     var _window_size: Tuple[Int, Int]
     var _profile: Int
+    var _profile_now: Int
     var _input_enabled: Bool
     var _external_cancel: Optional[CtrlPtr]
     var _use_renderer: Bool
     var _renderer: CursedRenderer
+    var _ticker: FrameTicker
+    var _fps: Int
+    var _query_buf: String
+    var _input_texts: List[String]
 
     # Scripted input driver (concrete; see src/tea/input.mojo).
     var _input_queue: MsgQueue[InputEvent]
@@ -448,10 +484,16 @@ struct Program[A: Copyable & Deinitable]:
         self._environ = environ^
         self._window_size = opts.window_size
         self._profile = opts.color_profile
+        self._profile_now = 0
         self._input_enabled = opts.input_enabled
         self._external_cancel = opts.cancel_token
         self._use_renderer = opts.render_output
+        self._fps = opts.fps
         self._renderer = CursedRenderer()
+        var fps = opts.fps
+        self._ticker = FrameTicker(fps)
+        self._query_buf = String()
+        self._input_texts = opts.input_texts.copy()
 
         self._input_queue = MsgQueue[InputEvent](256)
         self._input_events = input_events^
@@ -695,6 +737,9 @@ struct Program[A: Copyable & Deinitable]:
         if graceful:
             if self._use_renderer:
                 try:
+                    # RT-116: the query buffer is flushed on restore.
+                    self._renderer.w_out += self._query_buf
+                    self._query_buf = String()
                     self._renderer.close()
                 except:
                     pass
@@ -824,18 +869,122 @@ struct Program[A: Copyable & Deinitable]:
         elif ev.kind == INPUT_KEYBOARD_ENHANCEMENTS:
             var m = Msg[Self.A].keyboard_enhancements(ev.a)
             _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_PASTE:
+            var m = Msg[Self.A].paste(self._text(ev.a))
+            _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_CLIPBOARD:
+            var sel = String("c")
+            if ev.b == 112:
+                sel = String("p")
+            var m = Msg[Self.A].clipboard(self._text(ev.a), sel^)
+            _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_BACKGROUND_COLOR:
+            var m = Msg[Self.A].background_color(
+                (ev.a >> 16) & 0xFF, (ev.a >> 8) & 0xFF, ev.a & 0xFF
+            )
+            _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_FOREGROUND_COLOR:
+            var m = Msg[Self.A].foreground_color(
+                (ev.a >> 16) & 0xFF, (ev.a >> 8) & 0xFF, ev.a & 0xFF
+            )
+            _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_CURSOR_COLOR:
+            var m = Msg[Self.A].cursor_color(
+                (ev.a >> 16) & 0xFF, (ev.a >> 8) & 0xFF, ev.a & 0xFF
+            )
+            _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_CAPABILITY:
+            var m = Msg[Self.A].capability(self._text(ev.a))
+            _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_TERMINAL_VERSION:
+            var m = Msg[Self.A].terminal_version(self._text(ev.a))
+            _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_PROGRAM_STATUS_SUPPORT:
+            var m = Msg[Self.A].program_status_support(ev.a != 0)
+            _ = self._msgs.push(m^)
         else:
             # INPUT_ERROR: the reader died; ev.a is the error-text index.
             self._read_error_idx = ev.a
             self._pending_read_error = True
 
-    def _draw(mut self, view: String, closing: Bool) raises:
-        """Hand the view to the cursed renderer and flush it (the frame
-        tick is collapsed into the loop in this scripted runtime)."""
+    def _text(self, idx: Int) -> String:
+        if idx >= 0 and idx < len(self._input_texts):
+            return self._input_texts[idx].copy()
+        return String()
+
+    def _flush_frame(mut self, closing: Bool) raises -> Bool:
+        """One frame tick (RT-150): the query/raw buffer goes out first,
+        then the renderer flushes; returns whether the renderer drew."""
+        if len(self._query_buf.bytes()) > 0:
+            self._renderer.w_out += self._query_buf
+            self._query_buf = String()
+        return self._renderer.flush(closing)
+
+    def _draw(mut self, view: String, closing: Bool, immediate: Bool = False) raises:
+        """Hand the view to the cursed renderer (RT-118: render only
+        stores). The frame ticker flushes it on the next tick; the first
+        frame and the final one (closing) flush at once."""
         if not self._use_renderer:
             return
         self._renderer.render(View(view))
-        _ = self._renderer.flush(closing)
+        if closing or immediate:
+            _ = self._flush_frame(closing)
+
+    def _pump_ticker(mut self) raises:
+        """Advance the frame ticker with the real clock (RT-150..RT-153):
+        a wake resumes a parked ticker realigned to its frame boundaries;
+        a due tick flushes queries then the renderer."""
+        if not self._use_renderer:
+            return
+        var now = now_ns()
+        if self._ticker.wake_pending():
+            self._ticker.resume(now)
+            self._teardown_log.append("ticker-resume")
+        elif self._ticker.due(now):
+            var drew = self._flush_frame(False)
+            self._ticker.fire(now, drew)
+            if self._ticker.parked():
+                self._teardown_log.append("ticker-park")
+
+    def queue_raw(mut self, s: String):
+        """RT-116: queue raw bytes/query sequences in the output buffer
+        (flushed on the next render tick and on restore) and wake a parked
+        renderer. Call from the loop thread (or before `run`)."""
+        self._query_buf += s
+        self._ticker.wake()
+
+    def request_background_color(mut self):
+        self.queue_raw(request_background_color_seq())
+
+    def request_foreground_color(mut self):
+        self.queue_raw(request_foreground_color_seq())
+
+    def request_cursor_color(mut self):
+        self.queue_raw(request_cursor_color_seq())
+
+    def request_cursor_position(mut self):
+        self.queue_raw(request_cursor_position_seq())
+
+    def request_terminal_version(mut self):
+        self.queue_raw(request_terminal_version_seq())
+
+    def request_capability(mut self, name: String):
+        self.queue_raw(request_capability_seq(name))
+
+    def request_program_status_support(mut self):
+        self.queue_raw(request_program_status_support_seq())
+
+    def read_clipboard(mut self):
+        self.queue_raw(read_clipboard_seq())
+
+    def read_primary_clipboard(mut self):
+        self.queue_raw(read_primary_clipboard_seq())
+
+    def set_clipboard(mut self, s: String):
+        self.queue_raw(set_clipboard_seq(s))
+
+    def set_primary_clipboard(mut self, s: String):
+        self.queue_raw(set_primary_clipboard_seq(s))
 
     def output(mut self) -> String:
         """Bytes the cursed renderer wrote so far (RT-160; empty unless
@@ -919,11 +1068,23 @@ struct Program[A: Copyable & Deinitable]:
             var sys = msg^.take_system()
             var cp = sys^.unwrap[ColorProfileMsg]()
             self._teardown_log.append("profile " + String(cp.profile))
+            self._profile_now = cp.profile
             if self._use_renderer:
                 # RT-107: the renderer's profile updates before update.
                 self._renderer.set_color_profile(cp.profile)
             var cpm = Msg[Self.A].color_profile(cp.profile)
             msg = cpm^
+        # RT-152: any processed message is activity that wakes a parked
+        # renderer.
+        self._ticker.wake()
+        # RT-103: a capability reply "RGB"/"Tc" upgrades the profile.
+        if msg.is_capability():
+            var cap = msg.copy().take_system().unwrap[CapabilityMsg]()
+            var upgraded = profile_after_capability(self._profile_now, cap.content)
+            if upgraded != self._profile_now:
+                self._profile_now = upgraded
+                var cpm = Msg[Self.A].color_profile(upgraded)
+                _ = self._msgs.push(cpm^)
         # RT-006/RT-005: deliver, then view after every update.
         var cmd = update_fn(model, msg^)
         self._execute_cmd(cmd^)
@@ -998,6 +1159,7 @@ struct Program[A: Copyable & Deinitable]:
             self._renderer.set_no_input(True)
             self._renderer.set_optimizations(False, False, True)
             self._renderer.start()
+            self._ticker = FrameTicker(self._fps, now_ns())
         if self._input_enabled:
             self._spawn_reader()
 
@@ -1006,6 +1168,7 @@ struct Program[A: Copyable & Deinitable]:
         var profile = self._profile
         if profile == 0:
             profile = detect_color_profile(_term_environ(self._environ.copy()), False)
+        self._profile_now = profile
         _ = self._msgs.push(Msg[Self.A].color_profile(profile))
         _ = self._msgs.push(
             Msg[Self.A].window(self._window_size[0], self._window_size[1])
@@ -1019,7 +1182,7 @@ struct Program[A: Copyable & Deinitable]:
 
         # RT-003: the initial view renders once, before any message.
         var initial_view = view_fn(m)
-        self._draw(initial_view, False)
+        self._draw(initial_view, False, True)
         self._render_log.append(initial_view^)
 
         # RT-019: quit during initialization -> graceful return.
@@ -1052,6 +1215,7 @@ struct Program[A: Copyable & Deinitable]:
                     var qm = Msg[Self.A].quit(0)
                     _ = self._msgs.push(qm^)
                 self._drain_input()
+                self._pump_ticker()
                 var maybe = self._msgs.try_pop()
                 if maybe is not None:
                     var msg = maybe.value().copy()

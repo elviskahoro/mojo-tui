@@ -195,6 +195,86 @@ comptime MOUSE_WHEEL = 3
 
 
 @fieldwise_init
+struct PasteMsg(Copyable, Movable):
+    """Bracketed-paste content (RT-100)."""
+
+    var content: String
+
+
+@fieldwise_init
+struct ClipboardMsg(Copyable, Movable):
+    """An OSC 52 clipboard reply (RT-110): `selection` is 'c' (system) or
+    'p' (primary)."""
+
+    var content: String
+    var selection: String
+
+
+def _rgb_is_dark(r: Int, g: Int, b: Int) -> Bool:
+    """HSL lightness < 0.5 (TERM-088 / RT-111)."""
+    var ma = max(r, max(g, b))
+    var mi = min(r, min(g, b))
+    return Float64(ma + mi) / 510.0 < 0.5
+
+
+@fieldwise_init
+struct BackgroundColorMsg(Copyable, Movable):
+    """OSC 11 reply (RT-111)."""
+
+    var r: Int
+    var g: Int
+    var b: Int
+
+    def is_dark(self) -> Bool:
+        return _rgb_is_dark(self.r, self.g, self.b)
+
+
+@fieldwise_init
+struct ForegroundColorMsg(Copyable, Movable):
+    """OSC 10 reply (RT-111)."""
+
+    var r: Int
+    var g: Int
+    var b: Int
+
+    def is_dark(self) -> Bool:
+        return _rgb_is_dark(self.r, self.g, self.b)
+
+
+@fieldwise_init
+struct CursorColorMsg(Copyable, Movable):
+    """OSC 12 reply (RT-111)."""
+
+    var r: Int
+    var g: Int
+    var b: Int
+
+    def is_dark(self) -> Bool:
+        return _rgb_is_dark(self.r, self.g, self.b)
+
+
+@fieldwise_init
+struct CapabilityMsg(Copyable, Movable):
+    """An XTGETTCAP reply (RT-114)."""
+
+    var content: String
+
+
+@fieldwise_init
+struct TerminalVersionMsg(Copyable, Movable):
+    """An XTVERSION reply (RT-113)."""
+
+    var name: String
+
+
+@fieldwise_init
+struct ProgramStatusSupportMsg(Copyable, Movable):
+    """An OSC 7501 support reply (RT-115)."""
+
+    var supported: Bool
+
+
+@fieldwise_init
 struct SuspendMsg(Copyable, Movable):
     """Ask the program to suspend (RT-061); POSIX-only — on a platform
     without suspend it is ignored (RT-062, vacuous in this port)."""
@@ -224,6 +304,14 @@ comptime SystemMsg = Variant[
     MouseMsg,
     CursorPositionMsg,
     KeyboardEnhancementsMsg,
+    PasteMsg,
+    ClipboardMsg,
+    BackgroundColorMsg,
+    ForegroundColorMsg,
+    CursorColorMsg,
+    CapabilityMsg,
+    TerminalVersionMsg,
+    ProgramStatusSupportMsg,
 ]
 
 
@@ -292,6 +380,42 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
     @staticmethod
     def keyboard_enhancements(flags: Int) -> Msg[Self.A]:
         return Msg[Self.A](SystemMsg(KeyboardEnhancementsMsg(flags=flags)))
+
+    @staticmethod
+    def paste(var content: String) -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(PasteMsg(content=content^)))
+
+    @staticmethod
+    def clipboard(var content: String, var selection: String) -> Msg[Self.A]:
+        return Msg[Self.A](
+            SystemMsg(ClipboardMsg(content=content^, selection=selection^))
+        )
+
+    @staticmethod
+    def background_color(r: Int, g: Int, b: Int) -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(BackgroundColorMsg(r=r, g=g, b=b)))
+
+    @staticmethod
+    def foreground_color(r: Int, g: Int, b: Int) -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(ForegroundColorMsg(r=r, g=g, b=b)))
+
+    @staticmethod
+    def cursor_color(r: Int, g: Int, b: Int) -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(CursorColorMsg(r=r, g=g, b=b)))
+
+    @staticmethod
+    def capability(var content: String) -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(CapabilityMsg(content=content^)))
+
+    @staticmethod
+    def terminal_version(var name: String) -> Msg[Self.A]:
+        return Msg[Self.A](SystemMsg(TerminalVersionMsg(name=name^)))
+
+    @staticmethod
+    def program_status_support(supported: Bool) -> Msg[Self.A]:
+        return Msg[Self.A](
+            SystemMsg(ProgramStatusSupportMsg(supported=supported))
+        )
 
     @staticmethod
     def env(var environ: List[String]) -> Msg[Self.A]:
@@ -378,6 +502,46 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
         if not self._v.isa[SystemMsg]():
             return False
         return self._v.unsafe_get[SystemMsg]().isa[KeyboardEnhancementsMsg]()
+
+    def is_paste(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[PasteMsg]()
+
+    def is_clipboard(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[ClipboardMsg]()
+
+    def is_background_color(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[BackgroundColorMsg]()
+
+    def is_foreground_color(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[ForegroundColorMsg]()
+
+    def is_cursor_color(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[CursorColorMsg]()
+
+    def is_capability(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[CapabilityMsg]()
+
+    def is_terminal_version(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[TerminalVersionMsg]()
+
+    def is_program_status_support(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[ProgramStatusSupportMsg]()
 
     def is_env(self) -> Bool:
         if not self._v.isa[SystemMsg]():
