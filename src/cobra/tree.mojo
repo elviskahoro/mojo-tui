@@ -95,6 +95,24 @@ comptime SLOT_POST = 3
 comptime SLOT_PPOST = 4
 comptime SLOT_HELP = 5
 comptime SLOT_USAGE = 6
+
+# Storable help/usage callback kinds (#125): data, not function values.
+comptime CMD_FN_NONE = 0  # no data callback: tag hook, else default renderer
+comptime CMD_FN_TEXT = 1  # print fixed text
+comptime CMD_FN_SILENT = 2  # print nothing
+
+
+struct CommandFn(Copyable, Movable):
+    """A storable help/usage callback: `{kind, text}` (D-w0-3)."""
+
+    var kind: Int
+    var text: String
+
+    def __init__(out self, kind: Int = CMD_FN_NONE, text: String = ""):
+        self.kind = kind
+        self.text = text
+
+
 comptime SLOT_ARGS = 7  # COB-141: custom positional-args rule
 
 # Reserved hook tags for the library-owned commands. A user tag equal to
@@ -259,6 +277,8 @@ struct Node[S: AppState](Movable):
     var help_fn: String  # tag; "" = default renderer
     var flag_comp: Dict[String, String]  # flag name -> completion tag (COB-296)
     var usage_fn: String
+    var help_data: CommandFn
+    var usage_data: CommandFn
     var help_template: Optional[String]
     var usage_template: Optional[String]
     var version_template: Optional[String]
@@ -294,6 +314,8 @@ struct Node[S: AppState](Movable):
         self.help_fn = ""
         self.flag_comp = Dict[String, String]()
         self.usage_fn = ""
+        self.help_data = CommandFn()
+        self.usage_data = CommandFn()
         self.help_template = Optional[String](None)
         self.usage_template = Optional[String](None)
         self.version_template = Optional[String](None)
@@ -873,6 +895,16 @@ struct CommandTree[S: AppState](Movable):
     def set_usage_fn_tag(mut self, id: CommandId, tag: String) raises:
         var np = self.node(id)
         np[].usage_fn = tag
+
+    def set_help_fn(mut self, id: CommandId, f: CommandFn) raises:
+        """Install a storable help callback (inherited like the tag)."""
+        var np = self.node(id)
+        np[].help_data = CommandFn(f.kind, f.text)
+
+    def set_usage_fn(mut self, id: CommandId, f: CommandFn) raises:
+        """Install a storable usage callback (inherited like the tag)."""
+        var np = self.node(id)
+        np[].usage_data = CommandFn(f.kind, f.text)
 
     def set_flag_error_fn_tag(mut self, id: CommandId, tag: String) raises:
         var np = self.node(id)
@@ -2120,6 +2152,11 @@ struct CommandTree[S: AppState](Movable):
         var cur = id
         while True:
             var np = self.node(cur)
+            if np[].usage_data.kind != CMD_FN_NONE:
+                var w0 = self.out_or_stderr(id)
+                if np[].usage_data.kind == CMD_FN_TEXT:
+                    w0.write(np[].usage_data.text)
+                return Optional[CobraError](None)
             if np[].usage_fn != "":
                 tag = np[].usage_fn
                 break
@@ -2280,6 +2317,11 @@ struct CommandTree[S: AppState](Movable):
         var cur = id
         while True:
             var np = self.node(cur)
+            if np[].help_data.kind != CMD_FN_NONE:
+                var w0 = self.out_or_stdout(id)
+                if np[].help_data.kind == CMD_FN_TEXT:
+                    w0.write(np[].help_data.text)
+                return Optional[CobraError](None)
             if np[].help_fn != "":
                 tag = np[].help_fn
                 break
