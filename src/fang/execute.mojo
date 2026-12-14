@@ -25,8 +25,13 @@ from tui.cobra.args import ArgsRule
 from tui.fang.adapter import help_model
 from tui.tea.signals import SignalPage
 from tui.fang.core import resolve_version
-from tui.fang.errors import render_error
-from tui.fang.help import HelpSection, render_help
+from tui.fang.errors import render_error_with, is_usage_failure
+from tui.fang.paint import Painter, make_painter
+from tui.fang.theme import Theme, resolve_is_dark
+from tui.style.color import Profile
+from tui.style.profile import detect_profile, profile_write
+from tui.term.tty import is_terminal
+from tui.fang.help import HelpSection, render_help_with
 from tui.fang.man import render_man
 
 comptime HELP_TAG_PREFIX = "fang:"
@@ -50,6 +55,14 @@ struct Settings(Copyable, Movable):
     # counted (not delivered to the default handler) while the command winds
     # down; defaults are restored on return.
     var notify_signals: List[Int]
+    # CLI-107/CLI-009: the colour scheme function (data), resolved lazily at
+    # help/error time. `color_profile` -1 detects the profile of the output
+    # (stdout for help, stderr for errors, CLI-006); 0..4 forces
+    # NoTTY/Ascii/ANSI/ANSI256/TrueColor. `detected_dark` is the background
+    # detection result, used only when stdout is a TTY (CLI-101).
+    var theme: Theme
+    var color_profile: Int
+    var detected_dark: Bool
 
     def __init__(out self):
         self.version = String()
@@ -61,6 +74,36 @@ struct Settings(Copyable, Movable):
         self.sections = List[HelpSection]()
         self.error_template = String()
         self.notify_signals = List[Int]()
+        self.theme = Theme()
+        self.color_profile = -1
+        self.detected_dark = False
+
+    def with_theme(mut self, var theme: Theme):
+        self.theme = theme^
+
+
+def _profile_for(settings: Settings, fd: Int) raises -> Profile:
+    if settings.color_profile >= 0:
+        return Profile(UInt8(settings.color_profile))
+    return detect_profile(fd)
+
+
+def _painter_for(settings: Settings, fd: Int, width: Int) raises -> Painter:
+    """CLI-009: the styles are built here, when a page is rendered, and only
+    for a colour-capable output (Ascii and below print the plain page)."""
+    var prof = _profile_for(settings, fd)
+    if prof.value <= 1:
+        return Painter()
+    var tty = is_terminal(fd) if settings.color_profile < 0 else True
+    var dark = resolve_is_dark(tty, settings.detected_dark)
+    return make_painter(settings.theme.resolve(dark), width)
+
+
+def _finish(text: String, settings: Settings, fd: Int, p: Painter) raises -> String:
+    """CLI-106: pass painted output through the colour-profile writer."""
+    if not p.on():
+        return text
+    return profile_write(text, _profile_for(settings, fd))
 
 
 def fang_width() -> Int:
@@ -163,11 +206,16 @@ def execute_with[
         var fr2 = tree.find(root, rest^)
         if fr2.error == None and not fr2.command.is_none():
             targets.append(fr2.command)
+    var help_painter = _painter_for(settings, 1, width)
     for id in targets:
         var model = help_model(tree, id)
         for sec in settings.sections:
             model.sections.append(sec.copy())
-        tree.set_help_fn_tag(id, HELP_TAG_PREFIX + render_help(model, width))
+        tree.set_help_fn_tag(
+            id,
+            HELP_TAG_PREFIX
+            + _finish(render_help_with(model, width, help_painter), settings, 1, help_painter),
+        )
     # The man page text is fixed at setup time; the date is a placeholder
     # (upstream uses time.Now()).
     var man_id = tree.commands(root)[0]
@@ -204,5 +252,12 @@ def execute_with[
                 + "\n"
             )
         else:
-            w.write(render_error(res.error.value().message, width))
+            var ep = _painter_for(settings, 2, width)
+            var err_text = render_error_with(
+                res.error.value().message,
+                width,
+                ep,
+                is_usage_failure(res.error.value()),
+            )
+            w.write(_finish(err_text, settings, 2, ep))
     return res.error

@@ -56,4 +56,25 @@ def help_model[
         rows.append(FlagRow(fr[].name, fr[].shorthand, fr[].usage, fr[].def_value))
     m.flags = rows^
     m.has_flags = len(m.flags) > 0
+    # CLI-154: names for example highlighting.
+    var root = tree.root()
+    m.root_names.append(tree.name(root))
+    for a in tree.node(root)[].cmd.aliases:
+        m.root_names.append(a)
+    for i in range(len(tree.nodes)):
+        var cid = CommandId(i)
+        if cid == root:
+            continue
+        var full = tree.command_path(cid)
+        var parts = full.split(" ", 1)
+        if len(parts) < 2:
+            continue
+        var rel = String(parts[1])
+        m.command_paths.append(rel)
+        for a in tree.node(cid)[].cmd.aliases:
+            var segs = rel.split(" ")
+            var prefix = String()
+            for k in range(len(segs) - 1):
+                prefix += String(segs[k]) + " "
+            m.command_paths.append(prefix + a)
     return m^

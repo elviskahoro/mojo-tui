@@ -5,7 +5,9 @@ case tables that are not ported yet (non-ASCII first words pass through
 unchanged).
 """
 
+from tui.cobra import CobraError, ErrorKind
 from tui.fang.core import is_usage_error
+from tui.fang.paint import Painter
 from tui.term.cellwidth import cell_width
 
 
@@ -148,12 +150,39 @@ def _wrap_line(line: String, width: Int) -> List[String]:
     return out^
 
 
+def is_usage_failure(err: CobraError) -> Bool:
+    """CLI-194: unknown-command and invalid-argument parser errors are
+    usage errors by kind; flag-parse errors (which also include non-usage
+    texts such as "bad flag syntax") and user-raised errors fall back to the
+    message prefix. (tui.cobra has no dedicated `ErrorKind.USAGE`, and
+    src/cobra is outside this task's scope, so the kinds that carry the
+    usage messages play that role.)"""
+    if (
+        err.kind == ErrorKind.UNKNOWN_COMMAND
+        or err.kind == ErrorKind.INVALID_ARGUMENT
+    ):
+        return True
+    return is_usage_error(err.message)
+
+
 def render_error(message: String, width: Int) -> String:
+    """The plain error page."""
+    return render_error_with(message, width, Painter(), is_usage_error(message))
+
+
+def render_error_with(message: String, width: Int, p: Painter, usage: Bool) -> String:
     """CLI-191..193 without colour: header block, wrapped padded text, blank
     line, and the usage hint for usage errors."""
     var text = title_first_word(message + ".").replace("\t", "    ")
     var inner = width - 4
-    var out = String(" ") * 10 + "\n   ERROR  \n" + String(" ") * 10 + "\n"
+    var out = (
+        String(" ") * 10
+        + "\n  "
+        + p.error_header()
+        + " \n"
+        + String(" ") * 10
+        + "\n"
+    )
     for raw in text.split("\n"):
         if inner <= 0:
             out += "  " + String(raw) + "\n"
@@ -162,6 +191,6 @@ def render_error(message: String, width: Int) -> String:
             var pad = inner - cell_width(ln)
             out += "  " + ln + String(" ") * (pad if pad > 0 else 0) + "\n"
     out += "\n"
-    if is_usage_error(message):
-        out += "  Try --help for usage.\n\n"
+    if usage:
+        out += "  Try" + p.program_flag(" --help ") + "for usage.\n\n"
     return out

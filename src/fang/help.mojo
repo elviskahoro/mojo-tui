@@ -6,6 +6,7 @@ user groups), FLAGS with shared column width, default suffix rules.
 Not yet: EXAMPLES, custom sections, multi-line descriptions, colour.
 """
 
+from tui.fang.paint import Painter, style_usage_line, style_example_line
 from tui.fang.errors import _wrap_line, title_first_word
 from tui.term.cellwidth import cell_width
 
@@ -66,6 +67,11 @@ struct HelpModel(Copyable, Movable):
     var flags: List[FlagRow]
     var examples: String
     var sections: List[HelpSection]
+    # CLI-154: the root name and aliases, and every command path under the
+    # root ("sub1", "sub1 sub2", with alias variants), for example
+    # highlighting.
+    var root_names: List[String]
+    var command_paths: List[String]
 
     def __init__(out self, use: String):
         self.description = String()
@@ -78,6 +84,8 @@ struct HelpModel(Copyable, Movable):
         self.flags = List[FlagRow]()
         self.examples = String()
         self.sections = List[HelpSection]()
+        self.root_names = List[String]()
+        self.command_paths = List[String]()
 
 
 def usage_line(use: String, has_subs: Bool, has_flags: Bool) -> String:
@@ -120,18 +128,23 @@ def _spaces(n: Int) -> String:
     return String(" ") * (n if n > 0 else 0)
 
 
-def _title(name: String) -> String:
+def _title(name: String, p: Painter) -> String:
     var t = name.upper()
     var n = cell_width(t) + 4
-    return _spaces(n) + "\n  " + t + "  \n" + _spaces(n) + "\n"
+    return _spaces(n) + "\n  " + p.title(t) + "  \n" + _spaces(n) + "\n"
 
 
 def _flag_desc(f: FlagRow) -> String:
     var desc = title_first_word(f.usage)  # only the first word of line 0
+    return desc + _flag_suffix(f)
+
+
+def _flag_suffix(f: FlagRow) -> String:
+    """CLI-162: ` (<default>)` unless the default is empty/false/0/[]."""
     var d = f.def_value
     if d != "" and d != "false" and d != "0" and d != "[]":
-        desc += " (" + d + ")"
-    return desc
+        return " (" + d + ")"
+    return String()
 
 
 def _flag_key(f: FlagRow) -> String:
@@ -140,23 +153,47 @@ def _flag_key(f: FlagRow) -> String:
     return "--" + f.name
 
 
-def _row(key: String, desc: String, space: Int) -> String:
+def _row(
+    key: String,
+    desc: String,
+    space: Int,
+    p: Painter,
+    key_kind: Int,
+    suffix: String,
+) -> String:
+    """`key_kind`: 0 plain key, 1 flag style, 2 command style (painted
+    only when the painter is on). `desc` is painted as FlagDescription and
+    the optional default `suffix` (after the last line) as FlagDefault."""
+    var pkey = key
+    if key_kind == 1:
+        pkey = p.program_flag(key)
+    elif key_kind == 2:
+        pkey = p.program_command(key)
     if not ("\n" in desc):
-        return "    " + key + _spaces(space - cell_width(key)) + desc + "\n"
+        return (
+            "    " + pkey + _spaces(space - cell_width(key)) + p.flag_desc(desc)
+            + p.flag_default(suffix) + "\n"
+        )
     # CLI-166: multi-line blocks are right-padded to the widest line and
     # continuation lines are indented to the description column.
     var lines = desc.split("\n")
     var widest = 0
-    for l in lines:
-        widest = max(widest, cell_width(String(l)))
+    for k in range(len(lines)):
+        var w = cell_width(String(lines[k]))
+        if k == len(lines) - 1:
+            w += cell_width(suffix)
+        widest = max(widest, w)
     var out = String()
     for i in range(len(lines)):
         var l = String(lines[i])
-        var padded = l + _spaces(widest - cell_width(l))
+        var last = i == len(lines) - 1
+        var tail = suffix if last else String()
+        var body = p.flag_desc(l) + p.flag_default(tail)
+        var pad = _spaces(widest - cell_width(l) - cell_width(tail))
         if i == 0:
-            out += "    " + key + _spaces(space - cell_width(key)) + padded + "\n"
+            out += "    " + pkey + _spaces(space - cell_width(key)) + body + pad + "\n"
         else:
-            out += _spaces(4 + space) + padded + "\n"
+            out += _spaces(4 + space) + body + pad + "\n"
     return out
 
 
@@ -215,11 +252,12 @@ def example_lines(example: String) -> List[String]:
     return out^
 
 
-def _fit(s: String, width: Int) -> String:
-    """Truncate to `width` cells with `…` as the tail (CLI-151), pad right."""
+def _fit_text(s: String, width: Int) -> String:
+    """Truncate to `width` cells with `…` as the tail (CLI-151); the result
+    is not padded."""
     var w = cell_width(s)
     if w <= width:
-        return s + _spaces(width - w)
+        return s
     var out = String()
     var used = 0
     for cp in s.codepoint_slices():
@@ -228,14 +266,39 @@ def _fit(s: String, width: Int) -> String:
             break
         out += cp
         used += cw
-    return out + "…" + _spaces(width - used - 1)
+    return out + "…"
+
+
+def _fit(s: String, width: Int) -> String:
+    """`_fit_text` padded on the right to `width` cells."""
+    var t = _fit_text(s, width)
+    return t + _spaces(width - cell_width(t))
 
 
 def _block_line(content: String, cw: Int) -> String:
     return "    " + _fit(content, cw) + "  \n"
 
 
+def _block_row(styled: String, plain_width: Int, cw: Int, p: Painter) -> String:
+    """A painted codeblock line: margin 2, then the background-covered
+    padding 2 + content + right pad + padding 2."""
+    return (
+        "  " + p.cb("  ") + styled + p.cb(_spaces(cw - plain_width)) + p.cb("  ") + "\n"
+    )
+
+
+def _block_blank(cw: Int, p: Painter) -> String:
+    """CLI-148: the vertical padding row of a coloured codeblock."""
+    return "  " + p.cb(_spaces(cw + 4)) + "\n"
+
+
 def render_help(m: HelpModel, width: Int) -> String:
+    """The plain page."""
+    return render_help_with(m, width, Painter())
+
+
+def render_help_with(m: HelpModel, width: Int, p: Painter) -> String:
+    """The page, painted when `p` is on (CLI-009/CLI-148/CLI-154)."""
     var out = String()
     if m.description != "":
         out += "\n"
@@ -248,7 +311,9 @@ def render_help(m: HelpModel, width: Int) -> String:
                 pieces.append(String(raw))
             for piece in pieces:
                 var ln = "  " + piece
-                out += ln + _spaces(width - cell_width(ln)) + "\n"
+                out += (
+                    "  " + p.text_(piece) + _spaces(width - cell_width(ln)) + "\n"
+                )
     # USAGE (+ EXAMPLES): one shared block width (CLI-147/150)
     var usage = usage_line(m.use, m.has_available_subs, m.has_flags)
     var ex = example_lines(m.examples) if m.examples != "" else List[String]()
@@ -256,15 +321,38 @@ def render_help(m: HelpModel, width: Int) -> String:
     for l in ex:
         max_w = max(max_w, cell_width(l))
     var cw = min(width - 8, max_w)
-    out += _title("usage")
+    out += _title("usage", p)
     # CLI-147: the usage wraps (spaces and after hyphens) to the block width;
     # example lines are truncated instead.
+    var pad_rows = p.use_codeblock_padding()
+    if pad_rows:
+        out += _block_blank(cw, p)
+    var first_line = True
     for ul in _wrap_line(usage, cw):
-        out += _block_line(ul, cw)
+        if p.on():
+            out += _block_row(style_usage_line(ul, first_line, p), cell_width(ul), cw, p)
+        else:
+            out += _block_line(ul, cw)
+        first_line = False
+    if pad_rows:
+        out += _block_blank(cw, p)
     if len(ex) > 0:
-        out += _title("examples")
+        out += _title("examples", p)
+        if pad_rows:
+            out += _block_blank(cw, p)
         for l in ex:
-            out += _block_line(l, cw)
+            if p.on():
+                var t = _fit_text(l, cw)
+                out += _block_row(
+                    style_example_line(t, m.root_names, m.command_paths, p),
+                    cell_width(t),
+                    cw,
+                    p,
+                )
+            else:
+                out += _block_line(l, cw)
+        if pad_rows:
+            out += _block_blank(cw, p)
     # shared column width (CLI-165)
     var space = 10
     for c in m.commands:
@@ -288,21 +376,28 @@ def render_help(m: HelpModel, width: Int) -> String:
         for c in m.commands:
             if c.group_id == ids[g]:
                 any = True
-                rows += _row(c.key, title_first_word(c.short), space)
+                rows += _row(c.key, title_first_word(c.short), space, p, 2, "")
         if any:
-            out += _title(titles[g]) + rows
+            out += _title(titles[g], p) + rows
     if len(m.flags) > 0:
-        out += _title("flags")
+        out += _title("flags", p)
         for f in m.flags:
-            out += _row(_flag_key(f), _flag_desc(f), space)
+            out += _row(
+                _flag_key(f),
+                title_first_word(f.usage),
+                space,
+                p,
+                1,
+                _flag_suffix(f),
+            )
     for sec in m.sections:
         if len(sec.item_names) == 0 and sec.text == "":
             continue
-        out += _title(sec.title)
+        out += _title(sec.title, p)
         for i in range(len(sec.item_names)):
-            out += _row(sec.item_names[i], sec.item_descs[i], space)
+            out += _row(sec.item_names[i], sec.item_descs[i], space, p, 1, "")
         if sec.text != "":
             var ln = "    " + sec.text
-            out += ln + _spaces(width - cell_width(ln)) + "\n"
+            out += "    " + p.text_(sec.text) + _spaces(width - cell_width(ln)) + "\n"
     out += "\n"
     return out
