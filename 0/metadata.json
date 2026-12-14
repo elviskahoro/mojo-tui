@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9SEE2GHF88A1S8CRVT82B1Q",
+  "session_id": "a388fc12-b47b-4ca2-8aad-a570717787db",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-14T04:54:36.378422597Z",
+  "branch": "conductor/mojo-tui-issue-124",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "src/log/__init__.mojo",
+    "src/log/caller.mojo",
+    "src/log/logger.mojo",
+    "tests/test_log_caller.mojo",
+    "tests/test_log_global.mojo",
+    "tests/test_log_id_gaps2.mojo",
+    "tests/test_log_record.mojo",
+    "tests/test_log_slog.mojo",
+    "tests/test_log_styles.mojo",
+    "tests/test_log_sublogger.mojo"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "turn_id": "23fb28019ce9",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 14,
+    "cache_creation_tokens": 45304,
+    "cache_read_tokens": 333836,
+    "output_tokens": 5530,
+    "api_call_count": 7
+  },
+  "redaction": {
+    "replacements": 8,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 8,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
