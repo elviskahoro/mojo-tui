@@ -1,6 +1,7 @@
 """tui.log: logging (Charm log). Implemented from scratch in Mojo; upstream is read for behaviour only."""
 
 from tui.log.caller import (
+    CallerFormatter,
     long_caller_formatter,
     short_caller_formatter,
     trim_caller_path,
@@ -28,6 +29,7 @@ from tui.log.logger import (
     Options,
     Record,
     Styles,
+    TimeFunction,
     default_styles,
     now_utc,
 )
