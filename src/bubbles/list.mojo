@@ -10,7 +10,7 @@ are not ported yet (callbacks: docs/decisions/w0-3-stored-callbacks.md).
 
 from std.collections import List
 
-from tui.bubbles.help import Help as HelpModel
+from tui.bubbles.help import Help as HelpModel, KeyMap
 from tui.bubbles.key import Binding
 from tui.bubbles.fuzzy import find as fuzzy_find, find_no_sort as fuzzy_find_no_sort
 from tui.bubbles.paginator import DOTS, ARABIC, Paginator
@@ -228,7 +228,7 @@ def _clamp(v: Int, low: Int, high: Int) -> Int:
     return x if x < high else high
 
 
-struct List_(Movable):
+struct List_(KeyMap, Movable):
     var title: String
     var items: List[ListItem]
     var delegate: DefaultDelegate
@@ -326,6 +326,22 @@ struct List_(Movable):
         if not self._has_filtered or index >= len(self._filtered_matches):
             return List[Int]()
         return self._filtered_matches[index].copy()
+
+    def filter_value(self) -> String:
+        """CMP-LST-022."""
+        return self.filter_input.value()
+
+    def setting_filter(self) -> Bool:
+        """CMP-LST-022: `filter_state == FILTERING`."""
+        return self.filter_state == FILTERING
+
+    def is_filtered(self) -> Bool:
+        """CMP-LST-022: `filter_state == FILTER_APPLIED`."""
+        return self.filter_state == FILTER_APPLIED
+
+    def filtering_enabled(self) -> Bool:
+        """CMP-LST-022."""
+        return self._filtering_enabled
 
     def index(self) -> Int:
         return self.paginator.page * self.paginator.per_page + self._cursor
@@ -566,10 +582,19 @@ struct List_(Movable):
 
     # -- keybindings and help (CMP-LST-005, 032, 033) ------------------------------------
 
+    def short_help(self) -> List[Binding]:
+        return self._short_help()
+
+    def full_help(self) -> List[List[Binding]]:
+        return self._full_help()
+
     def _short_help(self) -> List[Binding]:
         var out = List[Binding]()
         out.append(self.keys.cursor_up.copy())
         out.append(self.keys.cursor_down.copy())
+        if self.filter_state != FILTERING:  # CMP-LST-032: delegate short help
+            for kb in self.delegate.short_help():
+                out.append(kb.copy())
         out.append(self.keys.filter.copy())
         out.append(self.keys.clear_filter.copy())
         out.append(self.keys.accept_while_filtering.copy())
@@ -602,6 +627,9 @@ struct List_(Movable):
         g3.append(self.keys.close_full_help.copy())
         var out = List[List[Binding]]()
         out.append(g1^)
+        if self.filter_state != FILTERING:  # CMP-LST-033: delegate groups
+            for grp in self.delegate.full_help():
+                out.append(grp.copy())
         out.append(g2^)
         out.append(g3^)
         return out^
@@ -935,3 +963,14 @@ struct List_(Movable):
             else:
                 out = join_vertical(LEFT, out, sections[i])
         return out^
+
+
+def filter_state_string(state: Int) -> String:
+    """`FilterState.String()` (CMP-LST-022)."""
+    if state == UNFILTERED:
+        return "unfiltered"
+    if state == FILTERING:
+        return "filtering"
+    if state == FILTER_APPLIED:
+        return "filter applied"
+    return ""

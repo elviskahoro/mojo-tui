@@ -9,6 +9,8 @@ takes the key string.
 
 from std.collections import List
 
+from tui.bubbles.help import KeyMap
+from tui.bubbles.key import Binding
 from tui.bubbles.viewport import Viewport
 from tui.style import (
     Style,
@@ -46,7 +48,14 @@ def _clamp(v: Int, low: Int, high: Int) -> Int:
     return x if x < high else high
 
 
-struct Table(Movable):
+def _kb(keys: String, hk: String, hd: String) -> Binding:
+    var ks = List[String]()
+    for k in keys.split(","):
+        ks.append(String(k))
+    return Binding(ks, hk, hd)
+
+
+struct Table(KeyMap, Movable):
     var _cols: List[Column]
     var _rows: List[List[String]]
     var _cursor: Int
@@ -67,6 +76,30 @@ struct Table(Movable):
         self._start = 0
         self._end = 0
         self.update_viewport()
+
+    def short_help(self) -> List[Binding]:
+        """CMP-TBL-003 / CMP-HLP-010: [LineUp, LineDown]."""
+        var out = List[Binding]()
+        out.append(_kb("up,k", "↑/k", "up"))
+        out.append(_kb("down,j", "↓/j", "down"))
+        return out^
+
+    def full_help(self) -> List[List[Binding]]:
+        """CMP-TBL-003 / CMP-HLP-010."""
+        var a = List[Binding]()
+        a.append(_kb("up,k", "↑/k", "up"))
+        a.append(_kb("down,j", "↓/j", "down"))
+        a.append(_kb("home,g", "g/home", "go to start"))
+        a.append(_kb("end,G", "G/end", "go to end"))
+        var b = List[Binding]()
+        b.append(_kb("b,pgup", "b/pgup", "page up"))
+        b.append(_kb("f,pgdown,space", "f/pgdn", "page down"))
+        b.append(_kb("u,ctrl+u", "u", "½ page up"))
+        b.append(_kb("d,ctrl+d", "d", "½ page down"))
+        var out = List[List[Binding]]()
+        out.append(a^)
+        out.append(b^)
+        return out^
 
     # -- options / accessors (CMP-TBL-005, 006, 011) -------------------------
 

@@ -350,3 +350,19 @@ Notes:
   §4.16 STY-194 that the bounds-sized canvas is rooted at (0,0) and
   layer draws are not translated by `bounds.Min`, so content outside
   `[0, Dx) x [0, Dy)` is clipped at any offset.
+
+## 03-components requirements not met as written
+
+Found while closing the CMP coverage gaps (issues #42-#51). Each entry is a
+MUST that the current port deliberately does not follow; nothing is faked.
+
+| Requirement IDs | Area | Gap | Decision |
+| --- | --- | --- | --- |
+| CMP-CORE-001, CMP-CORE-005 | all components | Components expose per-kind `update_key` / `update_tick` / `update_blink` methods returning data (`BlinkCmd`, `NextTick`), not `update(Msg[A]) -> Cmd[A]`, and there is no closed `BubblesMsg` variant. Runtime-agnostic components keep tests free of the program runtime (D1/D2). | pending: needs the Q1 message-type decision |
+| CMP-LST-023, CMP-LST-025 | list | No generic `update(msg)`: ForceQuit, `FilterMatchesMsg`, spinner ticks, status timeouts and "every message goes to `delegate.Update`" are not modelled. Keys are handled by `update_key`; the cursor clamp is kept. | pending |
+| CMP-LST-029, CMP-LST-045 | list | `SetSpinner`/`StartSpinner` and the `ItemDelegate[I]` trait with `DelegateResult` are not ported; `DefaultDelegate` stores its callbacks as data (docs/decisions/w0-3-stored-callbacks.md). | pending (Q4) |
+| CMP-TA-003, CMP-TA-004 | textarea | `TextAreaStyles` holds a subset of `StyleState` (no blurred state, line-number, selection or base styles). | pending |
+| CMP-TA-019 | textarea | Wrapping is recomputed, not memoized. Not observable (performance only). | accepted deviation |
+| CMP-TI-042 | textinput | The package-level `Blink()`/`Paste()` commands are not ported; the glue reads the clipboard (`tui.tea` `read_clipboard_seq`) when `is_paste_key` is true and calls `paste_msg` / `clipboard_error`. Initial blink is `Cursor.update_initial_blink`. | partial |
+| CMP-TA-060 | textarea | `copy_selection` returns the text to write; the OSC 52 write command itself is the glue's job (`tui.tea` `set_clipboard_seq`). | partial |
+| CMP-CORE-008 | all | Only help has `Styles(is_dark)`; the other `DefaultStyles` are dark-only. | partial |

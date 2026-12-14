@@ -7,7 +7,7 @@ and the normal view. Selection, placeholder view, dynamic height, memoization
 (Mojo 1.2 cannot store callbacks in a struct).
 """
 
-from std.collections import List
+from std.collections import List, Optional
 
 from tui.bubbles.cursor import BLINK, HIDE, Cursor
 from tui.bubbles.runeutil import Sanitizer
@@ -226,6 +226,7 @@ struct TextArea(Movable):
     var _sel_anchor_col: Int
     var _sel_head_row: Int
     var _sel_head_col: Int
+    var _selecting: Bool
 
     def __init__(out self) raises:
         """CMP-TA-001."""
@@ -260,6 +261,7 @@ struct TextArea(Movable):
         self._sel_anchor_col = 0
         self._sel_head_row = 0
         self._sel_head_col = 0
+        self._selecting = False
         self.set_height(6)
         self.set_width(40)
 
@@ -287,6 +289,7 @@ struct TextArea(Movable):
             max_off = 0
         if self.viewport.y_offset > max_off:
             self.viewport.set_y_offset(max_off)
+        self._reposition()
 
     def _content_limit_reached(self) -> Bool:
         """CMP-TA-037."""
@@ -556,10 +559,12 @@ struct TextArea(Movable):
     def move_to_begin(mut self):
         self._row = 0
         self.set_cursor_column(0)
+        self._reposition()
 
     def move_to_end(mut self):
         self._row = len(self._value) - 1
         self.set_cursor_column(len(self._value[self._row]))
+        self._reposition()
 
     def character_right(mut self):
         if self._col < len(self._value[self._row]):
@@ -849,6 +854,7 @@ struct TextArea(Movable):
 
     def clear_selection(mut self):
         self._sel_active = False
+        self._selecting = False
         self._sel_anchor_row = 0
         self._sel_anchor_col = 0
         self._sel_head_row = 0
@@ -880,6 +886,87 @@ struct TextArea(Movable):
         self._sel_anchor_col = 0
         self._sel_head_row = len(self._value) - 1
         self._sel_head_col = len(self._value[self._sel_head_row])
+
+    def copy_selection(self) -> Optional[String]:
+        """CMP-TA-060: None without a selection, else the text the glue must
+        write to the clipboard (OSC 52 via `tui.tea`)."""
+        if not self.has_selection():
+            return None
+        return Optional[String](self.selected_text())
+
+    # -- mouse selection API (CMP-TA-061) ---------------------------------------------------------
+
+    def _gutter_width(self) -> Int:
+        var w = self._prompt_width
+        if self.show_line_numbers:
+            w += self._digits(self.max_height) + 2
+        return w
+
+    def position_at(self, x: Int, y: Int) -> Tuple[Int, Int]:
+        """(row, col) for textarea-relative cell (x, y): the gutter is
+        subtracted, the viewport offset added, and out-of-range points clamp
+        to the buffer start/end or the end of the line."""
+        var target = y + self.viewport.y_offset
+        var last = len(self._value) - 1
+        if target < 0:
+            return Tuple(0, 0)
+        var content_x = x - self._gutter_width()
+        if content_x < 0:
+            content_x = 0
+        var display = 0
+        for row in range(len(self._value)):
+            var wrapped = wrap(self._value[row], self._width)
+            if len(wrapped) == 0:
+                wrapped.append(List[String]())
+            var base = 0
+            for w in range(len(wrapped)):
+                if display == target:
+                    var idx = len(wrapped[w])
+                    var acc = 0
+                    for i in range(len(wrapped[w])):
+                        var rw = _rw(wrapped[w][i])
+                        if acc + rw > content_x:
+                            idx = i
+                            break
+                        acc += rw
+                    var col = base + idx
+                    if col > len(self._value[row]):
+                        col = len(self._value[row])
+                    return Tuple(row, col)
+                base += len(wrapped[w])
+                display += 1
+        return Tuple(last, len(self._value[last]))
+
+    def begin_selection(mut self, x: Int, y: Int):
+        var p = self.position_at(x, y)
+        self._sel_active = True
+        self._sel_anchor_row = p[0]
+        self._sel_anchor_col = p[1]
+        self._sel_head_row = p[0]
+        self._sel_head_col = p[1]
+        self._selecting = True
+        self._row = p[0]
+        self._col = p[1]
+
+    def extend_selection(mut self, x: Int, y: Int):
+        """No-op unless `begin_selection` started a drag."""
+        if not self._selecting:
+            return
+        var p = self.position_at(x, y)
+        self._sel_head_row = p[0]
+        self._sel_head_col = p[1]
+        self._sel_active = True
+        self._row = p[0]
+        self._col = p[1]
+
+    def end_selection(mut self):
+        """Keeps the range; a click without a drag (anchor == head) clears."""
+        self._selecting = False
+        if (
+            self._sel_anchor_row == self._sel_head_row
+            and self._sel_anchor_col == self._sel_head_col
+        ):
+            self.clear_selection()
 
     def delete_selection(mut self) -> Bool:
         """CMP-TA-059: remove the range, cursor to its start."""
@@ -1045,6 +1132,10 @@ struct TextArea(Movable):
         elif text != "":
             self.insert_string(text)
         self._recalc_height()
+        try:  # CMP-TA-044: rebuild the viewport content, then reposition
+            self.sync()
+        except:
+            pass
 
     # -- view (CMP-TA-046, 047, 050) -----------------------------------------------------------------
 
@@ -1137,6 +1228,10 @@ struct TextArea(Movable):
         var x = li.char_offset + self._prompt_width + ln_width
         var y = self._cursor_line_number() - self.viewport.y_offset
         return Optional[Tuple[Int, Int]]((x, y))
+
+    def scroll_percent(self) -> Float64:
+        """CMP-TA-030: the internal viewport's scroll percentage."""
+        return self.viewport.scroll_percent()
 
     def scroll_y_offset(self) -> Int:
         return self.viewport.y_offset
@@ -1304,7 +1399,6 @@ struct TextArea(Movable):
         ):
             return self._placeholder_styled()
         self.viewport.set_content(self._content_styled())
-        self._reposition()
         return self.viewport.view()
 
     def view(mut self) raises -> String:
@@ -1317,7 +1411,6 @@ struct TextArea(Movable):
         ):
             return self._placeholder_view()
         self.viewport.set_content(self._content())
-        self._reposition()
         return self.viewport.view()
 
     def sync(mut self) raises:

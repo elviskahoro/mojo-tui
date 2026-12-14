@@ -526,10 +526,29 @@ struct TextInput(Movable):
             else:
                 break
 
+    def is_paste_key(self, key: String) -> Bool:
+        """CMP-TI-023: the Paste binding (`ctrl+v`). `update_key` returns at
+        once for it, skipping suggestion and cursor updates; the glue then
+        reads the clipboard (`tui.tea` read_clipboard_seq) and delivers
+        `paste_msg` or `clipboard_error`."""
+        return key == "ctrl+v"
+
+    def paste_msg(mut self, text: String):
+        """CMP-TI-025: a bracketed paste or the clipboard text message."""
+        self.insert_text(text)
+        self._update_suggestions()
+        self._handle_overflow()
+
+    def clipboard_error(mut self, message: String):
+        """CMP-TI-025: the clipboard-error message sets `err`."""
+        self.err = message
+
     def update_key(mut self, key: String, text: String = ""):
         """CMP-TI-020, CMP-TI-022: dispatch in upstream order; unfocused is a
         no-op. `text` is the typed text for plain keys (CMP-TI-027)."""
         if not self._focus:
+            return
+        if self.is_paste_key(key):  # CMP-TI-023: the caller issues the read
             return
         if key == "tab" and len(self._matched) > 0:  # CMP-TI-021
             var sug = runes_of(self.current_suggestion())
@@ -589,9 +608,10 @@ struct TextInput(Movable):
             return out^
         return s
 
-    def view(mut self) raises -> String:
+    def view(self) raises -> String:
         if len(self._value) == 0 and self.placeholder != "":
             return self._placeholder_view()
+        var cur = self._cursor.copy()
         var focused = self._focus
         var text_style = (
             self.focused_style.text.copy() if focused else self.blurred_style.text.copy()
@@ -601,7 +621,7 @@ struct TextInput(Movable):
         ).render(self.prompt)
         # Upstream leaves the cursor's text style alone on this path (only
         # the suggestion and placeholder branches set it).
-        self._cursor.text_style = Style()
+        cur.text_style = Style()
         var pos = self._pos - self._offset
         if pos < 0:
             pos = 0
@@ -610,8 +630,8 @@ struct TextInput(Movable):
             visible.append(self._value[i])
         var v = text_style.render(self._echo(_join(visible, 0, pos)))
         if pos < len(visible):
-            self._cursor.set_char(self._echo(visible[pos]))
-            v += self._cursor.view()
+            cur.set_char(self._echo(visible[pos]))
+            v += cur.view()
             v += text_style.render(self._echo(_join(visible, pos + 1, len(visible))))
             v += self._completion_view(1)
         else:
@@ -620,13 +640,13 @@ struct TextInput(Movable):
                 var sstyle = (
                     self.focused_style.suggestion.copy() if focused else self.blurred_style.suggestion.copy()
                 )
-                self._cursor.text_style = sstyle^
-                self._cursor.set_char(self._echo(sug[pos]))
-                v += self._cursor.view()
+                cur.text_style = sstyle^
+                cur.set_char(self._echo(sug[pos]))
+                v += cur.view()
                 v += self._completion_view(1)
             else:
-                self._cursor.set_char(" ")
-                v += self._cursor.view()
+                cur.set_char(" ")
+                v += cur.view()
         var val_width = string_width(_join(visible, 0, len(visible)))
         if self._width > 0 and val_width <= self._width:
             var padding = self._width - val_width
@@ -657,7 +677,8 @@ struct TextInput(Movable):
                 return String()
         return String()
 
-    def _placeholder_view(mut self) raises -> String:
+    def _placeholder_view(self) raises -> String:
+        var cur = self._cursor.copy()
         var focused = self._focus
         var style = (
             self.focused_style.placeholder.copy() if focused else self.blurred_style.placeholder.copy()
@@ -670,10 +691,10 @@ struct TextInput(Movable):
         var p = List[String]()
         for i in range(self._width + 1):
             p.append(ph[i] if i < len(ph) else "\x00")  # Go zero runes
-        self._cursor.text_style = style^
+        cur.text_style = style^
         var first = p[0]
-        self._cursor.set_char(first)
-        var v = self._cursor.view()
+        cur.set_char(first)
+        var v = cur.view()
         if self._width < 1 and len(p) <= 1:
             return prompt + v
         if self._width > 0:

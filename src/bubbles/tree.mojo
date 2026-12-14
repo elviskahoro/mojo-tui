@@ -11,7 +11,7 @@ functions in a struct. Styles are plain `Style`s (`TreeStyles`).
 
 from std.collections import List
 
-from tui.bubbles.help import Help as HelpModel
+from tui.bubbles.help import Help as HelpModel, KeyMap
 from tui.bubbles.key import Binding
 from tui.bubbles.viewport import Viewport
 from tui.style import Style, height as cell_height, join_vertical, width as cell_width
@@ -118,7 +118,7 @@ def _binding(keys: String, hk: String, hd: String) -> Binding:
     return Binding(ks, hk, hd)
 
 
-struct Tree(Movable):
+struct Tree(KeyMap, Movable):
     var _nodes: List[_Node]
     var _y: Int  # selected pre-order index (CMP-TREE-005)
     var _w: Int
@@ -390,6 +390,12 @@ struct Tree(Movable):
             return cell_height(self._help_block())
         except:
             return 0
+
+    def short_help(self) -> List[Binding]:
+        return self._short_keys()
+
+    def full_help(self) -> List[List[Binding]]:
+        return self._full_keys()
 
     def _short_keys(self) -> List[Binding]:
         var out = List[Binding]()

@@ -8,7 +8,7 @@ Upstream: charm.land/bubbles/v2 help/help.go, read for behaviour only. The
 from std.collections import List
 
 from tui.bubbles.key import Binding
-from tui.style import Style, color, join_horizontal, width
+from tui.style import Style, color, join_horizontal, light_dark, width
 from tui.style.style import TOP
 
 
@@ -24,10 +24,13 @@ struct Styles(Copyable, Movable):
     var full_desc: Style
     var full_separator: Style
 
-    def __init__(out self) raises:
-        var key = Style().foreground(color("#626262"))
-        var desc = Style().foreground(color("#4A4A4A"))
-        var sep = Style().foreground(color("#3C3C3C"))
+    def __init__(out self, is_dark: Bool = True) raises:
+        """`DefaultStyles(isDark)` (CMP-HLP-002, CMP-CORE-008): `LightDark`
+        picks (light, dark); `Help()` uses the dark variant."""
+        var ld = light_dark(is_dark)
+        var key = Style().foreground(ld(color("#909090"), color("#626262")))
+        var desc = Style().foreground(ld(color("#B2B2B2"), color("#4A4A4A")))
+        var sep = Style().foreground(ld(color("#DADADA"), color("#3C3C3C")))
         self.short_key = key.copy()
         self.short_desc = desc.copy()
         self.short_separator = sep.copy()
@@ -35,6 +38,17 @@ struct Styles(Copyable, Movable):
         self.full_key = key^
         self.full_desc = desc^
         self.full_separator = sep^
+
+
+trait KeyMap:
+    """CMP-HLP-010: `ShortHelp() []Binding` and `FullHelp() [][]Binding`;
+    implemented by list, table and tree."""
+
+    def short_help(self) -> List[Binding]:
+        ...
+
+    def full_help(self) -> List[List[Binding]]:
+        ...
 
 
 struct Help(Movable):
@@ -62,6 +76,10 @@ struct Help(Movable):
         if self.show_all:
             return self.full_help_view(full)
         return self.short_help_view(short)
+
+    def view_keymap[K: KeyMap](self, keymap: K) raises -> String:
+        """CMP-HLP-010: `Help.View(keyMap)`."""
+        return self.view(keymap.short_help(), keymap.full_help())
 
     def _tail(self, total: Int, w: Int) raises -> String:
         """Upstream `shouldAddItem`: a non-empty tail means "stop here and
