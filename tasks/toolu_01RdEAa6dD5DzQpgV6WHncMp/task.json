@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "toolu_01RdEAa6dD5DzQpgV6WHncMp",
+  "agent_id": "aca73ca36c7520b4c",
+  "task_description": "Audit and close stale tracker issues",
+  "token_usage": {
+    "input_tokens": 42,
+    "cache_creation_tokens": 43275,
+    "cache_read_tokens": 656779,
+    "output_tokens": 14015,
+    "api_call_count": 21
+  },
+  "started_at": "2026-12-14T11:29:53.662481121Z",
+  "completed_at": "2026-12-14T11:38:47.726182689Z"
+}
