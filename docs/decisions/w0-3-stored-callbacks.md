@@ -25,4 +25,12 @@ exist. Reference port: `Validator` in `src/bubbles/textinput.mojo` (CMP-TI-029).
 textarea prompt/line styles (CMP-TA-009), viewport gutter/style (CMP-VP-016,
 020), progress colours (CMP-PRG-014), tree enumerators/indenters (CMP-TREE-007,
 011), list delegate/filter (CMP-LST-040..045), log time/caller/handler,
-pflag/cobra usage callbacks, tea callback options.
+pflag/cobra usage callbacks.
+
+## tea callback options (#126)
+
+Audit result: the only user-callback program option is `WithFilter`, held as
+`MsgFilter` (`tui.tea.filters`) and stored in `ProgramOptions.filter` via
+`with_filter`. Every other `With*` option is plain data; `WithContext` stays
+app-owned (thread spawning, W0.2). Arbitrary filter logic remains the
+concrete-loop callable or a future `custom` kind.
