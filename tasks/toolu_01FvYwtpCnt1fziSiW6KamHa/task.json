@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "toolu_01FvYwtpCnt1fziSiW6KamHa",
+  "agent_id": "a59745abf478860bb",
+  "task_description": "Verify viewport ID coverage",
+  "token_usage": {
+    "input_tokens": 20,
+    "cache_creation_tokens": 30403,
+    "cache_read_tokens": 222771,
+    "output_tokens": 3221,
+    "api_call_count": 10
+  },
+  "started_at": "2026-12-14T15:32:16.304578566Z",
+  "completed_at": "2026-12-14T15:33:24.532865688Z"
+}
