@@ -108,9 +108,22 @@ def spawn(mode, rows=24, cols=80, in_own_group=True):
     return master, slave, proc
 
 
+# Bytes read past a matched needle, per master fd. The child prints
+# markers back to back (e.g. W11-SIZE then W11-STOPPED), so one read can
+# carry several; dropping the tail made the next read_until miss its
+# marker (flaky "no W11-STOPPED marker").
+_PENDING = {}
+
+
 def read_until(master, needle, timeout=180):
-    """Read from the pty master until `needle` (bytes) appears."""
-    buf = b""
+    """Read from the pty master until `needle` (bytes) appears.
+
+    Output after the match is kept for the next call on the same master.
+    """
+    buf = _PENDING.pop(master, b"")
+    if needle in buf:
+        _PENDING[master] = buf.split(needle, 1)[1]
+        return True
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         remaining = deadline - time.monotonic()
@@ -125,6 +138,7 @@ def read_until(master, needle, timeout=180):
             break
         buf += chunk
         if needle in buf:
+            _PENDING[master] = buf.split(needle, 1)[1]
             return True
     return False
 
@@ -298,6 +312,7 @@ def close_all(master, slave, proc):
             proc.wait(timeout=10)
     except Exception:
         pass
+    _PENDING.pop(master, None)
     for fd in (master, slave):
         try:
             os.close(fd)
