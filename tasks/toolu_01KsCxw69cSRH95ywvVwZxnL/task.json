@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "toolu_01KsCxw69cSRH95ywvVwZxnL",
+  "agent_id": "aa1297c996a609754",
+  "task_description": "Fix #371 and #368",
+  "token_usage": {
+    "input_tokens": 46,
+    "cache_creation_tokens": 60791,
+    "cache_read_tokens": 1062259,
+    "output_tokens": 16630,
+    "api_call_count": 23
+  },
+  "started_at": "2026-12-14T07:08:13.692956375Z",
+  "completed_at": "2026-12-14T07:18:38.131401174Z"
+}
