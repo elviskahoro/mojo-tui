@@ -67,13 +67,20 @@ from tui.tea.input import (
     INPUT_KEY,
     INPUT_WINDOW,
     INPUT_ERROR,
+    INPUT_MODE_REPORT,
     INPUT_MODE_SCRIPT,
     INPUT_MODE_STUCK,
     INPUT_CTX_HEADER_WORDS,
     INPUT_CTX_MAX_EVENTS,
     INPUT_W_DONE,
 )
-from tui.tea.messages import Msg, ColorProfileMsg, is_plausible_window_size
+from tui.tea.messages import (
+    Msg,
+    ColorProfileMsg,
+    ModeReportMsg,
+    is_plausible_window_size,
+)
+from tui.tea.renderer import CursedRenderer, View
 from tui.tea.queue import MsgQueue
 from tui.term.screen import Environ, detect_color_profile
 from tui.term.tty import pipe_fds, close_fd, write_fd
@@ -311,6 +318,8 @@ struct ProgramOptions(Copyable, Movable):
     - `input_events` / `input_error_texts` / `input_stuck`: the scripted
       reader (src/tea/input.mojo). `input_stuck` makes the reader ignore
       cancellation (RT-032's timeout case).
+    - `render_output`: drive a CursedRenderer with every view and capture its
+      bytes in memory (RT-160, non-tty); read them with `Program.output()`.
     - `cancel_token`: external cancellation (RT-025/RT-027/RT-028), as
       the token's raw block pointer (`CancelToken.cb_ptr()`)
     """
@@ -323,8 +332,10 @@ struct ProgramOptions(Copyable, Movable):
     var input_error_texts: List[String]
     var input_stuck: Bool
     var cancel_token: Optional[CtrlPtr]
+    var render_output: Bool
 
     def __init__(out self):
+        self.render_output = False
         self.environ = List[String]()
         self.window_size = (0, 0)
         self.color_profile = 0
@@ -387,6 +398,8 @@ struct Program[A: Copyable & Deinitable]:
     var _profile: Int
     var _input_enabled: Bool
     var _external_cancel: Optional[CtrlPtr]
+    var _use_renderer: Bool
+    var _renderer: CursedRenderer
 
     # Scripted input driver (concrete; see src/tea/input.mojo).
     var _input_queue: MsgQueue[InputEvent]
@@ -433,6 +446,8 @@ struct Program[A: Copyable & Deinitable]:
         self._profile = opts.color_profile
         self._input_enabled = opts.input_enabled
         self._external_cancel = opts.cancel_token
+        self._use_renderer = opts.render_output
+        self._renderer = CursedRenderer()
 
         self._input_queue = MsgQueue[InputEvent](256)
         self._input_events = input_events^
@@ -674,6 +689,11 @@ struct Program[A: Copyable & Deinitable]:
         else:
             self._teardown_log.append("input-none")
         if graceful:
+            if self._use_renderer:
+                try:
+                    self._renderer.close()
+                except:
+                    pass
             self._teardown_log.append("renderer-stop:final-flush")
         else:
             self._teardown_log.append("renderer-stop:skip")
@@ -783,10 +803,26 @@ struct Program[A: Copyable & Deinitable]:
         elif ev.kind == INPUT_WINDOW:
             var m = Msg[Self.A].window(ev.a, ev.b)
             _ = self._msgs.push(m^)
+        elif ev.kind == INPUT_MODE_REPORT:
+            var m = Msg[Self.A].mode_report(ev.a, ev.b)
+            _ = self._msgs.push(m^)
         else:
             # INPUT_ERROR: the reader died; ev.a is the error-text index.
             self._read_error_idx = ev.a
             self._pending_read_error = True
+
+    def _draw(mut self, view: String, closing: Bool) raises:
+        """Hand the view to the cursed renderer and flush it (the frame
+        tick is collapsed into the loop in this scripted runtime)."""
+        if not self._use_renderer:
+            return
+        self._renderer.render(View(view))
+        _ = self._renderer.flush(closing)
+
+    def output(mut self) -> String:
+        """Bytes the cursed renderer wrote so far (RT-160; empty unless
+        `render_output`)."""
+        return self._renderer.take_output()
 
     def _drain_input(mut self) raises:
         """Move every available input event through translation."""
@@ -842,18 +878,32 @@ struct Program[A: Copyable & Deinitable]:
             self._teardown_log.append(
                 "resize " + String(w.width) + "x" + String(w.height)
             )
+            if self._use_renderer:
+                self._renderer.resize(w.width, w.height)
             var wm = Msg[Self.A].window(w.width, w.height)
             msg = wm^
+        elif msg.is_mode_report():
+            # RT-104/RT-105: the renderer reacts before update sees it.
+            var mr = msg.copy().take_system().unwrap[ModeReportMsg]()
+            self._teardown_log.append(
+                "mode-report " + String(mr.mode) + "=" + String(mr.value)
+            )
+            if self._use_renderer and mr.is_private:
+                self._renderer.handle_mode_report(mr.mode, mr.value)
         elif msg.is_color_profile():
             var sys = msg^.take_system()
             var cp = sys^.unwrap[ColorProfileMsg]()
             self._teardown_log.append("profile " + String(cp.profile))
+            if self._use_renderer:
+                # RT-107: the renderer's profile updates before update.
+                self._renderer.set_color_profile(cp.profile)
             var cpm = Msg[Self.A].color_profile(cp.profile)
             msg = cpm^
         # RT-006/RT-005: deliver, then view after every update.
         var cmd = update_fn(model, msg^)
         self._execute_cmd(cmd^)
         var view = view_fn(model)
+        self._draw(view, False)
         self._render_log.append(view^)
         return EXIT_NONE
 
@@ -913,6 +963,16 @@ struct Program[A: Copyable & Deinitable]:
 
         # Setup (RT-002: init runs after the reader and render seam start).
         self._set_state(PROGRAM_RUNNING)
+        if self._use_renderer:
+            # RT-160: no tty -> no raw mode; size from the options.
+            self._renderer = CursedRenderer(
+                _term_environ(self._environ.copy()),
+                self._window_size[0],
+                self._window_size[1],
+            )
+            self._renderer.set_no_input(True)
+            self._renderer.set_optimizations(False, False, True)
+            self._renderer.start()
         if self._input_enabled:
             self._spawn_reader()
 
@@ -934,6 +994,7 @@ struct Program[A: Copyable & Deinitable]:
 
         # RT-003: the initial view renders once, before any message.
         var initial_view = view_fn(m)
+        self._draw(initial_view, False)
         self._render_log.append(initial_view^)
 
         # RT-019: quit during initialization -> graceful return.
@@ -1010,6 +1071,7 @@ struct Program[A: Copyable & Deinitable]:
         # path, before shutdown (so before terminal-restore).
         if graceful:
             var final_view = view_fn(m)
+            self._draw(final_view, True)
             self._render_log.append(final_view^)
             self._teardown_log.append("final-render")
 

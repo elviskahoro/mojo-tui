@@ -45,6 +45,7 @@ comptime I16 = Scalar[DType.int16]
 comptime INPUT_KEY = 1
 comptime INPUT_WINDOW = 2
 comptime INPUT_ERROR = 3
+comptime INPUT_MODE_REPORT = 4  # a = mode, b = value (private namespace)
 
 # Reader modes.
 comptime INPUT_MODE_SCRIPT = 0  # deliver events, then block until cancel

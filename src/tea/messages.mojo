@@ -153,6 +153,16 @@ struct EnvMsg(Copyable, Movable):
 
 
 @fieldwise_init
+struct ModeReportMsg(Copyable, Movable):
+    """A DECRPM reply converted from the term ModeReport event (RT-100).
+    `value` is one of tui.term.events' MODE_* settings."""
+
+    var mode: Int
+    var value: Int
+    var is_private: Bool
+
+
+@fieldwise_init
 struct SuspendMsg(Copyable, Movable):
     """Ask the program to suspend (RT-061); POSIX-only — on a platform
     without suspend it is ignored (RT-062, vacuous in this port)."""
@@ -177,6 +187,7 @@ comptime SystemMsg = Variant[
     EnvMsg,
     SuspendMsg,
     ResumeMsg,
+    ModeReportMsg,
 ]
 
 
@@ -221,6 +232,12 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
     @staticmethod
     def color_profile(profile: Int) -> Msg[Self.A]:
         return Msg[Self.A](SystemMsg(ColorProfileMsg(profile=profile)))
+
+    @staticmethod
+    def mode_report(mode: Int, value: Int, is_private: Bool = True) -> Msg[Self.A]:
+        return Msg[Self.A](
+            SystemMsg(ModeReportMsg(mode=mode, value=value, is_private=is_private))
+        )
 
     @staticmethod
     def env(var environ: List[String]) -> Msg[Self.A]:
@@ -282,6 +299,11 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
         if not self._v.isa[SystemMsg]():
             return False
         return self._v.unsafe_get[SystemMsg]().isa[ColorProfileMsg]()
+
+    def is_mode_report(self) -> Bool:
+        if not self._v.isa[SystemMsg]():
+            return False
+        return self._v.unsafe_get[SystemMsg]().isa[ModeReportMsg]()
 
     def is_env(self) -> Bool:
         if not self._v.isa[SystemMsg]():

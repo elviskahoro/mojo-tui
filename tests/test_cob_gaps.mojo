@@ -17,6 +17,7 @@ from tui.cobra import (
     Sink,
 )
 from tui.cobra.template import render
+from tui.cobra.templates import help_template
 
 
 def _hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
@@ -107,19 +108,30 @@ def test_cob_180_renderer_vs_template_blank_long() raises:
     var ob = Sink.to_buffer()
     _ = t._default_help(t.root(), ob)
     assert_equal(ob.text(), "")
-    # Template: Go's `with (or .Long .Short)` sees "  " as truthy. The engine
-    # subset has no `with`/parentheses (the verbatim help_template() does not
-    # parse), so the same logic is written with `if`.
+    # Template: Go's `with (or .Long .Short)` sees "  " as truthy; render the
+    # verbatim help_template().
     var v = Dict[String, String]()
     v["Long"] = "  "
     v["Short"] = ""
     v["Runnable"] = ""
     v["HasSubCommands"] = ""
     v["UsageString"] = ""
-    var tpl = (
-        "{{if or .Long .Short}}{{.Long | trimTrailingWhitespaces}}\n\n{{end}}"
-    )
-    assert_equal(render(tpl, v), "\n\n")
+    v["UsageString"] = "U"
+    assert_equal(render(help_template(), v), "\n\n")
+    v["Long"] = ""
+    v["Short"] = "short  "
+    assert_equal(render(help_template(), v), "short\n\n")
+    v["Short"] = ""
+    assert_equal(render(help_template(), v), "")
+    v["Runnable"] = "true"
+    assert_equal(render(help_template(), v), "U")
+    # with/else, parentheses, printf
+    var w = Dict[String, String]()
+    w["A"] = ""
+    w["B"] = "b"
+    assert_equal(render("{{with .A}}x{{else}}no{{end}}", w), "no")
+    assert_equal(render("{{if (and .B (not .A))}}y{{end}}", w), "y")
+    assert_equal(render("{{with .B}}{{printf \"v %s!\" .}}{{end}}", w), "v b!")
 
 
 def test_cob_268_default_completion_cmd() raises:
