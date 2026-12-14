@@ -2,6 +2,8 @@
 LOG-136: the default logger and package-level wrappers, against
 tests/goldens/log/global."""
 
+from std.ffi import external_call, c_int
+from std.memory import stack_allocation
 from std.reflection import call_location
 from std.testing import TestSuite, assert_equal
 
@@ -23,6 +25,7 @@ from tui.log import (
 )
 from tui.log import defaultlog as g
 from tui.style.color import PROFILE_NOTTY
+from tui.tea.ffi import I64, VoidPtr, join_thread
 
 
 def fresh(report_ts: Bool) raises:
@@ -124,6 +127,35 @@ def test_log_global_caller_is_user_site() raises:
     var n = here()
     g.info("hi")
     assert_equal(out(), "INFO  <tests/test_log_global.mojo:" + String(n + 1) + "> hi\n")
+
+
+def _global_worker(arg: VoidPtr) -> VoidPtr:
+    for _ in range(30):
+        try:
+            g.info("conc")
+            g.set_level(INFO)
+            _ = g.get_level()
+        except:
+            pass
+    return arg
+
+
+def test_log_global_concurrent_wrappers() raises:
+    """LOG-145: package-level wrappers are safe from several threads."""
+    fresh(False)
+    var tids = List[I64]()
+    var dummy = stack_allocation[1, I64]()
+    for _ in range(4):
+        var slot = stack_allocation[1, I64]()
+        var rc = external_call["pthread_create", c_int](
+            slot, Optional[VoidPtr](None), _global_worker, dummy
+        )
+        assert_equal(Int(rc), 0)
+        tids.append(slot[])
+    for t in tids:
+        join_thread(t)
+    var lines = out().split("\n")
+    assert_equal(len(lines), 4 * 30 + 1)
 
 
 def main() raises:
