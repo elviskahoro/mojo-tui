@@ -1098,7 +1098,14 @@ struct Form(Movable):
             return input_view(st, f.title, f.description, ti, width)
         if f.kind == FF_SELECT:
             return select_view(
-                st, f.title, f.description, f.select.keys, f.select.selected, width
+                st,
+                f.title,
+                f.description,
+                f.select.keys,
+                f.select.selected,
+                width,
+                f.select.filtering,
+                f.select.filter,
             )
         if f.kind == FF_MULTI:
             var head = (1 if f.title != "" else 0) + (1 if f.description != "" else 0)
@@ -1110,7 +1117,15 @@ struct Form(Movable):
                 keys.append(f.multi.keys[k])
                 on.append(f.multi.on[k])
             return multiselect_view(
-                st, f.title, f.description, keys, f.multi.cursor - start, on, width
+                st,
+                f.title,
+                f.description,
+                keys,
+                f.multi.cursor - start,
+                on,
+                width,
+                f.multi.filtering,
+                f.multi.filter,
             )
         if f.kind == FF_TEXT:
             var ta = TextArea()

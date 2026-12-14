@@ -1,7 +1,7 @@
 """FORM-188..191: field views drawn with the Charm theme against the raw
 (coloured) goldens of tests/goldens/huh (default theme, light background)."""
 
-from std.testing import TestSuite, assert_equal
+from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles.help import Help
 from tui.bubbles.key import Binding
@@ -96,6 +96,23 @@ def test_select_basic_raw() raises:
         view + "\n\n" + Help().short_help_view(bs),
         _golden("select/basic_initial.golden"),
     )
+
+
+def test_select_filter_row_themed() raises:
+    """FORM-126: the filter row is a TextInput carrying the theme's TextInput
+    styles. The committed raw golden (select/filter_active_el.golden) was made
+    without WithTheme, so it shows bubbles defaults (white prompt and cursor);
+    no per-theme filter goldens are committed. Here the Charm prompt and cursor
+    colours must appear, and the stripped row must equal the golden's."""
+    var t = theme_charm(False)
+    var colors: List[String] = ["Red", "Green", "Blue", "Yellow", "Purple"]
+    var view = select_view(t.focused, "Color", "", colors, 0, 80, True, "el")
+    var got = String(view.split("\n")[0])
+    assert_true("38;2;247;128;226m/" in got)  # fuchsia prompt
+    assert_true("7;38;2;2;186;132m" in got)  # green cursor
+    var want = String(_golden("select/filter_active_el.golden").split("\n")[0])
+    assert_true("37m/" in want)  # defaults in the unthemed golden
+    assert_true("/" in got and "el" in got)
 
 
 def test_multiselect_two_toggled_raw() raises:

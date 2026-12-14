@@ -43,6 +43,29 @@ def input_view(
     return styles.base.copy().width(width).render(sb)
 
 
+def filter_row(
+    styles: FieldStyles, text: String, focused: Bool, width: Int
+) raises -> String:
+    """FORM-126: the Select/MultiSelect filter drawn by a bubbles TextInput
+    with the `/` prompt and the theme's TextInput styles (prompt, text,
+    placeholder, cursor colour)."""
+    var ti = TextInput()
+    ti.prompt = "/"
+    ti.set_value(text)
+    ti.focused_style.prompt = styles.text_input.prompt.copy()
+    ti.focused_style.text = styles.text_input.text.copy()
+    ti.focused_style.placeholder = styles.text_input.placeholder.copy()
+    ti.set_cursor_style(styles.text_input.cursor.copy())
+    if focused:
+        ti.focus()
+    if width > 0:
+        var inner = (
+            width - styles.base.get_horizontal_frame_size() - cell_width(ti.prompt) - 1
+        )
+        ti.set_width(inner if inner > 0 else 0)
+    return ti.view()
+
+
 def select_view(
     styles: FieldStyles,
     title: String,
@@ -50,11 +73,16 @@ def select_view(
     keys: List[String],
     selected: Int,
     width: Int,
+    filtering: Bool = False,
+    filter_text: String = "",
 ) raises -> String:
     """Select.View (single-line options): title, description, then one row
-    per option with the selector on the selected one."""
+    per option with the selector on the selected one. FORM-126: while
+    filtering (or with a filter set) the filter input replaces the title."""
     var parts = List[String]()
-    if title != "":
+    if filtering or filter_text != "":
+        parts.append(filter_row(styles, filter_text, filtering, width))
+    elif title != "":
         parts.append(styles.title.render(title))
     if description != "":
         parts.append(styles.description.render(description))
@@ -84,11 +112,16 @@ def multiselect_view(
     cursor: Int,
     on: List[Bool],
     width: Int,
+    filtering: Bool = False,
+    filter_text: String = "",
 ) raises -> String:
     """MultiSelect.View (single-line options): the selector on the cursor
-    row, the checked or unchecked prefix, then the option."""
+    row, the checked or unchecked prefix, then the option. FORM-126: the
+    filter input replaces the title while filtering (a titled field only)."""
     var body = String()
-    if title != "":
+    if filtering and title != "":
+        body += filter_row(styles, filter_text, True, width) + "\n"
+    elif title != "":
         body += styles.title.render(title) + "\n"
     if description != "":
         body += styles.description.render(description) + "\n"
