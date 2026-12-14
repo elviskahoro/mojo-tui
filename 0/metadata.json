@@ -1,0 +1,37 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9SENWJR8DHHV4WVTB9SXE0H",
+  "session_id": "b256d174-a174-4df0-95ba-ee0c8f532bc5",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-14T04:58:52.67039783Z",
+  "branch": "conductor/mojo-tui-issue-87",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/decisions/D18-heavy-deps-glamour-pop-vhs.md"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "turn_id": "1ee5caa23203",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 14,
+    "cache_creation_tokens": 38421,
+    "cache_read_tokens": 215133,
+    "output_tokens": 2444,
+    "api_call_count": 5
+  },
+  "redaction": {
+    "replacements": 7,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 5,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 2,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
