@@ -4,16 +4,25 @@ Upstream: charm.land/bubbles/v2 viewport/viewport.go, read for behaviour only.
 
 Covered here: construction and sizing, content, line accounting (with soft
 wrap), visible lines (cut, soft wrap, fill height), scrolling, percents, key
-and mouse-wheel handling and `view`. Not covered yet: gutter and per-line
-style functions (Mojo 1.2 cannot store functions in a struct), highlights
-(CMP-VP-032..037) and `ensure_visible` with highlights.
+and mouse-wheel handling, `view`, `ensure_visible` and highlights
+(CMP-VP-032..037). Gutter and per-line style functions are data (no stored
+functions in Mojo 1.2). Not covered yet: the frame `Style` (border/padding).
+
+CMP-VP-037 (kept upstream limitation, Q11): highlight offsets are BYTE offsets
+into the raw `get_content()` while widths are measured on the ANSI-stripped
+content, so content that contains ANSI escapes yields wrong columns.
 """
 
 from std.collections import List
 
 from tui.style import Style, width as cell_width
-from tui.style.text import _cut
-from tui.term.width import WidthTables
+from tui.style.text import _cut, _truncate_left, strip_ansi
+from tui.term.width import (
+    WidthTables,
+    cluster_width,
+    next_cluster_len,
+    _bytes_of,
+)
 
 comptime DEFAULT_WHEEL_DELTA = 3
 comptime DEFAULT_HORIZONTAL_STEP = 6
@@ -83,6 +92,131 @@ struct LineStyleFunc(Copyable, Movable):
         return self.odd.copy()
 
 
+struct _Highlight(Copyable, Movable):
+    """`highlightInfo`: start/end line and the cell range on each line."""
+
+    var line_start: Int
+    var line_end: Int
+    var lines: List[Int]
+    var cols: List[Int]  # start, end pairs parallel to `lines`
+
+    def __init__(out self, line_start: Int):
+        self.line_start = line_start
+        self.line_end = line_start
+        self.lines = List[Int]()
+        self.cols = List[Int]()
+
+    def put(mut self, line: Int, start: Int, end: Int):
+        for i in range(len(self.lines)):
+            if self.lines[i] == line:
+                self.cols[2 * i] = start
+                self.cols[2 * i + 1] = end
+                return
+        self.lines.append(line)
+        self.cols.append(start)
+        self.cols.append(end)
+
+    def find(self, line: Int) -> Int:
+        for i in range(len(self.lines)):
+            if self.lines[i] == line:
+                return i
+        return -1
+
+    def coords(self) -> Tuple[Int, Int, Int]:
+        for ln in range(self.line_start, self.line_end + 1):
+            var i = self.find(ln)
+            if i >= 0:
+                return Tuple(ln, self.cols[2 * i], self.cols[2 * i + 1])
+        return Tuple(self.line_start, 0, 0)
+
+
+def _parse_matches(
+    content: String, matches: List[Tuple[Int, Int]]
+) -> List[_Highlight]:
+    """CMP-VP-033: byte ranges into `content` to per-line cell ranges."""
+    var out = List[_Highlight]()
+    if len(matches) == 0:
+        return out^
+    var raw = _bytes_of(content)
+    var buf = _bytes_of(strip_ansi(content))
+    var t = WidthTables()
+    var line = 0
+    var gpos = 0
+    var prev_off = 0
+    var bpos = 0
+    var gi = 0  # byte index in the stripped buffer
+    for m in matches:
+        var bstart = m[0]
+        var bend = m[1]
+        var hi = _Highlight(0)
+        while bstart > bpos:
+            if gi >= len(buf):
+                break
+            var clen = next_cluster_len(t, buf, gi)
+            var w = cluster_width(t, buf, gi, clen, False)
+            if bpos < len(raw) and raw[bpos] == 10:
+                prev_off = gpos + 1
+                line += 1
+            gpos += w if w > 1 else 1
+            bpos += clen
+            gi += clen
+        hi.line_start = line
+        hi.line_end = line
+        var gstart = gpos
+        while bend > bpos:
+            if gi >= len(buf):
+                break
+            var clen = next_cluster_len(t, buf, gi)
+            var w = cluster_width(t, buf, gi, clen, False)
+            if bpos < len(raw) and raw[bpos] == 10:
+                var cs = gstart - prev_off
+                if cs < 0:
+                    cs = 0
+                var ce = gpos - prev_off + 1
+                if ce < cs:
+                    ce = cs
+                if ce > cs:
+                    hi.put(line, cs, ce)
+                    hi.line_end = line
+                prev_off = gpos + 1
+                line += 1
+            gpos += w if w > 1 else 1
+            bpos += clen
+            gi += clen
+        if bpos == bend:
+            var cs = gstart - prev_off
+            if cs < 0:
+                cs = 0
+            var ce = gpos - prev_off
+            if ce < cs:
+                ce = cs
+            if ce > cs:
+                hi.put(line, cs, ce)
+                hi.line_end = line
+        out.append(hi^)
+    return out^
+
+
+def _style_cell_ranges(
+    s: String, starts: List[Int], ends: List[Int], style: Style
+) raises -> String:
+    """`lipgloss.StyleRanges` over parallel start/end lists (STY-182)."""
+    if len(starts) == 0:
+        return s
+    var t = WidthTables()
+    var buf = String()
+    var last = 0
+    var stripped = strip_ansi(s)
+    for i in range(len(starts)):
+        if starts[i] > last:
+            buf += _cut(t, s, last, starts[i])
+        var piece = _cut(t, stripped, starts[i], ends[i])
+        buf += style.render(piece)
+        last = ends[i]
+    buf += _truncate_left(t, s, last, "")
+    return buf
+
+
 struct Viewport(Movable):
     """One viewport (CMP-VP-001)."""
 
@@ -99,6 +233,10 @@ struct Viewport(Movable):
     var _horizontal_step: Int
     var left_gutter: GutterFunc
     var style_line_func: LineStyleFunc
+    var highlight_style: Style
+    var selected_highlight_style: Style
+    var _highlights: List[_Highlight]
+    var _hi_idx: Int
 
     def __init__(out self, width: Int = 0, height: Int = 0):
         self._width = width
@@ -114,6 +252,10 @@ struct Viewport(Movable):
         self._horizontal_step = DEFAULT_HORIZONTAL_STEP
         self.left_gutter = GutterFunc()
         self.style_line_func = LineStyleFunc()
+        self.highlight_style = Style()
+        self.selected_highlight_style = Style()
+        self._highlights = List[_Highlight]()
+        self._hi_idx = -1
 
     # -- sizing (CMP-VP-004, CMP-VP-005) -----------------------------------
 
@@ -162,6 +304,7 @@ struct Viewport(Movable):
             var w = cell_width(line)
             if w > self._longest:
                 self._longest = w
+        self.clear_highlights()
         if self.y_offset > self.max_y_offset():
             self.set_y_offset(self.max_y_offset())
 
@@ -240,6 +383,7 @@ struct Viewport(Movable):
                 if self.style_line_func.kind != LS_NONE:
                     line = self.style_line_func.style_for(i).render(line)
                 lines.append(line)
+            lines = self._highlight_lines(lines, ridx)
         if self.fill_height:
             while len(lines) < mh:
                 lines.append(String())
@@ -272,6 +416,37 @@ struct Viewport(Movable):
         for line in lines:
             cut.append(_cut(t, line, self.x_offset, self.x_offset + mw))
         return self._gutter(cut, total, ridx)
+
+    def _highlight_lines(self, lines: List[String], offset: Int) raises -> List[String]:
+        """CMP-VP-035: HighlightStyle on every range, then the selected one."""
+        if len(self._highlights) == 0:
+            return lines.copy()
+        var out = List[String]()
+        for i in range(len(lines)):
+            var starts = List[Int]()
+            var ends = List[Int]()
+            for h in self._highlights:
+                var k = h.find(i + offset)
+                if k < 0:
+                    continue
+                if h.cols[2 * k] == 0 and h.cols[2 * k + 1] == 0:
+                    continue
+                starts.append(h.cols[2 * k])
+                ends.append(h.cols[2 * k + 1])
+            var line = _style_cell_ranges(lines[i], starts, ends, self.highlight_style)
+            if self._hi_idx >= 0:
+                var k = self._highlights[self._hi_idx].find(i + offset)
+                if k >= 0:
+                    var sh = self._highlights[self._hi_idx].copy()
+                    var ss = List[Int]()
+                    var se = List[Int]()
+                    ss.append(sh.cols[2 * k])
+                    se.append(sh.cols[2 * k + 1])
+                    line = _style_cell_ranges(
+                        line, ss, se, self.selected_highlight_style
+                    )
+            out.append(line)
+        return out^
 
     def visible_line_count(self) raises -> Int:
         return len(self.visible_lines())
@@ -357,6 +532,52 @@ struct Viewport(Movable):
             return 1.0
         var v = Float64(self.x_offset) / Float64(self._longest - self._width)
         return 0.0 if v < 0.0 else (1.0 if v > 1.0 else v)
+
+    # -- ensure visible and highlights (CMP-VP-027, CMP-VP-032 .. 036) ----------
+
+    def ensure_visible(mut self, line: Int, colstart: Int, colend: Int):
+        if colend <= self._max_width():
+            self.set_x_offset(0)
+        else:
+            self.set_x_offset(colstart - self._horizontal_step)
+        if line < self.y_offset or line >= self.y_offset + self._max_height():
+            self.set_y_offset(line)
+
+    def set_highlights(mut self, matches: List[Tuple[Int, Int]]):
+        """CMP-VP-032: byte ranges `[start, end)` into `get_content()`."""
+        if len(matches) == 0 or len(self._lines) == 0:
+            return
+        self._highlights = _parse_matches(self.get_content(), matches)
+        self._hi_idx = -1
+        for i in range(len(self._highlights)):
+            if self._highlights[i].line_start >= self.y_offset:
+                self._hi_idx = i
+                break
+        self._show_highlight()
+
+    def clear_highlights(mut self):
+        self._highlights = List[_Highlight]()
+        self._hi_idx = -1
+
+    def _show_highlight(mut self):
+        if self._hi_idx == -1:
+            return
+        var c = self._highlights[self._hi_idx].coords()
+        self.ensure_visible(c[0], c[1], c[2])
+
+    def highlight_next(mut self):
+        var n = len(self._highlights)
+        if n == 0:
+            return
+        self._hi_idx = (self._hi_idx + 1) % n
+        self._show_highlight()
+
+    def highlight_previous(mut self):
+        var n = len(self._highlights)
+        if n == 0:
+            return
+        self._hi_idx = (self._hi_idx - 1 + n) % n
+        self._show_highlight()
 
     # -- input (CMP-VP-003, CMP-VP-028, CMP-VP-029) ---------------------------------
 
