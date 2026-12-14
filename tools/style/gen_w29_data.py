@@ -97,7 +97,8 @@ def reqs_for(rel: str, man: dict[str, str]) -> str:
 def golden_cases(lib: str, man: dict[str, str]) -> list[str]:
     """One GoldenCase per .golden file under `<lib>/` (generated) and
     `<lib>/upstream/testdata/` (upstream test goldens, names prefixed
-    `upstream/`)."""
+    `upstream/`).
+    """
     lines: list[str] = []
     roots = [
         (GOLDENS / lib, ""),
@@ -135,7 +136,8 @@ def golden_cases(lib: str, man: dict[str, str]) -> list[str]:
 def height_cases() -> list[str]:
     """One HeightCase per table/height/visible_rows.json row: the render
     inputs (Height -1 = never called) plus First/Last/Visible/Offset
-    after the render (STY-TBL-016, STY-TBL-018)."""
+    after the render (STY-TBL-016, STY-TBL-018).
+    """
     reqs = reqs_for("table/height/visible_rows.json", manifest())
     data = json.loads((GOLDENS / "table/height/visible_rows.json").read_text())
     lines: list[str] = []
@@ -146,11 +148,11 @@ def height_cases() -> list[str]:
         lines.append("    cases.append(")
         lines.append(
             f'        HeightCase("{name}", "{reqs}", {h},'
-            f' {row["YOffset"]}, {bool(row["BorderRow"])},'
+            f" {row['YOffset']}, {bool(row['BorderRow'])},",
         )
         lines.append(
             f"            {row['First']}, {row['Last']},"
-            f" {row['Visible']}, {row['Offset']},"
+            f" {row['Visible']}, {row['Offset']},",
         )
         lines.append("        )")
         lines.append("    )")
@@ -167,11 +169,10 @@ def enum_rows() -> list[str]:
         lines.append(
             f'        EnumRow("{reqs}", {row["Index"]},'
             f' "{row["Alphabet"]}", "{row["Arabic"]}",'
-            f' "{row["Roman"]}",'
+            f' "{row["Roman"]}",',
         )
         lines.append(
-            f'            "{row["Bullet"]}", "{row["Asterisk"]}",'
-            f' "{row["Dash"]}",'
+            f'            "{row["Bullet"]}", "{row["Asterisk"]}", "{row["Dash"]}",',
         )
         lines.append("        )")
         lines.append("    )")
@@ -182,7 +183,8 @@ def at_rows() -> list[str]:
     """One AtRow per table/data/string_data_at.json row. `<panic>` marks
     the negative indices where upstream panics; the port fixes that
     (STY-TBL-020 D6 deviation) and expects `""`, so the emitted row
-    carries the fixed value and `deviation=True`."""
+    carries the fixed value and `deviation=True`.
+    """
     reqs = reqs_for("table/data/string_data_at.json", manifest())
     data = json.loads((GOLDENS / "table/data/string_data_at.json").read_text())
     lines: list[str] = []
@@ -193,7 +195,7 @@ def at_rows() -> list[str]:
         lines.append("    cases.append(")
         lines.append(
             f'        AtRow("{reqs}", {row["Row"]}, {row["Col"]},'
-            f' "{esc(value.encode())}", {str(deviation).capitalize()},'
+            f' "{esc(value.encode())}", {str(deviation).capitalize()},',
         )
         lines.append("        )")
         lines.append("    )")
@@ -203,15 +205,15 @@ def at_rows() -> list[str]:
 def node_children_rows() -> list[str]:
     """One NodeRow per tree/node_children.json key (STY-TREE-014,
     STY-TREE-015): NodeChildren Remove/At out of range plus nil Leaf/Tree
-    values and the int root, as pinned by the golden."""
+    values and the int root, as pinned by the golden.
+    """
     reqs = reqs_for("tree/node_children.json", manifest())
     data = json.loads((GOLDENS / "tree" / "node_children.json").read_text())
     lines: list[str] = []
     for key in data:
         lines.append("    cases.append(")
         lines.append(
-            f'        NodeRow("{reqs}", "{key}",'
-            f' "{esc(str(data[key]).encode())}",'
+            f'        NodeRow("{reqs}", "{key}", "{esc(str(data[key]).encode())}",',
         )
         lines.append("        )")
         lines.append("    )")
@@ -222,7 +224,7 @@ def emit(fn_name: str, struct: str, doc: str, body: list[str]) -> list[str]:
     out: list[str] = []
     out.append(f"def {fn_name}() raises -> List[{struct}]:")
     out.append(f'    """{doc}"""')
-    out.append("    var cases = List[%s]()" % struct)
+    out.append(f"    var cases = List[{struct}]()")
     out.extend(body)
     out.append("    return cases^")
     out.append("")
@@ -304,7 +306,7 @@ struct NodeRow(Copyable, Movable):
     var value: String
 
 
-'''
+''',
     )
     parts.extend(
         emit(
@@ -313,7 +315,7 @@ struct NodeRow(Copyable, Movable):
             "One case per table golden (generated `table/**` and upstream"
             " `upstream/table/testdata/**`).",
             golden_cases("table", man),
-        )
+        ),
     )
     parts.extend(
         emit(
@@ -322,7 +324,7 @@ struct NodeRow(Copyable, Movable):
             "One case per list golden (generated `list/**` and upstream"
             " `upstream/list/testdata/**`).",
             golden_cases("list", man),
-        )
+        ),
     )
     parts.extend(
         emit(
@@ -331,7 +333,7 @@ struct NodeRow(Copyable, Movable):
             "One case per tree golden (generated `tree/**` and upstream"
             " `upstream/tree/testdata/**`).",
             golden_cases("tree", man),
-        )
+        ),
     )
     parts.extend(
         emit(
@@ -339,7 +341,7 @@ struct NodeRow(Copyable, Movable):
             "NodeRow",
             "One case per tree/node_children.json key.",
             node_children_rows(),
-        )
+        ),
     )
     parts.extend(
         emit(
@@ -347,7 +349,7 @@ struct NodeRow(Copyable, Movable):
             "HeightCase",
             "One case per table/height/visible_rows.json row.",
             height_cases(),
-        )
+        ),
     )
     parts.extend(
         emit(
@@ -355,17 +357,16 @@ struct NodeRow(Copyable, Movable):
             "EnumRow",
             "One case per list/enumerators.json row.",
             enum_rows(),
-        )
+        ),
     )
     # at_rows() also defines the at_meta local; emit it as its own function.
     parts.append("def at_rows() raises -> List[AtRow]:")
     parts.append(
-        '    """One case per table/data/string_data_at.json row; the'
-        " `<panic>`"
+        '    """One case per table/data/string_data_at.json row; the `<panic>`',
     )
     parts.append(
-        "    negatives carry the port's fixed `\\\"\\\"` expectation"
-        " (STY-TBL-020 D6).\"\"\""
+        '    negatives carry the port\'s fixed `\\"\\"` expectation'
+        ' (STY-TBL-020 D6)."""',
     )
     parts.append("    var cases = List[AtRow]()")
     parts.extend(at_rows())

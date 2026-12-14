@@ -52,7 +52,7 @@ def main() -> int:
         path = PROCESS / name
         case = json.loads(path.read_text(encoding="utf-8"))
         argv = [str(proc), case["mode"], *case["argv"]]
-        got = subprocess.run(argv, capture_output=True, text=True)
+        got = subprocess.run(argv, check=False, capture_output=True, text=True)
         for what, got_value, want in (
             ("exit_code", got.returncode, case["exit_code"]),
             ("stdout", got.stdout, case["stdout"]),
@@ -60,14 +60,15 @@ def main() -> int:
         ):
             if got_value != want:
                 failures.append(
-                    f"{name}: {what} mismatch: got {got_value!r}, want {want!r}"
+                    f"{name}: {what} mismatch: got {got_value!r}, want {want!r}",
                 )
 
     for line in failures:
         print(line, file=sys.stderr)
     if failures:
         print(
-            f"pflag process goldens: {len(failures)} mismatch(es)", file=sys.stderr
+            f"pflag process goldens: {len(failures)} mismatch(es)",
+            file=sys.stderr,
         )
         return 1
     return 0

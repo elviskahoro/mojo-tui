@@ -109,7 +109,7 @@ def join_cases() -> list[str]:
             inits = ", ".join(f'"{esc(s.encode())}"' for s in inputs)
             lines.append("    cases.append(")
             lines.append(
-                f'        JoinCase("{name}", "{reqs}", {fnum(pos)},'
+                f'        JoinCase("{name}", "{reqs}", {fnum(pos)},',
             )
             lines.append(f"            [{inits}],")
             lines.append(f'            "{esc(case["output"].encode())}",')
@@ -134,11 +134,10 @@ def place_cases() -> list[str]:
         )
         lines.append("    cases.append(")
         lines.append(
-            f'        PlaceCase("{name}", "{reqs}", {case["width"]},'
-            f' {case["height"]},'
+            f'        PlaceCase("{name}", "{reqs}", {case["width"]}, {case["height"]},',
         )
         lines.append(
-            f"            {fnum(case['hpos'])}, {fnum(case['vpos'])},"
+            f"            {fnum(case['hpos'])}, {fnum(case['vpos'])},",
         )
         lines.append(f'            "{esc(case["input"].encode())}",')
         lines.append(f'            "{esc(case["output"].encode())}",')
@@ -190,7 +189,7 @@ def golden_cases() -> list[str]:
     return lines
 
 
-def emit(fn_name: str, struct: str, doc: str, body: list[str], out: list[str]):
+def emit(fn_name: str, struct: str, doc: str, body: list[str], out: list[str]) -> None:
     out.append("")
     out.append(f"def {fn_name}() raises -> List[{struct}]:")
     out.append(f'    """{doc}"""')

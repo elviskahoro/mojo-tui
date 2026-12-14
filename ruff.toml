@@ -1,0 +1,115 @@
+# Repo-local ruff config for the Python helpers (generators, packaging stubs).
+# The Mojo sources are not linted by ruff; web/ has its own web/ruff.toml.
+target-version = "py311"
+
+[lint]
+select = ["ALL"]
+ignore = [
+  "COM812",  # conflicts with the formatter
+  "D203",    # conflicts with D211
+  "D213",    # conflicts with D212
+  "CPY001",  # no per-file copyright headers
+  "D",       # docstring style not enforced on helper scripts
+  "E501",    # the formatter owns line length
+  "PLE2515", # invisible characters are intentional test data
+  "BLE001",
+  "PLW0603",
+  "PTH123",
+  "N999",
+  "PLW1509",
+  "N806",
+  "F821",
+  "RUF034",
+  "B007",
+  "C405",
+]
+
+[lint.per-file-ignores]
+# One-shot golden/table generators: literals are data, scripts are run directly.
+"tools/**" = [
+  "PLR2004",
+  "PLR0912",
+  "PLR0913",
+  "PLR0915",
+  "PLR0911",
+  "INP001",
+  "EXE001",
+  "ANN",
+  "EM",
+  "TRY003",
+  "S603",
+  "S607",
+  "T201",
+  "FBT",
+  "UP031",
+  "PERF401",
+  "PTH",
+  "SIM115",
+  "PLW0127",
+  "ARG002",
+  "S110",
+  "S101",
+  "C901",
+  "RUF100",
+  "ARG",
+  "SIM",
+  "RET504",
+  "B023",
+  "E741",
+  "RUF001",
+  "RUF003",
+]
+"scripts/**" = [
+  "PLR2004",
+  "PLR0912",
+  "PLR0913",
+  "PLR0915",
+  "PLR0911",
+  "INP001",
+  "EXE001",
+  "ANN",
+  "EM",
+  "TRY003",
+  "S603",
+  "S607",
+  "T201",
+  "FBT",
+  "UP031",
+  "PERF401",
+  "PTH",
+  "SIM115",
+  "PLW0127",
+  "ARG002",
+  "S110",
+  "S101",
+  "C901",
+  "RUF100",
+  "ARG",
+  "SIM",
+  "RET504",
+  "B023",
+  "E741",
+  "RUF001",
+  "RUF003",
+]
+"build_mojo.py" = [
+  "ANN",
+  "EM",
+  "TRY003",
+  "S603",
+  "PLR2004",
+  "T201",
+  "ARG002",
+  "F541",
+]
+"packages/**" = [
+  "INP001",
+  "ANN",
+  "ARG",
+  "T201",
+  "S603",
+  "S607",
+  "PLW0127",
+  "F401",
+  "UP035",
+]

@@ -4,20 +4,18 @@ Integrates mojo build --emit shared-lib for extension modules and mojo build for
 """
 
 import os
-import subprocess
-import sys
 import shutil
+import subprocess
 from pathlib import Path
-from typing import Optional
 
 BUILD_DIR = Path("build")
 DIST_DIR = Path("dist")
 
 
-def _run(cmd, cwd=None):
+def _run(cmd, cwd=None) -> None:
     """Run a command, raise on failure."""
     print(f"+ {' '.join(cmd)}")
-    result = subprocess.run(cmd, cwd=cwd)
+    result = subprocess.run(cmd, check=False, cwd=cwd)
     if result.returncode != 0:
         raise RuntimeError(f"Command failed: {' '.join(cmd)}")
 
@@ -25,23 +23,29 @@ def _run(cmd, cwd=None):
 class MojoBackend:
     """Build backend for Mojo packages."""
 
-    def build_wheel(self, wheel_directory: str, config_settings=None, metadata_directory=None) -> str:
+    def build_wheel(
+        self,
+        wheel_directory: str,
+        config_settings=None,
+        metadata_directory=None,
+    ) -> str:
         """Build a wheel. Dispatches to tui-tone or tui-charmtone based on cwd."""
         wheel_dir = Path(wheel_directory)
         wheel_dir.mkdir(parents=True, exist_ok=True)
 
         # Detect which package we're building
         if "MOJO_PACKAGE" not in os.environ:
-            raise RuntimeError("MOJO_PACKAGE environment variable not set (should be 'tui-tone' or 'tui-charmtone')")
+            raise RuntimeError(
+                "MOJO_PACKAGE environment variable not set (should be 'tui-tone' or 'tui-charmtone')",
+            )
 
         pkg = os.environ["MOJO_PACKAGE"]
 
         if pkg == "tui-tone":
             return self._build_tone_wheel(wheel_dir, config_settings)
-        elif pkg == "tui-charmtone":
+        if pkg == "tui-charmtone":
             return self._build_charmtone_wheel(wheel_dir, config_settings)
-        else:
-            raise RuntimeError(f"Unknown package: {pkg}")
+        raise RuntimeError(f"Unknown package: {pkg}")
 
     def _build_tone_wheel(self, wheel_dir: Path, config_settings) -> str:
         """Build tui-tone extension module wheel."""
@@ -52,7 +56,9 @@ class MojoBackend:
         build_dir.mkdir(parents=True, exist_ok=True)
 
         # Build Mojo shared library
-        _run(["mojo", "build", "--emit", "shared-lib", "src/tone", "-o", str(build_dir)])
+        _run(
+            ["mojo", "build", "--emit", "shared-lib", "src/tone", "-o", str(build_dir)],
+        )
 
         # Find the .so file
         so_files = list(build_dir.glob("*.so")) + list(build_dir.glob("*.dylib"))
@@ -110,7 +116,7 @@ Tag: cp311-cp311-linux_x86_64
 
         # Create the wheel file
         wheel_name = f"tui_tone-0.1.0.dev0-cp311-cp311-linux_x86_64.whl"
-        wheel_path = wheel_dir / wheel_name
+        wheel_dir / wheel_name
 
         # For now, just copy the structure
         print(f"Wheel structure created at: {wheel_dir}")
@@ -127,7 +133,15 @@ Tag: cp311-cp311-linux_x86_64
         build_dir.mkdir(parents=True, exist_ok=True)
 
         # Build Mojo binary
-        _run(["mojo", "build", "cmd/charmtone/main.mojo", "-o", str(build_dir / "charmtone")])
+        _run(
+            [
+                "mojo",
+                "build",
+                "cmd/charmtone/main.mojo",
+                "-o",
+                str(build_dir / "charmtone"),
+            ],
+        )
 
         binary = build_dir / "charmtone"
         if not binary.exists():

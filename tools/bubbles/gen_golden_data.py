@@ -15,6 +15,7 @@ tests/goldens/bubbles/ (generated from charmbracelet/bubbles@1deada9):
 
 Usage: python3 tools/bubbles/gen_golden_data.py
 """
+
 from __future__ import annotations
 
 import json
@@ -71,7 +72,7 @@ for r in load("timer/duration_strings.json"):
 w("    return out^")
 
 
-def steps_fn(name, rows):
+def steps_fn(name, rows) -> None:
     w("")
     w("")
     w(f"def {name}() -> List[Step]:")
@@ -79,7 +80,7 @@ def steps_fn(name, rows):
     for r in rows:
         w(
             f"    out.append(Step({s(r['step'])}, {s(r['view'])}, {b(r['running'])}, "
-            f"{b(r.get('timedout', False))}, {b(r.get('returned_cmd', False))}))"
+            f"{b(r.get('timedout', False))}, {b(r.get('returned_cmd', False))}))",
         )
     w("    return out^")
 
@@ -124,7 +125,7 @@ w("    var out = List[SpinnerRoute]()")
 for r in load("spinner/routing.json"):
     w(
         f"    out.append(SpinnerRoute({s(r['step'])}, {s(r['a_view'])}, {s(r['b_view'])}, "
-        f"{b(r['a_returned_cmd'])}, {b(r['b_returned_cmd'])}))"
+        f"{b(r['a_returned_cmd'])}, {b(r['b_returned_cmd'])}))",
     )
 w("    return out^")
 
@@ -141,7 +142,9 @@ w("")
 w("def pag_set_total_pages() -> List[PagTotal]:")
 w("    var out = List[PagTotal]()")
 for r in load("paginator/set_total_pages.json"):
-    w(f"    out.append(PagTotal({r['per_page']}, {r['items']}, {r['returns']}, {r['total_pages']}))")
+    w(
+        f"    out.append(PagTotal({r['per_page']}, {r['items']}, {r['returns']}, {r['total_pages']}))",
+    )
 w("    return out^")
 
 w("")
@@ -163,7 +166,7 @@ w("    var out = List[PagBounds]()")
 for r in load("paginator/slice_bounds.json"):
     w(
         f"    out.append(PagBounds({r['page']}, {r['per_page']}, {r['length']}, {r['start']}, "
-        f"{r['end']}, {r['items_on_page']}, {b(r['on_first_page'])}, {b(r['on_last_page'])}))"
+        f"{r['end']}, {r['items_on_page']}, {b(r['on_first_page'])}, {b(r['on_last_page'])}))",
     )
 w("    return out^")
 
@@ -180,7 +183,9 @@ w("")
 w("def pag_keys_and_views() -> List[PagKey]:")
 w("    var out = List[PagKey]()")
 for r in load("paginator/keys_and_views.json"):
-    w(f"    out.append(PagKey({s(r['key'])}, {r['page']}, {s(r['arabic_view'])}, {s(r['dots_view'])}))")
+    w(
+        f"    out.append(PagKey({s(r['key'])}, {r['page']}, {s(r['arabic_view'])}, {s(r['dots_view'])}))",
+    )
 w("    return out^")
 
 OUT.write_text("\n".join(lines) + "\n")

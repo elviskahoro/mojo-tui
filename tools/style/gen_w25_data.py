@@ -318,6 +318,7 @@ CASES: list[tuple[str, str, str, list[str]]] = [
     ("border", "box/all_colors", "STY-128,STY-142,STY-152", ["x"]),
 ]
 
+
 def main() -> None:
     lines = [
         '"""W2.5 render golden data (generated — do not edit by hand).',
@@ -366,9 +367,7 @@ def main() -> None:
         w25 = [
             i
             for i in pinned.split(",")
-            if i.startswith("STY-1")
-            and i[4:].isdigit()
-            and 100 <= int(i[4:]) <= 129
+            if i.startswith("STY-1") and i[4:].isdigit() and 100 <= int(i[4:]) <= 129
         ]
         if not w25:
             raise SystemExit(f"{rel} pins no W2.5 requirement (pinned: {pinned})")

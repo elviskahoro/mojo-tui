@@ -33,7 +33,7 @@ jobs="${TUI_TEST_JOBS:-$(nproc 2>/dev/null || echo 2)}"
 file_timeout="${TUI_TEST_FILE_TIMEOUT:-300}"
 
 ran=0
-if [ "$part" != "extras" ]; then
+if [[ ${part} != "extras" ]]; then
 	# W3.4 suspend harness (task W3.4, RT-061): SIGTSTP stops the whole
 	# process group, so the suspend sequence must run in an isolated child.
 	# tests/test_w34_suspend.mojo spawns this binary with
@@ -45,12 +45,12 @@ if [ "$part" != "extras" ]; then
 	mapfile -t all_files < <(ls -S tests/test_*.mojo 2>/dev/null || true)
 	my_files=()
 	for i in "${!all_files[@]}"; do
-		if [ $((i % shard_total)) -eq "$shard_index" ]; then
-			my_files+=("${all_files[$i]}")
+		if [[ $((i % shard_total)) -eq ${shard_index} ]]; then
+			my_files+=("${all_files[${i}]}")
 		fi
 	done
 	ran=${#my_files[@]}
-	echo "shard $shard_index/$shard_total: ${ran} test file(s), ${jobs} job(s)"
+	echo "shard ${shard_index}/${shard_total}: ${ran} test file(s), ${jobs} job(s)"
 
 	logdir="$(mktemp -d)"
 	# xargs/background jobs replace stdin with /dev/null, which several tests
@@ -59,27 +59,29 @@ if [ "$part" != "extras" ]; then
 	exec 3<&0
 	export file_timeout
 	run_one() {
-		local f="$1" log="$2/$(basename "$1").log"
+		local f="$1" log
+		log="$2/$(basename "$1").log"
 		(
-			echo "==> mojo run -I build -I . $f"
-			timeout --kill-after=10 "$file_timeout" mojo run -I build -I . "$f" <&3
+			echo "==> mojo run -I build -I . ${f}"
+			timeout --kill-after=10 "${file_timeout}" mojo run -I build -I . "${f}" <&3
 			rc=$?
-			if [ "$rc" -eq 124 ]; then
-				echo "TIMEOUT: $f exceeded ${file_timeout}s"
+			if [[ ${rc} -eq 124 ]]; then
+				echo "TIMEOUT: ${f} exceeded ${file_timeout}s"
 			fi
-			exit "$rc"
-		) >"$log" 2>&1 && rc=0 || rc=$?
-		cat "$log"
-		return $rc
+			exit "${rc}"
+		) >"${log}" 2>&1 && rc=0 || rc=$?
+		cat "${log}"
+		return "${rc}"
 	}
 	export -f run_one
-	if [ "${#my_files[@]}" -gt 0 ]; then
+	if [[ ${#my_files[@]} -gt 0 ]]; then
+		# shellcheck disable=SC2016
 		printf '%s\0' "${my_files[@]}" |
-			xargs -0 -n1 -P "$jobs" -I{} bash -c 'run_one "$1" "$2"' _ {} "$logdir"
+			xargs -0 -n1 -P "${jobs}" -I{} bash -c 'run_one "$1" "$2"' _ {} "${logdir}"
 	fi
 fi
 
-if [ "$part" = "mojo" ]; then
+if [[ ${part} == "mojo" ]]; then
 	echo "tui test suite: ${ran} file(s) run"
 	exit 0
 fi
@@ -88,7 +90,7 @@ fi
 # terminal, suspend/resume): a Python driver spawns the mojo child on a
 # fresh pty per scenario (scripts/test-pty.py explains why these cannot
 # run headlessly in-process).
-if [ -x "$(command -v python3)" ] && [ -f scripts/test-pty.py ]; then
+if command -v python3 >/dev/null 2>&1 && [[ -f scripts/test-pty.py ]]; then
 	ran=$((ran + 1))
 	echo "==> python3 scripts/test-pty.py"
 	python3 scripts/test-pty.py
@@ -102,8 +104,8 @@ echo "tui test suite: ${ran} file(s) run"
 echo "==> mojo build -I build cmd/charmtone/main.mojo -o build/charmtone"
 mojo build -I build cmd/charmtone/main.mojo -o build/charmtone
 for format in css scss vim; do
-	echo "==> build/charmtone $format | cmp tests/goldens/tone/cli/$format.golden"
-	build/charmtone "$format" | cmp - "tests/goldens/tone/cli/$format.golden"
+	echo "==> build/charmtone ${format} | cmp tests/goldens/tone/cli/${format}.golden"
+	build/charmtone "${format}" | cmp - "tests/goldens/tone/cli/${format}.golden"
 done
 echo "charmtone golden checks: 3 format(s) compared"
 

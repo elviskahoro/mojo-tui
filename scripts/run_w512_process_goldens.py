@@ -26,8 +26,16 @@ GOLDEN = ROOT / "tests" / "goldens" / "cobra"
 
 RUN_CASES = [
     # (label, argv after the binary, golden path)
-    ("default-writers", ["default-writers"], "exec/deprecated/deprecated_cmd_default_writers.json"),
-    ("argv-fallback-cob416", ["olds"], "exec/deprecated/deprecated_cmd_default_writers.json"),
+    (
+        "default-writers",
+        ["default-writers"],
+        "exec/deprecated/deprecated_cmd_default_writers.json",
+    ),
+    (
+        "argv-fallback-cob416",
+        ["olds"],
+        "exec/deprecated/deprecated_cmd_default_writers.json",
+    ),
 ]
 
 
@@ -43,7 +51,12 @@ def main() -> int:
     failures: list[str] = []
     for label, argv, golden_rel in RUN_CASES:
         case = json.loads((GOLDEN / golden_rel).read_text(encoding="utf-8"))
-        got = subprocess.run([str(proc), *argv], capture_output=True, text=True)
+        got = subprocess.run(
+            [str(proc), *argv],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
         for what, got_value, want in (
             ("exit_code", got.returncode, 0),
             ("stdout", got.stdout, case["process_stdout"]),
@@ -52,14 +65,15 @@ def main() -> int:
             if got_value != want:
                 failures.append(
                     f"{golden_rel} [{label}]: {what} mismatch: "
-                    f"got {got_value!r}, want {want!r}"
+                    f"got {got_value!r}, want {want!r}",
                 )
 
     for line in failures:
         print(line, file=sys.stderr)
     if failures:
         print(
-            f"cobra process goldens: {len(failures)} mismatch(es)", file=sys.stderr
+            f"cobra process goldens: {len(failures)} mismatch(es)",
+            file=sys.stderr,
         )
         return 1
     return 0

@@ -96,7 +96,8 @@ def _f32(v):
 def _fs_parse(text, bits):
     """strconv.ParseFloat for the texts the slice tables hold on their
     success rows (inf/NaN/1e3/-0.5/... — both Go and Python accept these;
-    error rows are never parsed, the state stays unchanged)."""
+    error rows are never parsed, the state stays unchanged).
+    """
     try:
         v = float(text)
     except ValueError:
@@ -122,7 +123,8 @@ def go_format_float_g(v, bits):
     """Go strconv.FormatFloat(v, 'g', -1, bits) for the values the tables
     hold: shortest round-tripping digits, %e when the decimal exponent is
     < -4 or >= 6 (eprec 6 for shortest, strconv/ftoa.go), else %f;
-    '+Inf'/'-Inf'/'NaN'/'-0' spelled exactly as Go does."""
+    '+Inf'/'-Inf'/'NaN'/'-0' spelled exactly as Go does.
+    """
     if math.isnan(v):
         return "NaN"
     if math.isinf(v):
@@ -178,12 +180,13 @@ def _fs_initial(kind):
 def _fs_fixed_getters(kind, d):
     """Recompute every getter cell for a float-slice kind as the port's
     fixed FLG-232 expectation, self-checking the simulation against the
-    golden wherever upstream's %f round-trip happened to be lossless."""
+    golden wherever upstream's %f round-trip happened to be lossless.
+    """
     bits = FLOAT_SLICE_BITS[kind]
     fixed = {}
     checked = 0
 
-    def check(state, row, mine):
+    def check(state, row, mine) -> None:
         nonlocal checked
         golden = render_getter(row.get("getter"))
         gv = (row.get("getter") or {}).get("value")
@@ -191,19 +194,21 @@ def _fs_fixed_getters(kind, d):
             raise SystemExit(
                 f"FLG-232 simulation state-size mismatch for {kind} "
                 f"input {row.get('input') or row.get('op')!r}: "
-                f"{len(state)} stored vs {len(gv) if isinstance(gv, list) else '?'} golden"
+                f"{len(state)} stored vs {len(gv) if isinstance(gv, list) else '?'} golden",
             )
         value = row.get("value") or ""
-        buggy = [] if value in ("", "[]") else [float(x) for x in value[1:-1].split(",")]
+        buggy = (
+            [] if value in ("", "[]") else [float(x) for x in value[1:-1].split(",")]
+        )
         if len(buggy) == len(state) and all(
-            _bits(a, bits) == _bits(b, bits) for a, b in zip(buggy, state)
+            _bits(a, bits) == _bits(b, bits) for a, b in zip(buggy, state, strict=False)
         ):
             # the golden round-trip kept every digit: the fixed getter
             # must agree byte for byte, or the simulation is wrong
             if mine != golden:
                 raise SystemExit(
                     f"FLG-232 simulation mismatch for {kind}: "
-                    f"fixed {mine!r} vs lossless golden {golden!r}"
+                    f"fixed {mine!r} vs lossless golden {golden!r}",
                 )
             checked += 1
 
@@ -225,7 +230,9 @@ def _fs_fixed_getters(kind, d):
         changed = False
         for r in d[section]:
             if section == "fresh_value_set":
-                state = _fs_parse_list(r["input"], bits) if r.get("error") is None else []
+                state = (
+                    _fs_parse_list(r["input"], bits) if r.get("error") is None else []
+                )
             elif r.get("error") is None:
                 parsed = _fs_parse_list(r["input"], bits)
                 if not changed:
@@ -244,7 +251,7 @@ def _fs_fixed_getters(kind, d):
         arg = r.get("arg")
         if r.get("error") is None:
             if r["op"] == "append":
-                state = state + [_fs_parse(arg, bits)]
+                state = [*state, _fs_parse(arg, bits)]
             elif r["op"] == "replace":
                 state = [_fs_parse(x, bits) for x in arg]
             elif r["op"] == "set":
@@ -276,14 +283,15 @@ def hx(s):
 def in_hex(r):
     """The row's true input bytes: Go's JSON encoder replaces invalid
     UTF-8 bytes with U+FFFD in `input`, so `input_hex` is authoritative
-    wherever the generator emitted it."""
+    wherever the generator emitted it.
+    """
     if "input_hex" in r:
         return r["input_hex"]
     return hx(r["input"])
 
 
 def hx_table(rows):
-    """Hex-encode a whole table: fields joined by \\x1f, rows by \\x1e.
+    r"""Hex-encode a whole table: fields joined by \\x1f, rows by \\x1e.
 
     Transporting each table as one string (decoded and split at runtime)
     keeps the generated module small enough for the Mojo JIT; thousands
@@ -293,10 +301,10 @@ def hx_table(rows):
     return hx(joined)
 
 
-def emit_list_fn(name, rows, doc, out):
+def emit_list_fn(name, rows, doc, out) -> None:
     out.append(f"def {name}() raises -> List[List[String]]:")
     out.append(f'    """{doc}"""')
-    out.append(f"    return _parse_table(\"")
+    out.append('    return _parse_table("')
     out[-1] += hx_table(rows) + '")'
     out.append("")
     out.append("")
@@ -328,11 +336,14 @@ def _render(v):
     raise SystemExit(f"unrenderable getter value: {v!r}")
 
 
-def gen_gocompat(out):
+def gen_gocompat(out) -> None:
     q = json.load(open(GOLD / "gocompat/quote.json"))
     rows = [[in_hex(r), hx(r["quote"])] for r in q["quote"]]
     emit_list_fn(
-        "quote_rows", rows, "strconv.Quote: (input_hex, expected_hex).", out
+        "quote_rows",
+        rows,
+        "strconv.Quote: (input_hex, expected_hex).",
+        out,
     )
     rows = [[str(r["rune"]), hx(r["quote_rune"])] for r in q["quote_rune"]]
     emit_list_fn(
@@ -389,8 +400,7 @@ def gen_gocompat(out):
     emit_list_fn(
         "format_float_rows",
         rows,
-        "FormatFloat: (bits64 decimal, bits32 decimal, g64, g32, f64, f32 "
-        "as hex).",
+        "FormatFloat: (bits64 decimal, bits32 decimal, g64, g32, f64, f32 as hex).",
         out,
     )
 
@@ -439,8 +449,7 @@ def gen_gocompat(out):
     emit_list_fn(
         "csv_read_rows",
         rows,
-        "csv Reader: (input_hex, record1 joined, err1, has2, record2 "
-        "joined, err2).",
+        "csv Reader: (input_hex, record1 joined, err1, has2, record2 joined, err2).",
         out,
     )
     rows = [[hx(SEP.join(r["record"])), hx(r["output"])] for r in cv["write"]]
@@ -481,7 +490,7 @@ def gen_gocompat(out):
                     str(r["bits"]),
                     "1",
                     "",
-                ]
+                ],
             )
     emit_list_fn(
         "net_cidr_rows",
@@ -546,15 +555,13 @@ def gen_gocompat(out):
     )
 
 
-def kind_fn(kind, section):
+def kind_fn(kind, section) -> str:
     return f"{kind.replace('_', '_')}_{section}"
 
 
-def gen_values(out):
+def gen_values(out) -> None:
     kinds = sorted(
-        p.stem
-        for p in (GOLD / "values").glob("*.json")
-        if p.stem not in BLOCKED_KINDS
+        p.stem for p in (GOLD / "values").glob("*.json") if p.stem not in BLOCKED_KINDS
     )
     for kind in kinds:
         d = json.load(open(GOLD / f"values/{kind}.json"))
@@ -577,7 +584,7 @@ def gen_values(out):
                     hx(r["usage_line"]),
                     "1" if r["is_bool_flag"] else "0",
                     hx(getter_cell("defaults", i, r)),
-                ]
+                ],
             )
         emit_list_fn(
             kind_fn(kind, "defaults"),
@@ -602,7 +609,7 @@ def gen_values(out):
                         hx(r.get("error") or ""),
                         hx(r.get("value") or ""),
                         hx(getter_cell(section, i, r)),
-                    ]
+                    ],
                 )
             emit_list_fn(
                 kind_fn(kind, section.replace("value_set", "sets")),
@@ -624,9 +631,13 @@ def gen_values(out):
                         hx(arg_text),
                         hx(r.get("error") or ""),
                         hx(r.get("value") or ""),
-                        hx(SEP.join(r.get("get_slice") or ["#"]) if r.get("get_slice") is not None else "#"),
+                        hx(
+                            SEP.join(r.get("get_slice") or ["#"])
+                            if r.get("get_slice") is not None
+                            else "#",
+                        ),
                         hx(getter_cell("slice_ops", i, r)),
-                    ]
+                    ],
                 )
             emit_list_fn(
                 kind_fn(kind, "slice_ops"),
@@ -716,19 +727,21 @@ def _parse_table(hex_text: String) raises -> List[List[String]]:
 '''
 
 
-def main():
+def main() -> int:
     if len(sys.argv) != 2 or sys.argv[1] != "gen":
         print("usage: gen_golden_data.py gen", file=sys.stderr)
         return 1
     gocompat = [HEADER]
     gen_gocompat(gocompat)
     (ROOT / "tests/pflag_gocompat_data.mojo").write_text(
-        "\n".join(gocompat), encoding="utf-8"
+        "\n".join(gocompat),
+        encoding="utf-8",
     )
     values = [HEADER]
     gen_values(values)
     (ROOT / "tests/pflag_values_data.mojo").write_text(
-        "\n".join(values), encoding="utf-8"
+        "\n".join(values),
+        encoding="utf-8",
     )
     print("wrote tests/pflag_gocompat_data.mojo and tests/pflag_values_data.mojo")
     return 0

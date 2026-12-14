@@ -1,5 +1,4 @@
-from setuptools import setup, find_packages
-import json
+from setuptools import find_packages, setup
 
 setup(
     name="tui-tone",

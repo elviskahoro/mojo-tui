@@ -69,7 +69,7 @@ For Mojo, since there's no official `maturin` equivalent yet, we'll use a custom
 - `tone.palettes() -> list[str]` → list of available palette names.
 
 **File structure:**
-```
+```text
 src/tone/
   __init__.mojo        # (exists)
   python_binding.mojo  # NEW: exports fn for Python

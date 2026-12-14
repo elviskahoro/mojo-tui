@@ -53,7 +53,7 @@ they return, and concatenates their views into its own.
 
 Layering (from `go.mod` and imports):
 
-```
+```text
             bubbletea (Msg, Cmd, KeyPressMsg, MouseWheelMsg, PasteMsg, WindowSizeMsg,
                        FocusMsg, BlurMsg, Tick, Batch, Sequence, Quit, Cursor)
                  ^

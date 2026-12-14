@@ -243,17 +243,17 @@ def ranges_cases() -> list[str]:
             lines.append(
                 "            ["
                 + ", ".join(str(r["start"]) for r in rngs)
-                + "],"
+                + "],",
             )
             lines.append(
                 "            ["
                 + ", ".join(str(r["end"]) for r in rngs)
-                + "],"
+                + "],",
             )
             lines.append(
                 "            ["
                 + ", ".join(f'"{r["style"]}"' for r in rngs)
-                + "],"
+                + "],",
             )
         else:
             lines.append("            [], [], [],")

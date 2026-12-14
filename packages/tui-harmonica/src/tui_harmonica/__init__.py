@@ -36,7 +36,7 @@ Example projectile usage:
 import math
 from dataclasses import dataclass
 
-__all__ = ["Spring", "fps", "Projectile", "Point", "Vector"]
+__all__ = ["Point", "Projectile", "Spring", "Vector", "fps"]
 
 
 # Constants
@@ -58,6 +58,7 @@ def fps(n: int) -> float:
 @dataclass(frozen=True)
 class Vector:
     """3D velocity or acceleration vector."""
+
     x: float
     y: float
     z: float
@@ -66,6 +67,7 @@ class Vector:
 @dataclass(frozen=True)
 class Point:
     """3D position in space."""
+
     x: float
     y: float
     z: float
@@ -84,7 +86,12 @@ class Spring:
     - < 1.0: under-damped (fastest initial response, will oscillate)
     """
 
-    def __init__(self, delta_time: float, angular_frequency: float, damping_ratio: float):
+    def __init__(
+        self,
+        delta_time: float,
+        angular_frequency: float,
+        damping_ratio: float,
+    ) -> None:
         """Initialize a spring with the given parameters.
 
         Args:
@@ -114,7 +121,7 @@ class Spring:
             # Critically damped
             self._init_critically_damped(delta_time, omega)
 
-    def _init_over_damped(self, dt: float, omega: float, zeta: float):
+    def _init_over_damped(self, dt: float, omega: float, zeta: float) -> None:
         """Initialize for over-damped response (zeta > 1)."""
         za = -omega * zeta
         zb = omega * math.sqrt(zeta * zeta - 1.0)
@@ -138,7 +145,7 @@ class Spring:
         self.vel_pos_coef = (z1_e1 - z2_e2 + e2) * z2
         self.vel_vel_coef = -z1_e1 + z2_e2
 
-    def _init_under_damped(self, dt: float, omega: float, zeta: float):
+    def _init_under_damped(self, dt: float, omega: float, zeta: float) -> None:
         """Initialize for under-damped response (zeta < 1)."""
         omega_zeta = omega * zeta
         alpha = omega * math.sqrt(1.0 - zeta * zeta)
@@ -159,7 +166,7 @@ class Spring:
         self.vel_pos_coef = -exp_sin * alpha - omega_zeta * exp_omega_sin_over_alpha
         self.vel_vel_coef = exp_cos - exp_omega_sin_over_alpha
 
-    def _init_critically_damped(self, dt: float, omega: float):
+    def _init_critically_damped(self, dt: float, omega: float) -> None:
         """Initialize for critically-damped response (zeta = 1)."""
         exp_term = math.exp(-omega * dt)
         time_exp = dt * exp_term
@@ -171,7 +178,12 @@ class Spring:
         self.vel_pos_coef = -omega * time_exp_freq
         self.vel_vel_coef = -time_exp_freq + exp_term
 
-    def update(self, pos: float, vel: float, equilibrium_pos: float) -> tuple[float, float]:
+    def update(
+        self,
+        pos: float,
+        vel: float,
+        equilibrium_pos: float,
+    ) -> tuple[float, float]:
         """Update position and velocity toward equilibrium.
 
         Args:
@@ -187,7 +199,9 @@ class Spring:
         old_vel = vel
 
         # Apply transformation
-        new_pos = old_pos * self.pos_pos_coef + old_vel * self.pos_vel_coef + equilibrium_pos
+        new_pos = (
+            old_pos * self.pos_pos_coef + old_vel * self.pos_vel_coef + equilibrium_pos
+        )
         new_vel = old_pos * self.vel_pos_coef + old_vel * self.vel_vel_coef
 
         return (new_pos, new_vel)
@@ -216,7 +230,7 @@ class Projectile:
         position: Point,
         velocity: Vector,
         acceleration: Vector,
-    ):
+    ) -> None:
         """Initialize a projectile.
 
         Args:

@@ -22,7 +22,7 @@ def lit(text: str) -> str:
         if ch in ESCAPES:
             out.append(ESCAPES[ch])
         elif ord(ch) < 0x20:
-            out.append("\\x%02x" % ord(ch))
+            out.append(f"\\x{ord(ch):02x}")
         else:
             out.append(ch)
     return '"' + "".join(out) + '"'

@@ -42,7 +42,8 @@ MOJO = os.path.join(REPO, ".pixi", "envs", "default", "bin", "mojo")
 
 def mojo_env():
     """Environment for the child: what `pixi run` would set for the
-    toolchain, so the driver also works when run outside pixi."""
+    toolchain, so the driver also works when run outside pixi.
+    """
     env = dict(os.environ)
     prefix = os.path.join(REPO, ".pixi", "envs", "default")
     env["MODULAR_HOME"] = os.path.join(prefix, "share", "max")
@@ -60,7 +61,7 @@ ISIG = termios.ISIG
 FAILURES = []
 
 
-def fail(scenario, message):
+def fail(scenario, message) -> None:
     FAILURES.append(f"{scenario}: {message}")
     print(f"  FAIL {scenario}: {message}")
 
@@ -115,7 +116,7 @@ def spawn(mode, rows=24, cols=80, in_own_group=True):
 _PENDING = {}
 
 
-def read_until(master, needle, timeout=180):
+def read_until(master, needle, timeout=180) -> bool:
     """Read from the pty master until `needle` (bytes) appears.
 
     Output after the match is kept for the next call on the same master.
@@ -163,19 +164,19 @@ def wait_exit(proc, timeout=60):
     return None
 
 
-def assert_raw(scenario, slave):
+def assert_raw(scenario, slave) -> None:
     lflag = lflag_bits(slave)
     if lflag & (ECHO | ICANON | ISIG):
         fail(scenario, f"expected raw lflag, got {oct(lflag)}")
 
 
-def assert_cooked(scenario, slave):
+def assert_cooked(scenario, slave) -> None:
     lflag = lflag_bits(slave)
     if not (lflag & ECHO and lflag & ICANON and lflag & ISIG):
         fail(scenario, f"expected cooked lflag restored, got {oct(lflag)}")
 
 
-def scenario_raw_exit():
+def scenario_raw_exit() -> None:
     name = "raw-exit"
     master, slave, proc = spawn("raw-exit")
     try:
@@ -196,7 +197,7 @@ def scenario_raw_exit():
         close_all(master, slave, proc)
 
 
-def scenario_error_exit():
+def scenario_error_exit() -> None:
     name = "error-exit"
     master, slave, proc = spawn("error-exit")
     try:
@@ -205,7 +206,7 @@ def scenario_error_exit():
             return
         assert_raw(name, slave)
         status = wait_exit(proc)
-        if status is None or os.WIFEXITED(status) and os.WEXITSTATUS(status) == 0:
+        if status is None or (os.WIFEXITED(status) and os.WEXITSTATUS(status) == 0):
             fail(name, "expected a non-zero exit")
             return
         # D7: the error path still restored the console.
@@ -215,7 +216,7 @@ def scenario_error_exit():
         close_all(master, slave, proc)
 
 
-def scenario_resize():
+def scenario_resize() -> None:
     name = "resize"
     master, slave, proc = spawn("resize")
     try:
@@ -239,7 +240,7 @@ def scenario_resize():
         close_all(master, slave, proc)
 
 
-def scenario_tty():
+def scenario_tty() -> None:
     name = "tty"
     # Not in its own group: the child must be a non-group-leader so its
     # setsid()+TIOCSCTTY can make the pty the controlling terminal
@@ -264,7 +265,7 @@ def scenario_tty():
         close_all(master, slave, proc)
 
 
-def scenario_suspend():
+def scenario_suspend() -> None:
     name = "suspend"
     master, slave, proc = spawn("suspend")
     try:
@@ -305,12 +306,12 @@ def scenario_suspend():
         close_all(master, slave, proc)
 
 
-def close_all(master, slave, proc):
+def close_all(master, slave, proc) -> None:
     try:
         if proc.poll() is None:
             proc.kill()
             proc.wait(timeout=10)
-    except Exception:
+    except Exception:  # nosec B110 - best-effort cleanup
         pass
     _PENDING.pop(master, None)
     for fd in (master, slave):
@@ -320,7 +321,7 @@ def close_all(master, slave, proc):
             pass
 
 
-def main():
+def main() -> None:
     # The suspend scenario's kill(0, SIGTSTP) hits this whole process
     # group (the child must share it — see spawn): ignore SIGTSTP here so
     # only the child stops. The child resets the inherited ignore inside
