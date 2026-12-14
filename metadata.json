@@ -1,0 +1,58 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9T6J9ZXRX850AGJ95H29CQD",
+  "strategy": "manual-commit",
+  "branch": "worktree-agent-a0bca713ff7bfd1ff",
+  "checkpoints_count": 4,
+  "files_touched": [
+    "src/bubbles/filepicker.mojo",
+    "src/bubbles/table.mojo",
+    "src/bubbles/textinput.mojo",
+    "src/bubbles/tree.mojo",
+    "src/fang/execute.mojo",
+    "tests/test_cli_fang_execute.mojo",
+    "tests/test_cmp_fp.mojo",
+    "tests/test_cmp_tbl.mojo",
+    "tests/test_cmp_ti.mojo",
+    "tests/test_cmp_tree.mojo",
+    "tests/test_cob_gaps.mojo",
+    "tests/test_form_gaps_e.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 34,
+    "cache_creation_tokens": 14034,
+    "cache_read_tokens": 754419,
+    "output_tokens": 1952,
+    "api_call_count": 13,
+    "subagent_tokens": {
+      "input_tokens": 42,
+      "cache_creation_tokens": 25595,
+      "cache_read_tokens": 2755045,
+      "output_tokens": 9969,
+      "api_call_count": 21
+    }
+  },
+  "redaction": {
+    "replacements": 71,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 67,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 4,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
