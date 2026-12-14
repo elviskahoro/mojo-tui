@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "toolu_0123DTiVcUbrnNWwy5fX759n",
+  "agent_id": "a4c4792d426cf7b81",
+  "task_description": "Fix main CI regressions",
+  "token_usage": {
+    "input_tokens": 50,
+    "cache_creation_tokens": 285205,
+    "cache_read_tokens": 544868,
+    "output_tokens": 7904,
+    "api_call_count": 23
+  },
+  "started_at": "2026-12-14T08:14:21.277648729Z",
+  "completed_at": "2026-12-14T09:01:45.391824616Z"
+}

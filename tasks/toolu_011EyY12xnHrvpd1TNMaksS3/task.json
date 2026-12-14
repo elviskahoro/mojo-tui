@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "toolu_011EyY12xnHrvpd1TNMaksS3",
+  "agent_id": "adec8bdc9d0fcf6e9",
+  "task_description": "Fix huh test timeouts on main",
+  "token_usage": {
+    "input_tokens": 20,
+    "cache_creation_tokens": 74377,
+    "cache_read_tokens": 162789,
+    "output_tokens": 3566,
+    "api_call_count": 10
+  },
+  "started_at": "2026-12-14T09:18:23.670501906Z",
+  "completed_at": "2026-12-14T09:39:20.614720519Z"
+}
