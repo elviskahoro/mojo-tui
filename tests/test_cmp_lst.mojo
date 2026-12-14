@@ -271,5 +271,26 @@ def test_cmp_lst_017_unsorted_filter_kind() raises:
     assert_equal(du[1].title, "Banana")
 
 
+def test_cmp_lst_044_delegate_help_and_update_as_data() raises:
+    """CMP-LST-044 (#123): delegate help lists and update kind are data."""
+    from tui.bubbles.list import DELEGATE_UPDATE_STATUS_ON_KEY
+
+    var d = DefaultDelegate()
+    assert_equal(len(d.short_help()), 0)
+    assert_equal(len(d.full_help()), 0)
+    assert_equal(d.update_status_for("enter"), "")
+    d.short_help_keys.append(Binding(["enter"], "enter", "choose"))
+    var grp = List[Binding]()
+    grp.append(Binding(["x"], "x", "remove"))
+    d.full_help_keys.append(grp^)
+    d.update_kind = DELEGATE_UPDATE_STATUS_ON_KEY
+    d.update_key = "enter"
+    d.update_status = "chosen"
+    assert_equal(len(d.short_help()), 1)
+    assert_equal(len(d.full_help()[0]), 1)
+    assert_equal(d.update_status_for("enter"), "chosen")
+    assert_equal(d.update_status_for("x"), "")
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()

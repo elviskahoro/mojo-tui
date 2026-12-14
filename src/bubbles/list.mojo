@@ -85,17 +85,33 @@ struct ItemStyles(Copyable, Movable):
         self.filter_match = Style().underline(True)
 
 
+comptime DELEGATE_UPDATE_NONE: UInt8 = 0
+comptime DELEGATE_UPDATE_STATUS_ON_KEY: UInt8 = 1
+
+
 struct DefaultDelegate(Copyable, Movable):
-    """CMP-LST-040."""
+    """CMP-LST-040, 044: upstream's `UpdateFunc`/`ShortHelpFunc`/`FullHelpFunc`
+    are data: help binding lists and an update kind (docs/decisions/
+    w0-3-stored-callbacks.md)."""
 
     var show_description: Bool
     var styles: ItemStyles
+    var short_help_keys: List[Binding]
+    var full_help_keys: List[List[Binding]]
+    var update_kind: UInt8
+    var update_key: String
+    var update_status: String
     var _height: Int
     var _spacing: Int
 
     def __init__(out self) raises:
         self.show_description = True
         self.styles = ItemStyles()
+        self.short_help_keys = List[Binding]()
+        self.full_help_keys = List[List[Binding]]()
+        self.update_kind = DELEGATE_UPDATE_NONE
+        self.update_key = ""
+        self.update_status = ""
         self._height = 2
         self._spacing = 1
 
@@ -110,6 +126,20 @@ struct DefaultDelegate(Copyable, Movable):
 
     def set_spacing(mut self, s: Int):
         self._spacing = s
+
+    def short_help(self) -> List[Binding]:
+        """CMP-LST-044: empty when no help is configured."""
+        return self.short_help_keys.copy()
+
+    def full_help(self) -> List[List[Binding]]:
+        return self.full_help_keys.copy()
+
+    def update_status_for(self, key: String) -> String:
+        """CMP-LST-044: the status message the update kind sets for `key`
+        (empty string: no change)."""
+        if self.update_kind == DELEGATE_UPDATE_STATUS_ON_KEY and key == self.update_key:
+            return self.update_status
+        return ""
 
 
 struct ListStyles(Copyable, Movable):
