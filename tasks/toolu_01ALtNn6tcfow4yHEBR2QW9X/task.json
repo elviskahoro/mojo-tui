@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "toolu_01ALtNn6tcfow4yHEBR2QW9X",
+  "agent_id": "a9ecabe3de938ffb5",
+  "task_description": "Sweep and close covered issues",
+  "token_usage": {
+    "input_tokens": 36,
+    "cache_creation_tokens": 49623,
+    "cache_read_tokens": 641305,
+    "output_tokens": 8439,
+    "api_call_count": 18
+  },
+  "started_at": "2026-12-14T15:38:26.569405762Z",
+  "completed_at": "2026-12-14T15:41:23.66013857Z"
+}
