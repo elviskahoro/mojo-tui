@@ -231,6 +231,10 @@ def text_view(
     ta.styles.text = styles.text_input.text.copy()
     ta.styles.prompt = styles.text_input.prompt.copy()
     ta.styles.cursor_line = styles.text_input.text.copy()
+    ta.blurred_styles.placeholder = ta.styles.placeholder.copy()
+    ta.blurred_styles.text = ta.styles.text.copy()
+    ta.blurred_styles.prompt = ta.styles.prompt.copy()
+    ta.blurred_styles.cursor_line = ta.styles.cursor_line.copy()
     var parts = String()
     if title != "":
         parts += styles.title.render(title)

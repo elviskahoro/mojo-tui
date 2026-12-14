@@ -178,21 +178,39 @@ struct PromptFunc(Copyable, Movable):
 
 
 struct TextAreaStyles(Copyable, Movable):
-    """The focused style state used by `view_styled` (textarea.StyleState):
-    each field is a style applied inline. Defaults are the dark theme's."""
+    """One textarea.StyleState (CMP-TA-003): Base, Text, LineNumber,
+    CursorLineNumber, CursorLine, EndOfBuffer, Placeholder, Prompt, Selection.
+    `TextArea.styles` is the focused state, `TextArea.blurred_styles` the
+    blurred one. Defaults (CMP-TA-004) are the dark theme's; `blurred=True`
+    gives the blurred defaults. The computed styles (inherit Base, inline)
+    are built in `view_styled`."""
 
+    var base: Style
     var text: Style
+    var line_number: Style
+    var cursor_line_number: Style
     var cursor_line: Style
     var end_of_buffer: Style
     var placeholder: Style
     var prompt: Style
+    var selection: Style
 
-    def __init__(out self) raises:
-        self.text = Style()
-        self.cursor_line = Style().background(color("0"))
+    def __init__(out self, blurred: Bool = False) raises:
+        self.base = Style()
+        self.selection = Style().background(color("8"))
         self.end_of_buffer = Style().foreground(color("0"))
         self.placeholder = Style().foreground(color("240"))
         self.prompt = Style().foreground(color("7"))
+        if blurred:
+            self.text = Style().foreground(color("7"))
+            self.line_number = Style().foreground(color("7"))
+            self.cursor_line_number = Style().foreground(color("7"))
+            self.cursor_line = Style().foreground(color("7"))
+        else:
+            self.text = Style()
+            self.line_number = Style().foreground(color("7"))
+            self.cursor_line_number = Style().foreground(color("240"))
+            self.cursor_line = Style().background(color("0"))
 
 
 struct TextArea(Movable):
@@ -221,6 +239,7 @@ struct TextArea(Movable):
     var min_height: Int
     var max_content_height: Int
     var styles: TextAreaStyles
+    var blurred_styles: TextAreaStyles
     var _sel_active: Bool
     var _sel_anchor_row: Int
     var _sel_anchor_col: Int
@@ -256,6 +275,7 @@ struct TextArea(Movable):
         self.min_height = 1
         self.max_content_height = 0
         self.styles = TextAreaStyles()
+        self.blurred_styles = TextAreaStyles(True)
         self._sel_active = False
         self._sel_anchor_row = 0
         self._sel_anchor_col = 0
@@ -1297,28 +1317,50 @@ struct TextArea(Movable):
 
     # -- styled view (textarea.view / placeholderView with the style state) ----
 
-    def _prompt_styled(self, display_line: Int) raises -> String:
+    def _active(self) -> TextAreaStyles:
+        """The focused or blurred style state (activeStyle)."""
+        if self._focus:
+            return self.styles.copy()
+        return self.blurred_styles.copy()
+
+    def _prompt_styled(self, st: TextAreaStyles, display_line: Int) raises -> String:
         return (
-            self.styles.prompt.copy()
+            st.prompt.copy()
+            .inherit(st.base)
             .inline(True)
             .render(self._prompt_view(display_line))
         )
 
-    def _content_styled(mut self) raises -> String:
-        """The rows, each piece rendered with the cursor-line or text style
-        (no line numbers, no selection)."""
+    def _content_styled(mut self, st: TextAreaStyles) raises -> String:
+        """The rows, each piece rendered with the cursor-line or text style."""
         var out = String()
         var display_line = 0
+        var widest_ln = 0
         var li = self.line_info()
-        var cursor_line = self.styles.cursor_line.copy().inline(True)
-        var text = self.styles.text.copy().inline(True)
+        var cursor_line = st.cursor_line.copy().inherit(st.base).inline(True)
+        var text = st.text.copy().inherit(st.base).inline(True)
+        var ln_style = st.line_number.copy().inherit(st.base).inline(True)
+        var cln_style = (
+            st.cursor_line_number.copy()
+            .inherit(st.cursor_line)
+            .inherit(st.base)
+            .inline(True)
+        )
         self._cursor.text_style = cursor_line.copy()
         for l in range(len(self._value)):
             var grid = wrap(self._value[l], self._width)
             var style = cursor_line.copy() if self._row == l else text.copy()
             for wl in range(len(grid)):
-                out += style.render(self._prompt_styled(display_line))
+                out += style.render(self._prompt_styled(st, display_line))
                 display_line += 1
+                if self.show_line_numbers:
+                    var lbl = self._format_line_number(
+                        String(l + 1) if wl == 0 else String(" ")
+                    )
+                    var lns = cln_style.copy() if self._row == l else ln_style.copy()
+                    out += style.render(lns.render(lbl))
+                    if cell_width(lbl) > widest_ln:
+                        widest_ln = cell_width(lbl)
                 var row = grid[wl].copy()
                 var strwidth = _row_width(row)
                 var padding = self._width - strwidth
@@ -1345,28 +1387,42 @@ struct TextArea(Movable):
                     pad += " "
                 out += style.render(pad)
                 out += "\n"
-        var eob = self.styles.end_of_buffer.copy().inline(True)
+        var eob = st.end_of_buffer.copy().inherit(st.base).inline(True)
         for _ in range(self._height):
-            out += self._prompt_styled(display_line)
+            out += self._prompt_styled(st, display_line)
             display_line += 1
             var gap = self._width - cell_width(self.end_of_buffer)
             var fill = self.end_of_buffer
             for _ in range(gap if gap > 0 else 0):
                 fill += " "
             out += eob.render(fill)
+            for _ in range(widest_ln):
+                out += " "
             out += "\n"
         return out^
 
-    def _placeholder_styled(mut self) raises -> String:
+    def _placeholder_styled(mut self, st: TextAreaStyles) raises -> String:
         var plines = self._placeholder_rows()
-        var placeholder = self.styles.placeholder.copy().inline(True)
-        var cursor_line = self.styles.cursor_line.copy().inline(True)
-        var eob = self.styles.end_of_buffer.copy().inline(True)
+        var placeholder = st.placeholder.copy().inherit(st.base).inline(True)
+        var cursor_line = st.cursor_line.copy().inherit(st.base).inline(True)
+        var cln_style = (
+            st.cursor_line_number.copy()
+            .inherit(st.cursor_line)
+            .inherit(st.base)
+            .inline(True)
+        )
+        var eob = st.end_of_buffer.copy().inherit(st.base).inline(True)
+        var lbl1 = self._format_line_number("1")
+        var lbl_rest = self._format_line_number(" ")
         var out = String()
         for i in range(self._height):
             var has_text = i < len(plines)
             var line_style = cursor_line.copy() if has_text else placeholder.copy()
-            out += line_style.render(self._prompt_styled(i))
+            out += line_style.render(self._prompt_styled(st, i))
+            if self.show_line_numbers and i < len(plines):
+                out += line_style.render(
+                    cln_style.render(lbl1 if i == 0 else lbl_rest)
+                )
             if i == 0:
                 self._cursor.text_style = placeholder.copy()
                 var rs = runes_of(plines[0])
@@ -1389,7 +1445,8 @@ struct TextArea(Movable):
         return self.viewport.view()
 
     def view_styled(mut self) raises -> String:
-        """`View` with the style state applied."""
+        """`View` with the active (focused or blurred) style state applied."""
+        var st = self._active()
         if (
             self.placeholder != ""
             and len(self._value) == 1
@@ -1397,9 +1454,10 @@ struct TextArea(Movable):
             and self._row == 0
             and self._col == 0
         ):
-            return self._placeholder_styled()
-        self.viewport.set_content(self._content_styled())
-        return self.viewport.view()
+            var v = self._placeholder_styled(st)
+            return st.base.copy().render(v)
+        self.viewport.set_content(self._content_styled(st))
+        return st.base.copy().render(self.viewport.view())
 
     def view(mut self) raises -> String:
         if (

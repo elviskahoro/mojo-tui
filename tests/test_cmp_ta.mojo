@@ -8,6 +8,7 @@ from tui.bubbles import PromptFunc, TextArea, wrap_text
 from tui.bubbles.textarea import PF_FIRST_THEN_NUMBERED
 from tui.bubbles.textinput import runes_of
 from tui.term.seq import strip
+from tui.style import Style, color
 
 from tests.bubbles_textarea_data import (
     edit_char_wrap_across_lines_steps,
@@ -284,6 +285,43 @@ def test_cmp_ta_prompt_kinds() raises:
     assert_equal(l.eval(0), "a ")
     assert_equal(l.eval(5), "b ")
     assert_equal(PromptFunc.fixed("> ").eval(3), "> ")
+
+
+def _golden(rel: String) raises -> String:
+    with open("tests/goldens/bubbles/textarea/" + rel, "r") as f:
+        return f.read()
+
+
+def _default_area() raises -> TextArea:
+    var m = TextArea()
+    m.focus()
+    m.set_width(24)
+    m.set_height(3)
+    m.set_value("default styles\nline two")
+    return m^
+
+
+def test_cmp_ta_003_004_default_styles_goldens() raises:
+    """CMP-TA-003, CMP-TA-004: focused/blurred StyleState defaults with line
+    numbers, cursor line and end-of-buffer, byte-exact (raw goldens)."""
+    var m = _default_area()
+    assert_equal(m.view_styled(), _golden("default_styles_focused.golden"))
+    m.blur()
+    assert_equal(m.view_styled(), _golden("default_styles_blurred.golden"))
+
+
+def test_cmp_ta_003_style_state_fields() raises:
+    """CMP-TA-003: Base, LineNumber, CursorLineNumber and Selection exist on
+    both states and Base is applied to the whole view."""
+    var m = _default_area()
+    m.styles.base = Style().foreground(color("1"))
+    m.blurred_styles.base = Style().foreground(color("2"))
+    m.styles.line_number = Style().foreground(color("5"))
+    m.styles.selection = Style().background(color("9"))
+    m.blurred_styles.selection = Style().background(color("10"))
+    assert_true("\x1b[31m" in m.view_styled())
+    m.blur()
+    assert_true("\x1b[32m" in m.view_styled())
 
 
 def main() raises:
