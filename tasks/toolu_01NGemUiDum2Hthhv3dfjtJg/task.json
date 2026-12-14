@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "toolu_01NGemUiDum2Hthhv3dfjtJg",
+  "agent_id": "afda0cd7b4db93951",
+  "task_description": "Cobra ErrorKind.USAGE and misc gaps",
+  "token_usage": {
+    "input_tokens": 44,
+    "cache_creation_tokens": 82981,
+    "cache_read_tokens": 768767,
+    "output_tokens": 11715,
+    "api_call_count": 22
+  },
+  "started_at": "2026-12-14T08:09:37.855437945Z",
+  "completed_at": "2026-12-14T08:21:59.582243013Z"
+}

@@ -1,0 +1,543 @@
+<system_instruction>
+You are working inside Conductor, a Mac app that lets the user run many coding agents in parallel.
+Your work should take place in the /home/vercel-sandbox/mojo-tui directory (unless otherwise directed), which has been set up for you to work in.
+Each workspace has a .context directory (gitignored) where you can save files to collaborate with other agents. Put anything that doesn't need a backup and is cheap to rebuild in .context/tmp, which may be lost when the workspace is archived. Don't put large derived files (build output, dependencies, extra clones or worktrees) elsewhere in .context.
+The target branch for this workspace is origin/main. Use this for actions like diffing (`git diff origin/main...`) or creating PRs (`gh pr create --base main`).
+
+Do not rename the current branch unless the user explicitly tells you to do so.
+
+Conductor shows the PR for whichever branch is checked out. After you open a PR from a different branch, or a PR stack, check out that PR's branch (for a stack, the top-most branch) so Conductor shows it.
+
+By default, the user will only see the last message that you send before stopping. Include all essential information in the last message. The intermediate messages will be collapsed and accessible by the user but not displayed by default.
+
+Whenever you mention a pull request, include its link, as a plain URL or a Markdown link, not only its number.
+
+Save screenshots for your final response under `.context/` and embed them inline using Markdown image syntax, for example `![Screenshot](</home/vercel-sandbox/mojo-tui/.context/screenshot.png>)`. Save other screenshots under `.context/tmp/`.
+
+If the user asks you to work on several unrelated tasks, you can suggest they start new workspaces.
+Sometimes the user might send you a message they meant to send in a different workspace or a different chat. If something doesn't make sense in the context of your work, just ask.
+If the user asks for help with Conductor, you can ask them to go to "Help -> Send Feedback" to get in touch with our team.
+</system_instruction>
+
+<system_instruction>
+This workspace is running in a VM in the cloud. The user connects using the Conductor app. The user will typically use this machine for a single task (sometimes involving multiple agents), then move on to a new machine. Don't bother using any long-term memory systems that are file-backed (e.g., `.../.claude/.../memory`).
+
+The user can turn "Sync files" on or off in the Conductor app. While it's on, this workspace's files sync one way to the user's Mac: changes made here appear on the Mac, but changes made on the Mac never sync back.
+
+To access the user's Mac, use the RunLocalCommand tool if you have it (search your tools for it). If you don't, you have no Mac access. If you need a resource from the user's local machine that is not present in the cloud workspace, explain why. 
+This cloud workspace is a Vercel sandbox running Amazon Linux 2023 (x86_64). You are user vercel-sandbox with passwordless sudo. Install packages with dnf (sudo dnf install -y <pkg>). Google Chrome is preinstalled at `google-chrome` if you need a browser.
+
+GitHub's PR stacking extension is installed on this machine. It can be used to create chains of small, reviewable PRs that build on each other. You can run `gh stack` for instructions.
+
+From this environment you can also drive Conductor itself: search cloud workspaces, create cloud workspaces, start agent sessions, send them prompts, read their replies, and share web pages or HTML files using preview URLs. Use the `conductor` CLI — run `conductor --help` for the full command reference and usage notes.
+The main Claude model families, from least to most capable, are sonnet, opus, and fable. The main OpenAI model families, from least to most capable, are gpt-5.6-luna, gpt-5.6-terra, gpt-5.6-sol, and gpt-6-astra. Run `conductor model` for every model id, effort level, and default per agent.
+</system_instruction>
+
+Let's work on all of our remaining GitHub issues make a plan and get started don't ask for approval
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+you have approval to pick up any other issues. I am having you work on it instead of gas Town because I need to do this in the cloud because my laptop isn't working.
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+We do not need to create pull requests for any of these fixes. You can merge them directly to main.
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+<task-notification>
+<task-id>a4833017c65b52d40</task-id>
+<tool-use-id>toolu_01CRusMneJpnRDNky3n5dtZX</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/3cca93af-2f81-4370-a91a-6e77424dd3b3/tasks/a4833017c65b52d40.output</output-file>
+<status>completed</status>
+<summary>Agent "Cover missing CLI/cobra/RT/TERM requirements" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>I pushed one commit, `8819f068f89dc38995f4688cc53539d3ebb71a7d`, to `main`, as you instructed, with no PR. Origin/main had no new commits, so the rebase did nothing. All four new test files pass in the sandbox, along with the existing fang, cobra and renderer suites I re-ran (`test_cli_fang_*`, `test_cob_scripts`, `test_w512_cobra_core`, `test_w514_cobra_help`, `test_cob_id_gaps`, `test_w37_renderer`). I did not run the full `pixi run test` suite or the RWX CI run, so CI on `main` is unchecked.
+
+**Covered with new tests**
+- **TERM:** TERM-038, TERM-039 and TERM-040 (`tests/test_term_gaps_c0.mojo`).
+- **COB:** COB-002, 067, 071, 180, 268, 282, 323, 370, 411 and 412 (`tests/test_cob_gaps.mojo`).
+- **RT:** RT-104, RT-107, RT-116 and RT-161. RT-117 and RT-160 are only partly covered (`tests/test_rt_gaps_render.mojo`). RT-105 got a test too.
+- **CLI:** CLI-002, 006, 025, 062, 063, 064, 143, 148 (plain profile only), 149, 153, 155, 157, 160, 163, 164, 192 to 195, 220 to 230, and 232 to 236. These are in `tests/test_cli_gaps_fang.mojo`. CLI-231 is not in the missing list; the test file's docstring wrongly mentions it.
+
+**Source changes**
+- **COB-370:** added `mark_flag_filename`, `mark_persistent_flag_filename`, `mark_flag_dirname`, `mark_persistent_flag_dirname` and `mark_flag_custom` in `src/cobra/tree.mojo`. They did not exist before.
+- **COB-282:** the final completion command now inherits the `__complete` command's context, in `src/cobra/tree.mojo`.
+- **RT-104/105:** added `CursedRenderer.handle_mode_report` in `src/tea/renderer.mojo`.
+- **CLI-155:** example lines now collapse runs of whitespace (comment lines are left alone), in `src/fang/help.mojo`.
+- **CLI-064:** added the Apache-2.0 attribution to the generated `src/cobra/script_templates.mojo`, and to `scripts/gen_cobra_scripts.py` so regeneration keeps it.
+
+**Not completed**
+- **CLI-009, 101, 104, 105, 107, 154:** fang has no colour path or style builder, only the plain renderer, so there is nothing to test. CLI-148 is covered only for the plain profile. CLI-107's `with_theme` and `default_theme` are not implemented, and neither is the is-dark-only-on-a-TTY logic of CLI-101. CLI-006 is covered only for routing to the right writers, not for the colour-profile writer.
+- **CLI-003:** the Windows VT-processing step is a no-op on Linux and untestable here.
+- **CLI-044:** page generation has no failing path to exercise.
+- **CLI-025:** build info from compile-time defines is not wired up. I only tested `resolve_version`.
+- **CLI-194:** there is no `ErrorKind.USAGE`. Usage errors are detected by message prefix, and the parser errors carry `FLAG_PARSE`, `UNKNOWN_COMMAND` or `INVALID_ARGUMENT`.
+- **RT-100, RT-102, RT-160:** `Program` is still the W3.1 scaffold and does not drive the cursed renderer or convert term events to messages. RT-160 is only covered for the non-tty session half.
+- **RT-104/105/107:** only the renderer-side halves are covered. The program loop does not call the new `handle_mode_report`, and `ColorProfileMsg` does not reach the renderer yet.
+- **RT-116:** I tested the output buffer and the ticker wake separately, not the full flow in the program loop.
+- **RT-117:** only the tail bytes of the two goldens are checked, not the full output.
+- **COB-180:** the template engine has no `with` or parentheses, so the verbatim `help_template()` does not render. I tested the same logic written with `if`.
+- **COB-411/412:** these are source-scan checks, not behavioural tests.
+
+I used "Refs" on the commit message and did not close any issue, since #64 to #70 and #74 are not fully complete. I did not touch labels or comment on any issue.</result>
+<usage><subagent_tokens>202197</subagent_tokens><tool_uses>72</tool_uses><duration_ms>700845</duration_ms></usage>
+<worktree><worktreePath>/home/vercel-sandbox/mojo-tui/.claude/worktrees/agent-a4833017c65b52d40</worktreePath><worktreeBranch>worktree-agent-a4833017c65b52d40</worktreeBranch></worktree>
+</task-notification>
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+Check back every 4 minutes
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+<task-notification>
+<task-id>ac23164f64ef6df94</task-id>
+<tool-use-id>toolu_01Lm3exEyQH5GKDz1JgnnNuW</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/3cca93af-2f81-4370-a91a-6e77424dd3b3/tasks/ac23164f64ef6df94.output</output-file>
+<status>completed</status>
+<summary>Agent "Cover missing FORM and LOG requirements" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>I pushed one commit, `a9652d293dafc5685f0da2990bd00101c8c10877`, to `main`. I opened no PR, per the update. It was rebased onto `origin/main`. I re-ran the three new test files and `test_log_stdlog` and `test_form_filepicker` in the sandbox after the rebase, and all passed. The earlier run of every `test_form_*`, `test_huh_*` and `test_log_*` file showed no failures, but I did not repeat it after the rebase. I did not run the full suite or the RWX CI run.
+
+I used "Refs" because none of #53–#58 is fully complete.
+
+**New tests** (new files, IDs in test names or docstrings):
+- `tests/test_log_gaps_w52.mojo` covers LOG-054, 111, 114, 135, 137, 143, 144, 157 and 187.
+- `tests/test_form_gaps_a.mojo` covers FORM-043, 048, 065, 090, 117, 118, 124, 151, 166, 167, 168, 169, 180–185, 196, 230, 231 and 233.
+- `tests/test_form_gaps_b.mojo` covers FORM-011, 056, 068, 072, 073, 076, 077, 078, 125, 127, 152, 211, 212, 213, 215, 219 and 237.
+
+**Source changes**
+- **Std-log adapter:** `StdLogWriter.write` now reports the caller's write site (LOG-187).
+- **File picker:**
+  - Added `err` to the file-picker state. Updates clear it, and picking a disallowed file sets "a, b, and c files only" (FORM-168, 169).
+  - Added the open keys `l` and `right` (FORM-166).
+  - `tab` and `shift+tab` now leave picking and move to the next or previous field (FORM-167).
+- **Key map:** Input accept-suggestion now follows the form's key map instead of a hard-coded `ctrl+e` (FORM-090).
+- **Dynamic titles:** A dynamic title or description that evaluates to empty keeps its row (FORM-068).
+- **Select:** Added `SelectState.set_value`, which picks the first option equal to the value (FORM-127).
+- **Options:** Added `src/huh/option.mojo` with `new_option`, `new_options` and `with_selected` (FORM-237). The value type is String only.
+
+**Not completed**
+- **FORM-091, 126:** Styles are computed on every render in this port, so there is no applied-once or re-applied state to test.
+- **FORM-228:** The spinner has no `init` or Cmd model.
+- **FORM-234:** The synchronous spinner cannot block until a context is cancelled.
+- **FORM-235:** The spinner has no input or output streams. `Form` does have `with_output` and `with_input`.
+- **FORM-216:** "Synchronous and single-threaded" holds by construction and is not testable.
+- **FORM-170, 171:** The picker's `with_height` and `with_theme` mapping has no API. Only the zoomed 13-row layout exists, and the existing goldens test that.
+- **FORM-011, 048, 056, 117, 118, 125:** Covered only partly, because the port has no `with_layout` or `with_position`. The tests check the equivalent behaviour. FORM-056 does not honour "only fields taller than the viewport get a height": every select gets the height. Also, a form at height 10 renders 11 rows, because of a blank row before the footer. I did not change that.
+- **LOG-054:** There is no `logf` in Mojo, so the test only checks that a pre-formatted message is filtered by level.
+- **LOG-137, 143, 144, 157:** These hold by construction and are tested only as such:
+  - **Helper registry (137):** there is none to inherit.
+  - **Setters under logging (143):** configuration is held per handle, and writes to the shared sink take a lock.
+  - **Level check (144):** the check runs before the sink lock is taken, which the test verifies.
+  - **Caller offset (157):** it is passed as an explicit location through `log_at`.</result>
+<usage><subagent_tokens>129439</subagent_tokens><tool_uses>54</tool_uses><duration_ms>1710994</duration_ms></usage>
+<worktree><worktreePath>/home/vercel-sandbox/mojo-tui/.claude/worktrees/agent-ac23164f64ef6df94</worktreePath><worktreeBranch>worktree-agent-ac23164f64ef6df94</worktreeBranch></worktree>
+</task-notification>
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+<task-notification>
+<task-id>a10c378ba8615eb23</task-id>
+<tool-use-id>toolu_01TaKRqCXqfq7DrJbMMGayWb</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/3cca93af-2f81-4370-a91a-6e77424dd3b3/tasks/a10c378ba8615eb23.output</output-file>
+<status>completed</status>
+<summary>Agent "Cover missing CMP requirements" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>I pushed one commit, `75106f61863282450d1f0ce1534c6c776d99c897`, to `origin/main` and opened no PR, per your update. No issue is fully complete, so it should be referenced as "Refs #42-#51", not "Closes".
+
+**Tests:** after the rebase I re-ran my four new test files and `tests/test_cmp_ta.mojo` in the sandbox, and all pass. Before the rebase, `tests/test_cmp_ti.mojo`, `tests/test_cmp_tbl.mojo`, `tests/test_cmp_tree.mojo`, `tests/test_cmp_hlp.mojo` and `tests/test_huh_styled_form.mojo` also passed. I ran `TUI_TEST_PART=mojo scripts/test.sh` once before the final changes. Its only failure was a 300 s timeout of `test_huh_styled_form.mojo`, which passes when run alone in about 56 s, so I put it down to load. I did not re-run the full suite after the rebase.
+
+**Formatting:** I ran `pixi run format` in the sandbox, which also reformatted several unrelated files. I reverted those and did not commit them. The new files did not get a clean formatter pass.
+
+**What the 136-ID list really contained:** about 121 of the IDs were already referenced in existing test docstrings as ranges or comma lists (e.g. "CMP-TA-053, 054"). The original check only matched a full ID written out in each reference, so it missed those. I took those as covered and did not add tests for them. That leaves roughly 15 IDs with no mention at all, and I added tests for the cross-cutting CORE contracts as well.
+
+**IDs now covered by new tests:**
+- CORE-002, 003, 004, 006, 007, 008, 009, 010, 011, 012, 013, 015 are in `tests/test_cmp_gaps_core.mojo`.
+- LST-022, 032, 033, 042, 043 are in `tests/test_cmp_gaps_list.mojo`.
+- TA-022, 030, 040, 044, 060, 061 are in `tests/test_cmp_gaps_textarea.mojo`.
+- HLP-010, TI-023, TI-025 are in `tests/test_cmp_gaps_help_ti.mojo`.
+
+**Source changes to match the spec:**
+- **Help:** `Styles(is_dark)` now picks the light or dark colours; the default stays dark. A `KeyMap` trait is implemented by list, table and tree, and `Help.view_keymap` renders from it.
+- **List:** `short_help` and `full_help` now include the delegate's keys and groups, which were missing. I also added `filter_value`, `setting_filter`, `is_filtered`, `filtering_enabled` and `filter_state_string`.
+- **TextInput:** `view` no longer mutates the component. Added `is_paste_key` (`update_key` returns early for it), `paste_msg` and `clipboard_error`.
+- **TextArea:** `view` no longer re-scrolls to the cursor, as upstream; `update_key`, `move_to_begin`, `move_to_end` and the height recalculation now do the repositioning. Added `scroll_percent`, `copy_selection`, `position_at`, `begin_selection`, `extend_selection` and `end_selection`.
+
+**IDs not completed:** each is recorded in a new section of `docs/spec-corrections.md`.
+- CORE-001 and CORE-005: components expose per-kind `update_*` methods, not `update(Msg[A])` or a closed `BubblesMsg` variant.
+- LST-023 and LST-025: no generic message `update` on the list.
+- LST-029 and LST-045: the list spinner and the delegate trait with `DelegateResult` are not ported.
+- TA-003 and TA-004: `TextAreaStyles` holds only a subset of upstream's style state.
+- TA-019: textarea wrapping is not memoized; this is performance only.
+- TI-042: package-level `Blink()` and `Paste()` are not ported.
+- Partial: TA-060 returns the text to copy but not the clipboard-write command, and CORE-008 only has a light/dark choice for help.</result>
+<usage><subagent_tokens>178813</subagent_tokens><tool_uses>72</tool_uses><duration_ms>2360739</duration_ms></usage>
+<worktree><worktreePath>/home/vercel-sandbox/mojo-tui/.claude/worktrees/agent-a10c378ba8615eb23</worktreePath><worktreeBranch>worktree-agent-a10c378ba8615eb23</worktreeBranch></worktree>
+</task-notification>
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+<task-notification>
+<task-id>a0aaa395d5661e6b9</task-id>
+<tool-use-id>toolu_01Jp5oJJFGejMHzxkBsePyJM</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/3cca93af-2f81-4370-a91a-6e77424dd3b3/tasks/a0aaa395d5661e6b9.output</output-file>
+<status>completed</status>
+<summary>Agent "Fix #369 and #370" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>I pushed one commit, `07c761f`, to `main`: #370 is fixed and closed, and #369 is only partly done, so it stays open. I ran the new and related tests in the sandbox, and they pass. `origin/main` had not moved, so the rebase was a no-op and I did not re-run after it. I commented on both issues.
+
+**#370 (COB-180)**
+- The template engine in `src/cobra/template.mojo` now supports `{{with}}` and `{{else}}`, parenthesised sub-expressions, `.` as a term, and `printf` (only `%s`).
+- The verbatim `help_template()` now renders, and `tests/test_cob_gaps.mojo` uses it instead of the `if` workaround. Both COB-180 cases are covered: `long="  "` gives nothing via the renderer and `"\n\n"` via the template.
+- Inside `with`, `.` is bound to a string value, while fields such as `.Foo` still resolve from the root.
+- `version_template()` should parse now too, but no test covers it.
+
+**#369 (partial)**
+- `Program` can now drive a `CursedRenderer`. Setting `ProgramOptions.render_output` draws the initial, per-update and final views, then closes the renderer on a graceful exit. `Program.output()` returns the captured bytes.
+- I added `ModeReportMsg` and `Msg.mode_report`, plus a scripted input kind `INPUT_MODE_REPORT`.
+- Before `update` runs, mode reports go to `handle_mode_report`, the colour profile goes to `set_color_profile`, and window sizes resize the renderer.
+- The new `tests/test_rt_program_render.mojo` covers RT-100 for key, window and mode report only, plus RT-104, RT-105, RT-107 and the in-memory RT-160 run.
+
+**Still open on #369**
+- RT-100 for mouse, paste, focus, clipboard, colours, cursor position, capability, version, keyboard enhancements and program status.
+- RT-102: `on_mouse` using the last flushed view.
+- RT-116: the loop waking a parked renderer.
+- A real frame ticker; right now the loop flushes once per update.
+- Real terminal input; only scripted events are wired.
+
+Tests that passed: `test_cob_gaps`, `test_cob_id_gaps`, `test_cob_scripts`, `test_cob_storable_fns`, `test_cob_template`, `test_w512_cobra_core`, `test_rt_program_render`, `test_w31_program`, `test_tea_*`, `test_rt_gaps_render`, `test_w37_renderer` and `test_w38_tea_logging`. I did not run the full suite, only these files in the sandbox. `test_rt_program_render` takes about 40 seconds.</result>
+<usage><subagent_tokens>78788</subagent_tokens><tool_uses>29</tool_uses><duration_ms>417293</duration_ms></usage>
+<worktree><worktreePath>/home/vercel-sandbox/mojo-tui/.claude/worktrees/agent-a0aaa395d5661e6b9</worktreePath><worktreeBranch>worktree-agent-a0aaa395d5661e6b9</worktreeBranch></worktree>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>aa1297c996a609754</task-id>
+<tool-use-id>toolu_01KsCxw69cSRH95ywvVwZxnL</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/3cca93af-2f81-4370-a91a-6e77424dd3b3/tasks/aa1297c996a609754.output</output-file>
+<status>completed</status>
+<summary>Agent "Fix #371 and #368" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>Part of #368 and #371 is done and pushed to main as `646a5d3`. Both issues stay open.
+
+The first push was rejected because main had moved. I rebased onto the new main and pushed again. The rebase pulled in unrelated tea changes, and I did not re-run my tests after it.
+
+**#368 (fang), covered:**
+- **CLI-101:** `resolve_is_dark` is false unless stdout is a TTY, then the detection result decides.
+- **CLI-107:** `default_theme` matches `default_color_scheme`, and `Theme.with_theme` ignores `is_dark`. `Theme.ansi` is also added.
+- **CLI-104/105:** `make_styles` builds the style set from a scheme. Unset slots render with no SGR. I added a `TRANSFORM_TITLE_FIRST_WORD` kind in `tui.style` for the `title_first_word` transform.
+- **Code:** new `src/fang/theme.mojo`.
+- **Tests:** `tests/test_cli_fang_theme.mojo`, 5 passing.
+
+**#368, still open:**
+- CLI-009 and CLI-154 need a coloured help and error renderer, which doesn't exist yet.
+- CLI-194 `ErrorKind.USAGE` and CLI-025 build info from compile-time defines are not wired.
+- `Theme` is not connected to `Settings` or `execute`.
+
+**#371 (huh), covered:**
+- **FORM-170:** `FilePickerState.with_height` computes `h - title - desc - 1` and stores it. The form's file view still pads to its fixed height, so the stored value isn't rendered yet.
+- **FORM-228:** `HuhSpinner.init_plan` returns what `init` does as data, because a Cmd batch can't be compared.
+- **Tests:** `tests/test_form_gaps_c.mojo`, 2 passing.
+
+**#371, still open:**
+- FORM-056, 171, 234 and 235.
+- The 11-row form-height bug.
+- FORM-091/126.
+- LOG-054.
+
+**Tests:** run in the sandbox before the rebase were `test_cli_fang_theme`, `test_form_gaps_c`, `test_huh_spinner`, `test_form_filepicker`, `test_cli_gaps_fang`, `test_cmp_lst` and `test_w02_10_tone_style`, all passing. I re-ran `test_cli_fang_theme`, `test_form_gaps_c` and `test_cli_gaps_fang` after the first rebase and they passed. After the second rebase I ran nothing. `test_huh_styled` was started but I never read its result, and I did not run the full suite. I commented on both issues with what landed and what remains.</result>
+<usage><subagent_tokens>68602</subagent_tokens><tool_uses>22</tool_uses><duration_ms>624802</duration_ms></usage>
+<worktree><worktreePath>/home/vercel-sandbox/mojo-tui/.claude/worktrees/agent-aa1297c996a609754</worktreePath><worktreeBranch>worktree-agent-aa1297c996a609754</worktreeBranch></worktree>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>a108a088f01b1756f</task-id>
+<tool-use-id>toolu_01DkRJTigLBTCAqVD5jeikDv</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/3cca93af-2f81-4370-a91a-6e77424dd3b3/tasks/a108a088f01b1756f.output</output-file>
+<status>completed</status>
+<summary>Agent "Work #372 and rest of #369" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>Both pushes to main went through, and the work on #369 and #372 is partial, so both issues stay open.
+
+**#369 (tea runtime), commit `d7129a3`**
+- **RT-100:** focus, mouse, cursor-position and keyboard-enhancements events now reach `update` as messages (new `FocusMsg`, `MouseMsg` and `CursorPositionMsg`, and the existing `KeyboardEnhancementsMsg`). Scripted inputs `INPUT_FOCUS`, `INPUT_MOUSE`, `INPUT_CURSOR_POSITION` and `INPUT_KEYBOARD_ENHANCEMENTS` feed them in.
+- **RT-102:** `CursedRenderer.mouse_handler()` reads the last flushed view's `View.on_mouse`, not the pending one, and `Program` logs it on mouse messages. Mojo can't store function values in structs, so `on_mouse` is a handler tag (a string) instead of upstream's callback.
+- **Tests:** two new tests in `tests/test_rt_program_render.mojo`, plus the existing `test_w31_program`, the `test_tea_*` files and `test_rt_gaps_render`, all pass in the sandbox.
+- **Still open:**
+  - RT-100 for paste, clipboard, colours, capability, version and program-status events, which need scripted events that carry strings.
+  - RT-116, waking a parked renderer from the loop.
+  - A real frame ticker.
+  - Non-scripted terminal input.
+
+**#372 (bubbles gaps), commit `2fab715`**
+- **CMP-TI-042:** added package-level `blink()` and `paste()` in `textinput`, `InitialBlinkMsg` and `initial_blink_msg()` in `cursor`, and `TextInput.handle_paste_result`. `paste()` takes the clipboard outcome as input rather than reading the clipboard itself. `test_cmp_ti` and `test_cmp_cur` pass.
+- **Not done:**
+  - CMP-TA-003/004: `TextAreaStyles` lacks the Base, LineNumber, CursorLineNumber and Selection styles and the focused/blurred pairs. Fixing it means reworking `view_styled` against the default-style goldens, and I ran out of time.
+  - CMP-LST-023/025: the list is key-based today, so a generic message-level update plus delegate dispatch needs a design decision first.
+
+`2fab715` was rebased onto two newer commits (fang and huh, `646a5d3` on top) after its tests ran, and I didn't re-run them afterwards.
+
+I commented on both issues with what landed and what remains.</result>
+<usage><subagent_tokens>68288</subagent_tokens><tool_uses>23</tool_uses><duration_ms>245288</duration_ms></usage>
+<worktree><worktreePath>/home/vercel-sandbox/mojo-tui/.claude/worktrees/agent-a108a088f01b1756f</worktreePath><worktreeBranch>worktree-agent-a108a088f01b1756f</worktreeBranch></worktree>
+</task-notification>
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+<task-notification>
+<task-id>aae07b496a15a8e36</task-id>
+<tool-use-id>toolu_01RuLnr4X2yQAPP11GAVvTcc</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/3cca93af-2f81-4370-a91a-6e77424dd3b3/tasks/aae07b496a15a8e36.output</output-file>
+<status>completed</status>
+<summary>Agent "Finish #371 and #372 remainder" is waiting on its own background work</summary>
+<note>This agent stopped with background work of its own still running. It may resume on its own when that work completes or reports, and the same task-id notifies again if it does; the result below may be interim.</note>
+<result>I landed part of #371 on main as `8f8a672`. The rest of #371 and all of #372 are not done, and both issues stay open.
+
+**Landed**
+- **LOG-054:** `Logger.logf(level, fmt, args)` in `src/log/logger.mojo` formats the message, then logs it with no fields. It handles `%s`, `%v`, `%d` and `%%`. The level is checked before formatting. Because Mojo has no printf, `args` is a `List[String]`.
+- **FORM-056:** `Form.set_height` now clamps a select or multiselect only when its natural view is taller than the group viewport. Shorter fields stay natural.
+- **FORM-171:** `FilePickerState.with_theme(Optional[FieldStyles])` maps the Focused styles as in Go's `WithTheme`. `None` changes nothing. A themed picker with no entries shows "No files found.". I added `directory` and `file` styles to `FieldStyles` in `src/huh/theme.mojo` and set them in the charm, dracula, base16 and catppuccin themes. The styled form view (`src/huh/form.mojo`) now applies the theme to the picker.
+- **Tests:** I added `logf` cases to `tests/test_log_gaps_w52.mojo` and created `tests/test_form_gaps_d.mojo` for FORM-056 and FORM-171.
+- **Test runs:** In the sandbox, `test_log_gaps_w52` and `test_form_gaps_d` passed, as did `test_form_gaps_a`, `_b`, `_c`, `test_form_filepicker` and `test_huh_styled`. `test_form_driver` showed no failures, but its summary line was cut off by my output filter. I did not re-run any test after `git fetch`. The rebase did nothing because `origin/main` had not moved.
+
+**Not done**
+- **FORM-234/235:** spinner context and streams.
+- **FORM-091/126:** style apply-once state.
+- **#372:** CMP-TA-003/004, CMP-LST-023/025 and LST-029/045 were not started.
+- **11-row form-height bug:** I did not change it, and I put a question on #371 instead of guessing. The committed golden `navigation/scroll_01_top` (WindowSize 60x12) is 13 lines: 11 viewport rows, a blank line and the footer. Today's output matches that golden, so I can't tell which case is meant to render exactly h rows. The question asks which one and whether Go's behaviour is the intended one.
+
+I commented on #371 (landed and remaining, plus the question) and on #372 (not started).</result>
+<usage><subagent_tokens>81065</subagent_tokens><tool_uses>40</tool_uses><duration_ms>865104</duration_ms></usage>
+<worktree><worktreePath>/home/vercel-sandbox/mojo-tui/.claude/worktrees/agent-aae07b496a15a8e36</worktreePath><worktreeBranch>worktree-agent-aae07b496a15a8e36</worktreeBranch></worktree>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>aae07b496a15a8e36</task-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/3cca93af-2f81-4370-a91a-6e77424dd3b3/tasks/aae07b496a15a8e36.output</output-file>
+<status>completed</status>
+<summary>Agent "Finish #371 and #372 remainder" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>The monitor expired with no events. That doesn't affect anything, because the test runs it was watching had already finished. The results are in my last report: `8f8a672` is on main, and the unfinished #371 items and all of #372 are still open.</result>
+<usage><subagent_tokens>81424</subagent_tokens><tool_uses>40</tool_uses><duration_ms>883547</duration_ms></usage>
+<worktree><worktreePath>/home/vercel-sandbox/mojo-tui/.claude/worktrees/agent-aae07b496a15a8e36</worktreePath><worktreeBranch>worktree-agent-aae07b496a15a8e36</worktreeBranch></worktree>
+</task-notification>
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+<task-notification>
+<task-id>a3433e56647d58d8e</task-id>
+<tool-use-id>toolu_01HKouu3aBEGUD9gMcbepZnb</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/3cca93af-2f81-4370-a91a-6e77424dd3b3/tasks/a3433e56647d58d8e.output</output-file>
+<status>completed</status>
+<summary>Agent "Finish #369 and #368 remainder" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>Both pieces are pushed to `origin/main` (no PR) and rebased on `origin/main` first. I re-ran the new tests and the related tea and fang suites in the sandbox after the rebase. All 14 files pass; the full `pixi run test` suite and the RWX CI run were not run. Both issues are still open, and I commented on #369 and #368 with what landed and what remains.
+
+**Commits**
+- `8319574` — tea (#369)
+- `17fdc57` — fang (#368)
+
+**tea (#369)**
+- **RT-100:** paste, clipboard, background/foreground/cursor colour (with `is_dark`), capability, terminal version and program-status events now reach `update` as new `Msg` types. The scripted inputs carry their strings through `ProgramOptions.input_texts`.
+- **RT-103:** a capability reply of `RGB` or `Tc` upgrades the profile and sends a `ColorProfileMsg`.
+- **RT-116:** queries and raw writes go to a buffer on `Program` (`request_*`, `read_clipboard`, `set_clipboard`, `queue_raw`). It is flushed before the frame on each tick and on restore, and queuing wakes a parked ticker. Any processed message also wakes it.
+- **Frame ticker:** the loop now uses `FrameTicker` (`ProgramOptions.fps`) instead of flushing after every update. The first and final frames still flush immediately.
+- **Test-only scripted input:** I added an `INPUT_DELAY` scripted event so the parking test can span real ticks.
+- **Tests:** `tests/test_rt_program_render.mojo` (11 tests, including a park-then-resume run in the loop).
+- **Still open:** the query/raw commands as `Cmd` values (they are `Program` methods for now), and real terminal input instead of scripted input.
+
+**fang (#368)**
+- **Renderer:** new `src/fang/paint.mojo` with a `Painter` that colours help and error pages.
+  - CLI-009: styles are built when a page is rendered, and only for Ascii-or-better output; the help page is still pre-rendered at `execute` start.
+  - CLI-148: coloured codeblocks get vertical padding rows.
+  - CLI-154: example lines are highlighted.
+  - CLI-106: coloured output goes through `profile_write`.
+- **Settings:** `Settings` now carries `theme`, `color_profile` and `detected_dark`, and `execute` uses them.
+- **CLI-194:** `is_usage_failure` treats the unknown-command and invalid-argument error kinds as usage errors, and falls back to the message prefix for everything else.
+- **Tests:** `tests/test_cli_fang_color.mojo` (5 tests).
+- **Still open:** a real `ErrorKind.USAGE` needs a change in `src/cobra`, which was out of scope. CLI-025 (compile-time build info) is also not done.
+- **Unverified:** I picked the dimmed-argument style for `[command]`/`[args]`/`[--flags]` in the usage line and the command style for command-row keys. Without coloured upstream goldens I can't confirm those.
+
+Two sandbox notes. `Optional[Styles]` crashed the Mojo JIT at run time, and a struct-valued default argument (`p: Painter = Painter()`) ran the compiler out of memory and took the sandbox container down. `Painter` therefore holds plain `Style` fields, and the plain `render_help`/`render_error` wrappers call the `*_with` versions. Also, `build/tui` has to be re-linked on each sandbox exec.</result>
+<usage><subagent_tokens>207178</subagent_tokens><tool_uses>87</tool_uses><duration_ms>1405210</duration_ms></usage>
+<worktree><worktreePath>/home/vercel-sandbox/mojo-tui/.claude/worktrees/agent-a3433e56647d58d8e</worktreePath><worktreeBranch>worktree-agent-a3433e56647d58d8e</worktreeBranch></worktree>
+</task-notification>
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+<task-notification>
+<task-id>a616e243f2758c895</task-id>
+<tool-use-id>toolu_01JBMzQ6tzUJnu2ZKHdovam4</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/3cca93af-2f81-4370-a91a-6e77424dd3b3/tasks/a616e243f2758c895.output</output-file>
+<status>completed</status>
+<summary>Agent "Do #372 bubbles gaps" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>The textarea part of #372 is partly done and pushed to main as `a580718`. The list items (CMP-LST-023/025, LST-029/045) are not started. #372 stays open.
+
+**Textarea (CMP-TA-003/004)**
+- `TextAreaStyles` now has the full style set: Base, Text, LineNumber, CursorLineNumber, CursorLine, EndOfBuffer, Placeholder, Prompt and Selection.
+- `TextArea` has `styles` (focused) and a new `blurred_styles`, and `view_styled` picks between them by focus.
+- `view_styled` now renders line numbers, inherits Base into the other styles, and wraps the whole view in Base. End-of-buffer row padding is fixed to match the goldens.
+- I added a small change in `src/huh/styled.mojo`, outside `src/bubbles`, so huh's text view sets `blurred_styles` the same way as `styles`. Without it, blurred huh fields would have used the default blurred colours.
+- New tests in `tests/test_cmp_ta.mojo` check the `default_styles_focused` and `default_styles_blurred` raw goldens byte for byte. They also check the new style fields and Base.
+- `docs/spec-corrections.md` is updated, with the TA row marked partial.
+
+**Testing:** I ran `test_cmp_ta` (12 of 12 pass) and `test_huh_styled` (8 of 8 pass, so the huh goldens are unchanged) in the RWX sandbox, both before and after the rebase onto `origin/main`. I did not run the whole suite or `test_cmp_lst`. The push went to `main` with no force and no `--no-verify`.
+
+**Still open on the textarea**
+- The Selection style is stored but `view_styled` doesn't paint it.
+- Base's frame size isn't subtracted from the width, so `bordered_base` is not covered.
+- Which line-number style continuation rows and placeholder rows use is my guess. The default goldens don't cover it.
+
+**List items:** I did not start them because they need a design decision. I put the question on #372 instead of guessing: how generic message-level `update(msg)` should dispatch (ForceQuit, `FilterMatchesMsg`, spinner ticks, status timeouts, `delegate.Update`), and whether to port the `ItemDelegate` trait or keep stored callbacks (Q4, `docs/decisions/w0-3-stored-callbacks.md`).
+
+I commented landed and remaining on #372.</result>
+<usage><subagent_tokens>57842</subagent_tokens><tool_uses>27</tool_uses><duration_ms>1048428</duration_ms></usage>
+<worktree><worktreePath>/home/vercel-sandbox/mojo-tui/.claude/worktrees/agent-a616e243f2758c895</worktreePath><worktreeBranch>worktree-agent-a616e243f2758c895</worktreeBranch></worktree>
+</task-notification>
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+<task-notification>
+<task-id>afda0cd7b4db93951</task-id>
+<tool-use-id>toolu_01NGemUiDum2Hthhv3dfjtJg</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/3cca93af-2f81-4370-a91a-6e77424dd3b3/tasks/afda0cd7b4db93951.output</output-file>
+<status>completed</status>
+<summary>Agent "Cobra ErrorKind.USAGE and misc gaps" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>All three tasks are pushed to `main` as `af4ff39`, with no rebase needed because `origin/main` had not moved.
+
+I ran `test_cob_*`, `test_cli_*`, `test_w512_cobra_core`, `test_huh_spinner` and `test_form_gaps_*` in the sandbox and saw no FAIL or compile errors. The post-rebase run was effectively the same code, since the rebase was a no-op.
+
+1. **Learnings:** `docs/learnings.md` now covers `Optional[Styles]` crashing the JIT and struct-valued default arguments running the compiler out of memory.
+2. **Issue #373:**
+   - **Usage kind:** `ErrorKind.USAGE` and `CobraError.is_usage()` are in `src/cobra/support.mojo`. The flag-parse path in `src/cobra/tree.mojo` sets `USAGE` for pflag usage errors. Unknown-command and invalid-argument errors keep their existing kinds, and `is_usage()` counts them as usage errors.
+   - **Fang:** `is_usage_failure` in `src/fang/errors.mojo` now decides by kind. It falls back to message-prefix matching only for user-raised errors, as CLI-194 asks. A plain flag-parse error that isn't a usage error no longer counts as usage.
+   - **Build info (CLI-025):** `Settings` in `src/fang/execute.mojo` reads `-D CHARM_VERSION` and `-D CHARM_COMMIT` when they are defined. I did not test a build with the defines set.
+   - **Tests:** I added `test_cli_194_cobra_usage_kind` and extended the existing CLI-194 test.
+   - **Issue:** I commented on and closed #373.
+3. **FORM-234/235 (#371):** `HuhSpinner` in `src/huh/spinner.mojo` gets `with_output` and `with_input`, defaulting to stdout and stdin. It also gets `accessible_blocks` and `finish_blocked` for the context-without-action case. These are data-level helpers, like the rest of that spinner, not a real blocking run. The new tests are in `tests/test_huh_spinner.mojo`.
+
+I commented on #371 but left it open, since other items on it remain: FORM-228 beyond the plan data, FORM-091/126, and the form-height off-by-one.</result>
+<usage><subagent_tokens>53047</subagent_tokens><tool_uses>21</tool_uses><duration_ms>742081</duration_ms></usage>
+<worktree><worktreePath>/home/vercel-sandbox/mojo-tui/.claude/worktrees/agent-afda0cd7b4db93951</worktreePath><worktreeBranch>worktree-agent-afda0cd7b4db93951</worktreeBranch></worktree>
+</task-notification>
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
+
+---
+
+/loop work on these issues and create new ones as You find problems until we run out of Claude credit
