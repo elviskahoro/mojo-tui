@@ -162,25 +162,37 @@ def _fields(line: String) -> List[String]:
 
 
 def style_usage_line(line: String, first: Bool, p: Painter) -> String:
-    """CLI-144: first word the program name, following path words commands,
-    bracketed tokens dimmed. `first` is false for wrapped continuations."""
+    """CLI-144, as upstream `styleUsage` (complete form): the program name in
+    the Name style, the path words after it one Command run that carries its
+    leading space, then each following token with its own leading space
+    inside the span: bracketed tokens DimmedArgument, others Command.
+    `first` is false for wrapped continuations (all tokens dimmed)."""
     if not p.on():
         return line
+    var toks = _fields(line)
     var out = String()
-    var idx = 0
-    var in_path = True
-    for tok in _fields(line):
-        if idx > 0:
-            out += p.cb(" ")
-        if tok.startswith("[") or not first:
-            in_path = False
-        if in_path and idx == 0:
-            out += p.cb_name(tok)
-        elif in_path:
-            out += p.cb_command(tok)
+    if not first:
+        for i in range(len(toks)):
+            if i > 0:
+                out += p.cb(" ")
+            out += p.cb_dimmed(toks[i])
+        return out^
+    var i = 0
+    if i < len(toks) and not toks[i].startswith("["):
+        out += p.cb_name(toks[i])
+        i += 1
+    var path = String()
+    while i < len(toks) and not toks[i].startswith("["):
+        path += " " + toks[i]
+        i += 1
+    if path != "":
+        out += p.cb_command(path)
+    while i < len(toks):
+        if toks[i].startswith("["):
+            out += p.cb_dimmed(" " + toks[i])
         else:
-            out += p.cb_dimmed(tok)
-        idx += 1
+            out += p.cb_command(" " + toks[i])
+        i += 1
     return out^
 
 

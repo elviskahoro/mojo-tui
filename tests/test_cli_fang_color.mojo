@@ -10,7 +10,7 @@ from tui.fang.core import ColorScheme, default_color_scheme
 from tui.fang.errors import is_usage_failure, render_error, render_error_with
 from tui.fang.execute import Settings, execute
 from tui.fang.help import HelpModel, render_help, render_help_with
-from tui.fang.paint import Painter, make_painter, style_example_line
+from tui.fang.paint import Painter, make_painter, style_example_line, style_usage_line
 from tui.fang.theme import Theme
 from tui.style.text import strip_ansi
 
@@ -190,6 +190,38 @@ def test_cli_194_usage_failure_by_kind_and_prefix() raises:
     )
     assert_false(is_usage_failure(CobraError(ErrorKind.USER, "boom")))
     assert_false(is_usage_failure(CobraError(ErrorKind.FLAG_PARSE, "bad flag syntax: ---x")))
+
+
+def test_cli_144_usage_and_command_key_explicit_escapes() raises:
+    """CLI-144/009: usage-line and command-row colours as explicit bytes.
+
+    Derivation (charmbracelet/fang theme.go + help.go styleUsage, default
+    scheme, dark, truecolor): Program.Name = fg Guppy #7272FF (114;114;255),
+    Command = fg Cheeky #FF79D0 (255;121;208), DimmedArgument = fg Oyster
+    #605F6B (96;95;107); the usage lives in the codeblock, so every Program
+    style also has bg Codeblock #2F2E36 (47;46;54). lipgloss emits fg before
+    bg in one SGR and a bare reset. styleUsage renders the name, then one
+    Command run " " + path words, then DimmedArgument.Render(" [args]") and
+    DimmedArgument.Render(" [--flags]"): the leading space sits inside each
+    span. Command-row keys (Program.Command outside a codeblock) are fg only.
+    """
+    var p = _painter()
+    var bg = ";48;2;47;46;54m"
+    var reset = "\x1b[m"
+    var name = "\x1b[38;2;114;114;255" + bg + "simple" + reset
+    var cmd = "\x1b[38;2;255;121;208" + bg + " sub1 sub2" + reset
+    var args = "\x1b[38;2;96;95;107" + bg + " [args]" + reset
+    var flags = "\x1b[38;2;96;95;107" + bg + " [--flags]" + reset
+    assert_equal(
+        style_usage_line("simple sub1 sub2 [args] [--flags]", True, p),
+        name + cmd + args + flags,
+    )
+    assert_equal(
+        p.program_command("sub1"), "\x1b[38;2;255;121;208msub1" + reset
+    )
+    assert_equal(
+        p.cb_dimmed("[args]"), "\x1b[38;2;96;95;107" + bg + "[args]" + reset
+    )
 
 
 def main() raises:

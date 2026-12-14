@@ -10,6 +10,7 @@ and the normal view. Selection, placeholder view, dynamic height, memoization
 from std.collections import List, Optional
 
 from tui.bubbles.cursor import BLINK, HIDE, Cursor
+from tui.bubbles.key import Binding
 from tui.bubbles.runeutil import Sanitizer
 from tui.bubbles.textinput import runes_of
 from tui.bubbles.viewport import Viewport
@@ -175,6 +176,65 @@ struct PromptFunc(Copyable, Movable):
                 i = len(self.lines) - 1
             return self.lines[i]
         return String()
+
+
+struct NamedBinding(Copyable, Movable):
+    """One `textarea.KeyMap` field: its Go field name and its binding."""
+
+    var field: String
+    var binding: Binding
+
+    def __init__(out self, field: String, var binding: Binding):
+        self.field = field
+        self.binding = binding^
+
+
+def _add(
+    mut m: List[NamedBinding],
+    field: String,
+    keys: List[String],
+    help_key: String,
+    help_desc: String,
+):
+    m.append(NamedBinding(field, Binding(keys, help_key, help_desc)))
+
+
+def default_key_map() -> List[NamedBinding]:
+    """CMP-TA-002: textarea.DefaultKeyMap(), fields in declaration order."""
+    var m = List[NamedBinding]()
+    _add(m, "CharacterBackward", ["left", "ctrl+b"], "left", "character backward")
+    _add(m, "CharacterForward", ["right", "ctrl+f"], "right", "character forward")
+    _add(m, "DeleteAfterCursor", ["ctrl+k"], "ctrl+k", "delete after cursor")
+    _add(m, "DeleteBeforeCursor", ["ctrl+u"], "ctrl+u", "delete before cursor")
+    _add(m, "DeleteCharacterBackward", ["backspace", "ctrl+h"], "backspace", "delete character backward")
+    _add(m, "DeleteCharacterForward", ["delete", "ctrl+d"], "delete", "delete character forward")
+    _add(m, "DeleteWordBackward", ["alt+backspace", "ctrl+w", "ctrl+backspace"], "alt+backspace", "delete word backward")
+    _add(m, "DeleteWordForward", ["alt+delete", "alt+d", "ctrl+delete"], "alt+delete", "delete word forward")
+    _add(m, "InsertNewline", ["enter", "ctrl+m"], "enter", "insert newline")
+    _add(m, "LineEnd", ["end", "ctrl+e"], "end", "line end")
+    _add(m, "LineNext", ["down", "ctrl+n"], "down", "next line")
+    _add(m, "LinePrevious", ["up", "ctrl+p"], "up", "previous line")
+    _add(m, "LineStart", ["home", "ctrl+a"], "home", "line start")
+    _add(m, "PageUp", ["pgup"], "pgup", "page up")
+    _add(m, "PageDown", ["pgdown"], "pgdown", "page down")
+    _add(m, "Paste", ["ctrl+v"], "ctrl+v", "paste")
+    _add(m, "WordBackward", ["alt+left", "ctrl+left", "alt+b"], "alt+left", "word backward")
+    _add(m, "WordForward", ["alt+right", "ctrl+right", "alt+f"], "alt+right", "word forward")
+    _add(m, "InputBegin", ["alt+<", "ctrl+home"], "alt+<", "input begin")
+    _add(m, "InputEnd", ["alt+>", "ctrl+end"], "alt+>", "input end")
+    _add(m, "UppercaseWordForward", ["alt+u"], "alt+u", "uppercase word forward")
+    _add(m, "LowercaseWordForward", ["alt+l"], "alt+l", "lowercase word forward")
+    _add(m, "CapitalizeWordForward", ["alt+c"], "alt+c", "capitalize word forward")
+    _add(m, "TransposeCharacterBackward", ["ctrl+t"], "ctrl+t", "transpose character backward")
+    _add(m, "SelectCharacterForward", ["shift+right"], "shift+right", "select character forward")
+    _add(m, "SelectCharacterBackward", ["shift+left"], "shift+left", "select character backward")
+    _add(m, "SelectWordForward", ["ctrl+shift+right", "alt+shift+right", "alt+shift+f"], "alt+shift+right", "select word forward")
+    _add(m, "SelectWordBackward", ["ctrl+shift+left", "alt+shift+left", "alt+shift+b"], "alt+shift+left", "select word backward")
+    _add(m, "SelectLineUp", ["shift+up"], "shift+up", "select line up")
+    _add(m, "SelectLineDown", ["shift+down"], "shift+down", "select line down")
+    _add(m, "SelectAll", ["ctrl+g"], "ctrl+g", "select all")
+    _add(m, "CopySelection", ["ctrl+shift+c"], "ctrl+shift+c", "copy selection")
+    return m^
 
 
 struct TextAreaStyles(Copyable, Movable):
@@ -760,6 +820,58 @@ struct TextArea(Movable):
             offset += _rw(self._value[self._row][self._col])
             self._col += 1
 
+    def _cursor_line_relative(mut self, delta: Int):
+        """setCursorLineRelative: move `delta` visual rows (CMP-TA-029)."""
+        if delta == 0:
+            return
+        var li = self.line_info()
+        var char_offset = li.char_offset
+        if self._last_char_offset > char_offset:
+            char_offset = self._last_char_offset
+        self._last_char_offset = char_offset
+        for _ in range(delta if delta > 0 else -delta):
+            if delta > 0:
+                if li.row_offset + 1 >= li.height and self._row < len(self._value) - 1:
+                    self._row += 1
+                    self._col = 0
+                else:
+                    var c = li.start_column + li.width + 2
+                    var limit = len(self._value[self._row]) - 1
+                    self._col = c if c < limit else limit
+            else:
+                if li.row_offset <= 0 and self._row > 0:
+                    self._row -= 1
+                    self._col = len(self._value[self._row])
+                else:
+                    self._col = li.start_column - 2
+            li = self.line_info()
+        var nli = self.line_info()
+        self._col = nli.start_column
+        if nli.width <= 0:
+            return
+        var offset = 0
+        while offset < char_offset:
+            if self._col >= len(self._value[self._row]) or offset >= nli.char_width - 1:
+                break
+            offset += _rw(self._value[self._row][self._col])
+            self._col += 1
+
+    def page_up(mut self):
+        """CMP-TA-029: snap to the top visible row, else move up a page."""
+        var offset = self.viewport.y_offset - self._cursor_line_number()
+        if offset < 0:
+            self._cursor_line_relative(offset)
+            return
+        self._cursor_line_relative(-self._height)
+
+    def page_down(mut self):
+        """CMP-TA-029: snap to the last visible row, else move down a page."""
+        var offset = self._cursor_line_number() - self.viewport.y_offset
+        if offset < self._height - 1:
+            self._cursor_line_relative(self._height - 1 - offset)
+            return
+        self._cursor_line_relative(self._height)
+
     # -- editing (CMP-TA-031 .. CMP-TA-039) --------------------------------------------------
 
     def _merge_below(mut self, row: Int):
@@ -1127,6 +1239,12 @@ struct TextArea(Movable):
         if key == "ctrl+g":
             self.select_all()
             return
+        if key == "ctrl+v":
+            # CMP-TA-043: delete the selection; the glue reads the clipboard
+            # and feeds the text back through `paste`.
+            _ = self.delete_selection()
+            self._recalc_height()
+            return
         var deleting = (
             key == "ctrl+k"
             or key == "ctrl+u"
@@ -1164,6 +1282,8 @@ struct TextArea(Movable):
             or key == "ctrl+home"
             or key == "alt+>"
             or key == "ctrl+end"
+            or key == "pgup"
+            or key == "pgdown"
         )
         if deleting and self.delete_selection():
             self._recalc_height()
@@ -1208,6 +1328,10 @@ struct TextArea(Movable):
             self.move_to_begin()
         elif key == "alt+>" or key == "ctrl+end":
             self.move_to_end()
+        elif key == "pgup":
+            self.page_up()
+        elif key == "pgdown":
+            self.page_down()
         elif key == "alt+c":
             self._do_word_right(3)
         elif key == "alt+l":
@@ -1413,9 +1537,15 @@ struct TextArea(Movable):
             .inherit(st.base)
             .inline(True)
         )
+        var sel_style = (
+            st.selection.copy().inherit(st.text).inherit(st.base).inline(True)
+        )
+        var sel_active = self.has_selection()
+        var sel = self._ordered()
         self._cursor.text_style = cursor_line.copy()
         for l in range(len(self._value)):
             var grid = wrap(self._value[l], self._width)
+            var wrapped_base = 0
             var style = cursor_line.copy() if self._row == l else text.copy()
             for wl in range(len(grid)):
                 out += style.render(self._prompt_styled(st, display_line))
@@ -1435,7 +1565,30 @@ struct TextArea(Movable):
                     if len(row) > 0 and row[len(row) - 1] == " ":
                         _ = row.pop()
                     padding -= self._width - strwidth
-                if self._row == l and li.row_offset == wl:
+                var sel_from = 0
+                var sel_to = 0
+                var sel_hit = False
+                if sel_active and l >= sel[0] and l <= sel[2]:
+                    # selectionSpanFor: selected rune range of this segment.
+                    var line_len = len(self._value[l])
+                    var row_from = 0
+                    var row_to = line_len
+                    if l == sel[0]:
+                        row_from = min(max(sel[1], 0), line_len)
+                    if l == sel[2]:
+                        row_to = min(max(sel[3], 0), line_len)
+                    sel_from = max(row_from, wrapped_base)
+                    sel_to = min(row_to, wrapped_base + len(row))
+                    if sel_from < sel_to:
+                        sel_hit = True
+                        sel_from -= wrapped_base
+                        sel_to -= wrapped_base
+                if sel_hit:
+                    # CMP-TA-048: the selection wins over the inline cursor.
+                    out += style.render(_join(row, 0, sel_from))
+                    out += sel_style.render(_join(row, sel_from, sel_to))
+                    out += style.render(_join(row, sel_to, len(row)))
+                elif self._row == l and li.row_offset == wl:
                     out += style.render(_join(row, 0, li.column_offset))
                     if (
                         self._col >= len(self._value[l])
@@ -1449,6 +1602,7 @@ struct TextArea(Movable):
                         out += style.render(_join(row, li.column_offset + 1, len(row)))
                 else:
                     out += style.render(_join(row, 0, len(row)))
+                wrapped_base += len(row)
                 var pad = String()
                 for _ in range(padding if padding > 0 else 0):
                     pad += " "
