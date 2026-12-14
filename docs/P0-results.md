@@ -118,7 +118,7 @@ Initial issue: `mojo build --emit shared-lib` failed with "unable to find suitab
 
 ## Decisions Recorded
 
-### D18: Mojo Runtime Bundling (Deferred to P1+)
+### D18: Mojo Runtime Bundling (decided: do not bundle; see docs/decisions/D18-mojo-runtime-bundling.md)
 
 **Finding:** For pure Python packages like `tui-tone`, there is no Mojo runtime to bundle. The wheel installs and works in a venv without Mojo.
 
@@ -129,7 +129,7 @@ Initial issue: `mojo build --emit shared-lib` failed with "unable to find suitab
 - Mojo FFI extension → decide on runtime bundling at build time
 - Binary CLI (like `tui-charmtone`) → no bundling needed (self-contained binary)
 
-### D19: Build Backend Strategy (Pragmatic Approach)
+### D19: Build Backend Strategy (see docs/decisions/D19-wheel-build-backend.md)
 
 **Finding:** Mojo 1.2 doesn't have official `maturin` support yet. Standard `setuptools` works for pure Python packages, and `subprocess` calls to `mojo build` work for binaries.
 
@@ -185,3 +185,9 @@ Repeat the pattern for the foundation layer:
 - ✅ Console scripts are reliable
 
 **Next phase (P1):** Scale up to `tui-style` and test multi-platform builds.
+
+## Open items after #88
+
+- Extension build validated on Linux x86_64 only (`packages/tui-tone/ext/tone_ext.mojo`); aarch64 and macOS untested.
+- Runtime libs are `LicenseRef-Modular-Proprietary`: not bundled (D18).
+- TestPyPI upload needs the owner to run `.rwx/publish-testpypi.yml` with `TEST_PYPI_TOKEN`.
