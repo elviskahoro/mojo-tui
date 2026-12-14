@@ -58,6 +58,12 @@ base:
   image: ubuntu:24.04
   config: rwx/base 1.2.0
 
+# Trunk's linter/plugin downloads persist across runs. Uses the `default`
+# vault like tui-goldens.yml; gtm-sdk gates writes to main with a dedicated
+# vault, which needs creating in RWX first.
+tool-cache:
+  vault: default
+
 tasks:
   - key: code
     call: git/clone 2.4.0
@@ -173,6 +179,7 @@ tasks:
 
   - key: trunk-tools
     use: [trunk-install, trunk-config]
+    tool-cache: ci-trunk-check-trunk
     filter:
       - .trunk/trunk.yaml
     run: |
@@ -191,6 +198,7 @@ tasks:
 
   - key: trunk-check-pr
     use: [code, trunk-tools, deps]
+    tool-cache: ci-trunk-check-trunk
     if: ${{ init.event-type == 'pull_request' }}
     run: |
       set -euo pipefail
@@ -209,6 +217,7 @@ tasks:
 
   - key: trunk-check-push
     use: [code, trunk-tools, deps]
+    tool-cache: ci-trunk-check-trunk
     if: ${{ init.event-type == 'push' }}
     run: |
       set -euo pipefail
