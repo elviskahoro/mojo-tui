@@ -1347,6 +1347,64 @@ struct CommandTree[S: AppState](Movable):
         if err != None:
             raise Error(err.value().message())
 
+    def _annotate(
+        mut self, fs: ArcPointer[FlagSet], name: String, key: String, values: List[String]
+    ) raises:
+        var err = fs[].set_annotation(name, key, values.copy())
+        if err != None:
+            raise Error(err.value().message())
+
+    def mark_flag_filename(
+        mut self, id: CommandId, name: String, exts: List[String]
+    ) raises:
+        """COB-370: `cobra_annotation_bash_completion_filename_extensions`
+        = exts on the full flag set; unknown flags return pflag's error."""
+        self._annotate(
+            self.flags(id),
+            name,
+            "cobra_annotation_bash_completion_filename_extensions",
+            exts,
+        )
+
+    def mark_persistent_flag_filename(
+        mut self, id: CommandId, name: String, exts: List[String]
+    ) raises:
+        """COB-370: persistent-set variant of `mark_flag_filename`."""
+        self._annotate(
+            self.persistent_flags(id),
+            name,
+            "cobra_annotation_bash_completion_filename_extensions",
+            exts,
+        )
+
+    def mark_flag_dirname(mut self, id: CommandId, name: String) raises:
+        """COB-370: `cobra_annotation_bash_completion_subdirs_in_dir` = []."""
+        self._annotate(
+            self.flags(id),
+            name,
+            "cobra_annotation_bash_completion_subdirs_in_dir",
+            List[String](),
+        )
+
+    def mark_persistent_flag_dirname(mut self, id: CommandId, name: String) raises:
+        """COB-370: persistent-set variant of `mark_flag_dirname`."""
+        self._annotate(
+            self.persistent_flags(id),
+            name,
+            "cobra_annotation_bash_completion_subdirs_in_dir",
+            List[String](),
+        )
+
+    def mark_flag_custom(mut self, id: CommandId, name: String, f: String) raises:
+        """COB-370 (bash v1 only): `cobra_annotation_bash_completion_custom`
+        = [f]; `f` is the bash function name."""
+        self._annotate(
+            self.flags(id),
+            name,
+            "cobra_annotation_bash_completion_custom",
+            [f],
+        )
+
     # -- writers --------------------------------------------------------------
 
     def out_or_stdout(mut self, id: CommandId) raises -> Sink:
@@ -2505,6 +2563,10 @@ struct CommandTree[S: AppState](Movable):
         res.command = fc
         args = fr.args.copy()
         var fcp = self.node(fc)
+        # COB-282: the final command inherits the request command's context.
+        var reqp = self.node(id)
+        if reqp[].ctx != None:
+            fcp[].ctx = Optional[Context]((reqp[].ctx)[].copy())
         if not fcp[].cmd.disable_flag_parsing:
             self.init_default_help_flag(fc)
             self.init_default_version_flag(fc)

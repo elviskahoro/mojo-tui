@@ -164,6 +164,26 @@ def _trim(s: String) -> String:
     return String(s.strip())
 
 
+def _fields_join(line: String) -> String:
+    """CLI-155: strings.Fields + single-space join (runs of whitespace
+    between tokens collapse; leading/trailing whitespace is dropped)."""
+    var out = String()
+    var in_word = False
+    var pending = False
+    for cp in line.codepoint_slices():
+        var c = Int(ord(cp))
+        if c == 32 or c == 9 or c == 10 or c == 13 or c == 11 or c == 12:
+            if in_word:
+                pending = True
+            continue
+        if pending:
+            out += " "
+            pending = False
+        in_word = True
+        out += cp
+    return out
+
+
 def example_lines(example: String) -> List[String]:
     """CLI-152/153: trimmed lines, empty first/last dropped, the line after a
     trailing `\\` or `|` indented by two spaces."""
@@ -180,6 +200,9 @@ def example_lines(example: String) -> List[String]:
     var out = List[String]()
     var prev = String()
     for i in range(len(raw)):
+        # CLI-155: comment lines keep their text; others collapse spaces.
+        if not raw[i].startswith("# "):
+            raw[i] = _fields_join(raw[i])
         var l = raw[i]
         if (
             i > 0

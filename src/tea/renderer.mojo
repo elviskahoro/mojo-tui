@@ -475,6 +475,18 @@ struct CursedRenderer(Movable):
         """setSyncdUpdates (RT-136): wrap non-empty updates in ?2026h/l."""
         self.syncd_updates = enabled
 
+    def handle_mode_report(mut self, mode: Int, value: Int):
+        """The renderer's side of tea.go's ModeReportMsg handling.
+
+        RT-104: mode 2026 reported Reset (supported, currently off)
+        enables synchronized updates. RT-105: mode 2027 reported Reset,
+        Set or PermanentlySet switches to grapheme width (which emits
+        enable-2027). Other modes and values change nothing."""
+        if mode == 2026 and value == 2:
+            self.set_syncd_updates(True)
+        elif mode == 2027 and (value == 2 or value == 1 or value == 3):
+            self.set_width_method(WidthMethod(GRAPHEME_WIDTH))
+
     def set_width_method(mut self, method: WidthMethod):
         """setWidthMethod: switch the cell buffer's width method and
         negotiate mode 2027 (Unicode core) around it."""

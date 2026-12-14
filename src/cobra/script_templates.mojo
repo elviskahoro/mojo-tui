@@ -3,6 +3,10 @@
 Completion script templates (cobra adbc881, COB-340..COB-348), derived
 from tests/goldens/cobra/scripts. Markers: \\x01R raw name, \\x01I ident,
 \\x01U upper ident, \\x01H header-padded name, \\x01C the compcmd.
+
+The scripts are adapted from spf13/cobra's completion templates
+(Copyright 2013-2023 The Cobra Authors), licensed under the Apache
+License, Version 2.0 (CLI-064); see LICENSE and README.md.
 Regenerate with `python3 scripts/gen_cobra_scripts.py`."""
 
 
