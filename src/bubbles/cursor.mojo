@@ -38,6 +38,18 @@ struct BlinkCmd(Copyable, Movable):
     var tag: Int
 
 
+@fieldwise_init
+struct InitialBlinkMsg(Copyable, Movable):
+    """The package-level initial-blink message (cursor.Blink, CMP-CUR-006)."""
+
+    pass
+
+
+def initial_blink_msg() -> InitialBlinkMsg:
+    """cursor.Blink(): hand the result to a cursor's `update_initial_blink`."""
+    return InitialBlinkMsg()
+
+
 struct Cursor(Copyable, Movable):
     var style: Style
     var text_style: Style

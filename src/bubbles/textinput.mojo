@@ -10,7 +10,7 @@ cursor and clipboard commands are not ported yet. `Validate` is a closed
 
 from std.collections import List
 
-from tui.bubbles.cursor import BLINK, HIDE, Cursor
+from tui.bubbles.cursor import BLINK, HIDE, Cursor, InitialBlinkMsg, initial_blink_msg
 from tui.bubbles.runeutil import Sanitizer
 from tui.gocompat import utf8_decode, utf8_seq_len
 from tui.style import Style, color, width as cell_width
@@ -125,6 +125,31 @@ struct Validator(Copyable, Movable):
             if len(value) > self.limit:
                 return self.message
         return String()
+
+
+def blink() -> InitialBlinkMsg:
+    """CMP-TI-042: package-level `Blink()`, the cursor's initial-blink
+    message."""
+    return initial_blink_msg()
+
+
+@fieldwise_init
+struct PasteResult(Copyable, Movable):
+    """CMP-TI-042: what package-level `Paste()` yields once the clipboard
+    read finishes: the internal text message, or the error message."""
+
+    var text: String
+    var error: String
+    var failed: Bool
+
+
+def paste(clipboard_text: String, read_error: String = "") -> PasteResult:
+    """CMP-TI-042: package-level `Paste()` given the clipboard read's
+    outcome (the read itself is the glue's OSC 52 query; a non-empty
+    `read_error` yields the error message)."""
+    if len(read_error.as_bytes()) > 0:
+        return PasteResult(String(), read_error, True)
+    return PasteResult(clipboard_text, String(), False)
 
 
 struct StyleState(Copyable, Movable):
@@ -538,6 +563,14 @@ struct TextInput(Movable):
         self.insert_text(text)
         self._update_suggestions()
         self._handle_overflow()
+
+    def handle_paste_result(mut self, result: PasteResult):
+        """CMP-TI-042: route a `paste()` result to `paste_msg` or
+        `clipboard_error` (CMP-TI-025)."""
+        if result.failed:
+            self.clipboard_error(result.error)
+        else:
+            self.paste_msg(result.text)
 
     def clipboard_error(mut self, message: String):
         """CMP-TI-025: the clipboard-error message sets `err`."""

@@ -1,4 +1,4 @@
-"""CMP-TI-001..019, 022, 027, 028, 033..036, 041: textinput editing, overflow
+"""CMP-TI-001..019, 042, 022, 027, 028, 033..036, 041: textinput editing, overflow
 window, echo modes, char limit, placeholder and view, against
 tests/goldens/bubbles/textinput (charmbracelet/bubbles@1deada9, D16)."""
 
@@ -6,7 +6,8 @@ from std.collections import Dict
 from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles import ECHO_NONE, ECHO_PASSWORD, TextInput
-from tui.bubbles.textinput import Validator, runes_of
+from tui.bubbles.textinput import Validator, blink, paste, runes_of
+from tui.bubbles.cursor import InitialBlinkMsg
 from tui.term.seq import strip
 
 from tests.bubbles_textinput_data import (
@@ -387,6 +388,20 @@ def test_cmp_ti_029_validate() raises:
     assert_equal(t.value(), "9")
     assert_equal(t.position(), 1)
     assert_equal(t.err, "digits not allowed")
+
+
+def test_cmp_ti_042_package_level_blink_and_paste() raises:
+    """CMP-TI-042: package-level Blink() is the cursor's initial-blink
+    message; Paste() yields the text message or the error message."""
+    var m = blink()
+    _ = m^
+    var t = TextInput()
+    _ = t.focus()
+    t.handle_paste_result(paste("hello"))
+    assert_equal(t.value(), "hello")
+    t.handle_paste_result(paste("", "no clipboard"))
+    assert_equal(t.err, "no clipboard")
+    assert_equal(t.value(), "hello")
 
 
 def main() raises:
