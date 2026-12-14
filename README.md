@@ -5,9 +5,6 @@ a port of the Charm TUI libraries (and the two non-Charm libraries they sit on)
 for personal use. Behaviour is pinned to the upstream Go sources listed below;
 no upstream code is copied.
 
-Source of truth: the [tui-landscape spec] in SanhedrinTech/bristol-ventures
-(numbered requirements, owner decisions D1-D16, work breakdown).
-
 ## Layout
 
 - `src/`: the Mojo source, imported as the `tui` package (`scripts/test.sh` links `build/tui` to it).
