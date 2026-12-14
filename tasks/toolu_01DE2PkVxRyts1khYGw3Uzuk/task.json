@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "toolu_01DE2PkVxRyts1khYGw3Uzuk",
+  "agent_id": "afa3f6275995006fa",
+  "task_description": "tea real terminal input",
+  "token_usage": {
+    "input_tokens": 26,
+    "cache_creation_tokens": 62534,
+    "cache_read_tokens": 526166,
+    "output_tokens": 9146,
+    "api_call_count": 13
+  },
+  "started_at": "2026-12-14T12:13:11.716103646Z",
+  "completed_at": "2026-12-14T12:16:26.32276682Z"
+}
