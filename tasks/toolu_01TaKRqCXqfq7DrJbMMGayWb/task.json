@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "toolu_01TaKRqCXqfq7DrJbMMGayWb",
+  "agent_id": "a10c378ba8615eb23",
+  "task_description": "Cover missing CMP requirements",
+  "token_usage": {
+    "input_tokens": 146,
+    "cache_creation_tokens": 682356,
+    "cache_read_tokens": 7613195,
+    "output_tokens": 47935,
+    "api_call_count": 72
+  },
+  "started_at": "2026-12-14T06:16:12.441139653Z",
+  "completed_at": "2026-12-14T06:55:32.866891831Z"
+}
