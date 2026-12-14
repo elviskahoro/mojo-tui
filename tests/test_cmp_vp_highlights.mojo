@@ -193,5 +193,19 @@ def test_cmp_vp_031_style_40x1() raises:
     assert_equal(v.view(), _sizing_golden("view-40x1-softwrap-at-bottom"))
 
 
+def test_cmp_vp_004_010_raw_size_and_line_count() raises:
+    """CMP-VP-004: set_width/set_height store the raw size without re-clamping
+    offsets. CMP-VP-010: without soft wrap, total lines is the line count."""
+    var v = _viewport()
+    assert_equal(v.total_line_count(), 4)
+    v.y_offset = 2
+    v.set_height(10)
+    v.set_width(5)
+    assert_equal(v.height(), 10)
+    assert_equal(v.width(), 5)
+    assert_equal(v.y_offset, 2)
+    assert_equal(v.total_line_count(), 4)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
