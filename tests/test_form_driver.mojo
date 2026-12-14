@@ -263,6 +263,31 @@ def test_skip_goldens() raises:
     assert_equal(f.view(25), _golden("navigation/skip_03_first_again.stripped.golden"))
 
 
+def _scroll_form() -> Form:
+    var g = List[FormField]()
+    for i in range(8):
+        var f = FormField.input("f" + String(i + 1))
+        f.title = "Field " + String(i + 1)
+        g.append(f^)
+    var gs = List[List[FormField]]()
+    gs.append(g^)
+    var f = Form(gs^)
+    f.nav.groups[0].index = 0
+    return f^
+
+
+def test_form_030_window_height_with_and_without_footer() raises:
+    """FORM-030, FORM-054, #371: upstream's group View joins viewport, a blank
+    line and the footer (13 rows in a 12-row window; the golden pins this);
+    titleFooterHeight omits the blank, so with no footer the form is exactly h
+    rows."""
+    var f = _scroll_form()
+    assert_equal(len(f.view(60, 12).split("\n")), 13)
+    var g = _scroll_form()
+    g.set_show_help(False)
+    assert_equal(len(g.view(60, 12).split("\n")), 12)
+
+
 def test_scroll_goldens() raises:
     """FORM-054: eight inputs in a 12-row window follow the focus. Also FORM-053."""
     var g = List[FormField]()
