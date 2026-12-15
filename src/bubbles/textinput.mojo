@@ -297,14 +297,18 @@ struct TextInput(Movable):
         self._cursor.style = style^
 
     def set_width(mut self, w: Int):
+        """CMP-TI-010: 0 means unlimited; width excludes the prompt."""
         self._width = w
         self._handle_overflow()
 
-    def focus(mut self):
+    def focus(mut self) -> Optional[BlinkCmd]:
+        """CMP-TI-008: focus and return the virtual cursor's `Focus()` command
+        (the initial blink in blink mode)."""
         self._focus = True
-        _ = self._cursor.focus()
+        return self._cursor.focus()
 
     def blur(mut self):
+        """CMP-TI-008."""
         self._focus = False
         self._cursor.blur()
 

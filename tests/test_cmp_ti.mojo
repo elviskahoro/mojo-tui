@@ -434,5 +434,23 @@ def test_cmp_ti_026_cursor_shown_and_blink_rescheduled_on_move() raises:
     assert_true(v.update_key_cmd("left") is None)
 
 
+def test_cmp_ti_008_010_focus_blur_width() raises:
+    """CMP-TI-008, 010: Focus returns the cursor command, Blur clears focus,
+    width 0 is unlimited and excludes the prompt."""
+    var t = TextInput()
+    assert_true(not t.focused())
+    var cmd = t.focus()
+    assert_true(cmd is not None)
+    assert_true(t.focused())
+    t.blur()
+    assert_true(not t.focused())
+    assert_equal(t.width(), 0)
+    t.set_value("abcdefghij")
+    t.set_width(4)
+    assert_equal(t.width(), 4)
+    t.set_width(0)
+    assert_equal(t.width(), 0)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
