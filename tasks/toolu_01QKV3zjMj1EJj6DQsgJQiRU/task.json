@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "toolu_01QKV3zjMj1EJj6DQsgJQiRU",
+  "agent_id": "a876e67843f731ff9",
+  "task_description": "list #50",
+  "token_usage": {
+    "input_tokens": 32,
+    "cache_creation_tokens": 47265,
+    "cache_read_tokens": 631167,
+    "output_tokens": 5987,
+    "api_call_count": 16
+  },
+  "started_at": "2026-12-15T03:11:50.617866347Z",
+  "completed_at": "2026-12-15T03:13:33.188137075Z"
+}
