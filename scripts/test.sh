@@ -151,6 +151,11 @@ mojo build -I build cmd/cobraproc/main.mojo -o build/cobraproc
 python3 scripts/run_w512_process_goldens.py build/cobraproc
 echo "cobra process golden checks: 2 mode(s) compared"
 
+# CLI-025: fang build info from -D CHARM_VERSION / -D CHARM_COMMIT; the plain
+# run of the same file (above) covers the no-define fallback.
+echo "==> python3 scripts/run_cli025_defines.py"
+python3 scripts/run_cli025_defines.py
+
 # W3.5 panic/cleanup (RT-082, D7): the atexit tty-restore hook cannot be
 # observed from inside a Mojo test process (a test cannot inspect termios
 # after its own exit), so cmd/teaexit runs as a real subprocess under a
