@@ -1,7 +1,27 @@
 import shutil
 from pathlib import Path
 
-from setuptools import find_packages, setup
+from setuptools import Distribution, find_packages, setup
+from wheel.bdist_wheel import bdist_wheel
+
+
+class BinaryDistribution(Distribution):
+    """The wheel embeds a compiled binary, so it is not a pure wheel."""
+
+    def has_ext_modules(self) -> bool:
+        return True
+
+
+class PlatformWheel(bdist_wheel):
+    """Tag `py3-none-<platform>`: any Python 3, this OS and CPU only."""
+
+    def finalize_options(self) -> None:
+        super().finalize_options()
+        self.root_is_pure = False
+
+    def get_tag(self):
+        _, _, plat = super().get_tag()
+        return "py3", "none", plat
 
 # Copy the charmtone binary to the package
 build_dir = Path("../../build")
@@ -15,6 +35,8 @@ if charmtone_binary.exists():
     (pkg_bin_dir / "charmtone").chmod(0o755)
 
 setup(
+    distclass=BinaryDistribution,
+    cmdclass={"bdist_wheel": PlatformWheel},
     name="tui-charmtone",
     version="0.1.0.dev0",
     description="CharmTone CLI - Charm tone palette generator",
