@@ -7,6 +7,13 @@ from std.testing import TestSuite, assert_equal, assert_true
 
 from tui.bubbles import Binding, DefaultDelegate, ListItem, ListModel
 from tui.term.seq import strip
+from tui.bubbles.list import (
+    DELEGATE_UPDATE_REMOVE_ON_KEY,
+    DELEGATE_UPDATE_STATUS_ON_KEY,
+    ListMsg,
+)
+from tui.style import Style, color
+from tui.style.borders import normal_border
 
 from tests.bubbles_list_data import (
     filter_flow_steps,
@@ -309,6 +316,77 @@ def test_cmp_lst_030_set_size_sizes_filter_input() raises:
     var w1 = l.filter_input.width()
     l.set_size(60, 20)
     assert_equal(l.filter_input.width() - w1, 20)
+
+
+def read_golden(name: String) raises -> String:
+    with open("tests/goldens/bubbles/list/" + name, "r") as f:
+        return f.read()
+
+
+def explicit_list() raises -> ListModel:
+    var l = new_list(6, 40, 14)
+    var d = DefaultDelegate()
+    d.styles.normal_title = Style().foreground(color("#f7f1ff")).padding(0, 0, 0, 2)
+    d.styles.normal_desc = Style().foreground(color("#8b888f")).padding(0, 0, 0, 2)
+    d.styles.selected_title = (
+        Style()
+        .border(normal_border(), False, False, False, True)
+        .border_foreground(color("#948ae3"))
+        .foreground(color("#948ae3"))
+        .padding(0, 0, 0, 1)
+    )
+    d.styles.selected_desc = (
+        Style()
+        .border(normal_border(), False, False, False, True)
+        .border_foreground(color("#948ae3"))
+        .foreground(color("#8b888f"))
+        .padding(0, 0, 0, 1)
+    )
+    d.styles.filter_match = Style().underline(True).foreground(color("#fce566"))
+    l.set_delegate(d^)
+    l.styles.title = (
+        Style().background(color("#5ad4e6")).foreground(color("#222222")).padding(0, 1)
+    )
+    return l^
+
+
+def test_cmp_lst_041_043_explicit_styles_raw_goldens() raises:
+    """CMP-LST-041, 043: explicit delegate and title styles, byte-exact."""
+    var l = explicit_list()
+    assert_equal(l.view(), read_golden("explicit_styles.golden"))
+    l.set_filter_text("ap")
+    assert_equal(l.view(), read_golden("explicit_styles_filter_applied.golden"))
+
+
+def test_cmp_lst_028_status_message_timeout() raises:
+    """CMP-LST-028, 045: a delegate status sets the message and asks for a
+    timeout cmd; the timeout message clears it."""
+    var l = new_list(5, 40, 20)
+    var d = DefaultDelegate()
+    d.update_kind = DELEGATE_UPDATE_STATUS_ON_KEY
+    d.update_key = "x"
+    d.update_status = "hello"
+    l.set_delegate(d^)
+    var c = l.update(ListMsg.key_press("x"))
+    assert_equal(l.status_message, "hello")
+    assert_true(c.status_timeout_ns > 0)
+    _ = l.update(ListMsg.status_timeout())
+    assert_equal(l.status_message, "")
+
+
+def test_cmp_lst_040_045_custom_delegate_remove() raises:
+    """CMP-LST-040, 045 (#123): a remove update kind removes the selected
+    item and sets a status."""
+    var l = new_list(5, 40, 20)
+    var d = DefaultDelegate()
+    d.update_kind = DELEGATE_UPDATE_REMOVE_ON_KEY
+    d.update_key = "x"
+    d.update_status = "gone"
+    l.set_delegate(d^)
+    _ = l.update(ListMsg.key_press("x"))
+    assert_equal(len(l.items), 4)
+    assert_equal(l.items[0].title, "Apricot")
+    assert_equal(l.status_message, "gone")
 
 
 def main() raises:
