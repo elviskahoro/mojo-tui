@@ -1,0 +1,57 @@
+# Linux aarch64 build of the P0 pilot artifacts (#88): the tui.tone Python
+# extension and the charmtone binary, plus an ldd check and an import test.
+#   rwx run .rwx/aarch64-extension.yml --wait
+# Needs no secrets beyond the default vault's GITHUB_TOKEN for the clone.
+
+on:
+  cli:
+    init:
+      commit-sha: ${{ event.git.sha }}
+
+base:
+  image: ubuntu:26.04
+  config: rwx/base 1.2.3
+  arch: arm64
+
+tasks:
+  - key: code
+    call: git/clone 2.4.1
+    with:
+      repository: https://github.com/elviskahoro/mojo-tui.git
+      ref: ${{ init.commit-sha }}
+      github-token: ${{ vaults.default.secrets.GITHUB_TOKEN }}
+
+  - key: pixi
+    run: |
+      curl -fsSL --retry 3 https://pixi.sh/install.sh -o /tmp/pixi-install.sh
+      PIXI_VERSION=v0.84.2 PIXI_NO_PATH_UPDATE=1 DO_NOT_TRACK=1 bash /tmp/pixi-install.sh
+      echo "$HOME/.pixi/bin" >> "$RWX_ENV/PATH"
+      echo "1" > "$RWX_ENV/DO_NOT_TRACK"
+
+  - key: build-tools
+    run: |
+      sudo apt-get update -qq
+      sudo apt-get install -y -qq build-essential git python3-dev
+
+  - key: extension
+    use: [code, pixi, build-tools]
+    timeout: 30m
+    run: |
+      set -euo pipefail
+      uname -m
+      pixi install --locked
+      pixi run mojo --version
+      mkdir -p build out
+      ln -sfn ../src build/tui
+      pixi run mojo build -O3 --emit shared-lib -I build \
+        packages/tui-tone/ext/tone_ext.mojo -o out/tone_ext.so
+      pixi run mojo build -O3 -I build cmd/charmtone/main.mojo -o out/charmtone
+      echo "=== ldd tone_ext.so ==="; ldd out/tone_ext.so || true
+      echo "=== ldd charmtone ===";   ldd out/charmtone || true
+      echo "=== import test (pixi env supplies the runtime) ==="
+      pixi run python -c "
+      import sys; sys.path.insert(0, 'out')
+      import tone_ext
+      print(len(tone_ext.palettes()), tone_ext.hex_of('Charple'))
+      "
+      pixi run ./out/charmtone css | head -3
