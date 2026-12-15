@@ -30,6 +30,9 @@ no upstream code is copied.
 | `tui.pflag` | flag parsing | [pflag](https://github.com/spf13/pflag) |
 | `tui.cobra` | command framework | [cobra](https://github.com/spf13/cobra) |
 | `tui.fang` | CLI front end | [fang](https://github.com/charmbracelet/fang) |
+| `tui.harmonica` | spring and projectile physics | [harmonica](https://github.com/charmbracelet/harmonica) |
+| `tui.roff` | shared roff writer (cobra man pages, fang `man`) | go-md2man |
+| `tui.gocompat` | Go standard-library compatibility (quote, strconv, duration, csv, net, time) | Go stdlib |
 
 ## Running a form
 
