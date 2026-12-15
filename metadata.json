@@ -1,0 +1,49 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9W4KXMH6YX04YH9D2BK6K09",
+  "strategy": "manual-commit",
+  "branch": "worktree-agent-ac07aab3451c635d9",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "src/fang/help.mojo",
+    "src/fang/paint.mojo",
+    "tests/test_cli_fang_color.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 2967,
+    "cache_read_tokens": 364653,
+    "output_tokens": 1398,
+    "api_call_count": 2,
+    "subagent_tokens": {
+      "input_tokens": 30,
+      "cache_creation_tokens": 37399,
+      "cache_read_tokens": 441072,
+      "output_tokens": 8239,
+      "api_call_count": 15
+    }
+  },
+  "redaction": {
+    "replacements": 104,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 94,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 10,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
