@@ -1477,6 +1477,10 @@ struct TextArea(Movable):
         elif row > maximum:
             self.viewport.scroll_down(row - maximum)
 
+    def set_cursor_style(mut self, var style: Style):
+        """The virtual cursor's own style (its colour is the foreground)."""
+        self._cursor.style = style^
+
     def set_virtual_cursor(mut self, v: Bool):
         """CMP-TA-005: off hides the cursor model; on restores blinking."""
         self._virtual_cursor = v

@@ -557,7 +557,7 @@ def test_themes_reference_form() raises:
 
 
 def test_dynamic_properties_goldens() raises:
-    """FORM-059..065, 074, 075, 077: titles, descriptions and placeholders
+    """FORM-059..065 (incl. FORM-063, FORM-064), FORM-074, FORM-075, FORM-077: titles, descriptions and placeholders
     recomputed when a binding changes (dynamic/input_note_*)."""
     var g = List[FormField]()
     var inp = FormField.input("who")
@@ -580,7 +580,7 @@ def test_dynamic_properties_goldens() raises:
 
 
 def test_dynamic_select_options_goldens() raises:
-    """FORM-059, 063, 065, 068, 069..071, 078: dynamic select title,
+    """FORM-059, FORM-063, FORM-065, FORM-068, 069..071, FORM-078: dynamic select title,
     description and options follow the binding (dynamic/select_dynamic_*)."""
     var g = List[FormField]()
     for n in ["field1", "field2"]:
@@ -882,7 +882,7 @@ def _resize_form() -> Form:
 
 
 def test_window_size_and_wrap_goldens() raises:
-    """FORM-007, 030, 058, 222: resize re-flows and wraps; an explicit width
+    """FORM-007, FORM-030, FORM-058, FORM-222: resize re-flows and wraps; an explicit width
     survives a resize; breakpoints `,.-; ` (edge/*)."""
     var f = _resize_form()
     f.window_size(120, 30)
@@ -1175,7 +1175,7 @@ def _keys(mut f: Form, text: String):
 
 
 def test_form_110_115_select_filter_goldens() raises:
-    """FORM-110, 111, 113, 115: `/` filters, esc sets then clears the filter
+    """FORM-110, FORM-111, FORM-113, FORM-115: `/` filters, esc sets then clears the filter
     (goldens filter_active_empty/_e/_el, filter_set, filter_cleared,
     filter_no_matches)."""
     var colors: List[String] = ["Red", "Green", "Blue", "Yellow", "Purple"]
@@ -1276,7 +1276,7 @@ def test_form_132_137_multiselect_limit_and_validation() raises:
 
 
 def test_form_138_142_multiselect_filter_goldens() raises:
-    """FORM-110, 134, 138, 139, 142: `/` filters, enter sets the filter, a
+    """FORM-110, FORM-134, FORM-138, FORM-139, FORM-142: `/` filters, enter sets the filter, a
     toggle works on the filtered list, esc clears; Filterable(false) ignores
     `/` (goldens filter_active_e, filter_set_e, filter_set_toggle,
     filter_cleared, filterable_false/true_slash_B)."""
@@ -1365,7 +1365,7 @@ def test_form_147_152_confirm_goldens() raises:
 
 
 def test_form_105_108_select_paging_goldens() raises:
-    """FORM-105, 107, 108, 116, 117: with a form height the Select scrolls
+    """FORM-105, 107, 108, FORM-116, 117: with a form height the Select scrolls
     by the minimum; G/g, ctrl+d/ctrl+u and end/home page (goldens page_h5_*,
     page_h10_*)."""
     var opts: List[String] = [
@@ -1492,7 +1492,7 @@ def test_form_131_143_multiselect_paging_goldens() raises:
 
 
 def test_form_114_116_multiline_option_goldens() raises:
-    """FORM-114, 116, 122: multi-line option keys scroll by real line count
+    """FORM-114, FORM-116, 122: multi-line option keys scroll by real line count
     (goldens select/multiline_h5_*, multiselect/multiline_h5_*)."""
     var opts: List[String] = [
         "Foo\nLine 2",
@@ -1707,7 +1707,7 @@ def test_form_178_validators_show_only_the_message() raises:
 
 
 def test_form_080_091_input_goldens() raises:
-    """FORM-080, 082, 083, 089, 091, 092, 174: typing, backspace, a custom
+    """FORM-080, FORM-082, FORM-083, FORM-089, FORM-091, FORM-092, FORM-174: typing, backspace, a custom
     prompt, title/description/placeholder, error clearing, min length and
     wide placeholders (goldens input/*)."""
     var a = _input_form("")

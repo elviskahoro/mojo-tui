@@ -264,6 +264,8 @@ def text_view(
     ta.styles.text = styles.text_input.text.copy()
     ta.styles.prompt = styles.text_input.prompt.copy()
     ta.styles.cursor_line = styles.text_input.text.copy()
+    var cursor_bg = styles.text_input.cursor.get_background()
+    ta.set_cursor_style(Style().foreground(cursor_bg))
     ta.blurred_styles.placeholder = ta.styles.placeholder.copy()
     ta.blurred_styles.text = ta.styles.text.copy()
     ta.blurred_styles.prompt = ta.styles.prompt.copy()

@@ -5,7 +5,7 @@ from std.testing import TestSuite, assert_equal, assert_true, assert_false
 
 from tui.huh.form import Form, FormField
 from tui.huh.multiselect import MultiSelectState, MS_NONE, MS_NEXT_FIELD
-from tui.huh.nav import STATE_COMPLETED
+from tui.huh.nav import STATE_ABORTED, STATE_COMPLETED
 from tui.huh.screen import multiselect_lines, select_lines
 from tui.huh.select import SelectState
 
@@ -85,6 +85,24 @@ def test_form_216_embedded_api_is_synchronous() raises:
     f.key("enter")
     assert_true(f.done())
     assert_equal(f.nav.state, STATE_COMPLETED)
+
+
+def test_form_213_embedded_complete_and_abort_do_not_quit() raises:
+    """FORM-213: an embedded form has no submit/cancel command; completing or
+    aborting only moves the state machine and never quits the host."""
+    for abort in range(2):
+        var g = List[FormField]()
+        g.append(FormField.input("a"))
+        var gs = List[List[FormField]]()
+        gs.append(g^)
+        var f = Form(gs^)
+        if abort == 1:
+            f.key("ctrl+c")
+            assert_equal(f.nav.state, STATE_ABORTED)
+        else:
+            f.key("enter")
+            assert_equal(f.nav.state, STATE_COMPLETED)
+        assert_true(f.done())
 
 
 def main() raises:

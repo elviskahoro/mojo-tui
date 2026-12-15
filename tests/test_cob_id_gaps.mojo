@@ -1,4 +1,4 @@
-"""COB-151, 183, 200, 296: required-flag errors, clearing templates, writer
+"""COB-151, 183, 200, 293, 296: required-flag errors, clearing templates, writer
 fallbacks and flag completion registration errors."""
 
 from std.testing import TestSuite, assert_equal, assert_true

@@ -79,7 +79,7 @@ def test_form_224_every_type_steps_through_its_frames() raises:
 
 
 def test_form_223_227_default_and_empty_title() raises:
-    """FORM-223: Dots, `Loading...`, default theme; FORM-227: an empty title
+    """FORM-223, FORM-225: Dots, `Loading...`, default theme; FORM-227: an empty title
     leaves only the frame; FORM-226: a nil theme changes nothing."""
     var s = HuhSpinner()
     assert_equal(s.view(), _golden("default_view_light.golden"))

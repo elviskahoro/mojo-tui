@@ -41,7 +41,8 @@ def _base(use: String, description: String, with_completion: Bool) -> HelpModel:
 
 
 def test_cli_141_simple() raises:
-    """CLI-141..143/149/165: simple, complete and without_completions."""
+    """CLI-141..143 (incl. CLI-142), CLI-149, CLI-165, CLI-231: simple, complete and
+    without_completions."""
     assert_equal(
         render_help(_base("simple", "", True), 45), _golden("simple/help.golden")
     )
@@ -135,7 +136,7 @@ echo 'foo' |
 
 
 def test_cli_147_153_examples() raises:
-    """CLI-147, CLI-150..153: shared block width, truncation, continuation indent."""
+    """CLI-147, CLI-150, CLI-151, CLI-152, CLI-153: shared block width, truncation, continuation indent."""
     var m = HelpModel("example")
     m.description = "Short help"
     m.has_available_subs = True

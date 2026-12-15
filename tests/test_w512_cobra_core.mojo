@@ -726,6 +726,7 @@ def test_COB_003_valid_args_tab_descriptions() raises:
 
 
 def test_COB_004_annotation_keys_exact() raises:
+    """COB-004."""
     assert_equal(
         COMMAND_DISPLAY_NAME_ANNOTATION, "cobra_annotation_command_display_name"
     )
@@ -798,6 +799,7 @@ def test_COB_021_name_first_ascii_space() raises:
 
 
 def test_COB_022_byte_length_maxima() raises:
+    """COB-022."""
     # add_command updates the parent's byte maxima of use, command path
     # and name; remove_command recomputes from scratch.
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
@@ -817,6 +819,7 @@ def test_COB_022_byte_length_maxima() raises:
 
 
 def test_COB_023_remove_command_identity_order() raises:
+    """COB-023."""
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
     var root = tree.root()
     var a = tree.add_command(root, Command[NoState]("a")^)
@@ -876,6 +879,7 @@ def test_COB_025_reset_commands() raises:
 
 
 def test_COB_026_groups_insertion_order() raises:
+    """COB-026."""
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
     var root = tree.root()
     tree.add_group(root, Group("g2", "Two"), Group("g1", "One"))
@@ -943,6 +947,7 @@ def test_COB_028_is_available_command() raises:
 
 
 def test_COB_029_help_topic_predicates() raises:
+    """COB-029."""
     var fx = _fx_by_name("help-topics")
     var tree = _build_fixture(fx)
     var root = tree.root()
@@ -971,6 +976,7 @@ def test_COB_029_help_topic_predicates() raises:
 
 
 def test_COB_030_aliases_case_rule() raises:
+    """COB-030."""
     # Default config: exact comparison (the folding side is COB-072's
     # goldens). case-sensitive.json's child carries alias "alternative".
     var fx = _fx_by_name("case-sensitive")
@@ -1032,6 +1038,7 @@ def test_CLI_240_flag_name_collision_raises() raises:
 
 
 def test_COB_033_use_line() raises:
+    """COB-033."""
     var tree = CommandTree[NoState](Command[NoState]("kubectl-plugin")^, NoState())
     var root = tree.root()
     var rp = tree.node(root)
@@ -1063,6 +1070,7 @@ def test_COB_034_plugin_naming() raises:
 
 
 def test_COB_035_runnable_parent_root_visit() raises:
+    """COB-035."""
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
     var root = tree.root()
     var sub = tree.add_command(root, Command[NoState]("sub")^)
@@ -1089,6 +1097,7 @@ def test_COB_035_runnable_parent_root_visit() raises:
 
 
 def test_COB_036_paddings() raises:
+    """COB-036."""
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
     var root = tree.root()
     assert_equal(tree.name_padding(root), 11)
@@ -1150,6 +1159,7 @@ def test_COB_037_rpad_code_points_never_truncates() raises:
 
 
 def test_COB_038_called_as() raises:
+    """COB-038."""
     # TestCalledAs: called_as is set once the command has been executed
     # — real name, full alias, partial alias with prefix matching;
     # ambiguous prefix fails; "" before execution.
@@ -1245,6 +1255,7 @@ def test_COB_039_debug_flags() raises:
 
 
 def test_COB_040_execute_entry_points() raises:
+    """COB-040."""
     # execute = execute_c discarding the command; execute_context
     # overwrites a context set by set_context.
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
@@ -1439,6 +1450,7 @@ def test_COB_182_usage_fn_inherited_by_descendants() raises:
 
 
 def test_COB_041_execute_c_from_non_root() raises:
+    """COB-041."""
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
     var root = tree.root()
     var sub = tree.add_command(root, Command[NoState]("sub")^)
@@ -1469,6 +1481,7 @@ def test_COB_041_execute_c_from_non_root() raises:
 
 
 def test_COB_042_execute_c_order() raises:
+    """COB-042."""
     # The order is pinned by the generated exec rows (help command
     # created, args resolved, __complete/completion added, groups
     # checked, traverse vs find dispatch). traverse dispatch:
@@ -1478,6 +1491,7 @@ def test_COB_042_execute_c_order() raises:
 
 
 def test_COB_043_set_args_empty_means_no_args() raises:
+    """COB-043."""
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
     var root = tree.root()
     var rp = tree.node(root)
@@ -1526,6 +1540,7 @@ def test_COB_045_mark_called_context_copy() raises:
 
 
 def test_COB_046_help_requested_error_path() raises:
+    """COB-046."""
     # A help-requested error (directly or wrapped by the flag error
     # function) calls the target's help with the ORIGINAL args and
     # returns no error, regardless of silence flags. The wrapped side
@@ -1945,6 +1960,7 @@ def test_COB_080_deprecated_notice_then_runs() raises:
 
 
 def test_COB_081_user_help_version_flags_win() raises:
+    """COB-081."""
     # init_default_help_flag/init_default_version_flag add nothing when
     # a user flag exists (flagerror's long-only help flag; the version
     # side is pinned by exec/version-user-flag + version-short-taken).
@@ -1997,6 +2013,7 @@ def test_COB_085_non_runnable_requests_help() raises:
 
 
 def test_COB_086_initializers_finalizers() raises:
+    """COB-086."""
     # Initializers run in order after the help/version/non-runnable
     # paths, and every finalizer runs on every later path (including
     # errors). Hand test: the generic init_fin callback records tags.
@@ -2069,6 +2086,7 @@ def test_COB_091_pre_run_never_inherited() raises:
 
 
 def test_COB_092_required_flags_after_pre_run() raises:
+    """COB-092."""
     # The required-flags goldens (COB-150 rows) pin the messages; this
     # test pins the ORDER: required flags validate after the pre-run
     # hooks, so a hook can still set them.
@@ -2179,6 +2197,7 @@ def test_COB_096_context_set_in_hook_visible_later() raises:
 
 
 def test_COB_100_lazy_named_sets() raises:
+    """COB-100."""
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
     var root = tree.root()
     var rp = tree.node(root)
@@ -2218,6 +2237,7 @@ def test_COB_101_merge_persistent_flags() raises:
 
 
 def test_COB_102_local_flags() raises:
+    """COB-102."""
     var fx = _fx_by_name("nested")
     var tree = _build_fixture(fx)
     var root = tree.root()
@@ -2286,6 +2306,7 @@ def test_COB_104_has_flags_predicates() raises:
 
 
 def test_COB_105_flag_lookup_order() raises:
+    """COB-105."""
     # Full set, then own persistent set, then the ancestors' cache.
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
     var root = tree.root()
@@ -2407,6 +2428,7 @@ def test_COB_113_global_normalization_propagation() raises:
 
 
 def test_COB_114_reset_flags() raises:
+    """COB-114."""
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
     var root = tree.root()
     _ = tree.add_flag_string(root, "one", "", "")
@@ -2519,6 +2541,7 @@ def test_COB_412_custom_help_template_renders() raises:
 
 
 def test_COB_413_trees_are_independent() raises:
+    """COB-413."""
     var t1 = CommandTree[NoState](Command[NoState]("a")^, NoState())
     var t2 = CommandTree[NoState](Command[NoState]("b")^, NoState())
     t1.config.enable_prefix_matching = True
@@ -2537,6 +2560,7 @@ def test_COB_413_trees_are_independent() raises:
 
 
 def test_COB_414_panic_texts() raises:
+    """COB-414."""
     # Programmer errors raise Go's panic text: self-add (COB-020,
     # above), unknown group id (COB-050 goldens), and the nil command
     # (COB-051, above). Flag redefinition comes from pflag (COB-108).
@@ -2544,6 +2568,7 @@ def test_COB_414_panic_texts() raises:
 
 
 def test_COB_415_flag_records_shared() raises:
+    """COB-415."""
     # A persistent flag record is shared, not copied, between the
     # parent's persistent set and the child's merged set: a set through
     # the child is visible via the parent's persistent_flags().

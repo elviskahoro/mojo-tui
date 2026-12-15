@@ -19,6 +19,7 @@ from tui.huh.styled import (
     text_view,
 )
 from tui.huh.theme import theme_charm
+from tui.style import Style, color
 
 comptime G = "tests/goldens/huh/"
 
@@ -238,7 +239,7 @@ def _text_footer() raises -> String:
 
 
 def test_text_raw_goldens() raises:
-    """FORM-093, 099, 101: an empty and a typed Text field."""
+    """FORM-093, FORM-099, FORM-101: an empty and a typed Text field."""
     var t = theme_charm(False)
     var a = _text_area()
     assert_equal(
@@ -250,6 +251,24 @@ def test_text_raw_goldens() raises:
         text_view(t.focused, "", "", b) + "\n\n" + _text_footer(),
         _golden("text/typed_huh.golden"),
     )
+
+
+def test_form_101_text_cursor_colour_from_background() raises:
+    """FORM-101: the Text cursor colour is the *background* of the theme's
+    TextInput.Cursor style (Input uses the foreground)."""
+    var t = theme_charm(False)
+    var base = _text_area("Huh")
+    var plain = text_view(t.focused, "", "", base)
+    var themed = t.focused.copy()
+    themed.text_input.cursor = Style().background(color("#ff0000"))
+    var b = _text_area("Huh")
+    var red = text_view(themed, "", "", b)
+    var other = t.focused.copy()
+    other.text_input.cursor = Style().foreground(color("#ff0000"))
+    var c = _text_area("Huh")
+    var fg_only = text_view(other, "", "", c)
+    assert_true(red != plain)
+    assert_equal(fg_only, plain)
 
 
 def main() raises:

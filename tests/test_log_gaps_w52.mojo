@@ -1,6 +1,9 @@
 """LOG-054, 111, 114, 135, 137, 143, 144, 157, 187 (issue #53 coverage gaps).
 
-LOG-137 and LOG-143 are covered by construction (see the docstrings)."""
+LOG-137 and LOG-143 are covered by construction (see the docstrings).
+LOG-013 and LOG-175 (fatal exits with status 1, also when the record is
+filtered) are asserted as subprocess goldens by scripts/run_log_process_goldens.py
+against tests/goldens/log/fatal/*.json (run from scripts/test.sh)."""
 
 from std.reflection import call_location
 from std.testing import TestSuite, assert_equal, assert_true

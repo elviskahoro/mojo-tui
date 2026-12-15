@@ -995,6 +995,7 @@ def test_FLG_280_binding_semantics() raises:
 
 
 def test_FLG_281_closed_variant_and_kind_tag() raises:
+    """FLG-281."""
     var fs = fresh("t")
     _ = fs.bool("b", False, "b")
     _ = fs.int("i", 3, "i")
@@ -1029,6 +1030,7 @@ def test_FLG_283_definition_errors_raise_after_output() raises:
 
 
 def test_FLG_284_set_returns_optional_flag_error() raises:
+    """FLG-284."""
     var fs = fresh("t")
     _ = fs.bool("b", False, "b")
     var ok = fs.set("b", "true")

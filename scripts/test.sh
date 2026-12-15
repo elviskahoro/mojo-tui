@@ -61,6 +61,7 @@ if [[ ${part} != "extras" ]]; then
 	run_one() {
 		local f="$1" log
 		log="$2/$(basename "$1").log"
+		local t0=${SECONDS}
 		(
 			echo "==> mojo run -I build -I . ${f}"
 			timeout --kill-after=10 "${file_timeout}" mojo run -I build -I . "${f}" <&3
@@ -71,6 +72,12 @@ if [[ ${part} != "extras" ]]; then
 			exit "${rc}"
 		) >"${log}" 2>&1 && rc=0 || rc=$?
 		cat "${log}"
+		# Per-file duration report (#378); informational only, never changes rc.
+		local dt=$((SECONDS - t0)) slow=""
+		if ((dt * 100 >= file_timeout * 60)); then
+			slow=" SLOW: above 60% of the ${file_timeout}s timeout"
+		fi
+		echo "TIME: ${f} ${dt}s (rc=${rc})${slow}"
 		return "${rc}"
 	}
 	export -f run_one
