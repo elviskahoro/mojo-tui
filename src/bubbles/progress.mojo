@@ -5,8 +5,9 @@ Upstream: charm.land/bubbles/v2 progress/progress.go, read for behaviour only.
 Rendering (CMP-PRG-010..018) takes the percent as an argument; animation
 (CMP-PRG-006..009) is a spring stepped by `update_frame`, which returns
 whether the glue should schedule another frame (after `FRAME_NS`). Colour
-functions (CMP-PRG-014) are not supported: Mojo 1.2 cannot store a function in a
-struct (docs/learnings.md).
+functions (CMP-PRG-014) are data (`ColorFunc` threshold ladders), since Mojo
+cannot store a function in a struct (docs/learnings.md). The tick command is
+data too: `FrameCmd` (CMP-PRG-006/007).
 """
 
 from std.collections import List, Optional
@@ -137,6 +138,15 @@ struct ColorFunc(Copyable, Movable):
         return self.colors[len(self.colors) - 1]
 
 
+@fieldwise_init
+struct FrameCmd(Copyable, Movable):
+    """The frame command as data: deliver (id, tag) after `delay_ns`."""
+
+    var id: Int
+    var tag: Int
+    var delay_ns: Int
+
+
 struct Progress(Movable):
     """State of one progress bar (CMP-PRG-003)."""
 
@@ -250,6 +260,10 @@ struct Progress(Movable):
         if dist < 0:
             dist = -dist
         return not (dist < 0.001 and self._velocity < 0.01)
+
+    def frame_cmd(self) -> FrameCmd:
+        """CMP-PRG-006: the frame to schedule for the current tag."""
+        return FrameCmd(self._id, self._tag, FRAME_NS)
 
     def update_frame(mut self, id: Int, tag: Int) -> Bool:
         """CMP-PRG-007: True when another frame must be scheduled."""

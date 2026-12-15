@@ -201,5 +201,121 @@ def test_cmp_prg_animation() raises:
     frames_match(animate_0_to_1(), p, 1.0)
 
 
+def test_cmp_prg_blend_more() raises:
+    """CMP-PRG-004, 015: three-colour blend and blend then one colour."""
+    var gs = load()
+    var toks = List[String]()
+    toks.append("0p25")
+    toks.append("0p5")
+    toks.append("1")
+    for t in toks:
+        var three = Progress()
+        three.with_colors(color("#fc618d"), color("#fce566"), color("#7bd88f"))
+        three.set_width(24)
+        three.without_percentage()
+        check("three_colour_blend_w24_" + t, three.view_as(pct(t)), gs)
+        var one = Progress()
+        one.with_default_blend()
+        one.with_colors(color("#5ad4e6"))
+        one.set_width(20)
+        check("blend_then_one_colour_" + t, one.view_as(pct(t)), gs)
+
+
+def _blend_golden(name: String) raises -> String:
+    with open(
+        "tests/goldens/bubbles/upstream/progress/testdata/TestBlend/"
+        + name
+        + ".golden",
+        "r",
+    ) as f:
+        return f.read()
+
+
+def _red_green(w: Int, scaled: Bool, full: Bool) raises -> Progress:
+    var p = Progress()
+    p.with_colors(color("#FF0000"), color("#00FF00"))
+    p.with_scaled(scaled)
+    if full:
+        p.full = "█"
+    p.without_percentage()
+    p.set_width(w)
+    return p^
+
+
+def test_cmp_prg_upstream_blend() raises:
+    """CMP-PRG-013, 014, 015: upstream TestBlend goldens."""
+    assert_equal(
+        _red_green(10, False, False).view_as(0.5),
+        _blend_golden("10w-red-to-green-50perc"),
+    )
+    assert_equal(
+        _red_green(10, False, True).view_as(0.5),
+        _blend_golden("10w-red-to-green-50perc-full-block"),
+    )
+    assert_equal(
+        _red_green(30, False, False).view_as(1.0),
+        _blend_golden("30w-red-to-green-100perc"),
+    )
+    assert_equal(
+        _red_green(10, True, False).view_as(0.5),
+        _blend_golden("10w-red-to-green-scaled-50perc"),
+    )
+    assert_equal(
+        _red_green(30, True, False).view_as(1.0),
+        _blend_golden("30w-red-to-green-scaled-100perc"),
+    )
+    var cf = Progress()
+    cf.with_color_func(rgb_func())
+    cf.without_percentage()
+    cf.set_width(30)
+    assert_equal(cf.view_as(1.0), _blend_golden("30w-colorfunc-rgb-100perc"))
+
+
+def test_cmp_prg_color_func_total() raises:
+    """CMP-PRG-014: a threshold ladder can key on the total fraction."""
+    var f = ColorFunc()
+    f.kind = CF_THRESHOLDS
+    f.on_total = True
+    f.bounds.append(0.5)
+    f.colors.append(color("#FF0000"))
+    f.colors.append(color("#0000FF"))
+    assert_true(f.is_set())
+    assert_true(f.at(0.4, 0.9) == color("#FF0000"))
+    assert_true(f.at(0.6, 0.1) == color("#0000FF"))
+
+
+def test_cmp_prg_stale_frame_and_clamp() raises:
+    """CMP-PRG-006, 007, CMP-CORE-004: stale frame ignored; incr/decr clamp
+    (tests/goldens/bubbles/progress/stale_frame_and_clamp.json)."""
+    var p = Progress()
+    var t1 = p.set_percent(0.5)
+    _ = p.set_percent(0.6)
+    var before = strip(p.view())
+    assert_equal(before, "░" * 35 + "   0%")
+    assert_true(not p.update_frame(p.id(), t1))
+    assert_equal(strip(p.view()), before)
+    assert_equal(p.percent(), 0.6)
+    var fc = p.frame_cmd()
+    assert_equal(fc.id, p.id())
+    assert_equal(fc.tag, p.tag())
+    assert_equal(fc.delay_ns, 1_000_000_000 // 60)
+    _ = p.incr_percent(0.7)
+    assert_equal(p.percent(), 1.0)
+    _ = p.decr_percent(5.0)
+    assert_equal(p.percent(), 0.0)
+
+
+def test_cmp_prg_animation_reverse() raises:
+    """CMP-PRG-006..009: animate to 1 first, then back down to 0.25."""
+    var p = Progress()
+    p.with_fill_characters("#", ".")
+    p.set_width(50)
+    var tag = p.set_percent(1.0)
+    var n = 0
+    while p.update_frame(p.id(), tag) and n < 200:
+        n += 1
+    frames_match(animate_1_to_0p25(), p, 0.25)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
