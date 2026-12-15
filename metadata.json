@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9XDS07FEKAPZ5H3CHM91AGZ",
+  "strategy": "manual-commit",
+  "branch": "conductor/mojo-tui-88-packaging-spike",
+  "checkpoints_count": 20,
+  "files_touched": [
+    "benchmarks/bench_scale.py",
+    "benchmarks/bench_style.py",
+    "benchmarks/micro.mojo",
+    "benchmarks/style_ext.mojo",
+    "docs/decisions/D18-mojo-runtime-bundling.md",
+    "docs/python-api-design.md",
+    "src/term/width.mojo"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 184,
+    "cache_creation_tokens": 84975,
+    "cache_read_tokens": 4637034,
+    "output_tokens": 30403,
+    "api_call_count": 72
+  },
+  "redaction": {
+    "replacements": 58,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 44,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 14,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

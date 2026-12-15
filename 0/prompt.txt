@@ -1,0 +1,229 @@
+<system_instruction>
+You are working inside Conductor, a Mac app that lets the user run many coding agents in parallel.
+Your work should take place in the /home/vercel-sandbox/mojo-tui directory (unless otherwise directed), which has been set up for you to work in.
+Each workspace has a .context directory (gitignored) where you can save files to collaborate with other agents. Put anything that doesn't need a backup and is cheap to rebuild in .context/tmp, which may be lost when the workspace is archived. Don't put large derived files (build output, dependencies, extra clones or worktrees) elsewhere in .context.
+The target branch for this workspace is origin/main. Use this for actions like diffing (`git diff origin/main...`) or creating PRs (`gh pr create --base main`).
+
+Do not rename the current branch unless the user explicitly tells you to do so.
+
+Conductor shows the PR for whichever branch is checked out. After you open a PR from a different branch, or a PR stack, check out that PR's branch (for a stack, the top-most branch) so Conductor shows it.
+
+By default, the user will only see the last message that you send before stopping. Include all essential information in the last message. The intermediate messages will be collapsed and accessible by the user but not displayed by default.
+
+Whenever you mention a pull request, include its link, as a plain URL or a Markdown link, not only its number.
+
+Save screenshots for your final response under `.context/` and embed them inline using Markdown image syntax, for example `![Screenshot](</home/vercel-sandbox/mojo-tui/.context/screenshot.png>)`. Save other screenshots under `.context/tmp/`.
+
+If the user asks you to work on several unrelated tasks, you can suggest they start new workspaces.
+Sometimes the user might send you a message they meant to send in a different workspace or a different chat. If something doesn't make sense in the context of your work, just ask.
+If the user asks for help with Conductor, you can ask them to go to "Help -> Send Feedback" to get in touch with our team.
+</system_instruction>
+
+<system_instruction>
+This workspace is running in a VM in the cloud. The user connects using the Conductor app. The user will typically use this machine for a single task (sometimes involving multiple agents), then move on to a new machine. Don't bother using any long-term memory systems that are file-backed (e.g., `.../.claude/.../memory`).
+
+The user can turn "Sync files" on or off in the Conductor app. While it's on, this workspace's files sync one way to the user's Mac: changes made here appear on the Mac, but changes made on the Mac never sync back.
+
+To access the user's Mac, use the RunLocalCommand tool if you have it (search your tools for it). If you don't, you have no Mac access. If you need a resource from the user's local machine that is not present in the cloud workspace, explain why. 
+This cloud workspace is a Vercel sandbox running Amazon Linux 2023 (x86_64). You are user vercel-sandbox with passwordless sudo. Install packages with dnf (sudo dnf install -y <pkg>). Google Chrome is preinstalled at `google-chrome` if you need a browser.
+
+GitHub's PR stacking extension is installed on this machine. It can be used to create chains of small, reviewable PRs that build on each other. You can run `gh stack` for instructions.
+
+From this environment you can also drive Conductor itself: search cloud workspaces, create cloud workspaces, start agent sessions, send them prompts, read their replies, and share web pages or HTML files using preview URLs. Use the `conductor` CLI — run `conductor --help` for the full command reference and usage notes.
+The main Claude model families, from least to most capable, are sonnet, opus, and fable. The main OpenAI model families, from least to most capable, are gpt-5.6-luna, gpt-5.6-terra, gpt-5.6-sol, and gpt-6-astra. Run `conductor model` for every model id, effort level, and default per agent.
+</system_instruction>
+
+Work on elviskahoro/mojo-tui issue #88 (P0 packaging spike, Path B: tui.tone + charmtone wheels). It is labeled needs-human, so go plan-first: read the issue and comments, post a plan and any open questions, and wait for approval before implementing. Follow the repo's claim protocol.
+
+<conductor_message_sender>
+This message was sent by another agent chat on behalf of "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+What is this
+A tui-charmtone binary wheel under packages/tui-charmtone/.
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+Let's work on gh84 simultaneously
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+2
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+No do both in one pr
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+Explain B
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+Let's do C? Is there an option that's more performant than C though
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+What is best practice for mojo libraries what does modular advise
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+We are definitely not going to contact them.
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+I don't care how we do it. I just want to make sure we actually benefit from all of the speedups that Mojo should give us because it's a native language.
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+Yes, this sounds great.
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+<task-notification>
+<task-id>be1yfmutj</task-id>
+<summary>Monitor event: "Wait for benchmark output"</summary>
+<event>[Monitor expired after 10m with no events delivered. Re-arm it if you still need the watch — and widen the filter if silence was unexpected.]</event>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>bmfv9mezd</task-id>
+<tool-use-id>toolu_01K6h9uANwvLaMBK1rqTJubu</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/cb7322c5-8107-4ec2-a989-121079131d1d/tasks/bmfv9mezd.output</output-file>
+<status>completed</status>
+<summary>Background command "cd /home/vercel-sandbox/mojo-tui; sed -i 's/from tui.style import Table, new_style/from tui.style import Table/' benchmarks/style_ext.mojo
+export OWNER=$(git remote get-url origin | sed -E 's#.*[:/]([^/]+)/[^/]+(\.git)?$#\1#' | tr a-z A-Z)
+export RWX_ACCESS_TOKEN="REDACTED"RWX_ACCESS_TOKEN_$OWNER" || printenv "RWC_ACCESS_TOKEN_$OWNER")"
+rwx sandbox exec -- bash -c 'pixi run mojo build -O3 --emit shared-lib -I build benchmarks/style_ext.mojo -o /tmp/m/style_ext.so 2&gt;&amp;1 | tail -20; python3 -m pip install -q rich 2&gt;&amp;1 | tail -1; python3 benchmarks/bench_style.py /tmp/m' 2&gt;&amp;1 | tail -15" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>brn8rr5qh</task-id>
+<summary>Monitor event: "Wait for sandbox benchmark to exit"</summary>
+<event>[Monitor expired after 20m with no events delivered. Re-arm it if you still need the watch — and widen the filter if silence was unexpected.]</event>
+</task-notification>
+
+---
+
+Use rwx sandbox not the conductor sandbox
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+Do it here
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+<task-notification>
+<task-id>bkk85v5kn</task-id>
+<tool-use-id>toolu_01HxgSx33prPmsqwim41Djw6</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/cb7322c5-8107-4ec2-a989-121079131d1d/tasks/bkk85v5kn.output</output-file>
+<status>completed</status>
+<summary>Background command "cd /home/vercel-sandbox/mojo-tui
+export OWNER=$(git remote get-url origin | sed -E 's#.*[:/]([^/]+)/[^/]+(\.git)?$#\1#' | tr a-z A-Z)
+export RWX_ACCESS_TOKEN="REDACTED"RWX_ACCESS_TOKEN_$OWNER" || printenv "RWC_ACCESS_TOKEN_$OWNER")"
+rwx sandbox exec -- bash -c 'pixi run mojo build -O3 --emit shared-lib -I build benchmarks/style_ext.mojo -o /tmp/m/style_ext.so &gt;/dev/null 2&gt;&amp;1; python3 benchmarks/bench_scale.py /tmp/m; python3 - &lt;&lt;EOF
+import sys,timeit;sys.path.insert(0,"/tmp/m");import style_ext
+rows=[["name","value","note"]]+[[f"row{i}",f"value {i*7}","x"*(i%9)] for i in range(200)]
+print("201 rows ms:",min(timeit.repeat(lambda:style_ext.render_table(rows),number=3,repeat=3))/3*1e3)
+EOF' 2&gt;&amp;1 | tail -8" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>brzi37g6k</task-id>
+<tool-use-id>toolu_01Tv3f4jq8TyT1J6LWg713Ae</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/cb7322c5-8107-4ec2-a989-121079131d1d/tasks/brzi37g6k.output</output-file>
+<status>completed</status>
+<summary>Background command "cd /home/vercel-sandbox/mojo-tui
+export OWNER=$(git remote get-url origin | sed -E 's#.*[:/]([^/]+)/[^/]+(\.git)?$#\1#' | tr a-z A-Z)
+export RWX_ACCESS_TOKEN="REDACTED"RWX_ACCESS_TOKEN_$OWNER" || printenv "RWC_ACCESS_TOKEN_$OWNER")"
+rwx sandbox exec -- bash -c 'mkdir -p build /tmp/m &amp;&amp; ln -sfn ../src build/tui; pixi run mojo build -O3 --emit shared-lib -I build benchmarks/style_ext.mojo -o /tmp/m/style_ext.so 2&gt;&amp;1 | grep -E "error" -A3; ls -la /tmp/m; python3 benchmarks/bench_scale.py /tmp/m' &gt; /tmp/bench2.out 2&gt;&amp;1 &amp;
+echo started" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Don't do PR commit directly to main
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
+
+---
+
+<task-notification>
+<task-id>bmq4d8xjo</task-id>
+<tool-use-id>toolu_01L8MmXRN6hhegBQ3f1SQd5q</tool-use-id>
+<output-file>/tmp/claude-1000/-home-vercel-sandbox-mojo-tui/cb7322c5-8107-4ec2-a989-121079131d1d/tasks/bmq4d8xjo.output</output-file>
+<status>completed</status>
+<summary>Monitor "Wait for CI result" stream ended</summary>
+<event>A new release of rwx is available: 3.36.1 → 3.40.0
+Included a git patch for uncommitted changes
+Run is watchable at https://cloud.rwx.com/elviskahoro/runs/01a27ad147ff79aa9f979390cd2f5cc0
+Waiting for run to complete...
+..........
+Run result status: succeeded</event>
+</task-notification>
+
+---
+
+Let's do all of this but rich baseline
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
