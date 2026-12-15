@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.12.1",
+  "checkpoint_id": "01M9XE6H7T8M3569K806RT1AA4",
+  "session_id": "cb7322c5-8107-4ec2-a989-121079131d1d",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-15T18:07:27.052450203Z",
+  "branch": "conductor/mojo-tui-88-packaging-spike",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".rwx/aarch64-extension.yml"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "turn_id": "72c04c42c2a5",
+  "checkpoint_transcript_start": 507,
+  "transcript_lines_at_start": 507,
+  "compact_transcript_start": 95,
+  "token_usage": {
+    "input_tokens": 32,
+    "cache_creation_tokens": 12699,
+    "cache_read_tokens": 1566444,
+    "output_tokens": 5280,
+    "api_call_count": 15
+  },
+  "redaction": {
+    "replacements": 59,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 44,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 15,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 21
+  }
+}
