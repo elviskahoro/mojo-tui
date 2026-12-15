@@ -9,7 +9,8 @@ from std.testing import TestSuite, assert_equal, assert_true
 from tui.bubbles import TextArea
 from tui.bubbles.textarea import default_key_map
 from tui.term.seq import strip
-from tui.style import Style, color
+from tui.bubbles.textarea import TA_READ_CLIPBOARD, TA_WRITE_CLIPBOARD
+from tui.style import Style, color, normal_border
 
 
 def _golden(rel: String) raises -> String:
@@ -195,6 +196,73 @@ def test_cmp_ta_029_page_up_down() raises:
     assert_equal(t.line(), top - 4 if top >= 4 else 0)
     t.update_key("pgup")
     assert_equal(t.line(), 0)
+
+
+def _bordered(shown: Bool = True) raises -> TextArea:
+    var t = TextArea()
+    t.prompt = "> "
+    t.placeholder = "Hello, World!"
+    t.styles.base = Style().border(normal_border())
+    t.show_line_numbers = shown
+    t.focus()
+    t.set_width(12)
+    return t^
+
+
+def test_cmp_ta_008_set_width_with_border() raises:
+    """CMP-TA-008: a bordered Base style subtracts its frame from the width."""
+    var t = _bordered()
+    _send(t, "1")
+    _check(t, "set_width_with_style")
+    t = _bordered()
+    _send(t, "123")
+    _check(t, "set_width_with_style_max_width_minus_one")
+    t = _bordered()
+    _send(t, "1234")
+    _check(t, "set_width_with_style_max_width")
+    t = _bordered()
+    _send(t, "12345")
+    _check(t, "set_width_with_style_max_width_plus_one")
+    t = _bordered(False)
+    _send(t, "123456")
+    _check(t, "set_width_without_line_numbers_with_style")
+    t = _bordered(False)
+    _send(t, "1234567")
+    _check(t, "set_width_without_line_numbers_with_style_max_width_minus_one")
+    t = _bordered(False)
+    _send(t, "12345678")
+    _check(t, "set_width_without_line_numbers_with_style_max_width")
+    t = _bordered(False)
+    _send(t, "123456789")
+    _check(t, "set_width_without_line_numbers_with_style_max_width_plus_one")
+
+
+def test_cmp_ta_043_clipboard_cmds() raises:
+    """CMP-TA-043: ctrl+v yields a read command, ctrl+shift+c a write command
+    with the selection; paste replies and errors are routed."""
+    var t = _new()
+    t.set_value("hello")
+    assert_equal(t.update_key_cmd("ctrl+shift+c").kind, 0)
+    t.update_key("ctrl+g")
+    var c = t.update_key_cmd("ctrl+shift+c")
+    assert_equal(c.kind, TA_WRITE_CLIPBOARD)
+    assert_equal(c.text, "hello")
+    assert_equal(t.update_key_cmd("ctrl+v").kind, TA_READ_CLIPBOARD)
+    assert_equal(t.value(), "")
+    t.update_paste("abc")
+    assert_equal(t.value(), "abc")
+    t.update_paste_error("boom")
+    assert_equal(t.err, "boom")
+
+
+def test_cmp_ta_052_cursor_base_offsets() raises:
+    """CMP-TA-052: real cursor position includes the Base border."""
+    var t = _bordered(False)
+    t.set_virtual_cursor(False)
+    _send(t, "ab")
+    var p = t.cursor_position().value()
+    assert_equal(p[0], 1 + 2 + 2)
+    assert_equal(p[1], 1)
 
 
 def test_cmp_ta_043_paste_replaces_selection() raises:

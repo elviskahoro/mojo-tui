@@ -301,6 +301,27 @@ struct TextAreaStyles(Copyable, Movable):
         self.selection = existing.selection.copy()
 
 
+comptime TA_NONE: UInt8 = 0
+comptime TA_READ_CLIPBOARD: UInt8 = 1
+comptime TA_WRITE_CLIPBOARD: UInt8 = 2
+
+
+struct TextAreaCmd(Copyable, Movable):
+    """CMP-TA-043: a clipboard command as data. The glue maps it to
+    `Cmd.read_clipboard()` or `Cmd.set_clipboard(text)` in `tui.tea`."""
+
+    var kind: UInt8
+    var text: String
+
+    def __init__(out self):
+        self.kind = TA_NONE
+        self.text = String()
+
+    def __init__(out self, kind: UInt8, text: String):
+        self.kind = kind
+        self.text = text
+
+
 struct TextArea(Movable):
     var prompt: String
     var prompt_func: PromptFunc
@@ -447,16 +468,20 @@ struct TextArea(Movable):
     def set_width(mut self, w: Int):
         if self.prompt_func.kind == PF_NONE:
             self._prompt_width = cell_width(self.prompt)
+        var reserved_outer = self._active().base.get_horizontal_frame_size()
         var reserved_inner = self._prompt_width
         if self.show_line_numbers:
             reserved_inner += self._digits(self.max_height) + 2
+        var min_width = reserved_inner + reserved_outer + 1
         var input_width = w
-        if input_width < reserved_inner + 1:
-            input_width = reserved_inner + 1
-        if self.max_width > 0 and input_width > self.max_width:
-            input_width = self.max_width
-        self.viewport.set_width(input_width)
-        self._width = input_width - reserved_inner
+        if input_width < min_width:
+            input_width = min_width
+        if self.max_width > 0:
+            var cap = self.max_width if self.max_width > min_width else min_width
+            if input_width > cap:
+                input_width = cap
+        self.viewport.set_width(input_width - reserved_outer)
+        self._width = input_width - reserved_outer - reserved_inner
         self._recalc_height()
 
     def set_prompt_func(mut self, prompt_width: Int, var f: PromptFunc):
@@ -1239,6 +1264,8 @@ struct TextArea(Movable):
         if key == "ctrl+g":
             self.select_all()
             return
+        if key == "ctrl+shift+c":
+            return  # CMP-TA-043: the copy command comes from `update_key_cmd`
         if key == "ctrl+v":
             # CMP-TA-043: delete the selection; the glue reads the clipboard
             # and feeds the text back through `paste`.
@@ -1348,6 +1375,37 @@ struct TextArea(Movable):
         except:
             pass
 
+    def update_key_cmd(mut self, key: String, text: String = "") -> TextAreaCmd:
+        """CMP-TA-043: `update_key` plus the clipboard command the key asks
+        for: `ctrl+v` reads the clipboard (feed the reply to `update_paste` or
+        `update_paste_error`), `ctrl+shift+c` writes the selection."""
+        if not self._focus:
+            return TextAreaCmd()
+        var cmd = TextAreaCmd()
+        if key == "ctrl+v":
+            cmd = TextAreaCmd(TA_READ_CLIPBOARD, String())
+        elif key == "ctrl+shift+c":
+            var sel = self.copy_selection()
+            if sel:
+                cmd = TextAreaCmd(TA_WRITE_CLIPBOARD, sel.value())
+        self.update_key(key, text)
+        return cmd^
+
+    def update_paste(mut self, content: String):
+        """CMP-TA-043: a paste message (bracketed paste or clipboard read)
+        replaces the selection with `content`."""
+        if self._focus:
+            self.paste(content)
+            self._recalc_height()
+            try:
+                self.sync()
+            except:
+                pass
+
+    def update_paste_error(mut self, message: String):
+        """CMP-TA-043: a failed clipboard read sets `err`."""
+        self.err = message
+
     # -- view (CMP-TA-046, 047, 050) -----------------------------------------------------------------
 
     def _format_line_number(self, label: String) -> String:
@@ -1429,15 +1487,18 @@ struct TextArea(Movable):
 
     def cursor_position(self) raises -> Optional[Tuple[Int, Int]]:
         """CMP-TA-052: the real cursor cell, or None when the virtual cursor
-        is on or the textarea is unfocused (Base frame offsets not applied)."""
+        is on or the textarea is unfocused (Base frame offsets applied)."""
         if self._virtual_cursor or not self._focus:
             return None
         var li = self.line_info()
         var ln_width = 0
         if self.show_line_numbers:
             ln_width = self._digits(self.max_height) + 2
+        var b = self._active().base.copy()
         var x = li.char_offset + self._prompt_width + ln_width
+        x += b.get_margin_left() + b.get_padding_left() + b.get_border_left_size()
         var y = self._cursor_line_number() - self.viewport.y_offset
+        y += b.get_margin_top() + b.get_padding_top() + b.get_border_top_size()
         return Optional[Tuple[Int, Int]]((x, y))
 
     def scroll_percent(self) -> Float64:
