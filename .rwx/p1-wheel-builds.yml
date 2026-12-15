@@ -36,7 +36,7 @@ tasks:
   - key: build-tools
     run: |
       sudo apt-get update -qq
-      sudo apt-get install -y -qq build-essential git python3-dev
+      sudo apt-get install -y -qq build-essential git python3-dev python3-venv python3-pip
 
   - key: wheels
     use: [code, pixi, build-tools]
@@ -52,12 +52,12 @@ tasks:
 
       echo ""
       echo "=== Install pixi dependencies ==="
-      cd ${{ code.path }}
       pixi install --locked
 
       echo ""
       echo "=== Build wheels ==="
-      python3 -m pip install -q build wheel
+      python3 -m venv /tmp/venv
+      /tmp/venv/bin/pip install -q build wheel
 
       mkdir -p dist
 
@@ -66,7 +66,7 @@ tasks:
         if [ -d "$pkg" ]; then
           echo "Building $pkg..."
           cd "$pkg"
-          python3 -m build --wheel -q
+          /tmp/venv/bin/python -m build --wheel -q
           cp dist/*.whl ../../dist/ 2>/dev/null || true
           cd - > /dev/null
         fi
@@ -86,4 +86,4 @@ tasks:
     use: [wheels]
     run: |
       echo "=== Wheels ready for artifact collection ==="
-      ls -lh ${{ wheels.path }}/dist/*.whl 2>/dev/null || echo "No wheels found"
+      ls -lh dist/*.whl 2>/dev/null || echo "No wheels found"
