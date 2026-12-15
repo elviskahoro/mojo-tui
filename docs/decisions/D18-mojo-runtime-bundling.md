@@ -17,7 +17,22 @@
 ## Consequences
 
 - Shipping wheels stay: `tui-tone` (pure Python data facade, `py3-none-any`)
-  and `tui-charmtone` (self-contained binary, no runtime libs).
+  and `tui-charmtone`. Correction: the charmtone binary is NOT self-contained;
+  `ldd` shows it needs `libKGENCompilerRTShared.so`, so it only runs where the
+  Mojo runtime is installed (see "Owner decision" below).
 - The extension module is a build-validated spike, not published. Revisit when
   the licence is confirmed or Mojo ships a redistributable runtime.
 - Follow-up: confirm the licence with Modular; test aarch64 and macOS builds.
+
+## Owner decision (2026-12-15)
+
+- Do not contact Modular and do not bundle SDK components.
+- Modular's published guidance (forum, May 2026): listing Mojo/`mojo-compiler`
+  as an external dependency is fine (reference the Modular Community License
+  in LICENSE/README); bundling SDK redistributables falls under licence
+  Section 3 and requires contacting licensing@modular.com.
+- `PyInit_*` must be `abi("C")`; an `@export` without `abi` only warns today.
+- Direction: wheels that carry only our own code and document Mojo as an
+  external dependency, or a persistent helper-process boundary for Python
+  (see the #84 design doc). `tui-charmtone` must document the runtime
+  dependency instead of claiming it is self-contained.

@@ -48,6 +48,8 @@ from tui.term.unicode_tables import (
     GBP_ZWJ,
 )
 
+from std.ffi import _Global
+
 comptime ESC = 0x1B
 
 
@@ -66,9 +68,36 @@ struct WidthTables:
     var gbp: List[Int]
 
     def __init__(out self):
+        # The generated tables are parsed from string literals, which cost
+        # ~0.5 ms; build them once per process and copy the lists (a few
+        # memcpys) on every later construction.
+        try:
+            var p = _TABLES.get_or_create_ptr()
+            self.grapheme_cls = p[].grapheme_cls.copy()
+            self.wc_cls = p[].wc_cls.copy()
+            self.gbp = p[].gbp.copy()
+        except:
+            self.grapheme_cls = grapheme_class_ranges()
+            self.wc_cls = wc_class_ranges()
+            self.gbp = grapheme_break_ranges()
+
+
+struct _TableData(Movable):
+    var grapheme_cls: List[Int]
+    var wc_cls: List[Int]
+    var gbp: List[Int]
+
+    def __init__(out self):
         self.grapheme_cls = grapheme_class_ranges()
         self.wc_cls = wc_class_ranges()
         self.gbp = grapheme_break_ranges()
+
+
+def _init_tables() -> _TableData:
+    return _TableData()
+
+
+comptime _TABLES = _Global["tui_term_width_tables", _init_tables]
 
 
 def lookup_range(table: List[Int], r: Int) -> Int:
