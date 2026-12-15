@@ -10,7 +10,7 @@ from tui.fang.core import ColorScheme, default_color_scheme
 from tui.fang.errors import is_usage_failure, render_error, render_error_with
 from tui.fang.execute import Settings, execute
 from tui.fang.help import HelpModel, render_help, render_help_with
-from tui.fang.paint import Painter, make_painter, style_example_line, style_usage_line
+from tui.fang.paint import Painter, make_painter, style_command_key, style_example_line, style_usage_line
 from tui.fang.theme import Theme
 from tui.style.text import strip_ansi
 
@@ -222,6 +222,31 @@ def test_cli_144_usage_and_command_key_explicit_escapes() raises:
     assert_equal(
         p.cb_dimmed("[args]"), "\x1b[38;2;96;95;107" + bg + "[args]" + reset
     )
+
+
+def test_cli_144_command_row_key_explicit_escapes() raises:
+    """CLI-144/009: COMMANDS row keys as explicit bytes.
+
+    Derivation (fang help.go evalCmds -> styleUsage(sc, styles.Program,
+    false), theme.go makeStyles, default scheme, dark, truecolor): the
+    non-codeblock Program styles are fg only (no bg). With complete=false
+    the path is one Command.Render(strings.Join(path, " ")) with no
+    leading space (Command Cheeky #FF79D0 = 255;121;208); then
+    DimmedArgument.Render(" [command]"), " [args]" and finally
+    " [--flags]" (Oyster #605F6B = 96;95;107), each with its leading space
+    inside the span. Lipgloss emits fg then a bare reset.
+    """
+    var p = _painter()
+    var reset = "\x1b[m"
+    var cmd = "\x1b[38;2;255;121;208m"
+    var dim = "\x1b[38;2;96;95;107m"
+    assert_equal(
+        style_command_key("sub1 sub2 [command] [args] [--flags]", p),
+        cmd + "sub1 sub2" + reset + dim + " [command]" + reset
+        + dim + " [args]" + reset + dim + " [--flags]" + reset,
+    )
+    assert_equal(style_command_key("run", p), cmd + "run" + reset)
+    assert_equal(style_command_key("run [args]", Painter()), "run [args]")
 
 
 def main() raises:

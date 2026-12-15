@@ -11,9 +11,8 @@ CLI-148 adds when colour is on).
 Styles are built lazily: `make_painter` is called only when a page is
 actually rendered with a colour-capable profile (CLI-009).
 
-Unverified against upstream (no coloured goldens exist): the bracket tokens
-of the usage line (`[command]`, `[args]`, `[--flags]`) use the dimmed
-argument style, and command-row keys use the command style.
+Command-row keys follow upstream `styleUsage(sc, Program, false)`
+(`style_command_key`).
 """
 
 from tui.fang.core import ColorScheme
@@ -30,6 +29,7 @@ struct Painter(Copyable, Movable):
     var flag_default_st: Style
     var program_flag_st: Style
     var program_command_st: Style
+    var program_dimmed_st: Style
     var error_header_st: Style
     var cb_text: Style
     var cb_comment_st: Style
@@ -49,6 +49,7 @@ struct Painter(Copyable, Movable):
         self.flag_default_st = Style()
         self.program_flag_st = Style()
         self.program_command_st = Style()
+        self.program_dimmed_st = Style()
         self.error_header_st = Style()
         self.cb_text = Style()
         self.cb_comment_st = Style()
@@ -70,6 +71,7 @@ struct Painter(Copyable, Movable):
         self.flag_default_st = styles.flag_default.copy()
         self.program_flag_st = styles.program_flag.copy()
         self.program_command_st = styles.program_command.copy()
+        self.program_dimmed_st = styles.program_dimmed_argument.copy()
         self.error_header_st = styles.error_header.unset_margins()
         self.cb_text = styles.codeblock_text.copy()
         self.cb_comment_st = styles.codeblock_comment.copy()
@@ -111,6 +113,9 @@ struct Painter(Copyable, Movable):
 
     def program_command(self, s: String) -> String:
         return self._paint(self.program_command_st, s)
+
+    def program_dimmed(self, s: String) -> String:
+        return self._paint(self.program_dimmed_st, s)
 
     def error_header(self) -> String:
         """The ` ERROR ` badge (padding 1 each side, no margins)."""
@@ -325,4 +330,31 @@ def style_example_line(
         if not first_tok:
             out += p.cb(" ")
         out += p.cb_quoted(quote_text)
+    return out^
+
+
+def style_command_key(key: String, p: Painter) -> String:
+    """COMMANDS row key, as upstream `styleUsage(sc, styles.Program, false)`:
+    the path words (before the first bracketed token) are one Command run
+    without a leading space; each later token carries its leading space
+    inside its span, bracketed ones DimmedArgument and others Command. The
+    Program styles have no codeblock background."""
+    if not p.on():
+        return key
+    var toks = _fields(key)
+    var out = String()
+    var i = 0
+    var path = String()
+    while i < len(toks) and not toks[i].startswith("["):
+        if path != "":
+            path += " "
+        path += toks[i]
+        i += 1
+    out += p.program_command(path)
+    while i < len(toks):
+        if toks[i].startswith("["):
+            out += p.program_dimmed(" " + toks[i])
+        else:
+            out += p.program_command(" " + toks[i])
+        i += 1
     return out^

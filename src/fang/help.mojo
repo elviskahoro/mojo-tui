@@ -6,7 +6,7 @@ user groups), FLAGS with shared column width, default suffix rules.
 Not yet: EXAMPLES, custom sections, multi-line descriptions, colour.
 """
 
-from tui.fang.paint import Painter, style_usage_line, style_example_line
+from tui.fang.paint import Painter, style_command_key, style_usage_line, style_example_line
 from tui.fang.errors import _wrap_line, title_first_word
 from tui.term.cellwidth import cell_width
 
@@ -168,7 +168,7 @@ def _row(
     if key_kind == 1:
         pkey = p.program_flag(key)
     elif key_kind == 2:
-        pkey = p.program_command(key)
+        pkey = style_command_key(key, p)
     if not ("\n" in desc):
         return (
             "    " + pkey + _spaces(space - cell_width(key)) + p.flag_desc(desc)
