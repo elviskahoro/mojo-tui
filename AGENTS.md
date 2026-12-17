@@ -54,6 +54,23 @@ rwx sandbox stop                                                               #
   `TUI_TEST_JOBS`, `TUI_TEST_FILE_TIMEOUT` (default 300 s), plus
   `RWX_PARALLEL_INDEX/TOTAL` for sharding.
 
+## Mojo skills
+
+Installed in `.agents/skills/` (from `elviskahoro/mojo-skills`): `mojo-gotchas`,
+`mojo-lifetimes-threads-ffi`, `mojo-testing`, `mojo-compile-time`,
+`mojo-ci-sandbox`, `mojo-port-from-go`. Read the relevant one before touching
+Mojo code. Refresh with `npx skills update` (or re-run
+`npx skills add elviskahoro/mojo-skills -y`).
+
+Contributing back: when you learn something durable and non-obvious about Mojo
+(a compiler/JIT quirk, crash, lifetime bug, CI gotcha, test-runner trick) that
+the skills do not cover or get wrong, file an issue at
+https://github.com/elviskahoro/mojo-skills/issues via
+`gh issue create -R elviskahoro/mojo-skills`. Search existing issues first to
+avoid duplicates. Title: `[skill-name] short summary` (or `[new-skill]`). Body:
+symptom, cause, fix/snippet, Mojo version, and which skill it belongs in. Never
+include secrets, private repo code, or personal details.
+
 ## Build & Test
 
 ```bash
