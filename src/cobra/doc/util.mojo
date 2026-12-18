@@ -21,7 +21,7 @@ from tui.cobra.doc.gotime import GoTime
 def force_multi_line(s: String) -> String:
     """util.go `forceMultiLine`: append a newline to strings longer than 60
     bytes that do not already contain one (COB-394)."""
-    if s.byte_length() > 60 and s.find("\n") < 0:
+    if s.byte_length() > 60 and s.find("\n").or_else(-1) < 0:
         return s + "\n"
     return s
 
@@ -69,7 +69,7 @@ def path_base(p: String) -> String:
     while s.byte_length() > 1 and s.endswith("/"):
         var cut = String(s[byte = 0 : s.byte_length() - 1])
         s = cut^
-    var i = s.rfind("/")
+    var i = s.rfind("/").or_else(-1)
     if i < 0:
         return s
     return String(s[byte = i + 1 : s.byte_length()])

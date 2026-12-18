@@ -154,8 +154,8 @@ def test_w34_rt_074_rt_075_resize_before_update_no_stale_frame() raises:
     r.flush()
     var frame2 = r.take_output()
     assert_true(frame2.byte_length() > 0)
-    assert_true(frame2.find("after") >= 0)
-    assert_true(frame2.find("before") < 0)
+    assert_true(frame2.find("after").or_else(-1) >= 0)
+    assert_true(frame2.find("before").or_else(-1) < 0)
 
     # implausible sizes are dropped before the renderer ever sees them
     assert_true(apply_window_size(r, 5000, 1) is None)

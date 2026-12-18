@@ -22,7 +22,7 @@ def _foo_matches() -> List[Tuple[Int, Int]]:
     var out = List[Tuple[Int, Int]]()
     var pos = 0
     while True:
-        var i = CONTENT.find("foo", pos)
+        var i = CONTENT.find("foo", pos).or_else(-1)
         if i < 0:
             break
         out.append(Tuple(i, i + 3))
@@ -86,7 +86,7 @@ def test_cmp_vp_037_byte_offsets_raw_content() raises:
     var m = List[Tuple[Int, Int]]()
     m.append(Tuple(0, 3))
     v.set_highlights(m)
-    assert_true(v.view().find("48;2;252;229;102") >= 0)
+    assert_true(v.view().find("48;2;252;229;102").or_else(-1) >= 0)
 
 
 def test_cmp_vp_002_zero_value_usable() raises:

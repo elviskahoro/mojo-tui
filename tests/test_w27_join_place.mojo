@@ -165,7 +165,7 @@ def _golden(name: String) raises -> String:
 
 def _has_prefix(name: String, prefixes: List[String]) -> Bool:
     for p in prefixes:
-        if name.find(p) == 0:
+        if name.find(p).or_else(-1) == 0:
             return True
     return False
 

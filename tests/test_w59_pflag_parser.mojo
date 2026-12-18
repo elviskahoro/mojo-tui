@@ -808,7 +808,7 @@ def test_FLG_132_continue_on_error_never_invokes_usage() raises:
     var err2 = fs.parse(["--help"])
     assert_true(err2 != None)
     assert_equal(_kind_label(err2[].kind), "HELP")
-    assert_true(_output_of(fs).find("Usage of test:\n") == 0)
+    assert_true(_output_of(fs).find("Usage of test:\n").or_else(-1) == 0)
 
 
 def test_FLG_133_continue_on_error_returns_error() raises:

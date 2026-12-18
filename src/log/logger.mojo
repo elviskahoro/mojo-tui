@@ -735,7 +735,7 @@ struct Logger(Copyable, Movable):
                 var text = val.text
                 if text == "":
                     text = '""'
-                if text.find("\n") >= 0 and val.text != "":
+                if text.find("\n").or_else(-1) >= 0 and val.text != "":
                     # Block form (LOG-082 .. LOG-085).
                     out += "\n  " + self.styles.key_style_for(key).render(key)
                     out += self.styles.separator.render("=") + "\n"

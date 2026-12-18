@@ -699,7 +699,7 @@ struct CommandTree[S: AppState](Movable):
             useline = use
         if np[].cmd.disable_flags_in_use_line:
             return useline
-        if self.has_available_flags(id) and not (useline.find("[flags]") >= 0):
+        if self.has_available_flags(id) and not (useline.find("[flags]").or_else(-1) >= 0):
             useline += " [flags]"
         return useline
 
@@ -1993,7 +1993,7 @@ struct CommandTree[S: AppState](Movable):
                 and p[unsafe_offset=0] == UInt8(ord("-"))
                 and p[unsafe_offset=1] == UInt8(ord("-"))
             ):
-                if s.find("=") == -1:
+                if s.find("=").or_else(-1) == -1:
                     var name = String(s[byte=2:sb])
                     var next_word = String()
                     var has_next = len(rest) > 0
@@ -2001,7 +2001,7 @@ struct CommandTree[S: AppState](Movable):
                         next_word = rest[0]
                     consume = self._long_consumes_next(id, name, next_word, has_next)
             elif (
-                sb == 2 and p[unsafe_offset=0] == UInt8(ord("-")) and s.find("=") == -1
+                sb == 2 and p[unsafe_offset=0] == UInt8(ord("-")) and s.find("=").or_else(-1) == -1
             ):
                 var letter = String(s[byte=1:2])
                 var next_word = String()
@@ -2039,7 +2039,7 @@ struct CommandTree[S: AppState](Movable):
                 and p[unsafe_offset=0] == UInt8(ord("-"))
                 and p[unsafe_offset=1] == UInt8(ord("-"))
             ):
-                if s.find("=") == -1:
+                if s.find("=").or_else(-1) == -1:
                     var name = String(s[byte=2:sb])
                     var next_word2 = String()
                     var has_next2 = pos + 1 < n
@@ -2047,7 +2047,7 @@ struct CommandTree[S: AppState](Movable):
                         next_word2 = args[pos + 1]
                     consume = self._long_consumes_next(id, name, next_word2, has_next2)
             elif (
-                sb == 2 and p[unsafe_offset=0] == UInt8(ord("-")) and s.find("=") == -1
+                sb == 2 and p[unsafe_offset=0] == UInt8(ord("-")) and s.find("=").or_else(-1) == -1
             ):
                 var letter = String(s[byte=1:2])
                 var next_word = String()
@@ -2137,7 +2137,7 @@ struct CommandTree[S: AppState](Movable):
                 and p[unsafe_offset=0] == UInt8(ord("-"))
                 and p[unsafe_offset=1] != UInt8(ord("-"))
             )
-            if is_long and arg.find("=") == -1:
+            if is_long and arg.find("=").or_else(-1) == -1:
                 # A long flag with a space-separated value (unless it has
                 # a no-value default). Lookup on the unmerged full set.
                 var name = String(arg[byte=2:ab])
@@ -2150,7 +2150,7 @@ struct CommandTree[S: AppState](Movable):
                 flags.append(arg)
                 i += 1
                 continue
-            if is_short and arg.find("=") == -1:
+            if is_short and arg.find("=").or_else(-1) == -1:
                 var letter = String(arg[byte=1:2])
                 var found_s = self.flags(id)[].shorthand_lookup(letter)
                 var s_no_opt = ""
@@ -2548,13 +2548,13 @@ struct CommandTree[S: AppState](Movable):
                 var saved = rp[].children.copy()
                 var saved_child = rp[].children[0]
                 rp[].children = List[CommandId]()
-                fr = self.find(root, search_args^)
+                fr = self.find(root, search_args^).or_else(-1)
                 rp[].children = saved^
                 # RemoveCommand clears the parent link (COB-281): the
                 # __complete command then reports its bare name.
                 self.node(saved_child)[].parent = CommandId.none()
             else:
-                fr = self.find(root, search_args^)
+                fr = self.find(root, search_args^).or_else(-1)
         if fr.error != None or fr.command.is_none():
             res.error = "unable to find a command for arguments: " + _go_list(args)
             res.directive = 0
@@ -2580,7 +2580,7 @@ struct CommandTree[S: AppState](Movable):
         var is_flag_name_completion = False
         if not fcp[].cmd.disable_flag_parsing:
             if to_complete.startswith("-") and "=" in to_complete:
-                var eq = to_complete.find("=")
+                var eq = to_complete.find("=").or_else(-1)
                 var head = String(to_complete[byte=0:eq])
                 var tail = String(to_complete[byte = eq + 1 :])
                 if head.startswith("--"):
@@ -2781,7 +2781,7 @@ struct CommandTree[S: AppState](Movable):
     ) raises -> List[String]:
         var out = List[String]()
         var root = self.root_of(hc)
-        var fr = self.find(root, args.copy())
+        var fr = self.find(root, args.copy()).or_else(-1)
         if fr.error != None or fr.command.is_none():
             return out^
         var target = fr.command
@@ -3042,7 +3042,7 @@ struct CommandTree[S: AppState](Movable):
         )
         comp_cmd.hooks.run = BUILTIN_COMPLETE_RUN
         var comp_id = self.add_command(id, comp_cmd^)
-        var fr = self.find(id, args.copy())
+        var fr = self.find(id, args.copy()).or_else(-1)
         if fr.error != None or self.name(fr.command) != "__complete":
             self.remove_command(id, comp_id)
 
@@ -3165,7 +3165,7 @@ struct CommandTree[S: AppState](Movable):
                 target = fr.command
                 flags_args = fr.args.copy()
         else:
-            var fr = self.find(start, args.copy())
+            var fr = self.find(start, args.copy()).or_else(-1)
             if fr.error != None:
                 find_err = fr.error
                 if not fr.command.is_none():
@@ -3485,7 +3485,7 @@ struct CommandTree[S: AppState](Movable):
         help (the `Unknown help topic` path is W5.14's to pin)."""
         var root = self.root_of(id)
         var args = inv.args()
-        var fr = self.find(root, args.copy())
+        var fr = self.find(root, args.copy()).or_else(-1)
         if fr.error != None or fr.command.is_none():
             self.print(id, "Unknown help topic " + _go_quote_slice(args.copy()) + "\n")
             _ = self.usage[hook_fn](root)

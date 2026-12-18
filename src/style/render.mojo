@@ -67,11 +67,11 @@ def split_on(s: String, sep: String) -> List[String]:
         parts.append(s)
         return parts^
     var start = 0
-    var idx = s.find(sep)
+    var idx = s.find(sep).or_else(-1)
     while idx >= 0:
         parts.append(_bslice(s, start, idx))
         start = idx + sep.byte_length()
-        idx = s.find(sep, start)
+        idx = s.find(sep, start).or_else(-1)
     parts.append(_bslice(s, start, s.byte_length()))
     return parts^
 
@@ -87,12 +87,12 @@ def replace_all(s: String, old: String, new: String) -> String:
         return s
     var out = String()
     var start = 0
-    var idx = s.find(old)
+    var idx = s.find(old).or_else(-1)
     while idx >= 0:
         out += _bslice(s, start, idx)
         out += new
         start = idx + old.byte_length()
-        idx = s.find(old, start)
+        idx = s.find(old, start).or_else(-1)
     out += _bslice(s, start, s.byte_length())
     return out
 
@@ -575,7 +575,7 @@ struct LinkState(Copyable, ImplicitlyCopyable, Movable):
 
     def read_osc8(mut self, data: String):
         """uv `ReadLink` over the OSC 8 data (`params;uri`)."""
-        var idx = data.find(";")
+        var idx = data.find(";").or_else(-1)
         if idx < 0:
             self._clear()
             return

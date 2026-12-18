@@ -288,7 +288,7 @@ def _emit_scalar_value(
 ) -> String:
     """One `key: <scalar>` mapping entry at `parent_indent` (block literal
     when multi-line)."""
-    if value.find("\n") >= 0:
+    if value.find("\n").or_else(-1) >= 0:
         return _emit_key_block_scalar(out^, key, value, parent_indent)
     var pad = String()
     for _ in range(parent_indent):

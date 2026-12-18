@@ -383,7 +383,7 @@ def _build_fixture(fx: Fixture) raises -> CommandTree[NoState]:
         if node.templates[2] != "":
             tree.set_version_template(id, node.templates[2])
         for fg in node.flag_groups:
-            var bar = fg.find("|")
+            var bar = fg.find("|").or_else(-1)
             var fkind = String(fg[byte=0:bar])
             var fnames = List[String]()
             for nm in String(fg[byte = bar + 1 :]).split(" "):
@@ -474,7 +474,7 @@ def _fx_flag_err(
 ) raises -> CobraError:
     # tag is "fxwrap:<format>" with one %w placeholder.
     var fmt = _cp_after(tag, 7)
-    var at = fmt.find("%w")
+    var at = fmt.find("%w").or_else(-1)
     if at == -1:
         return err.copy()
     var head = String(fmt[codepoint=0:at])
@@ -1236,17 +1236,17 @@ def test_COB_039_debug_flags() raises:
     tree.set_out(root, outb)
     tree.debug_flags(root)
     var text = outb.text()
-    assert_true(text.find("DebugFlags called on root") >= 0)
-    assert_true(text.find("[P]") >= 0)
-    assert_true(text.find("[L]") >= 0)
-    assert_true(text.find("sub") >= 0)
+    assert_true(text.find("DebugFlags called on root").or_else(-1) >= 0)
+    assert_true(text.find("[P]").or_else(-1) >= 0)
+    assert_true(text.find("[L]").or_else(-1) >= 0)
+    assert_true(text.find("sub").or_else(-1) >= 0)
     # [LP] marks a persistent flag that reached the (merged) full set;
     # merge first to see it.
     _ = tree.local_flags(root)
     var outb2 = Sink.to_buffer()
     tree.set_out(root, outb2)
     tree.debug_flags(root)
-    assert_true(outb2.text().find("[LP]") >= 0)
+    assert_true(outb2.text().find("[LP]").or_else(-1) >= 0)
 
 
 # ---------------------------------------------------------------------------
@@ -1571,7 +1571,7 @@ def test_COB_046_help_requested_error_path() raises:
 
     var res = tree.execute_c[hook, ferr, fin]()
     assert_true(res.error == None)
-    assert_true(outb[].text().find("Usage:") == 0)
+    assert_true(outb[].text().find("Usage:").or_else(-1) == 0)
 
 
 def test_COB_047_error_printing_silence() raises:
@@ -2352,7 +2352,7 @@ def test_COB_108_help_shorthand_conflict() raises:
     try:
         tree.init_default_help_flag(root)
     except e:
-        assert_true(String(e).find("shorthand") >= 0)
+        assert_true(String(e).find("shorthand").or_else(-1) >= 0)
         raised = True
     assert_true(raised)
 

@@ -21,7 +21,7 @@ def test_log_time_layouts() raises:
         # `MST` abbreviations for named zones (IST, PST) need a zone database;
         # GoTime carries only an offset, so those rows print `+0530`/`-0800`.
         var named = rows[i].startswith("ist") or rows[i].startswith("pst")
-        if named and rows[i + 2].find("MST") >= 0:
+        if named and rows[i + 2].find("MST").or_else(-1) >= 0:
             continue
         if got != rows[i + 3]:
             bad += 1

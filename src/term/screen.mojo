@@ -186,7 +186,7 @@ def _env_color_profile(env: Environ) -> Int:
         ["alacritty", "contour", "foot", "ghostty", "kitty", "rio", "st", "wezterm"]
     )
     for name in families:
-        if term.find(name) >= 0:
+        if term.find(name).or_else(-1) >= 0:
             return PROFILE_TRUE_COLOR
     # (upstream's xterm-prefix branch is dead code there: p is already ANSI)
     if term.startswith("tmux") or term.startswith("screen"):

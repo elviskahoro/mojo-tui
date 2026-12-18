@@ -48,7 +48,7 @@ def go_dir(path: String) -> String:
     """`filepath.Dir` for the cases the picker needs."""
     if path == "" or path == ".":
         return "."
-    var last = path.rfind("/")
+    var last = path.rfind("/").or_else(-1)
     if last < 0:
         return "."
     if last == 0:

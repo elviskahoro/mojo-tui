@@ -528,15 +528,15 @@ def test_COB_394_yaml_emitter_rules() raises:
     var rich = build_w5_17_doctree()
     var rich_node = w5_17_find_by_path(rich, _one_word("rich"))
     var y = gen_yaml(rich, rich_node)
-    assert_true(y.find("default_value: '[a,b]'") >= 0)
-    assert_true(y.find('default_value: "false"') >= 0)
-    assert_true(y.find('default_value: "0"') >= 0)
-    assert_true(y.find("default_value: auto") >= 0)
+    assert_true(y.find("default_value: '[a,b]'").or_else(-1) >= 0)
+    assert_true(y.find('default_value: "false"').or_else(-1) >= 0)
+    assert_true(y.find('default_value: "0"').or_else(-1) >= 0)
+    assert_true(y.find("default_value: auto").or_else(-1) >= 0)
     # literal block with chomping and the |4- explicit indent hint
-    assert_true(y.find("example: |4-") >= 0)
-    assert_true(y.find("      rich --mode=fast file.txt") >= 0)
+    assert_true(y.find("example: |4-").or_else(-1) >= 0)
+    assert_true(y.find("      rich --mode=fast file.txt").or_else(-1) >= 0)
     # forceMultiLine'd usage renders as clip `|`
-    assert_true(y.find("      usage: |\n        a very long usage string") >= 0)
+    assert_true(y.find("      usage: |\n        a very long usage string").or_else(-1) >= 0)
 
 
 # ---------------------------------------------------------------------------

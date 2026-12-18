@@ -63,7 +63,7 @@ def test_form_056_tall_select_is_clamped_by_height() raises:
     var v = form.view()
     var shown = 0
     for r in _rows(v):
-        if r.find("opt") >= 0:
+        if r.find("opt").or_else(-1) >= 0:
             shown += 1
     assert_equal(shown, 8)  # window of options, not all 30
 
@@ -88,11 +88,11 @@ def test_form_072_loading_spinner_after_25ms() raises:
     var f = FormField.choose("c", _opts("a", "b"))
     var form = _one(f^)
     form.set_loading(0, 0, 25, 0)
-    assert_true(form.view().find("Loading...") < 0)
+    assert_true(form.view().find("Loading...").or_else(-1) < 0)
     form.set_loading(0, 0, 26, 0)
-    assert_true(form.view().find("| Loading...") >= 0)
+    assert_true(form.view().find("| Loading...").or_else(-1) >= 0)
     form.set_loading(0, 0, 26, 1)
-    assert_true(form.view().find("/ Loading...") >= 0)
+    assert_true(form.view().find("/ Loading...").or_else(-1) >= 0)
 
 
 def test_form_073_ticks_only_while_loading() raises:
@@ -101,11 +101,11 @@ def test_form_073_ticks_only_while_loading() raises:
     var f = FormField.choose("c", _opts("a", "b"))
     var form = _one(f^)
     form.set_loading(0, 0, 40, 2)
-    assert_true(form.view().find("- Loading...") >= 0)
+    assert_true(form.view().find("- Loading...").or_else(-1) >= 0)
     form.set_loading(0, 0, -1, 3)
     var v = form.view()
-    assert_true(v.find("Loading...") < 0)
-    assert_true(v.find("> a") >= 0)
+    assert_true(v.find("Loading...").or_else(-1) < 0)
+    assert_true(v.find("> a").or_else(-1) >= 0)
 
 
 # ---- dynamic properties -------------------------------------------------
@@ -149,8 +149,8 @@ def test_form_077_note_dynamic_title_description() raises:
     assert_equal(form.groups[0][0].title, "T a")
     assert_equal(form.groups[0][0].description, "D a")
     var v = form.view()
-    assert_true(v.find("T a") >= 0)
-    assert_true(v.find("D a") >= 0)
+    assert_true(v.find("T a").or_else(-1) >= 0)
+    assert_true(v.find("D a").or_else(-1) >= 0)
 
 
 def test_form_078_select_dynamic_example() raises:
@@ -181,11 +181,11 @@ def test_form_152_confirm_layout() raises:
     c.description = "desc"
     var form = _one(c^)
     var r = _rows(form.view())
-    assert_true(r[0].find("Sure?") >= 0)
-    assert_true(r[1].find("desc") >= 0)
+    assert_true(r[0].find("Sure?").or_else(-1) >= 0)
+    assert_true(r[1].find("desc").or_else(-1) >= 0)
     assert_equal(String(r[2].replace("┃", "").strip()), "")
-    assert_true(r[3].find("Yes") >= 0)
-    assert_true(r[3].find("No") >= 0)
+    assert_true(r[3].find("Yes").or_else(-1) >= 0)
+    assert_true(r[3].find("No").or_else(-1) >= 0)
 
 
 def test_form_211_single_field_run_hides_help() raises:
@@ -193,9 +193,9 @@ def test_form_211_single_field_run_hides_help() raises:
     var f = FormField.input("a")
     var form = _one(f^)
     form.set_show_help(False)
-    assert_true(form.view().find("enter submit") < 0)
+    assert_true(form.view().find("enter submit").or_else(-1) < 0)
     var g = FormField.input("a")
-    assert_true(_one(g^).view().find("enter submit") >= 0)
+    assert_true(_one(g^).view().find("enter submit").or_else(-1) >= 0)
 
 
 def test_form_212_213_embedded_host_drives_form() raises:
@@ -253,7 +253,7 @@ def test_form_219_title_or_description_alone_renders() raises:
             else:
                 f.description = "OnlyDesc"
             var v = _one(f^).view()
-            assert_true(v.find("OnlyTitle" if which == 0 else "OnlyDesc") >= 0)
+            assert_true(v.find("OnlyTitle" if which == 0 else "OnlyDesc").or_else(-1) >= 0)
 
 
 # ---- options and select equality ---------------------------------------

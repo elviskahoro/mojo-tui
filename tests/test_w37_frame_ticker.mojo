@@ -66,7 +66,7 @@ def test_w37_rt_150_each_tick_flushes() raises:
         now += t.period() // 4
     assert_true(query_flushes > 0)
     assert_equal(query_flushes, renderer_flushes)
-    assert_true(r.take_output().find("first") >= 0)
+    assert_true(r.take_output().find("first").or_else(-1) >= 0)
 
 
 def test_w37_rt_151_stops_ticking_when_idle() raises:
@@ -137,7 +137,7 @@ def test_w37_rt_152_wake_draws_new_view() raises:
     r.render(new_view("first"))
     _ = r.flush(False)
     var out = r.take_output()
-    assert_true(out.find("first") >= 0)
+    assert_true(out.find("first").or_else(-1) >= 0)
     # One idle tick parks (fps=1).
     t.fire(0, False)
     assert_true(t.parked())
@@ -152,7 +152,7 @@ def test_w37_rt_152_wake_draws_new_view() raises:
             drew = r.flush(False)
             t.fire(now, drew)
         now += NS_PER_SECOND // 10
-    assert_true(r.take_output().find("second") >= 0)
+    assert_true(r.take_output().find("second").or_else(-1) >= 0)
 
 
 def test_w37_rt_153_wake_realigns_frame_boundaries() raises:
@@ -199,7 +199,7 @@ def test_w37_rt_154_quit_while_parked() raises:
     # stopRenderer(kill=false): the final closing flush still draws.
     var drew = r.flush(True)
     assert_true(drew)
-    assert_true(r.take_output().find("last") >= 0)
+    assert_true(r.take_output().find("last").or_else(-1) >= 0)
     r.close()
     # A stopped ticker is inert.
     assert_false(t.due(NS_PER_SECOND))
@@ -227,8 +227,8 @@ def test_w37_rt_155_stop_signals_before_flush_and_close() raises:
     _ = r.flush(True)
     r.close()
     var out = r.take_output()
-    assert_true(out.find("\x1b[>4m\x1b[<1u") >= 0)
-    assert_true(out.find("\x1b[?25h") >= 0)
+    assert_true(out.find("\x1b[>4m\x1b[<1u").or_else(-1) >= 0)
+    assert_true(out.find("\x1b[?25h").or_else(-1) >= 0)
 
 
 def main() raises:

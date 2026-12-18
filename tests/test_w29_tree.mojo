@@ -578,12 +578,12 @@ def test_w29_sty_tree_004_offset() raises:
     var got = (
         Tree().child("Duck", "Duck", "Duck", "Goose", "Duck").offset(2, 1).render()
     )
-    assert_true(got.find("Goose") != -1, "Offset(2,1) shows the Goose")
+    assert_true(got.find("Goose").or_else(-1) != -1, "Offset(2,1) shows the Goose")
     assert_equal(_count(got, "Duck"), 1, "Offset(2,1) leaves one Duck")
     # Upstream TestTreeOffsetClampsNegative: Offset(-5, -5) == Offset(0, 0).
     var neg = Tree().child("a", "b", "c").offset(-5, -5).render()
     for want in ["a", "b", "c"]:
-        assert_true(neg.find(want) != -1, "Offset(-5,-5) shows " + want)
+        assert_true(neg.find(want).or_else(-1) != -1, "Offset(-5,-5) shows " + want)
 
 
 def test_w29_sty_tree_005_hidden() raises:

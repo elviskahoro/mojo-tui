@@ -566,7 +566,7 @@ def _parse_blocks(md: String) -> List[_Block]:
 def _name_section_text(text: String) -> String:
     """roff.go's NAME special case for one text node: cut on the first
     ` - ` and re-emit it as ` \\- `."""
-    var idx = text.find(" - ")
+    var idx = text.find(" - ").or_else(-1)
     if idx < 0:
         return escape_text(text)
     var before = String(text[byte=0:idx])

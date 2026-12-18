@@ -117,7 +117,7 @@ def _count(haystack: String, needle: String) -> Int:
     var n = 0
     var rest = haystack
     while True:
-        var idx = rest.find(needle)
+        var idx = rest.find(needle).or_else(-1)
         if idx < 0:
             break
         n += 1
@@ -129,7 +129,7 @@ def _in_order(haystack: String, wants: List[String]) -> Bool:
     """assertInOrder: every want appears after the previous one."""
     var rest = haystack
     for w in wants:
-        var idx = rest.find(w)
+        var idx = rest.find(w).or_else(-1)
         if idx < 0:
             return False
         var skip = idx + len(w.bytes())
@@ -479,7 +479,7 @@ def test_w37_rt_118_render_stores_only() raises:
     var drew = r.flush(False)
     assert_true(drew)
     var out = r.take_output()
-    assert_true(out.find("hello") >= 0)
+    assert_true(out.find("hello").or_else(-1) >= 0)
 
 
 def test_w37_rt_119_skip_unchanged_frame() raises:
@@ -521,7 +521,7 @@ def test_w37_rt_122_resize_stale_frame() raises:
     v2.alt_screen = True
     r.render(v2^)
     assert_true(r.flush(False))
-    assert_true(r.take_output().find("resized 100x30 content") >= 0)
+    assert_true(r.take_output().find("resized 100x30 content").or_else(-1) >= 0)
 
 
 def test_w37_rt_129_130_restores_kitty_keyboard_stack() raises:
@@ -563,7 +563,7 @@ def test_w37_rt_129_130_restores_kitty_keyboard_stack() raises:
     wants.append(push)
     wants.append(pop)
     assert_true(_in_order(got, wants))
-    assert_false(got.find("\x1b[=0;1u") >= 0)
+    assert_false(got.find("\x1b[=0;1u").or_else(-1) >= 0)
 
 
 def test_w37_rt_129_updates_kitty_keyboard_flags_in_place() raises:
@@ -583,12 +583,12 @@ def test_w37_rt_129_updates_kitty_keyboard_flags_in_place() raises:
     r.render(changed^)
     _ = r.flush(False)
     var got = r.take_output()
-    assert_true(got.find("\x1b[=3;1u") >= 0)
+    assert_true(got.find("\x1b[=3;1u").or_else(-1) >= 0)
     var wants = List[String](capacity=2)
     wants.append("\x1b[>1u")
     wants.append("\x1b[=3;1u")
     assert_true(_in_order(got, wants))
-    assert_false(got.find("\x1b[<1u") >= 0)
+    assert_false(got.find("\x1b[<1u").or_else(-1) >= 0)
     assert_equal(_count(got, "\x1b[>1u"), 1)
 
 
@@ -631,12 +631,12 @@ def test_w37_rt_141_hard_tabs_starting_flush() raises:
     r.render(new_view("hello"))
     _ = r.flush(False)
     var out = r.take_output()
-    var tabs = out.find("\x1b[?5W")
+    var tabs = out.find("\x1b[?5W").or_else(-1)
     assert_true(tabs >= 0)
     assert_true(tabs < out.find("\x1b[?2004h"))
     r.render(new_view("hello2"))
     _ = r.flush(False)
-    assert_false(r.take_output().find("\x1b[?5W") >= 0)
+    assert_false(r.take_output().find("\x1b[?5W").or_else(-1) >= 0)
 
 
 def test_w37_rt_142_mapnl_propagates() raises:
@@ -651,7 +651,7 @@ def test_w37_rt_142_mapnl_propagates() raises:
     r.render(new_view("one\ntwo\nthree"))
     _ = r.flush(False)
     var out = r.take_output()
-    assert_true(out.find("one\ntwo\nthree") >= 0)
+    assert_true(out.find("one\ntwo\nthree").or_else(-1) >= 0)
 
 
 def test_w37_rt_143_scroll_optimization_on() raises:
@@ -684,8 +684,8 @@ def test_w37_rt_144_inline_relative_after_reset() raises:
     r.render(new_view("inline again"))
     _ = r.flush(False)
     var out = r.take_output()
-    assert_false(out.find("\x1b[H") >= 0)
-    assert_true(out.find("inline again") >= 0)
+    assert_false(out.find("\x1b[H").or_else(-1) >= 0)
+    assert_true(out.find("inline again").or_else(-1) >= 0)
 
 
 def test_w37_rt_145_empty_insert_noop() raises:
@@ -786,7 +786,7 @@ def test_w37_rt_149_insert_above_line_boundaries() raises:
         for line in lines:
             var l = String(line)
             if string_width(l) % width == 0:
-                assert_false(got.find(l + "\x1b[K") >= 0)
+                assert_false(got.find(l + "\x1b[K").or_else(-1) >= 0)
 
 
 def test_w37_rt_049_deviation_println_altscreen_noop() raises:
@@ -914,29 +914,29 @@ def test_w37_rt_127_mouse_mode_transitions() raises:
     r.render(v^)
     _ = r.flush(False)
     var out = r.take_output()
-    assert_true(out.find("\x1b[?1002h\x1b[?1006h") >= 0)
-    assert_false(out.find("\x1b[?1003") >= 0)
+    assert_true(out.find("\x1b[?1002h\x1b[?1006h").or_else(-1) >= 0)
+    assert_false(out.find("\x1b[?1003").or_else(-1) >= 0)
 
     var v2 = new_view("all")
     v2.mouse_mode = TEA_MOUSE_MODE_ALL_MOTION
     r.render(v2^)
     _ = r.flush(False)
     out = r.take_output()
-    assert_true(out.find("\x1b[?1002l\x1b[?1003h\x1b[?1006h") >= 0)
+    assert_true(out.find("\x1b[?1002l\x1b[?1003h\x1b[?1006h").or_else(-1) >= 0)
 
     var v3 = new_view("back")
     v3.mouse_mode = TEA_MOUSE_MODE_CELL_MOTION
     r.render(v3^)
     _ = r.flush(False)
     out = r.take_output()
-    assert_true(out.find("\x1b[?1003l\x1b[?1002h\x1b[?1006h") >= 0)
+    assert_true(out.find("\x1b[?1003l\x1b[?1002h\x1b[?1006h").or_else(-1) >= 0)
 
     var v4 = new_view("none")
     v4.mouse_mode = TEA_MOUSE_MODE_NONE
     r.render(v4^)
     _ = r.flush(False)
     out = r.take_output()
-    assert_true(out.find("\x1b[?1002l\x1b[?1003l\x1b[?1006l") >= 0)
+    assert_true(out.find("\x1b[?1002l\x1b[?1003l\x1b[?1006l").or_else(-1) >= 0)
 
 
 def main() raises:

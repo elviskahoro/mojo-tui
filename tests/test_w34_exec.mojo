@@ -111,7 +111,7 @@ def test_w34_rt_053_exec_blank_release_run_restore() raises:
     # canonical sequence: blank the view, flush it, then exec
     var blanking = _blank_view(r, 20, 6)
     assert_true(blanking.byte_length() > 0)
-    assert_true(blanking.find("VIEWMARKER") < 0)
+    assert_true(blanking.find("VIEWMARKER").or_else(-1) < 0)
     session.queue_out(blanking)
     session.flush()
 
@@ -125,8 +125,8 @@ def test_w34_rt_053_exec_blank_release_run_restore() raises:
 
     # the master saw the blanking then the child output, never the view
     var seen = drain_fd(master, 500)
-    assert_true(seen.find("child output") >= 0)
-    assert_true(seen.find("VIEWMARKER") < 0)
+    assert_true(seen.find("child output").or_else(-1) >= 0)
+    assert_true(seen.find("VIEWMARKER").or_else(-1) < 0)
 
     # RT-063 (program-state half): raw mode re-entered after restore
     assert_true(session.raw_active)
@@ -154,10 +154,10 @@ def test_w34_rt_054_release_failure_aborts_exec() raises:
     argv.append("child output")
     var result = exec_process(session, broker, "/bin/echo", argv^, _child_env())
     assert_equal(result.exit_code, -1)
-    assert_true(result.error.find("release") >= 0)
+    assert_true(result.error.find("release").or_else(-1) >= 0)
 
     var seen = drain_fd(master, 300)
-    assert_true(seen.find("child output") < 0)
+    assert_true(seen.find("child output").or_else(-1) < 0)
 
     session.close()
     close_fd(master)
@@ -206,7 +206,7 @@ def test_w34_rt_057_exec_with_input_disabled() raises:
     assert_true(dt < 10_000)
 
     var seen = drain_fd(pty[0], 500)
-    assert_true(seen.find("no-input child") >= 0)
+    assert_true(seen.find("no-input child").or_else(-1) >= 0)
 
     session.close()
     close_fd(pty[0])

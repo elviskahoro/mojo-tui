@@ -326,7 +326,7 @@ def test_rt_116_query_buffer_flushed_with_frame() raises:
     var r = _run_full(events, PROFILE_ANSI, List[String](), 0, True)
     var want = read_clipboard_seq() + set_clipboard_seq("success")
     assert_true(want in r[0], "queries flushed in order")
-    var q = r[0].find(want)
+    var q = r[0].find(want).or_else(-1)
     assert_true(q < r[0].find("plain"), "query buffer precedes the frame")
 
 
@@ -344,7 +344,7 @@ def test_rt_116_activity_wakes_parked_ticker_in_loop() raises:
     var log = _joined(r[2])
     assert_true("ticker-park," in log, log)
     assert_true("ticker-resume," in log, log)
-    assert_true(log.find("ticker-park,") < log.find("ticker-resume,"), log)
+    assert_true(log.find("ticker-park,").or_else(-1) < log.find("ticker-resume,"), log)
     assert_true("paste:late," in _joined(r[1]), "message still delivered")
 
 

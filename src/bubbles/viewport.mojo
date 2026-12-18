@@ -305,7 +305,7 @@ struct Viewport(Movable):
             pass
         else:
             for line in lines:
-                if line.find("\n") >= 0:
+                if line.find("\n").or_else(-1) >= 0:
                     var norm = String(line).replace("\r\n", "\n")
                     for part in norm.split("\n"):
                         self._lines.append(String(part))
@@ -451,7 +451,7 @@ struct Viewport(Movable):
                 ends.append(h.cols[2 * k + 1])
             var line = _style_cell_ranges(lines[i], starts, ends, self.highlight_style)
             if self._hi_idx >= 0:
-                var k = self._highlights[self._hi_idx].find(i + offset)
+                var k = self._highlights[self._hi_idx].find(i + offset).or_else(-1)
                 if k >= 0:
                     var sh = self._highlights[self._hi_idx].copy()
                     var ss = List[Int]()

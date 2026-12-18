@@ -165,7 +165,7 @@ def test_form_233_accessible_hides_and_shows_cursor() raises:
     var o = s.accessible_output()
     assert_true(o.startswith("\x1b[?25l"))
     assert_true(o.endswith("...\x1b[?25h"))
-    assert_true(o.find("Working") >= 0)
+    assert_true(o.find("Working").or_else(-1) >= 0)
     assert_equal(o.count("..."), 1)
 
 
@@ -269,13 +269,13 @@ def test_form_151_confirm_help_shows_button_labels() raises:
     ctx.yes = "Yes"
     ctx.no = "No"
     var h = help_footer(HF_CONFIRM, ctx)
-    assert_true(h.find("y Yes") >= 0)
-    assert_true(h.find("n No") >= 0)
+    assert_true(h.find("y Yes").or_else(-1) >= 0)
+    assert_true(h.find("n No").or_else(-1) >= 0)
     ctx.yes = "Sure"
     ctx.no = "Nope"
     var h2 = help_footer(HF_CONFIRM, ctx)
-    assert_true(h2.find("y Sure") >= 0)
-    assert_true(h2.find("n Nope") >= 0)
+    assert_true(h2.find("y Sure").or_else(-1) >= 0)
+    assert_true(h2.find("n Nope").or_else(-1) >= 0)
 
 
 # ---- file picker --------------------------------------------------------

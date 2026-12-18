@@ -611,9 +611,9 @@ def test_cli_236_sorted_and_groups() raises:
     _ = execute_with[NoState, _hook](t, ["--help"], Settings())
     _ = unsetenv("__FANG_TEST_WIDTH")
     var text = ob.text()
-    assert_true(text.find("ONE:") < text.find("zeta"))
-    assert_true(text.find("COMMANDS") < text.find("alpha"))
-    assert_true(text.find("alpha") < text.find("ONE:"))
+    assert_true(text.find("ONE:").or_else(-1) < text.find("zeta"))
+    assert_true(text.find("COMMANDS").or_else(-1) < text.find("alpha"))
+    assert_true(text.find("alpha").or_else(-1) < text.find("ONE:"))
 
 
 def main() raises:

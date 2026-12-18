@@ -56,7 +56,7 @@ def test_cmp_ta_002_default_keymap() raises:
         chunk += '    "help_key": "' + b.help().key + '",\n'
         chunk += '    "help_desc": "' + b.help().desc + '",\n'
         chunk += '    "enabled": true'
-        var pos = js.find(chunk)
+        var pos = js.find(chunk).or_else(-1)
         assert_true(pos > at, km[i].field)
         at = pos
         assert_true(b.enabled())

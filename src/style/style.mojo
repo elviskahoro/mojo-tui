@@ -273,7 +273,7 @@ struct Transform(Copyable, ImplicitlyCopyable, Movable):
                     out += String(cp)
             return out
         if self.kind == TRANSFORM_REPLACE_FIRST:
-            var idx = s.find(self.from_str)
+            var idx = s.find(self.from_str).or_else(-1)
             if idx < 0:
                 return s
             var out = _byte_slice(s, 0, idx) + self.to_str
@@ -281,7 +281,7 @@ struct Transform(Copyable, ImplicitlyCopyable, Movable):
             return out
         if self.kind == TRANSFORM_WRAP_LOWER_STRIP_DOT:
             var lowered = Transform(TRANSFORM_LOWER).apply(s)
-            var idx2 = lowered.find(".")
+            var idx2 = lowered.find(".").or_else(-1)
             var stripped = lowered
             if idx2 >= 0:
                 stripped = _byte_slice(lowered, 0, idx2) + _byte_slice(

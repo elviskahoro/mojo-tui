@@ -221,14 +221,14 @@ def execute_with[
     # (rendering every page up front dominates the run time).
     var targets = List[CommandId]()
     targets.append(root)
-    var fr = tree.find(root, args.copy())
+    var fr = tree.find(root, args.copy()).or_else(-1)
     if fr.error == None and not fr.command.is_none():
         targets.append(fr.command)
     if len(args) > 0 and args[0] == "help":
         var rest = List[String]()
         for i in range(1, len(args)):
             rest.append(args[i])
-        var fr2 = tree.find(root, rest^)
+        var fr2 = tree.find(root, rest^).or_else(-1)
         if fr2.error == None and not fr2.command.is_none():
             targets.append(fr2.command)
     var help_painter = _painter_for(settings, 1, width)

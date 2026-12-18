@@ -54,7 +54,7 @@ def test_form_171_picker_with_theme() raises:
     )
     var rows = fp.rows_styled()
     assert_equal(len(rows), 1)
-    assert_true(rows[0].find("No files found.") >= 0)
+    assert_true(rows[0].find("No files found.").or_else(-1) >= 0)
 
 
 def main() raises:

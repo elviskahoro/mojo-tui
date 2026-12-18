@@ -92,10 +92,10 @@ def test_w34_rt_061_suspend_stops_resumes_and_restores() raises:
     assert_equal((final >> 8) & 0xFF, 0)
 
     var report = read_file_str(outcome)
-    assert_true(report.find("SUSPEND_OK") >= 0)
-    assert_true(report.find("RAW_ACTIVE") >= 0)
-    assert_true(report.find("TERMIOS_RAW") >= 0)
-    assert_true(report.find("RESIZE=100x40") >= 0)
+    assert_true(report.find("SUSPEND_OK").or_else(-1) >= 0)
+    assert_true(report.find("RAW_ACTIVE").or_else(-1) >= 0)
+    assert_true(report.find("TERMIOS_RAW").or_else(-1) >= 0)
+    assert_true(report.find("RESIZE=100x40").or_else(-1) >= 0)
 
 
 def main() raises:

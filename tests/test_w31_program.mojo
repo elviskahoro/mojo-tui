@@ -1262,7 +1262,7 @@ def test_w31_rt_025_external_cancel_golden() raises:
     _ = token2.is_cancelled()
     var msg = res2.err().value().to_string()
     assert_true(
-        msg.find("custom cause") < 0,
+        msg.find("custom cause").or_else(-1) < 0,
         "RT-025: the cause text must not leak into the error",
     )
 

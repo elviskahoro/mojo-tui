@@ -1194,11 +1194,11 @@ def _color_term(env: List[String]) raises -> Bool:
 
 
 def _contains(hay: String, needle: String) -> Bool:
-    return hay.find(needle) >= 0
+    return hay.find(needle).or_else(-1) >= 0
 
 
 def _has_prefix(s: String, prefix: String) -> Bool:
-    return s.find(prefix) == 0
+    return s.find(prefix).or_else(-1) == 0
 
 
 def _has_suffix(s: String, suffix: String) -> Bool:

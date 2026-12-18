@@ -62,7 +62,7 @@ def _tokenize(tpl: String) raises -> List[_Tok]:
     var trim_next = False
     while i < n:
         if i + 1 < n and tpl[byte = i : i + 2] == "{{":
-            var end = tpl.find("}}", i + 2)
+            var end = tpl.find("}}", i + 2).or_else(-1)
             if end < 0:
                 raise Error("template: unclosed action")
             var act = String(tpl[byte = i + 2 : end])

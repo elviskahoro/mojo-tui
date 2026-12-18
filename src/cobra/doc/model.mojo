@@ -262,7 +262,7 @@ struct DocTree(Movable):
     def name(self, node: Int) -> String:
         """`Name()`: `Use` up to the first space."""
         var use = self._use[node]
-        var i = use.find(" ")
+        var i = use.find(" ").or_else(-1)
         if i < 0:
             return use
         return String(use[byte=0:i])
@@ -514,7 +514,7 @@ struct DocTree(Movable):
         var nm = self.name(node)
         var dn = self.display_name(node)
         if dn != nm and nm != "":
-            var i = use.find(nm)
+            var i = use.find(nm).or_else(-1)
             if i == 0:
                 var head = dn + String(use[byte = nm.byte_length() : use.byte_length()])
                 use = head^
@@ -533,7 +533,7 @@ struct DocTree(Movable):
             useline = use
         if self._disable_flags_in_use_line[node]:
             return useline
-        if self.has_available_flags(node) and useline.find("[flags]") < 0:
+        if self.has_available_flags(node) and useline.find("[flags]").or_else(-1) < 0:
             useline += " [flags]"
         return useline
 

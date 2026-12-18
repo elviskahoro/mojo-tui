@@ -188,7 +188,7 @@ def _tail(name: String, prefix: String) raises -> String:
 def _parse_sides(name: String) raises -> Tuple[String, Bool, Bool, Bool, Bool]:
     """`sides/<preset>/t<x>r<y>b<z>l<w>` -> (preset, top, right, bottom, left)."""
     var rest = _tail(name, "sides/")
-    var slash = rest.find("/")
+    var slash = rest.find("/").or_else(-1)
     if slash < 1:
         raise Error("bad sides case name: " + name)
     var preset = String(rest[byte=0:slash])
@@ -205,20 +205,20 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
     """The style construction and render arguments for one golden case."""
     # -- Preset x side matrix (STY-135, STY-137, STY-139, STY-140,
     #    STY-141, STY-144) --
-    if name.find("sides/") == 0:
+    if name.find("sides/").or_else(-1) == 0:
         var p = _parse_sides(name)
         return (
             Style().border(_preset(p[0]), p[1], p[2], p[3], p[4]),
             _args1(_hw()),
         )
     # -- BorderStyle with no side flags: all four sides (STY-136) --
-    if name.find("default_sides/") == 0:
+    if name.find("default_sides/").or_else(-1) == 0:
         return (
             Style().border_style(_preset(_tail(name, "default_sides/"))),
             _args1(_hw()),
         )
     # -- Wide chars and emoji content (STY-138) --
-    if name.find("wide_content/") == 0:
+    if name.find("wide_content/").or_else(-1) == 0:
         return (Style().border(_preset(_tail(name, "wide_content/"))), _args1(_wide()))
     # -- Border colours (STY-142) --
     if name == "color/fg_all":
@@ -514,7 +514,7 @@ def _case(name: String) raises -> Tuple[Style, List[String]]:
 
 def _has_prefix(name: String, prefixes: List[String]) -> Bool:
     for p in prefixes:
-        if name.find(p) == 0:
+        if name.find(p).or_else(-1) == 0:
             return True
     return False
 
