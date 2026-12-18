@@ -206,10 +206,34 @@ def default_key_map() -> List[NamedBinding]:
     _add(m, "CharacterForward", ["right", "ctrl+f"], "right", "character forward")
     _add(m, "DeleteAfterCursor", ["ctrl+k"], "ctrl+k", "delete after cursor")
     _add(m, "DeleteBeforeCursor", ["ctrl+u"], "ctrl+u", "delete before cursor")
-    _add(m, "DeleteCharacterBackward", ["backspace", "ctrl+h"], "backspace", "delete character backward")
-    _add(m, "DeleteCharacterForward", ["delete", "ctrl+d"], "delete", "delete character forward")
-    _add(m, "DeleteWordBackward", ["alt+backspace", "ctrl+w", "ctrl+backspace"], "alt+backspace", "delete word backward")
-    _add(m, "DeleteWordForward", ["alt+delete", "alt+d", "ctrl+delete"], "alt+delete", "delete word forward")
+    _add(
+        m,
+        "DeleteCharacterBackward",
+        ["backspace", "ctrl+h"],
+        "backspace",
+        "delete character backward",
+    )
+    _add(
+        m,
+        "DeleteCharacterForward",
+        ["delete", "ctrl+d"],
+        "delete",
+        "delete character forward",
+    )
+    _add(
+        m,
+        "DeleteWordBackward",
+        ["alt+backspace", "ctrl+w", "ctrl+backspace"],
+        "alt+backspace",
+        "delete word backward",
+    )
+    _add(
+        m,
+        "DeleteWordForward",
+        ["alt+delete", "alt+d", "ctrl+delete"],
+        "alt+delete",
+        "delete word forward",
+    )
     _add(m, "InsertNewline", ["enter", "ctrl+m"], "enter", "insert newline")
     _add(m, "LineEnd", ["end", "ctrl+e"], "end", "line end")
     _add(m, "LineNext", ["down", "ctrl+n"], "down", "next line")
@@ -218,18 +242,60 @@ def default_key_map() -> List[NamedBinding]:
     _add(m, "PageUp", ["pgup"], "pgup", "page up")
     _add(m, "PageDown", ["pgdown"], "pgdown", "page down")
     _add(m, "Paste", ["ctrl+v"], "ctrl+v", "paste")
-    _add(m, "WordBackward", ["alt+left", "ctrl+left", "alt+b"], "alt+left", "word backward")
-    _add(m, "WordForward", ["alt+right", "ctrl+right", "alt+f"], "alt+right", "word forward")
+    _add(
+        m,
+        "WordBackward",
+        ["alt+left", "ctrl+left", "alt+b"],
+        "alt+left",
+        "word backward",
+    )
+    _add(
+        m,
+        "WordForward",
+        ["alt+right", "ctrl+right", "alt+f"],
+        "alt+right",
+        "word forward",
+    )
     _add(m, "InputBegin", ["alt+<", "ctrl+home"], "alt+<", "input begin")
     _add(m, "InputEnd", ["alt+>", "ctrl+end"], "alt+>", "input end")
     _add(m, "UppercaseWordForward", ["alt+u"], "alt+u", "uppercase word forward")
     _add(m, "LowercaseWordForward", ["alt+l"], "alt+l", "lowercase word forward")
     _add(m, "CapitalizeWordForward", ["alt+c"], "alt+c", "capitalize word forward")
-    _add(m, "TransposeCharacterBackward", ["ctrl+t"], "ctrl+t", "transpose character backward")
-    _add(m, "SelectCharacterForward", ["shift+right"], "shift+right", "select character forward")
-    _add(m, "SelectCharacterBackward", ["shift+left"], "shift+left", "select character backward")
-    _add(m, "SelectWordForward", ["ctrl+shift+right", "alt+shift+right", "alt+shift+f"], "alt+shift+right", "select word forward")
-    _add(m, "SelectWordBackward", ["ctrl+shift+left", "alt+shift+left", "alt+shift+b"], "alt+shift+left", "select word backward")
+    _add(
+        m,
+        "TransposeCharacterBackward",
+        ["ctrl+t"],
+        "ctrl+t",
+        "transpose character backward",
+    )
+    _add(
+        m,
+        "SelectCharacterForward",
+        ["shift+right"],
+        "shift+right",
+        "select character forward",
+    )
+    _add(
+        m,
+        "SelectCharacterBackward",
+        ["shift+left"],
+        "shift+left",
+        "select character backward",
+    )
+    _add(
+        m,
+        "SelectWordForward",
+        ["ctrl+shift+right", "alt+shift+right", "alt+shift+f"],
+        "alt+shift+right",
+        "select word forward",
+    )
+    _add(
+        m,
+        "SelectWordBackward",
+        ["ctrl+shift+left", "alt+shift+left", "alt+shift+b"],
+        "alt+shift+left",
+        "select word backward",
+    )
     _add(m, "SelectLineUp", ["shift+up"], "shift+up", "select line up")
     _add(m, "SelectLineDown", ["shift+down"], "shift+down", "select line down")
     _add(m, "SelectAll", ["ctrl+g"], "ctrl+g", "select all")

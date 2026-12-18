@@ -133,7 +133,9 @@ def test_rt_116_write_wakes_parked_renderer() raises:
 
 
 def _golden(rel: String) raises -> String:
-    with open("tests/goldens/bubbletea/upstream/testdata/TestClearMsg/" + rel, "r") as f:
+    with open(
+        "tests/goldens/bubbletea/upstream/testdata/TestClearMsg/" + rel, "r"
+    ) as f:
         return f.read()
 
 

@@ -43,7 +43,8 @@ def test_usage_error_sniffing() raises:
 
 
 def test_cli_023_024_versions() raises:
-    """CLI-022, CLI-023, CLI-024: commit suffix needs >= 7 chars; build info fallback."""
+    """CLI-022, CLI-023, CLI-024: commit suffix needs >= 7 chars; build info fallback.
+    """
     assert_equal(resolve_version("v1.2.3", "abcdef1", "", ""), "v1.2.3 (abcdef1)")
     assert_equal(resolve_version("v1.2.3", "aaabbb", "", ""), "v1.2.3")
     assert_equal(

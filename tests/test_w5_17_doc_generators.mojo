@@ -536,7 +536,9 @@ def test_COB_394_yaml_emitter_rules() raises:
     assert_true(y.find("example: |4-").or_else(-1) >= 0)
     assert_true(y.find("      rich --mode=fast file.txt").or_else(-1) >= 0)
     # forceMultiLine'd usage renders as clip `|`
-    assert_true(y.find("      usage: |\n        a very long usage string").or_else(-1) >= 0)
+    assert_true(
+        y.find("      usage: |\n        a very long usage string").or_else(-1) >= 0
+    )
 
 
 # ---------------------------------------------------------------------------

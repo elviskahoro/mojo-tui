@@ -136,7 +136,8 @@ echo 'foo' |
 
 
 def test_cli_147_153_examples() raises:
-    """CLI-147, CLI-150, CLI-151, CLI-152, CLI-153: shared block width, truncation, continuation indent."""
+    """CLI-147, CLI-150, CLI-151, CLI-152, CLI-153: shared block width, truncation, continuation indent.
+    """
     var m = HelpModel("example")
     m.description = "Short help"
     m.has_available_subs = True

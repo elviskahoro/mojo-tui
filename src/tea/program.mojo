@@ -47,7 +47,16 @@ from std.time import sleep
 from std.utils import Variant
 
 from tui.tea.ticker import FrameTicker
-from tui.tea.cmd import Cmd, NoCmd, EmitCmd, TickCmd, EveryCmd, QuitCmd, GroupCmd, EndCmd
+from tui.tea.cmd import (
+    Cmd,
+    NoCmd,
+    EmitCmd,
+    TickCmd,
+    EveryCmd,
+    QuitCmd,
+    GroupCmd,
+    EndCmd,
+)
 from tui.tea.error import (
     RunError,
     RunResult,

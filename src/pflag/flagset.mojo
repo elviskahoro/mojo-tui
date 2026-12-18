@@ -1129,7 +1129,9 @@ struct FlagSet:
         var err = self._parse_args[False](arguments, _unused_cb)
         return self._handle_parse_result(err^)
 
-    def parse_all[CbT: def(FlagRef, String) raises -> None](mut self, arguments: List[String], cb: CbT) raises -> Optional[FlagError]:
+    def parse_all[
+        CbT: def(FlagRef, String) raises -> None
+    ](mut self, arguments: List[String], cb: CbT) raises -> Optional[FlagError]:
         """`ParseAll(arguments, fn)` (FLG-150..FLG-152): tokenizes exactly
         like `parse`, but each occurrence calls `cb(flag, value_text)`
         instead of `set` — nothing is marked changed, no FLG-045 warning
@@ -1164,7 +1166,9 @@ struct FlagSet:
         _exit_process(2)
         return Optional[FlagError](None)  # unreachable; exit() never returns
 
-    def _parse_args[is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None](mut self, arguments: List[String], cb: CbT) raises -> Optional[FlagError]:
+    def _parse_args[
+        is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None
+    ](mut self, arguments: List[String], cb: CbT) raises -> Optional[FlagError]:
         """Upstream `parseArgs`: the shared token loop (FLG-080..FLG-086).
         `pos` is the index of the next unread token."""
         var n = len(arguments)
@@ -1220,9 +1224,11 @@ struct FlagSet:
                 return err^  # FLG-086: parsing stops at the first error.
         return Optional[FlagError](None)
 
-    def _parse_long_arg[is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None](mut self, s: String, arguments: List[String], base_pos: Int, cb: CbT) raises -> Tuple[
-        Int, Optional[FlagError]
-    ]:
+    def _parse_long_arg[
+        is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None
+    ](
+        mut self, s: String, arguments: List[String], base_pos: Int, cb: CbT
+    ) raises -> Tuple[Int, Optional[FlagError]]:
         """Upstream `parseLongArg` (FLG-090..FLG-097). Returns
         (next position, error)."""
         var n = len(arguments)
@@ -1298,9 +1304,11 @@ struct FlagSet:
             return (pos, aerr^)  # FLG-097: the failure path ran inside.
         return (pos, Optional[FlagError](None))
 
-    def _parse_short_arg[is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None](mut self, s: String, arguments: List[String], base_pos: Int, cb: CbT) raises -> Tuple[
-        Int, Optional[FlagError]
-    ]:
+    def _parse_short_arg[
+        is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None
+    ](
+        mut self, s: String, arguments: List[String], base_pos: Int, cb: CbT
+    ) raises -> Tuple[Int, Optional[FlagError]]:
         """Upstream `parseShortArg` (FLG-100..FLG-109, FLG-125, FLG-126):
         walk the cluster left to right. Under PASS with interspersed on,
         unknown letters accumulate into one '-letters' token that is
@@ -1315,7 +1323,8 @@ struct FlagSet:
             var out_pos: Int = base_pos
             var err: Optional[FlagError] = Optional[FlagError](None)
             var triple = self._parse_single_short_arg[is_parse_all](
-                s, idx, arguments, base_pos, cb)
+                s, idx, arguments, base_pos, cb
+            )
             out_idx = triple[0]
             out_pos = triple[1]
             err = triple[2].copy()
@@ -1340,8 +1349,11 @@ struct FlagSet:
             return (a_pos, Optional[FlagError](FlagError.pass_bookkeeping(pass_buf)))
         return (a_pos, Optional[FlagError](None))
 
-    def _parse_single_short_arg[is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None](
-        mut self, s: String, idx: Int, arguments: List[String], base_pos: Int, cb: CbT) raises -> Tuple[Int, Int, Optional[FlagError]]:
+    def _parse_single_short_arg[
+        is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None
+    ](
+        mut self, s: String, idx: Int, arguments: List[String], base_pos: Int, cb: CbT
+    ) raises -> Tuple[Int, Int, Optional[FlagError]]:
         """Upstream `parseSingleShortArg` for the letter at `s[idx]`.
         Returns (next letter index, next token position, error).
 
@@ -1480,7 +1492,11 @@ struct FlagSet:
             return (out_idx, out_pos, aerr^)
         return (out_idx, out_pos, Optional[FlagError](None))
 
-    def _apply_value[is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None](mut self, fr: FlagRef, name: String, value: String, cb: CbT) raises -> Optional[FlagError]:
+    def _apply_value[
+        is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None
+    ](mut self, fr: FlagRef, name: String, value: String, cb: CbT) raises -> Optional[
+        FlagError
+    ]:
         """Upstream's `parseFunc` step: apply a value to a found flag.
 
         parse: `set(name, value)` with the name as it must appear in the

@@ -42,9 +42,7 @@ def test_cli_025_build_info_from_defines() raises:
     else:
         assert_equal(s.build_version, "")
         assert_equal(s.build_commit, "")
-        assert_equal(
-            _version_out(s), "simple version unknown (built from source)\n"
-        )
+        assert_equal(_version_out(s), "simple version unknown (built from source)\n")
 
 
 def main() raises:

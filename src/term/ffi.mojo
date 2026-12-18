@@ -182,7 +182,7 @@ def is_tty(fd: Int32) -> Bool:
 
 def fd_close(fd: Int32):
     """close(2); errors are ignored (best-effort teardown paths)."""
-    _ = external_call["close", Int](c_int(fd))
+    _ = external_call["close", c_int](c_int(fd))
 
 
 def fd_read(fd: Int32, buf: VoidPtr, count: Int) -> Int:

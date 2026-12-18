@@ -178,12 +178,7 @@ def render_error_with(message: String, width: Int, p: Painter, usage: Bool) -> S
     var text = title_first_word(message + ".").replace("\t", "    ")
     var inner = width - 4
     var out = (
-        String(" ") * 10
-        + "\n  "
-        + p.error_header()
-        + " \n"
-        + String(" ") * 10
-        + "\n"
+        String(" ") * 10 + "\n  " + p.error_header() + " \n" + String(" ") * 10 + "\n"
     )
     for raw in text.split("\n"):
         if inner <= 0:

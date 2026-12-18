@@ -135,21 +135,15 @@ struct Styles(Copyable, Movable):
         self.flag_description = _fg(s.get("description")).transform(title_first)
         self.flag_default = _fg(s.get("flag_default"))
         var cb = s.get("codeblock")
-        self.codeblock_base = (
-            _bg_fg(cb, s.get("base")).margin_left(2).padding(1, 2)
-        )
+        self.codeblock_base = _bg_fg(cb, s.get("base")).margin_left(2).padding(1, 2)
         self.codeblock_text = _bg(cb)
         self.codeblock_comment = _bg_fg(cb, s.get("comment"))
         self.codeblock_program_name = _bg_fg(cb, s.get("program"))
         self.codeblock_program_command = _bg_fg(cb, s.get("command"))
         self.codeblock_program_flag = _bg_fg(cb, s.get("flag"))
         self.codeblock_program_argument = _bg_fg(cb, s.get("argument"))
-        self.codeblock_program_dimmed_argument = _bg_fg(
-            cb, s.get("dimmed_argument")
-        )
-        self.codeblock_program_quoted_string = _bg_fg(
-            cb, s.get("quoted_string")
-        )
+        self.codeblock_program_dimmed_argument = _bg_fg(cb, s.get("dimmed_argument"))
+        self.codeblock_program_quoted_string = _bg_fg(cb, s.get("quoted_string"))
         self.program_name = _fg(s.get("program"))
         self.program_command = _fg(s.get("command"))
         self.program_flag = _fg(s.get("flag"))
@@ -157,9 +151,7 @@ struct Styles(Copyable, Movable):
         self.program_dimmed_argument = _fg(s.get("dimmed_argument"))
         self.program_quoted_string = _fg(s.get("quoted_string"))
         self.span = _bg(cb)
-        self.error_text = (
-            Style().margin_left(2).width(width - 4).transform(title_first)
-        )
+        self.error_text = Style().margin_left(2).width(width - 4).transform(title_first)
         self.error_header = (
             _bg_fg(s.get("error_header_bg"), s.get("error_header_fg"))
             .bold(True)

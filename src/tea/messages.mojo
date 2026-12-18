@@ -369,9 +369,7 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
 
     @staticmethod
     def mouse(x: Int, y: Int, button: Int, action: Int) -> Msg[Self.A]:
-        return Msg[Self.A](
-            SystemMsg(MouseMsg(x=x, y=y, button=button, action=action))
-        )
+        return Msg[Self.A](SystemMsg(MouseMsg(x=x, y=y, button=button, action=action)))
 
     @staticmethod
     def cursor_position(x: Int, y: Int) -> Msg[Self.A]:
@@ -413,9 +411,7 @@ struct Msg[A: Copyable & Deinitable](Copyable, Movable):
 
     @staticmethod
     def program_status_support(supported: Bool) -> Msg[Self.A]:
-        return Msg[Self.A](
-            SystemMsg(ProgramStatusSupportMsg(supported=supported))
-        )
+        return Msg[Self.A](SystemMsg(ProgramStatusSupportMsg(supported=supported)))
 
     @staticmethod
     def env(var environ: List[String]) -> Msg[Self.A]:

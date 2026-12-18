@@ -121,9 +121,7 @@ struct HuhSpinner(Copyable, Movable):
         state; empty means still live)."""
         return has_context and not has_action and context_error == ""
 
-    def finish_blocked(
-        self, mut out: String, cancel_error: String
-    ) raises -> String:
+    def finish_blocked(self, mut out: String, cancel_error: String) raises -> String:
         """FORM-234: the context was cancelled while the accessible run was
         blocked: the static line was written and the cancellation is
         returned."""

@@ -15,7 +15,9 @@ from tui.tone import render_guide
 
 
 def _golden(bg: String, profile: String) raises -> String:
-    with open("tests/goldens/tone/cli/guide." + bg + "." + profile + ".golden", "r") as f:
+    with open(
+        "tests/goldens/tone/cli/guide." + bg + "." + profile + ".golden", "r"
+    ) as f:
         return f.read()
 
 

@@ -24,9 +24,7 @@ def _hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
     pass
 
 
-def _ferr(
-    tag: String, inv: Invocation[NoState], err: CobraError
-) raises -> CobraError:
+def _ferr(tag: String, inv: Invocation[NoState], err: CobraError) raises -> CobraError:
     return err
 
 
@@ -131,7 +129,7 @@ def test_cob_180_renderer_vs_template_blank_long() raises:
     w["B"] = "b"
     assert_equal(render("{{with .A}}x{{else}}no{{end}}", w), "no")
     assert_equal(render("{{if (and .B (not .A))}}y{{end}}", w), "y")
-    assert_equal(render("{{with .B}}{{printf \"v %s!\" .}}{{end}}", w), "v b!")
+    assert_equal(render('{{with .B}}{{printf "v %s!" .}}{{end}}', w), "v b!")
 
 
 def test_cob_268_default_completion_cmd() raises:
@@ -190,7 +188,9 @@ def test_cob_265_descriptions_follow_the_no_descriptions_flag() raises:
     var t3 = CommandTree[NoState](_runnable("root"), NoState())
     _ = t3.add_command(t3.root(), _runnable("real"))
     t3.init_default_completion_cmd(t3.root(), List[String]())
-    assert_true("__completeNoDesc" in _run(t3, ["completion", "bash", "--no-descriptions"]))
+    assert_true(
+        "__completeNoDesc" in _run(t3, ["completion", "bash", "--no-descriptions"])
+    )
     var t4 = CommandTree[NoState](_runnable("root"), NoState())
     _ = t4.add_command(t4.root(), _runnable("real"))
     t4.init_default_completion_cmd(t4.root(), List[String]())
@@ -261,9 +261,7 @@ def test_cob_323_active_help() raises:
     _ = t.flags(fid)[].string("mode", "", "mode")
     t.register_flag_completion(fid, "mode", "fixed|4|_activeHelp_ flag help")
     _ = unsetenv("COBRA_ACTIVE_HELP")
-    assert_equal(
-        _complete(t, ["alone", ""]), "_activeHelp_ choose a mode\n:4\n"
-    )
+    assert_equal(_complete(t, ["alone", ""]), "_activeHelp_ choose a mode\n:4\n")
     assert_equal(_complete(t, ["both", ""]), "one\ntwo\n_activeHelp_ pick\n:4\n")
     assert_equal(
         _complete(t, ["multi", ""]), "_activeHelp_ first\n_activeHelp_ second\n:4\n"

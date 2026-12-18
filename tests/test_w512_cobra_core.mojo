@@ -1294,7 +1294,8 @@ def test_COB_236_child_sees_root_context() raises:
         _fx_init_fin(tag, state)
 
     var err = tree.execute_context(
-        Context().with_value("k", "root-ctx"), hook, ferr, fin)
+        Context().with_value("k", "root-ctx"), hook, ferr, fin
+    )
     assert_true(err == None)
     assert_equal(seen, "root-ctx")
 

@@ -43,7 +43,8 @@ def _run(
 
 
 def test_cli_020_021_version() raises:
-    """CLI-020, CLI-021, CLI-022, CLI-023, CLI-024: explicit, commit and no-version outputs."""
+    """CLI-020, CLI-021, CLI-022, CLI-023, CLI-024: explicit, commit and no-version outputs.
+    """
     var o = String()
     var e = String()
     var s = Settings()

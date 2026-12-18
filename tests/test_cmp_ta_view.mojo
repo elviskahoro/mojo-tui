@@ -313,7 +313,9 @@ def test_cmp_ta_048_selection_default_style() raises:
     for _ in range(3):
         t.update_key("shift+right")
     assert_equal(t.view_styled(), _golden("selection_default_style.golden"))
-    assert_equal(strip(t.view_styled()), _golden("selection_default_style.plain.golden"))
+    assert_equal(
+        strip(t.view_styled()), _golden("selection_default_style.plain.golden")
+    )
 
 
 def test_cmp_ta_048_selection_explicit_styles() raises:

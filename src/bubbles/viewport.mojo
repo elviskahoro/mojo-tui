@@ -135,9 +135,7 @@ struct _Highlight(Copyable, Movable):
         return Tuple(self.line_start, 0, 0)
 
 
-def _parse_matches(
-    content: String, matches: List[Tuple[Int, Int]]
-) -> List[_Highlight]:
+def _parse_matches(content: String, matches: List[Tuple[Int, Int]]) -> List[_Highlight]:
     """CMP-VP-033: byte ranges into `content` to per-line cell ranges."""
     var out = List[_Highlight]()
     if len(matches) == 0:

@@ -43,12 +43,8 @@ def test_form_171_picker_with_theme() raises:
     var t = theme_named("dracula", True)
     fp.with_theme(Optional(t.focused.copy()))
     assert_true(fp.themed)
-    assert_equal(
-        fp.st_dir.render("d"), t.focused.directory.render("d")
-    )
-    assert_equal(
-        fp.st_selected.render("s"), t.focused.selected_option.render("s")
-    )
+    assert_equal(fp.st_dir.render("d"), t.focused.directory.render("d"))
+    assert_equal(fp.st_selected.render("s"), t.focused.selected_option.render("s"))
     assert_equal(
         fp.st_permission.render("p"), t.focused.text_input.placeholder.render("p")
     )

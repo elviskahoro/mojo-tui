@@ -108,7 +108,9 @@ struct Styles(Copyable, Movable):
             .width(FILE_SIZE_WIDTH)
             .align_horizontal(RIGHT)
         )
-        self.empty_directory = Style().foreground(color("240")).padding_left(PADDING_LEFT)
+        self.empty_directory = (
+            Style().foreground(color("240")).padding_left(PADDING_LEFT)
+        )
 
 
 from tui.style.style import RIGHT

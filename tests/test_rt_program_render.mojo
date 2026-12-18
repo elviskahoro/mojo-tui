@@ -79,8 +79,14 @@ def _update(mut m: Model, var msg: Msg[AppMsg]) raises -> Cmd[AppMsg]:
     elif msg.is_mouse():
         var mm = msg^.take_system().unwrap[MouseMsg]()
         m.tags.append(
-            "mouse" + String(mm.x) + "," + String(mm.y) + "b" + String(mm.button)
-            + "a" + String(mm.action)
+            "mouse"
+            + String(mm.x)
+            + ","
+            + String(mm.y)
+            + "b"
+            + String(mm.button)
+            + "a"
+            + String(mm.action)
         )
     elif msg.is_cursor_position():
         m.tags.append("cursorpos")
@@ -103,9 +109,7 @@ def _update(mut m: Model, var msg: Msg[AppMsg]) raises -> Cmd[AppMsg]:
     elif msg.is_capability():
         m.tags.append("cap:" + msg^.take_system().unwrap[CapabilityMsg]().content)
     elif msg.is_terminal_version():
-        m.tags.append(
-            "ver:" + msg^.take_system().unwrap[TerminalVersionMsg]().name
-        )
+        m.tags.append("ver:" + msg^.take_system().unwrap[TerminalVersionMsg]().name)
     elif msg.is_program_status_support():
         var c = msg^.take_system().unwrap[ProgramStatusSupportMsg]()
         m.tags.append("status:" + String(c.supported))
@@ -121,9 +125,7 @@ def _view(m: Model) raises -> String:
     return "\x1b[31mred" + String(len(m.tags))
 
 
-def _run(
-    events: List[InputEvent], profile: Int
-) raises -> Tuple[String, List[String]]:
+def _run(events: List[InputEvent], profile: Int) raises -> Tuple[String, List[String]]:
     var texts = List[String]()
     var r = _run_full(events, profile, texts, 0, False)
     return (r[0].copy(), r[1].copy())
@@ -344,10 +346,11 @@ def test_rt_116_activity_wakes_parked_ticker_in_loop() raises:
     var log = _joined(r[2])
     assert_true("ticker-park," in log, log)
     assert_true("ticker-resume," in log, log)
-    assert_true(log.find("ticker-park,").or_else(-1) < log.find("ticker-resume,").or_else(-1), log)
+    assert_true(
+        log.find("ticker-park,").or_else(-1) < log.find("ticker-resume,").or_else(-1),
+        log,
+    )
     assert_true("paste:late," in _joined(r[1]), "message still delivered")
-
-
 
 
 def test_rt_116_cmd_leaf_query_and_raw_commands() raises:

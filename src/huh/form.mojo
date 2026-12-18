@@ -550,9 +550,8 @@ struct Form(Movable):
                 var kind = self.groups[gi][fi].kind
                 if kind == FF_MULTI:
                     # MultiSelect.WithHeight always sets the viewport.
-                    var mh = (
-                        (1 if self.groups[gi][fi].title != "" else 0)
-                        + (1 if self.groups[gi][fi].description != "" else 0)
+                    var mh = (1 if self.groups[gi][fi].title != "" else 0) + (
+                        1 if self.groups[gi][fi].description != "" else 0
                     )
                     self.groups[gi][fi].multi.height = max(1, vh - mh)
                     continue
@@ -1308,7 +1307,11 @@ struct Form(Movable):
                 _ = self.groups[gi][fi].text.backspace()
             elif k == "left" or k == "right" or k == "home" or k == "end":
                 pass  # cursor movement is not modelled
-            elif kind == FF_INPUT and self.keymap.get("Input", "AcceptSuggestion").matches(k):  # FORM-090
+            elif kind == FF_INPUT and self.keymap.get(
+                "Input", "AcceptSuggestion"
+            ).matches(
+                k
+            ):  # FORM-090
                 var sug = self._suggestion_for(self.groups[gi][fi])
                 if sug != "":
                     self.groups[gi][fi].text.value = sug

@@ -699,7 +699,9 @@ struct CommandTree[S: AppState](Movable):
             useline = use
         if np[].cmd.disable_flags_in_use_line:
             return useline
-        if self.has_available_flags(id) and not (useline.find("[flags]").or_else(-1) >= 0):
+        if self.has_available_flags(id) and not (
+            useline.find("[flags]").or_else(-1) >= 0
+        ):
             useline += " [flags]"
         return useline
 
@@ -752,7 +754,9 @@ struct CommandTree[S: AppState](Movable):
                 return cur
             cur = np[].parent
 
-    def visit_parents[CbT: def(CommandId) raises -> None](mut self, id: CommandId, cb: CbT) raises:
+    def visit_parents[
+        CbT: def(CommandId) raises -> None
+    ](mut self, id: CommandId, cb: CbT) raises:
         """COB-035: nearest parent first."""
         var cur = id
         while True:
@@ -1347,7 +1351,11 @@ struct CommandTree[S: AppState](Movable):
             raise Error(err.value().message())
 
     def _annotate(
-        mut self, fs: ArcPointer[FlagSet], name: String, key: String, values: List[String]
+        mut self,
+        fs: ArcPointer[FlagSet],
+        name: String,
+        key: String,
+        values: List[String],
     ) raises:
         var err = fs[].set_annotation(name, key, values.copy())
         if err != None:
@@ -1999,7 +2007,9 @@ struct CommandTree[S: AppState](Movable):
                         next_word = rest[0]
                     consume = self._long_consumes_next(id, name, next_word, has_next)
             elif (
-                sb == 2 and p[unsafe_offset=0] == UInt8(ord("-")) and s.find("=").or_else(-1) == -1
+                sb == 2
+                and p[unsafe_offset=0] == UInt8(ord("-"))
+                and s.find("=").or_else(-1) == -1
             ):
                 var letter = String(s[byte=1:2])
                 var next_word = String()
@@ -2045,7 +2055,9 @@ struct CommandTree[S: AppState](Movable):
                         next_word2 = args[pos + 1]
                     consume = self._long_consumes_next(id, name, next_word2, has_next2)
             elif (
-                sb == 2 and p[unsafe_offset=0] == UInt8(ord("-")) and s.find("=").or_else(-1) == -1
+                sb == 2
+                and p[unsafe_offset=0] == UInt8(ord("-"))
+                and s.find("=").or_else(-1) == -1
             ):
                 var letter = String(s[byte=1:2])
                 var next_word = String()
@@ -2200,7 +2212,9 @@ struct CommandTree[S: AppState](Movable):
             raise Error(err[].message)
         return bb.text()
 
-    def usage[HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None](mut self, id: CommandId, hook_fn: HookFnT) raises -> Optional[CobraError]:
+    def usage[
+        HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None
+    ](mut self, id: CommandId, hook_fn: HookFnT) raises -> Optional[CobraError]:
         """COB-171: the nearest custom usage function, else the default
         renderer; output goes to OutOrStderr."""
         var tag = String()
@@ -2363,7 +2377,11 @@ struct CommandTree[S: AppState](Movable):
         w.write("\n")
         return Optional[CobraError](None)
 
-    def help[HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None](mut self, id: CommandId, args: List[String], hook_fn: HookFnT) raises -> Optional[CobraError]:
+    def help[
+        HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None
+    ](mut self, id: CommandId, args: List[String], hook_fn: HookFnT) raises -> Optional[
+        CobraError
+    ]:
         """COB-170: the nearest custom help function, else the default
         renderer; output goes to OutOrStdout."""
         var tag = String()
@@ -3060,16 +3078,24 @@ struct CommandTree[S: AppState](Movable):
 
     # -- execution (COB-040..COB-051) -----------------------------------------
 
-    def execute[HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None, FlagErrFnT: def(
-            String, Invocation[Self.S], CobraError
-        ) raises -> CobraError, InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None](mut self, hook_fn: HookFnT, flag_err_fn: FlagErrFnT, init_fin_fn: InitFinFnT) raises -> Optional[CobraError]:
+    def execute[
+        HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None,
+        FlagErrFnT: def(String, Invocation[Self.S], CobraError) raises -> CobraError,
+        InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None,
+    ](
+        mut self, hook_fn: HookFnT, flag_err_fn: FlagErrFnT, init_fin_fn: InitFinFnT
+    ) raises -> Optional[CobraError]:
         """COB-040: `execute` = `execute_c` discarding the command."""
         var res = self.execute_c(hook_fn, flag_err_fn, init_fin_fn)
         return res.error
 
-    def execute_c[HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None, FlagErrFnT: def(
-            String, Invocation[Self.S], CobraError
-        ) raises -> CobraError, InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None](mut self, hook_fn: HookFnT, flag_err_fn: FlagErrFnT, init_fin_fn: InitFinFnT) raises -> ExecResult:
+    def execute_c[
+        HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None,
+        FlagErrFnT: def(String, Invocation[Self.S], CobraError) raises -> CobraError,
+        InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None,
+    ](
+        mut self, hook_fn: HookFnT, flag_err_fn: FlagErrFnT, init_fin_fn: InitFinFnT
+    ) raises -> ExecResult:
         """COB-040..COB-048, from the tree root."""
         var start = self.root()
         if not self.valid(start):
@@ -3084,9 +3110,17 @@ struct CommandTree[S: AppState](Movable):
             )
         return self._execute_root(start, hook_fn, flag_err_fn, init_fin_fn)
 
-    def execute_c_from[HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None, FlagErrFnT: def(
-            String, Invocation[Self.S], CobraError
-        ) raises -> CobraError, InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None](mut self, id: CommandId, hook_fn: HookFnT, flag_err_fn: FlagErrFnT, init_fin_fn: InitFinFnT) raises -> ExecResult:
+    def execute_c_from[
+        HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None,
+        FlagErrFnT: def(String, Invocation[Self.S], CobraError) raises -> CobraError,
+        InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None,
+    ](
+        mut self,
+        id: CommandId,
+        hook_fn: HookFnT,
+        flag_err_fn: FlagErrFnT,
+        init_fin_fn: InitFinFnT,
+    ) raises -> ExecResult:
         """COB-041: execute on a non-root command — set that command's
         context to background if it has none, then run from the root.
         COB-051: an invalid id is Go's nil command."""
@@ -3105,9 +3139,17 @@ struct CommandTree[S: AppState](Movable):
             np[].ctx = Optional[Context](Context.background())
         return self._execute_root(self.root(), hook_fn, flag_err_fn, init_fin_fn)
 
-    def _execute_root[HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None, FlagErrFnT: def(
-            String, Invocation[Self.S], CobraError
-        ) raises -> CobraError, InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None](mut self, start: CommandId, hook_fn: HookFnT, flag_err_fn: FlagErrFnT, init_fin_fn: InitFinFnT) raises -> ExecResult:
+    def _execute_root[
+        HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None,
+        FlagErrFnT: def(String, Invocation[Self.S], CobraError) raises -> CobraError,
+        InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None,
+    ](
+        mut self,
+        start: CommandId,
+        hook_fn: HookFnT,
+        flag_err_fn: FlagErrFnT,
+        init_fin_fn: InitFinFnT,
+    ) raises -> ExecResult:
         """COB-040..COB-048: the ExecuteC sequence on the root."""
         var sp = self.node(start)
         if sp[].ctx == None:
@@ -3180,7 +3222,8 @@ struct CommandTree[S: AppState](Movable):
             tp[].ctx = Optional[Context]((root_ctx_holder[].ctx)[].copy())
 
         var err = self._execute_cmd(
-            target, flags_args, args.copy(), hook_fn, flag_err_fn, init_fin_fn)
+            target, flags_args, args.copy(), hook_fn, flag_err_fn, init_fin_fn
+        )
 
         if err != None:
             # COB-046: always show help when requested, regardless of
@@ -3201,26 +3244,51 @@ struct CommandTree[S: AppState](Movable):
                 self.println(start, self.usage_string(target))
         return ExecResult(target, err)
 
-    def execute_context[HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None, FlagErrFnT: def(
-            String, Invocation[Self.S], CobraError
-        ) raises -> CobraError, InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None](mut self, ctx: Context, hook_fn: HookFnT, flag_err_fn: FlagErrFnT, init_fin_fn: InitFinFnT) raises -> Optional[CobraError]:
+    def execute_context[
+        HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None,
+        FlagErrFnT: def(String, Invocation[Self.S], CobraError) raises -> CobraError,
+        InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None,
+    ](
+        mut self,
+        ctx: Context,
+        hook_fn: HookFnT,
+        flag_err_fn: FlagErrFnT,
+        init_fin_fn: InitFinFnT,
+    ) raises -> Optional[CobraError]:
         """COB-040: set the root's context (overwriting one set by
         `set_context`) then run `execute`."""
         var rp = self.node(self.root())
         rp[].ctx = Optional[Context](ctx.copy())
         return self.execute(hook_fn, flag_err_fn, init_fin_fn)
 
-    def execute_context_c[HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None, FlagErrFnT: def(
-            String, Invocation[Self.S], CobraError
-        ) raises -> CobraError, InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None](mut self, ctx: Context, hook_fn: HookFnT, flag_err_fn: FlagErrFnT, init_fin_fn: InitFinFnT) raises -> ExecResult:
+    def execute_context_c[
+        HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None,
+        FlagErrFnT: def(String, Invocation[Self.S], CobraError) raises -> CobraError,
+        InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None,
+    ](
+        mut self,
+        ctx: Context,
+        hook_fn: HookFnT,
+        flag_err_fn: FlagErrFnT,
+        init_fin_fn: InitFinFnT,
+    ) raises -> ExecResult:
         var rp = self.node(self.root())
         rp[].ctx = Optional[Context](ctx.copy())
         return self.execute_c(hook_fn, flag_err_fn, init_fin_fn)
 
-    def _execute_cmd[HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None, FlagErrFnT: def(
-            String, Invocation[Self.S], CobraError
-        ) raises -> CobraError, InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None](
-        mut self, id: CommandId, a: List[String], orig_args: List[String], hook_fn: HookFnT, flag_err_fn: FlagErrFnT, init_fin_fn: InitFinFnT) raises -> Optional[CobraError]:
+    def _execute_cmd[
+        HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None,
+        FlagErrFnT: def(String, Invocation[Self.S], CobraError) raises -> CobraError,
+        InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None,
+    ](
+        mut self,
+        id: CommandId,
+        a: List[String],
+        orig_args: List[String],
+        hook_fn: HookFnT,
+        flag_err_fn: FlagErrFnT,
+        init_fin_fn: InitFinFnT,
+    ) raises -> Optional[CobraError]:
         """COB-080..COB-096: the run chain."""
         var np = self.node(id)
 
@@ -3305,15 +3373,25 @@ struct CommandTree[S: AppState](Movable):
         for tag in self.config.initializers.copy():
             init_fin_fn(tag, self.state)
         var chain_err = self._run_chain(
-            id, a, orig_args, hook_fn, flag_err_fn, init_fin_fn)
+            id, a, orig_args, hook_fn, flag_err_fn, init_fin_fn
+        )
         for tag in self.config.finalizers.copy():
             init_fin_fn(tag, self.state)
         return chain_err
 
-    def _run_chain[HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None, FlagErrFnT: def(
-            String, Invocation[Self.S], CobraError
-        ) raises -> CobraError, InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None](
-        mut self, id: CommandId, a: List[String], orig_args: List[String], hook_fn: HookFnT, flag_err_fn: FlagErrFnT, init_fin_fn: InitFinFnT) raises -> Optional[CobraError]:
+    def _run_chain[
+        HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None,
+        FlagErrFnT: def(String, Invocation[Self.S], CobraError) raises -> CobraError,
+        InitFinFnT: def(String, ArcPointer[Self.S]) raises -> None,
+    ](
+        mut self,
+        id: CommandId,
+        a: List[String],
+        orig_args: List[String],
+        hook_fn: HookFnT,
+        flag_err_fn: FlagErrFnT,
+        init_fin_fn: InitFinFnT,
+    ) raises -> Optional[CobraError]:
         var np = self.node(id)
 
         # COB-087: parsed positionals, or the raw input with parsing
@@ -3436,7 +3514,9 @@ struct CommandTree[S: AppState](Movable):
                     break
         return Optional[CobraError](None)
 
-    def _run_help_command[HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None](mut self, id: CommandId, inv: Invocation[Self.S], hook_fn: HookFnT) raises:
+    def _run_help_command[
+        HookFnT: def(Int, String, mut Invocation[Self.S]) raises -> None
+    ](mut self, id: CommandId, inv: Invocation[Self.S], hook_fn: HookFnT) raises:
         """The default help command's run: find the topic, render its
         help (the `Unknown help topic` path is W5.14's to pin)."""
         var root = self.root_of(id)

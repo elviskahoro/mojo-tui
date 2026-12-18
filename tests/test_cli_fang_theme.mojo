@@ -78,7 +78,16 @@ def test_cli_105_make_styles() raises:
     assert_true(st.text.get_foreground() == color(sc.get("base")))
     assert_true(st.title.get_bold())
     assert_true(st.title.get_foreground() == color(sc.get("title")))
-    assert_equal(st.title.render("usage"), Style().foreground(color(sc.get("title"))).bold(True).padding(1, 0).margin(0, 2).transform(Transform(1)).render("usage"))
+    assert_equal(
+        st.title.render("usage"),
+        Style()
+        .foreground(color(sc.get("title")))
+        .bold(True)
+        .padding(1, 0)
+        .margin(0, 2)
+        .transform(Transform(1))
+        .render("usage"),
+    )
     assert_true("USAGE" in st.title.render("usage"))
     var pad = st.title.get_padding()
     assert_equal(pad[0], 1)
@@ -97,11 +106,18 @@ def test_cli_105_make_styles() raises:
     assert_equal(st.codeblock_base.get_padding_left(), 2)
     assert_true(st.codeblock_text.get_background() == color(sc.get("codeblock")))
     assert_true(st.codeblock_comment.get_foreground() == color(sc.get("comment")))
-    assert_true(st.codeblock_program_command.get_background() == color(sc.get("codeblock")))
-    assert_true(st.codeblock_program_command.get_foreground() == color(sc.get("command")))
+    assert_true(
+        st.codeblock_program_command.get_background() == color(sc.get("codeblock"))
+    )
+    assert_true(
+        st.codeblock_program_command.get_foreground() == color(sc.get("command"))
+    )
     # program styles: foreground only, no background
     assert_true(st.program_flag.get_foreground() == color(sc.get("flag")))
-    assert_true(st.program_flag.render("x") == Style().foreground(color(sc.get("flag"))).render("x"))
+    assert_true(
+        st.program_flag.render("x")
+        == Style().foreground(color(sc.get("flag"))).render("x")
+    )
     assert_true(st.span.get_background() == color(sc.get("codeblock")))
     # error text: margin-left 2, width W-4, title_first_word
     assert_equal(st.error_text.get_margin_left(), 2)

@@ -253,7 +253,9 @@ def test_form_219_title_or_description_alone_renders() raises:
             else:
                 f.description = "OnlyDesc"
             var v = _one(f^).view()
-            assert_true(v.find("OnlyTitle" if which == 0 else "OnlyDesc").or_else(-1) >= 0)
+            assert_true(
+                v.find("OnlyTitle" if which == 0 else "OnlyDesc").or_else(-1) >= 0
+            )
 
 
 # ---- options and select equality ---------------------------------------

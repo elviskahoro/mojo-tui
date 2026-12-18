@@ -54,7 +54,8 @@ def test_rt_103_capability_upgrades_profile() raises:
 
 
 def test_rt_111_115_query_sequences() raises:
-    """RT-111, RT-112, RT-113, RT-114, RT-115: the query bytes of tests/goldens/bubbletea/query."""
+    """RT-111, RT-112, RT-113, RT-114, RT-115: the query bytes of tests/goldens/bubbletea/query.
+    """
     assert_equal(request_background_color_seq(), "\x1b]11;?\x07")
     assert_equal(request_foreground_color_seq(), "\x1b]10;?\x07")
     assert_equal(request_cursor_color_seq(), "\x1b]12;?\x07")

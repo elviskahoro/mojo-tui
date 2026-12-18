@@ -6,7 +6,12 @@ user groups), FLAGS with shared column width, default suffix rules.
 Not yet: EXAMPLES, custom sections, multi-line descriptions, colour.
 """
 
-from tui.fang.paint import Painter, style_command_key, style_usage_line, style_example_line
+from tui.fang.paint import (
+    Painter,
+    style_command_key,
+    style_usage_line,
+    style_example_line,
+)
 from tui.fang.errors import _wrap_line, title_first_word
 from tui.term.cellwidth import cell_width
 
@@ -178,8 +183,12 @@ def _row(
         pkey = style_command_key(key, p)
     if not ("\n" in desc):
         return (
-            "    " + pkey + _spaces(space - cell_width(key)) + p.flag_desc(desc)
-            + p.flag_default(suffix) + "\n"
+            "    "
+            + pkey
+            + _spaces(space - cell_width(key))
+            + p.flag_desc(desc)
+            + p.flag_default(suffix)
+            + "\n"
         )
     # CLI-166: multi-line blocks are right-padded to the widest line and
     # continuation lines are indented to the description column.
@@ -318,9 +327,7 @@ def render_help_with(m: HelpModel, width: Int, p: Painter) -> String:
                 pieces.append(String(raw))
             for piece in pieces:
                 var ln = "  " + piece
-                out += (
-                    "  " + p.text_(piece) + _spaces(width - cell_width(ln)) + "\n"
-                )
+                out += "  " + p.text_(piece) + _spaces(width - cell_width(ln)) + "\n"
     # USAGE (+ EXAMPLES): one shared block width (CLI-147/150)
     var usage = usage_line(m.use, m.has_available_subs, m.has_flags)
     var ex = example_lines(m.examples) if m.examples != "" else List[String]()
@@ -337,7 +344,9 @@ def render_help_with(m: HelpModel, width: Int, p: Painter) -> String:
     var first_line = True
     for ul in _wrap_line(usage, cw):
         if p.on():
-            out += _block_row(style_usage_line(ul, first_line, p), cell_width(ul), cw, p)
+            out += _block_row(
+                style_usage_line(ul, first_line, p), cell_width(ul), cw, p
+            )
         else:
             out += _block_line(ul, cw)
         first_line = False

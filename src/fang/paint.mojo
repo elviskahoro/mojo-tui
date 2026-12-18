@@ -65,7 +65,9 @@ struct Painter(Copyable, Movable):
         self.codeblock_bg = codeblock_bg
         # Bare fg/bold title: margins and padding are layout, which the
         # plain renderer already produced.
-        self.title_style = styles.title.unset_padding().unset_margins().unset_transform()
+        self.title_style = (
+            styles.title.unset_padding().unset_margins().unset_transform()
+        )
         self.text = styles.text.copy()
         self.flag_desc_st = styles.flag_description.copy()
         self.flag_default_st = styles.flag_default.copy()

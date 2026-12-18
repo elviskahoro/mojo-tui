@@ -123,6 +123,7 @@ struct TreeBuilder(Movable):
     def size(self) -> Int:
         return len(self._nodes)
 
+
 struct TreeStyles(Copyable, Movable):
     """CMP-TREE-005/011 style set; every field defaults to an empty style."""
 
@@ -157,13 +158,14 @@ struct TreeStyles(Copyable, Movable):
         var subdued = ld(color("#9B9B9B"), color("#5C5C5C"))
         var s = TreeStyles()
         s.node = Style().foreground(ld(color("#9B9B9B"), color("#B0B0B0")))
-        s.selected_node = (
-            Style().foreground(ld(color("249"), color("212"))).bold(True)
-        )
+        s.selected_node = Style().foreground(ld(color("249"), color("212"))).bold(True)
         s.root_node = Style().foreground(color("#EE6FF8"))
         s.parent_node = Style().foreground(ld(color("90"), color("99")))
         s.cursor = (
-            Style().padding_right(1).foreground(ld(color("249"), color("212"))).bold(True)
+            Style()
+            .padding_right(1)
+            .foreground(ld(color("249"), color("212")))
+            .bold(True)
         )
         s.enumerator = Style().foreground(very_subdued)
         s.selected_enumerator = Style().foreground(very_subdued)

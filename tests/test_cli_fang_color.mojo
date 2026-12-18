@@ -10,7 +10,13 @@ from tui.fang.core import ColorScheme, default_color_scheme
 from tui.fang.errors import is_usage_failure, render_error, render_error_with
 from tui.fang.execute import Settings, execute
 from tui.fang.help import HelpModel, render_help, render_help_with
-from tui.fang.paint import Painter, make_painter, style_command_key, style_example_line, style_usage_line
+from tui.fang.paint import (
+    Painter,
+    make_painter,
+    style_command_key,
+    style_example_line,
+    style_usage_line,
+)
 from tui.fang.theme import Theme
 from tui.style.text import strip_ansi
 
@@ -63,15 +69,26 @@ def test_cli_154_example_highlighting() raises:
         'FOO=bar simple sub1 sub2 --k=v -x "a b" > out.txt \\', _names(), _paths(), p
     )
     var want = (
-        p.cb_flag("FOO=") + p.cb_argument("bar") + sp
-        + p.cb_name("simple") + sp
-        + p.cb_command("sub1") + sp
-        + p.cb_command("sub2") + sp
-        + p.cb_flag("--k=") + p.cb_argument("v") + sp
-        + p.cb_flag("-x") + sp
-        + p.cb_quoted('"a b"') + sp
-        + p.cb_dimmed(">") + sp
-        + p.cb_dimmed("out.txt") + sp
+        p.cb_flag("FOO=")
+        + p.cb_argument("bar")
+        + sp
+        + p.cb_name("simple")
+        + sp
+        + p.cb_command("sub1")
+        + sp
+        + p.cb_command("sub2")
+        + sp
+        + p.cb_flag("--k=")
+        + p.cb_argument("v")
+        + sp
+        + p.cb_flag("-x")
+        + sp
+        + p.cb_quoted('"a b"')
+        + sp
+        + p.cb_dimmed(">")
+        + sp
+        + p.cb_dimmed("out.txt")
+        + sp
         + p.cb_dimmed("\\")
     )
     assert_equal(got, want)
@@ -83,8 +100,13 @@ def test_cli_154_example_highlighting() raises:
     # an unknown word after the program is an argument; a pipe is dimmed
     assert_equal(
         style_example_line("simple nope | x", _names(), _paths(), p),
-        p.cb_name("simple") + sp + p.cb_argument("nope") + sp + p.cb_dimmed("|")
-        + sp + p.cb_argument("x"),
+        p.cb_name("simple")
+        + sp
+        + p.cb_argument("nope")
+        + sp
+        + p.cb_dimmed("|")
+        + sp
+        + p.cb_argument("x"),
     )
     # a continuation indent stays codeblock padding
     assert_equal(
@@ -186,10 +208,14 @@ def test_cli_194_usage_failure_by_kind_and_prefix() raises:
     assert_true(is_usage_failure(CobraError(ErrorKind.USAGE, "whatever")))
     # By kind, not prefix: a FLAG_PARSE error is not a usage error.
     assert_false(
-        is_usage_failure(CobraError(ErrorKind.FLAG_PARSE, "flag needs an argument: --x"))
+        is_usage_failure(
+            CobraError(ErrorKind.FLAG_PARSE, "flag needs an argument: --x")
+        )
     )
     assert_false(is_usage_failure(CobraError(ErrorKind.USER, "boom")))
-    assert_false(is_usage_failure(CobraError(ErrorKind.FLAG_PARSE, "bad flag syntax: ---x")))
+    assert_false(
+        is_usage_failure(CobraError(ErrorKind.FLAG_PARSE, "bad flag syntax: ---x"))
+    )
 
 
 def test_cli_144_usage_and_command_key_explicit_escapes() raises:
@@ -216,12 +242,8 @@ def test_cli_144_usage_and_command_key_explicit_escapes() raises:
         style_usage_line("simple sub1 sub2 [args] [--flags]", True, p),
         name + cmd + args + flags,
     )
-    assert_equal(
-        p.program_command("sub1"), "\x1b[38;2;255;121;208msub1" + reset
-    )
-    assert_equal(
-        p.cb_dimmed("[args]"), "\x1b[38;2;96;95;107" + bg + "[args]" + reset
-    )
+    assert_equal(p.program_command("sub1"), "\x1b[38;2;255;121;208msub1" + reset)
+    assert_equal(p.cb_dimmed("[args]"), "\x1b[38;2;96;95;107" + bg + "[args]" + reset)
 
 
 def test_cli_144_command_row_key_explicit_escapes() raises:
@@ -242,8 +264,18 @@ def test_cli_144_command_row_key_explicit_escapes() raises:
     var dim = "\x1b[38;2;96;95;107m"
     assert_equal(
         style_command_key("sub1 sub2 [command] [args] [--flags]", p),
-        cmd + "sub1 sub2" + reset + dim + " [command]" + reset
-        + dim + " [args]" + reset + dim + " [--flags]" + reset,
+        cmd
+        + "sub1 sub2"
+        + reset
+        + dim
+        + " [command]"
+        + reset
+        + dim
+        + " [args]"
+        + reset
+        + dim
+        + " [--flags]"
+        + reset,
     )
     assert_equal(style_command_key("run", p), cmd + "run" + reset)
     assert_equal(style_command_key("run [args]", Painter()), "run [args]")

@@ -142,7 +142,9 @@ def fang_width() -> Int:
         return 0
 
 
-def _help_hook[S: AppState, UserHookT: def(Int, String, mut Invocation[S]) raises -> None](slot: Int, tag: String, mut inv: Invocation[S], user_hook: UserHookT) raises:
+def _help_hook[
+    S: AppState, UserHookT: def(Int, String, mut Invocation[S]) raises -> None
+](slot: Int, tag: String, mut inv: Invocation[S], user_hook: UserHookT) raises:
     if slot == SLOT_HELP and tag.startswith(HELP_TAG_PREFIX):
         inv.out().write(String(tag[byte = HELP_TAG_PREFIX.byte_length() :]))
     elif slot == SLOT_RUN and tag.startswith(MAN_TAG_PREFIX):
@@ -175,9 +177,14 @@ def execute[
     return execute_with[S](tree, args, settings, _nop_hook[S])
 
 
-def execute_with[S: AppState, UserHookT: def(Int, String, mut Invocation[S]) raises -> None](mut tree: CommandTree[S], args: List[String], settings: Settings, user_hook: UserHookT) raises -> Optional[
-    CobraError
-]:
+def execute_with[
+    S: AppState, UserHookT: def(Int, String, mut Invocation[S]) raises -> None
+](
+    mut tree: CommandTree[S],
+    args: List[String],
+    settings: Settings,
+    user_hook: UserHookT,
+) raises -> Optional[CobraError]:
     """Run the tree like `fang.Execute`; returns the command error (after the
     styled error has been written to the root's stderr). `user_hook` handles
     the run/pre/post hook tags of the application's commands."""
@@ -233,7 +240,9 @@ def execute_with[S: AppState, UserHookT: def(Int, String, mut Invocation[S]) rai
         tree.set_help_fn_tag(
             id,
             HELP_TAG_PREFIX
-            + _finish(render_help_with(model, width, help_painter), settings, 1, help_painter),
+            + _finish(
+                render_help_with(model, width, help_painter), settings, 1, help_painter
+            ),
         )
     # The man page text is fixed at setup time; the date is a placeholder
     # (upstream uses time.Now()).
@@ -242,6 +251,7 @@ def execute_with[S: AppState, UserHookT: def(Int, String, mut Invocation[S]) rai
         if tree.name(cid) == "man":
             man_id = cid
     tree.node(man_id)[].cmd.hooks.run = MAN_TAG_PREFIX + render_man(tree)
+
     def help_hook(
         slot: Int, tag: String, mut inv: Invocation[S]
     ) raises {imm user_hook}:

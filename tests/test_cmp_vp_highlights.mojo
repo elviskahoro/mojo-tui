@@ -32,9 +32,11 @@ def _foo_matches() -> List[Tuple[Int, Int]]:
 
 def _viewport() raises -> Viewport:
     var v = Viewport(16, 3)
-    v.highlight_style = Style().background(color("#fce566")).foreground(color("#222222"))
-    v.selected_highlight_style = Style().background(color("#fd9353")).foreground(
-        color("#222222")
+    v.highlight_style = (
+        Style().background(color("#fce566")).foreground(color("#222222"))
+    )
+    v.selected_highlight_style = (
+        Style().background(color("#fd9353")).foreground(color("#222222"))
     )
     v.set_content(CONTENT)
     return v^
@@ -71,7 +73,7 @@ def test_cmp_vp_032_ignored_when_empty() raises:
     var v = _viewport()
     v.set_highlights(List[Tuple[Int, Int]]())
     v.highlight_next()
-    assert_equal(v.view().find("\x1b["), -1)
+    assert_equal(v.view().find("\x1b[").or_else(-1), -1)
     var e = Viewport(10, 2)
     e.set_highlights(_foo_matches())
     e.highlight_next()
@@ -121,8 +123,10 @@ def test_cmp_vp_031_size_no_frame() raises:
     )
     v.set_content_lines(lines)
     with open(
-        "tests/goldens/bubbles/upstream/viewport/testdata/TestSizing/"
-        "view-50x15-content-lines.golden",
+        (
+            "tests/goldens/bubbles/upstream/viewport/testdata/TestSizing/"
+            "view-50x15-content-lines.golden"
+        ),
         "r",
     ) as f:
         assert_equal(v.view(), f.read())
