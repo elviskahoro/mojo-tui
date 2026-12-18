@@ -26,6 +26,14 @@ on:
       if: ${{ event.github.pull_request.pull_request.base.ref == 'main' }}
       status-checks:
         name: test
+  # Refresh caches (and the tool-cache initial layer, 48h TTL) on RWX's schedule.
+  cache-rebuild:
+    init:
+      commit-sha: ${{ event.git.sha }}
+      branch: main
+      repository: https://github.com/elviskahoro/tui.git
+      event-type: push
+      before-sha: ""
   cli:
     init:
       commit-sha: ${{ event.git.sha }}
@@ -34,13 +42,16 @@ on:
       event-type: push
       before-sha: ""
 
+tool-cache:
+  vault: default
+
 base:
   image: ubuntu:26.04
-  config: rwx/base 1.2.1
+  config: rwx/base 1.2.4
 
 tasks:
   - key: code
-    call: git/clone 2.4.1
+    call: git/clone 2.4.2
     with:
       repository: ${{ init.repository }}
       ref: ${{ init.commit-sha }}
@@ -65,6 +76,7 @@ tasks:
     filter:
       - pixi.toml
       - pixi.lock
+    tool-cache: ci-tui-landscape-pixi-install
     run: pixi install --locked
 
   # The Mojo test files, sharded across 4 runners (scripts/test.sh deals the

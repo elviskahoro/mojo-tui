@@ -10,12 +10,12 @@ on:
 
 base:
   image: ubuntu:26.04
-  config: rwx/base 1.2.3
+  config: rwx/base 1.2.4
   arch: arm64
 
 tasks:
   - key: code
-    call: git/clone 2.4.1
+    call: git/clone 2.4.2
     with:
       repository: https://github.com/elviskahoro/mojo-tui.git
       ref: ${{ init.commit-sha }}
