@@ -87,7 +87,7 @@ def format_ints(fmt: String, a: Int, b: Int) raises -> String:
             elif zero:
                 body = sign + String("0") * pad + digits
             else:
-                body = String(" ") * pad + body
+                body = String(" ") * pad + body.copy()
         out += body
     if used != 2:
         raise Error("paginator: format must contain two %d verbs")

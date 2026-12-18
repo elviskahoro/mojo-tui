@@ -164,7 +164,7 @@ def _json_float(x: Float64, bits: Int) -> String:
         if es == "-" and e < 10:
             return sign + mant + "e-" + estr
         if e < 10:
-            estr = "0" + estr
+            estr = "0" + estr.copy()
         return sign + mant + "e" + es + estr
     var n = digits.byte_length()
     if dp <= 0:

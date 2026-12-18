@@ -543,24 +543,21 @@ def _run_exec_case_inner(c: ExecCase, fxs: List[Fixture]) raises:
     tree.set_err(tree.root(), errb)
     tree.set_args(tree.root(), c.argv.copy())
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
     var res = ExecResult(CommandId.none(), Optional[CobraError](None))
     var panic_msg = String()
     try:
-        res = tree.execute_c[hook, ferr, fin]()
+        res = tree.execute_c(hook, ferr, fin)
     except e:
         panic_msg = String(e)
     if c.panic != "":
@@ -922,17 +919,14 @@ def test_COB_028_is_available_command() raises:
     assert_true(not tree.is_available_command(man))
     tree.set_args(root, [String("man")])
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
@@ -940,7 +934,7 @@ def test_COB_028_is_available_command() raises:
     var errb = Sink.to_buffer()
     tree.set_out(root, outb)
     tree.set_err(root, errb)
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     assert_true(res.error == None)
     _want(outb.text(), "run: root man args=[]\n", "out", "man_hidden_runs")
     assert_equal(tree.command_path(res.command), "root man")
@@ -1087,11 +1081,10 @@ def test_COB_035_runnable_parent_root_visit() raises:
     assert_true(tree.root_of(sub) == root)
     var visited = List[Int]()
 
-    @__parameter
-    def record(c: CommandId) raises:
+    def record(c: CommandId) raises {mut}:
         visited.append(c.index)
 
-    tree.visit_parents[record](sub)
+    tree.visit_parents(sub, record)
     assert_equal(len(visited), 1)
     assert_equal(visited[0], 0)
 
@@ -1127,21 +1120,18 @@ def test_COB_037_rpad_code_points_never_truncates() raises:
     var outb = tree.node(tree.root())[].out
     var buf = outb[]
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     assert_true(res.error == None)
     _want(
         buf.text(),
@@ -1173,17 +1163,14 @@ def test_COB_038_called_as() raises:
     tree.config.enable_prefix_matching = True
     assert_equal(tree.called_as(a), "")
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
@@ -1191,7 +1178,7 @@ def test_COB_038_called_as() raises:
     tree.set_args(root, [String("first")])
     tree.set_out(root, Sink.to_buffer())
     tree.set_err(root, Sink.to_buffer())
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     assert_true(res.error == None)
     assert_equal(tree.command_path(res.command), "root first")
     assert_equal(tree.called_as(a), "first")
@@ -1199,7 +1186,7 @@ def test_COB_038_called_as() raises:
     tree.set_args(root, [String("1st")])
     tree.set_out(root, Sink.to_buffer())
     tree.set_err(root, Sink.to_buffer())
-    var res2 = tree.execute_c[hook, ferr, fin]()
+    var res2 = tree.execute_c(hook, ferr, fin)
     assert_true(res2.error == None)
     assert_equal(tree.command_path(res2.command), "root first")
     assert_equal(tree.called_as(a), "1st")
@@ -1208,7 +1195,7 @@ def test_COB_038_called_as() raises:
     tree.set_args(root, [String("1s")])
     tree.set_out(root, Sink.to_buffer())
     tree.set_err(root, Sink.to_buffer())
-    var res3 = tree.execute_c[hook, ferr, fin]()
+    var res3 = tree.execute_c(hook, ferr, fin)
     assert_true(res3.error == None)
     assert_equal(tree.command_path(res3.command), "root first")
     assert_equal(tree.called_as(a), "1st")
@@ -1218,7 +1205,7 @@ def test_COB_038_called_as() raises:
     tree.set_args(root, [String("nope")])
     tree.set_out(root, Sink.to_buffer())
     tree.set_err(root, Sink.to_buffer())
-    var res4 = tree.execute_c[hook, ferr, fin]()
+    var res4 = tree.execute_c(hook, ferr, fin)
     assert_true(res4.error != None)
     assert_equal(res4.error[].message, 'unknown command "nope" for "root"')
 
@@ -1265,22 +1252,19 @@ def test_COB_040_execute_entry_points() raises:
     tree.set_context(root, Context().with_value("k", "old"))
     tree.set_args(root, List[String]())
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
         assert_equal(inv.context().value("k"), Optional[String]("new"))
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var err = tree.execute_context[hook, ferr, fin](Context().with_value("k", "new"))
+    var err = tree.execute_context(Context().with_value("k", "new"), hook, ferr, fin)
     assert_true(err == None)
 
 
@@ -1294,27 +1278,23 @@ def test_COB_236_child_sees_root_context() raises:
     tree.set_args(root, [String("sub")])
     var seen = String()
 
-    @__parameter
-    def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
+    def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises {mut}:
         _fx_hook(slot, tag, inv)
         if slot == SLOT_RUN:
             var v = inv.context().value("k")
             if v:
                 seen = v.value()
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var err = tree.execute_context[hook, ferr, fin](
-        Context().with_value("k", "root-ctx")
-    )
+    var err = tree.execute_context(
+        Context().with_value("k", "root-ctx"), hook, ferr, fin)
     assert_true(err == None)
     assert_equal(seen, "root-ctx")
 
@@ -1334,7 +1314,6 @@ def test_COB_141_custom_args_rule() raises:
             argv.append("b")
         tree.set_args(root, argv)
 
-        @__parameter
         def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
             if slot == SLOT_ARGS:
                 assert_equal(tag, "even")
@@ -1343,17 +1322,15 @@ def test_COB_141_custom_args_rule() raises:
                 return
             _fx_hook(slot, tag, inv)
 
-        @__parameter
         def ferr(
             tag: String, inv: Invocation[NoState], err: CobraError
         ) raises -> CobraError:
             return _fx_flag_err(tag, inv, err)
 
-        @__parameter
         def fin(tag: String, state: ArcPointer[NoState]) raises:
             _fx_init_fin(tag, state)
 
-        var err = tree.execute[hook, ferr, fin]()
+        var err = tree.execute(hook, ferr, fin)
         if odd == 0:
             assert_true(err == None)
         else:
@@ -1438,14 +1415,13 @@ def test_COB_182_usage_fn_inherited_by_descendants() raises:
     tree.set_usage_fn_tag(b, "b-usage")
     var seen = String()
 
-    @__parameter
-    def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
+    def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises {mut}:
         if slot == SLOT_USAGE:
             seen += tag + ";"
 
-    _ = tree.usage[hook](a)
-    _ = tree.usage[hook](b)
-    _ = tree.usage[hook](root)
+    _ = tree.usage(a, hook)
+    _ = tree.usage(b, hook)
+    _ = tree.usage(root, hook)
     assert_equal(seen, "root-usage;b-usage;root-usage;")
 
 
@@ -1458,21 +1434,18 @@ def test_COB_041_execute_c_from_non_root() raises:
     sp[].cmd.hooks.run = "fx"
     tree.set_args(root, [String("sub")])
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var res = tree.execute_c_from[hook, ferr, fin](sub)
+    var res = tree.execute_c_from(sub, hook, ferr, fin)
     assert_true(res.error == None)
     assert_equal(tree.command_path(res.command), "root sub")
     # The non-root command got a background context before running.
@@ -1516,21 +1489,18 @@ def test_COB_045_mark_called_context_copy() raises:
     tree.set_out(tree.root(), Sink.to_buffer())
     var outb = tree.node(tree.root())[].out
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     assert_true(res.error == None)
     var rp = tree.node(tree.root())
     assert_true(rp[].called)
@@ -1555,21 +1525,18 @@ def test_COB_046_help_requested_error_path() raises:
     tree.set_out(root, Sink.to_buffer())
     var outb = tree.node(root)[].out
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     assert_true(res.error == None)
     assert_true(outb[].text().find("Usage:").or_else(-1) == 0)
 
@@ -1594,17 +1561,14 @@ def test_COB_049_repeated_execution() raises:
     tree.set_err(root, Sink.to_buffer())
     tree.set_args(root, [String("--help")])
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
@@ -1613,7 +1577,7 @@ def test_COB_049_repeated_execution() raises:
     while i < 3:
         tree.set_out(root, Sink.to_buffer())
         tree.set_err(root, Sink.to_buffer())
-        var res = tree.execute_c[hook, ferr, fin]()
+        var res = tree.execute_c(hook, ferr, fin)
         var outb = tree.node(root)[].out
         var buf = outb[]
         var errb = tree.node(root)[].err
@@ -1650,21 +1614,18 @@ def test_COB_050_check_command_groups_panics() raises:
 def test_COB_051_nil_command() raises:
     var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var res = tree.execute_c_from[hook, ferr, fin](CommandId.none())
+    var res = tree.execute_c_from(CommandId.none(), hook, ferr, fin)
     assert_true(res.error != None)
     assert_equal(res.error[].message, "called Execute() on a nil Command")
     assert_true(res.error[].kind == ErrorKind.NIL_COMMAND)
@@ -1794,21 +1755,18 @@ def test_COB_068_empty_args_ignored_for_lookup() raises:
     tree.set_out(root, Sink.to_buffer())
     var outb = tree.node(root)[].out
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     assert_true(res.error == None)
     _want(outb[].text(), 'run: root args=[""]\n', "out", "empty_arg")
 
@@ -1880,21 +1838,18 @@ def test_COB_075_unknown_flag_positions() raises:
     tree.set_out(tree.root(), Sink.to_buffer())
     tree.set_err(tree.root(), Sink.to_buffer())
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     assert_true(res.error != None)
     _want(res.error[].message, "unknown flag: --unknown", "error", "known_failure")
     # The kept half of the quirk: an unknown long flag still consumes a
@@ -1908,7 +1863,7 @@ def test_COB_075_unknown_flag_positions() raises:
     vtree.set_out(vroot, Sink.to_buffer())
     vtree.set_err(vroot, Sink.to_buffer())
     var vout = vtree.node(vroot)[].out
-    var vres = vtree.execute_c[hook, ferr, fin]()
+    var vres = vtree.execute_c(hook, ferr, fin)
     assert_true(vres.error == None)
     assert_equal(vtree.command_path(vres.command), "root")
     _want(vout[].text(), "root version 1.0.0\n", "out", "version_before_sub")
@@ -1922,7 +1877,7 @@ def test_COB_075_unknown_flag_positions() raises:
     ntree.set_out(nroot, Sink.to_buffer())
     ntree.set_err(nroot, Sink.to_buffer())
     var nout = ntree.node(nroot)[].out
-    var nres = ntree.execute_c[hook, ferr, fin]()
+    var nres = ntree.execute_c(hook, ferr, fin)
     assert_true(nres.error == None)
     assert_equal(ntree.command_path(nres.command), "root")
     _want(nout[].text(), "run: root args=[]\n", "out", "short_noopt_then_word (D12)")
@@ -1934,7 +1889,7 @@ def test_COB_075_unknown_flag_positions() raises:
     ntree2.set_args(nroot2, [String("-c"), String("sub"), String("x")])
     ntree2.set_out(nroot2, Sink.to_buffer())
     ntree2.set_err(nroot2, Sink.to_buffer())
-    var nres2 = ntree2.execute_c[hook, ferr, fin]()
+    var nres2 = ntree2.execute_c(hook, ferr, fin)
     assert_true(nres2.error != None)
     _want(
         nres2.error[].message,
@@ -1980,21 +1935,18 @@ def test_COB_082_flag_error_function() raises:
     tree.set_out(root, Sink.to_buffer())
     tree.set_err(root, Sink.to_buffer())
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     assert_true(res.error != None)
     assert_equal(res.error[].message, "boom: unknown flag: --nope")
     _ = sub
@@ -2025,42 +1977,37 @@ def test_COB_086_initializers_finalizers() raises:
     tree.config.initializers.append("init2")
     tree.config.finalizers.append("fin1")
     tree.set_args(root, List[String]())
-    var log = List[String]()
+    var log = ArcPointer(List[String]())
 
-    @__parameter
-    def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
+    def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises {var log}:
         _fx_hook(slot, tag, inv)
-        log.append("run")
+        log[].append("run")
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
-    def fin(tag: String, state: ArcPointer[NoState]) raises:
-        log.append(tag)
+    def fin(tag: String, state: ArcPointer[NoState]) raises {var log}:
+        log[].append(tag)
 
-    var err = tree.execute[hook, ferr, fin]()
+    var err = tree.execute(hook, ferr, fin)
     assert_true(err == None)
     var joined = String()
-    for l in log:
+    for l in log[]:
         joined += l + "\x1f"
     _want(joined, "init1\x1finit2\x1frun\x1ffin1\x1f", "order", "initializers")
     # Help path: no initializers, no finalizers.
     var log2 = List[String]()
     tree.set_args(root, [String("--help")])
 
-    @__parameter
     def hook2(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
-    def fin2(tag: String, state: ArcPointer[NoState]) raises:
+    def fin2(tag: String, state: ArcPointer[NoState]) raises {mut}:
         log2.append(tag)
 
-    var err2 = tree.execute[hook2, ferr, fin2]()
+    var err2 = tree.execute(hook2, ferr, fin2)
     assert_true(err2 == None)
     assert_equal(len(log2), 0)
 
@@ -2102,7 +2049,6 @@ def test_COB_092_required_flags_after_pre_run() raises:
     tree.set_out(root, Sink.to_buffer())
     tree.set_err(root, Sink.to_buffer())
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         if slot == SLOT_PRE and tag == "setreq":
             var fs = inv.flags()
@@ -2110,17 +2056,15 @@ def test_COB_092_required_flags_after_pre_run() raises:
             return
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var err = tree.execute[hook, ferr, fin]()
+    var err = tree.execute(hook, ferr, fin)
     assert_true(err == None)
     # Without the pre-run hook the same tree fails.
     var tree2 = CommandTree[NoState](Command[NoState]("root")^, NoState())
@@ -2130,7 +2074,7 @@ def test_COB_092_required_flags_after_pre_run() raises:
     _ = tree2.add_flag_string(root2, "req", "", "a required flag")
     tree2.mark_flag_required(root2, "req")
     tree2.set_args(root2, [String("go")])
-    var err2 = tree2.execute[hook, ferr, fin]()
+    var err2 = tree2.execute(hook, ferr, fin)
     assert_true(err2 != None)
     assert_equal(err2[].message, 'required flag(s) "req" not set')
 
@@ -2157,13 +2101,11 @@ def test_COB_096_context_set_in_hook_visible_later() raises:
     tree.set_args(root, List[String]())
     var seen = List[String]()
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
@@ -2171,8 +2113,7 @@ def test_COB_096_context_set_in_hook_visible_later() raises:
     rp = tree.node(root)
     rp[].cmd.hooks.pre_run = "ctxset"
 
-    @__parameter
-    def hook2(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
+    def hook2(slot: Int, tag: String, mut inv: Invocation[NoState]) raises {mut}:
         if slot == SLOT_PRE and tag == "ctxset":
             inv.set_context(inv.context().with_value("who", "pre"))
             return
@@ -2183,7 +2124,7 @@ def test_COB_096_context_set_in_hook_visible_later() raises:
                 seen.append(v[])
             seen.append("run")
 
-    var err = tree.execute[hook2, ferr, fin]()
+    var err = tree.execute(hook2, ferr, fin)
     assert_true(err == None)
     var joined = String()
     for s in seen:
@@ -2377,21 +2318,18 @@ def test_COB_111_no_version_unknown_flag() raises:
     tree.set_out(root, Sink.to_buffer())
     tree.set_err(root, Sink.to_buffer())
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     assert_true(res.error != None)
     assert_equal(res.error[].message, "unknown flag: --version")
 
@@ -2520,21 +2458,18 @@ def test_COB_412_custom_help_template_renders() raises:
     tree.set_out(root, Sink.to_buffer())
     var tbuf = tree.node(root)[].out.value()
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     # The template engine now exists (COB-184): the custom help renders.
     assert_true(res.error == None)
     assert_true(tbuf.text().startswith("WORKS "))
@@ -2588,7 +2523,7 @@ def test_COB_415_flag_records_shared() raises:
     var cfs = tree.flags(child)
     var v2 = cfs[].lookup("verbose")
     assert_true(v2 != None)
-    assert_true(v2[].unsafe_ptr() == v[].unsafe_ptr())
+    assert_true(Pointer(to=v2[][]) == Pointer(to=v[][]))
 
 
 def test_COB_416_execute_reads_process_argv() raises:
@@ -2730,21 +2665,18 @@ def test_COB_179_181_188_190_support_version() raises:
     tree.set_err(root, Sink.to_buffer())
     var outb = tree.node(root)[].out
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     assert_true(res.error == None)
     _want(outb[].text(), " version 1.0.0\n", "out", "version-empty-name/version")
     assert_equal(tree.command_path(res.command), "")
@@ -2755,7 +2687,7 @@ def test_COB_179_181_188_190_support_version() raises:
     tree2.set_out(root2, Sink.to_buffer())
     tree2.set_err(root2, Sink.to_buffer())
     var out2 = tree2.node(root2)[].out
-    var res2 = tree2.execute_c[hook, ferr, fin]()
+    var res2 = tree2.execute_c(hook, ferr, fin)
     assert_true(res2.error == None)
     _want(out2[].text(), " version 1.0.0\n", "out", "plugin-empty-display/version")
     _run_exec_req("COB-181")
@@ -2780,21 +2712,18 @@ def test_COB_220_224_support_suggestions() raises:
     tree.set_err(root, Sink.to_buffer())
     var errb = tree.node(root)[].err
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return _fx_flag_err(tag, inv, err)
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _fx_init_fin(tag, state)
 
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     assert_true(res.error != None)
     _want(
         res.error[].message,

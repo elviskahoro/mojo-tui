@@ -93,7 +93,7 @@ def test_cmp_hlp_default_and_widths() raises:
     for w in widths:
         var tag = String(w)
         if w < 10:
-            tag = "0" + tag
+            tag = "0" + tag.copy()
         m.set_width(w)
         m.show_all = False
         check("short_width_" + tag, m.view(short_list(), full_groups()), gs)

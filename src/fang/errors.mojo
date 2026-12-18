@@ -11,6 +11,13 @@ from tui.fang.paint import Painter
 from tui.term.cellwidth import cell_width
 
 
+def _cp_int(cp: StringSlice[...]) -> Int:
+    """First codepoint of `cp` as an Int (non-raising `ord`)."""
+    for c in String(cp).codepoints():
+        return Int(c)
+    return 0
+
+
 def _is_space(c: Int) -> Bool:
     return c == 32 or c == 9 or c == 10 or c == 13
 
@@ -41,7 +48,7 @@ def title_first_word(s: String) -> String:
     var done = False
     var seen_letter = False
     for cp in s.codepoint_slices():
-        var c = Int(ord(cp))
+        var c = _cp_int(cp)
         if done:
             out += cp
             continue

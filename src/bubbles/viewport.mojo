@@ -71,7 +71,7 @@ struct GutterFunc(Copyable, Movable):
             return self.past_end
         var n = String(index + 1)
         while n.byte_length() < self.number_width:
-            n = " " + n
+            n = " " + n.copy()
         return n + self.sep
 
 
@@ -451,7 +451,7 @@ struct Viewport(Movable):
                 ends.append(h.cols[2 * k + 1])
             var line = _style_cell_ranges(lines[i], starts, ends, self.highlight_style)
             if self._hi_idx >= 0:
-                var k = self._highlights[self._hi_idx].find(i + offset).or_else(-1)
+                var k = self._highlights[self._hi_idx].find(i + offset)
                 if k >= 0:
                     var sh = self._highlights[self._hi_idx].copy()
                     var ss = List[Int]()

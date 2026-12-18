@@ -41,7 +41,7 @@ def _run(mut tree: CommandTree[NoState], args: List[String]) raises -> String:
     tree.set_out(tree.root(), ob)
     tree.set_err(tree.root(), eb)
     tree.set_args(tree.root(), args.copy())
-    _ = tree.execute_c[_hook, _ferr, _fin]()
+    _ = tree.execute_c(_hook, _ferr, _fin)
     return ob.text()
 
 
@@ -207,7 +207,7 @@ def test_cob_203_stream_routing() raises:
     t.set_out(t.root(), ob)
     t.set_err(t.root(), eb)
     t.set_args(t.root(), ["--help"])
-    _ = t.execute_c[_hook, _ferr, _fin]()
+    _ = t.execute_c(_hook, _ferr, _fin)
     assert_true("Usage:" in ob.text())
     assert_equal(eb.text(), "")
     var t2 = CommandTree[NoState](_runnable("root"), NoState())
@@ -216,7 +216,7 @@ def test_cob_203_stream_routing() raises:
     t2.set_out(t2.root(), ob2)
     t2.set_err(t2.root(), eb2)
     t2.set_args(t2.root(), ["--bogus"])
-    _ = t2.execute_c[_hook, _ferr, _fin]()
+    _ = t2.execute_c(_hook, _ferr, _fin)
     assert_true("unknown flag: --bogus" in eb2.text())
     assert_true("unknown flag" not in ob2.text())
     assert_true("Usage:" in ob2.text())

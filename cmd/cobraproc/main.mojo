@@ -57,7 +57,6 @@ def main() raises:
         tree.set_args(tree.root(), [String("olds")])
     # else: no SetArgs — execute reads the process arguments (COB-416).
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         # The golden generator's run hook: `run: <path> args=[...]` to
         # OutOrStdout (process stdout with default writers).
@@ -73,18 +72,16 @@ def main() raises:
                 quoted += go_quote(a)
             w.write("run: " + inv.command_path() + " args=[" + quoted + "]\n")
 
-    @__parameter
     def ferr(
         tag: String, inv: Invocation[NoState], err: CobraError
     ) raises -> CobraError:
         return err.copy()
 
-    @__parameter
     def fin(tag: String, state: ArcPointer[NoState]) raises:
         _ = tag
         _ = state
 
-    var res = tree.execute_c[hook, ferr, fin]()
+    var res = tree.execute_c(hook, ferr, fin)
     if res.error != None:
         # Not covered by a golden; surface it loudly.
         raise Error("cobraproc: unexpected error " + res.error[].message)

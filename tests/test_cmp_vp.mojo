@@ -48,7 +48,7 @@ def numbered(n: Int, prefix: String, pad: Bool = True) -> String:
             out += "\n"
         var num = String(i)
         if pad and i < 10:
-            num = "0" + num
+            num = "0" + num.copy()
         out += prefix + num
     return out
 

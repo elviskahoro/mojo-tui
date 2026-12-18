@@ -734,7 +734,7 @@ struct Tree(Copyable, Movable):
             var enum_bg_style = Style().background(self._bg_of(enum_style))
             var l = max_len - width(node_prefix)
             if l > 0:
-                node_prefix = enum_bg_style.render(_repeat(" ", l)) + (node_prefix)
+                node_prefix = enum_bg_style.render(_repeat(" ", l)) + (node_prefix.copy())
             var item = rend.item_style.style_for(i).render(self._values[child])
             var multiline_prefix = enum_bg_style.render(prefix)
             # Multiline items: extend the prefixes with JoinVertical(Left)

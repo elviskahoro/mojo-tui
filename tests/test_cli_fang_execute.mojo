@@ -185,8 +185,7 @@ def test_cli_080_082_notify_signals_cancel_the_context() raises:
         var before = True
         var after = False
 
-        @__parameter
-        def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
+        def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises {mut}:
             if slot == SLOT_RUN:
                 before = inv.context().cancel.cancelled()
                 if with_signals == 1:
@@ -198,7 +197,7 @@ def test_cli_080_082_notify_signals_cancel_the_context() raises:
 
         var args = List[String]()
         _ = setenv("__FANG_TEST_WIDTH", "45", True)
-        var err = execute_with[NoState, hook](tree, args, s)
+        var err = execute_with[NoState](tree, args, s, hook)
         _ = unsetenv("__FANG_TEST_WIDTH")
         assert_true(err == None)
         assert_equal(before, False)
@@ -220,8 +219,7 @@ def test_cli_083_repeated_signal_is_counted_not_fatal() raises:
     s.notify_signals.append(SIGTERM)
     var after = False
 
-    @__parameter
-    def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
+    def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises {mut}:
         if slot == SLOT_RUN:
             raise_signal(self_pid(), SIGTERM)
             var spins = 0
@@ -234,7 +232,7 @@ def test_cli_083_repeated_signal_is_counted_not_fatal() raises:
 
     var args = List[String]()
     _ = setenv("__FANG_TEST_WIDTH", "45", True)
-    var err = execute_with[NoState, hook](tree, args, s)
+    var err = execute_with[NoState](tree, args, s, hook)
     _ = unsetenv("__FANG_TEST_WIDTH")
     assert_true(err == None)
     assert_equal(after, True)

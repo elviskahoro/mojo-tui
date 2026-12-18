@@ -102,16 +102,14 @@ def test_flg_072_visit_covers_changed_only() raises:
     var seen = List[String]()
     var all_seen = List[String]()
 
-    @parameter
-    def on_changed(f: FlagRef) raises:
+    def on_changed(f: FlagRef) raises {mut}:
         seen.append(f[].name)
 
-    @parameter
-    def on_all(f: FlagRef) raises:
+    def on_all(f: FlagRef) raises {mut}:
         all_seen.append(f[].name)
 
-    fs.visit[on_changed]()
-    fs.visit_all[on_all]()
+    fs.visit(on_changed)
+    fs.visit_all(on_all)
     assert_equal(len(seen), 1)
     assert_equal(seen[0], "a")
     assert_equal(len(all_seen), 2)

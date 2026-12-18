@@ -633,7 +633,7 @@ def test_w37_rt_141_hard_tabs_starting_flush() raises:
     var out = r.take_output()
     var tabs = out.find("\x1b[?5W").or_else(-1)
     assert_true(tabs >= 0)
-    assert_true(tabs < out.find("\x1b[?2004h"))
+    assert_true(tabs < out.find("\x1b[?2004h").or_else(-1))
     r.render(new_view("hello2"))
     _ = r.flush(False)
     assert_false(r.take_output().find("\x1b[?5W").or_else(-1) >= 0)

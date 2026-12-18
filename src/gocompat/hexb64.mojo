@@ -111,7 +111,7 @@ def _b64_value(c: Int) -> Int:
         return -2
     var i = 0
     while i < 64:
-        if Int(_B64_ALPHABET.unsafe_ptr()[unsafe_offset=i]) == c:
+        if Int(_B64_ALPHABET.as_bytes()[i]) == c:
             return i
         i += 1
     return -1

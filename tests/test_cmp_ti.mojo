@@ -273,7 +273,7 @@ def test_cmp_ti_placeholders() raises:
                 t.set_width(w)
                 var tag = String(w)
                 if w < 10:
-                    tag = "0" + tag
+                    tag = "0" + tag.copy()
                 var st = "focused" if f == 0 else "blurred"
                 view_is(t, "placeholder_" + names[n] + "_w" + tag + "_" + st, gs)
 

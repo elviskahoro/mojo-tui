@@ -150,15 +150,15 @@ def run_headless(
     (one Cmd thread), "cmd-race" (two concurrent Cmd threads), "runtime"
     (a loop-owned error after raw mode was entered), "" (clean run).
     """
-    var guard = TerminalGuard(tty_fd)
+    var tguard = TerminalGuard(tty_fd)
     if not opts.catch_panics:
         # RT-080: model raises propagate with the terminal unrestored.
-        guard.disarm()
+        tguard.disarm()
     var slot = PanicSlot()
 
     if site == "runtime":
         # A loop-owned error on an early-return path after raw mode was
-        # entered: the guard restores however run() unwinds (RT-081).
+        # entered: the tguard restores however run() unwinds (RT-081).
         raise Error("query failed")
 
     if site == "cmd" or site == "cmd-race":
@@ -185,7 +185,7 @@ def run_headless(
         var winners = job_a.won + job_b.won
         # The main loop observes the slot and performs the one shutdown.
         if slot.is_set():
-            guard.restore()
+            tguard.restore()
             var msg = "testing goroutine panic behavior"
             var taken = slot.take_msg()
             if taken is not None:
@@ -209,16 +209,16 @@ def run_headless(
             except e:
                 # RT-079: the slot winner owns the single shutdown.
                 if slot.try_set(panic_msg):
-                    guard.restore()
+                    tguard.restore()
                     write_panic_report(report_fd, panic_msg, "")
                     return RunOutcome(String(err_program_killed_panic()), 0)
                 return RunOutcome("", 0)
         else:
-            # RT-080: propagates; the disarmed guard restores nothing.
+            # RT-080: propagates; the disarmed tguard restores nothing.
             raise Error(panic_msg)
 
     # Clean exit: normal shutdown restores.
-    guard.release()
+    tguard.release()
     return RunOutcome("", 0)
 
 
@@ -458,19 +458,19 @@ def test_rt081_early_return_error_path_after_raw_mode_restores() raises:
 
 
 def test_rt081_guard_restore_is_idempotent_and_release_is_explicit() raises:
-    # The guard itself: restore() twice is safe; release() covers the
+    # The tguard itself: restore() twice is safe; release() covers the
     # normal-exit path; disarm() drops the duty (RT-080's mechanism).
     var pair = open_pty()
     var master = pair[0]
     var slave = pair[1]
     var before = termios_snapshot(slave)
-    var guard = TerminalGuard(slave)
-    assert_true(guard.raw_mode_held())
+    var tguard = TerminalGuard(slave)
+    assert_true(tguard.raw_mode_held())
     assert_true(not tty_state_equals(slave, before))
-    guard.restore()
-    guard.restore()  # idempotent
+    tguard.restore()
+    tguard.restore()  # idempotent
     assert_true(tty_state_equals(slave, before))
-    assert_true(not guard.raw_mode_held())
+    assert_true(not tguard.raw_mode_held())
     close_fd(master)
     close_fd(slave)
 

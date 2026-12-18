@@ -136,7 +136,7 @@ def _exec(
     var eb = Sink.to_buffer()
     t.set_out(t.root(), ob)
     t.set_err(t.root(), eb)
-    var res = execute_with[NoState, _hook](t, args, st)
+    var res = execute_with[NoState](t, args, st, _hook)
     out = ob.text()
     err = eb.text()
     _ = unsetenv("__FANG_TEST_WIDTH")
@@ -223,7 +223,7 @@ def test_cli_194_cobra_usage_kind() raises:
     t.set_err(t.root(), eb)
     var args = List[String]()
     args.append("--nope")
-    var res = execute_with[NoState, _hook](t, args, Settings())
+    var res = execute_with[NoState](t, args, Settings(), _hook)
     assert_true(res.value().kind == ErrorKind.USAGE)
     assert_true(res.value().is_usage())
 
@@ -287,7 +287,7 @@ def test_cli_143_149_148_157_160_simple_page() raises:
     _ = setenv("__FANG_TEST_WIDTH", "45", True)
     var ob = Sink.to_buffer()
     t.set_out(t.root(), ob)
-    _ = execute_with[NoState, _hook](t, ["--help"], Settings())
+    _ = execute_with[NoState](t, ["--help"], Settings(), _hook)
     _ = unsetenv("__FANG_TEST_WIDTH")
     var out = ob.text()
     var ls = out.split("\n")
@@ -339,7 +339,7 @@ def test_cli_163_164_flag_defaults_and_empty_usage() raises:
     var ob = Sink.to_buffer()
     t.set_out(t.root(), ob)
     _ = setenv("__FANG_TEST_WIDTH", "45", True)
-    _ = execute_with[NoState, _hook](t, ["--help"], Settings())
+    _ = execute_with[NoState](t, ["--help"], Settings(), _hook)
     _ = unsetenv("__FANG_TEST_WIDTH")
     var found = False
     for l in ob.text().split("\n"):
@@ -608,12 +608,12 @@ def test_cli_236_sorted_and_groups() raises:
     var ob = Sink.to_buffer()
     t.set_out(t.root(), ob)
     _ = setenv("__FANG_TEST_WIDTH", "45", True)
-    _ = execute_with[NoState, _hook](t, ["--help"], Settings())
+    _ = execute_with[NoState](t, ["--help"], Settings(), _hook)
     _ = unsetenv("__FANG_TEST_WIDTH")
     var text = ob.text()
-    assert_true(text.find("ONE:").or_else(-1) < text.find("zeta"))
-    assert_true(text.find("COMMANDS").or_else(-1) < text.find("alpha"))
-    assert_true(text.find("alpha").or_else(-1) < text.find("ONE:"))
+    assert_true(text.find("ONE:").or_else(-1) < text.find("zeta").or_else(-1))
+    assert_true(text.find("COMMANDS").or_else(-1) < text.find("alpha").or_else(-1))
+    assert_true(text.find("alpha").or_else(-1) < text.find("ONE:").or_else(-1))
 
 
 def main() raises:

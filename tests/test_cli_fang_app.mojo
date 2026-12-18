@@ -199,7 +199,7 @@ def _run(
     var st = Settings()
     st.version = "v2.3.4"
     st.commit = "0123456789abcdef"
-    _ = execute_with[NoState, _print_hook](tree, args, st)
+    _ = execute_with[NoState](tree, args, st, _print_hook)
     out = ob.text()
     err = eb.text()
     _ = unsetenv("__FANG_TEST_WIDTH")

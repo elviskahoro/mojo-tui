@@ -15,6 +15,13 @@ from tui.cobra.script_templates import (
 )
 
 
+def _cp_int(cp: StringSlice[...]) -> Int:
+    """First codepoint of `cp` as an Int (non-raising `ord`)."""
+    for c in String(cp).codepoints():
+        return Int(c)
+    return 0
+
+
 def _ident(name: String) -> String:
     return name.replace("-", "_").replace(":", "_")
 
@@ -22,7 +29,7 @@ def _ident(name: String) -> String:
 def _upper_ident(name: String) -> String:
     var out = String()
     for cp in name.upper().codepoint_slices():
-        var c = Int(ord(cp))
+        var c = _cp_int(cp)
         if (c >= 65 and c <= 90) or (c >= 48 and c <= 57) or c == 95:
             out += cp
         else:

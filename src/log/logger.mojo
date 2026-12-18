@@ -430,7 +430,7 @@ struct Logger(Copyable, Movable):
         """Point the logger (and its sub-loggers) at another sink kind;
         the colour profile is re-detected for that descriptor."""
         self.sink[].lock()
-        self.sink.unsafe_ptr()[].kind = kind
+        self.sink[].kind = kind
         self.sink[].unlock()
         self.profile = PROFILE_NOTTY
         if kind == SINK_STDOUT:
@@ -677,7 +677,7 @@ struct Logger(Copyable, Movable):
         # so a logger and its sub-loggers never interleave within a line.
         self.sink[].lock()
         if kind == SINK_BUFFER:
-            self.sink.unsafe_ptr()[].buf += out
+            self.sink[].buf += out
         elif kind == SINK_STDOUT:
             _ = write_fd(1, out)
         elif kind == SINK_STDERR:

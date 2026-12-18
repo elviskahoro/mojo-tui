@@ -98,21 +98,18 @@ def test_cob_173_help_goldens() raises:
         var outb = tree.node(tree.root())[].out
         var buf = outb[]
 
-        @__parameter
         def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
             _fx_hook(slot, tag, inv)
 
-        @__parameter
         def ferr(
             tag: String, inv: Invocation[NoState], err: CobraError
         ) raises -> CobraError:
             return _fx_flag_err(tag, inv, err)
 
-        @__parameter
         def fin(tag: String, state: ArcPointer[NoState]) raises:
             _fx_init_fin(tag, state)
 
-        _ = tree.execute_c[hook, ferr, fin]()
+        _ = tree.execute_c(hook, ferr, fin)
         assert_equal(buf.text(), c[i + 3], c[i + 1] + "/" + c[i + 2])
         ran += 1
     assert_true(ran > 0)

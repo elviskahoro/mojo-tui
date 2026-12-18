@@ -495,7 +495,7 @@ struct TextArea(Movable):
         var p = self.prompt_func.eval(display_line)
         var w = cell_width(p)
         while w < self._prompt_width:
-            p = " " + p
+            p = " " + p.copy()
             w += 1
         return p
 
@@ -902,7 +902,8 @@ struct TextArea(Movable):
     def _merge_below(mut self, row: Int):
         if row >= len(self._value) - 1:
             return
-        for r in self._value[row + 1]:
+        var below = self._value[row + 1].copy()
+        for r in below:
             self._value[row].append(r)
         var out = List[List[String]]()
         for i in range(len(self._value)):
@@ -915,7 +916,8 @@ struct TextArea(Movable):
             return
         self._col = len(self._value[row - 1])
         self._row = row - 1
-        for r in self._value[row]:
+        var cur_row = self._value[row].copy()
+        for r in cur_row:
             self._value[row - 1].append(r)
         var out = List[List[String]]()
         for i in range(len(self._value)):
@@ -1412,7 +1414,7 @@ struct TextArea(Movable):
         var w = self._digits(self.max_height)
         var s = label
         while s.byte_length() < w:
-            s = " " + s
+            s = " " + s.copy()
         return " " + s + " "
 
     def _content(mut self) raises -> String:

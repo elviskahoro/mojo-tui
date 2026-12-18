@@ -43,7 +43,7 @@ def _hex(v: Int, digits: Int) -> String:
     var out = String()
     var sh = (digits - 1) * 4
     while sh >= 0:
-        out += chr(Int(_HEX.unsafe_ptr()[unsafe_offset=(v >> sh) & 0xF]))
+        out += chr(Int(_HEX.as_bytes()[(v >> sh) & 0xF]))
         sh -= 4
     return out
 

@@ -297,7 +297,7 @@ struct Tree(KeyMap, Movable):
         mut self,
         n: Int,
         prefix: String,
-        enum: String,
+        enum_text: String,
         enum_style: Style,
         enum_forced: Bool,
         ind: String,
@@ -330,7 +330,7 @@ struct Tree(KeyMap, Movable):
             var head = prefix
             var ind_piece = _styled(ind_style, ind)
             if i == 0:
-                head += _styled(estyle, enum)
+                head += _styled(estyle, enum_text)
             else:
                 head += ind_piece
             var text = ""

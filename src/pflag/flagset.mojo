@@ -1120,19 +1120,16 @@ struct FlagSet:
         (FLG-134/FLG-135)."""
         self.begin_parse()
 
-        @__parameter
         def _unused_cb(fr: FlagRef, value: String) raises:
             # parse() applies values through `set`, never the callback;
             # this placeholder only satisfies the shared core's shape.
             _ = fr
             _ = value
 
-        var err = self._parse_args[False, _unused_cb](arguments)
+        var err = self._parse_args[False](arguments, _unused_cb)
         return self._handle_parse_result(err^)
 
-    def parse_all[
-        cb: def(FlagRef, String) capturing raises -> None
-    ](mut self, arguments: List[String]) raises -> Optional[FlagError]:
+    def parse_all[CbT: def(FlagRef, String) raises -> None](mut self, arguments: List[String], cb: CbT) raises -> Optional[FlagError]:
         """`ParseAll(arguments, fn)` (FLG-150..FLG-152): tokenizes exactly
         like `parse`, but each occurrence calls `cb(flag, value_text)`
         instead of `set` — nothing is marked changed, no FLG-045 warning
@@ -1140,7 +1137,7 @@ struct FlagSet:
         deprecation warning is still printed. A callback error goes
         through the failure path with its message unchanged (CALLBACK)."""
         self.begin_parse()
-        var err = self._parse_args[True, cb](arguments)
+        var err = self._parse_args[True](arguments, cb)
         return self._handle_parse_result(err^)
 
     def _handle_parse_result(
@@ -1167,10 +1164,7 @@ struct FlagSet:
         _exit_process(2)
         return Optional[FlagError](None)  # unreachable; exit() never returns
 
-    def _parse_args[
-        is_parse_all: Bool,
-        cb: def(FlagRef, String) capturing raises -> None,
-    ](mut self, arguments: List[String]) raises -> Optional[FlagError]:
+    def _parse_args[is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None](mut self, arguments: List[String], cb: CbT) raises -> Optional[FlagError]:
         """Upstream `parseArgs`: the shared token loop (FLG-080..FLG-086).
         `pos` is the index of the next unread token."""
         var n = len(arguments)
@@ -1205,11 +1199,11 @@ struct FlagSet:
                         self._args.append(arguments[pos])
                         pos += 1
                     return Optional[FlagError](None)
-                var lpair = self._parse_long_arg[is_parse_all, cb](s, arguments, pos)
+                var lpair = self._parse_long_arg[is_parse_all](s, arguments, pos, cb)
                 pos = lpair[0]
                 err = lpair[1].copy()
             else:
-                var spair = self._parse_short_arg[is_parse_all, cb](s, arguments, pos)
+                var spair = self._parse_short_arg[is_parse_all](s, arguments, pos, cb)
                 pos = spair[0]
                 err = spair[1].copy()
             if err != None:
@@ -1226,10 +1220,7 @@ struct FlagSet:
                 return err^  # FLG-086: parsing stops at the first error.
         return Optional[FlagError](None)
 
-    def _parse_long_arg[
-        is_parse_all: Bool,
-        cb: def(FlagRef, String) capturing raises -> None,
-    ](mut self, s: String, arguments: List[String], base_pos: Int) raises -> Tuple[
+    def _parse_long_arg[is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None](mut self, s: String, arguments: List[String], base_pos: Int, cb: CbT) raises -> Tuple[
         Int, Optional[FlagError]
     ]:
         """Upstream `parseLongArg` (FLG-090..FLG-097). Returns
@@ -1302,15 +1293,12 @@ struct FlagSet:
             # FLG-094: '--name' as the last token.
             var e = self._fail(FlagError.value_required(name, "", fr))
             return (pos, Optional[FlagError](e^))
-        var aerr = self._apply_value[is_parse_all, cb](f, name, value)
+        var aerr = self._apply_value[is_parse_all](f, name, value, cb)
         if aerr != None:
             return (pos, aerr^)  # FLG-097: the failure path ran inside.
         return (pos, Optional[FlagError](None))
 
-    def _parse_short_arg[
-        is_parse_all: Bool,
-        cb: def(FlagRef, String) capturing raises -> None,
-    ](mut self, s: String, arguments: List[String], base_pos: Int) raises -> Tuple[
+    def _parse_short_arg[is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None](mut self, s: String, arguments: List[String], base_pos: Int, cb: CbT) raises -> Tuple[
         Int, Optional[FlagError]
     ]:
         """Upstream `parseShortArg` (FLG-100..FLG-109, FLG-125, FLG-126):
@@ -1326,9 +1314,8 @@ struct FlagSet:
             var out_idx: Int = idx
             var out_pos: Int = base_pos
             var err: Optional[FlagError] = Optional[FlagError](None)
-            var triple = self._parse_single_short_arg[is_parse_all, cb](
-                s, idx, arguments, base_pos
-            )
+            var triple = self._parse_single_short_arg[is_parse_all](
+                s, idx, arguments, base_pos, cb)
             out_idx = triple[0]
             out_pos = triple[1]
             err = triple[2].copy()
@@ -1353,12 +1340,8 @@ struct FlagSet:
             return (a_pos, Optional[FlagError](FlagError.pass_bookkeeping(pass_buf)))
         return (a_pos, Optional[FlagError](None))
 
-    def _parse_single_short_arg[
-        is_parse_all: Bool,
-        cb: def(FlagRef, String) capturing raises -> None,
-    ](
-        mut self, s: String, idx: Int, arguments: List[String], base_pos: Int
-    ) raises -> Tuple[Int, Int, Optional[FlagError]]:
+    def _parse_single_short_arg[is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None](
+        mut self, s: String, idx: Int, arguments: List[String], base_pos: Int, cb: CbT) raises -> Tuple[Int, Int, Optional[FlagError]]:
         """Upstream `parseSingleShortArg` for the letter at `s[idx]`.
         Returns (next letter index, next token position, error).
 
@@ -1492,15 +1475,12 @@ struct FlagSet:
                 + f[].shorthand_deprecated
                 + "\n"
             )
-        var aerr = self._apply_value[is_parse_all, cb](f, f[].name, value)
+        var aerr = self._apply_value[is_parse_all](f, f[].name, value, cb)
         if aerr != None:
             return (out_idx, out_pos, aerr^)
         return (out_idx, out_pos, Optional[FlagError](None))
 
-    def _apply_value[
-        is_parse_all: Bool,
-        cb: def(FlagRef, String) capturing raises -> None,
-    ](mut self, fr: FlagRef, name: String, value: String) raises -> Optional[FlagError]:
+    def _apply_value[is_parse_all: Bool, CbT: def(FlagRef, String) raises -> None](mut self, fr: FlagRef, name: String, value: String, cb: CbT) raises -> Optional[FlagError]:
         """Upstream's `parseFunc` step: apply a value to a found flag.
 
         parse: `set(name, value)` with the name as it must appear in the
@@ -1537,11 +1517,10 @@ struct FlagSet:
         """Every flag in `visit_all` order (hidden included)."""
         var out = List[FlagRef]()
 
-        @__parameter
-        def push(fr: FlagRef) raises:
+        def push(fr: FlagRef) raises {mut}:
             out.append(fr)
 
-        self.visit_all[push]()
+        self.visit_all(push)
         return out^
 
     def set_flags(self) -> List[FlagRef]:
@@ -1551,7 +1530,7 @@ struct FlagSet:
             out.append(fr)
         return out^
 
-    def visit_all[cb: def(FlagRef) capturing raises -> None](self) raises:
+    def visit_all[CbT: def(FlagRef) raises -> None](self, cb: CbT) raises:
         """FLG-070/072: sorted by normalized name (byte order) when
         `sort_flags` is set, else definition order."""
         if len(self._formal) == 0:
@@ -1575,7 +1554,7 @@ struct FlagSet:
                 cb(fr)
         return
 
-    def visit[cb: def(FlagRef) capturing raises -> None](self) raises:
+    def visit[CbT: def(FlagRef) raises -> None](self, cb: CbT) raises:
         """FLG-072: only changed flags, in first-set order."""
         for fr in self._ordered_actual:
             cb(fr)
@@ -1629,8 +1608,7 @@ struct FlagSet:
         var rests = List[String]()
         var maxlen: Int = 0
 
-        @__parameter
-        def build(fr: FlagRef) raises:
+        def build(fr: FlagRef) raises {mut}:
             if fr[].hidden:
                 return
             var line: String
@@ -1672,7 +1650,7 @@ struct FlagSet:
             lines.append(line^)
             rests.append(rest^)
 
-        self.visit_all[build]()
+        self.visit_all(build)
         var out = String()
         for li in range(len(lines)):
             var line = lines[li]

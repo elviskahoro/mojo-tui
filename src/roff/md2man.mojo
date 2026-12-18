@@ -20,7 +20,7 @@ Inline constructs (blackfriday `inline.go` semantics, byte-verified against
 the pinned upstream through `tests/goldens/gen/cmd/probedoc`):
 
 - backslash escapes: a backslash + one of blackfriday's `escapeChars`
-  ("\\`*_{}[]()#+-.!:|&<>~") becomes its own text node (the backslash is
+  ("\\`*_{}()#+-.!:|&<>~") becomes its own text node (the backslash is
   dropped); a backslash + anything else stays literal (and `escape_text` then
   doubles the backslash, which is why a backslash in a long description
   reaches the page doubled); a lone trailing backslash is dropped,
@@ -111,7 +111,7 @@ def _in_set(c: UInt8, set: String) -> Bool:
 @always_inline
 def _is_escape_char(c: UInt8) -> Bool:
     # blackfriday escapeChars (inline.go): the bytes a backslash escapes
-    return _in_set(c, "\\`*_{}[]()#+-.!:|&<>~")
+    return _in_set(c, "\\`*_{}()#+-.!:|&<>~")
 
 
 @always_inline

@@ -2000,7 +2000,7 @@ struct Style(Copyable, Movable):
             if right_padding > 0:
                 str = pad_right(str, right_padding, ws_on, te_whitespace, pad_char)
             if top_padding > 0:
-                str = _repeat_str("\n", top_padding) + str
+                str = _repeat_str("\n", top_padding) + str.copy()
             if bottom_padding > 0:
                 str = str + _repeat_str("\n", bottom_padding)
 
@@ -2086,7 +2086,7 @@ struct Style(Copyable, Movable):
         var spaces = _repeat_str(" ", info.widest)
         if top_margin > 0:
             var line = style.styled(spaces)
-            str = _repeat_str(line + "\n", top_margin) + str
+            str = _repeat_str(line + "\n", top_margin) + str.copy()
         if bottom_margin > 0:
             var line = style.styled(spaces)
             str = str + _repeat_str("\n" + line, bottom_margin)

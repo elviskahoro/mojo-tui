@@ -610,7 +610,7 @@ def go_parse_float(s: String, bits: Int) -> Tuple[Float64, String]:
     if mant_text == "" or mant_text == ".":
         return Tuple(0.0, err_syntax)
     if Int(mant_text.unsafe_ptr()[unsafe_offset=0]) == 0x2E:
-        mant_text = "0" + mant_text
+        mant_text = "0" + mant_text.copy()
     var exp_region = ""
     if exp_start >= 0:
         var er = _strip_float_underscores(body, exp_start, n, True, 0)

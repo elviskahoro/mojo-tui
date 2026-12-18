@@ -658,7 +658,7 @@ def align_text_horizontal(
                 var sp = _repeat_str(" ", short)
                 if ws_on:
                     sp = ws.styled(sp)
-                l = sp + l
+                l = sp + l.copy()
             elif pos == 0.5:
                 var left = short // 2
                 var right = left + short % 2

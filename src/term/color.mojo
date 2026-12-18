@@ -93,8 +93,8 @@ def _hex_digit(v: Int) -> Int:
 
 
 def _hex_byte(hex: String, pos: Int) -> UInt8:
-    var hi = _hex_digit(Int(ord(hex[byte=pos])))
-    var lo = _hex_digit(Int(ord(hex[byte=pos + 1])))
+    var hi = _hex_digit(Int((hex.as_bytes()[pos])))
+    var lo = _hex_digit(Int((hex.as_bytes()[pos + 1])))
     return UInt8(hi * 16 + lo)
 
 

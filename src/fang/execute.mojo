@@ -142,10 +142,7 @@ def fang_width() -> Int:
         return 0
 
 
-def _help_hook[
-    S: AppState,
-    user_hook: def(Int, String, mut Invocation[S]) capturing raises -> None,
-](slot: Int, tag: String, mut inv: Invocation[S]) raises:
+def _help_hook[S: AppState, UserHookT: def(Int, String, mut Invocation[S]) raises -> None](slot: Int, tag: String, mut inv: Invocation[S], user_hook: UserHookT) raises:
     if slot == SLOT_HELP and tag.startswith(HELP_TAG_PREFIX):
         inv.out().write(String(tag[byte = HELP_TAG_PREFIX.byte_length() :]))
     elif slot == SLOT_RUN and tag.startswith(MAN_TAG_PREFIX):
@@ -175,13 +172,10 @@ def execute[
     CobraError
 ]:
     """Run with no application hooks (commands only render help/errors)."""
-    return execute_with[S, _nop_hook[S]](tree, args, settings)
+    return execute_with[S](tree, args, settings, _nop_hook[S])
 
 
-def execute_with[
-    S: AppState,
-    user_hook: def(Int, String, mut Invocation[S]) capturing raises -> None,
-](mut tree: CommandTree[S], args: List[String], settings: Settings) raises -> Optional[
+def execute_with[S: AppState, UserHookT: def(Int, String, mut Invocation[S]) raises -> None](mut tree: CommandTree[S], args: List[String], settings: Settings, user_hook: UserHookT) raises -> Optional[
     CobraError
 ]:
     """Run the tree like `fang.Execute`; returns the command error (after the
@@ -221,14 +215,14 @@ def execute_with[
     # (rendering every page up front dominates the run time).
     var targets = List[CommandId]()
     targets.append(root)
-    var fr = tree.find(root, args.copy()).or_else(-1)
+    var fr = tree.find(root, args.copy())
     if fr.error == None and not fr.command.is_none():
         targets.append(fr.command)
     if len(args) > 0 and args[0] == "help":
         var rest = List[String]()
         for i in range(1, len(args)):
             rest.append(args[i])
-        var fr2 = tree.find(root, rest^).or_else(-1)
+        var fr2 = tree.find(root, rest^)
         if fr2.error == None and not fr2.command.is_none():
             targets.append(fr2.command)
     var help_painter = _painter_for(settings, 1, width)
@@ -248,12 +242,15 @@ def execute_with[
         if tree.name(cid) == "man":
             man_id = cid
     tree.node(man_id)[].cmd.hooks.run = MAN_TAG_PREFIX + render_man(tree)
+    def help_hook(
+        slot: Int, tag: String, mut inv: Invocation[S]
+    ) raises {imm user_hook}:
+        _help_hook(slot, tag, inv, user_hook)
+
     var res: ExecResult
     if len(settings.notify_signals) == 0:
         # CLI-081: no handlers installed, default dispositions apply.
-        res = tree.execute_c[
-            _help_hook[S, user_hook], _no_flag_err[S], _no_init_fin[S]
-        ]()
+        res = tree.execute_c(help_hook, _no_flag_err[S], _no_init_fin[S])
     else:
         # CLI-080: the run context reads as cancelled once any of these
         # signals arrives; defaults are restored when execute returns.
@@ -263,9 +260,7 @@ def execute_with[
             ctx.cancel.watch_counter(page.counters_address(), sig, page.count(sig))
             page.arm(sig)
         tree.set_context(root, ctx^)
-        res = tree.execute_c[
-            _help_hook[S, user_hook], _no_flag_err[S], _no_init_fin[S]
-        ]()
+        res = tree.execute_c(help_hook, _no_flag_err[S], _no_init_fin[S])
         for sig in settings.notify_signals:
             page.restore_default(sig)
     if res.error != None:

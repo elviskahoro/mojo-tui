@@ -89,19 +89,19 @@ def format_percent(fmt: String, value: Float64) -> String:
         if prec > 0:
             var frac = String(r % scale)
             while frac.byte_length() < prec:
-                frac = "0" + frac
+                frac = "0" + frac.copy()
             body += "." + frac
         if neg:
-            body = "-" + body
+            body = "-" + body.copy()
         elif plus:
-            body = "+" + body
+            body = "+" + body.copy()
         while body.byte_length() < w:
             if left:
                 body += " "
             elif zero:
-                body = "0" + body
+                body = "0" + body.copy()
             else:
-                body = " " + body
+                body = " " + body.copy()
         out += body
     return out
 

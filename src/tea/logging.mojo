@@ -235,7 +235,6 @@ def read_file_bytes(path: String) raises -> List[UInt8]:
     """Read a whole file as bytes — test fixture (see module docstring)."""
     var h = FileHandle(String(path), String("r"))
     var content = h.read()
-    h.close()
     var out = List[UInt8](capacity=content.byte_length())
     for b in content.bytes():
         out.append(b)

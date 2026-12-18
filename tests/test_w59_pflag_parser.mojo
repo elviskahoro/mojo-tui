@@ -402,11 +402,10 @@ def _run_case(c: ParseCase) raises:
     var log = List[Tuple[String, String]]()
     if c.mode == "parse_all":
 
-        @__parameter
-        def record_cb(fr: FlagRef, value: String) raises:
+        def record_cb(fr: FlagRef, value: String) raises {mut}:
             log.append((fr[].name, value))
 
-        var err = fs.parse_all[record_cb](c.args)
+        var err = fs.parse_all(c.args, record_cb)
         _check_case(c, fs, err, log)
     else:
         var err = fs.parse(c.args)
@@ -941,13 +940,12 @@ def test_FLG_152_parse_all_callback_error_ends_parsing() raises:
     for a in ["-a", "-s", "bad", "--stringa=later"]:
         args.append(a)
 
-    @__parameter
-    def reject_bad(fr: FlagRef, value: String) raises:
+    def reject_bad(fr: FlagRef, value: String) raises {mut}:
         log.append((fr[].name, value))
         if value == "bad":
             raise Error("callback rejected bad")
 
-    var err = fs.parse_all[reject_bad](args)
+    var err = fs.parse_all(args, reject_bad)
     assert_true(err != None)
     assert_equal(_kind_label(err[].kind), "CALLBACK")
     assert_equal(err[].message(), "callback rejected bad")

@@ -8,6 +8,13 @@ is measured without them; anything else falls back to `string_width`.
 from tui.term.width import WidthTables, string_width
 
 
+def _cp_int(cp: StringSlice[...]) -> Int:
+    """First codepoint of `cp` as an Int (non-raising `ord`)."""
+    for c in String(cp).codepoints():
+        return Int(c)
+    return 0
+
+
 def _simple(c: Int) -> Bool:
     if c >= 0x20 and c < 0x7F:
         return True
@@ -38,7 +45,7 @@ def _wide(c: Int) -> Bool:
 def cell_width(s: String) -> Int:
     var n = 0
     for cp in s.codepoint_slices():
-        var c = Int(ord(cp))
+        var c = _cp_int(cp)
         if c == 0:
             continue  # NUL occupies no cell
         if _simple(c):

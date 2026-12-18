@@ -219,7 +219,7 @@ def _fmt_frac(buf: String, v: UInt64, prec: Int) -> String:
     var x = v
     var i = 0
     while i < prec:
-        digits = chr(Int(x % 10) + 48) + digits
+        digits = chr(Int(x % 10) + 48) + digits.copy()
         x //= 10
         i += 1
     # trim trailing zeros
@@ -237,7 +237,7 @@ def _fmt_int(buf: String, v: UInt64) -> String:
     var digits = String()
     var x = v
     while x > 0:
-        digits = chr(Int(x % 10) + 48) + digits
+        digits = chr(Int(x % 10) + 48) + digits.copy()
         x //= 10
     return buf + digits
 

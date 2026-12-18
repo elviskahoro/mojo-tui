@@ -23,11 +23,10 @@ def test_cob_171_usage_text_inherited() raises:
     tree.set_out(root, bb)
     tree.set_usage_fn(root, CommandFn(CMD_FN_TEXT, "custom usage\n"))
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         pass
 
-    _ = tree.usage[hook](a)
+    _ = tree.usage(a, hook)
     assert_equal(bb.text(), "custom usage\n")
 
 
@@ -39,11 +38,10 @@ def test_cob_170_help_silent() raises:
     tree.set_out(root, bb)
     tree.set_help_fn(root, CommandFn(CMD_FN_SILENT))
 
-    @__parameter
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         pass
 
-    _ = tree.help[hook](root, List[String]())
+    _ = tree.help(root, List[String](), hook)
     assert_equal(bb.text(), "")
 
 

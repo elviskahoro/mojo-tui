@@ -15,10 +15,10 @@ def _frac(v: Int, prec: Int) -> Tuple[String, Int]:
         var digit = x % 10
         print_ = print_ or digit != 0
         if print_:
-            digits = String(digit) + digits
+            digits = String(digit) + digits.copy()
         x //= 10
     if print_:
-        digits = "." + digits
+        digits = "." + digits.copy()
     return (digits, x)
 
 
@@ -49,10 +49,10 @@ def format_duration(d: Int) -> String:
         out = String(u % 60) + f[0] + "s"
         u //= 60
         if u > 0:
-            out = String(u % 60) + "m" + out
+            out = String(u % 60) + "m" + out.copy()
             u //= 60
             if u > 0:
-                out = String(u) + "h" + out
+                out = String(u) + "h" + out.copy()
     if neg:
-        out = "-" + out
+        out = "-" + out.copy()
     return out

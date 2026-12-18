@@ -6,7 +6,7 @@ from tui.gocompat import GoTime, days_from_civil
 def _pad(v: Int, w: Int) -> String:
     var s = String(v)
     while s.byte_length() < w:
-        s = "0" + s
+        s = "0" + s.copy()
     return s
 
 
@@ -168,7 +168,7 @@ def go_time_format(layout: String, t: GoTime) -> String:
         elif _starts(layout, i, "__2"):
             var yd = String(day_of_year(t))
             while yd.byte_length() < 3:
-                yd = " " + yd
+                yd = " " + yd.copy()
             out += yd
             i += 3
         elif _starts(layout, i, "002"):

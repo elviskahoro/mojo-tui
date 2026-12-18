@@ -341,7 +341,7 @@ struct Filepicker(Movable):
                 if self.show_size:
                     var padded = size
                     while padded.byte_length() < FILE_SIZE_WIDTH:
-                        padded = " " + padded
+                        padded = " " + padded.copy()
                     sel += padded
                 sel += " " + name
                 if f.is_symlink:

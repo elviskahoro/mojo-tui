@@ -11,6 +11,13 @@ from tui.fang.errors import _wrap_line, title_first_word
 from tui.term.cellwidth import cell_width
 
 
+def _cp_int(cp: StringSlice[...]) -> Int:
+    """First codepoint of `cp` as an Int (non-raising `ord`)."""
+    for c in String(cp).codepoints():
+        return Int(c)
+    return 0
+
+
 struct CmdRow(Copyable, Movable):
     var group_id: String
     var key: String
@@ -208,7 +215,7 @@ def _fields_join(line: String) -> String:
     var in_word = False
     var pending = False
     for cp in line.codepoint_slices():
-        var c = Int(ord(cp))
+        var c = _cp_int(cp)
         if c == 32 or c == 9 or c == 10 or c == 13 or c == 11 or c == 12:
             if in_word:
                 pending = True
@@ -246,7 +253,7 @@ def example_lines(example: String) -> List[String]:
             and prev.byte_length() > 1
             and (prev.endswith("\\") or prev.endswith("|"))
         ):
-            l = "  " + l
+            l = "  " + l.copy()
         out.append(l)
         prev = raw[i]
     return out^
