@@ -7,6 +7,9 @@ cli:
 # Trunk provides extensibility via plugins. (https://docs.trunk.io/plugins)
 plugins:
   sources:
+    - id: mojo-check-plugin
+      ref: v0.2.0
+      uri: https://github.com/elviskahoro/oss-linter-trunk-mojo-check
     - id: trunk
       ref: v1.11.0
       uri: https://github.com/trunk-io/plugins
@@ -51,6 +54,16 @@ downloads:
 # This is the section where you manage your linters. (https://docs.trunk.io/check/configuration)
 lint:
   definitions:
+    - name: mojo-check
+      environment:
+        # Library files with relative imports can't compile standalone; check
+        # entry points only, with the package roots on the include path.
+        - name: MOJO_CHECK_ENTRYPOINTS
+          value: "tests/test_*.mojo:cmd/*/main.mojo"
+        - name: MOJO_CHECK_INCLUDE
+          value: "${workspace}"
+        - name: MOJO_CHECK_PACKAGES
+          value: "tui=${workspace}/src"
     - name: ruff
       commands:
         - name: format
@@ -121,6 +134,7 @@ lint:
         - ^docs/.+\.(md|mdx)$
 
   enabled:
+    - mojo-check@SYSTEM
     - actionlint@1.17.0
     - add-trailing-comma@4.0.0
     - bandit@1.9.4
@@ -254,6 +268,11 @@ lint:
     - yapf
 
   ignore:
+    - linters: [mojo-check]
+      paths:
+        - build/**
+        - .pixi/**
+        - upstream/**
     - linters: [ALL]
       paths:
         - data/**
