@@ -41,14 +41,14 @@ on:
 
 base:
   image: ubuntu:26.04
-  config: rwx/base 1.2.1
+  config: rwx/base 1.2.4
 
 tool-cache:
   vault: default
 
 tasks:
   - key: code
-    call: git/clone 2.4.1
+    call: git/clone 2.4.2
     with:
       repository: ${{ init.repository }}
       ref: ${{ init.commit-sha }}
@@ -71,21 +71,21 @@ tasks:
   # Module downloads omit nested modules and some testdata, so the generators that copy
   # upstream's own goldens read them from clones at the pinned commits.
   - key: src-bubbletea
-    call: git/clone 2.4.1
+    call: git/clone 2.4.2
     with:
       repository: https://github.com/charmbracelet/bubbletea.git
       ref: 6b30ecf3280d88d949dcc916bb91fc5e9d56f667
       path: upstream/bubbletea
 
   - key: src-ultraviolet
-    call: git/clone 2.4.1
+    call: git/clone 2.4.2
     with:
       repository: https://github.com/charmbracelet/ultraviolet.git
       ref: a45b7c86333f9dfedb95f81064e80259b02937f0
       path: upstream/ultraviolet
 
   - key: src-fang
-    call: git/clone 2.4.1
+    call: git/clone 2.4.2
     with:
       repository: https://github.com/charmbracelet/fang.git
       ref: e4b230db8d1536e25c644d19431e777d1e209b69
