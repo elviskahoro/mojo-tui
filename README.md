@@ -111,4 +111,3 @@ regeneration workflow.
 
 This repository's own code is Apache-2.0 (see [LICENSE](LICENSE)).
 
-[tui-landscape spec]: https://github.com/SanhedrinTech/bristol-ventures/tree/309e712a129401063d1f7bf742498f2386f1c5d6/projects/tui-landscape

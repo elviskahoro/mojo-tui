@@ -25,6 +25,8 @@ ignore = [
 ]
 
 [lint.per-file-ignores]
+# Ad-hoc benchmark scripts: run directly, print results.
+"benchmarks/**" = ["INP001", "T201", "ANN", "E701", "E702", "E401"]
 # One-shot golden/table generators: literals are data, scripts are run directly.
 "tools/**" = [
   "PLR2004",

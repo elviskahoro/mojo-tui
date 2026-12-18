@@ -23,6 +23,7 @@ class PlatformWheel(bdist_wheel):
         _, _, plat = super().get_tag()
         return "py3", "none", plat
 
+
 # Copy the charmtone binary to the package
 build_dir = Path("../../build")
 charmtone_binary = build_dir / "charmtone"
