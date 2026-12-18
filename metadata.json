@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MA5PXFK223J82NKAH4VSA36V",
+  "strategy": "manual-commit",
+  "branch": "conductor/rwx-ci-cd-pipeline-optimization",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".rwx/aarch64-extension.yml",
+    ".rwx/sandbox.yml",
+    ".rwx/trunk-check.yml",
+    ".rwx/tui-goldens.yml",
+    ".rwx/tui-landscape.yml"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 41972,
+    "cache_read_tokens": 516899,
+    "output_tokens": 6162,
+    "api_call_count": 12
+  },
+  "redaction": {
+    "replacements": 16,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 15,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 1,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

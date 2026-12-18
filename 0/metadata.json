@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MA5PXFK223J82NKAH4VSA36V",
+  "session_id": "2387b201-875d-4cff-b856-988493fc2c4f",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-18T23:13:40.984538906Z",
+  "branch": "conductor/rwx-ci-cd-pipeline-optimization",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    ".rwx/aarch64-extension.yml",
+    ".rwx/sandbox.yml",
+    ".rwx/trunk-check.yml",
+    ".rwx/tui-goldens.yml",
+    ".rwx/tui-landscape.yml"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "turn_id": "19d11b2201cc",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 41972,
+    "cache_read_tokens": 516899,
+    "output_tokens": 6162,
+    "api_call_count": 12
+  },
+  "session_token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 41972,
+    "cache_read_tokens": 516899,
+    "output_tokens": 6162,
+    "api_call_count": 12
+  },
+  "redaction": {
+    "replacements": 16,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 15,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 1,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 1
+  }
+}
