@@ -83,13 +83,13 @@ tasks:
       sh "${script}"
       echo "$HOME/.local/bin" >> $RWX_ENV/PATH
 
-  # mojo-check shells out to the Mojo compiler; pin the version pixi.toml uses.
+  # mojo-check shells out to the Mojo compiler; use Mojo nightly.
   - key: mojo
     run: |
       set -euo pipefail
       sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv
       python3 -m venv "$HOME/mojo-venv"
-      "$HOME/mojo-venv/bin/pip" install -q mojo==1.2.0
+      "$HOME/mojo-venv/bin/pip" install -q --pre mojo --index-url https://whl.modular.com/nightly/simple/ --extra-index-url https://pypi.org/simple/
       echo "$HOME/mojo-venv/bin" >> "$RWX_ENV/PATH"
 
   - key: deps
