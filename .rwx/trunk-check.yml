@@ -206,6 +206,10 @@ tasks:
     run: web/ci/run.sh tach
 
   - key: trunk-check-pr
+    # mojo-check compiles every test entry point; the default limit kills it.
+    timeout: 60m
+    runner:
+      cpus: 8
     use: [code, trunk-tools, deps, mojo]
     tool-cache: ci-trunk-check-trunk
     if: ${{ init.event-type == 'pull_request' }}
@@ -225,6 +229,10 @@ tasks:
       REPOSITORY: ${{ init.repository }}
 
   - key: trunk-check-push
+    # mojo-check compiles every test entry point; the default limit kills it.
+    timeout: 60m
+    runner:
+      cpus: 8
     use: [code, trunk-tools, deps, mojo]
     tool-cache: ci-trunk-check-trunk
     if: ${{ init.event-type == 'push' }}
