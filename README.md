@@ -68,9 +68,9 @@ without a terminal.
 
 ## Development
 
-Toolchain is managed with [pixi](https://pixi.sh); Mojo is pinned to the exact
-latest stable release at scaffold time (`mojo == 1.2.0`, from
-`https://conda.modular.com/max`) via the committed `pixi.lock`.
+Toolchain is managed with [pixi](https://pixi.sh); Mojo tracks the nightly
+build (`mojo = "*"` from `https://conda.modular.com/max-nightly`, 1.4 line),
+pinned to a specific nightly via the committed `pixi.lock`.
 
 ```bash
 pixi install --locked   # install the pinned toolchain
