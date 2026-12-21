@@ -1,0 +1,90 @@
+source_roots = ["."]
+exclude = ["tests/**", "web/**", "examples/**", "benchmarks/**", "tools/**", "spec/**", "docs/**"]
+
+[package_aliases]
+tui = "src"
+
+[[modules]]
+path = "tui"
+depends_on = []
+
+[[modules]]
+path = "tui.bubbles"
+depends_on = ["tui.harmonica", "tui.term", "tui.gocompat", "tui.tea", "tui.style"]
+
+[[modules]]
+path = "tui.cobra"
+depends_on = ["tui.roff", "tui.pflag"]
+
+[[modules]]
+path = "tui.fang"
+depends_on = ["tui.term", "tui.style", "tui.pflag", "tui.cobra", "tui.tea"]
+
+[[modules]]
+path = "tui.freeze"
+depends_on = ["tui.glamour", "tui.style"]
+
+[[modules]]
+path = "tui.glamour"
+depends_on = ["tui.style"]
+
+[[modules]]
+path = "tui.glow"
+depends_on = ["tui.tea"]
+
+[[modules]]
+path = "tui.gocompat"
+depends_on = []
+
+[[modules]]
+path = "tui.harmonica"
+depends_on = []
+
+[[modules]]
+path = "tui.huh"
+depends_on = ["tui.term", "tui.style", "tui.bubbles"]
+
+[[modules]]
+path = "tui.log"
+depends_on = ["tui.style", "tui.term", "tui.tea", "tui.gocompat"]
+
+[[modules]]
+path = "tui.pflag"
+depends_on = ["tui.gocompat", "tui"]
+
+[[modules]]
+path = "tui.pop"
+depends_on = ["tui.glamour"]
+
+[[modules]]
+path = "tui.roff"
+depends_on = []
+
+[[modules]]
+path = "tui.sequin"
+depends_on = ["tui.term"]
+
+[[modules]]
+path = "tui.style"
+depends_on = ["tui.term", "tui.tone"]
+
+[[modules]]
+path = "tui.tea"
+depends_on = ["tui.style", "tui.term", "tui.gocompat"]
+
+[[modules]]
+path = "tui.term"
+depends_on = ["tui.style"]
+
+[[modules]]
+path = "tui.tone"
+depends_on = ["tui.style"]
+
+[[modules]]
+path = "tui.vhs"
+depends_on = ["tui.term"]
+
+[[modules]]
+path = "cmd"
+depends_on = ["tui.**"]
+
