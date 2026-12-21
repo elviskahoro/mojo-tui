@@ -1,7 +1,18 @@
 # Python-facing API for tui (design, #84; packaging spike #88)
 
-Status: design. The Python counter app (the other "done when" item of #84) is
-not built yet.
+Status: built. `python/ext/tui_ext.mojo` is the `tui_ext` extension;
+`examples/python/counter.py` is the Python counter (the other "done when"
+item of #84), verified against `examples/counter.mojo`'s script and
+expectations (final count 1, resets 1, ticks 6, quit) in the RWX sandbox.
+Blockers #42, #52, #53, #54, #70, #75 are all closed.
+
+Run it:
+
+    bash python/build.sh   # -> python/out/tui_ext.so
+    PYTHONPATH=python/out:examples/python python3 examples/python/counter.py
+    PYTHONPATH=python/out:examples/python python3 examples/python/test_counter.py
+
+`scripts/test.sh` (extras) builds the extension and runs both.
 
 ## Direction
 
@@ -32,10 +43,53 @@ yet (no pip in the sandbox image).
 
 ## Surface crossing the boundary
 
-Style/Color, Table/List/Tree rendering (string in, string out), Logger,
-Form (declarative description in, results out), Command/FlagSet, and
-Program/Model. Program/Model is the hard one (below); the rest are pure
-functions or handles.
+Built in `tui_ext` (all coarse, string/value in, string/value out):
+
+| Type | Crossing | Status |
+|---|---|---|
+| `Color` | spec string -> `[r,g,b,a]` 16-bit (`color_rgba16`) | built |
+| `Style` | text + fg spec + bold -> styled string (`style_render`) | built |
+| `Table` | `list[list[str]]` -> rendered string (`render_table`) | built |
+| text utils | `strip_ansi`, `text_width` | built |
+| `Program`/`Model` | `run_app(model, messages)` (below) | built (scripted loop) |
+| `Logger` | — | deferred: log-to-string is pure, so it can cross coarse later |
+| `Form` | — | deferred: needs the declarative-description shape first |
+| `Command`/`FlagSet` (cobra/pflag) | — | deferred: process-style goldens already cover CLI use |
+
+### Program/Model contract (built)
+
+Messages and commands cross as plain values, per D1/D2:
+
+    msg = {"kind": "key", "key": "up"|"down"|"r"|"q"|..., "code": int}
+        | {"kind": "tick", "at_ns": int}
+        | {"kind": "window", "width": int, "height": int}
+        | {"kind": "quit", "code": int}
+        | {"kind": "app", "name": str}
+    cmd = "" | "quit" | "emit:<name>"
+
+`run_app` calls `model.update(msg)`, appends `model.view()` to the frames,
+then executes the returned cmd: `""` is none, `"quit"` stops the loop,
+`"emit:<name>"` enqueues an app message next (the counter's `r` reset,
+exactly the W0.2 spike's D2 round-trip). Any other cmd raises — unsupported
+commands fail loudly, never silently drop. It returns
+`{"frames": [...], "quit": bool}`; exhausting the message list without a
+quit cmd reports `quit=False`.
+
+Scope limit, stated plainly: `run_app` is the scripted-message loop (the
+W3.9 counter shape), not the interactive tty `Program`. Driving a real
+terminal from a Python model is a follow-up; the contract above is what
+that loop will keep.
+
+### Reference ports (bubblepy, pygloss)
+
+Neither port is vendored in this repo and the `PLAN.md` the issue pointed
+at does not exist here, so this comparison is against their public shape
+only: an Elm-style model with `update`/`view`. That shape is kept. The one
+deliberate deviation is commands: where a Python port can return closures,
+Mojo lambdas capture by reference and cannot escape into another thread
+(W0.2 finding), so cmds cross as data strings (`""`/`"quit"`/`"emit:<name>"`)
+and the Mojo loop executes them. Batch/tick/every cmds will need string
+encodings of the same kind when the tty loop lands.
 
 ## Threading and GIL
 
@@ -62,6 +116,7 @@ functions or handles.
 
 ## Open
 
-- Python counter app on the extension (W3.9 example).
-- aarch64 and macOS builds; TestPyPI publish (needs token and macOS runner).
-- Reference ports (bubblepy, pygloss) comparison.
+- Interactive tty `Program` driven by a Python model (see scope limit above).
+- `Logger` / `Form` / `FlagSet` crossings (deferred rows in the table).
+- aarch64 and macOS builds of `tui_ext`; TestPyPI publish (needs token and
+  macOS runner). The tone extension already builds on aarch64 (#88).

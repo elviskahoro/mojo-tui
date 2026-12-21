@@ -185,3 +185,13 @@ python3 scripts/run_w35_pty_checks.py build/teaexit
 echo "==> mojo build -I build cmd/huhrun/main.mojo -o build/huhrun"
 mojo build -I build cmd/huhrun/main.mojo -o build/huhrun
 python3 scripts/run_huh_pty_checks.py build/huhrun
+
+# Python extension (#84): build tui_ext and run the Python counter, which
+# mirrors examples/counter.mojo's script/expectations with the model in
+# Python (docs/python-api-design.md). Skipped under the mojo-only part.
+echo "==> mojo build --emit shared-lib python/ext/tui_ext.mojo (tui_ext)"
+mkdir -p python/out
+mojo build -O3 --emit shared-lib -I build python/ext/tui_ext.mojo -o python/out/tui_ext.so
+echo "==> python3 examples/python/test_counter.py"
+PYTHONPATH="python/out:examples/python" python3 examples/python/test_counter.py
+PYTHONPATH="python/out:examples/python" python3 examples/python/counter.py | grep -qx "python counter done"
