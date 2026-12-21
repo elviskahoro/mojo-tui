@@ -1,0 +1,97 @@
+# Module boundaries for the mojo-tui `src/` library, enforced by
+# `tach check` (see .rwx/tach-check.yml; fork tach pinned in
+# .rwx/tach-pin — package_aliases support is elviskahoro/tach#5).
+# Top-level segment under src/ = module; deeper files are internal.
+# cmd/ entrypoints, tests, examples and the web/ app (already
+# tach-enforced by web/tach.toml) are out of scope here.
+# style<->term and style<->tone import each other; circular deps are
+# not forbidden here, so the depends_on edges above are the enforcement.
+source_roots = ["."]
+exclude = ["tests/**", "cmd/**", "examples/**", "benchmarks/**", "web/**", "python/**", "packages/**", "tools/**", "upstream/**", "charm/**", "docs/**", "spec/**", "testdata/**", ".pixi/**", "build/**", "vendor/**", ".agents/**", ".claude/**", ".context/**"]
+
+[package_aliases]
+tui = "src"
+
+[[modules]]
+path = "tui"
+depends_on = []
+
+[[modules]]
+path = "tui.binding"
+depends_on = []
+
+[[modules]]
+path = "tui.bubbles"
+depends_on = ["tui.gocompat", "tui.harmonica", "tui.style", "tui.tea", "tui.term"]
+
+[[modules]]
+path = "tui.cobra"
+depends_on = ["tui.pflag", "tui.roff"]
+
+[[modules]]
+path = "tui.fang"
+depends_on = ["tui.cobra", "tui.pflag", "tui.style", "tui.tea", "tui.term"]
+
+[[modules]]
+path = "tui.freeze"
+depends_on = ["tui.glamour", "tui.style"]
+
+[[modules]]
+path = "tui.glamour"
+depends_on = ["tui.style"]
+
+[[modules]]
+path = "tui.glow"
+depends_on = ["tui.tea"]
+
+[[modules]]
+path = "tui.gocompat"
+depends_on = []
+
+[[modules]]
+path = "tui.harmonica"
+depends_on = []
+
+[[modules]]
+path = "tui.huh"
+depends_on = ["tui.bubbles", "tui.style", "tui.term"]
+
+[[modules]]
+path = "tui.log"
+depends_on = ["tui.gocompat", "tui.style", "tui.tea", "tui.term"]
+
+[[modules]]
+path = "tui.pflag"
+depends_on = ["tui.binding", "tui.gocompat"]
+
+[[modules]]
+path = "tui.pop"
+depends_on = ["tui.glamour"]
+
+[[modules]]
+path = "tui.roff"
+depends_on = []
+
+[[modules]]
+path = "tui.sequin"
+depends_on = ["tui.term"]
+
+[[modules]]
+path = "tui.style"
+depends_on = ["tui.term", "tui.tone"]
+
+[[modules]]
+path = "tui.tea"
+depends_on = ["tui.gocompat", "tui.style", "tui.term"]
+
+[[modules]]
+path = "tui.term"
+depends_on = ["tui.style"]
+
+[[modules]]
+path = "tui.tone"
+depends_on = ["tui.style"]
+
+[[modules]]
+path = "tui.vhs"
+depends_on = ["tui.term"]
