@@ -13,6 +13,7 @@ version = "0.1.0"
 [tasks]
 test = { cmd = "bash scripts/test.sh", description = "Run the Mojo test suite and the charmtone golden checks" }
 charmtone = { cmd = "mojo build -I build cmd/charmtone/main.mojo -o build/charmtone", description = "Build the charmtone CLI" }
+kson = { cmd = "bash -c 'mkdir -p build && ln -sfn ../src build/tui && ln -sfn ../../mojo-kson/src build/kson && mojo build -I build cmd/kson/main.mojo -o build/kson-cli'", description = "Build the kson CLI (needs sibling ../../mojo-kson)" }
 format = { cmd = "find src tests -type f -name '*.mojo' -print0 | xargs -0 mojo format -l 88", description = "Format Mojo sources in place" }
 
 [dependencies]
