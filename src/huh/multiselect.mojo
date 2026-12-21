@@ -22,6 +22,8 @@ struct MultiSelectState(Copyable, Movable):
     var min_selected: Int  # validator as data: fail below this many
     var offset: Int  # viewport y offset (FORM-131/143)
     var height: Int  # option rows in the viewport; 0 = all
+    var ordered: Bool  # FORM-241: values() follows selection order
+    var order: List[Int]  # toggle-on sequence, maintained when ordered
 
     def __init__(out self, keys: List[String], preselected: List[Bool]):
         """FORM-130: cursor starts on the first selected option."""
@@ -45,6 +47,11 @@ struct MultiSelectState(Copyable, Movable):
         self.min_selected = 0
         self.offset = 0
         self.height = 0
+        self.ordered = False
+        self.order = List[Int]()
+        for i in range(len(self.on)):
+            if self.on[i]:
+                self.order.append(i)
 
     def count(self) -> Int:
         var n = 0
@@ -54,12 +61,37 @@ struct MultiSelectState(Copyable, Movable):
         return n
 
     def values(self) -> List[Int]:
-        """FORM-136: selected indexes in option order."""
+        """FORM-136: selected indexes in option order. FORM-241: when
+        `ordered`, in the order the options were toggled on instead."""
         var o = List[Int]()
+        if self.ordered:
+            for i in self.order:
+                if i < len(self.on) and self.on[i] and i not in o:
+                    o.append(i)
+            # Anything on but missing from the sequence (set externally)
+            # keeps option order at the tail.
+            for i in range(len(self.on)):
+                if self.on[i] and i not in o:
+                    o.append(i)
+            return o^
         for i in range(len(self.on)):
             if self.on[i]:
                 o.append(i)
         return o^
+
+    def _order_set(mut self, idx: Int, on: Bool):
+        var hit = -1
+        for j in range(len(self.order)):
+            if self.order[j] == idx:
+                hit = j
+        if on and hit < 0:
+            self.order.append(idx)
+        elif not on and hit >= 0:
+            var kept = List[Int]()
+            for j in range(len(self.order)):
+                if j != hit:
+                    kept.append(self.order[j])
+            self.order = kept^
 
     def _opt_lines(self, i: Int) -> Int:
         """Lines the i-th filtered option takes."""
@@ -129,6 +161,7 @@ struct MultiSelectState(Copyable, Movable):
         for i in range(len(self.keys)):
             if self.keys[i] == key:
                 self.on[i] = turning_on
+                self._order_set(i, turning_on)
         self._validate()
 
     def select_all_or_none(mut self):
@@ -139,8 +172,10 @@ struct MultiSelectState(Copyable, Movable):
         for i in self.filtered:
             if not self.on[i]:
                 any_off = True
-        for i in self.filtered:
+        var filt = self.filtered.copy()
+        for i in filt:
             self.on[i] = any_off
+            self._order_set(i, any_off)
         self._validate()
 
     def _validate(mut self):

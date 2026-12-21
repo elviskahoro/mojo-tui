@@ -37,6 +37,10 @@ from tui.huh.screen import (
 )
 from tui.huh.validate import validate_min_length, validate_not_empty
 from tui.bubbles.help import Help
+from tui.style import Style
+from tui.bubbles.cursor import BLINK as CURSOR_BLINK
+from tui.bubbles.cursor import HIDE as CURSOR_HIDE
+from tui.bubbles.cursor import STATIC as CURSOR_STATIC
 from tui.bubbles.textarea import TextArea
 from tui.bubbles.textinput import TextInput
 from tui.huh.helpfooter import help_bindings_with
@@ -147,6 +151,7 @@ struct FormField(Copyable, Movable):
     var echo_mode: Int  # 0 normal, 1 password, 2 none (FORM-085, 208)
     var height: Int  # select/multiselect field height (0 = natural)
     var line_numbers: Bool  # FORM-093
+    var show_cursor_line: Bool  # FORM-247: Text cursor-line style (on)
     var no_filter: Bool  # FORM-139: Filterable(false)
     var inline: Bool  # FORM-087: title, description and input on one row
     var suggestion_list: List[String]  # FORM-074/075: Input suggestions
@@ -183,6 +188,7 @@ struct FormField(Copyable, Movable):
         self.inline = False
         self.no_filter = False
         self.line_numbers = False
+        self.show_cursor_line = True
         self.text = TextFieldState()
         self.select = SelectState(List[String]())
         self.multi = MultiSelectState(List[String](), List[Bool]())
@@ -274,6 +280,8 @@ struct Form(Movable):
     var show_errors: List[Bool]
     var on_prefix: String  # multiselect prefixes of the active theme
     var off_prefix: String
+    var cursor_prefix: String  # FORM-246: select/multiselect cursor; "> "
+    var multi_cursor_prefix: String  # FORM-248: cursor-row prefix ("" = off)
     var bindings: Dict[String, String]
     var binding_order: List[String]
     var width: Int
@@ -304,6 +312,8 @@ struct Form(Movable):
         self.show_errors = List[Bool]()
         self.on_prefix = "✓ "
         self.off_prefix = "• "
+        self.cursor_prefix = "> "
+        self.multi_cursor_prefix = ""
         self.width = 80
         self.wrap_on = False
         self.explicit_width = False
@@ -778,6 +788,7 @@ struct Form(Movable):
                 f.height,
                 f.inline,
                 not focused,
+                self.cursor_prefix,
             )
         elif f.kind == FF_MULTI:
             var mtitle = title
@@ -796,7 +807,8 @@ struct Form(Movable):
                 f.multi.height,
                 self.on_prefix,
                 self.off_prefix,
-                "> " if (focused or self.blurred_cursor) else "  ",
+                self.cursor_prefix if (focused or self.blurred_cursor) else "  ",
+                self.multi_cursor_prefix,
             )
         elif f.kind == FF_CONFIRM:
             lines = confirm_lines(
@@ -1129,9 +1141,20 @@ struct Form(Movable):
         if f.kind == FF_TEXT:
             var ta = TextArea()
             ta.prompt = ""
-            ta.show_line_numbers = False
+            ta.show_line_numbers = f.line_numbers
+            if not f.show_cursor_line:
+                # FORM-247: no cursor-line background on the caret row.
+                ta.styles.cursor_line = Style()
+                ta.blurred_styles.cursor_line = Style()
             ta.char_limit = 0
             ta.placeholder = f.placeholder
+            # FORM-243: field cursor mode reaches the textarea cursor.
+            if f.text.cursor_mode == "hide":
+                ta.set_cursor_mode(CURSOR_HIDE)
+            elif f.text.cursor_mode == "static":
+                ta.set_cursor_mode(CURSOR_STATIC)
+            else:
+                ta.set_cursor_mode(CURSOR_BLINK)
             ta.set_width(width - 2)
             ta.set_height(f.rows)
             ta.insert_string(f.text.value)

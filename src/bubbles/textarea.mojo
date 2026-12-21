@@ -605,6 +605,11 @@ struct TextArea(Movable):
             n += _row_width(line)
         return n + len(self._value) - 1
 
+    def set_cursor_mode(mut self, mode: Int):
+        """CMP-TA cursor mode (BLINK/STATIC/HIDE from tui.bubbles.cursor):
+        delegates to the cursor model; out-of-range modes are ignored."""
+        _ = self._cursor.set_mode(mode)
+
     def focus(mut self):
         self._focus = True
         _ = self._cursor.focus()

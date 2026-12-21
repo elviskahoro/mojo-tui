@@ -155,9 +155,12 @@ def _option_rows(
     on_prefix: String = "✓ ",
     off_prefix: String = "• ",
     cursor_text: String = "> ",
+    cursor_prefix: String = "",
 ) -> List[String]:
     """FORM-114/115: cursor `> ` or spaces, then (multi) the `✓ `/`• ` prefix
-    and the key; the list pads with blank rows to the total option count."""
+    and the key; the list pads with blank rows to the total option count.
+    FORM-248: a non-empty `cursor_prefix` replaces the on/off prefix on
+    the cursor row."""
     # Every option renders one or more lines; continuation lines of a
     # multi-line key are indented under the first (FORM-114/220). The
     # viewport (`offset`, `height`) counts lines.
@@ -167,6 +170,8 @@ def _option_rows(
         var pad = _spaces(cell_width(cursor_text))
         if multi:
             var prefix = on_prefix if selected[filtered[i]] else off_prefix
+            if i == cursor and cursor_prefix.byte_length() > 0:
+                prefix = cursor_prefix
             lead += prefix
             pad += _spaces(cell_width(prefix))
         var first = True
@@ -195,7 +200,9 @@ def select_lines(
     height: Int = 0,
     inline: Bool = False,
     blurred: Bool = False,
+    cursor_text: String = "> ",
 ) -> List[String]:
+    """FORM-246: `cursor_text` replaces the default `> ` cursor prefix."""
     var out = List[String]()
     if filtering:
         out.append("/" + filter_text)
@@ -219,7 +226,9 @@ def select_lines(
     var h = height
     if h > 0:
         h = max(1, height - len(out))
-    var rows = _option_rows(keys, filtered, cursor, offset, h, none, False)
+    var rows = _option_rows(
+        keys, filtered, cursor, offset, h, none, False, "✓ ", "• ", cursor_text
+    )
     if filtering or filter_text != "":
         # FORM-115: the viewport keeps its height while filtering.
         while len(rows) < len(keys):
@@ -242,6 +251,7 @@ def multiselect_lines(
     on_prefix: String = "✓ ",
     off_prefix: String = "• ",
     cursor_text: String = "> ",
+    cursor_prefix: String = "",
 ) -> List[String]:
     var out = List[String]()
     if filtering and title != "":  # FORM-141: untitled hides the filter row
@@ -267,6 +277,7 @@ def multiselect_lines(
             on_prefix,
             off_prefix,
             cursor_text,
+            cursor_prefix,
         )
     )
     return out^

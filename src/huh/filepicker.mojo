@@ -4,6 +4,7 @@ supplies `dirs`, a map from directory path to its entries.
 """
 
 
+from tui.bubbles.filepicker import humanize_bytes
 from tui.huh.theme import FieldStyles
 from tui.style import Style, color
 
@@ -27,11 +28,13 @@ struct FileEntry(Copyable, Movable):
     var name: String
     var is_dir: Bool
     var mode: String  # e.g. "drwxr-xr-x"
+    var size: Int  # bytes; FORM-244 (0 = unknown)
 
-    def __init__(out self, name: String, is_dir: Bool, mode: String):
+    def __init__(out self, name: String, is_dir: Bool, mode: String, size: Int = 0):
         self.name = name
         self.is_dir = is_dir
         self.mode = mode
+        self.size = size
 
 
 struct FilePickerState(Copyable, Movable):
@@ -42,6 +45,9 @@ struct FilePickerState(Copyable, Movable):
     var selected: String
     var show_hidden: Bool
     var show_permissions: Bool
+    var show_size: Bool  # FORM-244: size column (bubbles default on)
+    var file_allowed: Bool  # FORM-245: files selectable (upstream default)
+    var dir_allowed: Bool  # FORM-245: dirs selectable as the result
     var allowed_types: List[String]
     var cursor_text: String  # Cursor("→"); default `> `
     var touched: Bool  # a key was handled after opening (hides the description)
@@ -68,6 +74,9 @@ struct FilePickerState(Copyable, Movable):
         self.selected = String()
         self.show_hidden = False
         self.show_permissions = True
+        self.show_size = False
+        self.file_allowed = True
+        self.dir_allowed = False
         self.allowed_types = List[String]()
         self.cursor_text = "> "
         self.touched = False
@@ -176,8 +185,17 @@ struct FilePickerState(Copyable, Movable):
             return False
         var entry = self.dirs[self.dir][order[self.cursor]].copy()
         if entry.is_dir:
-            self.dir = self.dir + "/" + entry.name if self.dir != "." else entry.name
+            var path = self.dir + "/" + entry.name if self.dir != "." else entry.name
+            if self.dir_allowed:
+                # FORM-245: the directory itself is the pick.
+                self.selected = path
+                self.picking = False
+                return True
+            self.dir = path
             self.cursor = 0
+            return False
+        if not self.file_allowed:
+            self.err = "files not allowed"
             return False
         if not self._allowed(entry.name):
             self.err = english_list(self.allowed_types) + " files only"  # FORM-168
@@ -191,8 +209,16 @@ struct FilePickerState(Copyable, Movable):
         self.err = String()
         self.picking = False
 
+    def _size_text(self, e: FileEntry) -> String:
+        """FORM-244: humanized size right-aligned to the bubbles width (7)."""
+        var s = humanize_bytes(e.size)
+        while s.byte_length() < 7:
+            s = " " + s.copy()
+        return s^
+
     def rows(self) raises -> List[String]:
-        """Entry rows: cursor, permissions (optional) and name."""
+        """Entry rows: cursor, permissions (optional), size (optional,
+        FORM-244) and name."""
         var out = List[String]()
         var order = self._listing()
         for i in range(len(order)):
@@ -200,6 +226,8 @@ struct FilePickerState(Copyable, Movable):
             var row = self.cursor_text if i == self.cursor else "  "
             if self.show_permissions:
                 row += e.mode + " "
+            if self.show_size:
+                row += self._size_text(e) + " "
             row += e.name
             out.append(row)
         return out^
@@ -232,11 +260,15 @@ struct FilePickerState(Copyable, Movable):
             return out^
         for i in range(len(order)):
             var e = self.dirs[self.dir][order[i]].copy()
-            var disabled = (not e.is_dir) and not self._allowed(e.name)
+            var disabled = (not e.is_dir) and (
+                not self.file_allowed or not self._allowed(e.name)
+            )
             if i == self.cursor:
                 var sel = String()
                 if self.show_permissions:
                     sel += " " + e.mode
+                if self.show_size:
+                    sel += self._size_text(e)
                 sel += " " + e.name
                 if disabled:
                     out.append(
@@ -255,6 +287,8 @@ struct FilePickerState(Copyable, Movable):
             var row = cursor_style.render(" ")
             if self.show_permissions:
                 row += " " + perm_style.render(e.mode)
+            if self.show_size:
+                row += " " + self._size_text(e)
             row += " " + name
             out.append(row)
         return out^
