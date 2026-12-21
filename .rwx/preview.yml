@@ -34,6 +34,7 @@ tasks:
       preserve-git-dir: true
 
   - key: uv-install
+    tool-cache: mojo-tui-preview-uv-install
     run: |
       set -euo pipefail
       script="$(mktemp)"

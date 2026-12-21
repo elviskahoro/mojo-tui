@@ -30,6 +30,7 @@ tasks:
   # Checksum-pinned uv installer: fails closed if the script at the versioned
   # URL ever changes. No packaged uv/install leaf exists in the RWX catalog.
   - key: uv-install
+    tool-cache: mojo-tui-pyright-uv-install
     run: |
       set -euo pipefail
       script="$(mktemp)"
