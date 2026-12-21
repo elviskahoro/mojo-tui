@@ -13,7 +13,7 @@ layer, W2.2-W2.7); tracked in elviskahoro/tui#74.
 
 from std.sys import argv
 
-from tui.tone import render_css, render_scss, render_vim
+from tui.tone import render_css, render_list, render_scss, render_vim
 
 comptime USAGE = (
     "charmtone - CharmTone color palette tool\n"
@@ -23,6 +23,7 @@ comptime USAGE = (
     "  charmtone css      Generate CSS variables\n"
     "  charmtone scss     Print SCSS variables\n"
     "  charmtone vim      Generate Vim colorscheme\n"
+    "  charmtone list     List palette names and hex values\n"
 )
 
 comptime GUIDE_DEFERRED = (
@@ -42,6 +43,8 @@ def main() raises:
         print(render_scss(), end="")
     elif cmd == "vim":
         print(render_vim(), end="")
+    elif cmd == "list":
+        print(render_list(), end="")
     elif cmd == "help" or cmd == "--help" or cmd == "-h":
         print(USAGE, end="")
     else:

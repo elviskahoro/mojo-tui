@@ -110,11 +110,26 @@ echo "tui test suite: ${ran} file(s) run"
 # (TONE-062) is deferred to elviskahoro/tui#74, blocked on tui.style.
 echo "==> mojo build -I build cmd/charmtone/main.mojo -o build/charmtone"
 mojo build -I build cmd/charmtone/main.mojo -o build/charmtone
-for format in css scss vim; do
+for format in css scss vim list; do
 	echo "==> build/charmtone ${format} | cmp tests/goldens/tone/cli/${format}.golden"
 	build/charmtone "${format}" | cmp - "tests/goldens/tone/cli/${format}.golden"
 done
-echo "charmtone golden checks: 3 format(s) compared"
+echo "charmtone golden checks: 4 format(s) compared"
+
+# kson CLI: only when the sibling mojo-kson package is present (monorepo
+# layout: ../../mojo-kson next to this repo); standalone clones skip it.
+if [ -d ../../mojo-kson/src ]; then
+\techo "==> mojo build -I build cmd/kson/main.mojo -o build/kson-cli"
+\tln -sfn ../../mojo-kson/src build/kson
+\tmojo build -I build cmd/kson/main.mojo -o build/kson-cli
+\techo "==> build/kson-cli smoke: format/validate/json/check"
+\tprintf 'name: world\n' | build/kson-cli format | grep -qx 'name: world' || exit 1
+\tprintf 'name: world\n' | build/kson-cli json | grep -qx '  "name": "world"' || exit 1
+\tprintf '{a: }\n' | build/kson-cli validate 2>/dev/null && exit 1
+\tprintf '{"a":1}\n' | build/kson-cli format --check >/dev/null 2>&1 && exit 1
+\tprintf 'a: 1\n' | build/kson-cli format --check || exit 1
+\techo "kson CLI smoke checks passed"
+fi
 
 # kson CLI: only when the sibling mojo-kson package is present (monorepo
 # layout: ../../mojo-kson next to this repo); standalone clones skip it.
@@ -185,3 +200,13 @@ python3 scripts/run_w35_pty_checks.py build/teaexit
 echo "==> mojo build -I build cmd/huhrun/main.mojo -o build/huhrun"
 mojo build -I build cmd/huhrun/main.mojo -o build/huhrun
 python3 scripts/run_huh_pty_checks.py build/huhrun
+
+# Python extension (#84): build tui_ext and run the Python counter, which
+# mirrors examples/counter.mojo's script/expectations with the model in
+# Python (docs/python-api-design.md). Skipped under the mojo-only part.
+echo "==> mojo build --emit shared-lib python/ext/tui_ext.mojo (tui_ext)"
+mkdir -p python/out
+mojo build -O3 --emit shared-lib -I build python/ext/tui_ext.mojo -o python/out/tui_ext.so
+echo "==> python3 examples/python/test_counter.py"
+PYTHONPATH="python/out:examples/python" python3 examples/python/test_counter.py
+PYTHONPATH="python/out:examples/python" python3 examples/python/counter.py | grep -qx "python counter done"

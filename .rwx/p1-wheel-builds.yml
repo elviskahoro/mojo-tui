@@ -16,14 +16,17 @@ on:
 
 base:
   image: ubuntu:26.04
-  config: rwx/base 1.2.1
+  config: rwx/base 1.2.4
+
+tool-cache:
+  vault: mojo-monorepo-main
 
 tool-cache:
   vault: mojo-monorepo-main
 
 tasks:
   - key: code
-    call: git/clone 2.4.1
+    call: git/clone 2.5.0
     with:
       repository: ${{ init.repository }}
       ref: ${{ init.commit-sha }}
@@ -65,7 +68,10 @@ tasks:
       python3 -m venv /tmp/venv
       /tmp/venv/bin/pip install -q build wheel
 
-      mkdir -p dist
+      mkdir -p dist build
+      ln -sfn ../src build/tui
+      echo "Building charmtone binary (tui-charmtone setup.py fails closed without it)..."
+      pixi run mojo build -O3 -I build cmd/charmtone/main.mojo -o build/charmtone
 
       for pkg in packages/tui-tone packages/tui-charmtone packages/tui-harmonica \
                  packages/tui-style packages/tui-tea; do

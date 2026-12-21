@@ -56,3 +56,27 @@
   binary is not self-contained and must not be described as such.
 - Not yet done: TestPyPI publication (manual-dispatch workflow, needs
   the `TEST_PYPI_TOKEN` secret) and aarch64/macOS builds.
+
+## `charmtone list` + publish pipeline fixes (2026-12-21, issue #88)
+
+- The `charmtone list` success criterion had no implementation: the CLI
+  only knew `css|scss|vim`. Added `render_list()` (`Name HEX` per key,
+  Keys() order) behind `charmtone list`, with a byte-exact golden
+  (`tests/goldens/tone/cli/list.golden`) compared in `scripts/test.sh`
+  alongside css/scss/vim.
+- `.rwx/publish-testpypi.yml` claimed to publish both wheels but only
+  built and uploaded `tui-tone`, and never built the charmtone binary —
+  so a charmtone wheel built there would have been platform-tagged with
+  no binary inside. It now builds the binary with Mojo, builds both
+  wheels, runs `twine check`, smoke-tests both in a clean venv
+  (`tui.tone.palettes()` = 79, `charmtone list` = 79 lines), then
+  uploads both. Same binary-build step added to
+  `.rwx/p1-wheel-builds.yml` and a `charmtone list` check to
+  `.rwx/aarch64-extension.yml`.
+- `packages/tui-charmtone/setup.py` now fails closed when
+  `build/charmtone` is missing instead of silently shipping a
+  binary-less platform wheel.
+- Still blocked on the owner: the actual TestPyPI upload needs the
+  `TEST_PYPI_TOKEN` vault secret, and macOS arm64/x86_64 builds need a
+  macOS runner. Linux aarch64 was verified earlier (RWX run linked on
+  issue #88).

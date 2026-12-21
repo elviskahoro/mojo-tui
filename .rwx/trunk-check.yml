@@ -74,6 +74,7 @@ tasks:
       preserve-git-dir: true
 
   - key: uv-install
+    tool-cache: mojo-tui-trunk-check-uv-install
     run: |
       set -euo pipefail
       script="$(mktemp)"
@@ -94,6 +95,10 @@ tasks:
       python3 -m venv "$HOME/mojo-venv"
       "$HOME/mojo-venv/bin/pip" install -q --pre mojo --index-url https://whl.modular.com/nightly/simple/ --extra-index-url https://pypi.org/simple/
       echo "$HOME/mojo-venv/bin" >> "$RWX_ENV/PATH"
+      # .trunk/trunk.yaml passes ${env.CONDA_PREFIX}/${env.MODULAR_HOME} to
+      # mojo-check; Trunk 1.31 fails on unknown env tokens, so export both.
+      echo "CONDA_PREFIX=$HOME/mojo-venv" >> "$RWX_ENV/CONDA_PREFIX"
+      echo "MODULAR_HOME=$HOME/mojo-venv" >> "$RWX_ENV/MODULAR_HOME"
 
   - key: deps
     tool-cache: mojo-tui-trunk-check-deps
@@ -108,6 +113,7 @@ tasks:
       echo "VIRTUAL_ENV=$PWD/.venv" >> $RWX_ENV/VIRTUAL_ENV
 
   - key: dagger-cli-install
+    tool-cache: mojo-tui-trunk-check-dagger-cli-install
     run: |
       set -euo pipefail
       version="0.21.8"
@@ -144,9 +150,10 @@ tasks:
       exit 1
 
   - key: trunk-install
+    tool-cache: trunk-1.31.0-linux-x86_64
     run: |
       set -euo pipefail
-      trunk_version="1.25.0"
+      trunk_version="1.31.0"
       if [[ "$(uname -m)" != "x86_64" ]]; then
         echo "error: pinned Trunk CLI archive requires x86_64" >&2
         exit 1
@@ -155,7 +162,7 @@ tasks:
       trunk_extract="$(mktemp -d)"
       trap 'rm -f "${trunk_archive}"; rm -rf "${trunk_extract}"' EXIT
       curl -fsSL "https://trunk.io/releases/${trunk_version}/trunk-${trunk_version}-linux-x86_64.tar.gz" -o "${trunk_archive}"
-      echo "3845ff76a70cebb10e61a267ff719ffdccfa3ef6d877d51870a2c62b79603ab9  ${trunk_archive}" | sha256sum -c -
+      echo "905f0de67f5c16c6923e47ae4e5ecc5dc7e5bf0f966f3aa0d813e17eb7af68f5  ${trunk_archive}" | sha256sum -c -
       tar -C "${trunk_extract}" -xzf "${trunk_archive}"
       trunk_binary="$(find "${trunk_extract}" -type f -name trunk -perm -u+x -print -quit)"
       if [[ -z "${trunk_binary}" ]]; then
@@ -216,7 +223,6 @@ tasks:
     runner:
       cpus: 8
     use: [code, trunk-tools, deps, mojo]
-    tool-cache: ci-trunk-check-trunk
     if: ${{ init.event-type == 'pull_request' }}
     run: |
       set -euo pipefail
@@ -239,7 +245,6 @@ tasks:
     runner:
       cpus: 8
     use: [code, trunk-tools, deps, mojo]
-    tool-cache: ci-trunk-check-trunk
     if: ${{ init.event-type == 'push' }}
     run: |
       set -euo pipefail

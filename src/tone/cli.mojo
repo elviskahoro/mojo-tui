@@ -66,6 +66,15 @@ def render_scss() raises -> String:
     return out
 
 
+def render_list() raises -> String:
+    """Palette names with hex values, one per key in Keys() order."""
+    var out = String()
+    var ks = keys()
+    for k in ks:
+        out += k.name() + " " + k.hex() + "\n"
+    return out
+
+
 def render_vim() raises -> String:
     """Vim colorscheme variables, one per key in Keys() order (TONE-061)."""
     var out = String()

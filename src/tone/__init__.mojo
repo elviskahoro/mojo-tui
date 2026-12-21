@@ -31,6 +31,6 @@ from tui.tone.key import (
     deletions,
     name_from_hex,
 )
-from tui.tone.cli import render_css, render_guide, render_scss, render_vim
+from tui.tone.cli import render_css, render_guide, render_list, render_scss, render_vim
 from tui.tone.constants import *  # Cumin .. Sakura, Charcoal, Ash (TONE-005)
 from tui.tone.monokai import MonokaiSpectrum, monokai_spectrum

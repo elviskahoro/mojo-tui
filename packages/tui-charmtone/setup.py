@@ -29,11 +29,16 @@ build_dir = Path("../../build")
 charmtone_binary = build_dir / "charmtone"
 pkg_bin_dir = Path("src/tui_charmtone/bin")
 
-if charmtone_binary.exists():
-    pkg_bin_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy(charmtone_binary, pkg_bin_dir / "charmtone")
-    # Make it executable
-    (pkg_bin_dir / "charmtone").chmod(0o755)
+if not charmtone_binary.exists():
+    raise SystemExit(
+        f"charmtone binary not found at {charmtone_binary}; "
+        "build it first: mojo build -I build cmd/charmtone/main.mojo "
+        "-o build/charmtone (refusing to ship a binary-less platform wheel)"
+    )
+pkg_bin_dir.mkdir(parents=True, exist_ok=True)
+shutil.copy(charmtone_binary, pkg_bin_dir / "charmtone")
+# Make it executable
+(pkg_bin_dir / "charmtone").chmod(0o755)
 
 setup(
     distclass=BinaryDistribution,

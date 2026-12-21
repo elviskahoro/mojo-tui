@@ -191,3 +191,19 @@ Repeat the pattern for the foundation layer:
 - Extension build validated on Linux x86_64 only (`packages/tui-tone/ext/tone_ext.mojo`); aarch64 and macOS untested.
 - Runtime libs are `LicenseRef-Modular-Proprietary`: not bundled (D18).
 - TestPyPI upload needs the owner to run `.rwx/publish-testpypi.yml` with `TEST_PYPI_TOKEN`.
+
+## Update 2026-12-21 (#88 remaining criteria)
+
+- `charmtone list` implemented (`render_list`, golden pinned); previously
+  the CLI errored on `list`. The pure-Python `tui.tone.palette()` lookup
+  works for the 79 CharmTone names; `monokai_spectrum` is a separate
+  role-dict function, not a palette name, so `palette("monokai_spectrum")`
+  returns `None`.
+- `.rwx/publish-testpypi.yml` now actually builds both wheels (it only
+  uploaded `tui-tone` and never built the charmtone binary);
+  `tui-charmtone/setup.py` fails closed without `build/charmtone`.
+  Verified in the RWX sandbox: both wheels build, install into a clean
+  venv, `charmtone list` prints 79 lines, css/scss/vim/list all
+  byte-match their goldens.
+- Still owner-blocked: TestPyPI upload (`TEST_PYPI_TOKEN` secret) and
+  macOS builds (no macOS runner). See D18.

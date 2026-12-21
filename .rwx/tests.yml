@@ -50,6 +50,7 @@ tasks:
       preserve-git-dir: true
 
   - key: uv-install
+    tool-cache: mojo-tui-tests-uv-install
     run: |
       set -euo pipefail
       script="$(mktemp)"
@@ -60,6 +61,7 @@ tasks:
       echo "$HOME/.local/bin" >> $RWX_ENV/PATH
 
   - key: dagger-cli-install
+    tool-cache: mojo-tui-tests-dagger-cli-install
     run: |
       set -euo pipefail
       version="0.21.8"

@@ -42,20 +42,16 @@ rwx sandbox exec -- pixi run test                                              #
 rwx sandbox stop                                                               # when finished
 ```
 
-- **Monorepo sandbox workaround (until RWX's GitHub app is installed on
-  `elviskahoro/mojo-monorepo`):** `.rwx/sandbox.yml` and
-  `.rwx/tui-landscape.yml` still clone `elviskahoro/tui.git` — RWX has clone
-  credentials only there, so repointing them at the monorepo fails with
-  `Authentication failed` in `code.get-latest-sha-for-ref`. The monorepo HEAD
-  sha isn't in `tui.git`, so pass a `tui.git` sha as the clone ref; local
-  edits sync up as a patch regardless, so the base commit doesn't matter:
-  `rwx sandbox exec --init commit-sha=eac550a1cfdb3dc23e3be3c509501cb531b2f9dc -- ...`
-  (refresh that sha from `tui.git` HEAD if it ever stops resolving), and run
-  commands from `packages/mojo-tui` inside the sandbox. Note `rwx run` with
-  an explicit `commit-sha` skips the git patch, so the landscape workflow
-  cannot test uncommitted monorepo changes at all until the app is installed
-  — verify in the sandbox instead, and run the workflow for real only after
-  the repo switch.
+- **Monorepo sandbox (fixed):** every `packages/*/.rwx/sandbox.yml` now
+  clones `elviskahoro/mojo-monorepo` itself and its tool caches live in the
+  unlocked `mojo-monorepo-sandbox` vault (the old `mojo-monorepo-main` vault
+  is locked to `:main`, so CLI sandbox runs could never write it — its tool
+  caches stayed empty). No `--init commit-sha` workaround anymore; just
+  `cd packages/mojo-tui` inside the sandbox. `.rwx/tui-landscape.yml` (CI,
+  not sandbox) still clones `tui.git`, so `rwx run` with an explicit
+  `commit-sha` still cannot test uncommitted monorepo changes — verify in
+  the sandbox instead, and run the workflow for real only after the repo
+  switch.
 - Wrap `mojo` in `pixi run`; direct calls need `build/tui -> ../src` first
   (`mkdir -p build && ln -sfn ../src build/tui`).
 - First start ~1 min, then a single file ~4 s. Use the sandbox to reproduce
