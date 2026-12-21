@@ -70,8 +70,8 @@ def _parse_ref_def(lines: List[String], idx: Int) -> Tuple[Bool, String, String,
     while k < blen and _sl(line, k, k + 1) == " ":
         k += 1
     var consumed = 1
-    var dest = String("")
-    var rest = String("")
+    var dest: String
+    var rest: String
     if k >= blen:
         # Destination on the next line.
         if idx + 1 >= len(lines):
@@ -84,7 +84,7 @@ def _parse_ref_def(lines: List[String], idx: Int) -> Tuple[Bool, String, String,
     else:
         rest = _sl(line, k, blen)
     # Destination token.
-    var dest_end = 0
+    var dest_end: Int
     var dest_ok = True
     if rest.startswith("<"):
         var chs = _chars(rest)

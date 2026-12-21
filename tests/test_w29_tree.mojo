@@ -262,7 +262,7 @@ def _build(name: String) raises -> Tree:
             "Baz",
         )
         if name == "upstream/TestTree/after":
-            return tr.enumerator(Enumerator(TREE_ENUM_ROUNDED))^
+            return tr.enumerator(Enumerator(TREE_ENUM_ROUNDED))
         return tr^
     if name == "upstream/TestTreeHidden":
         return Tree().child(
@@ -698,7 +698,7 @@ def test_w29_sty_tree_014_node_children() raises:
     var view = NodeChildrenView(_lst("a", "b"))
     var removed = view.remove(5).remove(-1)
     for row in node_children_rows():
-        var got = String()
+        var got: String
         if row.key == "remove_out_of_range_length":
             got = String(removed.length())
         elif row.key == "at_0":

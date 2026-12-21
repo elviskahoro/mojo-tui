@@ -109,7 +109,7 @@ def run(fs: ArcPointer[FlagSet], args: List[String]) raises:
     var quiet = fs[].get_bool("quiet")
     if fs[].changed("publish") and fs[].get_bool("publish"):
         raise Error("vhs publish is not supported by this port")
-    var tape_text = String()
+    var tape_text: String
     if len(args) > 0 and args[0] != "-":
         var filename = args[0]
         if not filename.endswith(".tape"):

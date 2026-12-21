@@ -151,7 +151,7 @@ def run_filtered(
             model.filter_saw_dims.append(dims)
             msg = Msg[FilterMsg].window(w.width, w.height)
         # 2. RT-097: the filter, on the current model.
-        var filtered = Optional[Msg[FilterMsg]](None)
+        var filtered: Optional[Msg[FilterMsg]]
         if which == "veto":
             filtered = veto_first_quits_filter(model, msg^)
         elif which == "replace":
@@ -187,7 +187,7 @@ def fresh_model() raises -> FilterModel:
 def assert_str_list_equal(
     mut got: List[String], mut want: List[String], what: String
 ) raises:
-    """assert_equal fallback for List[String] (element-wise, no copies)."""
+    """Assert_equal fallback for List[String] (element-wise, no copies)."""
     assert_equal(len(got), len(want), what + ": length")
     for i in range(len(want)):
         assert_true(got[i] == want[i], what + ": item " + String(i))

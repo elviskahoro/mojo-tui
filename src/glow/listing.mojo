@@ -134,7 +134,4 @@ def find_next_line(lines: List[String], query: String, from_line: Int) -> Int:
 
 
 def is_directory(path: String) -> Bool:
-    try:
-        return isdir(path)
-    except:
-        return False
+    return isdir(path)

@@ -340,7 +340,7 @@ struct CancelToken(Movable):
     var _cb: CtrlPtr
 
     def __init__(out self):
-        self._alloc = alloc(Layout[Scalar[DType.int64]](count=CANCEL_WORDS))
+        self._alloc = alloc(Layout[Scalar[DType.int64]](length=CANCEL_WORDS))
         self._cb = self._alloc.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
         for w in range(CANCEL_WORDS):
             ctrl_store(self._cb, w, 0)
@@ -529,7 +529,7 @@ struct Program[A: Copyable & Deinitable]:
         var input_events = opts.input_events.copy()
         var input_error_texts = opts.input_error_texts.copy()
         self._msgs = MsgQueue[Msg[Self.A]](256)
-        self._ctrl_alloc = alloc(Layout[Scalar[DType.int64]](count=CTRL_WORDS))
+        self._ctrl_alloc = alloc(Layout[Scalar[DType.int64]](length=CTRL_WORDS))
         self._ctrl = self._ctrl_alloc.unsafe_ptr().unsafe_origin_cast[
             MutUntrackedOrigin
         ]()
@@ -567,10 +567,10 @@ struct Program[A: Copyable & Deinitable]:
         else:
             self._input_mode = INPUT_MODE_SCRIPT
         self._input_words_alloc = alloc(
-            Layout[Scalar[DType.int64]](count=INPUT_WORDS_COUNT)
+            Layout[Scalar[DType.int64]](length=INPUT_WORDS_COUNT)
         )
         self._input_slots_alloc = alloc(
-            Layout[Scalar[DType.int64]](count=INPUT_SLOTS_COUNT)
+            Layout[Scalar[DType.int64]](length=INPUT_SLOTS_COUNT)
         )
         self._input_words = self._input_words_alloc.unsafe_ptr().unsafe_origin_cast[
             MutUntrackedOrigin

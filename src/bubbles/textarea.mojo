@@ -656,7 +656,7 @@ struct TextArea(Movable):
             else:
                 cur.append(r)
         lines.append(cur^)
-        if MAX_LINES > 0 and len(self._value) + len(lines) - 1 > MAX_LINES:
+        if len(self._value) + len(lines) - 1 > MAX_LINES and MAX_LINES > 0:
             var allowed = MAX_LINES - len(self._value) + 1
             if allowed < 0:
                 allowed = 0

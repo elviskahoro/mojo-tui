@@ -82,7 +82,7 @@ struct PanicSlot:
 
     def __init__(out self):
         self._mutex = RawMutex()
-        self._alloc = alloc(Layout[Scalar[DType.uint8]](count=PANIC_SLOT_BYTES))
+        self._alloc = alloc(Layout[Scalar[DType.uint8]](length=PANIC_SLOT_BYTES))
         self._bytes = (
             self._alloc.unsafe_ptr()
             .unsafe_origin_cast[MutUntrackedOrigin]()

@@ -460,9 +460,8 @@ def run(mut fr: FlagReader, args: List[String]) raises:
     if cfg_pack[2].byte_length() > 0:
         output = cfg_pack[2]
     var execute_cmd = _str(fr, "execute")
-    var text = String()
-    var source_name = String()
-    var from_stdin = False
+    var text: String
+    var source_name: String
     if execute_cmd.byte_length() > 0:
         text = _execute(execute_cmd, _duration_seconds(_str(fr, "execute.timeout")))
         source_name = "ansi"
@@ -474,7 +473,6 @@ def run(mut fr: FlagReader, args: List[String]) raises:
             raise Error("freeze: " + source_name + " is a directory")
         text = _read_file(source_name)
     elif len(args) > 0 or not is_terminal(0):
-        from_stdin = True
         text = _read_stdin()
         source_name = "-"
     else:

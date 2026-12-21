@@ -332,13 +332,13 @@ struct PollReader:
         self.epfd = ep
         self._canceled = False
         self._closed = False
-        self._mtx_alloc = alloc(Layout[U8L](count=MUTEX_BYTES))
+        self._mtx_alloc = alloc(Layout[U8L](length=MUTEX_BYTES))
         self._mtx = self._mtx_alloc.unsafe_ptr().unsafe_origin_cast[
             MutUntrackedOrigin
         ]()
         _mtx_init(self._mtx)
         comptime U32L = Scalar[DType.uint32]
-        self._poll_alloc = alloc(Layout[U32L](count=_POLLFD_WORDS))
+        self._poll_alloc = alloc(Layout[U32L](length=_POLLFD_WORDS))
         self._poll_items = self._poll_alloc.unsafe_ptr().unsafe_origin_cast[
             MutUntrackedOrigin
         ]()
@@ -346,7 +346,7 @@ struct PollReader:
         self._poll_items[unsafe_offset=1] = UInt32(POLLIN)
         self._poll_items[unsafe_offset=2] = UInt32(Int(cr))
         self._poll_items[unsafe_offset=3] = UInt32(POLLIN)
-        self._ev_alloc = alloc(Layout[U32L](count=_EPOLL_WAIT_WORDS))
+        self._ev_alloc = alloc(Layout[U32L](length=_EPOLL_WAIT_WORDS))
         self._ev_items = self._ev_alloc.unsafe_ptr().unsafe_origin_cast[
             MutUntrackedOrigin
         ]()

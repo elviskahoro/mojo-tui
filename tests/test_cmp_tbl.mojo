@@ -65,13 +65,12 @@ def test_cmp_tbl_default_styles_and_navigation() raises:
     var t = table20()
     check("default_styles_focused", t.view(), gs)
     var nav = navigation_rows()
-    var i = 0
     assert_equal(String(t.cursor()), nav[1], "initial cursor")
     assert_equal(strip(t.view()), nav[2], "initial view")
     var keys = String(
         "down j j j j j j pgdown f space d ctrl+d up k b pgup u ctrl+u G end g home"
     ).split(" ")
-    i = 1
+    var i = 1
     for k in keys:
         t.update_key(String(k))
         assert_equal(String(t.cursor()), nav[i * 3 + 1], String(k) + " cursor")
@@ -199,8 +198,8 @@ def biscuit_table(w: Int, h: Int) raises -> Table:
             r.append(String(f))
         rows.append(r^)
     var t = Table()
-    t.set_columns(c^)
-    t.set_rows(rows^)
+    t.set_columns(c)
+    t.set_rows(rows)
     t.set_height(h)
     t.set_width(w)
     return t^

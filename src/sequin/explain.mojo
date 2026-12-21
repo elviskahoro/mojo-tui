@@ -554,31 +554,31 @@ def _explain_csi(mut p: SeqParser) -> Tuple[String, Bool]:
     """Dispatch per handlers.go csiHandlers; (text, is_error)."""
     var f = p.final_b
     if f == 109:
-        return _handle_sgr(p^)
+        return _handle_sgr(p)
     if f == 99 and p.prefix_b == 0 and p.intermed_b == 0:
         return (String("Request primary device attributes"), False)
     if f == 117 and p.prefix_b != 0:
-        return _handle_kitty(p^)
+        return _handle_kitty(p)
     if f == 65 or f == 66 or f == 67 or f == 68 or f == 69 or f == 70:
-        return _handle_cursor(p^)
+        return _handle_cursor(p)
     if f == 72 or f == 115 or f == 110:
-        return _handle_cursor(p^)
+        return _handle_cursor(p)
     if f == 117 and p.prefix_b == 0 and p.intermed_b == 0:
-        return _handle_cursor(p^)
+        return _handle_cursor(p)
     if f == 113 and p.intermed_b == 32:
-        return _handle_cursor(p^)
+        return _handle_cursor(p)
     if f == 114:
-        return _handle_screen(p^)
+        return _handle_screen(p)
     if f == 74:
-        return _handle_screen(p^)
+        return _handle_screen(p)
     if f == 75 or f == 76 or f == 77 or f == 83 or f == 84:
-        return _handle_line(p^)
+        return _handle_line(p)
     if f == 112 and p.intermed_b == 36:
-        return _handle_mode(p^)
+        return _handle_mode(p)
     if f == 104 or f == 108:
-        return _handle_mode(p^)
+        return _handle_mode(p)
     if f == 113 and p.prefix_b == 62:
-        return _handle_xt(p^)
+        return _handle_xt(p)
     return (String(ERR_UNHANDLED), True)
 
 

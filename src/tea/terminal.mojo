@@ -532,7 +532,7 @@ def _mmap_rw() raises -> VoidPtr:
     )
     if page == _mmap_failed():
         raise Error("tui.tea.terminal: spawn page mmap failed")
-    return page^
+    return page
 
 
 def _mmap_failed() -> VoidPtr:
@@ -594,7 +594,6 @@ def spawn_process(
 
     var arena_page = _mmap_rw()
     var arena_bytes = arena_page.unsafe_bitcast[U8]()
-    var arena_i64 = arena_page.unsafe_bitcast[I64]()
     var arena_addr = Int(arena_page.unsafe_bitcast[Int]())
     for i in range(len(arena)):
         arena_bytes[unsafe_offset=i] = arena[i]

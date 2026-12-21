@@ -331,7 +331,7 @@ def run(fs: ArcPointer[FlagSet]) raises:
             print(build_mime(msg, _date_rfc2822(), _message_id()))
         return
     var tmpbase = "/tmp/pop-" + String(now_ms())
-    var rc = 0
+    var rc: Int
     if method == METHOD_RESEND:
         var payload = resend_payload(msg)
         _write_file(tmpbase + ".json", payload)

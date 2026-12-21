@@ -300,8 +300,6 @@ def _wrap_atoms(
             for chunk in chunks:
                 if cur_w > 0:
                     lines.append(cur.copy())
-                    cur = String("")
-                    cur_w = 0
                     first = False
                 var ctext = chunk.copy()
                 cur = _apply(theme, ctext, atom.spec)
@@ -527,7 +525,7 @@ def _render_list(
         var item = b.children[idx].copy()
         if item.kind != BK_ITEM:
             continue
-        var prefix_plain = String()
+        var prefix_plain: String
         if b.ordered:
             prefix_plain = String(item.num) + ". "
         else:
@@ -546,7 +544,7 @@ def _render_list(
         var child_lines = _render_blocks(item.children, theme, child_w, base, 1, True)
         if len(child_lines) == 0:
             child_lines.append(String(""))
-        var prefix_styled = String()
+        var prefix_styled: String
         if b.ordered:
             var pp = prefix_plain.copy()
             prefix_styled = _apply(theme, pp, enum_spec)

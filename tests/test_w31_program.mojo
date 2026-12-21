@@ -406,7 +406,7 @@ def assert_str_list(got: List[String], want: List[String], label: String) raises
 
 
 def profile_string(profile: Int) -> String:
-    """colorprofile.String() for the values the tests use."""
+    """Colorprofile.String() for the values the tests use."""
     if profile == 1:
         return "NoTTY"
     if profile == 2:
@@ -502,7 +502,7 @@ def waiter_entry(arg: SlotPtr) -> SlotPtr:
         ctrl_wait(cb)
         var cell = arg[unsafe_offset=1].unsafe_bitcast[Hits]()
         cell[].done = 1
-    except e:
+    except:
         pass
     return arg
 
@@ -820,7 +820,7 @@ def test_w31_rt_009_graceful_quit_renders_final_view_before_restore() raises:
                 return Cmd[AppMsg].quit()
         return Cmd[AppMsg].none()
 
-    var res = p.run(Optional[Rec](new_rec()), rec_init_none, update, rec_view_stateful)
+    _ = p.run(Optional[Rec](new_rec()), rec_init_none, update, rec_view_stateful)
     var renders = p.render_log()
     assert_equal(
         renders[len(renders) - 1],
@@ -992,7 +992,7 @@ def test_w31_rt_014_kill_concurrent_with_startup_waits_no_corruption() raises:
     # setup from racing the reader/renderer state. Best-effort: kill lands
     # at/just after run start; the run must return cleanly (killed or
     # graceful) with intact state, repeatedly.
-    for round in range(5):
+    for _ in range(5):
         var p = Program[AppMsg]()
         var tid = spawn_killer(p.ctrl_block())
         var res = p.run(
@@ -1318,7 +1318,7 @@ def batch_cmd(pairs: Int, tick_s: Float64) raises -> Cmd[AppMsg]:
     this toolchain; see the decision doc)."""
 
     var items = List[TestLeaf]()
-    for i in range(pairs):
+    for _ in range(pairs):
         items.append(tick_leaf(tick_s))
         items.append(emit_leaf(Msg[AppMsg].app(AppMsg(TagMsg(tag=TAG_INC)))))
     return Cmd[AppMsg].batch(items^)
@@ -1412,7 +1412,7 @@ def test_w31_rt_030_shutdown_is_idempotent() raises:
     # normal exit — repeated kill() calls and post-exit kills add nothing.
     var p = Program[AppMsg]()
     var tid = spawn_killer(p.ctrl_block())
-    var res = p.run(
+    _ = p.run(
         Optional[Rec](new_rec()),
         rec_init_none,
         rec_update_quit_on_done,
@@ -1434,7 +1434,7 @@ def test_w31_rt_030_shutdown_is_idempotent() raises:
 
     # Same for the graceful path: quit, then kill after exit.
     var p2 = Program[AppMsg]()
-    var res2 = p2.run(
+    _ = p2.run(
         Optional[Rec](new_rec()),
         rec_init_done,
         rec_update_quit_on_done,
@@ -1547,7 +1547,7 @@ def test_w31_foreign_thread_control_stability() raises:
     kill/wait from pthreads on the Program layout; the misread bug is
     layout-dependent — see the W3.1 decision doc)."""
 
-    for round in range(5):
+    for _ in range(5):
         var p = Program[AppMsg]()
         var tid = spawn_killer(p.ctrl_block())
         var res = p.run(

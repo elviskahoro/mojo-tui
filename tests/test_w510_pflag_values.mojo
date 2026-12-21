@@ -259,7 +259,7 @@ def _hexval(c: String) -> Int:
 def _hx(h: String) raises -> String:
     """Decode a hex string into a String (byte-exact, no validation)."""
     var n = h.byte_length() // 2
-    var a = alloc(Layout[UInt8](count=n))
+    var a = alloc(Layout[UInt8](length=n))
     var p = a.unsafe_ptr()
     var i: Int = 0
     var ok = True
@@ -455,7 +455,7 @@ def _apply_op_replace(value: FlagValue, arg: String) raises -> String:
 
 
 def test_FLG_170_bool_values() raises:
-    """bool: FLG-170 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Bool: FLG-170 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KBool](bool_defaults())
     _run_fresh[KBool](bool_fresh_sets())
@@ -463,7 +463,7 @@ def test_FLG_170_bool_values() raises:
 
 
 def test_FLG_176_count_values() raises:
-    """count: FLG-176 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Count: FLG-176 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KCount](count_defaults())
     _run_fresh[KCount](count_fresh_sets())
@@ -471,7 +471,7 @@ def test_FLG_176_count_values() raises:
 
 
 def test_FLG_175_string_values() raises:
-    """string: FLG-175 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """String: FLG-175 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KString](string_defaults())
     _run_fresh[KString](string_fresh_sets())
@@ -479,14 +479,14 @@ def test_FLG_175_string_values() raises:
 
 
 def test_FLG_171_int_values() raises:
-    """int: FLG-171 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows)."""
+    """Int: FLG-171 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows)."""
     _run_defaults[KInt](int_defaults())
     _run_fresh[KInt](int_fresh_sets())
     _run_seq[KInt](int_sequential_sets(), int_table_default()[0][0])
 
 
 def test_FLG_172_int8_values() raises:
-    """int8: FLG-172 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Int8: FLG-172 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KInt8](int8_defaults())
     _run_fresh[KInt8](int8_fresh_sets())
@@ -494,7 +494,7 @@ def test_FLG_172_int8_values() raises:
 
 
 def test_FLG_172_int16_values() raises:
-    """int16: FLG-172 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Int16: FLG-172 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KInt16](int16_defaults())
     _run_fresh[KInt16](int16_fresh_sets())
@@ -502,7 +502,7 @@ def test_FLG_172_int16_values() raises:
 
 
 def test_FLG_172_int32_values() raises:
-    """int32: FLG-172 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Int32: FLG-172 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KInt32](int32_defaults())
     _run_fresh[KInt32](int32_fresh_sets())
@@ -510,7 +510,7 @@ def test_FLG_172_int32_values() raises:
 
 
 def test_FLG_172_int64_values() raises:
-    """int64: FLG-172 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Int64: FLG-172 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KInt64](int64_defaults())
     _run_fresh[KInt64](int64_fresh_sets())
@@ -518,7 +518,7 @@ def test_FLG_172_int64_values() raises:
 
 
 def test_FLG_173_uint_values() raises:
-    """uint: FLG-173 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Uint: FLG-173 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KUint](uint_defaults())
     _run_fresh[KUint](uint_fresh_sets())
@@ -526,7 +526,7 @@ def test_FLG_173_uint_values() raises:
 
 
 def test_FLG_173_uint8_values() raises:
-    """uint8: FLG-173 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Uint8: FLG-173 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KUint8](uint8_defaults())
     _run_fresh[KUint8](uint8_fresh_sets())
@@ -534,7 +534,7 @@ def test_FLG_173_uint8_values() raises:
 
 
 def test_FLG_173_uint16_values() raises:
-    """uint16: FLG-173 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Uint16: FLG-173 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KUint16](uint16_defaults())
     _run_fresh[KUint16](uint16_fresh_sets())
@@ -542,7 +542,7 @@ def test_FLG_173_uint16_values() raises:
 
 
 def test_FLG_173_uint32_values() raises:
-    """uint32: FLG-173 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Uint32: FLG-173 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KUint32](uint32_defaults())
     _run_fresh[KUint32](uint32_fresh_sets())
@@ -550,7 +550,7 @@ def test_FLG_173_uint32_values() raises:
 
 
 def test_FLG_173_uint64_values() raises:
-    """uint64: FLG-173 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Uint64: FLG-173 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KUint64](uint64_defaults())
     _run_fresh[KUint64](uint64_fresh_sets())
@@ -558,7 +558,7 @@ def test_FLG_173_uint64_values() raises:
 
 
 def test_FLG_174_float32_values() raises:
-    """float32: FLG-174 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Float32: FLG-174 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KFloat32](float32_defaults())
     _run_fresh[KFloat32](float32_fresh_sets())
@@ -566,7 +566,7 @@ def test_FLG_174_float32_values() raises:
 
 
 def test_FLG_174_float64_values() raises:
-    """float64: FLG-174 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Float64: FLG-174 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KFloat64](float64_defaults())
     _run_fresh[KFloat64](float64_fresh_sets())
@@ -574,7 +574,7 @@ def test_FLG_174_float64_values() raises:
 
 
 def test_FLG_177_duration_values() raises:
-    """duration: FLG-177 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Duration: FLG-177 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KDuration](duration_defaults())
     _run_fresh[KDuration](duration_fresh_sets())
@@ -582,7 +582,7 @@ def test_FLG_177_duration_values() raises:
 
 
 def test_FLG_180_ip_values() raises:
-    """ip: FLG-180/FLG-181 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Ip: FLG-180/FLG-181 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KIP](ip_defaults())
     _run_fresh[KIP](ip_fresh_sets())
@@ -590,7 +590,7 @@ def test_FLG_180_ip_values() raises:
 
 
 def test_FLG_182_ipMask_values() raises:
-    """ipMask: FLG-182 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """IpMask: FLG-182 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KIPMask](ipMask_defaults())
     _run_fresh[KIPMask](ipMask_fresh_sets())
@@ -598,7 +598,7 @@ def test_FLG_182_ipMask_values() raises:
 
 
 def test_FLG_183_ipNet_values() raises:
-    """ipNet: FLG-183 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """IpNet: FLG-183 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KIPNet](ipNet_defaults())
     _run_fresh[KIPNet](ipNet_fresh_sets())
@@ -606,7 +606,7 @@ def test_FLG_183_ipNet_values() raises:
 
 
 def test_FLG_185_bytesHex_values() raises:
-    """bytesHex: FLG-185 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """BytesHex: FLG-185 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KBytesHex](bytesHex_defaults())
     _run_fresh[KBytesHex](bytesHex_fresh_sets())
@@ -614,7 +614,7 @@ def test_FLG_185_bytesHex_values() raises:
 
 
 def test_FLG_186_bytesBase64_values() raises:
-    """bytesBase64: FLG-186 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """BytesBase64: FLG-186 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KBytesBase64](bytesBase64_defaults())
     _run_fresh[KBytesBase64](bytesBase64_fresh_sets())
@@ -624,7 +624,7 @@ def test_FLG_186_bytesBase64_values() raises:
 
 
 def test_FLG_190_time_values() raises:
-    """time: FLG-190/FLG-191 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Time: FLG-190/FLG-191 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KTime](time_defaults())
     _run_fresh[KTime](time_fresh_sets())
@@ -632,7 +632,7 @@ def test_FLG_190_time_values() raises:
 
 
 def test_FLG_209_boolSlice_values() raises:
-    """boolSlice: FLG-209/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """BoolSlice: FLG-209/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KBoolSlice](boolSlice_defaults())
     _run_fresh[KBoolSlice](boolSlice_fresh_sets())
@@ -641,7 +641,7 @@ def test_FLG_209_boolSlice_values() raises:
 
 
 def test_FLG_204_intSlice_values() raises:
-    """intSlice: FLG-204/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """IntSlice: FLG-204/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KIntSlice](intSlice_defaults())
     _run_fresh[KIntSlice](intSlice_fresh_sets())
@@ -650,7 +650,7 @@ def test_FLG_204_intSlice_values() raises:
 
 
 def test_FLG_205_int32Slice_values() raises:
-    """int32Slice: FLG-205/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Int32Slice: FLG-205/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KInt32Slice](int32Slice_defaults())
     _run_fresh[KInt32Slice](int32Slice_fresh_sets())
@@ -661,7 +661,7 @@ def test_FLG_205_int32Slice_values() raises:
 
 
 def test_FLG_205_int64Slice_values() raises:
-    """int64Slice: FLG-205/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Int64Slice: FLG-205/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KInt64Slice](int64Slice_defaults())
     _run_fresh[KInt64Slice](int64Slice_fresh_sets())
@@ -672,7 +672,7 @@ def test_FLG_205_int64Slice_values() raises:
 
 
 def test_FLG_206_uintSlice_values() raises:
-    """uintSlice: FLG-206/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """UintSlice: FLG-206/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KUintSlice](uintSlice_defaults())
     _run_fresh[KUintSlice](uintSlice_fresh_sets())
@@ -681,7 +681,7 @@ def test_FLG_206_uintSlice_values() raises:
 
 
 def test_FLG_207_float32Slice_values() raises:
-    """float32Slice: FLG-207/FLG-232/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Float32Slice: FLG-207/FLG-232/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KFloat32Slice](float32Slice_defaults())
     _run_fresh[KFloat32Slice](float32Slice_fresh_sets())
@@ -694,7 +694,7 @@ def test_FLG_207_float32Slice_values() raises:
 
 
 def test_FLG_207_float64Slice_values() raises:
-    """float64Slice: FLG-207/FLG-232/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """Float64Slice: FLG-207/FLG-232/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KFloat64Slice](float64Slice_defaults())
     _run_fresh[KFloat64Slice](float64Slice_fresh_sets())
@@ -707,7 +707,7 @@ def test_FLG_207_float64Slice_values() raises:
 
 
 def test_FLG_208_durationSlice_values() raises:
-    """durationSlice: FLG-208/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """DurationSlice: FLG-208/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KDurationSlice](durationSlice_defaults())
     _run_fresh[KDurationSlice](durationSlice_fresh_sets())
@@ -720,7 +720,7 @@ def test_FLG_208_durationSlice_values() raises:
 
 
 def test_FLG_210_ipSlice_values() raises:
-    """ipSlice: FLG-210/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """IpSlice: FLG-210/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KIPSlice](ipSlice_defaults())
     _run_fresh[KIPSlice](ipSlice_fresh_sets())
@@ -729,7 +729,7 @@ def test_FLG_210_ipSlice_values() raises:
 
 
 def test_FLG_211_ipNetSlice_values() raises:
-    """ipNetSlice: FLG-211/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """IpNetSlice: FLG-211/FLG-161/FLG-212 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KIPNetSlice](ipNetSlice_defaults())
     _run_fresh[KIPNetSlice](ipNetSlice_fresh_sets())
@@ -740,7 +740,7 @@ def test_FLG_211_ipNetSlice_values() raises:
 
 
 def test_FLG_201_stringSlice_values() raises:
-    """stringSlice: FLG-201/FLG-202/FLG-213/FLG-161/FLG-212/FLG-231 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """StringSlice: FLG-201/FLG-202/FLG-213/FLG-161/FLG-212/FLG-231 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KStringSlice](stringSlice_defaults())
     _run_fresh[KStringSlice](stringSlice_fresh_sets())
@@ -751,7 +751,7 @@ def test_FLG_201_stringSlice_values() raises:
 
 
 def test_FLG_203_stringArray_values() raises:
-    """stringArray: FLG-203/FLG-202/FLG-161/FLG-212/FLG-231 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """StringArray: FLG-203/FLG-202/FLG-161/FLG-212/FLG-231 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KStringArray](stringArray_defaults())
     _run_fresh[KStringArray](stringArray_fresh_sets())
@@ -761,7 +761,7 @@ def test_FLG_203_stringArray_values() raises:
 
 
 def test_FLG_220_stringToString_values() raises:
-    """stringToString: FLG-220/FLG-221/FLG-222/FLG-223/FLG-227 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """StringToString: FLG-220/FLG-221/FLG-222/FLG-223/FLG-227 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KStringToString](stringToString_defaults())
     _run_fresh[KStringToString](stringToString_fresh_sets())
@@ -771,7 +771,7 @@ def test_FLG_220_stringToString_values() raises:
 
 
 def test_FLG_224_stringToInt_values() raises:
-    """stringToInt: FLG-224/FLG-225/FLG-226 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """StringToInt: FLG-224/FLG-225/FLG-226 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KStringToInt](stringToInt_defaults())
     _run_fresh[KStringToInt](stringToInt_fresh_sets())
@@ -781,7 +781,7 @@ def test_FLG_224_stringToInt_values() raises:
 
 
 def test_FLG_224_stringToInt64_values() raises:
-    """stringToInt64: FLG-224/FLG-225/FLG-226 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
+    """StringToInt64: FLG-224/FLG-225/FLG-226 (plus the FLG-020/FLG-160/FLG-241/FLG-247/FLG-248 defaults rows).
     """
     _run_defaults[KStringToInt64](stringToInt64_defaults())
     _run_fresh[KStringToInt64](stringToInt64_fresh_sets())

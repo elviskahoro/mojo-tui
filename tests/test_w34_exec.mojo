@@ -68,7 +68,7 @@ def _broker() raises -> SignalBroker:
     var sigs = List[Int]()
     sigs.append(SIGINT)
     sigs.append(SIGTERM)
-    return SignalBroker(sigs^)
+    return SignalBroker(sigs)
 
 
 def _blank_view(mut r: TerminalRenderer, width: Int, height: Int) raises -> String:
@@ -79,7 +79,7 @@ def _blank_view(mut r: TerminalRenderer, width: Int, height: Int) raises -> Stri
     var blank = ScreenBuffer(width, height)
     blank.render = r.render(blank.render.copy())
     r.flush()
-    return r.take_output()^
+    return r.take_output()
 
 
 def _child_env() -> List[String]:
@@ -117,7 +117,7 @@ def test_w34_rt_053_exec_blank_release_run_restore() raises:
 
     var argv = List[String]()
     argv.append("child output")
-    var result = exec_process(session, broker, "/bin/echo", argv^, _child_env())
+    var result = exec_process(session, broker, "/bin/echo", argv, _child_env())
 
     assert_equal(result.exit_code, 0)
     assert_equal(result.exit_signal, 0)
@@ -152,7 +152,7 @@ def test_w34_rt_054_release_failure_aborts_exec() raises:
 
     var argv = List[String]()
     argv.append("child output")
-    var result = exec_process(session, broker, "/bin/echo", argv^, _child_env())
+    var result = exec_process(session, broker, "/bin/echo", argv, _child_env())
     assert_equal(result.exit_code, -1)
     assert_true(result.error.find("release").or_else(-1) >= 0)
 
@@ -173,7 +173,7 @@ def test_w34_rt_055_subprocess_failure_still_restores() raises:
     var argv = List[String]()
     argv.append("-c")
     argv.append("exit 3")
-    var result = exec_process(session, broker, "/bin/sh", argv^, _child_env())
+    var result = exec_process(session, broker, "/bin/sh", argv, _child_env())
 
     assert_equal(result.exit_code, 3)
     assert_equal(result.error, "exit status 3")
@@ -198,7 +198,7 @@ def test_w34_rt_057_exec_with_input_disabled() raises:
     var argv = List[String]()
     argv.append("no-input child")
     var t0 = perf_counter_ms()
-    var result = exec_process(session, broker, "/bin/echo", argv^, _child_env())
+    var result = exec_process(session, broker, "/bin/echo", argv, _child_env())
     var dt = perf_counter_ms() - t0
     assert_equal(result.exit_code, 0)
     assert_equal(result.error, String())
@@ -225,7 +225,7 @@ def test_w34_rt_060_release_restore_closes_old_cancel_reader() raises:
     # (the new pair may recycle the old fd numbers, so the leak check is
     # the open-fd count, not individual fd numbers)
     session.release(broker)
-    session.restore(broker)
+    _ = session.restore(broker)
     assert_equal(_count_open_fds(), before)
     assert_true(session.reader.active())
 

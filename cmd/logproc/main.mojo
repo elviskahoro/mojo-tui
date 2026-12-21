@@ -15,7 +15,7 @@ from tui.style.color import PROFILE_NOTTY
 def make(level: Level) raises -> Logger:
     var o = Options()
     o.level = level
-    var l = Logger(SINK_STDOUT, o^)
+    var l = Logger(SINK_STDOUT, o)
     l.set_color_profile(PROFILE_NOTTY)
     return l^
 

@@ -409,12 +409,12 @@ struct _TermShared:
         # own fds, so nothing leaks.
         self.reader = PollReader(fd=in_fd)
 
-        self.input_arg_alloc = alloc(Layout[_InputArg](count=1))
-        self.winch_arg_alloc = alloc(Layout[_WinchArg](count=1))
+        self.input_arg_alloc = alloc(Layout[_InputArg](length=1))
+        self.winch_arg_alloc = alloc(Layout[_WinchArg](length=1))
 
-        self.event_alloc = alloc(Layout[EventOpt](count=EVENT_RING_CAPACITY))
-        self.event_mtx_alloc = alloc(Layout[U8L](count=MUTEX_BYTES))
-        self.event_cond_alloc = alloc(Layout[U8L](count=COND_BYTES))
+        self.event_alloc = alloc(Layout[EventOpt](length=EVENT_RING_CAPACITY))
+        self.event_mtx_alloc = alloc(Layout[U8L](length=MUTEX_BYTES))
+        self.event_cond_alloc = alloc(Layout[U8L](length=COND_BYTES))
         self.event_slots = self.event_alloc.unsafe_ptr().unsafe_origin_cast[
             MutUntrackedOrigin
         ]()

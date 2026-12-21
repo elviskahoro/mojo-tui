@@ -41,7 +41,7 @@ def run(key: String, logger_level: Level, has_force: Bool, force: Level) raises:
         var o = Options()
         o.formatter = fmt_of(key)
         o.level = logger_level
-        var l = Logger(SINK_BUFFER, o^)
+        var l = Logger(SINK_BUFFER, o)
         l.set_color_profile(PROFILE_NOTTY)
         var w: StdLogWriter
         if has_force:

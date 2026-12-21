@@ -100,7 +100,6 @@ struct TerminalGuard:
                 restore(self._fd, self._saved)
             except:
                 pass
-            self._held = False
 
 
 def tty_state_equals(fd: Int, state: TermiosState) raises -> Bool:

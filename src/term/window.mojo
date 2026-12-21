@@ -68,7 +68,7 @@ struct Window(Movable, Screen):
         out self, width: Int, height: Int, method: WidthMethod = WidthMethod(WC_WIDTH)
     ) raises:
         var words = (size_of[_BufferCell]() + 7) // 8
-        self._alloc = alloc(Layout[Scalar[DType.int64]](count=words))
+        self._alloc = alloc(Layout[Scalar[DType.int64]](length=words))
         self._cell = (
             self._alloc.unsafe_ptr()
             .unsafe_origin_cast[MutUntrackedOrigin]()
@@ -90,7 +90,7 @@ struct Window(Movable, Screen):
         method: WidthMethod,
         bounds: Rectangle,
     ) raises:
-        self._alloc = alloc(Layout[Scalar[DType.int64]](count=0))
+        self._alloc = alloc(Layout[Scalar[DType.int64]](length=0))
         self._cell = cell
         self._owns = False
         self._has_parent = has_parent

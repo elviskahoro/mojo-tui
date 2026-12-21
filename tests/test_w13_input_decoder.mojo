@@ -358,7 +358,7 @@ def test_w13_term_046_csi_params() raises:
     var p32 = _bytes_of("1b5b33")
     p32.append(UInt8(0x3B))  # ';'
     p32.append(UInt8(0x32))  # '2'
-    for i in range(30):
+    for _ in range(30):
         p32.append(UInt8(0x3B))
         p32.append(UInt8(0x31))
     p32.append(UInt8(0x7E))
@@ -375,7 +375,7 @@ def test_w13_term_046_csi_params() raises:
     var p33 = _bytes_of("1b5b33")
     p33.append(UInt8(0x3B))
     p33.append(UInt8(0x32))
-    for i in range(31):
+    for _ in range(31):
         p33.append(UInt8(0x3B))
         p33.append(UInt8(0x31))
     p33.append(UInt8(0x7E))

@@ -185,7 +185,7 @@ def moj(s: str) -> str:
 
 
 def emit_case(w, idx, case, defer_scan=False):
-    w.append("    cases.append(")
+    w.append("    _ = cases.append(")
     w.append("    W16Case(")
     w.append(f"        idx={idx},")
     w.append(f"        input_hex={moj(case['input']['hex'])},")
@@ -225,7 +225,7 @@ def emit_case(w, idx, case, defer_scan=False):
                 w.append("        scan_expired_events=List[String](),")
             w.append("        scan_expired_panic=%s," % ("True" if expired[2] else "False"))
     w.append("    )")
-    w.append("    ),")
+    w.append("    )")
 
 
 def main():
@@ -440,7 +440,7 @@ def main():
             s = ev.get("string", "")
             if not isinstance(s, str):
                 s = ""
-        w.append("    cases.append(")
+        w.append("    _ = cases.append(")
         w.append("        W16ColorCase(")
         w.append(f"            name={moj(c['name'])},")
         w.append(f"            typ={types[t]},")

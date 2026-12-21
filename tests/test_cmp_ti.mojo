@@ -40,7 +40,7 @@ def snap(mut t: TextInput, rows: List[String], i: Int) raises:
 
 def new_focused() raises -> TextInput:
     var t = TextInput()
-    t.focus()
+    _ = t.focus()
     return t^
 
 
@@ -268,7 +268,7 @@ def test_cmp_ti_placeholders() raises:
             for f in range(2):
                 var t = TextInput()
                 if f == 0:
-                    t.focus()
+                    _ = t.focus()
                 t.placeholder = texts[n]
                 t.set_width(w)
                 var tag = String(w)
@@ -315,7 +315,7 @@ def test_cmp_ti_suggestions() raises:
     t.blur()
     sug_snap(t, rows, i)
     i += 1
-    t.focus()
+    _ = t.focus()
     t.update_key("tab")
     sug_snap(t, rows, i)
     i += 1

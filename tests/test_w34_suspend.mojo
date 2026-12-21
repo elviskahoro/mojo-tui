@@ -67,11 +67,10 @@ def test_w34_rt_061_suspend_stops_resumes_and_restores() raises:
     # the child setsid()s and claims the pty as its controlling
     # terminal (see its module docstring), so the group stop hits only
     # the child — never this test process
-    var child = spawn_process("build/w34suspend", argv^, env^, -1, 1, False)
+    var child = spawn_process("build/w34suspend", argv, env, -1, 1, False)
 
     # observe the stop (bounded: the child must actually suspend)
     var stopped = False
-    var exit_status = -1
     var waited = 0
     while waited < 150:
         var status = _waitpid_flags(child, WUNTRACED | WNOHANG)
@@ -79,7 +78,7 @@ def test_w34_rt_061_suspend_stops_resumes_and_restores() raises:
             if status & 0xFF == 0x7F:  # WIFSTOPPED (any stop signal)
                 stopped = True
                 break
-            exit_status = (status >> 8) & 0xFF
+            _ = (status >> 8) & 0xFF
             break
         sleep(0.1)
         waited += 1

@@ -31,7 +31,7 @@ def _hex_digit(c: String) -> Int:
 def _hex_to_string(h: String) raises -> String:
     """Decode hex text into a String (byte-exact, no UTF-8 validation)."""
     var n = h.byte_length() // 2
-    var a = alloc(Layout[UInt8](count=n))
+    var a = alloc(Layout[UInt8](length=n))
     var p = a.unsafe_ptr()
     var i: Int = 0
     var ok = True

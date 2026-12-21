@@ -137,7 +137,7 @@ def _input_poll(slots: SlotsPtr, fd: Int, timeout_ms: Int) -> Int:
     var i16v = words.unsafe_bitcast[I16]()
     i16v[unsafe_offset=18] = I16(POLLIN)  # .events at byte 36
     i16v[unsafe_offset=19] = I16(0)  # .revents at byte 38
-    var rc = external_call["poll", c_int](words + 4, c_int(1), c_int(timeout_ms))
+    var rc = external_call["poll", c_int](words.unsafe_offset(4), c_int(1), c_int(timeout_ms))
     return Int(rc)
 
 

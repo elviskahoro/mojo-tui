@@ -139,7 +139,7 @@ def test_w34_rt_067_raw_mode_ctrl_c_is_a_keypress() raises:
     var pty = open_pty()
     var slave = pty[1]
     var pre = termios_snapshot(slave)
-    var raw_state = make_raw(slave)
+    _ = make_raw(slave)
     assert_equal(termios_lflag(slave) & ISIG_FLAG, 0)
 
     # the decoded byte arrives as a KeyMsg: a ctrl-modified 'c' prints

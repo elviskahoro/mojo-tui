@@ -155,7 +155,7 @@ comptime W16_OP_EOF = 2
 
 def w16_reply_cases() -> List[W16Case]:
     var cases = List[W16Case]()
-    cases.append(
+    _ = cases.append(
         W16Case(
             idx=18,
             input_hex="1b5b3f36323b313b3463",
@@ -171,8 +171,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=19,
             input_hex="1b5b3f313b3263",
@@ -188,8 +188,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=20,
             input_hex="1b5b3f63",
@@ -205,8 +205,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=21,
             input_hex="1b5b3e313b343030303b3063",
@@ -222,8 +222,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=22,
             input_hex="1b5b3e303b3237363b3063",
@@ -239,8 +239,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=23,
             input_hex="1b5b3e63",
@@ -256,8 +256,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=24,
             input_hex="1b5b3f36343a313b3263",
@@ -273,8 +273,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=25,
             input_hex="1b50217c34333638373236641b5c",
@@ -290,8 +290,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=26,
             input_hex="1b50217c30303030303030301b5c",
@@ -307,8 +307,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=27,
             input_hex="1b50217c7a7a1b5c",
@@ -329,8 +329,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=28,
             input_hex="1b50217c1b5c",
@@ -346,8 +346,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=29,
             input_hex="1b503e7c6b6974747928302e33362e31291b5c",
@@ -366,8 +366,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=30,
             input_hex="1b503e7c585465726d28333930291b5c",
@@ -385,8 +385,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=31,
             input_hex="1b503e7c1b5c",
@@ -402,8 +402,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=32,
             input_hex="1b50312b723532343734321b5c",
@@ -419,8 +419,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=33,
             input_hex="1b50312b723532343734323d33311b5c",
@@ -436,8 +436,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=34,
             input_hex=(
@@ -458,8 +458,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=35,
             input_hex="1b50312b723532343734323d33313b353434653d36621b5c",
@@ -477,8 +477,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=36,
             input_hex="1b50302b723532343734321b5c",
@@ -501,8 +501,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=37,
             input_hex="1b50312b727a7a1b5c",
@@ -518,8 +518,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=38,
             input_hex="1b5b3f323032363b312479",
@@ -540,8 +540,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=39,
             input_hex="1b5b3f323032363b322479",
@@ -562,8 +562,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=40,
             input_hex="1b5b3f323032373b302479",
@@ -584,8 +584,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=41,
             input_hex="1b5b3f323032373b332479",
@@ -606,8 +606,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=42,
             input_hex="1b5b3f323032373b342479",
@@ -628,8 +628,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=43,
             input_hex="1b5b343b312479",
@@ -650,8 +650,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=44,
             input_hex="1b5b3f313034392479",
@@ -672,8 +672,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=45,
             input_hex="1b5b323b322479",
@@ -694,8 +694,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=46,
             input_hex="1b5b343b3630303b38303074",
@@ -711,8 +711,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=47,
             input_hex="1b5b363b31363b3874",
@@ -728,8 +728,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=48,
             input_hex="1b5b383b32343b383074",
@@ -745,8 +745,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=49,
             input_hex="1b5b34383b32343b38303b3630303b38303074",
@@ -767,8 +767,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=50,
             input_hex="1b5b34383b32343b383074",
@@ -784,8 +784,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=51,
             input_hex="1b5b3174",
@@ -801,8 +801,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=52,
             input_hex="1b5b32323b303b3074",
@@ -818,8 +818,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=53,
             input_hex="1b5b333b31303b323074",
@@ -835,8 +835,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=54,
             input_hex="1b5b74",
@@ -854,8 +854,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=55,
             input_hex="1b5d31303b7267623a666666662f303030302f6666666607",
@@ -878,8 +878,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=56,
             input_hex="1b5d31313b7267623a303030302f303030302f303030301b5c",
@@ -902,8 +902,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=57,
             input_hex="1b5d31313b7267623a66662f66662f666607",
@@ -926,8 +926,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=58,
             input_hex="1b5d31323b2366663838303007",
@@ -950,8 +950,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=59,
             input_hex="1b5d31313b2366383007",
@@ -974,8 +974,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=60,
             input_hex="1b5d31313b726762613a666666662f303030302f303030302f3830303007",
@@ -998,8 +998,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=61,
             input_hex="1b5d31313b7267623a312f322f3307",
@@ -1022,8 +1022,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=62,
             input_hex="1b5d31313b6e6f7461636f6c6f7207",
@@ -1044,8 +1044,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=63,
             input_hex="1b5d31313b07",
@@ -1069,8 +1069,8 @@ def w16_reply_cases() -> List[W16Case]:
             ),
             scan_expired_panic=False,
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=64,
             input_hex="1b5d31313b7267623a383038302f383038302f3830383007",
@@ -1093,8 +1093,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=65,
             input_hex="1b5d31313b7267623a376637662f376637662f3766376607",
@@ -1117,8 +1117,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=66,
             input_hex="1b5d35323b633b61476b3d07",
@@ -1136,8 +1136,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=67,
             input_hex="1b5d35323b703b614756736247383d1b5c",
@@ -1155,8 +1155,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=68,
             input_hex="1b5d35321b5c",
@@ -1172,8 +1172,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=69,
             input_hex="1b5d35323b633b211b5c",
@@ -1191,8 +1191,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=70,
             input_hex="1b5d35323b3b61476b3d07",
@@ -1208,8 +1208,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=71,
             input_hex="1b5d35323b633b07",
@@ -1225,8 +1225,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=72,
             input_hex="1b5d35323b73303b61476b3d07",
@@ -1244,8 +1244,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=73,
             input_hex="1b5d373530313b3f07",
@@ -1261,8 +1261,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=74,
             input_hex="1b5d373530313b3f666f6f3d3107",
@@ -1278,8 +1278,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=75,
             input_hex="1b5d373530313b73746174653d69646c6507",
@@ -1305,8 +1305,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=76,
             input_hex="1b5d303b7469746c6507",
@@ -1329,8 +1329,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=77,
             input_hex="1b5d313333373b666f6f1b5c",
@@ -1353,8 +1353,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=78,
             input_hex="1b5d31313b7267623a666666662f666666662f666666669c",
@@ -1377,8 +1377,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=79,
             input_hex="9d31313b7267623a302f302f3007",
@@ -1401,8 +1401,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=80,
             input_hex="1b5d31313b72676218",
@@ -1421,8 +1421,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=81,
             input_hex="1b5d31313b7267621a",
@@ -1441,8 +1441,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=82,
             input_hex="1b5d31313b7267621b78",
@@ -1475,8 +1475,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=83,
             input_hex="1b5f47693d313b4f4b1b5c",
@@ -1497,8 +1497,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=84,
             input_hex=(
@@ -1529,8 +1529,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=85,
             input_hex="1b5f47613d713b1b5c",
@@ -1551,8 +1551,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=86,
             input_hex="1b5f5868656c6c6f1b5c",
@@ -1575,8 +1575,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=87,
             input_hex="9f47693d313b4f4b1b5c",
@@ -1597,8 +1597,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=88,
             input_hex="1b5e707269766163791b5c",
@@ -1621,8 +1621,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=89,
             input_hex="1b58737472696e671b5c",
@@ -1645,8 +1645,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=90,
             input_hex="1b503f313b323a332b7a4142431b5c",
@@ -1672,8 +1672,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=91,
             input_hex="1b5b7a",
@@ -1691,8 +1691,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=92,
             input_hex="1b4f7a",
@@ -1710,8 +1710,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=93,
             input_hex="1b5b2d2d2d2d58",
@@ -1732,8 +1732,8 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=94,
             input_hex="1b5b3f313b323b333b343b353b363b373b383b393b31303b31313b31323b31333b31343b31353b31363b31373b31383b31393b32303b32313b32323b32333b32343b32353b32363b32373b32383b32393b33303b33313b33323b33333b333463",
@@ -1811,13 +1811,13 @@ def w16_reply_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
+    )
     return cases^
 
 
 def w16_win32_cases() -> List[W16Case]:
     var cases = List[W16Case]()
-    cases.append(
+    _ = cases.append(
         W16Case(
             idx=0,
             input_hex="1b5b36353b33303b39373b313b303b315f",
@@ -1846,8 +1846,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=1,
             input_hex="1b5b36353b33303b39373b303b303b315f",
@@ -1876,8 +1876,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=2,
             input_hex="1b5b36353b33303b36353b313b31363b315f",
@@ -1906,8 +1906,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=3,
             input_hex="1b5b36353b33303b313b313b383b315f",
@@ -1936,8 +1936,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=4,
             input_hex="1b5b36353b33303b39373b313b323b315f",
@@ -1966,8 +1966,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=5,
             input_hex="1b5b31333b32383b31333b313b303b315f",
@@ -1996,8 +1996,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=6,
             input_hex="1b5b383b31343b383b313b303b315f",
@@ -2026,8 +2026,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=7,
             input_hex="1b5b393b31353b393b313b303b315f",
@@ -2056,8 +2056,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=8,
             input_hex="1b5b32373b313b32373b313b303b315f",
@@ -2086,8 +2086,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=9,
             input_hex="1b5b33323b35373b33323b313b303b315f",
@@ -2116,8 +2116,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=10,
             input_hex="1b5b33383b37323b303b313b303b315f",
@@ -2146,8 +2146,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=11,
             input_hex="1b5b34303b38303b303b313b3235363b315f",
@@ -2176,8 +2176,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=12,
             input_hex="1b5b33373b37353b303b313b383b315f",
@@ -2207,8 +2207,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=13,
             input_hex="1b5b3131323b35393b303b313b303b315f",
@@ -2237,8 +2237,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=14,
             input_hex="1b5b3132333b38383b303b313b303b315f",
@@ -2267,8 +2267,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=15,
             input_hex="1b5b34363b38333b303b313b303b315f",
@@ -2297,8 +2297,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=16,
             input_hex="1b5b33333b37333b303b313b303b315f",
@@ -2327,8 +2327,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=17,
             input_hex="1b5b31363b34323b303b313b31363b315f",
@@ -2358,8 +2358,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=18,
             input_hex="1b5b31373b32393b303b313b383b315f",
@@ -2389,8 +2389,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=19,
             input_hex="1b5b31383b35363b303b313b323b315f",
@@ -2419,8 +2419,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=20,
             input_hex="1b5b303b303b3233333b313b303b315f",
@@ -2449,8 +2449,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=21,
             input_hex="1b5b36353b33303b39373b313b303b335f",
@@ -2492,8 +2492,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=22,
             input_hex="1b5b39363b38323b34383b313b33323b315f",
@@ -2522,8 +2522,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=23,
             input_hex="1b5b32303b35383b303b313b3132383b315f",
@@ -2553,8 +2553,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=24,
             input_hex="1b5b36353b33303b39373b313b305f",
@@ -2580,8 +2580,8 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=25,
             input_hex="1b5b5f",
@@ -2594,8 +2594,8 @@ def w16_win32_cases() -> List[W16Case]:
             ),
             scan_deferred=True,
         )
-    ),
-    cases.append(
+    )
+    _ = cases.append(
         W16Case(
             idx=26,
             input_hex="1b5b303b303b35353335373b313b303b315f1b5b303b303b35363833323b313b303b315f",
@@ -2633,13 +2633,13 @@ def w16_win32_cases() -> List[W16Case]:
             scan_expired_n=0,
             scan_expired_events=List[String](),
         )
-    ),
+    )
     return cases^
 
 
 def w16_color_cases() -> List[W16ColorCase]:
     var cases = List[W16ColorCase]()
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="fg black",
             typ=0,
@@ -2652,7 +2652,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#000000",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="bg black",
             typ=1,
@@ -2665,7 +2665,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#000000",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="cursor black",
             typ=2,
@@ -2678,7 +2678,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#000000",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="fg white",
             typ=0,
@@ -2691,7 +2691,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#ffffff",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="bg white",
             typ=1,
@@ -2704,7 +2704,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#ffffff",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="cursor white",
             typ=2,
@@ -2717,7 +2717,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#ffffff",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="fg mid gray 0x80",
             typ=0,
@@ -2730,7 +2730,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#808080",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="bg mid gray 0x80",
             typ=1,
@@ -2743,7 +2743,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#808080",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="cursor mid gray 0x80",
             typ=2,
@@ -2756,7 +2756,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#808080",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="fg gray 0x7f",
             typ=0,
@@ -2769,7 +2769,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#7f7f7f",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="bg gray 0x7f",
             typ=1,
@@ -2782,7 +2782,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#7f7f7f",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="cursor gray 0x7f",
             typ=2,
@@ -2795,7 +2795,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#7f7f7f",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="fg pure blue",
             typ=0,
@@ -2808,7 +2808,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#0000ff",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="bg pure blue",
             typ=1,
@@ -2821,7 +2821,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#0000ff",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="cursor pure blue",
             typ=2,
@@ -2834,7 +2834,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#0000ff",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="fg yellow",
             typ=0,
@@ -2847,7 +2847,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#ffff00",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="bg yellow",
             typ=1,
@@ -2860,7 +2860,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#ffff00",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="cursor yellow",
             typ=2,
@@ -2873,7 +2873,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#ffff00",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="fg monokai bg #222222",
             typ=0,
@@ -2886,7 +2886,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#222222",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="bg monokai bg #222222",
             typ=1,
@@ -2899,7 +2899,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#222222",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="cursor monokai bg #222222",
             typ=2,
@@ -2912,7 +2912,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#222222",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="fg monokai fg #f7f1ff",
             typ=0,
@@ -2925,7 +2925,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#f7f1ff",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="bg monokai fg #f7f1ff",
             typ=1,
@@ -2938,7 +2938,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#f7f1ff",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="cursor monokai fg #f7f1ff",
             typ=2,
@@ -2951,7 +2951,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#f7f1ff",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="fg ansi red",
             typ=0,
@@ -2964,7 +2964,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#800000",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="bg ansi red",
             typ=1,
@@ -2977,7 +2977,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#800000",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="cursor ansi red",
             typ=2,
@@ -2990,7 +2990,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#800000",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="fg indexed 231",
             typ=0,
@@ -3003,7 +3003,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#ffffff",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="bg indexed 231",
             typ=1,
@@ -3016,7 +3016,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#ffffff",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="cursor indexed 231",
             typ=2,
@@ -3029,7 +3029,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="#ffffff",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="fg nil",
             typ=0,
@@ -3042,7 +3042,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="bg nil",
             typ=1,
@@ -3055,7 +3055,7 @@ def w16_color_cases() -> List[W16ColorCase]:
             str="",
         )
     )
-    cases.append(
+    _ = cases.append(
         W16ColorCase(
             name="cursor nil",
             typ=2,

@@ -601,7 +601,7 @@ def test_w3_2_rt035_cmd_runs_off_loop_thread() raises:
 
     var got_key = False
     var got_tick_at = 0
-    var got_tick_arrival = 0
+    var got_tick_arrival: Int
     var deadline = now_ns() + 10_000_000_000  # load tolerance
     while True:
         if now_ns() > deadline:
@@ -652,20 +652,20 @@ def test_w3_2_rt038_batch_children_run_concurrently() raises:
     jobs[unsafe_offset=0] = MeetJob(
         pad=0,
         q=qp,
-        my_flag=(flags + 0).unsafe_origin_cast[MutUntrackedOrigin](),
-        other_flag=(flags + 1).unsafe_origin_cast[MutUntrackedOrigin](),
+        my_flag=flags.unsafe_offset(0).unsafe_origin_cast[MutUntrackedOrigin](),
+        other_flag=flags.unsafe_offset(1).unsafe_origin_cast[MutUntrackedOrigin](),
         marker=1,
     )
     jobs[unsafe_offset=1] = MeetJob(
         pad=0,
         q=qp,
-        my_flag=(flags + 1).unsafe_origin_cast[MutUntrackedOrigin](),
-        other_flag=(flags + 0).unsafe_origin_cast[MutUntrackedOrigin](),
+        my_flag=flags.unsafe_offset(1).unsafe_origin_cast[MutUntrackedOrigin](),
+        other_flag=flags.unsafe_offset(0).unsafe_origin_cast[MutUntrackedOrigin](),
         marker=2,
     )
     var tids = List[I64]()
-    tids.append(spawn_meet_worker((jobs + 0).unsafe_origin_cast[MutUntrackedOrigin]()))
-    tids.append(spawn_meet_worker((jobs + 1).unsafe_origin_cast[MutUntrackedOrigin]()))
+    tids.append(spawn_meet_worker(jobs.unsafe_offset(0).unsafe_origin_cast[MutUntrackedOrigin]()))
+    tids.append(spawn_meet_worker(jobs.unsafe_offset(1).unsafe_origin_cast[MutUntrackedOrigin]()))
 
     var got = drain_markers(q, 2)
     for i in range(len(tids)):

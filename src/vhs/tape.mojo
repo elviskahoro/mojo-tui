@@ -143,7 +143,7 @@ def lex_tape(input: String) -> List[TapeToken]:
             or b == 93
             or b == 45
         ):
-            var ty = String()
+            var ty: String
             if b == 64:
                 ty = "@"
             elif b == 61:
@@ -216,7 +216,6 @@ def lex_tape(input: String) -> List[TapeToken]:
             continue
         if b == 123:  # { JSON (naive, to first })
             pos += 1
-            var s0 = pos
             while pos < len(bs) and Int(bs[pos]) != 125 and Int(bs[pos]) != 10:
                 pos += 1
             var lit = String(unsafe_from_utf8=Span[UInt8](_slice(bs, start, pos)))
@@ -705,6 +704,6 @@ def parse_duration_ms(s: String) -> Int:
 def parse_tape(text: String) -> Tuple[List[TapeCommand], List[TapeError]]:
     """VHS-001: lex + parse a tape into commands and errors."""
     var toks = lex_tape(text)
-    var p = TapeParser(toks^)
+    var p = TapeParser(toks)
     var cmds = p.parse()
     return (cmds^, p.errors.copy())

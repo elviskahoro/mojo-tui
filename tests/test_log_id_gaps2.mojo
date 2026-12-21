@@ -35,7 +35,7 @@ def _ts(fmt: Int) raises -> String:
     o.time_fn = TimeFunction.fixed(GoTime(2, 1, 1, 0, 0, 0, 0, 0))
     o.formatter = fmt
     o.timestamp_key = "other-time"
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.info("info")
     return l.output()
 
@@ -44,7 +44,7 @@ def _msg(fmt: Int) raises -> String:
     var o = Options()
     o.formatter = fmt
     o.message_key = "message"
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.info("info", _kv("msg", "user"))
     return l.output()
 
@@ -77,7 +77,7 @@ def _json(prefix: String = "") raises -> Logger:
     var o = Options()
     o.formatter = JSON
     o.prefix = prefix
-    return Logger(SINK_BUFFER, o^)
+    return Logger(SINK_BUFFER, o)
 
 
 def test_log_101_json_prefix_field() raises:
@@ -100,7 +100,7 @@ def test_log_121_logfmt_timestamp_default() raises:
     o.formatter = LOGFMT
     o.report_timestamp = True
     o.time_fn = TimeFunction.fixed(GoTime(2023, 9, 14, 13, 45, 30, 123456789, 0))
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.info("info")
     assert_equal(l.output(), 'time="2023/09/14 13:45:30" level=info msg=info\n')
 
@@ -119,7 +119,7 @@ def test_log_070_custom_level_style() raises:
     """LOG-070: a styled custom level renders its style (Bold FUNKY)."""
     var o = Options()
     o.level = Level(1234)
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.set_color_profile(PROFILE_TRUECOLOR)
     var st = default_styles()
     st.set_level_style(1234, Style().bold(True).set_string("FUNKY"))
@@ -143,7 +143,7 @@ def test_log_138_sub_logger_keeps_fields() raises:
     """LOG-138: a sub-logger built with fields logs them on every record."""
     var o = Options()
     o.level = Level(-4)
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     var sub = l.with_fields(_kv("foo", "bar"))
     sub.debug("test", List[Value]())
     assert_equal(sub.output(), "DEBUG test foo=bar\n")

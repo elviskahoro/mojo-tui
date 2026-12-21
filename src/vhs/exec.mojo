@@ -323,7 +323,7 @@ struct Executor(Movable):
         var waited = 0
         var quiet = 0
         while waited < max_ms:
-            var ready = 0
+            var ready: Int
             try:
                 ready = poll_fd(self.child.master_fd, 10)
             except:
@@ -381,16 +381,13 @@ def _read_file_bytes(path: String) raises -> String:
     if fd < 0:
         raise Error("cannot open file: " + path)
     var acc = List[UInt8]()
-    try:
-        while True:
-            var chunk = List[UInt8]()
-            var n = _read_fd_raw(c_int(fd), chunk)
-            if n <= 0:
-                break
-            for b in chunk:
-                acc.append(b)
-    except:
-        pass
+    while True:
+        var chunk = List[UInt8]()
+        var n = _read_fd_raw(c_int(fd), chunk)
+        if n <= 0:
+            break
+        for b in chunk:
+            acc.append(b)
     _ = external_call["close", c_int](c_int(fd))
     return String(unsafe_from_utf8=Span[UInt8](acc))
 

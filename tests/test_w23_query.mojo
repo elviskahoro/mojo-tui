@@ -376,7 +376,7 @@ def responder_entry(arg: VoidPtr) -> VoidPtr:
     var b1 = plan[].part1
     var n1 = plan[].part1_len
     var buf1 = stack_allocation[1, U8x64]()
-    buf1[0] = b1
+    buf1[unsafe_offset=0] = b1
     plan[].w1_result = external_call["write", Int](
         c_int(plan[].master_fd), buf1.unsafe_bitcast[I64](), n1
     )
@@ -384,7 +384,7 @@ def responder_entry(arg: VoidPtr) -> VoidPtr:
     var b2 = plan[].part2
     var n2 = plan[].part2_len
     var buf2 = stack_allocation[1, U8x64]()
-    buf2[0] = b2
+    buf2[unsafe_offset=0] = b2
     plan[].w2_result = external_call["write", Int](
         c_int(plan[].master_fd), buf2.unsafe_bitcast[I64](), n2
     )

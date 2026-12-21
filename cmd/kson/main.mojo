@@ -440,7 +440,7 @@ def cmd_transpile(args: List[String], to_yaml: Bool) raises:
     var path = String("-")
     if len(f.inputs) == 1:
         path = String(f.inputs[0])
-    var src = _read_input(path^)
+    var src = _read_input(path)
     var label = _label(path)
     var a = analyze(src)
     var doc = a^.take_doc()

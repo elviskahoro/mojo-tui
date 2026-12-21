@@ -88,7 +88,7 @@ def _parse_link_parens(chs: List[String], i: Int) -> Tuple[Bool, String, String,
     (ok, dest, title, after-index)."""
     var n = len(chs)
     var k = _skip_ws(chs, i + 1)
-    var dest = String()
+    var dest: String
     if k < n and chs[k] == "<":
         var j = k + 1
         var ok_angle = True
@@ -222,7 +222,7 @@ def _parse_bracket(
             j += 1
         if bad or label_end < 0:
             return (False, close_i, "", "", open_i)
-        var label_src = String()
+        var label_src: String
         if label_end == after + 1:
             label_src = _join(chs, open_i + 1, close_i)
         else:

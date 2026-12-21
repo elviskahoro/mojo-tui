@@ -443,7 +443,7 @@ def _run_reply_range(lo: Int, hi: Int) raises:
     var idx = lo
     while idx <= hi:
         var c = _find_case(cases, idx)
-        run_decode_case(c^)
+        run_decode_case(c)
         if not c.scan_deferred:
             run_scan_case(c)
         idx += 1

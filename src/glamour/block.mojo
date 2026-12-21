@@ -155,7 +155,7 @@ def _marker(
     var bullet = String("")
     var delim = String("")
     var start = 0
-    var mlen = 0
+    var mlen: Int
     if first == "-" or first == "+" or first == "*":
         bullet = first.copy()
         mlen = 1
@@ -189,7 +189,7 @@ def _marker(
     ):
         spaces += 1
     var rest_blank = after + spaces >= blen
-    var content_col = 0
+    var content_col: Int
     if rest_blank or spaces == 0 or spaces >= 5:
         content_col = indent + mlen + 1
     else:
@@ -367,7 +367,6 @@ def _parse_list(
                 var blanks = k - i
                 if k >= len(lines):
                     i = k
-                    ended = True
                     outer_done = True
                     break
                 var mk = _marker(lines[k])
@@ -377,7 +376,6 @@ def _parse_list(
                 )
                 if blanks >= 2 and not indented_next:
                     i = k
-                    ended = True
                     outer_done = True
                     break
                 if same_next:
@@ -391,7 +389,6 @@ def _parse_list(
                     i = k
                     continue
                 i = k
-                ended = True
                 outer_done = True
                 break
             if _leading_spaces(l) >= content_col:
@@ -410,7 +407,6 @@ def _parse_list(
                 item_lines.append(l.copy())
                 i += 1
                 continue
-            ended = True
             outer_done = True
             break
         var checked = -1

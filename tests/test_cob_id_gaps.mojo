@@ -20,7 +20,7 @@ from tui.cobra import Command, CommandTree, Context, NoState, Sink
 
 
 def _tree() raises -> CommandTree[NoState]:
-    return CommandTree[NoState](Command[NoState]("app")^, NoState())
+    return CommandTree[NoState](Command[NoState]("app"), NoState())
 
 
 def test_cob_151_mark_required_unknown_flag() raises:
@@ -58,7 +58,7 @@ def test_cob_183_empty_template_clears() raises:
 def test_cob_200_nearest_writer() raises:
     """COB-200: out_or_stdout walks up to the nearest set writer."""
     var t = _tree()
-    var child = t.add_command(t.root(), Command[NoState]("child")^)
+    var child = t.add_command(t.root(), Command[NoState]("child"))
     var buf = Sink.to_buffer()
     t.set_out(t.root(), buf)
     t.out_or_stdout(child).write("hello")

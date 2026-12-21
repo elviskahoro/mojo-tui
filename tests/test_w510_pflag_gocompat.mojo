@@ -84,7 +84,7 @@ def _hexval(c: String) -> Int:
 def _hx(h: String) raises -> String:
     """Decode a hex string into a String (byte-exact, no validation)."""
     var n = h.byte_length() // 2
-    var a = alloc(Layout[UInt8](count=n))
+    var a = alloc(Layout[UInt8](length=n))
     var p = a.unsafe_ptr()
     var i: Int = 0
     var ok = True

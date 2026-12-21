@@ -867,7 +867,7 @@ struct ReplyDecoder(Copyable, Movable):
                 code = KEY_EXTENDED
                 break
             pos += d[1]
-        return (clen, _events(_key_event(Key(code=code, text=text^))))
+        return (clen, _events(_key_event(Key(code=code, text=text))))
 
     def _parse_csi(mut self, buf: List[UInt8]) -> Tuple[Int, List[Event]]:
         """parseCsi: the reply dispatch (DECRPM, DA1/DA2, colour-scheme DSR,
@@ -1069,7 +1069,7 @@ struct ReplyDecoder(Copyable, Movable):
     def _csi_letter_key(mut self, p: _CsiParams, final: Int) -> Optional[Event]:
         """The CSI letter-key branch (arrows, begin/end/home, F1-F4, F3 via
         `CSI R`, rxvt shift-arrows, shift+Tab) with xterm modifiers."""
-        var k = Key()
+        var k: Key
         if (
             final == ord("a")
             or final == ord("b")
@@ -1295,7 +1295,6 @@ struct ReplyDecoder(Copyable, Movable):
         """TERM-099: parseWin32InputKeyEvent — the Windows VK mapping,
         AltGr handling, printable text rules and case fixing."""
         var base: Int = 0
-        var text = ""
         if vk == 0:
             # Serialized UTF-16 pair or a text-only event.
             if key_down:
@@ -1388,25 +1387,18 @@ struct ReplyDecoder(Copyable, Movable):
             base = KEY_EXTENDED + 112  # KeyMenu
         elif vk >= 0x60 and vk <= 0x69:  # VK_NUMPAD0..9
             base = KEY_KP0 + (vk - 0x60)
-            text = chr(ord("0") + (vk - 0x60))
         elif vk == 0x6A:  # VK_MULTIPLY
             base = KEY_KP_MULTIPLY
-            text = "*"
         elif vk == 0x6B:  # VK_ADD
             base = KEY_KP_PLUS
-            text = "+"
         elif vk == 0x6C:  # VK_SEPARATOR
             base = KEY_KP_COMMA
-            text = ","
         elif vk == 0x6D:  # VK_SUBTRACT
             base = KEY_KP_MINUS
-            text = "-"
         elif vk == 0x6E:  # VK_DECIMAL
             base = KEY_KP_DECIMAL
-            text = "."
         elif vk == 0x6F:  # VK_DIVIDE
             base = KEY_KP_DIVIDE
-            text = "/"
         elif vk >= 0x70 and vk <= 0x87:  # VK_F1..VK_F24
             base = KEY_F1 + (vk - 0x70)
         elif vk == 0x90:  # VK_NUMLOCK
@@ -1509,7 +1501,7 @@ struct ReplyDecoder(Copyable, Movable):
             i += 1
         # OSC number.
         var start = 0
-        var end = 0
+        var end: Int
         var cmd = -1
         while i < n and Int(buf[i]) >= ord("0") and Int(buf[i]) <= ord("9"):
             if cmd == -1:
@@ -1576,7 +1568,7 @@ struct ReplyDecoder(Copyable, Movable):
             if len(parts) != 2 or len(parts[0]) < 1:
                 return (i, _events(Event(kind=EV_CLIPBOARD)))
             var b64 = parts[1].copy()
-            var content: Optional[String] = Optional[String](None)
+            var content: Optional[String]
             try:
                 var decoded = base64.b64decode(_string_of(b64))
                 content = Optional[String](_string_of(decoded))
@@ -1653,7 +1645,7 @@ struct ReplyDecoder(Copyable, Movable):
             # XTVERSION.
             return (
                 i,
-                _events(Event(kind=EV_TERMINAL_VERSION, name=_string_of(data)^)),
+                _events(Event(kind=EV_TERMINAL_VERSION, name=_string_of(data))),
             )
         elif p.intermed == ord("!") and p.final == ord("|"):
             # Tertiary device attributes (DA3).
@@ -1661,7 +1653,7 @@ struct ReplyDecoder(Copyable, Movable):
             if _hex_decode_into(data, decoded):
                 return (
                     i,
-                    _events(Event(kind=EV_TERTIARY_DA, unit_id=_string_of(decoded)^)),
+                    _events(Event(kind=EV_TERTIARY_DA, unit_id=_string_of(decoded))),
                 )
             # Invalid hex: UnknownDcs with the reconstructed sequence.
             var recon = "\x1bP!|" + _string_of(data) + "\x1b\\"
@@ -1796,7 +1788,7 @@ struct ReplyDecoder(Copyable, Movable):
             return (i, _events(_unknown(UK_RAW, buf, 0, i)))
         var gl = Int(buf[i])
         i += 1
-        var k = Key()
+        var k: Key
         if gl >= ord("a") and gl <= ord("d"):
             k = Key(code=KEY_UP + (gl - ord("a")), mod=KeyMod(MOD_CTRL))
         elif gl >= ord("A") and gl <= ord("D"):
@@ -1988,10 +1980,10 @@ def _parse_termcap(data: List[UInt8]) -> Event:
                 continue
         if tc.byte_length() > 0:
             tc += ";"
-        tc += _string_of(name)^
+        tc += _string_of(name)
         if value.byte_length() > 0:
             tc += "="
-            tc += _string_of(value)^
+            tc += _string_of(value)
     return Event(kind=EV_CAPABILITY, content=tc^)
 
 
@@ -2307,7 +2299,6 @@ struct ReplyScanner(Copyable, Movable):
                 self._flush_graphemes(des)
                 for k in range(i, n):
                     des.append(buf[k])
-                i = n
                 break
             # Plain bytes: flush pending graphemes, then copy the run.
             self._flush_graphemes(des)

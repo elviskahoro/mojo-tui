@@ -131,7 +131,7 @@ def fullscreen_update(
             return Cmd[FullscreenMsg].quit()
         return Cmd[FullscreenMsg].none()
     if msg.is_tick():
-        var t = msg^.take_tick()
+        _ = msg^.take_tick()
         model.remaining -= 1
         if model.remaining <= 0:
             return Cmd[FullscreenMsg].emit(
@@ -208,7 +208,7 @@ def inline_update(
             return Cmd[InlineMsg].quit()
         return Cmd[InlineMsg].none()
     if msg.is_tick():
-        var t = msg^.take_tick()
+        _ = msg^.take_tick()
         model.ticks_seen += 1
         if model.step >= INL_PHASES - 1:
             return Cmd[InlineMsg].emit(Msg[InlineMsg].app(InlineMsg(DoneMsg(marker=0))))

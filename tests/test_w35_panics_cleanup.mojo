@@ -206,7 +206,7 @@ def run_headless(
             try:
                 # The model's Init/Update/View raised.
                 raise Error(panic_msg)
-            except e:
+            except:
                 # RT-079: the slot winner owns the single shutdown.
                 if slot.try_set(panic_msg):
                     tguard.restore()
@@ -232,7 +232,7 @@ def run_site(opts: ProgramOptions, site: String) raises -> Tuple[String, String,
     var pipe = pipe_fds()
     var rd = pipe[0]
     var wr = pipe[1]
-    var err_msg = ""
+    var err_msg: String
     try:
         var outcome = run_headless(opts, slave, wr, site)
         err_msg = outcome.err

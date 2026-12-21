@@ -54,6 +54,7 @@ from tui.huh.form import Form, FormField
 from tui.huh.multiselect import MultiSelectState
 from tui.huh.run import run_form
 from tui.style import (
+    Border,
     Style,
     CENTER,
     LEFT,
@@ -271,7 +272,7 @@ def _key_fd(stdin_consumed: Bool = False) -> Int:
 
 def _timeout_ms(mut fr: FlagReader) -> Int:
     """`--timeout=5s|500ms|2m|7` (bare numbers are seconds); 0 = none."""
-    var t = String()
+    var t: String
     try:
         t = _str(fr, "timeout")
     except:
@@ -382,7 +383,7 @@ def cmd_style(mut fr: FlagReader, args: List[String]) raises:
     var bf = _str(fr, "border-foreground")
     if bf.byte_length() > 0:
         s = s.border_foreground(color(bf))
-    var text = String()
+    var text: String
     if len(args) == 0:
         text = _read_stdin()
         if text.endswith("\n"):
@@ -694,7 +695,7 @@ def cmd_table(mut fr: FlagReader, args: List[String]) raises:
                 )
     if len(rows) == 0:
         raise Error("table: no input")
-    var border = rounded_border()
+    var border: Border
     if border_name == "rounded":
         border = rounded_border()
     elif border_name == "thick":
@@ -954,7 +955,7 @@ def cmd_log(mut fr: FlagReader, args: List[String]) raises:
     var sink = SINK_BUFFER if file.byte_length() > 0 else SINK_STDOUT
     var opts = Options()
     opts.level = DEBUG
-    var lg = Logger(sink, opts^)
+    var lg = Logger(sink, opts)
     if prefix.byte_length() > 0:
         lg.set_prefix(prefix)
     if time_name.byte_length() > 0:
@@ -1269,7 +1270,7 @@ def cmd_format(mut fr: FlagReader, args: List[String]) raises:
         raise Error("format: unknown type: " + ftype)
     var theme = _str(fr, "theme")
     var language = _str(fr, "language")
-    var text = String()
+    var text: String
     if len(args) == 0:
         text = _read_stdin()
         if _bool(fr, "strip-ansi"):
@@ -1360,7 +1361,7 @@ def _pad_num(n: Int, width: Int) -> String:
 
 def cmd_pager(mut fr: FlagReader, args: List[String]) raises:
     """`gum pager [text]`: scroll text with j/k, space/b, g/G; q quits."""
-    var content = String()
+    var content: String
     var from_stdin = False
     if len(args) == 0:
         from_stdin = True

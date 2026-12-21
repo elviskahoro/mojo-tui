@@ -16,9 +16,9 @@ from tui.cobra import (
 
 def test_cob_171_usage_text_inherited() raises:
     """COB-171/182: a stored text usage kind serves descendants."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var a = tree.add_command(root, Command[NoState]("a")^)
+    var a = tree.add_command(root, Command[NoState]("a"))
     var bb = Sink.to_buffer()
     tree.set_out(root, bb)
     tree.set_usage_fn(root, CommandFn(CMD_FN_TEXT, "custom usage\n"))
@@ -32,7 +32,7 @@ def test_cob_171_usage_text_inherited() raises:
 
 def test_cob_170_help_silent() raises:
     """COB-170: a silent help kind prints nothing."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var bb = Sink.to_buffer()
     tree.set_out(root, bb)

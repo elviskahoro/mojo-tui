@@ -1763,7 +1763,7 @@ def _build(name: String) raises -> Table:
     if name.startswith("upstream/TestFitContent/"):
         var ssl = name[byte=24:]
         var sub = String(ssl)
-        var rows = List[List[String]]()
+        var rows: List[List[String]]
         if sub.startswith("narrow"):
             rows = _rows2(
                 _lst("Chinese", "Nǐn hǎo", "Nǐ hǎo"),

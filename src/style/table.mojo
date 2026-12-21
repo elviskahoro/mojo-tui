@@ -278,7 +278,7 @@ struct TableData(Copyable, Movable):
         return out^
 
     def append(mut self, row: List[String]):
-        for v in row:
+        for _ in row:
             if len(row) > self.columns:
                 self.columns = len(row)
         self.rows.append(row.copy())
@@ -507,7 +507,7 @@ struct Table(Copyable, Movable):
             var r = List[String]()
             for c in cells:
                 r.append(c)
-            out.data.append(r^)
+            out.data.append(r)
         return out^
 
     def set_headers(self, *hs: String) -> Self:
@@ -666,7 +666,6 @@ struct Table(Copyable, Movable):
         return s
 
     def construct_headers(self) -> String:
-        var has_headers = len(self.headers) > 0
         var height = self.heights[0]
         var cells = List[String]()
         var left = _repeat_str(
@@ -710,7 +709,7 @@ struct Table(Copyable, Movable):
     def construct_row(self, index: Int, is_overflow: Bool) -> String:
         var has_headers = len(self.headers) > 0
         var cells = List[String]()
-        var height = 0
+        var height: Int
         if not is_overflow:
             height = self.heights[index + _btoi(has_headers)]
         else:
@@ -878,7 +877,7 @@ struct Table(Copyable, Movable):
         var y_paddings = List[List[Int]]()
         for i in range(len(all_rows)):
             var row_pad = List[Int]()
-            for j in range(len(all_rows[i])):
+            for _ in range(len(all_rows[i])):
                 row_pad.append(0)
             y_paddings.append(row_pad^)
 

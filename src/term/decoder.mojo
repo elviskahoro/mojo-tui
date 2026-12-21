@@ -340,7 +340,7 @@ def ev_unknown_span(buf: List[UInt8], start: Int, end_: Int, kind: Int) -> Decod
     while i < end_:
         b.append(buf[i])
         i += 1
-    return ev_unknown(kind, b^)
+    return ev_unknown(kind, b)
 
 
 def ev_unknown_byte(b: Int) -> DecoderEvent:
@@ -361,7 +361,7 @@ def ev_unknown_byte(b: Int) -> DecoderEvent:
         bytes_.append(UInt8(0xE0 | (cp >> 12)))
         bytes_.append(UInt8(0x80 | ((cp >> 6) & 0x3F)))
         bytes_.append(UInt8(0x80 | (cp & 0x3F)))
-    return ev_unknown(UK_RAW, bytes_^)
+    return ev_unknown(UK_RAW, bytes_)
 
 
 def ev_cursor_position(x: Int, y: Int) -> DecoderEvent:
@@ -640,7 +640,7 @@ struct EventDecoder:
         if b == SP:
             var k = _key(KEY_SPACE)
             k.text = " "
-            return ev_key_press(k^)
+            return ev_key_press(k)
         if b >= 0x01 and b <= 0x1A:
             # ctrl + lowercase letters
             return ev_key_press(_keym(b + 0x60, MOD_CTRL))
@@ -666,7 +666,7 @@ struct EventDecoder:
                 k.code = to_lower(c)
                 k.shifted_code = c
                 k.mod = KeyMod(MOD_SHIFT)
-            return (1, ev_key_press(k^))
+            return (1, ev_key_press(k))
 
         var dec = _strict_decode_rune(buf, start, n)
         if not dec[2]:
@@ -693,7 +693,7 @@ struct EventDecoder:
             code = KEY_EXTENDED
         var k = _key(code)
         k.text = text^
-        return (clen, ev_key_press(k^))
+        return (clen, ev_key_press(k))
 
     # --- CSI (TERM-046..TERM-056) ---
 
@@ -780,7 +780,7 @@ struct EventDecoder:
         while len(params) > params_len:
             _ = params.pop()
 
-        return self._dispatch_csi(buf, start, i, cmd, params^, params_len)
+        return self._dispatch_csi(buf, start, i, cmd, params, params_len)
 
     def _dispatch_csi(
         self,
@@ -841,7 +841,7 @@ struct EventDecoder:
                     # Ambiguous on row 1 with a modifier-looking column:
                     # report both the modified F3 and the position.
                     var k = _keym(KEY_F1 + 2, col - 1)
-                    var m = ev_multi(k^, col - 1, row - 1)
+                    var m = ev_multi(k, col - 1, row - 1)
                     return (n, m^)
                 return (n, ev_cursor_position(col - 1, row - 1))
             if params_len != 0:
@@ -876,7 +876,7 @@ struct EventDecoder:
             if params_len > 1 and id_ == 1 and mod != -1:
                 # CSI 1 ; <modifiers> <func>
                 k.mod = KeyMod(k.mod.bits | (mod - 1))
-            return (n, ev_kitty(parse_kitty_ext(params, k^)))
+            return (n, ev_kitty(parse_kitty_ext(params, k)))
 
         if prefix == 0 and inter == 0 and fin == 0x4D:
             # 'M': X10 mouse. The length boundary (fewer than 3 bytes follow)
@@ -919,12 +919,12 @@ struct EventDecoder:
                     k.mod = KeyMod(k.mod.bits | (mod - 1))
                 # URxvt '^' and '@' finals add ctrl / ctrl+shift.
                 if fin == 0x7E:
-                    return (n, ev_kitty(parse_kitty_ext(params, k^)))
+                    return (n, ev_kitty(parse_kitty_ext(params, k)))
                 if fin == 0x5E:
                     k.mod = KeyMod(k.mod.bits | MOD_CTRL)
-                    return (n, ev_key_press(k^))
+                    return (n, ev_key_press(k))
                 k.mod = KeyMod(k.mod.bits | MOD_CTRL | MOD_SHIFT)
-                return (n, ev_key_press(k^))
+                return (n, ev_key_press(k))
 
         return (n, ev_unknown_span(buf, start, i, UK_CSI))
 
@@ -965,7 +965,7 @@ struct EventDecoder:
         if mod <= MOD_SHIFT:
             # Text is set only when the modifier is none or shift.
             k.text = _rune_string(r)
-        return ev_key_press(k^)
+        return ev_key_press(k)
 
     # --- SS3 (TERM-052) ---
 
@@ -1022,7 +1022,7 @@ struct EventDecoder:
         # SS3 <modifier> Func.
         if mod > 0:
             k.mod = KeyMod(k.mod.bits | (mod - 1))
-        return (i - start, ev_key_press(k^))
+        return (i - start, ev_key_press(k))
 
     # --- OSC / DCS / APC / PM / SOS structure (TERM-033/046/047) ---
 

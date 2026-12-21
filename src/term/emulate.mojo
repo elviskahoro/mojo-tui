@@ -478,7 +478,7 @@ struct Screen(Copyable, Movable):
         elif final_b == 99:  # RIS full reset
             var cols = self.cols
             var rows = self.rows
-            self.__init__(cols, rows)
+            _ = self.__init__(cols, rows)
         self.wrap_pending = False
 
     def feed(mut self, data: List[UInt8]):

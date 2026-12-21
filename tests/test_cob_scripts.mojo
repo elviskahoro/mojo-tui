@@ -58,7 +58,7 @@ def _read(rel: String) raises -> String:
 
 def test_cob_342_bash_v1_tree_prog() raises:
     """COB-342: per-command functions for a root with one runnable child."""
-    var t = CommandTree[NoState](Command[NoState]("prog")^, NoState())
+    var t = CommandTree[NoState](Command[NoState]("prog"), NoState())
     t.node(t.root())[].cmd.hooks.run = "x"
     var sub = Command[NoState]("sub")
     sub.hooks.run = "x"

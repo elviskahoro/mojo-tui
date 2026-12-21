@@ -1140,7 +1140,7 @@ struct FlagSet:
         through the failure path with its message unchanged (CALLBACK)."""
         self.begin_parse()
         var err = self._parse_args[True](arguments, cb)
-        return self._handle_parse_result(err^)
+        return self._handle_parse_result(err)
 
     def _handle_parse_result(
         mut self, err: Optional[FlagError]
