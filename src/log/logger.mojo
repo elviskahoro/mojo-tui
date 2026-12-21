@@ -10,7 +10,7 @@ capture, the global logger and the std-lib/slog adapters belong to W5.2.
 from std.ffi import c_int, external_call
 from std.memory import ArcPointer
 from std.reflection import call_location
-from std.sys import exit
+from std.ffi import external_call
 from tui.tea.ffi import wall_ns
 
 from tui.gocompat import GoTime, days_from_civil, go_time_format_rfc3339nano
@@ -210,7 +210,10 @@ struct Sink(Movable):
 
     def __deinit__(deinit self):
         _ = external_call["pthread_mutex_destroy", c_int](self._lock)
-        _ = external_call["free", c_int](self._lock)
+        # The 64-byte mutex is deliberately not freed: declaring the libc
+        # `free` extern here conflicts with the stdlib's own declaration
+        # in any binary that also uses `print` (docs/learnings.md).
+        pass
 
     def lock(self):
         _ = external_call["pthread_mutex_lock", c_int](self._lock)
@@ -602,7 +605,7 @@ struct Logger(Copyable, Movable):
         even if the record was filtered."""
         var loc = split_location(String(call_location()))
         self.log_at(FATAL, v_str(msg), kvs, loc[0], loc[1])
-        exit(1)
+        var _ = external_call["exit", Int](1)
 
     @always_inline
     def print(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:

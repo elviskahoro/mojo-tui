@@ -214,3 +214,21 @@ Writing `__moveinit__`, `__copyinit__` and an empty `__del__` by hand and
 marking them (and `__init__`) `@no_inline` brought it to about 30 s. Do the
 same for any new struct that holds many `Style` values; `@no_inline` on the
 `Style` builder methods alone changes nothing.
+
+## Extern declarations must match the stdlib's (found building cmd/gum)
+
+A libc extern declared with `external_call["name", ...]` in one module and
+used with a different signature elsewhere (including inside the stdlib's own
+`print`, `exit`, `free`, `open`) fails at LLVM lowering with `existing
+function with conflicting signature`, but only in binaries that link both.
+
+- `tui.log` used `std.sys.exit` and an `Int`-returning `free`; both clashed
+  with `tui.pflag`'s `exit` extern and the stdlib's `free` once `cmd/gum`
+  linked `tui.log` next to `tui.cobra`. `tui.log` now calls
+  `external_call["exit", Int]` like pflag does, and no longer frees its 64-byte
+  mutex (a deliberate leak; see `src/log/logger.mojo`).
+- The stdlib's builtin `open` clashes with `tui.term.ffi`'s `open`, so
+  programs that import `tui.term` should read files through shell helpers
+  (`cat`) instead of `with open(...)`. `cmd/gum` does this in `spin`.
+- A program that imports `tui.pflag`/`tui.cobra` must not use `std.sys.exit`
+  itself; define `exit()` as `external_call["exit", Int](code)`.
