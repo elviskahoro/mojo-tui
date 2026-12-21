@@ -9,13 +9,13 @@ description = "Charm TUI stack in Mojo"
 authors = [{ name = "Elvis Kahoro", email = "elvis@elvis.ai" }]
 license = { text = "MIT" }
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 
 [tool.build-mojo]
 packages = ["tui-tone", "tui-charmtone", "tui-harmonica"]
 
 [tool.poetry.dependencies]
-python = "^3.11"
+python = "^3.14"
 
 # Phase P0 (complete)
 tui-tone = { path = "packages/tui-tone", develop = true }
