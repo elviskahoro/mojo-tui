@@ -45,7 +45,7 @@ setup(
     license="MIT",
     packages=find_packages("src"),
     package_dir={"": "src"},
-    python_requires=">=3.11",
+    python_requires=">=3.14",
     package_data={
         "tui_charmtone": ["bin/charmtone"],
     },

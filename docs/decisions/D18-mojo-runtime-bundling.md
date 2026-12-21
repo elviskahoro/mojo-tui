@@ -36,3 +36,23 @@
   external dependency, or a persistent helper-process boundary for Python
   (see the #84 design doc). `tui-charmtone` must document the runtime
   dependency instead of claiming it is self-contained.
+
+## Python 3.14 revalidation (2026-12-21, issue #88)
+
+- Target moved to Python 3.14 (`python_requires = ">=3.14"` in
+  `packages/tui-tone` and `packages/tui-charmtone`; root `pyproject.toml`
+  `requires-python = ">=3.14"`).
+- `tui-tone` wheel (`py3-none-any`, pure-Python facade) builds and
+  installs into a clean CPython 3.14.4 venv; `tui.tone.palettes()` = 79.
+- The `tone_ext` Mojo extension still builds (`mojo build --emit
+  shared-lib`) and imports under CPython 3.14 (`hex_of("Charple") ==
+  "#6B50FF"`), with `LD_LIBRARY_PATH` pointing at the pixi lib dir for
+  `libKGENCompilerRTShared.so`. It stays unpublished per the decision
+  above.
+- `tui-charmtone` wheel (`py3-none-linux_x86_64`) builds; the embedded
+  binary's RUNPATH is the build machine's absolute pixi lib path, so it
+  only runs where that exact Mojo runtime install exists. The runtime
+  dependency must be documented wherever the wheel is published; the
+  binary is not self-contained and must not be described as such.
+- Not yet done: TestPyPI publication (manual-dispatch workflow, needs
+  the `TEST_PYPI_TOKEN` secret) and aarch64/macOS builds.
