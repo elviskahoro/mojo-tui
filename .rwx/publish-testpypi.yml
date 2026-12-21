@@ -18,6 +18,9 @@ base:
 tool-cache:
   vault: mojo-monorepo-main
 
+tool-cache:
+  vault: mojo-monorepo-main
+
 tasks:
   - key: code
     call: git/clone 2.5.0
