@@ -50,6 +50,7 @@ tasks:
       preserve-git-dir: true
 
   - key: uv-install
+    tool-cache: mojo-tui-reflex-build-uv-install
     run: |
       set -euo pipefail
       script="$(mktemp)"
