@@ -23092,8 +23092,7 @@ def w512_exec_cases_for(req: String) -> List[ExecCase]:
             ):
                 out.append(c.copy())
     if req == "COB-158":
-        for c in all:
-            pass
+        pass
     if req == "COB-173":
         for c in all:
             if (
@@ -23284,8 +23283,7 @@ def w512_exec_cases_for(req: String) -> List[ExecCase]:
             if c.source == "exec/nested/help_nested_unknown.json":
                 out.append(c.copy())
     if req == "COB-250":
-        for c in all:
-            pass
+        pass
     if req == "COB-251":
         for c in all:
             if c.source == "exec/nested/help_child.json":
@@ -23295,8 +23293,7 @@ def w512_exec_cases_for(req: String) -> List[ExecCase]:
             if c.source == "exec/simple/help_cmd.json":
                 out.append(c.copy())
     if req == "COB-260":
-        for c in all:
-            pass
+        pass
     if req == "COB-261":
         for c in all:
             if (
@@ -23323,65 +23320,45 @@ def w512_exec_cases_for(req: String) -> List[ExecCase]:
             ):
                 out.append(c.copy())
     if req == "COB-264":
-        for c in all:
-            pass
+        pass
     if req == "COB-267":
-        for c in all:
-            pass
+        pass
     if req == "COB-280":
-        for c in all:
-            pass
+        pass
     if req == "COB-281":
-        for c in all:
-            pass
+        pass
     if req == "COB-283":
-        for c in all:
-            pass
+        pass
     if req == "COB-284":
-        for c in all:
-            pass
+        pass
     if req == "COB-285":
-        for c in all:
-            pass
+        pass
     if req == "COB-286":
-        for c in all:
-            pass
+        pass
     if req == "COB-287":
-        for c in all:
-            pass
+        pass
     if req == "COB-288":
-        for c in all:
-            pass
+        pass
     if req == "COB-289":
-        for c in all:
-            pass
+        pass
     if req == "COB-290":
-        for c in all:
-            pass
+        pass
     if req == "COB-291":
-        for c in all:
-            pass
+        pass
     if req == "COB-292":
-        for c in all:
-            pass
+        pass
     if req == "COB-294":
-        for c in all:
-            pass
+        pass
     if req == "COB-295":
-        for c in all:
-            pass
+        pass
     if req == "COB-298":
-        for c in all:
-            pass
+        pass
     if req == "COB-320":
-        for c in all:
-            pass
+        pass
     if req == "COB-321":
-        for c in all:
-            pass
+        pass
     if req == "COB-322":
-        for c in all:
-            pass
+        pass
     return out^
 
 

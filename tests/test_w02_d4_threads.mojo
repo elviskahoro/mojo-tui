@@ -84,7 +84,7 @@ def test_w02_d4_readme_d4_spawn_join_mutates_shared_state() raises:
 def input_worker(arg: VoidPtr) -> VoidPtr:
     """Input thread: posts N_INPUT key messages, then a quit message."""
     var q = arg.unsafe_bitcast[MsgQueue[Msg[AppMsgUnion]]]()
-    for i in range(N_INPUT):
+    for _ in range(N_INPUT):
         _ = q[].push(Msg[AppMsgUnion].key(KEY_UP))
     _ = q[].push(Msg[AppMsgUnion].quit())
     return arg

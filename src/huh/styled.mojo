@@ -57,7 +57,7 @@ def filter_row(
     ti.focused_style.placeholder = styles.text_input.placeholder.copy()
     ti.set_cursor_style(styles.text_input.cursor.copy())
     if focused:
-        ti.focus()
+        _ = ti.focus()
     if width > 0:
         var inner = (
             width - styles.base.get_horizontal_frame_size() - cell_width(ti.prompt) - 1
@@ -160,7 +160,7 @@ def confirm_view(
         wrote_header = True
     if wrote_header:
         sb += "\n\n"
-    var yes = String()
+    var yes: String
     var no = String()
     if negative != "":
         if value:

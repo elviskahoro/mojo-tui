@@ -172,7 +172,7 @@ def test_flg_062_shared_flag_two_sets() raises:
     var b = _set()
     _ = a.string("my-flag", "", "shared")
     var fr = a.lookup("my-flag").value()
-    b.add_flag_ref(fr)
+    _ = b.add_flag_ref(fr)
     a.set_normalize_func(NormalizerKind.WORD_SEP_DOT)
     b.set_normalize_func(NormalizerKind.WORD_SEP_DOT)
     assert_true(a.lookup("my_flag") != None)

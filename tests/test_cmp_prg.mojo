@@ -178,7 +178,7 @@ def test_cmp_prg_format_percent() raises:
 
 def frames_match(want: List[String], mut p: Progress, target: Float64) raises:
     var tag = p.set_percent(target)
-    var i = 0
+    var i: Int
     assert_equal(p.view(), want[0], "frame 0")
     assert_equal(want[1], "1" if p.is_animating() else "0")
     i = 1

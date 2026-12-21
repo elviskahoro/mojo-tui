@@ -325,7 +325,7 @@ def drain_fd(fd: Int, timeout_ms: Int) raises -> String:
             remain = 0
         if poll_fd(fd, Int(remain)) == 0:
             break
-        var got = 0
+        var got: Int
         try:
             got = read_fd(fd, acc)
         except:

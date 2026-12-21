@@ -15,7 +15,7 @@ from tui.fang.execute import Settings, execute
 
 
 def _version_out(s: Settings) raises -> String:
-    var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("simple"), NoState())
     var root = tree.root()
     var ob = Sink.to_buffer()
     var eb = Sink.to_buffer()

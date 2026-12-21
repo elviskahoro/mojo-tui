@@ -140,8 +140,6 @@ def test_cmp_ta_selection_keys() raises:
     t.set_width(20)
     t.set_value("hello world\nsecond line\nthird")
     t.move_to_begin()
-    var b = 0
-    var steps = List[String]()
     assert_equal(t.value(), rows[1])
     var keys = String(
         "shift+right shift+right shift+right ctrl+shift+right shift+down shift+down"

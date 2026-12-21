@@ -10,7 +10,7 @@ capture, the global logger and the std-lib/slog adapters belong to W5.2.
 from std.ffi import c_int, external_call
 from std.memory import ArcPointer
 from std.reflection import call_location
-from std.sys import exit
+from std.ffi import external_call
 from tui.tea.ffi import wall_ns
 
 from tui.gocompat import GoTime, days_from_civil, go_time_format_rfc3339nano
@@ -208,9 +208,12 @@ struct Sink(Movable):
         self._lock = external_call["malloc", Int](_MUTEX_BYTES)
         _ = external_call["pthread_mutex_init", c_int](self._lock, Int(0))
 
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         _ = external_call["pthread_mutex_destroy", c_int](self._lock)
-        _ = external_call["free", c_int](self._lock)
+        # The 64-byte mutex is deliberately not freed: declaring the libc
+        # `free` extern here conflicts with the stdlib's own declaration
+        # in any binary that also uses `print` (docs/learnings.md).
+        pass
 
     def lock(self):
         _ = external_call["pthread_mutex_lock", c_int](self._lock)
@@ -602,7 +605,7 @@ struct Logger(Copyable, Movable):
         even if the record was filtered."""
         var loc = split_location(String(call_location()))
         self.log_at(FATAL, v_str(msg), kvs, loc[0], loc[1])
-        exit(1)
+        var _ = external_call["exit", Int](1)
 
     @always_inline
     def print(mut self, msg: String, kvs: List[Value] = List[Value]()) raises:
@@ -703,7 +706,7 @@ struct Logger(Copyable, Movable):
             var more = i + 2 < n
             var idx = i
             i += 2
-            var piece = String()
+            var piece: String
             if key == self.kt:
                 if val.kind != K_TIME:
                     continue
@@ -780,7 +783,7 @@ struct Logger(Copyable, Movable):
             var key = rec[i].text
             var val = rec[i + 1]
             i += 2
-            var vtext = String()
+            var vtext: String
             if key == self.kt:
                 if val.kind != K_TIME:
                     continue
@@ -811,7 +814,7 @@ struct Logger(Copyable, Movable):
             var key = rec[i].text
             var val = rec[i + 1]
             i += 2
-            var v = String()
+            var v: String
             if key == self.kt and val.kind == K_TIME:
                 v = go_time_format(self.time_format, val.time)
             elif key == self.kl and val.kind == K_LEVEL:
@@ -859,7 +862,7 @@ def _sprintf(fmt: String, args: List[String]) -> String:
             var e = i + 1
             while e < n and (b[e] & 0xC0) == 0x80:
                 e += 1
-            out += String(StringSlice(unsafe_from_utf8=b[j:e]))
+            out += String(StringSpan(unsafe_from_utf8=b[j:e]))
             i = e
             continue
         i += 1

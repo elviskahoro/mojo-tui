@@ -63,7 +63,7 @@ def _run_countdown(steps: List[Step], timeout_ns: Int, interval_ns: Int) raises:
     var t = Timer(timeout_ns, interval_ns)
     for i in range(len(steps)):
         var s = steps[i].copy()
-        var returned = False
+        var returned: Bool
         if i > 0:
             var e = t.update_tick(TimerTickMsg(t.id(), False, 0))
             returned = Bool(e.tick) or Bool(e.timeout)

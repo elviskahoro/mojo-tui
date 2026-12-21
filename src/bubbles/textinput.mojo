@@ -172,7 +172,7 @@ struct StyleState(Copyable, Movable):
         self.prompt = Style()
 
     @no_inline
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         pass
 
     @no_inline
@@ -249,7 +249,7 @@ struct TextInput(Movable):
         self._san = Sanitizer(" ", " ")
 
     @no_inline
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         pass
 
     @no_inline
@@ -778,12 +778,9 @@ struct TextInput(Movable):
             var style = self.focused_style.suggestion.copy().inline(True)
             if not self._focus:
                 style = self.blurred_style.suggestion.copy().inline(True)
-            try:
-                return style.render(
-                    self._echo(_join(sug, len(self._value) + offset, len(sug)))
-                )
-            except:
-                return String()
+            return style.render(
+                self._echo(_join(sug, len(self._value) + offset, len(sug)))
+            )
         return String()
 
     def _placeholder_view(self) raises -> String:

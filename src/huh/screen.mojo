@@ -309,7 +309,7 @@ def _soft_wrap(line: String, width: Int) -> List[String]:
     var cur = String()
     var cw = 0
     var tok = String()
-    var tw = 0
+    var tw: Int
     var in_space = False
     var toks = List[String]()
     for cp in line.codepoint_slices():
@@ -421,7 +421,6 @@ def wrap_bp(text: String, width: Int) -> String:
                 continue
             if line != "":
                 out.append(String(line.rstrip(" ")))
-                line = String()
             var rest = String(c)
             while cell_width(String(rest.rstrip(" "))) > width:
                 var head = String()
@@ -484,8 +483,6 @@ def wrap_spaces(text: String, width: Int) -> List[String]:
             continue
         if line != "":
             out.append(String(line.rstrip(" ")))
-            line = String()
-            lw = 0
         var rest = String(t)
         while cell_width(rest) > width:
             var head = String()

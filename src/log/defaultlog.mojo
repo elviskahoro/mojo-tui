@@ -13,7 +13,7 @@ setters and log calls do not race. The sink keeps its own lock (LOG-142).
 from std.ffi import _Global, c_int, external_call
 from std.os import abort
 from std.reflection import call_location
-from std.sys import exit
+from std.ffi import external_call
 
 from tui.log.level import DEBUG, ERROR, FATAL, INFO, NO_LEVEL, WARN, Level
 from tui.log.logger import Logger, Options, SINK_STDERR, split_location
@@ -26,7 +26,7 @@ def _init_default() -> Logger:
     var o = Options()
     o.report_timestamp = True
     try:
-        return Logger(SINK_STDERR, o^)
+        return Logger(SINK_STDERR, o)
     except e:
         # `Logger` only raises while building the default styles.
         abort("tui.log: cannot build the default logger: " + String(e))
@@ -189,4 +189,4 @@ def fatal(msg: String, kvs: List[Value] = List[Value]()) raises:
     """LOG-175: log, then exit with status 1."""
     var loc = split_location(String(call_location()))
     _log_at(FATAL, msg, kvs, loc[0], loc[1])
-    exit(1)
+    var _ = external_call["exit", Int](1)

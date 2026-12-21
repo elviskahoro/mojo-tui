@@ -253,7 +253,7 @@ def write_stderr(s: String) raises:
     var n = s.byte_length()
     if n == 0:
         return
-    var a = alloc(Layout[UInt8](count=n))
+    var a = alloc(Layout[UInt8](length=n))
     var buf = a.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
     var src = s.as_bytes()
     for i in range(n):
@@ -1127,7 +1127,7 @@ struct FlagSet:
             _ = value
 
         var err = self._parse_args[False](arguments, _unused_cb)
-        return self._handle_parse_result(err^)
+        return self._handle_parse_result(err)
 
     def parse_all[
         CbT: def(FlagRef, String) raises -> None
@@ -1194,7 +1194,7 @@ struct FlagSet:
                     return Optional[FlagError](None)
                 self._args.append(s)  # FLG-082
                 continue
-            var err: Optional[FlagError] = Optional[FlagError](None)
+            var err: Optional[FlagError]
             if s.unsafe_ptr()[unsafe_offset=1] == UInt8(ord("-")):
                 if slen == 2:
                     # FLG-084: '--' terminates the flags.
@@ -1319,9 +1319,9 @@ struct FlagSet:
         var pass_buf = String()
         var have_pass = False
         while idx < n:
-            var out_idx: Int = idx
-            var out_pos: Int = base_pos
-            var err: Optional[FlagError] = Optional[FlagError](None)
+            var out_idx: Int
+            var out_pos: Int
+            var err: Optional[FlagError]
             var triple = self._parse_single_short_arg[is_parse_all](
                 s, idx, arguments, base_pos, cb
             )
@@ -1340,7 +1340,6 @@ struct FlagSet:
                         # rest of the cluster in the passed token.
                         if out_idx < n:
                             pass_buf += String(s[byte=out_idx:n])
-                        idx = n
                         break
                 else:
                     return (a_pos, err^)
@@ -1376,7 +1375,7 @@ struct FlagSet:
         # (FLG-024), and an invalid lead byte falls back to upstream's
         # byte-as-rune behaviour via chr().
         var seq = utf8_seq_len(c, s, idx)
-        var letter = String()
+        var letter: String
         if seq > 1:
             letter = String(s[byte = idx : idx + seq])
         else:
@@ -1434,7 +1433,7 @@ struct FlagSet:
             var e = self._fail(FlagError.unknown_shorthand(letter, rest))
             return (out_idx, out_pos, Optional[FlagError](e^))
         var f = fr[]
-        var value = String()
+        var value: String
         if (n - idx) > 2 and s.unsafe_ptr()[unsafe_offset=idx + 1] == UInt8(ord("=")):
             # FLG-101: '-f=VALUE' (at least one byte after '='), so the
             # value may be empty only in the FLG-107 '-f=' shape below.
@@ -1520,7 +1519,7 @@ struct FlagSet:
                     String(e),
                     Optional[FlagRef](None),
                 )
-                return Optional[FlagError](self._fail(ferr^))
+                return Optional[FlagError](self._fail(ferr))
             return Optional[FlagError](None)
         var serr = self.set(name, value)
         if serr != None:

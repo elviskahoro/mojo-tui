@@ -28,10 +28,10 @@ def format_duration(d: Int) -> String:
         return "0s"
     var neg = d < 0
     var u = -d if neg else d
-    var out = String()
+    var out: String
     if u < 1_000_000_000:
-        var prec = 0
-        var unit = String("ns")
+        var prec: Int
+        var unit: String
         if u < 1_000:
             prec = 0
             unit = "ns"

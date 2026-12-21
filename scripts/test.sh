@@ -116,6 +116,21 @@ for format in css scss vim; do
 done
 echo "charmtone golden checks: 3 format(s) compared"
 
+# kson CLI: only when the sibling mojo-kson package is present (monorepo
+# layout: ../../mojo-kson next to this repo); standalone clones skip it.
+if [ -d ../../mojo-kson/src ]; then
+\techo "==> mojo build -I build cmd/kson/main.mojo -o build/kson-cli"
+\tln -sfn ../../mojo-kson/src build/kson
+\tmojo build -I build cmd/kson/main.mojo -o build/kson-cli
+\techo "==> build/kson-cli smoke: format/validate/json/check"
+\tprintf 'name: world\n' | build/kson-cli format | grep -qx 'name: world' || exit 1
+\tprintf 'name: world\n' | build/kson-cli json | grep -qx '  "name": "world"' || exit 1
+\tprintf '{a: }\n' | build/kson-cli validate 2>/dev/null && exit 1
+\tprintf '{"a":1}\n' | build/kson-cli format --check >/dev/null 2>&1 && exit 1
+\tprintf 'a: 1\n' | build/kson-cli format --check || exit 1
+\techo "kson CLI smoke checks passed"
+fi
+
 # pflag process golden checks (task W5.9): FLG-134 (ExitOnError) and FLG-135
 # (PanicOnError) exit inside FlagSet.parse, so they run as a subprocess through
 # cmd/pflagproc against tests/goldens/pflag/process/*.json — exit code, stdout

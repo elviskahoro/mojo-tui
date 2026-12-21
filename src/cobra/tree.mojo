@@ -691,7 +691,7 @@ struct CommandTree[S: AppState](Movable):
                     use = String(use[byte=0:i]) + dn + String(use[byte=tail:n])
                     break
                 i += 1
-        var useline = String()
+        var useline: String
         if not np[].parent.is_none():
             var pp = np[].parent
             useline = self.command_path(pp) + " " + use
@@ -1039,7 +1039,7 @@ struct CommandTree[S: AppState](Movable):
                     # COB-102: skip the identical record (shared handle).
                     if Pointer(to=parent_fr[][]) == Pointer(to=fr[]):
                         continue
-            lf[].add_flag_ref(fr)
+            _ = lf[].add_flag_ref(fr)
         if np[].pflags != None:
             var own = (np[].pflags)[]
             for fr in own[].flags():
@@ -1052,7 +1052,7 @@ struct CommandTree[S: AppState](Movable):
                     if parent_fr2 != None:
                         if Pointer(to=parent_fr2[][]) == Pointer(to=fr[]):
                             continue
-                lf[].add_flag_ref(fr)
+                _ = lf[].add_flag_ref(fr)
         lf[].sort_flags = full[].sort_flags
         return lf
 
@@ -1075,21 +1075,20 @@ struct CommandTree[S: AppState](Movable):
                 var local_fr = local[].lookup(fr[].name)
                 if local_fr != None:
                     continue
-                ifl[].add_flag_ref(fr)
+                _ = ifl[].add_flag_ref(fr)
         return ifl
 
     def local_non_persistent_flags(
         mut self, id: CommandId
     ) raises -> ArcPointer[FlagSet]:
         """COB-103: local flags minus own persistent ones."""
-        var np = self.node(id)
         var out = ArcPointer[FlagSet](self._new_set(id))
         var local = self.local_flags(id)
         var own = self.persistent_flags(id)
         for fr in local[].flags():
             var persistent_fr = own[].lookup(fr[].name)
             if persistent_fr == None:
-                out[].add_flag_ref(fr)
+                _ = out[].add_flag_ref(fr)
         return out
 
     def has_flags(mut self, id: CommandId) raises -> Bool:
@@ -2246,7 +2245,7 @@ struct CommandTree[S: AppState](Movable):
         var cur = id
         while True:
             var np = self.node(cur)
-            var t = Optional[String](None)
+            var t: Optional[String]
             if which == 0:
                 t = np[].help_template
             elif which == 1:
@@ -2552,21 +2551,21 @@ struct CommandTree[S: AppState](Movable):
         # COB-281: resolve the final command.
         var search_args = args.copy()
         var rp = self.node(root)
-        var fr = FindResult(root, args.copy(), Optional[CobraError](None))
+        var fr: FindResult
         if rp[].cmd.traverse_children:
-            fr = self.traverse(root, search_args^)
+            fr = self.traverse(root, search_args)
         else:
             if len(rp[].children) == 1 and self.name(rp[].children[0]) == "__complete":
                 var saved = rp[].children.copy()
                 var saved_child = rp[].children[0]
                 rp[].children = List[CommandId]()
-                fr = self.find(root, search_args^)
+                fr = self.find(root, search_args)
                 rp[].children = saved^
                 # RemoveCommand clears the parent link (COB-281): the
                 # __complete command then reports its bare name.
                 self.node(saved_child)[].parent = CommandId.none()
             else:
-                fr = self.find(root, search_args^)
+                fr = self.find(root, search_args)
         if fr.error != None or fr.command.is_none():
             res.error = "unable to find a command for arguments: " + _go_list(args)
             res.directive = 0
@@ -2616,7 +2615,7 @@ struct CommandTree[S: AppState](Movable):
                         trimmed.append(args[i])
                     args = trimmed^
             if flag_value_completion:
-                var f = Optional[FlagRef](None)
+                var f: Optional[FlagRef]
                 if flag_name.byte_length() == 1 and not to_complete_in.startswith("--"):
                     f = self.flags(fc)[].shorthand_lookup(flag_name)
                     if f == None:
@@ -2714,7 +2713,6 @@ struct CommandTree[S: AppState](Movable):
             self._enforce_groups_for_completion(fc)
         if is_flag_name_completion and flag_completion:
             var cands = List[String]()
-            var added_required = False
             for fr2 in self.inherited_flags(fc)[].flags():
                 if self._flag_is_required(fr2) and not fr2[].changed:
                     cands.extend(self._flag_candidate(fr2, to_complete))
@@ -2777,7 +2775,7 @@ struct CommandTree[S: AppState](Movable):
             res.directive = 4
             return res^
         # COB-291: the registered source.
-        var tag = String()
+        var tag: String
         if flag_value_completion and flag_found and flag_completion:
             tag = self._flag_completion_tag(fc, flag_name)
         else:
@@ -2973,7 +2971,6 @@ struct CommandTree[S: AppState](Movable):
         if np[].cmd.completion_options.disable_default_cmd:
             return
         for cid in np[].children:
-            var cp = self.node(cid)
             if self.name(cid) == "completion" or self.has_alias(cid, "completion"):
                 return
         # A real subcommand is anything except __complete and help.
@@ -3396,7 +3393,7 @@ struct CommandTree[S: AppState](Movable):
 
         # COB-087: parsed positionals, or the raw input with parsing
         # disabled.
-        var arg_wo_flags = List[String]()
+        var arg_wo_flags: List[String]
         if np[].cmd.disable_flag_parsing:
             arg_wo_flags = a.copy()
         else:

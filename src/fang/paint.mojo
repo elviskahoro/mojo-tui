@@ -264,7 +264,7 @@ def style_example_line(
     var redirect_target = False
     var first_tok = True
     for t in _fields(body):
-        var piece = String()
+        var piece: String
         if in_quote:
             quote_text += " " + t
             if _last_char(t) == quote_char:

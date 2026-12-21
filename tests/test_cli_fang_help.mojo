@@ -173,7 +173,7 @@ def _fang_tree(mut tree: CommandTree[NoState]) raises:
 
 def test_cli_156_170_subcommands() raises:
     """CLI-146, CLI-156, CLI-170: help for root, sub1 and sub2 from a real tree."""
-    var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("simple"), NoState())
     var root = tree.root()
     tree.node(root)[].cmd.short = "Short help"
     var sub1 = Command[NoState]("sub1")
@@ -201,7 +201,7 @@ def test_cli_156_170_subcommands() raises:
 
 def test_cli_158_command_groups() raises:
     """CLI-158: default group first, then user groups with uppercased titles."""
-    var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("simple"), NoState())
     var root = tree.root()
     tree.node(root)[].cmd.short = "Short help"
     tree.add_group(root, Group("1", "First group"), Group("2", "Second group"))

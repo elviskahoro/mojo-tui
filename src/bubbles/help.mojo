@@ -40,7 +40,7 @@ struct Styles(Copyable, Movable):
         self.full_separator = sep^
 
     @no_inline
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         pass
 
     @no_inline

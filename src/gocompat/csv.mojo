@@ -124,9 +124,9 @@ def _parse_err(start_line: Int, line: Int, column: Int, what: String) -> String:
 
 def csv_read(mut self: CSVReader) raises -> Tuple[List[String], String]:
     """Go `Reader.Read`: (record, error text; "" means ok, "EOF" at end)."""
-    var line = String()
-    var err_read = ""
-    var rec_line = 0
+    var line: String
+    var err_read: String
+    var rec_line: Int
     # skip empty lines (Go's read-line loop)
     while True:
         var pair = _read_line(self)

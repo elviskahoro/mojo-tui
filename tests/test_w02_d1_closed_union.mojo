@@ -79,16 +79,16 @@ def test_w02_d1_03s1_component_union_nests_inside_app_message() raises:
 def test_w02_d1_02s1_counter_updates_on_key_messages() raises:
     # W0.2 / README D1 / 02 §3.2: the counter model consumes key messages.
     var model = CounterModel(count=0, quitting=False)
-    assert_true(counter_update(model, Msg[AppMsg].key(KEY_UP)^))
-    assert_true(counter_update(model, Msg[AppMsg].key(KEY_UP)^))
-    assert_true(counter_update(model, Msg[AppMsg].key(KEY_DOWN)^))
+    assert_true(counter_update(model, Msg[AppMsg].key(KEY_UP)))
+    assert_true(counter_update(model, Msg[AppMsg].key(KEY_UP)))
+    assert_true(counter_update(model, Msg[AppMsg].key(KEY_DOWN)))
     assert_equal(model.count, 1)
     assert_true(not model.quitting)
 
 
 def test_w02_d1_02s1_counter_quit_on_quit_key() raises:
     var model = CounterModel(count=0, quitting=False)
-    assert_true(counter_update(model, Msg[AppMsg].key(KEY_QUIT)^))
+    assert_true(counter_update(model, Msg[AppMsg].key(KEY_QUIT)))
     assert_true(model.quitting)
 
 

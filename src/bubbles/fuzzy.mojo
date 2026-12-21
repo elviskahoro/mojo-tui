@@ -104,7 +104,7 @@ def find_no_sort(pattern: String, data: List[String]) -> List[Match]:
         var last_index = 0
         var j = 0
         var n = s.byte_length()
-        var cand_size = 0
+        var cand_size: Int
         while j < n and pattern_index < len(prunes):
             var w = utf8_seq_len(s, j)
             var candidate = 0xFFFD

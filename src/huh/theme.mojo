@@ -24,7 +24,7 @@ struct TextInputStyles(Copyable, Movable):
         self.prompt = Style()
 
     @no_inline
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         pass
 
     @no_inline
@@ -86,7 +86,7 @@ struct FieldStyles(Copyable, Movable):
         self.text_input = TextInputStyles()
 
     @no_inline
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         pass
 
     @no_inline
@@ -146,7 +146,7 @@ struct Styles(Copyable, Movable):
         self.help = HelpStyles()
 
     @no_inline
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         pass
 
     @no_inline

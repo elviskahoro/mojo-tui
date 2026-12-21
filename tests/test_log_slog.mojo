@@ -69,7 +69,7 @@ def mk(fmt: Int, p: Profile, var o: Options) raises -> Logger:
     o.formatter = fmt
     o.time_fn = TimeFunction.fixed(fixed())
     o.caller_fn = CallerFormatter.fixed(String("file.go:1"))
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.set_color_profile(p)
     return l^
 

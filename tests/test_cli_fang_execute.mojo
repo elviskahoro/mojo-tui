@@ -29,7 +29,7 @@ def _run(
     args: List[String], s: Settings, mut out: String, mut err: String
 ) raises -> Bool:
     _ = setenv("__FANG_TEST_WIDTH", "45", True)
-    var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("simple"), NoState())
     var root = tree.root()
     var ob = Sink.to_buffer()
     var eb = Sink.to_buffer()
@@ -173,7 +173,7 @@ def test_cli_080_082_notify_signals_cancel_the_context() raises:
     `ctx.cancelled()` true while the command runs; CLI-081: without them the
     context is not cancelled."""
     for with_signals in range(2):
-        var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+        var tree = CommandTree[NoState](Command[NoState]("simple"), NoState())
         var root = tree.root()
         tree.node(root)[].cmd.hooks.run = "x"
         var ob = Sink.to_buffer()
@@ -209,7 +209,7 @@ def test_cli_083_repeated_signal_is_counted_not_fatal() raises:
     """CLI-083: the handler stays installed while the command winds down, so a
     second SIGTERM does not reach the default handler (the process survives)
     and the context stays cancelled."""
-    var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("simple"), NoState())
     var root = tree.root()
     tree.node(root)[].cmd.hooks.run = "x"
     var ob = Sink.to_buffer()

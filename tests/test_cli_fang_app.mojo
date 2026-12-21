@@ -221,7 +221,7 @@ def _without_db_row(text: String) -> String:
 
 
 def test_app_help_pages() raises:
-    """help, serve, db, db migrate, login, completion: styled help."""
+    """Help, serve, db, db migrate, login, completion: styled help."""
     var o = String()
     var e = String()
     # help.golden (root) differs in one row: upstream lists `db [command]
@@ -320,7 +320,7 @@ def test_app_help_subcommand_and_completion() raises:
 
 
 def test_app_run_and_version_goldens() raises:
-    """run-* (parsed state), version flags, deprecated notice, hidden."""
+    """Run-* (parsed state), version flags, deprecated notice, hidden."""
     var o = String()
     var e = String()
     _run(

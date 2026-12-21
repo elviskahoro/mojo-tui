@@ -47,7 +47,7 @@ def test_cmp_ti_023_paste_key_skips_updates() raises:
     """CMP-TI-023: the Paste key does nothing to the model (the caller issues
     the clipboard read)."""
     var t = TextInput()
-    t.focus()
+    _ = t.focus()
     t.set_value("abc")
     assert_true(t.is_paste_key("ctrl+v"))
     assert_false(t.is_paste_key("v"))
@@ -59,7 +59,7 @@ def test_cmp_ti_023_paste_key_skips_updates() raises:
 def test_cmp_ti_025_paste_and_clipboard_error() raises:
     """CMP-TI-025: paste messages insert; a clipboard error sets err."""
     var t = TextInput()
-    t.focus()
+    _ = t.focus()
     t.paste_msg("hello")
     assert_equal(t.value(), "hello")
     t.set_cursor(2)

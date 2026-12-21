@@ -30,7 +30,7 @@ from tui.log import default_styles
 def _json() raises -> Logger:
     var o = Options()
     o.formatter = JSON
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.set_color_profile(PROFILE_NOTTY)
     return l^
 
@@ -97,7 +97,7 @@ def test_log_135_styles_deep_copied() raises:
     """LOG-135 (deviation): a sub-logger snapshots styles by value, so later
     changes to the parent's style maps do not reach it."""
     var o = Options()
-    var p = Logger(SINK_BUFFER, o^)
+    var p = Logger(SINK_BUFFER, o)
     p.set_color_profile(PROFILE_TRUECOLOR)
     var kv = List[Value]()
     kv.append(v_str("k"))
@@ -154,7 +154,7 @@ def test_log_157_caller_offset() raises:
     """LOG-157: an outer frame is reported by passing its location."""
     var o = Options()
     o.report_caller = True
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.set_color_profile(PROFILE_NOTTY)
     l.log_at(INFO, v_str("x"), List[Value](), "a/b/outer.mojo", 12)
     assert_equal(l.output(), "INFO  <b/outer.mojo:12> x\n")
@@ -164,7 +164,7 @@ def test_log_187_stdlog_caller() raises:
     """LOG-187: the adapter reports the user's write call."""
     var o = Options()
     o.report_caller = True
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.set_color_profile(PROFILE_NOTTY)
     var w = StdLogWriter(l^)
     var n = call_location().line()

@@ -154,7 +154,7 @@ def _json_float(x: Float64, bits: Int) -> String:
         if digits.byte_length() > 1:
             mant += "." + String(digits[byte = 1 : digits.byte_length()])
         var e = dp - 1
-        var es = String()
+        var es: String
         if e < 0:
             es = "-"
             e = -e

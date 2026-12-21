@@ -482,7 +482,7 @@ def go_parse_float(s: String, bits: Int) -> Tuple[Float64, String]:
             return Tuple(0.0, err_syntax)
         var mant_text = mregion[0]
         var exp_text = eregion[0]
-        var p: Int = 0
+        var p: Int
         try:
             p = Int(exp_text)
         except:
@@ -571,7 +571,6 @@ def go_parse_float(s: String, bits: Int) -> Tuple[Float64, String]:
         frac_end = i
     if int_digits + frac_digits == 0:
         return Tuple(0.0, err_syntax)
-    var mant_end = i
     var exp_start = -1
     var exp_sign = ""
     if i < n and (

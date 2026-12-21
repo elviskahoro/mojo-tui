@@ -93,7 +93,7 @@ struct ItemStyles(Copyable, Movable):
         self.filter_match = Style().underline(True)
 
     @no_inline
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         pass
 
     @no_inline
@@ -359,7 +359,7 @@ struct ListStyles(Copyable, Movable):
         self.spinner = Style().foreground(color("#747373"))
 
     @no_inline
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         pass
 
     @no_inline
@@ -504,7 +504,7 @@ struct List_(KeyMap, Movable):
         self.filter_input = TextInput()
         self.filter_input.prompt = "Filter: "
         self.filter_input.char_limit = 64
-        self.filter_input.focus()
+        _ = self.filter_input.focus()
         self._filtered_index = List[Int]()
         self._filtered_matches = List[List[Int]]()
         self._has_filtered = False
@@ -1021,7 +1021,7 @@ struct List_(KeyMap, Movable):
             self.go_to_start()
             self.filter_state = FILTERING
             self.filter_input.cursor_end()
-            self.filter_input.focus()
+            _ = self.filter_input.focus()
             self._update_keybindings()
         elif self.keys.show_full_help.matches(key) or self.keys.close_full_help.matches(
             key

@@ -471,7 +471,7 @@ struct TerminalSession:
         broker.set_ignore_signals(True)
         if self.reader.active():
             self.reader.cancel()
-            self.reader.wait_done(0.5)
+            _ = self.reader.wait_done(0.5)
         self.flush()
         if self.raw_active and self.has_saved_input:
             termios_restore(self.input_fd, self.saved_input)

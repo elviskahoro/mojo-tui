@@ -30,15 +30,15 @@ def _setup(mut tree: CommandTree[NoState]) raises:
 
 def test_cli_041_simple_and_complete() raises:
     """CLI-041, CLI-045: simple, complete (short+long) and without completions."""
-    var t = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var t = CommandTree[NoState](Command[NoState]("simple"), NoState())
     _setup(t)
     assert_equal(render_man(t), _golden("simple.golden"))
-    var t2 = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var t2 = CommandTree[NoState](Command[NoState]("simple"), NoState())
     t2.node(t2.root())[].cmd.short = "Short help"
     t2.node(t2.root())[].cmd.long = "Long help"
     _setup(t2)
     assert_equal(render_man(t2), _golden("complete.golden"))
-    var t3 = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var t3 = CommandTree[NoState](Command[NoState]("simple"), NoState())
     t3.node(t3.root())[].cmd.short = "no completions"
     t3.node(t3.root())[].cmd.completion_options.disable_default_cmd = True
     _setup(t3)
@@ -47,7 +47,7 @@ def test_cli_041_simple_and_complete() raises:
 
 def test_cli_045_subcommands() raises:
     """CLI-045: nested COMMANDS blocks (with_subcommands)."""
-    var t = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var t = CommandTree[NoState](Command[NoState]("simple"), NoState())
     t.node(t.root())[].cmd.short = "Short help"
     var sub1 = Command[NoState]("sub1")
     sub1.short = "a sub command"
@@ -60,8 +60,8 @@ def test_cli_045_subcommands() raises:
 
 
 def test_cli_159_flags_sorted_with_shorthand() raises:
-    """with_flags: sorted, `--s --name` labels, hidden kept, empty usage."""
-    var t = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    """With_flags: sorted, `--s --name` labels, hidden kept, empty usage."""
+    var t = CommandTree[NoState](Command[NoState]("simple"), NoState())
     var r = t.root()
     t.node(r)[].cmd.short = "Short help"
     t.node(r)[].cmd.long = "Long help"

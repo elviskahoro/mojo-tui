@@ -62,7 +62,7 @@ base:
 # vault like tui-goldens.yml; gtm-sdk gates writes to main with a dedicated
 # vault, which needs creating in RWX first.
 tool-cache:
-  vault: default
+  vault: mojo-monorepo-main
 
 tasks:
   - key: code
@@ -85,6 +85,9 @@ tasks:
 
   # mojo-check shells out to the Mojo compiler; use Mojo nightly.
   - key: mojo
+    tool-cache: mojo-nightly-venv
+    cache:
+      ttl: 1 day
     run: |
       set -euo pipefail
       sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv
@@ -93,6 +96,7 @@ tasks:
       echo "$HOME/mojo-venv/bin" >> "$RWX_ENV/PATH"
 
   - key: deps
+    tool-cache: mojo-tui-trunk-check-deps
     use: [code, uv-install]
     filter:
       - web/pyproject.toml
@@ -117,6 +121,7 @@ tasks:
 
   # Filtered to ci/'s lockfile inputs: stays a cache hit across source commits.
   - key: dagger-sdk-install
+    tool-cache: mojo-tui-trunk-check-dagger-sdk-install
     use: [uv-install, code]
     filter:
       - web/ci/pyproject.toml

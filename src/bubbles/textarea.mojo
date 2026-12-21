@@ -339,7 +339,7 @@ struct TextAreaStyles(Copyable, Movable):
             self.cursor_line = Style().background(color("0"))
 
     @no_inline
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         pass
 
     @no_inline
@@ -461,7 +461,7 @@ struct TextArea(Movable):
         self.set_width(40)
 
     @no_inline
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         pass
 
     @no_inline
