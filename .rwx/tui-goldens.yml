@@ -44,7 +44,7 @@ base:
   config: rwx/base 1.2.4
 
 tool-cache:
-  vault: default
+  vault: mojo-monorepo-main
 
 tasks:
   - key: code

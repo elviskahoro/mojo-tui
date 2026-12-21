@@ -62,7 +62,7 @@ base:
 # vault like tui-goldens.yml; gtm-sdk gates writes to main with a dedicated
 # vault, which needs creating in RWX first.
 tool-cache:
-  vault: default
+  vault: mojo-monorepo-main
 
 tasks:
   - key: code
@@ -85,7 +85,7 @@ tasks:
 
   # mojo-check shells out to the Mojo compiler; use Mojo nightly.
   - key: mojo
-    tool-cache: mojo-tui-trunk-check-mojo
+    tool-cache: mojo-nightly-venv
     cache:
       ttl: 1 day
     run: |

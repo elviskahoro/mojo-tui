@@ -43,7 +43,7 @@ on:
       before-sha: ""
 
 tool-cache:
-  vault: default
+  vault: mojo-monorepo-main
 
 base:
   image: ubuntu:26.04
