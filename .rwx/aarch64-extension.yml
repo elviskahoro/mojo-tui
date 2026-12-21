@@ -18,7 +18,7 @@ tool-cache:
 
 tasks:
   - key: code
-    call: git/clone 2.4.2
+    call: git/clone 2.5.0
     with:
       repository: https://github.com/elviskahoro/mojo-tui.git
       ref: ${{ init.commit-sha }}
@@ -61,3 +61,4 @@ tasks:
       print(len(tone_ext.palettes()), tone_ext.hex_of('Charple'))
       "
       pixi run ./out/charmtone css | head -3
+      pixi run ./out/charmtone list | head -3

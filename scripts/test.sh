@@ -110,11 +110,11 @@ echo "tui test suite: ${ran} file(s) run"
 # (TONE-062) is deferred to elviskahoro/tui#74, blocked on tui.style.
 echo "==> mojo build -I build cmd/charmtone/main.mojo -o build/charmtone"
 mojo build -I build cmd/charmtone/main.mojo -o build/charmtone
-for format in css scss vim; do
+for format in css scss vim list; do
 	echo "==> build/charmtone ${format} | cmp tests/goldens/tone/cli/${format}.golden"
 	build/charmtone "${format}" | cmp - "tests/goldens/tone/cli/${format}.golden"
 done
-echo "charmtone golden checks: 3 format(s) compared"
+echo "charmtone golden checks: 4 format(s) compared"
 
 # kson CLI: only when the sibling mojo-kson package is present (monorepo
 # layout: ../../mojo-kson next to this repo); standalone clones skip it.
