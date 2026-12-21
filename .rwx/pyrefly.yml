@@ -17,6 +17,9 @@ base:
   image: ubuntu:24.04
   config: rwx/base 1.2.0
 
+tool-cache:
+  vault: mojo-monorepo-main
+
 tasks:
   - key: code
     call: git/clone 2.4.0
@@ -40,6 +43,7 @@ tasks:
   # commits. --no-install-project: sources are outside the filter and are read from
   # the `code` clone.
   - key: deps
+    tool-cache: mojo-tui-pyrefly-deps
     use: [uv-install, code]
     filter:
       - web/pyproject.toml

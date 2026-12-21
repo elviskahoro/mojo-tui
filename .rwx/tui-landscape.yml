@@ -57,6 +57,7 @@ tasks:
       ref: ${{ init.commit-sha }}
 
   - key: pixi
+    tool-cache: mojo-tui-tui-landscape-pixi
     run: |
       curl -fsSL --retry 3 https://pixi.sh/install.sh -o /tmp/pixi-install.sh
       PIXI_VERSION=v0.84.2 PIXI_NO_PATH_UPDATE=1 DO_NOT_TRACK=1 bash /tmp/pixi-install.sh
@@ -64,6 +65,7 @@ tasks:
       echo "1" > "$RWX_ENV/DO_NOT_TRACK"
 
   - key: build-tools
+    tool-cache: mojo-tui-tui-landscape-build-tools
     run: |
       sudo apt-get update -qq
       sudo apt-get install -y -qq build-essential git
@@ -83,6 +85,7 @@ tasks:
   # files round-robin by size using RWX_PARALLEL_INDEX/TOTAL) and run 4 at a
   # time on each. Without this the serial suite exceeded the old 15m limit.
   - key: test-mojo
+    tool-cache: mojo-tui-tui-landscape-test-mojo
     use: [code, pixi, build-tools, pixi-install]
     parallel: 4
     runner:
@@ -101,6 +104,7 @@ tasks:
 
   # Pty scenarios, process goldens and the charmtone golden compare.
   - key: test-extras
+    tool-cache: mojo-tui-tui-landscape-test-extras
     use: [code, pixi, build-tools, pixi-install]
     timeout: 15m
     env:
