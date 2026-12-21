@@ -74,6 +74,7 @@ tasks:
       preserve-git-dir: true
 
   - key: uv-install
+    tool-cache: mojo-tui-trunk-check-uv-install
     run: |
       set -euo pipefail
       script="$(mktemp)"
@@ -112,6 +113,7 @@ tasks:
       echo "VIRTUAL_ENV=$PWD/.venv" >> $RWX_ENV/VIRTUAL_ENV
 
   - key: dagger-cli-install
+    tool-cache: mojo-tui-trunk-check-dagger-cli-install
     run: |
       set -euo pipefail
       version="0.21.8"
@@ -148,6 +150,7 @@ tasks:
       exit 1
 
   - key: trunk-install
+    tool-cache: trunk-1.31.0-linux-x86_64
     run: |
       set -euo pipefail
       trunk_version="1.31.0"
@@ -220,7 +223,6 @@ tasks:
     runner:
       cpus: 8
     use: [code, trunk-tools, deps, mojo]
-    tool-cache: ci-trunk-check-trunk
     if: ${{ init.event-type == 'pull_request' }}
     run: |
       set -euo pipefail
@@ -243,7 +245,6 @@ tasks:
     runner:
       cpus: 8
     use: [code, trunk-tools, deps, mojo]
-    tool-cache: ci-trunk-check-trunk
     if: ${{ init.event-type == 'push' }}
     run: |
       set -euo pipefail
