@@ -231,7 +231,7 @@ def write_fd(fd: Int, data: String) raises -> Int:
         if chunk > WRITE_CHUNK_I64S * 8:
             chunk = WRITE_CHUNK_I64S * 8
         for k in range(chunk):
-            bytes[unsafe_offset=written + k] = src[written + k]
+            bytes[unsafe_offset=k] = src[written + k]
         var got = external_call["write", Int](
             c_int(fd), buf.unsafe_bitcast[I64](), chunk
         )

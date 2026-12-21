@@ -17,13 +17,13 @@ Status snapshot (2026-12-02). Go LOC is non-test source in `charm/*`.
 | huh | 9.8k | forms | implemented model, form driver, terminal run loop and spinner, golden-tested (`tui.huh`); coloured rendering (`Form.view_styled`) matches the raw goldens for all five themes, light and dark, for input/select/multiselect/confirm/note/text groups; file picker and suggestion styling still plain-only | B |
 | log | 1.8k | structured logger | implemented, golden-tested (`tui.log`) | B |
 | fang | 1.2k | cobra CLI front end | implemented (`tui.fang` over `tui.cobra`/`tui.pflag`/`tui.roff`); signal cancellation done (CLI-080..083) | B |
-| glamour | 6.5k | markdown to ANSI | not started | C |
-| sequin | 1.4k | ANSI sequence debugger CLI | not started | C |
-| gum | 5.7k | shell-script TUI CLI | not started | D |
-| glow | 4.9k | markdown reader | not started | D |
-| freeze | 1.9k | code/ANSI to image | not started | D |
-| pop | 2.5k | email CLI | not started | D |
-| vhs | 8.5k | terminal GIF recorder | not started | D |
+| glamour | 6.5k | markdown to ANSI | implemented (`tui.glamour`, bounded CommonMark+GFM, D18) | C |
+| sequin | 1.4k | ANSI sequence debugger CLI | implemented (`tui.sequin` + `cmd/sequin`, plain-text explanations) | C |
+| gum | 5.7k | shell-script TUI CLI | implemented (`cmd/gum` over cobra/fang/huh) | D |
+| glow | 4.9k | markdown reader | implemented (`tui.glow` + `cmd/glow`: files/stdin/URLs, directory browser, pager+search) | D |
+| freeze | 1.9k | code/ANSI to image | implemented (`tui.freeze` + `cmd/freeze`, SVG only per D18) | D |
+| pop | 2.5k | email CLI | implemented (`tui.pop` + `cmd/pop`, MIME + curl SMTP/Resend per D18; OAuth not ported) | D |
+| vhs | 8.5k | terminal GIF recorder | implemented (`tui.vhs` + `cmd/vhs`, PTY + emulator, SVG/HTML per D18; GIF/MP4/WebM not ported) | D |
 | wish | 3.9k | SSH app server | not started | E |
 | wishlist | 3.1k | SSH directory | not started | E |
 | crush | 126k | AI coding agent | out of scope | E |

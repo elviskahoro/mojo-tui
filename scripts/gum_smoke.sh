@@ -20,7 +20,14 @@ check choose-multi "$(( printf x; sleep .3; printf '\033[B'; sleep .3; printf x;
 build/gum spin --title t -- true >/dev/null; check spin-ok $? 0
 build/gum spin --title t -- sh -c "exit 3" >/dev/null; check spin-rc $? 3
 check spin-out "$(build/gum spin --show-output -- echo hi | tail -1)" "hi"
-check format "$(build/gum format 'a **b** `c`' | cat -v)" "a ^[[1mb^[[0m ^[[7mc^[[0m"
+check format "$(build/gum format 'a **b** `c`' | sed 's/\x1b\[[0-9;]*m//g' | tr '\302\240' '  ' | awk '{$1=$1};1' | head -1)" "a b c"
+check format-ansi "$(build/gum format '**b**' | grep -q $'\x1b' && echo yes)" "yes"
+check format-heading "$(build/gum format '# Hello' | sed 's/\x1b\[[0-9;]*m//g' | grep -q Hello && echo yes)" "yes"
+check format-list "$(printf -- '- one\n' | build/gum format | sed 's/\x1b\[[0-9;]*m//g' | grep -q one && echo yes)" "yes"
+check format-table "$(build/gum format '| a | b |' '|---|---|' '| 1 | 2 |' | sed 's/\x1b\[[0-9;]*m//g' | grep -q 1 && echo yes)" "yes"
+check format-code "$(build/gum format --type=code --language=go 'package main' | sed 's/\x1b\[[0-9;]*m//g' | grep -q 'package main' && echo yes)" "yes"
+check format-notty "$(build/gum format --theme=notty '**b**' | grep -q $'\x1b' && echo esc || echo plain)" "plain"
+check format-badtype "$(build/gum format --type=bogus x >/dev/null 2>&1 && echo ok || echo fails)" "fails"
 check choose-selected "$(printf '\r' | build/gum choose --no-limit --selected=b a b c 2>/dev/null)" "b"
 check choose-limit "$(( printf x; sleep .3; printf '\033[B'; sleep .3; printf x; sleep .3; printf '\r' ) | build/gum choose --limit 2 a b c 2>/dev/null | tr '\n' ' ')" "a b "
 check input-value "$(printf 'x\r' | build/gum input --value=ab 2>/dev/null)" "abx"
@@ -62,4 +69,20 @@ check pad-4 "$(build/gum style --padding "1 0 0 3" hi | sed -n 2p)" "   hi"
 check margin-2 "$(build/gum style --margin "1 1" hi | wc -l)" "3"
 check log-json "$(build/gum log --formatter=json --level=info hi k v | sed 's/"time":"[^"]*",\?//')" '{"level":"info","msg":"hi","k":"v"}'
 check log-time "$(build/gum log --time=kitchen hi | grep -cE '^[0-9]{1,2}:[0-9]{2}(AM|PM) hi$')" "1"
+check choose-outdelim "$(( printf x; sleep .3; printf '\033[B'; sleep .3; printf x; sleep .3; printf '\r' ) | build/gum choose --no-limit --output-delimiter=, a b c 2>/dev/null)" "a,b"
+check choose-labeldelim "$(printf '\r' | build/gum choose --label-delimiter=: 'Lbl:val' other 2>/dev/null)" "val"
+lf=$(mktemp); check log-file "$(build/gum log --file=$lf hello >/dev/null; cat $lf)" "hello"
+check log-format "$(build/gum log --format '%s=%d' x 5)" "x=5"
+tf=$(mktemp); printf 'x,y\n3,4\n' > $tf
+check table-file "$(build/gum table --file=$tf | grep -c 3)" "1"
+check table-columns "$(printf '1,2\n' | build/gum table --columns=A,B | grep -c A)" "1"
+check confirm-help "$(build/gum confirm --help | grep -cE 'affirmative|negative')" "2"
+ef=$(mktemp); check spin-show-stdout "$(build/gum spin --show-stdout -- sh -c 'echo OUT; echo ERR >&2' 2>$ef | grep -c OUT)" "1"
+check spin-show-stderr-hidden "$(grep -c ERR $ef)" "0"
+build/gum spin --timeout=1s --title t -- sleep 5 >/dev/null 2>&1; check spin-timeout $? 124
+check input-help-new "$(build/gum input --help | grep -c 'cursor.mode')" "1"
+check choose-ordered "$(( printf '\033[B'; sleep .3; printf '\033[B'; sleep .3; printf x; sleep .3; printf '\033[A'; sleep .3; printf '\033[A'; sleep .3; printf x; sleep .3; printf '\r' ) | build/gum choose --no-limit --ordered a b c 2>/dev/null | tr '\n' ' ')" "c a "
+check write-maxlines "$(( printf a; sleep .3; printf '\n'; sleep .3; printf b; sleep .3; printf '\r' ) | build/gum write --max-lines=1 2>/dev/null | wc -l)" "1"
+check table-pick "$(GUM_STDIN=$'a,b\n1,2\n3,4\n' python3 scripts/gum_pty.py '\r' -- build/gum table)" "1,2"
+check table-returncol "$(GUM_STDIN=$'a,b\n1,2\n3,4\n' python3 scripts/gum_pty.py '\033[B\r' -- build/gum table --return-column=2)" "4"
 exit $fail

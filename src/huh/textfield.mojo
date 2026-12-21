@@ -19,6 +19,8 @@ struct TextFieldState(Copyable, Movable):
     var min_len: Int
     var max_len: Int  # 0 = none
     var char_limit: Int  # 0 = none; truncates typed input
+    var max_lines: Int  # 0 = none; FORM-242: typed input capped by lines
+    var cursor_mode: String  # FORM-243: blink (default), hide or static
     var focused: Bool
 
     def __init__(out self, kind: Int = TF_INPUT):
@@ -28,7 +30,26 @@ struct TextFieldState(Copyable, Movable):
         self.min_len = 0
         self.max_len = 0
         self.char_limit = 0
+        self.max_lines = 0
+        self.cursor_mode = "blink"
         self.focused = False
+
+    def cursor_visible(self) -> Bool:
+        """FORM-243: hide never shows the cursor; static always does;
+        blink shows it until the first blink message (CMP-CUR-003/008:
+        locally that is `focused`, and starts visible)."""
+        if self.cursor_mode == "hide":
+            return False
+        if self.cursor_mode == "static":
+            return True
+        return self.focused
+
+    def _line_count(self, s: String) -> Int:
+        var n = 1
+        for cp in s.codepoint_slices():
+            if String(cp) == "\n":
+                n += 1
+        return n
 
     def _valid(self) -> Bool:
         var n = self.value.count_codepoints()
@@ -65,6 +86,18 @@ struct TextFieldState(Copyable, Movable):
                 out += cp
                 n += 1
             v = out
+        if self.max_lines > 0 and self._line_count(v) > self.max_lines:
+            # FORM-242: keep only the first max_lines lines of the edit.
+            var kept = String()
+            var lines = 1
+            for cp in v.codepoint_slices():
+                var c = String(cp)
+                if c == "\n":
+                    if lines >= self.max_lines:
+                        break
+                    lines += 1
+                kept += c
+            v = kept
         self.value = v
         return TF_NONE
 
