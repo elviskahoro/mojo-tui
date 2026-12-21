@@ -42,7 +42,7 @@ def _erase(last_lines: Int) -> String:
 def sync_window_size(mut form: Form, fd: Int, mut last_w: Int, mut last_h: Int) -> Bool:
     """FORM-030: reflow the form when the terminal on `fd` changed size.
     False when nothing changed or `fd` has no size (not a terminal)."""
-    var size = (0, 0)
+    var size: Tuple[Int, Int]
     try:
         size = window_size_fd(fd)
     except:
@@ -103,7 +103,7 @@ def _run_accessible(mut form: Form, in_fd: Int, out_fd: Int) raises -> Bool:
     each prompt is written before its answer is awaited; on a pipe or file
     the answers are read up front."""
     var out = String()
-    var err = String()
+    var err: String
     if is_terminal(in_fd):
         var rd = LineReader.from_fd(in_fd, out_fd)
         err = form.run_accessible_reader(rd, out, False, True)

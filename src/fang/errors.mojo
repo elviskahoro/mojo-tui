@@ -11,7 +11,7 @@ from tui.fang.paint import Painter
 from tui.term.cellwidth import cell_width
 
 
-def _cp_int(cp: StringSlice[...]) -> Int:
+def _cp_int(cp: StringSpan[...]) -> Int:
     """First codepoint of `cp` as an Int (non-raising `ord`)."""
     for c in String(cp).codepoints():
         return Int(c)
@@ -130,8 +130,6 @@ def _wrap_line(line: String, width: Int) -> List[String]:
             else:
                 if cur_w > 0 or space:
                     out.append(cur)
-                cur = String()
-                cur_w = 0
                 var rest = piece
                 while cell_width(rest) > width:
                     var head = String()

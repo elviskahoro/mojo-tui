@@ -179,7 +179,6 @@ def test_cli_002_settings_last_wins() raises:
     var o = String()
     var e = String()
     var s = Settings()
-    s.version = "v1"
     s.version = "v2"
     _ = _exec(["--version"], o, e, s)
     assert_equal(o, "app version v2\n")
@@ -214,8 +213,6 @@ def test_cli_025_build_info() raises:
 
 def test_cli_194_cobra_usage_kind() raises:
     """CLI-194: cobra sets ErrorKind.USAGE for pflag usage errors."""
-    var o = String()
-    var e = String()
     var t = _app()
     var ob = Sink.to_buffer()
     var eb = Sink.to_buffer()
@@ -281,8 +278,6 @@ def test_cli_143_149_148_157_160_simple_page() raises:
     CLI-149: codeblock line = 2 margin + 2 padding + content padded + 2.
     CLI-148: with no colour profile there is no codeblock vertical padding.
     CLI-157: built-in rows are not wrapped. CLI-160: `-h --help` row."""
-    var o = String()
-    var e = String()
     var t = CommandTree[NoState](Command[NoState]("simple"), NoState())
     _ = setenv("__FANG_TEST_WIDTH", "45", True)
     var ob = Sink.to_buffer()

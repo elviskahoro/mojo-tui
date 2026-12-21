@@ -459,7 +459,7 @@ struct Style(Copyable, Movable):
         self._transform = Transform(TRANSFORM_NONE)
 
     @no_inline
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         pass
 
     # -- internal set/get plumbing (upstream `set()` / `get.go` helpers) ---

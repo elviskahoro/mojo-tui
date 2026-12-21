@@ -138,7 +138,7 @@ def test_cmp_core_009_widths_are_cell_widths() raises:
     var t = TextInput()
     t.set_width(10)
     t.set_value("世界")
-    t.focus()
+    _ = t.focus()
     # prompt "> " (2) + text 4 + cursor 1 + padding up to width
     assert_equal(width(t.view()), 2 + 10 + 1)
 
@@ -147,7 +147,7 @@ def test_cmp_core_010_view_does_not_mutate() raises:
     """CMP-CORE-010: view() leaves observable state untouched and repeated
     calls agree."""
     var t = TextInput()
-    t.focus()
+    _ = t.focus()
     t.set_width(5)
     t.set_value("hello world")
     var pos = t.position()
@@ -194,7 +194,7 @@ def test_cmp_core_011_zero_and_empty_sizes() raises:
 def test_cmp_core_012_positions_are_rune_indices() raises:
     """CMP-CORE-012: cursor positions count code points, not bytes or cells."""
     var t = TextInput()
-    t.focus()
+    _ = t.focus()
     t.set_value("a世é😀b")
     assert_equal(t.position(), 5)
     t.set_cursor(2)

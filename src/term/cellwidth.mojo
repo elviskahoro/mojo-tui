@@ -8,7 +8,7 @@ is measured without them; anything else falls back to `string_width`.
 from tui.term.width import WidthTables, string_width
 
 
-def _cp_int(cp: StringSlice[...]) -> Int:
+def _cp_int(cp: StringSpan[...]) -> Int:
     """First codepoint of `cp` as an Int (non-raising `ord`)."""
     for c in String(cp).codepoints():
         return Int(c)

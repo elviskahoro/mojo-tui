@@ -43,7 +43,7 @@ def test_input_typed_huh_raw() raises:
     var t = theme_charm(False)
     var ti = TextInput()
     ti.set_value("Huh")
-    ti.focus()
+    _ = ti.focus()
     var view = input_view(t.focused, "", "", ti, 80) + "\n\n" + _footer()
     assert_equal(view, _golden("input/typed_huh.golden"))
 
@@ -52,7 +52,7 @@ def _input(value: String, placeholder: String = "") raises -> TextInput:
     var ti = TextInput()
     ti.placeholder = placeholder
     ti.set_value(value)
-    ti.focus()
+    _ = ti.focus()
     return ti^
 
 

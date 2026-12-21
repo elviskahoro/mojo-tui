@@ -831,7 +831,6 @@ def main() -> int:
     )
     for rid in exec_reqs:
         w(f"    if req == {moj_str(rid)}:")
-        w("        for c in all:")
         srcs = [
             c["source"]
             for c in by_req[rid]
@@ -839,8 +838,9 @@ def main() -> int:
         ]
         conds = [f"c.source == {moj_str(s)}" for s in srcs]
         if not conds:
-            w("            pass")
+            w("        pass")
         else:
+            w("        for c in all:")
             w("            if (")
             for j, cond in enumerate(conds):
                 tail = " or" if j < len(conds) - 1 else ""
@@ -860,12 +860,12 @@ def main() -> int:
     )
     for rid in find_reqs:
         w(f"    if req == {moj_str(rid)}:")
-        w("        for c in all:")
         srcs = [c["source"] for c in by_req[rid] if c["source"].startswith("find/")]
         conds = [f"c.source == {moj_str(s)}" for s in srcs]
         if not conds:
-            w("            pass")
+            w("        pass")
         else:
+            w("        for c in all:")
             w("            if (")
             for j, cond in enumerate(conds):
                 tail = " or" if j < len(conds) - 1 else ""

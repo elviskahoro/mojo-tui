@@ -13,7 +13,7 @@ def test_log_022_defaults_short_caller() raises:
     o.report_caller = True
     o.caller_file = "/home/user/project/main.go"
     o.caller_line = 12
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.info("hi")
     assert_true("main.go:12" in l.output())
     assert_true("/home/user/project" not in l.output())
@@ -26,7 +26,7 @@ def test_log_023_base_fields_kept_in_order() raises:
     o.fields.append(v_str("2"))
     o.fields.append(v_str("a"))
     o.fields.append(v_str("1"))
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.info("msg")
     assert_equal(l.output(), "INFO  msg b=2 a=1\n")
 

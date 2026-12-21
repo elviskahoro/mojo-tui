@@ -103,7 +103,7 @@ def utf8_encode(r: Int) -> String:
     Built byte-wise: `chr` takes a codepoint, not a byte, so multibyte
     sequences must be assembled from raw UTF-8 bytes.
     """
-    var a = alloc(Layout[UInt8](count=4))
+    var a = alloc(Layout[UInt8](length=4))
     var p = a.unsafe_ptr()
     var n: Int
     if r < 0x80:

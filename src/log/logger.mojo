@@ -208,7 +208,7 @@ struct Sink(Movable):
         self._lock = external_call["malloc", Int](_MUTEX_BYTES)
         _ = external_call["pthread_mutex_init", c_int](self._lock, Int(0))
 
-    def __del__(deinit self):
+    def __deinit__(deinit self):
         _ = external_call["pthread_mutex_destroy", c_int](self._lock)
         _ = external_call["free", c_int](self._lock)
 
@@ -703,7 +703,7 @@ struct Logger(Copyable, Movable):
             var more = i + 2 < n
             var idx = i
             i += 2
-            var piece = String()
+            var piece: String
             if key == self.kt:
                 if val.kind != K_TIME:
                     continue
@@ -780,7 +780,7 @@ struct Logger(Copyable, Movable):
             var key = rec[i].text
             var val = rec[i + 1]
             i += 2
-            var vtext = String()
+            var vtext: String
             if key == self.kt:
                 if val.kind != K_TIME:
                     continue
@@ -811,7 +811,7 @@ struct Logger(Copyable, Movable):
             var key = rec[i].text
             var val = rec[i + 1]
             i += 2
-            var v = String()
+            var v: String
             if key == self.kt and val.kind == K_TIME:
                 v = go_time_format(self.time_format, val.time)
             elif key == self.kl and val.kind == K_LEVEL:
@@ -859,7 +859,7 @@ def _sprintf(fmt: String, args: List[String]) -> String:
             var e = i + 1
             while e < n and (b[e] & 0xC0) == 0x80:
                 e += 1
-            out += String(StringSlice(unsafe_from_utf8=b[j:e]))
+            out += String(StringSpan(unsafe_from_utf8=b[j:e]))
             i = e
             continue
         i += 1

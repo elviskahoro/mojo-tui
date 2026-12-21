@@ -79,8 +79,8 @@ pixi run test           # Mojo test suite (scripts/test.sh -> mojo run tests/tes
 pixi run format         # mojo format -l 88 over src/ and tests/
 ```
 
-Mojo is pinned exactly (`==` in `pixi.toml`); `pixi.lock` is committed and CI
-installs with `--locked`.
+Mojo tracks the nightly channel (`mojo = "*"` in `pixi.toml`), pinned to a build
+by the committed `pixi.lock`; CI installs with `--locked`.
 
 ## Conventions
 

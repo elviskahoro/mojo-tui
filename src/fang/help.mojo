@@ -16,7 +16,7 @@ from tui.fang.errors import _wrap_line, title_first_word
 from tui.term.cellwidth import cell_width
 
 
-def _cp_int(cp: StringSlice[...]) -> Int:
+def _cp_int(cp: StringSpan[...]) -> Int:
     """First codepoint of `cp` as an Int (non-raising `ord`)."""
     for c in String(cp).codepoints():
         return Int(c)
@@ -107,7 +107,6 @@ def usage_line(use: String, has_subs: Bool, has_flags: Bool) -> String:
     var had_flags = False
     var words = List[String]()
     var others = List[String]()
-    var bracket = String()
     for w in use.split(" "):
         var word = String(w)
         if word == "":

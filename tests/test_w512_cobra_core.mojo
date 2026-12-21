@@ -339,7 +339,7 @@ def _build_fixture(fx: Fixture) raises -> CommandTree[NoState]:
         nodes.append(n.copy())
     if len(nodes) == 0 or nodes[0].parent != -1:
         raise Error("fixture " + fx.name + ": bad node list")
-    var tree = CommandTree[NoState](_fx_command(nodes[0])^, NoState())
+    var tree = CommandTree[NoState](_fx_command(nodes[0]), NoState())
     tree.config.enable_prefix_matching = fx.config.prefix_matching
     tree.config.enable_command_sorting = fx.config.command_sorting
     tree.config.enable_case_insensitive = fx.config.case_insensitive
@@ -349,7 +349,7 @@ def _build_fixture(fx: Fixture) raises -> CommandTree[NoState]:
         var node = nodes[i].copy()
         if node.parent < 0 or node.parent >= i:
             raise Error("fixture " + fx.name + ": bad parent for node " + String(i))
-        _ = tree.add_command(CommandId(node.parent), _fx_command(node)^)
+        _ = tree.add_command(CommandId(node.parent), _fx_command(node))
         i += 1
     i = 0
     while i < len(nodes):
@@ -536,7 +536,7 @@ def _run_exec_case(c: ExecCase, fxs: List[Fixture]) raises:
 
 def _run_exec_case_inner(c: ExecCase, fxs: List[Fixture]) raises:
     var fx = fxs[c.fixture].copy()
-    var tree = _build_fixture(fx^)
+    var tree = _build_fixture(fx)
     var outb = Sink.to_buffer()
     var errb = Sink.to_buffer()
     tree.set_out(tree.root(), outb)
@@ -587,7 +587,7 @@ def _run_exec_case_inner(c: ExecCase, fxs: List[Fixture]) raises:
 
 def _run_find_case(c: FindCase, fxs: List[Fixture]) raises:
     var fx = fxs[c.fixture].copy()
-    var tree = _build_fixture(fx^)
+    var tree = _build_fixture(fx)
     var fr: FindResult
     if c.traverse:
         fr = tree.traverse(tree.root(), c.argv.copy())
@@ -702,9 +702,9 @@ def test_COB_001_command_fields_zero_defaults() raises:
 def test_COB_002_fields_mutable_derived_recomputed() raises:
     # TestUpdateName: fields may change after add; name/path/use_line
     # are computed per call, not cached.
-    var tree = CommandTree[NoState](Command[NoState]("orig")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("orig"), NoState())
     var root = tree.root()
-    _ = tree.add_command(root, Command[NoState]("kid")^)
+    _ = tree.add_command(root, Command[NoState]("kid"))
     var np = tree.node(root)
     assert_equal(tree.name(root), "orig")
     np[].cmd.use = "changed [flags]"
@@ -738,13 +738,13 @@ def test_COB_005_allowlist_copied_before_parse() raises:
     # TestFParseErrWhitelist: the allowlist is pflag's
     # ParseErrorsAllowlist and is copied onto the full set immediately
     # before each parse.
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var np = tree.node(root)
     np[].cmd.fparse_err_whitelist = ParseErrorsAllowlist(
         True, UnknownFlagsHandling.IGNORE_UNKNOWN_FLAG
     )
-    _ = tree.add_command(root, Command[NoState]("child")^)
+    _ = tree.add_command(root, Command[NoState]("child"))
     var err = tree.parse_flags(root, [String("--nope"), String("x")])
     # Not yet copied: parse_flags copies it inside, so this call honors it.
     assert_true(err == None)
@@ -762,7 +762,7 @@ def test_COB_006_allowlist_scoping() raises:
 
 
 def test_COB_020_add_command_self_child_panics() raises:
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var raised = False
     try:
@@ -774,23 +774,23 @@ def test_COB_020_add_command_self_child_panics() raises:
     # No name deduplication: two same-name children both append; the
     # unsorted marker resets on every add (checked before commands()
     # sorts them). Normalization propagates via COB-113.
-    _ = tree.add_command(root, Command[NoState]("same")^)
+    _ = tree.add_command(root, Command[NoState]("same"))
     var np = tree.node(root)
     assert_true(not np[].children_sorted)
-    _ = tree.add_command(root, Command[NoState]("same")^)
+    _ = tree.add_command(root, Command[NoState]("same"))
     assert_true(not np[].children_sorted)
     assert_equal(len(tree.commands(root)), 2)
 
 
 def test_COB_021_name_first_ascii_space() raises:
-    var tree = CommandTree[NoState](Command[NoState]("héllo wörld [flags]")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("héllo wörld [flags]"), NoState())
     assert_equal(tree.name(tree.root()), "héllo")
-    var t2 = CommandTree[NoState](Command[NoState]("")^, NoState())
+    var t2 = CommandTree[NoState](Command[NoState](""), NoState())
     assert_equal(t2.name(t2.root()), "")
-    var t3 = CommandTree[NoState](Command[NoState](" leading")^, NoState())
+    var t3 = CommandTree[NoState](Command[NoState](" leading"), NoState())
     assert_equal(t3.name(t3.root()), "")
     # Only ' ' (not \t) splits.
-    var t4 = CommandTree[NoState](Command[NoState]("a\tb")^, NoState())
+    var t4 = CommandTree[NoState](Command[NoState]("a\tb"), NoState())
     assert_equal(t4.name(t4.root()), "a\tb")
     _run_exec_req("COB-021")
 
@@ -799,15 +799,15 @@ def test_COB_022_byte_length_maxima() raises:
     """COB-022."""
     # add_command updates the parent's byte maxima of use, command path
     # and name; remove_command recomputes from scratch.
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var c1 = tree.add_command(root, Command[NoState]("日本語")^)
+    var c1 = tree.add_command(root, Command[NoState]("日本語"))
     var rp = tree.node(root)
     # "日本語" is 9 bytes, 3 code points.
     assert_equal(rp[].max_name_len, 9)
     assert_equal(rp[].max_use_len, 9)
     assert_equal(rp[].max_command_path_len, "root 日本語".byte_length())
-    var c2 = tree.add_command(root, Command[NoState]("sub")^)
+    var c2 = tree.add_command(root, Command[NoState]("sub"))
     assert_equal(rp[].max_name_len, 9)
     tree.remove_command(root, c1)
     assert_equal(rp[].max_name_len, 3)
@@ -817,11 +817,11 @@ def test_COB_022_byte_length_maxima() raises:
 
 def test_COB_023_remove_command_identity_order() raises:
     """COB-023."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var a = tree.add_command(root, Command[NoState]("a")^)
-    var b = tree.add_command(root, Command[NoState]("b")^)
-    var c = tree.add_command(root, Command[NoState]("c")^)
+    var a = tree.add_command(root, Command[NoState]("a"))
+    var b = tree.add_command(root, Command[NoState]("b"))
+    var c = tree.add_command(root, Command[NoState]("c"))
     tree.remove_command(root, b)
     var kids = tree.commands(root)
     assert_equal(len(kids), 2)
@@ -847,10 +847,10 @@ def test_COB_024_commands_sorted_once() raises:
     _run_exec_req("COB-024")
     # Sorting sorts by name in byte order the first time after a change
     # and remembers; disabled keeps insertion order (goldens pin both).
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    _ = tree.add_command(root, Command[NoState]("b")^)
-    _ = tree.add_command(root, Command[NoState]("a")^)
+    _ = tree.add_command(root, Command[NoState]("b"))
+    _ = tree.add_command(root, Command[NoState]("a"))
     var first = tree.commands(root)
     assert_equal(tree.name(first[0]), "a")
     # A second call does not re-sort but returns the same order.
@@ -859,9 +859,9 @@ def test_COB_024_commands_sorted_once() raises:
 
 
 def test_COB_025_reset_commands() raises:
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var sub = tree.add_command(root, Command[NoState]("sub")^)
+    var sub = tree.add_command(root, Command[NoState]("sub"))
     tree.init_default_help_cmd(root)
     var rp = tree.node(root)
     assert_true(not rp[].help_command.is_none())
@@ -877,7 +877,7 @@ def test_COB_025_reset_commands() raises:
 
 def test_COB_026_groups_insertion_order() raises:
     """COB-026."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     tree.add_group(root, Group("g2", "Two"), Group("g1", "One"))
     tree.add_group(root, Group("g2", "Two again"))
@@ -890,16 +890,16 @@ def test_COB_026_groups_insertion_order() raises:
 
 
 def test_COB_027_all_child_commands_have_group() raises:
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     tree.add_group(root, Group("g1", "One"))
-    var a = tree.add_command(root, Command[NoState]("a")^)
+    var a = tree.add_command(root, Command[NoState]("a"))
     var np = tree.node(a)
     np[].cmd.group_id = "g1"
     np[].cmd.hooks.run = "fx"
     assert_true(tree.all_child_commands_have_group(root))
     # An available child without a group forces False (COB-027).
-    var b = tree.add_command(root, Command[NoState]("b")^)
+    var b = tree.add_command(root, Command[NoState]("b"))
     var bp = tree.node(b)
     bp[].cmd.hooks.run = "fx"
     assert_true(not tree.all_child_commands_have_group(root))
@@ -910,9 +910,9 @@ def test_COB_028_is_available_command() raises:
     # runnable or has available sub commands. The hidden `man` still
     # executes (exec/simple/man_hidden_runs needs W5.10 kinds; ported
     # here by hand).
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var man = tree.add_command(root, Command[NoState]("man")^)
+    var man = tree.add_command(root, Command[NoState]("man"))
     var mp = tree.node(man)
     mp[].cmd.hidden = True
     mp[].cmd.hooks.run = "fx"
@@ -997,9 +997,9 @@ def test_COB_032_command_path_root_display_name() raises:
 
 def test_CLI_237_use_line_flags_suffix() raises:
     """CLI-237: " [flags]" is appended once, and not when disabled."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var kid = tree.add_command(root, Command[NoState]("kid")^)
+    var kid = tree.add_command(root, Command[NoState]("kid"))
     assert_equal(tree.use_line(kid), "root kid")
     var b = False
     _ = tree.flags(kid)[].bool("loud", b, "be loud", "")
@@ -1013,7 +1013,7 @@ def test_CLI_237_use_line_flags_suffix() raises:
 
 def test_CLI_240_flag_name_collision_raises() raises:
     """CLI-240: a duplicate long name or shorthand raises when defined."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var b = False
     _ = tree.flags(root)[].bool("loud", b, "be loud", "l")
@@ -1033,11 +1033,11 @@ def test_CLI_240_flag_name_collision_raises() raises:
 
 def test_COB_033_use_line() raises:
     """COB-033."""
-    var tree = CommandTree[NoState](Command[NoState]("kubectl-plugin")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("kubectl-plugin"), NoState())
     var root = tree.root()
     var rp = tree.node(root)
     rp[].cmd.annotations[COMMAND_DISPLAY_NAME_ANNOTATION] = "kubectl plugin"
-    var sub = tree.add_command(root, Command[NoState]("sub [arg]")^)
+    var sub = tree.add_command(root, Command[NoState]("sub [arg]"))
     # No flags exist yet, so no " [flags]" suffix (COB-034's goldens pin
     # the flagged rendering after the default help flag is added).
     assert_equal(tree.use_line(root), "kubectl plugin")
@@ -1052,7 +1052,7 @@ def test_COB_033_use_line() raises:
     # A use line that already contains "[flags]" is not suffixed again
     # (checked on a fresh command whose name equals its display name, so
     # the name→display replacement is a no-op).
-    var sub2 = tree.add_command(root, Command[NoState]("sub2 [flags]")^)
+    var sub2 = tree.add_command(root, Command[NoState]("sub2 [flags]"))
     assert_equal(tree.use_line(sub2), "kubectl plugin sub2 [flags]")
     var sp = tree.node(sub)
     sp[].cmd.disable_flags_in_use_line = True
@@ -1065,9 +1065,9 @@ def test_COB_034_plugin_naming() raises:
 
 def test_COB_035_runnable_parent_root_visit() raises:
     """COB-035."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var sub = tree.add_command(root, Command[NoState]("sub")^)
+    var sub = tree.add_command(root, Command[NoState]("sub"))
     var sp = tree.node(sub)
     sp[].cmd.example = "an example"
     assert_true(not tree.runnable(root))
@@ -1091,12 +1091,12 @@ def test_COB_035_runnable_parent_root_visit() raises:
 
 def test_COB_036_paddings() raises:
     """COB-036."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     assert_equal(tree.name_padding(root), 11)
     assert_equal(tree.usage_padding(root), 25)
     assert_equal(tree.command_path_padding(root), 11)
-    var sub = tree.add_command(root, Command[NoState]("averyveryverylongname")^)
+    var sub = tree.add_command(root, Command[NoState]("averyveryverylongname"))
     assert_equal(tree.name_padding(sub), 21)
     assert_equal(tree.usage_padding(sub), 25)
     assert_equal(
@@ -1153,10 +1153,10 @@ def test_COB_038_called_as() raises:
     # TestCalledAs: called_as is set once the command has been executed
     # — real name, full alias, partial alias with prefix matching;
     # ambiguous prefix fails; "" before execution.
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var a = tree.add_command(root, Command[NoState]("first")^)
-    _ = tree.add_command(root, Command[NoState]("second")^)
+    var a = tree.add_command(root, Command[NoState]("first"))
+    _ = tree.add_command(root, Command[NoState]("second"))
     var ap = tree.node(a)
     ap[].cmd.hooks.run = "fx"
     ap[].cmd.aliases.append("1st")
@@ -1213,9 +1213,9 @@ def test_COB_038_called_as() raises:
 def test_COB_039_debug_flags() raises:
     # SHOULD: the flag inventory with [L]/[LP]/[P] markers. Captured
     # into buffers.
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var sub = tree.add_command(root, Command[NoState]("sub")^)
+    var sub = tree.add_command(root, Command[NoState]("sub"))
     _ = tree.add_flag_string(root, "global", "", "a persistent flag", persistent=True)
     _ = tree.add_flag_string(root, "local", "", "a local flag")
     _ = tree.add_flag_string(sub, "subflag", "", "sub flag")
@@ -1245,7 +1245,7 @@ def test_COB_040_execute_entry_points() raises:
     """COB-040."""
     # execute = execute_c discarding the command; execute_context
     # overwrites a context set by set_context.
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var rp = tree.node(root)
     rp[].cmd.hooks.run = "fx"
@@ -1270,9 +1270,9 @@ def test_COB_040_execute_entry_points() raises:
 
 def test_COB_236_child_sees_root_context() raises:
     """COB-236: a command without its own context runs with the root's."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var sub = tree.add_command(root, Command[NoState]("sub")^)
+    var sub = tree.add_command(root, Command[NoState]("sub"))
     var sp = tree.node(sub)
     sp[].cmd.hooks.run = "fx"
     tree.set_args(root, [String("sub")])
@@ -1304,7 +1304,7 @@ def test_COB_141_custom_args_rule() raises:
     """COB-141: a custom rule raises to reject; its message comes back
     unchanged with kind USER, and a passing rule lets the run proceed."""
     for odd in range(2):
-        var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+        var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
         var root = tree.root()
         var rp = tree.node(root)
         rp[].cmd.hooks.run = "fx"
@@ -1343,7 +1343,7 @@ def test_COB_141_custom_args_rule() raises:
 def _args_err(
     var rule: ArgsRule, args: List[String], valid: List[String]
 ) raises -> String:
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var rp = tree.node(tree.root())
     rp[].cmd.args = Optional[ArgsRule](rule^)
     rp[].cmd.valid_args = valid.copy()
@@ -1408,10 +1408,10 @@ def test_COB_140_args_rule_messages() raises:
 def test_COB_182_usage_fn_inherited_by_descendants() raises:
     """COB-182: a usage function set on the root serves descendants without
     their own; a child's own function wins."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var a = tree.add_command(root, Command[NoState]("a")^)
-    var b = tree.add_command(root, Command[NoState]("b")^)
+    var a = tree.add_command(root, Command[NoState]("a"))
+    var b = tree.add_command(root, Command[NoState]("b"))
     tree.set_usage_fn_tag(root, "root-usage")
     tree.set_usage_fn_tag(b, "b-usage")
     var seen = String()
@@ -1428,9 +1428,9 @@ def test_COB_182_usage_fn_inherited_by_descendants() raises:
 
 def test_COB_041_execute_c_from_non_root() raises:
     """COB-041."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var sub = tree.add_command(root, Command[NoState]("sub")^)
+    var sub = tree.add_command(root, Command[NoState]("sub"))
     var sp = tree.node(sub)
     sp[].cmd.hooks.run = "fx"
     tree.set_args(root, [String("sub")])
@@ -1466,7 +1466,7 @@ def test_COB_042_execute_c_order() raises:
 
 def test_COB_043_set_args_empty_means_no_args() raises:
     """COB-043."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var rp = tree.node(root)
     rp[].cmd.hooks.run = "fx"
@@ -1517,7 +1517,7 @@ def test_COB_046_help_requested_error_path() raises:
     # returns no error, regardless of silence flags. The wrapped side
     # is pinned by exec/flagerror/short_help_undefined.json (COB-112).
     _exec_one("exec/flagerror/short_help_undefined.json")
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var rp = tree.node(root)
     rp[].cmd.hooks.run = "fx"
@@ -1613,7 +1613,7 @@ def test_COB_050_check_command_groups_panics() raises:
 
 
 def test_COB_051_nil_command() raises:
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
 
     def hook(slot: Int, tag: String, mut inv: Invocation[NoState]) raises:
         _fx_hook(slot, tag, inv)
@@ -1735,10 +1735,10 @@ def test_COB_066_parent_local_flag_unknown_to_child() raises:
 def test_COB_067_same_name_children_position() raises:
     # TestChildSameName/TestGrandChildSameName: same-name children are
     # resolved by position (first match wins).
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var outer = tree.add_command(root, Command[NoState]("same")^)
-    _ = tree.add_command(outer, Command[NoState]("same")^)
+    var outer = tree.add_command(root, Command[NoState]("same"))
+    _ = tree.add_command(outer, Command[NoState]("same"))
     var fr = tree.find(root, [String("same"), String("same")])
     assert_equal(tree.command_path(fr.command), "root same same")
     var fr2 = tree.find(root, [String("same")])
@@ -1748,7 +1748,7 @@ def test_COB_067_same_name_children_position() raises:
 def test_COB_068_empty_args_ignored_for_lookup() raises:
     # TestEmptyInputs (exec/simple/empty_arg.json needs W5.10 kinds):
     # empty strings are ignored for lookup, passed to flag parsing.
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var rp = tree.node(root)
     rp[].cmd.hooks.run = "fx"
@@ -1928,9 +1928,9 @@ def test_COB_082_flag_error_function() raises:
     _run_exec_req("COB-082")
     # Default (no flag_error_fn set): the error is returned unchanged;
     # lookup walks toward the root (set on an ancestor).
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var sub = tree.add_command(root, Command[NoState]("sub")^)
+    var sub = tree.add_command(root, Command[NoState]("sub"))
     tree.set_flag_error_fn_tag(root, "fxwrap:boom: %w")
     tree.set_args(root, [String("sub"), String("--nope")])
     tree.set_out(root, Sink.to_buffer())
@@ -1970,7 +1970,7 @@ def test_COB_086_initializers_finalizers() raises:
     # Initializers run in order after the help/version/non-runnable
     # paths, and every finalizer runs on every later path (including
     # errors). Hand test: the generic init_fin callback records tags.
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var rp = tree.node(root)
     rp[].cmd.hooks.run = "fx"
@@ -2039,7 +2039,7 @@ def test_COB_092_required_flags_after_pre_run() raises:
     # test pins the ORDER: required flags validate after the pre-run
     # hooks, so a hook can still set them.
     _run_exec_req("COB-150")
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var rp = tree.node(root)
     rp[].cmd.hooks.run = "fx"
@@ -2068,7 +2068,7 @@ def test_COB_092_required_flags_after_pre_run() raises:
     var err = tree.execute(hook, ferr, fin)
     assert_true(err == None)
     # Without the pre-run hook the same tree fails.
-    var tree2 = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree2 = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root2 = tree2.root()
     var rp2 = tree2.node(root2)
     rp2[].cmd.hooks.run = "fx"
@@ -2095,7 +2095,7 @@ def test_COB_095_hooks_receive_command_and_args() raises:
 def test_COB_096_context_set_in_hook_visible_later() raises:
     # TestSetContextPreRun: a context set by a hook is visible to later
     # hooks and the run function.
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var rp = tree.node(root)
     rp[].cmd.hooks.run = "fx"
@@ -2140,7 +2140,7 @@ def test_COB_096_context_set_in_hook_visible_later() raises:
 
 def test_COB_100_lazy_named_sets() raises:
     """COB-100."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var rp = tree.node(root)
     assert_true(rp[].flags == None)
@@ -2229,7 +2229,7 @@ def test_COB_103_inherited_flags() raises:
 
 def test_COB_104_has_flags_predicates() raises:
     _run_exec_req("COB-104")
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     assert_true(not tree.has_flags(root))
     assert_true(not tree.has_local_flags(root))
@@ -2250,9 +2250,9 @@ def test_COB_104_has_flags_predicates() raises:
 def test_COB_105_flag_lookup_order() raises:
     """COB-105."""
     # Full set, then own persistent set, then the ancestors' cache.
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
-    var sub = tree.add_command(root, Command[NoState]("sub")^)
+    var sub = tree.add_command(root, Command[NoState]("sub"))
     _ = tree.add_flag_string(root, "name", "persistent", "", persistent=True)
     _ = tree.add_flag_string(sub, "name", "local", "")
     var found = tree.flag(sub, "name")
@@ -2270,7 +2270,7 @@ def test_COB_105_flag_lookup_order() raises:
 def test_COB_106_parse_flags_buffer_print() raises:
     _run_exec_req("COB-106")
     # No-op with DisableFlagParsing.
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var rp = tree.node(root)
     rp[].cmd.disable_flag_parsing = True
@@ -2287,7 +2287,7 @@ def test_COB_107_default_help_flag() raises:
 def test_COB_108_help_shorthand_conflict() raises:
     # If 'h' is taken, adding the help flag raises pflag's
     # shorthand-redefinition error (Go panics).
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     _ = tree.add_flag_bool(root, "hidden_opt", False, "x", short="h")
     var raised = False
@@ -2311,7 +2311,7 @@ def test_COB_111_no_version_unknown_flag() raises:
     _run_exec_req("COB-111")
     # Hand side of exec/simple/version_no_version.json (W5.10 kinds):
     # without a version, --version is an unknown flag.
-    var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("simple"), NoState())
     var root = tree.root()
     var rp = tree.node(root)
     rp[].cmd.hooks.run = "fx"
@@ -2343,10 +2343,10 @@ def test_COB_113_global_normalization_propagation() raises:
     # TestGlobalNormFuncPropagation: set on the full and persistent
     # sets, stored, applied recursively to existing children, and
     # inherited by children added later (COB-020).
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     _ = tree.add_flag_string(root, "root_flag", "", "", persistent=True)
-    var sub = tree.add_command(root, Command[NoState]("sub")^)
+    var sub = tree.add_command(root, Command[NoState]("sub"))
     _ = tree.add_flag_string(sub, "sub_flag", "", "")
     tree.set_global_normalization_func(root, NormalizerKind.WORD_SEP_DOT)
     var rp = tree.node(root)
@@ -2357,7 +2357,7 @@ def test_COB_113_global_normalization_propagation() raises:
     var found = tree.flags(sub)[].lookup("sub.flag")
     assert_true(found != None)
     # Children added later inherit it.
-    var sub2 = tree.add_command(root, Command[NoState]("sub2")^)
+    var sub2 = tree.add_command(root, Command[NoState]("sub2"))
     var sp2 = tree.node(sub2)
     assert_true(sp2[].glob_norm != None)
     var found2 = tree.flags(sub2)[].lookup("root.flag")
@@ -2368,7 +2368,7 @@ def test_COB_113_global_normalization_propagation() raises:
 
 def test_COB_114_reset_flags() raises:
     """COB-114."""
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     _ = tree.add_flag_string(root, "one", "", "")
     _ = tree.add_flag_string(root, "two", "", "", persistent=True)
@@ -2394,12 +2394,12 @@ def test_COB_116_persistent_flags_positions() raises:
 def test_COB_117_global_flags_merge() raises:
     # SHOULD: TreeConfig.global_flags merges into the root's persistent
     # flags like Go's pflag.CommandLine.
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var gset = FlagSet("global", ErrorHandling.CONTINUE_ON_ERROR)
     _ = gset.string("verbose", "false", "global verbose")
     tree.config.global_flags = Optional[ArcPointer[FlagSet]](ArcPointer[FlagSet](gset^))
-    var sub = tree.add_command(root, Command[NoState]("sub")^)
+    var sub = tree.add_command(root, Command[NoState]("sub"))
     var sp = tree.node(sub)
     sp[].cmd.hooks.run = "fx"
     tree.set_args(root, [String("sub"), String("--verbose"), String("true")])
@@ -2431,7 +2431,7 @@ def test_COB_410_no_capturing_closures_stored() raises:
     var c = Command[NoState]("x")
     c.hooks.run = "sometag"
     assert_equal(c.hooks.run, "sometag")
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var rp = tree.node(tree.root())
     rp[].cmd.hooks.run = BUILTIN_HELP_RUN
     assert_equal(rp[].cmd.hooks.run, BUILTIN_HELP_RUN)
@@ -2478,8 +2478,8 @@ def test_COB_412_custom_help_template_renders() raises:
 
 def test_COB_413_trees_are_independent() raises:
     """COB-413."""
-    var t1 = CommandTree[NoState](Command[NoState]("a")^, NoState())
-    var t2 = CommandTree[NoState](Command[NoState]("b")^, NoState())
+    var t1 = CommandTree[NoState](Command[NoState]("a"), NoState())
+    var t2 = CommandTree[NoState](Command[NoState]("b"), NoState())
     t1.config.enable_prefix_matching = True
     t1.config.enable_command_sorting = False
     assert_true(t2.config.enable_prefix_matching == False)
@@ -2532,7 +2532,7 @@ def test_COB_416_execute_reads_process_argv() raises:
     # (dropping element 0). The subprocess harness (cmd/cobraproc
     # "argv" mode, scripts/run_w512_process_goldens.py) drives this as
     # a real process; in-process we check the fallback wiring.
-    var tree = CommandTree[NoState](Command[NoState]("root")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("root"), NoState())
     var root = tree.root()
     var rp = tree.node(root)
     rp[].cmd.hooks.run = "fx"
@@ -2576,7 +2576,7 @@ def test_COB_152_157_flag_groups() raises:
 
 def test_COB_152_unknown_flag_in_group() raises:
     """COB-152: an unknown member raises the documented message."""
-    var tree = CommandTree[NoState](Command[NoState]("c")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("c"), NoState())
     _ = tree.flags(tree.root())[].string("a", "", "")
     var names: List[String] = ["a", "zz"]
     var failed = False

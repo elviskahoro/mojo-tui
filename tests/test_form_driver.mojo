@@ -168,7 +168,7 @@ def _three_inputs() -> Form:
 
 
 def test_navigation_goldens() raises:
-    """navigation/second_group, back_to_first_group and results_map. Also FORM-037, FORM-049.
+    """Navigation/second_group, back_to_first_group and results_map. Also FORM-037, FORM-049.
     """
     var f = _three_inputs()
     f.key("o")
@@ -218,7 +218,7 @@ def _email() -> Form:
 
 
 def test_group_options_goldens() raises:
-    """group header, show_help and show_errors against navigation goldens. Also FORM-050, FORM-051, FORM-055.
+    """Group header, show_help and show_errors against navigation goldens. Also FORM-050, FORM-051, FORM-055.
     """
     var f = _email()
     f.titles[0] = "Account"
@@ -359,7 +359,7 @@ def _taco() -> Form:
 
 
 def test_taco_journey_first_screens() raises:
-    """form/taco_01, 02, 03, 04: initial view, validation block, advance. Also FORM-042, FORM-080, FORM-082, FORM-104, FORM-122, FORM-140, FORM-144, FORM-147, FORM-155, FORM-193.
+    """Form/taco_01, 02, 03, 04: initial view, validation block, advance. Also FORM-042, FORM-080, FORM-082, FORM-104, FORM-122, FORM-140, FORM-144, FORM-147, FORM-155, FORM-193.
     """
     var f = _taco()
     assert_equal(f.view(), _golden("form/taco_01_initial.stripped.golden"))
@@ -524,7 +524,7 @@ def _reference_form(theme: String) -> Form:
 
 
 def test_themes_reference_form() raises:
-    """themes goldens 01..07, dark and light (stripped output is equal). Also FORM-188, FORM-189, FORM-190, FORM-191.
+    """Themes goldens 01..07, dark and light (stripped output is equal). Also FORM-188, FORM-189, FORM-190, FORM-191.
     """
     for theme in ["charm", "base", "dracula", "catppuccin", "base16"]:
         for bg in ["dark", "light"]:
@@ -768,7 +768,7 @@ def _file_form() -> Form:
 
 
 def test_filepicker_in_form_goldens() raises:
-    """filepicker/focused, picking, selected_file, selected_file_shift_tab_back."""
+    """Filepicker/focused, picking, selected_file, selected_file_shift_tab_back."""
     var f = _file_form()
     assert_equal(f.view(), _golden("filepicker/focused.stripped.golden"))
     f.key("enter")

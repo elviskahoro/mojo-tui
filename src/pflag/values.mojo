@@ -2867,7 +2867,7 @@ struct KStringSlice(Kind):
         # a raw-appended "a\r\nb" normalises to "a\nb" on the re-read).
         var text = v.unsafe_get[StringSliceValue[False]]().value_string()
         var inner = String(text[byte = 1 : text.byte_length() - 1])
-        return _csv_first_record(inner)^
+        return _csv_first_record(inner)
 
 
 struct KStringArray(Kind):
@@ -2893,7 +2893,7 @@ struct KStringArray(Kind):
         # (so a single empty element reads back as the empty list).
         var text = v.unsafe_get[StringSliceValue[True]]().value_string()
         var inner = String(text[byte = 1 : text.byte_length() - 1])
-        return _csv_first_record(inner)^
+        return _csv_first_record(inner)
 
 
 struct KStringToString(Kind):

@@ -465,7 +465,7 @@ def write_fd(fd: Int, s: String) raises:
     var n = s.byte_length()
     if n == 0:
         return
-    var a = alloc(Layout[UInt8](count=n))
+    var a = alloc(Layout[UInt8](length=n))
     var buf = a.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
     var src = s.as_bytes()
     for i in range(n):

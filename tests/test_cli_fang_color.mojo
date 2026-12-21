@@ -23,7 +23,7 @@ from tui.style.text import strip_ansi
 
 def _run(args: List[String], s: Settings, mut out: String, mut err: String) raises:
     _ = setenv("__FANG_TEST_WIDTH", "45", True)
-    var tree = CommandTree[NoState](Command[NoState]("simple")^, NoState())
+    var tree = CommandTree[NoState](Command[NoState]("simple"), NoState())
     var root = tree.root()
     var ob = Sink.to_buffer()
     var eb = Sink.to_buffer()

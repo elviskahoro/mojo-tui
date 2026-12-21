@@ -133,7 +133,6 @@ def _command_function[
         out += "    flag_parsing_disabled=1\n"
     out += _flag_lines(tree, id, root_name)
     out += "\n    must_have_one_flag=()\n"
-    var inherited = tree.inherited_flags(id)
     for fr in tree.flags(id)[].flags():
         if fr[].hidden or fr[].deprecated != "":
             continue

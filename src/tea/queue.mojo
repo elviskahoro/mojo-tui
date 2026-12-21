@@ -58,7 +58,7 @@ struct MsgQueue[A: Copyable & Deinitable]:
         # spike message type (POD structs of ints).
         comptime Slot = Optional[Self.A]
         var words = (capacity * size_of[Slot]() + 7) // 8
-        self._alloc = alloc(Layout[Scalar[DType.int64]](count=words))
+        self._alloc = alloc(Layout[Scalar[DType.int64]](length=words))
         self._slots = (
             self._alloc.unsafe_ptr()
             .unsafe_origin_cast[MutUntrackedOrigin]()

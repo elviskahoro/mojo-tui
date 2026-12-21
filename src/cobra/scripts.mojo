@@ -15,7 +15,7 @@ from tui.cobra.script_templates import (
 )
 
 
-def _cp_int(cp: StringSlice[...]) -> Int:
+def _cp_int(cp: StringSpan[...]) -> Int:
     """First codepoint of `cp` as an Int (non-raising `ord`)."""
     for c in String(cp).codepoints():
         return Int(c)

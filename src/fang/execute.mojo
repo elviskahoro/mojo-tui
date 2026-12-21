@@ -229,7 +229,7 @@ def execute_with[
         var rest = List[String]()
         for i in range(1, len(args)):
             rest.append(args[i])
-        var fr2 = tree.find(root, rest^)
+        var fr2 = tree.find(root, rest)
         if fr2.error == None and not fr2.command.is_none():
             targets.append(fr2.command)
     var help_painter = _painter_for(settings, 1, width)
@@ -269,7 +269,7 @@ def execute_with[
         for sig in settings.notify_signals:
             ctx.cancel.watch_counter(page.counters_address(), sig, page.count(sig))
             page.arm(sig)
-        tree.set_context(root, ctx^)
+        tree.set_context(root, ctx)
         res = tree.execute_c(help_hook, _no_flag_err[S], _no_init_fin[S])
         for sig in settings.notify_signals:
             page.restore_default(sig)

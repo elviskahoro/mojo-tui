@@ -381,7 +381,7 @@ struct Form(Movable):
                 self.groups[gi][fi].select.set_options(keys)
 
     def _refresh_one(mut self, gi: Int, fi: Int, which: Int, h: Int) raises:
-        var template = String()
+        var template: String
         if which == 0:
             template = self.groups[gi][fi].dyn_title
         elif which == 1:
@@ -679,7 +679,7 @@ struct Form(Movable):
         return String()
 
     def _field_view(self, f: FormField, focused: Bool) -> ViewField:
-        var lines = List[String]()
+        var lines: List[String]
         var title = f.title
         var desc = f.description
         if self._field_err(f) and f.kind != FF_INPUT:
@@ -1093,7 +1093,7 @@ struct Form(Movable):
                 ti.show_suggestions = True
                 ti.set_suggestions(f.suggestion_list)
             if focused:
-                ti.focus()
+                _ = ti.focus()
             return input_view(st, f.title, f.description, ti, width)
         if f.kind == FF_SELECT:
             return select_view(

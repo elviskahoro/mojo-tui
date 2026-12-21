@@ -33,7 +33,7 @@ def fresh(report_ts: Bool) raises:
     o.report_timestamp = report_ts
     o.time_fn = TimeFunction.fixed(GoTime(2, 1, 1, 0, 0, 0, 0, 0))
     o.caller_fn = CallerFormatter.fixed(String("file.go:1"))
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.set_color_profile(PROFILE_NOTTY)
     g.set_default(l)
 
@@ -121,7 +121,7 @@ def test_log_global_caller_is_user_site() raises:
     """LOG-154: package-level wrappers report the user's call site."""
     var o = Options()
     o.report_caller = True
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.set_color_profile(PROFILE_NOTTY)
     g.set_default(l)
     var n = here()

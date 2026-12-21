@@ -8,7 +8,7 @@ from tui.log import Logger, Options, SINK_BUFFER
 def test_log_160_real_clock() raises:
     var o = Options()
     o.report_timestamp = True
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.info("now")
     var out = l.output()
     # `YYYY/MM/DD HH:MM:SS INFO  now`: a plausible current year, not 1970.

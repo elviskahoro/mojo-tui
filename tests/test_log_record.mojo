@@ -239,20 +239,20 @@ def c_message_controls(fmt: Int, p: Profile) raises -> String:
 def c_prefix(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.prefix = "prefix"
-    return one(fmt, p, o^, "info", none())
+    return one(fmt, p, o, "info", none())
 
 
 def c_prefix_needs_quoting(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.prefix = "my app"
-    return one(fmt, p, o^, "m", none())
+    return one(fmt, p, o, "m", none())
 
 
 def c_timestamp_year2(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.report_timestamp = True
     o.time_fn = TimeFunction.fixed(GoTime(2, 1, 1, 0, 0, 0, 0, 0))
-    return one(fmt, p, o^, "info", none())
+    return one(fmt, p, o, "info", none())
 
 
 def c_timestamp_kitchen(fmt: Int, p: Profile) raises -> String:
@@ -269,14 +269,14 @@ def c_timestamp_rfc3339nano(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.report_timestamp = True
     o.time_format = "2006-01-02T15:04:05.999999999Z07:00"
-    return one(fmt, p, o^, "m", none())
+    return one(fmt, p, o, "m", none())
 
 
 def c_timestamp_zero_omitted(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.report_timestamp = True
     o.time_fn = TimeFunction.fixed(GoTime(1, 1, 1, 0, 0, 0, 0, 0))
-    return one(fmt, p, o^, "m", none())
+    return one(fmt, p, o, "m", none())
 
 
 def c_timestamp_utc_conversion(fmt: Int, p: Profile) raises -> String:
@@ -284,27 +284,27 @@ def c_timestamp_utc_conversion(fmt: Int, p: Profile) raises -> String:
     o.report_timestamp = True
     o.time_fn = TimeFunction.fixed(GoTime(2023, 9, 14, 13, 45, 30, 0, 19800))
     o.time_fn = o.time_fn.as_utc()
-    return one(fmt, p, o^, "m", none())
+    return one(fmt, p, o, "m", none())
 
 
 def c_caller(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.report_caller = True
-    return one(fmt, p, o^, "info", none())
+    return one(fmt, p, o, "info", none())
 
 
 def c_caller_custom_formatter(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.report_caller = True
     o.caller_fn = CallerFormatter.fixed(String("foo"))
-    return one(fmt, p, o^, "hi", none())
+    return one(fmt, p, o, "hi", none())
 
 
 def c_caller_empty_formatter(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.report_caller = True
     o.caller_fn = CallerFormatter.fixed(String(""))
-    return one(fmt, p, o^, "hi", none())
+    return one(fmt, p, o, "hi", none())
 
 
 def c_odd_kvs_single(fmt: Int, p: Profile) raises -> String:
@@ -314,7 +314,7 @@ def c_odd_kvs_single(fmt: Int, p: Profile) raises -> String:
 def c_odd_logger_fields(fmt: Int, p: Profile) raises -> String:
     var o = Options()
     o.fields = l1(s("a"))
-    return one(fmt, p, o^, "m", l2(s("b"), s("c")))
+    return one(fmt, p, o, "m", l2(s("b"), s("c")))
 
 
 def c_fields_order(fmt: Int, p: Profile) raises -> String:
@@ -491,12 +491,12 @@ def value_for(name: String) raises -> Value:
         return v_float(-0.0)
     if name == "float_nan":
         return v_float(
-            Float64.MAX - Float64.MAX + (Float64.MAX * 2.0) - (Float64.MAX * 2.0)
+            Float64.max - Float64.max + (Float64.max * 2.0) - (Float64.max * 2.0)
         )
     if name == "float_inf":
-        return v_float(Float64.MAX * 2.0)
+        return v_float(Float64.max * 2.0)
     if name == "float_neg_inf":
-        return v_float(-Float64.MAX * 2.0)
+        return v_float(-Float64.max * 2.0)
     if name == "float32":
         return v_float(Float64(Float32(0.1)), 32)
     if name == "nil":

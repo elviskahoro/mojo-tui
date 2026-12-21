@@ -41,7 +41,7 @@ def test_input_backspace_and_space_bytes() raises:
 
 
 def test_multiselect_arrow_bytes() raises:
-    """x, a CSI down arrow and a space toggle options (golden two_toggled)."""
+    """The x key, a CSI down arrow and a space toggle options (golden two_toggled)."""
     var colors: List[String] = ["Red", "Green", "Blue", "Yellow", "Purple"]
     var m = FormField.multiple("k", colors)
     m.title = "Colors"

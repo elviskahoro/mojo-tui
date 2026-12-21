@@ -60,7 +60,7 @@ def mk(fmt: Int) raises -> Logger:
     o.report_caller = True
     o.caller_file = "/x/log/text_test.go"
     o.caller_line = 52
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.set_color_profile(PROFILE_NOTTY)
     return l^
 
@@ -96,7 +96,7 @@ def here() -> Int:
 def capture_logger() raises -> Logger:
     var o = Options()
     o.report_caller = True
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.set_color_profile(PROFILE_NOTTY)
     return l^
 

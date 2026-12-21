@@ -57,7 +57,7 @@ def counter_update(
             return Cmd[CounterMsg].quit()
         return Cmd[CounterMsg].none()
     if msg.is_tick():
-        var t = msg^.take_tick()
+        _ = msg^.take_tick()
         model.ticks_seen += 1
         return Cmd[CounterMsg].none()
     if msg.is_app():
@@ -73,17 +73,14 @@ def counter_update(
 def counter_events_entry(arg: VoidPtr) -> VoidPtr:
     """Producer thread: tick+key pairs, then quit (see the counter example)."""
     var q = arg.unsafe_bitcast[MsgQueue[Msg[CounterMsg]]]()
-    try:
-        var script = SIMD[DType.int64, 8](
-            KEY_UP, KEY_UP, KEY_DOWN, KEY_RESET, KEY_UP, KEY_QUIT, 0, 0
-        )
-        for i in range(6):
-            _ = q[].push(Msg[CounterMsg].tick(now_ns()))
-            sleep(0.005)
-            _ = q[].push(Msg[CounterMsg].key(Int(script[i])))
-            sleep(0.005)
-    except e:
-        print("counter event thread failed:", e, flush=True)
+    var script = SIMD[DType.int64, 8](
+        KEY_UP, KEY_UP, KEY_DOWN, KEY_RESET, KEY_UP, KEY_QUIT, 0, 0
+    )
+    for i in range(6):
+        _ = q[].push(Msg[CounterMsg].tick(now_ns()))
+        sleep(0.005)
+        _ = q[].push(Msg[CounterMsg].key(Int(script[i])))
+        sleep(0.005)
     return arg
 
 
@@ -157,7 +154,7 @@ def countdown_update(
     mut model: CountdownModel, var msg: Msg[CountdownMsg]
 ) raises -> Cmd[CountdownMsg]:
     if msg.is_tick():
-        var t = msg^.take_tick()
+        _ = msg^.take_tick()
         model.remaining -= 1
         if model.remaining <= 0:
             return Cmd[CountdownMsg].emit(
@@ -177,12 +174,9 @@ def countdown_update(
 
 def countdown_ticker_entry(arg: VoidPtr) -> VoidPtr:
     var q = arg.unsafe_bitcast[MsgQueue[Msg[CountdownMsg]]]()
-    try:
-        for _ in range(START):
-            sleep(0.005)
-            _ = q[].push(Msg[CountdownMsg].tick(now_ns()))
-    except e:
-        print("countdown ticker thread failed:", e, flush=True)
+    for _ in range(START):
+        sleep(0.005)
+        _ = q[].push(Msg[CountdownMsg].tick(now_ns()))
     return arg
 
 

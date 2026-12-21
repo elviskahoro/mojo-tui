@@ -190,7 +190,7 @@ def test_form_043_blur_then_focus() raises:
     var skips = List[Bool]()
     skips.append(False)
     skips.append(False)
-    var g = NavGroup(skips^)
+    var g = NavGroup(skips)
     g.active = True
     _ = g.init()
     assert_equal(g.focus_count, 1)

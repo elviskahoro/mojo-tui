@@ -26,7 +26,7 @@ def _init_default() -> Logger:
     var o = Options()
     o.report_timestamp = True
     try:
-        return Logger(SINK_STDERR, o^)
+        return Logger(SINK_STDERR, o)
     except e:
         # `Logger` only raises while building the default styles.
         abort("tui.log: cannot build the default logger: " + String(e))

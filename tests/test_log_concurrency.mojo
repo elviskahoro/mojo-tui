@@ -40,7 +40,7 @@ def test_log_concurrent_records_are_atomic() raises:
     """LOG-140, LOG-141, LOG-142: N threads x M records, every line intact."""
     var o = Options()
     o.formatter = JSON
-    var l = Logger(SINK_BUFFER, o^)
+    var l = Logger(SINK_BUFFER, o)
     l.set_color_profile(PROFILE_NOTTY)
     var arg = (
         Pointer(to=l).unsafe_origin_cast[MutUntrackedOrigin]().unsafe_bitcast[I64]()

@@ -38,7 +38,7 @@ def test_cmp_ta_022_vertical_scrolling() raises:
     lines.append("long line that")
     lines.append("should wrap around")
     lines.append("the text area.")
-    t.viewport.goto_top()
+    _ = t.viewport.goto_top()
     for ln in lines:
         assert_true(ln in t.view(), "scrolled view lacks " + ln)
         t.viewport.scroll_down(1)
