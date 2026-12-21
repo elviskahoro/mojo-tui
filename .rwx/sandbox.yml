@@ -61,9 +61,14 @@ tasks:
       - packages/mojo-tui/pixi.lock
     run: cd packages/mojo-tui && pixi install --locked
 
+  # cmd/kson imports kson (standalone mojo-kson repo) for mojo-check.
+  - key: mojo-kson
+    use: code
+    run: git clone --depth 1 https://github.com/elviskahoro/mojo-kson.git packages/mojo-tui/vendor/mojo-kson
+
   - key: sandbox
     tool-cache: mojo-tui-sandbox-sandbox
-    use: [code, pixi, build-tools, pixi-install]
+    use: [code, pixi, build-tools, pixi-install, mojo-kson]
     runner:
       cpus: 4
     run: rwx-sandbox

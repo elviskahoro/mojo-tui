@@ -217,12 +217,18 @@ tasks:
     timeout: 20m
     run: web/ci/run.sh tach
 
+  # cmd/kson imports the kson package (standalone mojo-kson repo); clone it
+  # into vendor/ so MOJO_CHECK_PACKAGES can resolve it in this layout.
+  - key: mojo-kson
+    use: code
+    run: git clone --depth 1 https://github.com/elviskahoro/mojo-kson.git vendor/mojo-kson
+
   - key: trunk-check-pr
     # mojo-check compiles every test entry point; the default limit kills it.
     timeout: 60m
     runner:
       cpus: 8
-    use: [code, trunk-tools, deps, mojo]
+    use: [code, trunk-tools, deps, mojo, mojo-kson]
     if: ${{ init.event-type == 'pull_request' }}
     run: |
       set -euo pipefail
@@ -244,7 +250,7 @@ tasks:
     timeout: 60m
     runner:
       cpus: 8
-    use: [code, trunk-tools, deps, mojo]
+    use: [code, trunk-tools, deps, mojo, mojo-kson]
     if: ${{ init.event-type == 'push' }}
     run: |
       set -euo pipefail

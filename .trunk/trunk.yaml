@@ -67,7 +67,7 @@ lint:
         - name: MOJO_CHECK_INCLUDE
           value: "${workspace}"
         - name: MOJO_CHECK_PACKAGES
-          value: "tui=${workspace}/src"
+          value: "tui=${workspace}/src:kson=${workspace}/vendor/mojo-kson/src"
         # Batch mode runs mojo builds in-process; uncapped jobs (8 cpus)
         # OOM-killed trunk-check-push (exit 137). Trunk also parallelizes
         # other linters, so keep compiler concurrency low here.
