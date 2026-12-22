@@ -62,11 +62,15 @@ tasks:
     run: cd packages/mojo-tui && pixi install --locked
 
   # cmd/kson imports kson (standalone mojo-kson repo) for mojo-check.
+  # git/clone + token: mojo-kson is private (bare clone dies on auth prompt).
   - key: mojo-kson
     use: code
-    run: |
-      git clone --depth 1 https://github.com/elviskahoro/mojo-kson.git packages/mojo-tui/vendor/mojo-kson
-      rm -rf packages/mojo-tui/vendor/mojo-kson/.git
+    call: git/clone 2.5.0
+    with:
+      repository: https://github.com/elviskahoro/mojo-kson.git
+      ref: main
+      path: packages/mojo-tui/vendor/mojo-kson
+      github-token: ${{ github.token }}
 
   - key: sandbox
     tool-cache: mojo-tui-sandbox-sandbox

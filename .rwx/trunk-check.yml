@@ -219,12 +219,17 @@ tasks:
 
   # cmd/kson imports the kson package (standalone mojo-kson repo); clone it
   # into vendor/ so MOJO_CHECK_PACKAGES can resolve it in this layout.
+  # go via git/clone with the github token: mojo-kson is private, so a bare
+  # `git clone` in run: dies on an auth prompt. The package strips .git by
+  # default (preserve-git-dir unset), avoiding cache-key poison.
   - key: mojo-kson
     use: code
-    # Strip .git: volatile index stat data poisons downstream cache keys.
-    run: |
-      git clone --depth 1 https://github.com/elviskahoro/mojo-kson.git vendor/mojo-kson
-      rm -rf vendor/mojo-kson/.git
+    call: git/clone 2.5.0
+    with:
+      repository: https://github.com/elviskahoro/mojo-kson.git
+      ref: main
+      path: vendor/mojo-kson
+      github-token: ${{ github.token }}
 
   - key: trunk-check-pr
     # mojo-check compiles every test entry point; the default limit kills it.
