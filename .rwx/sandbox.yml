@@ -64,7 +64,9 @@ tasks:
   # cmd/kson imports kson (standalone mojo-kson repo) for mojo-check.
   - key: mojo-kson
     use: code
-    run: git clone --depth 1 https://github.com/elviskahoro/mojo-kson.git packages/mojo-tui/vendor/mojo-kson
+    run: |
+      git clone --depth 1 https://github.com/elviskahoro/mojo-kson.git packages/mojo-tui/vendor/mojo-kson
+      rm -rf packages/mojo-tui/vendor/mojo-kson/.git
 
   - key: sandbox
     tool-cache: mojo-tui-sandbox-sandbox
