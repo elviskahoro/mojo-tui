@@ -120,7 +120,8 @@ def test_cob_235_237_context_values() raises:
 
 
 def test_cob_266_completion_group_id_stored() raises:
-    """COB-266: the completion command group id is stored on the root."""
+    """COB-266, COB-268 (its other cases are the COB-260..267 exec cases): the group id is stored on the root.
+    """
     var t = _tree()
     t.set_completion_command_group_id(t.root(), "g")
     assert_equal(t.node(t.root())[].completion_command_group_id, "g")
