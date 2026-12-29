@@ -695,14 +695,14 @@ struct TerminalScreen(Movable, Screen):
         self.background_color_ = Optional[Color](c.copy())
 
     def background_color(self) -> Optional[Color]:
-        return self.background_color_
+        return self.background_color_.copy()
 
     def set_foreground_color(mut self, c: Color):
         self.buf += encode_foreground_color(c)
         self.foreground_color_ = Optional[Color](c.copy())
 
     def foreground_color(self) -> Optional[Color]:
-        return self.foreground_color_
+        return self.foreground_color_.copy()
 
     # --- modes (TERM-187: setters always queue, no change detection) ---------
 
@@ -753,7 +753,7 @@ struct TerminalScreen(Movable, Screen):
         self.keyboard_enhancements_ = ke.copy()
 
     def keyboard_enhancements(self) -> Optional[KeyboardEnhancements]:
-        return self.keyboard_enhancements_
+        return self.keyboard_enhancements_.copy()
 
     def set_progress_bar(mut self, pb: Optional[ProgressBar]) raises:
         if pb != None:
@@ -763,7 +763,7 @@ struct TerminalScreen(Movable, Screen):
         self.progress_bar_ = pb.copy()
 
     def progress_bar(self) -> Optional[ProgressBar]:
-        return self.progress_bar_
+        return self.progress_bar_.copy()
 
     def set_program_status(mut self, ps: Optional[ProgramStatus]) raises:
         if ps != None:
@@ -773,7 +773,7 @@ struct TerminalScreen(Movable, Screen):
         self.program_status_ = ps.copy()
 
     def program_status(self) -> Optional[ProgramStatus]:
-        return self.program_status_
+        return self.program_status_.copy()
 
     # --- stop/suspend and resume (TERM-185/TERM-186) --------------------------
 

@@ -180,8 +180,9 @@ struct RoffWriter(Movable):
     def raw(mut self, s: String):
         self._buf += s
 
-    def take(out self) -> String:
+    def take(mut self) -> String:
         var out = self._buf^
+        self._buf = String()
         return out
 
     # -- inline font switches ----------------------------------------------
