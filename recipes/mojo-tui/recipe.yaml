@@ -10,7 +10,7 @@ package:
 
 source:
   - git: https://github.com/elviskahoro/mojo-tui.git
-    rev: 767e1d15884d6f7a0fb2ee98f06ce6d7ce57b14d
+    rev: b5d85cb2d1a24c3b9bfe775d11cd4e5daa1bf087
 
 build:
   number: 0
