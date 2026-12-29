@@ -6,6 +6,7 @@ packages/*/src/*.egg-info
 packages/*/.pytest_cache
 
 # Build artifacts
+recipes/**/output/
 build/
 *.so
 *.dylib
