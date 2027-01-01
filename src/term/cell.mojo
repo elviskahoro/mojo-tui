@@ -167,7 +167,7 @@ struct Style(Copyable, ImplicitlyCopyable, Movable):
             return s
         return self.sgr() + s + RESET_STYLE
 
-    def diff(self, from_style: Style) -> String:
+    def diff(self, from_style: Style) raises -> String:
         return style_diff(from_style, self)
 
 

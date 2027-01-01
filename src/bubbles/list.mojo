@@ -92,30 +92,6 @@ struct ItemStyles(Copyable, Movable):
         self.dimmed_desc = Style().foreground(color("#4D4D4D")).padding_left(2)
         self.filter_match = Style().underline(True)
 
-    @no_inline
-    def __deinit__(deinit self):
-        pass
-
-    @no_inline
-    def __moveinit__(out self, deinit take: Self):
-        self.normal_title = take.normal_title^
-        self.normal_desc = take.normal_desc^
-        self.selected_title = take.selected_title^
-        self.selected_desc = take.selected_desc^
-        self.dimmed_title = take.dimmed_title^
-        self.dimmed_desc = take.dimmed_desc^
-        self.filter_match = take.filter_match^
-
-    @no_inline
-    def __copyinit__(out self, existing: Self):
-        self.normal_title = existing.normal_title.copy()
-        self.normal_desc = existing.normal_desc.copy()
-        self.selected_title = existing.selected_title.copy()
-        self.selected_desc = existing.selected_desc.copy()
-        self.dimmed_title = existing.dimmed_title.copy()
-        self.dimmed_desc = existing.dimmed_desc.copy()
-        self.filter_match = existing.filter_match.copy()
-
 
 comptime MSG_OTHER: UInt8 = 0
 comptime MSG_KEY: UInt8 = 1
@@ -357,42 +333,6 @@ struct ListStyles(Copyable, Movable):
             Style().foreground(very_subdued).set_string(" " + BULLET + " ")
         )
         self.spinner = Style().foreground(color("#747373"))
-
-    @no_inline
-    def __deinit__(deinit self):
-        pass
-
-    @no_inline
-    def __moveinit__(out self, deinit take: Self):
-        self.title_bar = take.title_bar^
-        self.title = take.title^
-        self.status_bar = take.status_bar^
-        self.status_empty = take.status_empty^
-        self.status_bar_filter_count = take.status_bar_filter_count^
-        self.no_items = take.no_items^
-        self.arabic_pagination = take.arabic_pagination^
-        self.pagination = take.pagination^
-        self.help = take.help^
-        self.active_dot = take.active_dot^
-        self.inactive_dot = take.inactive_dot^
-        self.divider_dot = take.divider_dot^
-        self.spinner = take.spinner^
-
-    @no_inline
-    def __copyinit__(out self, existing: Self):
-        self.title_bar = existing.title_bar.copy()
-        self.title = existing.title.copy()
-        self.status_bar = existing.status_bar.copy()
-        self.status_empty = existing.status_empty.copy()
-        self.status_bar_filter_count = existing.status_bar_filter_count.copy()
-        self.no_items = existing.no_items.copy()
-        self.arabic_pagination = existing.arabic_pagination.copy()
-        self.pagination = existing.pagination.copy()
-        self.help = existing.help.copy()
-        self.active_dot = existing.active_dot.copy()
-        self.inactive_dot = existing.inactive_dot.copy()
-        self.divider_dot = existing.divider_dot.copy()
-        self.spinner = existing.spinner.copy()
 
 
 def _b(keys: String, hk: String, hd: String) -> Binding:

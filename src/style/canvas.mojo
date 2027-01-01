@@ -286,7 +286,7 @@ struct LayerHit(Copyable, Movable):
 
     def get_layer(self) -> Optional[Layer]:
         """`Layer`: the hit layer, or None."""
-        return self.layer
+        return self.layer.copy()
 
     def get_bounds(self) -> Rectangle:
         """`Bounds`: the hit layer's bounds (zero rectangle when empty)."""

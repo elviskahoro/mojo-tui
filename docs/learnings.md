@@ -204,16 +204,19 @@ submodule pointer change. Spec prose is sometimes wrong where the source is
 clear: help's `shouldAddItem` only stops when the ellipsis fits (the spec said
 it always stops), which explained five "non-monotone" help goldens.
 
-### Big structs of Style fields: give them explicit `@no_inline` lifecycle methods
+### Big structs of Style fields: `@no_inline` `__init__` only (Mojo 1.4 nightly)
 
-A struct with many `Style` fields (`FieldStyles`: 19, `TextAreaStyles`,
-`help.Styles`) gets a synthesized `__init__`/`__copyinit__`/`__moveinit__`/
-`__del__` that is inlined into every use site, costing about 1-2 s of compile
-time per site. `tests/test_huh_themes.mojo` took 9 min to compile (#375).
-Writing `__moveinit__`, `__copyinit__` and an empty `__del__` by hand and
-marking them (and `__init__`) `@no_inline` brought it to about 30 s. Do the
-same for any new struct that holds many `Style` values; `@no_inline` on the
-`Style` builder methods alone changes nothing.
+A struct with many `Style` fields (`FieldStyles`, `TextAreaStyles`,
+`help.Styles`) gets a synthesized `__init__`/`__copyinit__`/`__moveinit__` that
+is inlined into every use site and can cost minutes per test file (#375).
+Mark `__init__` `@no_inline` to keep compile time down.
+
+Do **not** hand-write `__moveinit__`/`__copyinit__` that moves fields with
+`take.field^` or copies with `existing.field.copy()` inside those methods: on
+current Mojo 1.4 nightly the compiler reports `'None' has no attributes`, and
+`mojo precompile` on the whole `tui` package fails until those methods are
+removed (synthesized copy/move is fine). `RoffWriter.take` should swap out
+`self._buf` and reinitialize it to `String()` after moving the buffer out.
 
 ## Extern declarations must match the stdlib's (found building cmd/gum)
 

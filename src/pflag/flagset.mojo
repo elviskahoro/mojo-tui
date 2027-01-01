@@ -1816,7 +1816,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KString](cell, name, default_value^, usage, short)
+        return self.add_var[KString](cell, name, default_value.copy(), usage, short)
 
     def int(
         mut self, name: String, default_value: Int, usage: String, short: String = ""
@@ -2089,7 +2089,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[UInt8]]:
-        return self.add[KBytesHex](name, default_value, usage, short)
+        return self.add[KBytesHex](name, default_value.copy(), usage, short)
 
     def bytes_hex_var(
         mut self,
@@ -2099,7 +2099,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KBytesHex](cell, name, default_value, usage, short)
+        return self.add_var[KBytesHex](cell, name, default_value.copy(), usage, short)
 
     def bytes_base64(
         mut self,
@@ -2108,7 +2108,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[UInt8]]:
-        return self.add[KBytesBase64](name, default_value, usage, short)
+        return self.add[KBytesBase64](name, default_value.copy(), usage, short)
 
     def bytes_base64_var(
         mut self,
@@ -2118,7 +2118,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KBytesBase64](cell, name, default_value, usage, short)
+        return self.add_var[KBytesBase64](cell, name, default_value.copy(), usage, short)
 
     def time(
         mut self,
@@ -2146,7 +2146,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[Bool]]:
-        return self.add[KBoolSlice](name, default_value, usage, short)
+        return self.add[KBoolSlice](name, default_value.copy(), usage, short)
 
     def bool_slice_var(
         mut self,
@@ -2156,7 +2156,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KBoolSlice](cell, name, default_value, usage, short)
+        return self.add_var[KBoolSlice](cell, name, default_value.copy(), usage, short)
 
     def int_slice(
         mut self,
@@ -2175,7 +2175,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KIntSlice](cell, name, default_value, usage, short)
+        return self.add_var[KIntSlice](cell, name, default_value.copy(), usage, short)
 
     def int32_slice(
         mut self,
@@ -2184,7 +2184,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[Int32]]:
-        return self.add[KInt32Slice](name, default_value, usage, short)
+        return self.add[KInt32Slice](name, default_value.copy(), usage, short)
 
     def int32_slice_var(
         mut self,
@@ -2194,7 +2194,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KInt32Slice](cell, name, default_value, usage, short)
+        return self.add_var[KInt32Slice](cell, name, default_value.copy(), usage, short)
 
     def int64_slice(
         mut self,
@@ -2203,7 +2203,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[Int64]]:
-        return self.add[KInt64Slice](name, default_value, usage, short)
+        return self.add[KInt64Slice](name, default_value.copy(), usage, short)
 
     def int64_slice_var(
         mut self,
@@ -2213,7 +2213,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KInt64Slice](cell, name, default_value, usage, short)
+        return self.add_var[KInt64Slice](cell, name, default_value.copy(), usage, short)
 
     def uint_slice(
         mut self,
@@ -2222,7 +2222,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[UInt]]:
-        return self.add[KUintSlice](name, default_value, usage, short)
+        return self.add[KUintSlice](name, default_value.copy(), usage, short)
 
     def uint_slice_var(
         mut self,
@@ -2232,7 +2232,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KUintSlice](cell, name, default_value, usage, short)
+        return self.add_var[KUintSlice](cell, name, default_value.copy(), usage, short)
 
     def float32_slice(
         mut self,
@@ -2241,7 +2241,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[Float32]]:
-        return self.add[KFloat32Slice](name, default_value, usage, short)
+        return self.add[KFloat32Slice](name, default_value.copy(), usage, short)
 
     def float32_slice_var(
         mut self,
@@ -2251,7 +2251,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KFloat32Slice](cell, name, default_value, usage, short)
+        return self.add_var[KFloat32Slice](cell, name, default_value.copy(), usage, short)
 
     def float64_slice(
         mut self,
@@ -2260,7 +2260,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[Float64]]:
-        return self.add[KFloat64Slice](name, default_value, usage, short)
+        return self.add[KFloat64Slice](name, default_value.copy(), usage, short)
 
     def float64_slice_var(
         mut self,
@@ -2270,7 +2270,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KFloat64Slice](cell, name, default_value, usage, short)
+        return self.add_var[KFloat64Slice](cell, name, default_value.copy(), usage, short)
 
     def duration_slice(
         mut self,
@@ -2279,7 +2279,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[GoDuration]]:
-        return self.add[KDurationSlice](name, default_value, usage, short)
+        return self.add[KDurationSlice](name, default_value.copy(), usage, short)
 
     def duration_slice_var(
         mut self,
@@ -2289,7 +2289,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KDurationSlice](cell, name, default_value, usage, short)
+        return self.add_var[KDurationSlice](cell, name, default_value.copy(), usage, short)
 
     def ip_slice(
         mut self,
@@ -2298,7 +2298,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[IP]]:
-        return self.add[KIPSlice](name, default_value, usage, short)
+        return self.add[KIPSlice](name, default_value.copy(), usage, short)
 
     def ip_slice_var(
         mut self,
@@ -2308,7 +2308,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KIPSlice](cell, name, default_value, usage, short)
+        return self.add_var[KIPSlice](cell, name, default_value.copy(), usage, short)
 
     def ip_net_slice(
         mut self,
@@ -2317,7 +2317,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> Binding[List[IPNet]]:
-        return self.add[KIPNetSlice](name, default_value, usage, short)
+        return self.add[KIPNetSlice](name, default_value.copy(), usage, short)
 
     def ip_net_slice_var(
         mut self,
@@ -2327,7 +2327,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KIPNetSlice](cell, name, default_value, usage, short)
+        return self.add_var[KIPNetSlice](cell, name, default_value.copy(), usage, short)
 
     def string_slice(
         mut self,
@@ -2346,7 +2346,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KStringSlice](cell, name, default_value, usage, short)
+        return self.add_var[KStringSlice](cell, name, default_value.copy(), usage, short)
 
     def string_array(
         mut self,
@@ -2365,7 +2365,7 @@ struct FlagSet:
         usage: String,
         short: String = "",
     ) raises -> FlagRef:
-        return self.add_var[KStringArray](cell, name, default_value, usage, short)
+        return self.add_var[KStringArray](cell, name, default_value.copy(), usage, short)
 
     def string_to_string(
         mut self,
@@ -2415,7 +2415,7 @@ struct FlagSet:
         default_value: Dict[String, Int],
         usage: String,
         short: String = "",
-    ) raises -> Binding[Dict[String, Int64]]:
+    ) raises -> Binding[Dict[String, Int]]:
         return self.add[KStringToInt64](name, default_value.copy(), usage, short)
 
     def string_to_int64_var(

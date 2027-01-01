@@ -338,34 +338,6 @@ struct TextAreaStyles(Copyable, Movable):
             self.cursor_line_number = Style().foreground(color("240"))
             self.cursor_line = Style().background(color("0"))
 
-    @no_inline
-    def __deinit__(deinit self):
-        pass
-
-    @no_inline
-    def __moveinit__(out self, deinit take: Self):
-        self.base = take.base^
-        self.text = take.text^
-        self.line_number = take.line_number^
-        self.cursor_line_number = take.cursor_line_number^
-        self.cursor_line = take.cursor_line^
-        self.end_of_buffer = take.end_of_buffer^
-        self.placeholder = take.placeholder^
-        self.prompt = take.prompt^
-        self.selection = take.selection^
-
-    @no_inline
-    def __copyinit__(out self, existing: Self):
-        self.base = existing.base.copy()
-        self.text = existing.text.copy()
-        self.line_number = existing.line_number.copy()
-        self.cursor_line_number = existing.cursor_line_number.copy()
-        self.cursor_line = existing.cursor_line.copy()
-        self.end_of_buffer = existing.end_of_buffer.copy()
-        self.placeholder = existing.placeholder.copy()
-        self.prompt = existing.prompt.copy()
-        self.selection = existing.selection.copy()
-
 
 comptime TA_NONE: UInt8 = 0
 comptime TA_READ_CLIPBOARD: UInt8 = 1
@@ -459,45 +431,6 @@ struct TextArea(Movable):
         self._selecting = False
         self.set_height(6)
         self.set_width(40)
-
-    @no_inline
-    def __deinit__(deinit self):
-        pass
-
-    @no_inline
-    def __moveinit__(out self, deinit take: Self):
-        self.prompt = take.prompt^
-        self.prompt_func = take.prompt_func^
-        self.show_line_numbers = take.show_line_numbers^
-        self.end_of_buffer = take.end_of_buffer^
-        self.char_limit = take.char_limit^
-        self.max_height = take.max_height^
-        self.max_width = take.max_width^
-        self.err = take.err^
-        self._value = take._value^
-        self._row = take._row^
-        self._col = take._col^
-        self._last_char_offset = take._last_char_offset^
-        self._width = take._width^
-        self._height = take._height^
-        self._prompt_width = take._prompt_width^
-        self._focus = take._focus^
-        self._cursor = take._cursor^
-        self.viewport = take.viewport^
-        self._san = take._san^
-        self._virtual_cursor = take._virtual_cursor^
-        self.placeholder = take.placeholder^
-        self.dynamic_height = take.dynamic_height^
-        self.min_height = take.min_height^
-        self.max_content_height = take.max_content_height^
-        self.styles = take.styles^
-        self.blurred_styles = take.blurred_styles^
-        self._sel_active = take._sel_active^
-        self._sel_anchor_row = take._sel_anchor_row^
-        self._sel_anchor_col = take._sel_anchor_col^
-        self._sel_head_row = take._sel_head_row^
-        self._sel_head_col = take._sel_head_col^
-        self._selecting = take._selecting^
 
     # -- sizing (CMP-TA-006, CMP-TA-007) -------------------------------------------
 
@@ -1125,7 +1058,7 @@ struct TextArea(Movable):
     def word(self) -> String:
         """CMP-TA-039: the whitespace-delimited word containing the rune
         before the cursor."""
-        var line = self._value[self._row]
+        var line = self._value[self._row].copy()
         var col = self._col - 1
         if col < 0:
             return String()

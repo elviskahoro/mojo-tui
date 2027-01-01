@@ -401,7 +401,7 @@ struct Buffer(Copyable, Movable):
             y += 1
         return Optional[Buffer](n^)
 
-    def clone(mut self) -> Buffer:
+    def clone(mut self) raises -> Buffer:
         var area = self.bounds()
         var cloned = self.clone_area(area)
         if cloned == None:
@@ -794,7 +794,7 @@ struct ScreenBuffer(Copyable, Movable, Screen):
     def height(self) -> Int:
         return self.render.height()
 
-    def line(self, y: Int) -> Optional[List[Cell]]:
+    def line(self, y: Int) raises -> Optional[List[Cell]]:
         return self.render.line(y)
 
     def line_string(self, y: Int) raises -> String:

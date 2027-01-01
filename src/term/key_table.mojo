@@ -73,8 +73,6 @@ from tui.term.key import (
     KEY_KP_DECIMAL,
     KEY_KP_DIVIDE,
     Key,
-    new_key,
-    new_key_mod,
 )
 
 
