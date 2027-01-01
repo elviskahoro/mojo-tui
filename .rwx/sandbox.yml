@@ -27,6 +27,8 @@ tasks:
       repository: https://github.com/elviskahoro/mojo-monorepo.git
       ref: ${{ init.commit-sha }}
       github-token: ${{ github.token }}
+      # monorepo has orphan gitlinks (mojo-agent vendor/*); init selectively
+      submodules: false
 
   - key: pixi
     tool-cache: mojo-tui-sandbox-pixi
